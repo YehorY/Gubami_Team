@@ -178,7 +178,7 @@ def _drop(db: chs.Session, tables: list[str]) -> None:
     for name in tables:
         try:
             db.query(f"DROP TEMPORARY TABLE IF EXISTS {name}")
-        except Exception:  # nosec B110 - best-effort cleanup of this run's own temporary tables
+        except Exception:  # nosec B110 # best-effort cleanup of this run's own temporary tables
             pass
 
 

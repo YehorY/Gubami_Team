@@ -19,7 +19,7 @@ import hashlib
 import json
 import os
 import shutil
-import subprocess  # nosec B404 - runs this same script with sys.executable
+import subprocess  # nosec B404 # runs this same script with sys.executable
 import sys
 import tempfile
 from pathlib import Path
@@ -90,7 +90,7 @@ def worker_practice(data_dir: Path, out: Path) -> None:
     from auditclue.loop import Investigation
     from auditclue.run import ready_payloads
 
-    settings = Settings(token="", gemini_keys=[], base_url="https://offline.invalid")  # nosec B106 - empty: offline run
+    settings = Settings(token="", gemini_keys=[], base_url="https://offline.invalid")  # nosec B106 # empty: offline run
     inv = Investigation("practice", settings, unit_cap=0, dry_run=True, transport=httpx.MockTransport(_refuse_all))
     try:
         inv.prepare()

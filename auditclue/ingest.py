@@ -337,7 +337,7 @@ def _detect(db: chs.Session, ledger: Path, header: list[str], delimiter: str, ma
         selects += [f"{expr} AS d{i}_{j}" for j, expr in enumerate(parsing.date_stats_sql(_ident(h)))]
     for i, h in enumerate(amount_cols):
         selects += [f"{expr} AS a{i}_{j}" for j, expr in enumerate(parsing.amount_stats_sql(_ident(h)))]
-    row = _query_json(db, f"SELECT {', '.join(selects)} FROM {_ledger_source(ledger, header)} "  # nosec B608 - headers via _ident, path/delimiter via _quote
+    row = _query_json(db, f"SELECT {', '.join(selects)} FROM {_ledger_source(ledger, header)} "  # nosec B608 # headers via _ident, path/delimiter via _quote
                           f"{_csv_settings(delimiter)}")
     n_date = len(parsing.date_stats_sql("x"))
     stats = [[row[f"d{i}_{j}"] for j in range(n_date)] for i in range(len(date_cols))]
@@ -445,7 +445,7 @@ def _check_ledger(db: chs.Session, layout: LedgerLayout) -> None:
     for i, (header, bad) in enumerate(checks):
         raw = _ident(header.removesuffix(" (blank)"))
         selects += [f"countIf({bad}) AS bad_{i}", f"groupUniqArrayIf(5)({raw}, {bad}) AS sample_{i}"]
-    result = _query_json(db, f"SELECT {', '.join(selects)} FROM {layout.source()} {layout.settings()}")  # nosec B608 - headers via _ident, values via _quote
+    result = _query_json(db, f"SELECT {', '.join(selects)} FROM {layout.source()} {layout.settings()}")  # nosec B608 # headers via _ident, values via _quote
     errors = [
         f"column {header!r}: {result[f'bad_{i}']} malformed values, e.g. {sorted(result[f'sample_{i}'])}"
         for i, (header, _) in enumerate(checks)
@@ -474,13 +474,13 @@ def _load_ledger(db: chs.Session, layout: LedgerLayout) -> None:
     db.query(f"CREATE TABLE ledger_lines ({columns}) ENGINE = MergeTree ORDER BY (entry_number, line)")
     if "line" in layout.mapping:
         selects = ", ".join(exprs[name] for name in order)
-        db.query(f"INSERT INTO ledger_lines SELECT {selects} FROM {layout.source()} {layout.settings()}")  # nosec B608 - headers via _ident
+        db.query(f"INSERT INTO ledger_lines SELECT {selects} FROM {layout.source()} {layout.settings()}")  # nosec B608 # headers via _ident
         return
     # no line numbers: number each entry's lines in file order
     inner = ", ".join(f"{exprs[name]} AS {name}" for name in order if name != "line")
     outer = ", ".join("toUInt32(row_number() OVER (PARTITION BY entry_number ORDER BY _row))" if name == "line"
                       else name for name in order)
-    db.query(f"INSERT INTO ledger_lines SELECT {outer} FROM (SELECT {inner}, rowNumberInAllBlocks() AS _row "  # nosec B608 - headers via _ident
+    db.query(f"INSERT INTO ledger_lines SELECT {outer} FROM (SELECT {inner}, rowNumberInAllBlocks() AS _row "  # nosec B608 # headers via _ident
              f"FROM {layout.source()}) {layout.settings()}, max_threads = 1, input_format_parallel_parsing = 0")
 
 
@@ -535,7 +535,7 @@ def _load_record_table(db: chs.Session, table: str, header: list[str], data: lis
     db.query(f"CREATE TABLE {_ident(table)} ({structure}) ENGINE = MergeTree ORDER BY tuple()")
     if data:
         values = ", ".join("(" + ", ".join(_quote(value) for value in row) + ")" for row in data)
-        db.query(f"INSERT INTO {_ident(table)} VALUES {values}")  # nosec B608 - table snake-cased, cells via _quote
+        db.query(f"INSERT INTO {_ident(table)} VALUES {values}")  # nosec B608 # table snake-cased, cells via _quote
     return renamed
 
 
@@ -654,7 +654,7 @@ def ingest(dataset: str, *, summary: dict | None = None) -> dict[str, int]:
             report["records"][table] = {"file": str(files[table].relative_to(case / "records")),
                                         "found_by": found_by.get(table, ""), **_record_report(table, header, renamed)}
         counts = {
-            table: int(db.query(f"SELECT count() FROM {_ident(table)}", "CSV").data().strip())  # nosec B608 - table snake-cased or a constant
+            table: int(db.query(f"SELECT count() FROM {_ident(table)}", "CSV").data().strip())  # nosec B608 # table snake-cased or a constant
             for table in ["ledger_lines", "entries", *records]
         }
         report["counts"] = counts
