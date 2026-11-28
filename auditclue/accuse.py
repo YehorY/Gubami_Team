@@ -576,19 +576,88 @@ class Approval:
     offline: bool  # a server approval without a real second factor
     payload: dict | None = None  # the approved payload (CLI files carry it)
     person_id: str = ""
+    finding_id: str = ""
+    profile: str = ""  # the server's profile ("practice"/"final") for server approvals
 
 
-def load_approvals(*, approvals_path: Path | None = None, approved_file: Path | None = None) -> list[Approval]:
-    """Approvals from the API server's approvals.jsonl (`accusation_authorized` rows) and/or a preview file the
-    auditor passed back. Nothing else counts as an approval."""
+class ApprovalsDamaged(RuntimeError):
+    """The server's approvals file is damaged: nothing in it may be used (API_CONTRACT.md "Fails closed")."""
+
+
+COMMON_KEYS = {"v", "type", "run_id", "at"}
+ROW_KEYS = {  # type -> (required keys, optional keys), per API_CONTRACT.md "Approvals file: record format"
+    "review": ({"finding_id", "hypothesis_id", "person_id", "decision", "reason", "fingerprint"}, set()),
+    "otp_issued": ({"challenge_id", "mode", "issued_epoch", "expires_epoch", "fingerprints"},
+                   {"salt", "code_hash", "vonage_request_id"}),
+    "otp_attempt": ({"challenge_id"}, set()),
+    "otp_consumed": ({"challenge_id", "reason"}, set()),
+    "accusation_authorized": ({"batch_id", "profile", "twofa_mode", "twofa_verified", "challenge_id", "finding_ids",
+                               "fingerprints"}, set()),
+    "authorization_revoked": ({"finding_id", "fingerprint", "batch_id", "reason"}, set()),
+    "withdrawal_requested": ({"accusation_id", "finding_id"}, set()),
+}
+
+
+def read_server_approvals(path: Path) -> list[dict]:
+    """Every row of the server's approvals file, or ApprovalsDamaged if any line is not one complete record of a
+    known shape, a line is blank, or the last line has no newline."""
+    text = Path(path).read_text(encoding="utf-8")
+    if not text:
+        return []
+    if not text.endswith("\n"):
+        raise ApprovalsDamaged(f"{path}: the last line has no newline")
+    rows = []
+    for number, line in enumerate(text[:-1].split("\n"), start=1):
+        if not line.strip():
+            raise ApprovalsDamaged(f"{path} line {number}: blank line")
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            raise ApprovalsDamaged(f"{path} line {number}: not one complete JSON record") from None
+        if not isinstance(row, dict) or row.get("v") != 1 or row.get("type") not in ROW_KEYS:
+            raise ApprovalsDamaged(f"{path} line {number}: not a record of a known type")
+        required, optional = ROW_KEYS[row["type"]]
+        keys = set(row)
+        if not (COMMON_KEYS | required) <= keys or keys - COMMON_KEYS - required - optional:
+            raise ApprovalsDamaged(f"{path} line {number}: keys do not match the {row['type']} record")
+        if row["type"] == "accusation_authorized":
+            ids, fps = row["finding_ids"], row["fingerprints"]
+            if not isinstance(ids, list) or not ids or len(set(ids)) != len(ids) or not isinstance(fps, dict) \
+                    or set(fps) != set(ids) or not isinstance(row["twofa_verified"], bool):
+                raise ApprovalsDamaged(f"{path} line {number}: malformed accusation_authorized record")
+        rows.append(row)
+    return rows
+
+
+def load_approvals(*, approvals_path: Path | None = None, approved_file: Path | None = None,
+                   run_id: str | None = None) -> list[Approval]:
+    """Approvals from the API server's approvals.jsonl and/or a preview file the auditor passed back.
+
+    Server file (API_CONTRACT.md "What the sender must check"): any damage refuses everything; only rows of
+    `run_id` count; a finding counts only if its last `accusation_authorized` row is later in the file than any
+    `authorization_revoked` row for it; the approval is that row's `fingerprints[finding_id]`, which the sender
+    compares with the fingerprint of the payload rebuilt at send time. `review` and `otp_*` rows never approve."""
     out: list[Approval] = []
-    if approvals_path is not None and Path(approvals_path).exists():
-        for row in read_records(Path(approvals_path)):
-            if row.get("type") != "accusation_authorized":
+    if approvals_path is not None:
+        if not run_id:
+            raise ValueError("reading the server's approvals needs the snapshot's run_id")
+        rows = read_server_approvals(Path(approvals_path)) if Path(approvals_path).exists() else []
+        last_auth: dict[str, tuple[int, dict]] = {}
+        last_revoked: dict[str, int] = {}
+        for index, row in enumerate(rows):
+            if row["run_id"] != run_id:
                 continue
-            offline = row.get("twofa_mode") == "offline" or not row.get("twofa_verified")
-            for fp in (row.get("fingerprints") or {}).values():
-                out.append(Approval(fingerprint=str(fp), source="server", offline=offline))
+            if row["type"] == "accusation_authorized":
+                for fid in row["finding_ids"]:
+                    last_auth[fid] = (index, row)
+            elif row["type"] == "authorization_revoked":
+                last_revoked[row["finding_id"]] = index
+        for fid, (index, row) in last_auth.items():
+            if index <= last_revoked.get(fid, -1):
+                continue
+            verified = row["twofa_mode"] == "vonage" and row["twofa_verified"] is True
+            out.append(Approval(fingerprint=str(row["fingerprints"][fid]), source="server", offline=not verified,
+                                finding_id=fid, profile=row["profile"]))
     if approved_file is not None:
         for item in json.loads(Path(approved_file).read_text(encoding="utf-8")):
             out.append(Approval(fingerprint=item["fingerprint"], source="cli", offline=False,
@@ -665,6 +734,8 @@ def check_send(dataset: str, payload: dict, case: CaseFile, *, also: Iterable[Ca
     if approval is None:
         raise AccuseRefused(f"{payload.get('name')}: no approval matches this exact payload (never approved, or the "
                             "rebuilt payload differs from the approved one)")
+    if approval.source == "server" and approval.profile and approval.profile != dataset:
+        raise AccuseRefused(f"{payload.get('name')}: the approval was recorded for {approval.profile}, not {dataset}")
     if dataset == "final" and approval.offline and not accept_offline_approval:
         raise AccuseRefused(f"{payload.get('name')}: the approval was recorded without a real second factor (offline); "
                             "pass accept_offline_approval to use it on final")

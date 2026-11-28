@@ -1,5 +1,6 @@
 """Accusations: payload, deterministic reasoning, guarded sending and the practice score."""
 
+import hashlib
 import json
 import re
 
@@ -281,12 +282,9 @@ def approve(case, payload, also=()):
 
 
 def server_approvals(tmp_path, case, payload, *, offline):
-    path = tmp_path / "approvals.jsonl"
     fp = accuse.approval_fingerprint(case.hypothesis_id, case.person_id, payload)
-    path.write_text(json.dumps({"type": "accusation_authorized", "batch_id": "B-1", "finding_ids": ["F-1"],
-                                "fingerprints": {"F-1": fp}, "twofa_mode": "offline" if offline else "vonage",
-                                "twofa_verified": not offline}) + "\n")
-    return accuse.load_approvals(approvals_path=path)
+    path = write_rows(tmp_path, [authorized("F-1", fp, mode="offline" if offline else "vonage", verified=not offline)])
+    return accuse.load_approvals(approvals_path=path, run_id=RUN)
 
 
 def test_fingerprint_is_the_api_servers_definition():
@@ -550,3 +548,125 @@ def test_score_merges_both_logs(data_dir):
     assert result["accusations"][2]["entries_matched"] == 2
 
 
+
+
+# ------------------------------------------------------------------ the server's approvals file (API_CONTRACT.md)
+
+
+RUN = "run-1"
+
+
+def row(kind, **fields):
+    return {"v": 1, "type": kind, "run_id": fields.pop("run_id", RUN), "at": "2026-11-29T09:00:00Z", **fields}
+
+
+def authorized(fid, fp, *, batch="B-1", mode="vonage", verified=True, profile="final", run_id=RUN):
+    return row("accusation_authorized", run_id=run_id, batch_id=batch, profile=profile, twofa_mode=mode,
+               twofa_verified=verified, challenge_id="c-1" if verified else None, finding_ids=[fid],
+               fingerprints={fid: fp})
+
+
+def write_rows(tmp_path, rows, *, tail="\n"):
+    path = tmp_path / "approvals.jsonl"
+    path.write_text("\n".join(json.dumps(r) for r in rows) + tail)
+    return path
+
+
+def ready_payload():
+    case, _, _ = ghost_case()
+    payload, _ = built()
+    return case, payload, accuse.approval_fingerprint(case.hypothesis_id, case.person_id, payload)
+
+
+def send_final(case, payload, approvals, calls, **kw):
+    return accuse.send("final", payload, SETTINGS, case=case, approvals=approvals, allow_final=True, confirm=True,
+                       transport=transport(calls), **kw)
+
+
+def test_fingerprint_is_the_documented_formula():
+    payload = {"name": "Åsa Q. Néel", "employee_id": "700009", "transaction_ids": ["E-2", "E-1"],
+               "document_ids": ["doc-b", "doc-a"], "reasoning": "Grüße — she arranged it."}
+    documented = hashlib.sha256(json.dumps(
+        {"hypothesis_id": "H-1", "person_id": "p-1",
+         "accusation": {"name": payload["name"], "employee_id": payload["employee_id"],
+                        "transaction_ids": payload["transaction_ids"], "document_ids": payload["document_ids"],
+                        "reasoning": payload["reasoning"]}},
+        sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+    assert accuse.approval_fingerprint("H-1", "p-1", payload) == documented
+
+
+@pytest.mark.parametrize("damage", ["blank line", "no final newline", "unknown type", "unknown key", "not json",
+                                    "missing key"])
+def test_a_damaged_approvals_file_refuses_everything(tmp_path, damage):
+    case, payload, fp = ready_payload()
+    good = authorized("F-1", fp)
+    rows, tail = [good], "\n"
+    if damage == "blank line":
+        path = tmp_path / "approvals.jsonl"
+        path.write_text(json.dumps(good) + "\n\n")
+    else:
+        if damage == "no final newline":
+            tail = ""
+        elif damage == "unknown type":
+            rows.append(row("mystery", finding_id="F-1"))
+        elif damage == "unknown key":
+            rows[0] = {**good, "extra": 1}
+        elif damage == "missing key":
+            rows[0] = {k: v for k, v in good.items() if k != "challenge_id"}
+        path = write_rows(tmp_path, rows, tail=tail)
+        if damage == "not json":
+            path.write_text(path.read_text() + "{not json\n")
+    with pytest.raises(accuse.ApprovalsDamaged):
+        accuse.load_approvals(approvals_path=path, run_id=RUN)
+
+
+def test_a_revocation_after_the_authorisation_wins(tmp_path):
+    case, payload, fp = ready_payload()
+    revoked = row("authorization_revoked", finding_id="F-1", fingerprint=fp, batch_id="B-1", reason="rejected")
+    calls = []
+    approvals = accuse.load_approvals(approvals_path=write_rows(tmp_path, [authorized("F-1", fp), revoked]), run_id=RUN)
+    with pytest.raises(accuse.AccuseRefused, match="no approval"):
+        send_final(case, payload, approvals, calls)
+    again = accuse.load_approvals(approvals_path=write_rows(
+        tmp_path, [authorized("F-1", fp), revoked, authorized("F-1", fp, batch="B-2")]), run_id=RUN)
+    send_final(case, payload, again, calls)
+    assert len(calls) == 1
+
+
+def test_the_fingerprint_must_match_the_rebuilt_payload(tmp_path):
+    case, payload, fp = ready_payload()
+    stale = accuse.approval_fingerprint(case.hypothesis_id, case.person_id, {**payload, "reasoning": payload["reasoning"] + " "})
+    approvals = accuse.load_approvals(approvals_path=write_rows(tmp_path, [authorized("F-1", stale)]), run_id=RUN)
+    with pytest.raises(accuse.AccuseRefused, match="no approval"):
+        send_final(case, payload, approvals, [])
+
+
+def test_rows_of_another_run_do_not_count(tmp_path):
+    case, payload, fp = ready_payload()
+    approvals = accuse.load_approvals(approvals_path=write_rows(tmp_path, [authorized("F-1", fp, run_id="run-0")]),
+                                      run_id=RUN)
+    with pytest.raises(accuse.AccuseRefused, match="no approval"):
+        send_final(case, payload, approvals, [])
+    with pytest.raises(ValueError):
+        accuse.load_approvals(approvals_path=write_rows(tmp_path, [authorized("F-1", fp)]))  # run_id is required
+
+
+def test_final_needs_a_vonage_verified_authorisation_unless_offline_is_accepted(tmp_path):
+    case, payload, fp = ready_payload()
+    calls = []
+    for mode, verified in (("offline", False), ("vonage", False)):
+        approvals = accuse.load_approvals(approvals_path=write_rows(
+            tmp_path, [authorized("F-1", fp, mode=mode, verified=verified)]), run_id=RUN)
+        with pytest.raises(accuse.AccuseRefused, match="second factor"):
+            send_final(case, payload, approvals, calls)
+    send_final(case, payload, approvals, calls, accept_offline_approval=True)
+    assert len(calls) == 1
+
+
+def test_review_and_otp_rows_are_never_approvals(tmp_path):
+    case, payload, fp = ready_payload()
+    rows = [row("review", finding_id="F-1", hypothesis_id=case.hypothesis_id, person_id=case.person_id,
+                decision="approved", reason=None, fingerprint=fp),
+            row("otp_issued", challenge_id="c-1", mode="vonage", issued_epoch=1, expires_epoch=301,
+                fingerprints={"F-1": fp}, vonage_request_id="v-1")]
+    assert accuse.load_approvals(approvals_path=write_rows(tmp_path, rows), run_id=RUN) == []
