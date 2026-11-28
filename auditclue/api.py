@@ -612,6 +612,7 @@ class _State:
     def __init__(self, rows: list[Any], run_id: str) -> None:
         self.reviews: dict[str, ReviewRow] = {}
         self.auth: dict[str, AccusationAuthorizedRow] = {}
+        self.auth_review: dict[str, ReviewRow | None] = {}  # task 52: per finding, the last review before its auth row
         self.withdrawals: dict[str, WithdrawalRequestedRow] = {}
         self.promotions: dict[tuple[str, str], CandidatePromotedRow] = {}  # standing, by (hypothesis, person)
         self.challenge: OtpIssuedRow | None = None
@@ -624,9 +625,12 @@ class _State:
             self.position[id(row)] = index
             if isinstance(row, ReviewRow):
                 self.reviews[row.finding_id] = row
+                if row.decision == "rejected":  # task 52: as the sender (task 50), a later rejection revokes
+                    self.auth.pop(row.finding_id, None)
             elif isinstance(row, AccusationAuthorizedRow):
                 for fid in row.finding_ids:
                     self.auth[fid] = row
+                    self.auth_review[fid] = self.reviews.get(fid)
             elif isinstance(row, AuthorizationRevokedRow):
                 self.auth.pop(row.finding_id, None)
             elif isinstance(row, WithdrawalRequestedRow):
@@ -646,9 +650,17 @@ class _State:
     def authorization(self, f: Finding) -> AccusationAuthorizedRow | None:
         row = self.auth.get(f.finding_id)
         if row is None or row.fingerprints.get(f.finding_id) != fingerprint(f) or not self.after_promotion(f, row) \
-                or not _after_withdrawal(row.at, f) or not _acknowledged(f, self.reviews.get(f.finding_id)):
+                or not _after_withdrawal(row.at, f) or not self.acknowledged_before(f):
             return None
         return row
+
+    def acknowledged_before(self, f: Finding) -> bool:
+        """Task 52, the one rule (API_CONTRACT.md, `accuse.load_approvals`): the last review of the finding recorded
+        before its authorising row approved it and acknowledged each of its current review notes. A newer review
+        never makes an older authorisation count."""
+        review = self.auth_review.get(f.finding_id)
+        return not (f.review_notes or []) or (review is not None and review.decision == "approved"
+                                              and _acknowledged(f, review))
 
     def after_promotion(self, f: Finding, row: Any) -> bool:
         """For a promoted finding, a review or authorisation counts only when recorded after its standing promotion

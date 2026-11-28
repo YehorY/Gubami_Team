@@ -620,17 +620,28 @@ def _max_state(states) -> str:
     return max(states, key=lambda s: STATE_RANK[s]) if states else "UNFLAGGED"
 
 
-def _approved_fingerprints(out_dir: Path, run_id: str, notes: list[str]) -> set[str]:
+def _server_approvals(out_dir: Path, run_id: str, notes: list[str]) -> list:
+    """The server's authorisations as the sender reads them (`accuse.load_approvals`); a damaged file approves
+    nothing (fails closed, with a note)."""
     from auditclue import accuse
 
     path = out_dir / "approvals.jsonl"
     if not path.exists():
-        return set()
+        return []
     try:
-        return {a.fingerprint for a in accuse.load_approvals(approvals_path=path, run_id=run_id)}
+        return accuse.load_approvals(approvals_path=path, run_id=run_id)
     except Exception as exc:  # noqa: BLE001 - a damaged file approves nothing (fails closed)
         notes.append(f"approvals.jsonl not used: {type(exc).__name__}")
-        return set()
+        return []
+
+
+def _approval_counts(approvals: list, payload: dict, cases: list) -> bool:
+    """Task 52: the sender's rule (`accuse.check_send`): the approval `approved_for` picks for this exact payload,
+    which acknowledged each of the finding's current review notes (`accuse.review_notes`)."""
+    from auditclue import accuse
+
+    approval = accuse.approved_for(payload, cases[0], cases[1:], approvals)
+    return approval is not None and set(accuse.review_notes(cases)) <= set(approval.acknowledged_notes)
 
 
 def _promotions(out_dir: Path, run_id: str, notes: list[str]) -> dict:
@@ -645,19 +656,6 @@ def _promotions(out_dir: Path, run_id: str, notes: list[str]) -> dict:
     except Exception as exc:  # noqa: BLE001 - fails closed, like the approvals
         notes.append(f"approvals.jsonl promotions not used: {type(exc).__name__}")
         return {}
-
-
-def _approved_after(out_dir: Path, run_id: str, since: str) -> set[str]:
-    """Task 46: fingerprints a server authorisation approved after a withdrawal at `since` (the sender's rule,
-    `accuse.approvals_after`); a damaged file approves nothing (the note is written by `_approved_fingerprints`)."""
-    from auditclue import accuse
-
-    path = out_dir / "approvals.jsonl"
-    try:
-        approvals = accuse.load_approvals(approvals_path=path, run_id=run_id) if path.exists() else []
-    except Exception:  # noqa: BLE001 - fails closed
-        return set()
-    return {a.fingerprint for a in accuse.approvals_after(approvals, since)}
 
 
 def _standing(dataset: str) -> list[dict]:
@@ -1320,7 +1318,7 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
     # findings (one per person with ready cases and a buildable accusation)
     standing = _standing(dataset)
     withdrawn = _withdrawn(dataset)
-    approved = _approved_fingerprints(Path(out_dir), run_id, notes)
+    approvals = _server_approvals(Path(out_dir), run_id, notes)
     from auditclue import accuse
 
     findings, accusation_rows, finding_state, finding_of_hyp = [], [], {}, {}
@@ -1347,9 +1345,10 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
         if sent is not None:
             state = "ACCUSED"
         elif gone is not None:  # task 46: approved again after the withdrawal, it waits to be sent once more
-            state = "APPROVED_FOR_SUBMISSION" if since and fingerprint in _approved_after(Path(out_dir), run_id, since) \
-                else "WITHDRAWN"
-        elif fingerprint in approved:
+            # (task 46: only server authorisations recorded after the withdrawal, `accuse.approvals_after`)
+            state = "APPROVED_FOR_SUBMISSION" if since and _approval_counts(
+                accuse.approvals_after(approvals, since), payload, cases) else "WITHDRAWN"
+        elif _approval_counts(approvals, payload, cases):
             state = "APPROVED_FOR_SUBMISSION"
         else:
             state = "READY_FOR_REVIEW"
