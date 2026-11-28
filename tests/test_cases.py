@@ -2045,3 +2045,132 @@ def test_assistant_recording_the_approval_under_a_delegation_with_the_payee_at_i
     # the payee keyed at her home, but the recorded approval is covered by the delegation: no own act
     assert not statuses(run17(w_facts(entered=None), people=staff17(delegations=[delegation])), GLACCT) \
         & {"ready", "strong_candidate"}
+
+
+# --- task 17 fix round 1 (review 1): false L1 ties, the address normaliser, declared household business, motives
+
+SUP18 = ("Marrowby Tooling Ltd", "supplier-90180")
+ENT18, PAY18 = "GJ-9-1730", "GJ-9-1731"
+
+
+def recycled18(act, *, holder_address=REG_T):
+    """A real supplier whose account number is the clerk's former payroll account (reassigned by the bank); the
+    holder document names the supplier at its registered address."""
+    facts = (personnel(AP17, home="5 Canal Row; Portwick") + former_account(AP17, old=L2_ACCT, day="2023-02-01")
+             + supplier17(SUP18, L2_ACCT, registered=REG_T, holder_address=holder_address, entries=(ENT18,))
+             + supplier_payment17(SUP18, L2_ACCT, entry=ENT18, pay=PAY18, day="2025-06-10"))
+    if act == "entered":
+        facts.append(lf("d18-ps", "payee_setup", "entered_by", "Account entered on that payment by", person=AP17,
+                        entries=(ENT18,), cp=L2_ACCT))
+    if act == "changed":
+        facts.append(change_row(AP17, name17(AP17), SUP18[1], L2_ACCT, ENT18, "d18-vch", field_name="remittance_account"))
+    if act == "self":
+        facts += [lf(f"d17-pi-{PAY18}", "payment_instruction", "prepared_by", "Prepared by", person=AP17, entries=(ENT18,),
+                     cp="PAYREF-917"),
+                  lf(f"d17-pi-{PAY18}", "payment_instruction", "approved_by", "Approved by", person=AP17, entries=(ENT18,),
+                     cp="PAYREF-917")]
+    return facts
+
+
+@pytest.mark.parametrize("act", ["entered", "changed", "self"])
+def test_former_account_now_held_by_the_payee_at_its_registered_address_is_no_tie(act):
+    cases = run17(recycled18(act))
+    assert not statuses(cases, AP17) & {"ready", "strong_candidate"}, [c.reasons for c in cases if c.person_id == AP17]
+
+
+def test_card_issuer_account_her_claims_are_settled_to_is_no_tie():
+    card, acct = ("Northgate Card Services", "supplier-90181"), "ACCT-917000000099"
+    facts = personnel(AP17, home="5 Canal Row; Portwick")
+    for i in range(2):
+        e = f"GJ-9-174{i}"
+        facts += [lf(f"d18-cl-{e}", "claim_form", "claimed_by", "Claimant", person=AP17, entries=(e,), cp=f"EC-{i}"),
+                  lf(f"d18-cl-{e}", "claim_form", "payee_account", "Reimbursed to account", person=AP17, entries=(e,),
+                     cp=f"EC-{i}", value=acct),
+                  lf(f"d18-cl-{e}", "claim_form", "amount", "Total", person=AP17, entries=(e,), cp=f"EC-{i}", value="120.00")]
+    facts += supplier17(card, acct, registered=REG_T, holder_address=REG_T, entries=(ENT18,)) \
+        + supplier_payment17(card, acct, entry=ENT18, pay=PAY18, day="2025-06-10")
+    facts.append(lf("d18-ps", "payee_setup", "entered_by", "Account entered on that payment by", person=AP17,
+                    entries=(ENT18,), cp=acct))
+    ld = [Lead(lead_id="fast_payment-c18", pattern="fast_payment", entry_ids=[ENT18], counterparties=[f"{card[0]} ({card[1]})"],
+               candidate_person_ids=[AP17], proving_document_kinds=[], strength=0.5, innocent_checks=[], summary="x")]
+    assert not statuses(run17(facts, leads=ld), AP17) & {"ready", "strong_candidate"}
+
+
+def test_holder_record_naming_the_payee_without_an_address_keeps_the_l1_tie():
+    assert "ready" in statuses(run17(l1_facts()), GLACCT)  # the confirmed shape: holder named, no address, no registry
+
+
+@pytest.mark.parametrize("home, other", [("12 Norton Road; Townley", "12 Notley Road; Townley"),
+                                         ("4 Stewart Street; Wexcombe", "4 Stenton Street; Wexcombe"),
+                                         ("12 Elm Row; Norwich", "12 Elm Row; Northampton"),
+                                         ("3 Flatbush Lane; Stewarton", "3 Flatbush Lane; Stevenage")])
+def test_street_normaliser_never_strips_words_that_merely_start_like_a_unit_marker(home, other):
+    from auditclue.gate import _street
+
+    assert _street(home) != _street(other)
+    assert "norwich" in _street("12 Elm Row; Norwich") and "stewarton" in _street("3 Flatbush Lane; Stewarton")
+    assert "flatbush" in _street("3 Flatbush Lane; Stewarton")
+    assert _street("Unit 4, 9 Mill Court; Ashmoor") == _street("9 Mill Court; Ashmoor")  # real unit markers still go
+
+
+@pytest.mark.parametrize("home, holder_address", [("12 Norton Road; Townley", "12 Notley Road; Townley"),
+                                                  ("12 Elm Row; Norwich", "12 Elm Row; Northampton")])
+def test_clerk_changing_a_supplier_to_an_unrelated_holder_with_a_lookalike_address_is_not_ready(home, holder_address):
+    facts = bank_change(changer=AP2, changer_name="Mara J. Quell", household=(), holder="Ivy M. Pell")
+    facts += [fact("d-pfq", "personnel_file", "address", AP2, "Mara J. Quell", (E_COPY,), AP2, value=home,
+                   quote=f"Home address: {home}", locator="home"),
+              fact("d-ah", "account_holder", "address", None, None, (E_COPY, E_COPY2), HH_ACCT, value=holder_address,
+                   quote=f"Holder address: {holder_address}")]
+    cases = [c for c in run(facts, leads=B_LEADS) if c.person_id == AP2]
+    assert cases and not {c.status for c in cases} & {"ready", "strong_candidate"}
+
+
+def test_spouse_keying_the_other_spouses_registered_declared_business_is_not_ready():
+    owner = name17(TECH)
+    facts = personnel(TECH, home=HOME_F, contact=(name17(AP17), "spouse")) + personnel(AP17, home=HOME_F, contact=(owner, "spouse"))
+    facts += supplier17(TOL, L2_ACCT, registered=HOME_F, holder_address=HOME_F, holder_name=owner)
+    facts = [f.model_copy(update={"person_id": TECH, "resolution": "name"}) if f.kind == "account_holder" else f for f in facts]
+    facts += supplier_payment17(TOL, L2_ACCT)
+    facts += [lf("d18-ps", "payee_setup", "entered_by", "Account entered on that payment by", person=AP17, entries=(T_INV,),
+                 cp=L2_ACCT),
+              lf("d18-reg", "registry_extract", "owner_of", "Owner", person=TECH, entries=(T_INV,), cp=TOL[0],
+                 value="100 percent", resolution="name")]
+    declared = {"filed_on": "2024-01-10", "employee": f"{owner} ({TECH})", "supplier": TOL[0], "supplier_id": TOL[1],
+                "nature": "owner"}
+    cases = run17(facts, people=staff17([declared]), entry_people={T_INV: EntryPeople(AP17, APPR17, "2025-04-08")})
+    assert not statuses(cases, AP17) & {"ready", "strong_candidate"}, [c.reasons for c in cases if c.person_id == AP17]
+    assert not statuses(cases, TECH) & {"ready", "strong_candidate"}
+
+
+def test_route_b_targets_reach_every_hypothesis_not_only_the_first():
+    import auditclue.cases as cm
+
+    seen = []
+    original = cm.HypContext
+
+    def spy(**kw):
+        seen.append(list(kw["motives"]))
+        return original(**kw)
+
+    target = {"motive_id": "M-1", "persons": [], "would_miss": False}
+    facts = l1_facts() + l2_facts()
+    try:
+        cm.HypContext = spy
+        run17(facts, motives=[target], motive_fact_ids=set())
+    finally:
+        cm.HypContext = original
+    assert len(seen) > 1 and all(m == [target] for m in seen)
+
+
+def test_related_facts_index_equals_checking_every_fact():
+    from auditclue.roles import matches_subject, related_facts
+
+    facts = l1_facts() + l2_facts() + z_facts() + [
+        lf("d18-x", "purchase_order", "field", "Supplier", entries=("GJ-9-1799",), cp=f"{TOL[0]} ({TOL[1]})", value="x"),
+        lf("d18-y", "purchase_order", "field", "Supplier", entries=("GJ-9-1798",), cp=f"  {TOL[0].upper()} ", value="y")]
+    for entries, sid, sname in [((W1,), "", ""), ((T_INV,), TOL[1], TOL[0]), ((), TOL[1], ""), ((), "", TOL[0]),
+                                ((Z_INV, "GJ-9-0000"), PEL[1], PEL[0]), ((), L2_ACCT, L2_ACCT)]:
+        entry_set = set(entries)
+        docs = {f.document_id for f in facts if entry_set & set(f.entry_ids)}
+        brute = [f for f in facts if f.document_id in docs or matches_subject(f.counterparty, sid, sname)]
+        assert related_facts(list(entries), sid, sname, facts) == brute

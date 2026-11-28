@@ -203,6 +203,17 @@ def counters(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:
                          f"is the payee's own (payee-is-holder household); a conflict of interest for the auditor, not a "
                          f"benefit"))
     out += _tied_counters(case, ctx, accounts)
+    for arr in idx.arrangements(pid):  # review 1, I1: a declared household business keyed by the household member
+        declared = idx.declared_household_business(pid, arr.record) if not idx.is_staff(arr.record) else None
+        if declared and set(hyp.entry_ids) & {e for p in idx.payments_for(arr.account, arr.record) for e in idx.entries_of(p)}:
+            owner, row = declared
+            out.append(CounterFact(
+                counter_id=_cid("declared-household", pid, arr.record), kind="declared_interest", clears=True,
+                source="registry", level=3, ref={"type": "row", "file": "disclosures",
+                                                 "row": people.disclosures.index(row) + 1, "filed_on": row.get("filed_on")},
+                because=f"{arr.record} is the registered business of {owner}, declared on the disclosures register "
+                        f"(filed {row.get('filed_on')}); its money went to its owner",
+                question=f"{arr.record} is the declared business of {owner} (filed {row.get('filed_on')})"))
     # review 2 I7: a link by exact name only to an owner or holder needs an ID or a second attribute
     for c in case.components:
         if c.name != "own_benefit":

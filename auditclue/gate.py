@@ -182,8 +182,10 @@ UNIT = re.compile(r"\b(apt|apartment|unit|flat|suite|ste|no|#)\.?\s*[0-9a-z]+\b"
 
 def _street(text: str | None) -> str:
     """The FULL normalised address (street AND town; a street alone never matches): case, punctuation, common
-    abbreviations (St/Street, Rd/Road, Ave/Avenue, ...), unit/apartment markers and whitespace are normalised."""
-    text = UNIT.sub(" ", (text or "").casefold())
+    abbreviations (St/Street, Rd/Road, Ave/Avenue, ...), unit/apartment markers and whitespace are normalised. A unit
+    marker is a whole word followed by an identifier ('Unit 4', 'Apt. 2B'), never the start of a longer word ('Norton',
+    'Stewarton', 'Flatbush' stay)."""
+    text = UNIT_MARK.sub(" ", (text or "").casefold())
     words = re.findall(r"[0-9a-zäöüßéè]+", text)
     return " ".join(ADDRESS_WORDS.get(w, w) for w in words)
 
@@ -414,7 +416,12 @@ class AccountIndex:
         return cache[names]
 
     def party_names(self, record: str) -> set[str]:
-        return self.record_names.get(record, set()) | {record}
+        """The payee's id and names, whether it is given by id or by name."""
+        out = self.record_names.get(record, set()) | {record}
+        rid = self.record_of({record})
+        if rid and rid != record:
+            out |= self.record_names.get(rid, set()) | {rid}
+        return out
 
     def payee_records(self) -> dict[str, set[str]]:
         """Account -> the non-employee payees its payment documents name (computed once)."""
@@ -480,6 +487,8 @@ class AccountIndex:
         the payee's registered address is held and differs. Never for the person's own or household business."""
         if self.not_another_party(pid, record):
             return None
+        if self.payee_holds_at_registered(account, record):
+            return None  # the bank names the payee itself as holder, at its registered address: no tie (review 1, C1)
         own = self.own.get(pid, {}).get(account, [])
         if own:
             kinds = sorted({f"{f.doc_kind} {f.document_id}" for f in own})
@@ -500,6 +509,47 @@ class AccountIndex:
             home = next((x for x in self.by_person.get(pid, []) if x.kind == "address" and address_key(x.value) == key), a)
             return [h, a, home, regs[0]], (f"held in the name of {h.subject_name} at their own home address ({a.value}), "
                                            f"while the payee is registered at {regs[0].value}")
+        return None
+
+    def payee_holds_at_registered(self, account: str, record: str) -> bool:
+        """A held account-holder document names the payee itself as holder, at one of the payee's registered addresses
+        (a number the bank reassigned, a card issuer's account): the account is the payee's own."""
+        names = self.party_names(record)
+        regs = self.registered(record)
+        for h, a in self._holder_addresses(account):
+            if h.kind != "account_holder" or normalise(h.subject_name or "") not in names:
+                continue
+            key = address_key(a.value)
+            if any((key is not None and key == address_key(r.value)) or _street(a.value) == _street(r.value) for r in regs):
+                return True
+        return False
+
+    def declared_household_business(self, pid: str, record: str):
+        """The payee is the registered business of the person or of a member of their household (registry owner or
+        director), declared on the disclosures register on or before its first payment: (owner, register row) or None.
+        Paying such a business into its owner's account is not someone else's money routed to the household."""
+        names = self.party_names(record)
+        contacts, _, _ = self.household(pid)
+        owners = set()
+        for f in [x for xs in self.by_person.values() for x in xs if x.kind in ("owner_of", "director")]:
+            if normalise(f.counterparty or "") in names and (f.person_id == pid or self.is_household(pid, f.person_id)):
+                owners.add(f.person_id)
+        if not owners or self.people is None:
+            return None
+        days = [d for acc in self.paid_accounts(record) for p in self.payments.get(acc, [])
+                if self.is_payment_fact(p) and self.payment_records(p) & names and (d := self.payment_day(p.document_id))]
+        first = min(days) if days else None
+        from datetime import date as _date
+
+        for who in sorted(owners | {pid}):
+            for row in self.people.disclosures_of(who):
+                if normalise(row.get("supplier_id") or "") in names or normalise(row.get("supplier") or "") in names:
+                    try:
+                        filed = _date.fromisoformat(str(row.get("filed_on"))[:10])
+                    except ValueError:
+                        continue
+                    if first is None or filed <= first:
+                        return who, row
         return None
 
     def tied_requests(self, pid: str, account: str, record: str) -> list[dict]:
@@ -977,6 +1027,12 @@ def components(case: "CaseFile", ctx: HypContext) -> tuple[list[Component], dict
             gaps.append(f"conflict of interest: {who} {arr.how} for {arr.record}, a member of their own household "
                         f"({household[0].doc_kind} {household[0].document_id}); that is not a benefit from someone "
                         f"else's money")
+            continue
+        declared = idx.declared_household_business(pid, arr.record) if not idx.is_staff(arr.record) else None
+        if declared:
+            gaps.append(f"declared business: {arr.record} is the registered business of {declared[0]}, declared on the "
+                        f"disclosures register (filed {declared[1].get('filed_on')}); {who} {arr.how}, but its money went "
+                        f"to its owner, not routed to someone else")
             continue
         names = idx.record_names.get(arr.record, set()) | {arr.record}
         holder_is_payee = any((resolved(h) and normalise(h.person_id) == arr.record) or normalise(h.subject_name or "")

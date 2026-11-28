@@ -327,14 +327,14 @@ def build_cases(leads: list[Lead], facts: list[Fact], people: PeopleGraph, *,
                          motives=list(motives or []), motive_links=list(motive_links or []))
         gaps = list(result.gaps) + [f"{e}: {reason} (a missing document is a gap, not evidence)"
                                     for e, reason in (unavailable or {}).items() if e in hyp.entry_ids]
-        motives = [f for f in facts if f.fact_id in motive_ids]  # the caller vouches for their relevance
+        flagged = [f for f in facts if f.fact_id in motive_ids]  # the caller vouches for their relevance
         for pid in dict.fromkeys([*hyp.candidate_person_ids, *result.roles]):
             if not pid:
                 continue
             roles = result.roles.get(pid, [])
             fact_ids = list(dict.fromkeys(fid for r in roles for fid in r.fact_ids))
             supporting = [result.facts[fid] for fid in fact_ids if fid in result.facts]
-            own_motives = [f for f in motives if f.person_id in (None, pid)]
+            own_motives = [f for f in flagged if f.person_id in (None, pid)]
             person = people.by_id(pid)
             case = CaseFile(
                 person_id=pid, hypothesis_id=hyp.hypothesis_id, hypothesis=hyp,

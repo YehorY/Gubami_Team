@@ -2551,3 +2551,11 @@ def test_recorded_approval_under_a_delegation_or_payee_at_its_registered_address
                          (rhea_keyed_payee(keyed="40 Dock Road; Carrow"), p17())):
         found = [m for m in run_crosschecks(facts, None, graph) if m.check == TIED]
         assert not any(v["benefit"] for m in found for v in m.person_components.values())
+
+
+@pytest.mark.parametrize("filed", ["", "2025-04-20"])  # undated, or after the first payment (2025-04-08)
+def test_undated_or_late_disclosure_never_explains_a_tied_account(filed):
+    disclosure = {"filed_on": filed, "employee": "Tobin E. Varley (p-72)", "supplier": "Harnby Gauges Ltd",
+                  "supplier_id": "supplier-72", "nature": "family interest"}
+    m = one(tobin_l2(), TIED, graph=p17(disclosures=[disclosure]))
+    assert m.severity_components["explained"] is False and m.person_components["p-72"].get("explained") is False

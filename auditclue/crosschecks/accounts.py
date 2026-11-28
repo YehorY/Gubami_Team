@@ -880,6 +880,14 @@ def _not_another(ctx: Context, pid: str, key: str, names: set[str]) -> str:
     return ""
 
 
+def _payee_holds_at_registered(ctx: Context, account: str, key: str, names: set[str]) -> bool:
+    """A held holder document names the payee itself as holder at its registered address: the account is the payee's."""
+    regs = [f.value for f in _registered(ctx, key, names)]
+    return any(h.account == account and h.fact.kind == "account_holder" and h.address_fact is not None
+               and normalise(h.name) in names and any(address_key(h.address_fact.value) == address_key(r) for r in regs)
+               for h in ctx.holders())
+
+
 def _l1(ctx: Context, account: str, homes: dict) -> dict[str, tuple[list, str]]:
     found: dict[str, tuple[list, list[str]]] = {}
 
@@ -1030,7 +1038,7 @@ def payee_account_tied_to_employee(ctx: Context) -> list[Mismatch]:
         name = next((p.payee_name for p in pays if p.payee_name), None) or key.removeprefix("name:")
         names = _party_words(ctx, key, name)
         requests: list[dict] = []
-        links = _l1(ctx, account, homes)
+        links = {} if _payee_holds_at_registered(ctx, account, key, names) else _l1(ctx, account, homes)
         for pid, link in _l2(ctx, account, key, names, homes, requests).items():
             links.setdefault(pid, link)
         for pid, (link_facts, link_text) in links.items():
@@ -1112,10 +1120,13 @@ def _tied_mismatch(ctx: Context, account: str, key: str, name: str, names: set[s
     acts, notes = _tie_acts(ctx, pid, account, key, names, pays)
     why_not = _not_another(ctx, pid, key, names)
     first = min((p.day for p in pays if p.day), default=None)
-    from auditclue.crosschecks.parties import _disclosures, _timely
+    from auditclue.crosschecks.parties import _disclosures, _first_payment
 
     disclosures = _disclosures(ctx, pid, name, {key})
-    timely = _timely(disclosures, first, None)
+    ledger_first, _ = _first_payment(ctx, name, {key})
+    first = min((d for d in (first, ledger_first) if d), default=None)
+    # only a disclosure DATED on or before the payee's first payment explains it; undated or late never does (review 1)
+    timely = first is not None and any(filed is not None and filed <= first for _, filed, _ in disclosures)
     third = _third_party_docs(ctx, account, names)
     scheme = [p.entry for p in pays if p.entry]
     who = ctx.describe(pid)
