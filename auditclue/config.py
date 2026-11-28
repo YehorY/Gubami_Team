@@ -30,6 +30,9 @@ class Settings(BaseModel):
     gemini_model: str = DEFAULT_GEMINI_MODEL
     gemini_second_model: str = DEFAULT_GEMINI_SECOND_MODEL
     gemini_fallback_models: list[str] = Field(default_factory=lambda: list(DEFAULT_GEMINI_FALLBACK_MODELS))
+    # The reader's LLM pass: documents read concurrently, and failed batches before one is unreadable.
+    llm_workers: int = Field(default=6, ge=1)
+    llm_max_attempts: int = Field(default=3, ge=1)
     # Second factor for the auditor's accusation batch (auditclue.api). "offline" is the default;
     # "vonage" sends a real SMS through Vonage Verify v2 and must be chosen explicitly.
     twofa_mode: Literal["offline", "vonage"] = "offline"
@@ -41,6 +44,13 @@ class Settings(BaseModel):
     # AUDIT_CLUE_TOKEN: the server refuses to start if the two are equal.
     ui_token: str = Field(default="", repr=False)
     cors_origins: list[str] = Field(default_factory=list)  # empty: auditclue.api's defaults
+
+
+def _positive(text: str | None, default: int) -> int:
+    try:
+        return max(1, int(text)) if text else default
+    except ValueError:
+        return default
 
 
 def load_settings(env_path: Path | None = None) -> Settings:
@@ -57,6 +67,8 @@ def load_settings(env_path: Path | None = None) -> Settings:
         gemini_second_model=values.get("GEMINI_SECOND_MODEL") or DEFAULT_GEMINI_SECOND_MODEL,
         gemini_fallback_models=[name.strip() for name in values["GEMINI_FALLBACK_MODELS"].split(",") if name.strip()]
         if values.get("GEMINI_FALLBACK_MODELS") else list(DEFAULT_GEMINI_FALLBACK_MODELS),
+        llm_workers=_positive(values.get("AUDIT_CLUE_LLM_WORKERS"), 6),
+        llm_max_attempts=_positive(values.get("AUDIT_CLUE_LLM_MAX_ATTEMPTS"), 3),
         twofa_mode=values.get("AUDIT_CLUE_TWOFA") or "offline",
         vonage_api_key=values.get("VONAGE_API_KEY", ""),
         vonage_api_secret=values.get("VONAGE_API_SECRET", ""),

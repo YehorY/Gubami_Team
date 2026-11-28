@@ -176,7 +176,8 @@ class Investigation:
     def _read(self) -> list:
         from auditclue.reader import read_all
 
-        return read_all(self.dataset, self.people, self.llm)
+        return read_all(self.dataset, self.people, self.llm, llm_workers=getattr(self.settings, "llm_workers", None),
+                        llm_max_attempts=getattr(self.settings, "llm_max_attempts", None))
 
     def _crosscheck(self) -> list:
         from auditclue.crosschecks import run_crosschecks
