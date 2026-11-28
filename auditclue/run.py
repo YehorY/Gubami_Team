@@ -292,21 +292,23 @@ def ready_payloads(inv, *, llm=None, person: str | None = None) -> list[tuple[li
 
 def accuse_ready(inv, *, send: bool = False, allow_final: bool = False, confirm: bool = False, llm=None,
                  transport=None, approvals=None, accept_offline_approval: bool = False, person: str | None = None,
-                 out: Path | None = None) -> list[dict]:
+                 out: Path | None = None, ask=input) -> list[dict]:
     """Print the payload for every person with a ready case (`out`: also write them as a preview file to
-    approve). With `send`, send only payloads whose exact fingerprint is in `approvals`; the payload is rebuilt
-    without any LLM and compared, so a changed case is never sent on an old approval."""
+    approve; never together with `send`). With `send`, send only payloads whose exact fingerprint is approved;
+    the payload is rebuilt without any LLM and compared, and `approvals` (an `ApprovalSource` or a list) is
+    re-read immediately before each send. On final, an approval from a preview file (no second factor) also
+    needs the operator to type the person's employee number for that accusation."""
     import json
 
     from auditclue import accuse
 
     if send and llm is not None:
         raise ValueError("no rewording at send time")
+    if send and out is not None:
+        raise ValueError("sending never writes a preview or approval file")
     built = ready_payloads(inv, llm=llm, person=person)
     previews, responses = [], []
     for cases, payload in built:
-        if send:  # a rewording fixed at preview time is kept only if it is an acceptable rewording of this text
-            payload = accuse.with_approved_reasoning(payload, list(approvals or []), inv.people)
         record = accuse.preview_record(cases[0], payload, cases[1:])
         previews.append(record)
         why = accuse.entry_reasons(cases[0], inv.people, facts={f.fact_id: f for f in inv.facts}, also=cases[1:])
@@ -318,9 +320,21 @@ def accuse_ready(inv, *, send: bool = False, allow_final: bool = False, confirm:
         print(json.dumps(payload, indent=1, ensure_ascii=False))
         if not send:
             continue
+        if inv.dataset == "final":
+            current = approvals.load() if isinstance(approvals, accuse.ApprovalSource) else list(approvals or [])
+            approval = accuse.approved_for(payload, cases[0], cases[1:], current)
+            if approval is not None and approval.source == "cli" and accept_offline_approval:
+                first = payload["reasoning"].split(". ")[0][:200]
+                print(f"# FINAL, approved by a preview file (not a second factor): {payload['name']}, "
+                      f"{len(payload['transaction_ids'])} entries: {first}")
+                typed = ask(f"type the employee number of {payload['name']} to send this accusation: ").strip()
+                if typed != payload.get("employee_id"):
+                    print(f"# not sent: {payload['name']} was not confirmed")
+                    continue
         try:
             response = accuse.send(inv.dataset, payload, inv.settings, case=cases[0], also=cases[1:],
-                                   approvals=list(approvals or []), allow_final=allow_final, confirm=confirm,
+                                   approvals=approvals if isinstance(approvals, accuse.ApprovalSource)
+                                   else list(approvals or []), allow_final=allow_final, confirm=confirm,
                                    accept_offline_approval=accept_offline_approval, transport=transport)
         except (accuse.AccuseRefused, accuse.AccuseError) as exc:
             print(f"# not sent: {exc}")
@@ -345,8 +359,17 @@ def cmd_accuse(args: argparse.Namespace) -> None:
         print("refusing: sending needs an approval (--approved FILE from --preview, or --approvals approvals.jsonl)",
               file=sys.stderr)
         sys.exit(2)
-    if args.send and args.reword:
-        print("refusing: no rewording at send time (reword at --preview)", file=sys.stderr)
+    if args.mark_not_sent:
+        count = accuse.mark_not_sent(args.dataset, args.mark_not_sent)
+        print(f"{count} unknown attempt(s) for {args.mark_not_sent} marked as not recorded")
+        return
+    if args.out and (args.send or args.replace):
+        print("refusing: --out never goes with --send or --replace (sending never writes an approval file)",
+              file=sys.stderr)
+        sys.exit(2)
+    if args.reword and (args.send or args.out):
+        print("refusing: a reworded text is never sendable (the rebuilt payload must equal the approved one)",
+              file=sys.stderr)
         sys.exit(2)
     if args.replace and not (args.dataset == "final" and args.allow_final and args.confirm):
         print("refusing: --replace is final only and needs --allow-final and --confirm", file=sys.stderr)
@@ -361,9 +384,10 @@ def cmd_accuse(args: argparse.Namespace) -> None:
         if not run_id:
             print("refusing: --approvals needs --run-id (or a snapshot.json next to it)", file=sys.stderr)
             sys.exit(2)
+    approvals = accuse.ApprovalSource(approvals_path=args.approvals, approved_file=args.approved, run_id=run_id)
     try:
-        approvals = accuse.load_approvals(approvals_path=args.approvals, approved_file=args.approved, run_id=run_id) \
-            if (args.approved or args.approvals) else []
+        if args.approved or args.approvals:
+            approvals.load()  # fail early on damage; it is read again immediately before each send
     except accuse.ApprovalsDamaged as exc:
         print(f"refusing everything: the approvals file is damaged ({exc})", file=sys.stderr)
         sys.exit(2)
@@ -376,7 +400,6 @@ def cmd_accuse(args: argparse.Namespace) -> None:
                 print(f"# {args.replace} has no ready case")
                 return
             cases, payload = built[0]
-            payload = accuse.with_approved_reasoning(payload, approvals, inv.people)
             try:
                 response = accuse.replace(inv.dataset, args.replace, payload, inv.settings, case=cases[0],
                                           also=cases[1:], approvals=approvals, allow_final=args.allow_final,
@@ -453,6 +476,8 @@ def _investigation_parsers(commands) -> None:
     accuse_parser.add_argument("--accept-offline-approval", action="store_true",
                                help="final: accept server approvals recorded without a real second factor")
     accuse_parser.add_argument("--person", help="only this person ID")
+    accuse_parser.add_argument("--mark-not-sent", metavar="PERSON",
+                               help="after checking GET /accuse by hand: an unknown attempt for PERSON was not recorded")
     accuse_parser.add_argument("--replace", metavar="PERSON", help="final: withdraw PERSON's standing accusation and "
                                                                    "send the approved new one")
     accuse_parser.set_defaults(func=cmd_accuse)

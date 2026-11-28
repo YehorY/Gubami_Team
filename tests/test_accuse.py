@@ -278,8 +278,9 @@ def transport(log, response=None, status=200):
 
 
 def approve(case, payload, also=()):
+    """A verified server approval of exactly this payload (as load_approvals returns it)."""
     record = accuse.preview_record(case, payload, also)
-    return [accuse.Approval(fingerprint=record["fingerprint"], source="cli", offline=False, payload=payload)]
+    return [accuse.Approval(fingerprint=record["fingerprint"], source="server", offline=False, finding_id="F-1")]
 
 
 def server_approvals(tmp_path, case, payload, *, offline):
@@ -315,7 +316,7 @@ def test_send_posts_and_logs(data_dir):
     record = json.loads(lines[-1])
     assert record["payload"] == payload and record["response"]["accusation_id"] == "acc-1"
     assert record["person_id"] == CULPRIT and record["hypothesis_ids"] == ["H-ghost"] and record["at"]
-    assert record["outcome"] == "recorded" and record["approval"]["source"] == "cli"
+    assert record["outcome"] == "recorded" and record["approval"]["source"] == "server"
     assert "secret-token" not in "\n".join(lines)
 
 
@@ -470,7 +471,7 @@ def test_reconcile_finds_the_accusation_standing():
     assert [a["response"]["accusation_id"] for a in accuse.accusations("final")] == ["acc-9"]
 
 
-def test_reconcile_finds_nothing_and_the_person_can_be_sent():
+def test_a_listing_without_the_attempt_is_not_proof_it_did_not_happen():
     case, facts, _ = ghost_case()
     payload, _ = built()
     approvals = approve(case, payload)
@@ -478,10 +479,31 @@ def test_reconcile_finds_nothing_and_the_person_can_be_sent():
     with pytest.raises(accuse.AccuseError):
         accuse.send("final", payload, SETTINGS, case=case, approvals=approvals, allow_final=True, confirm=True,
                     transport=flaky(calls, post=502, listing=[]))
+    with pytest.raises(accuse.AccuseRefused, match="unknown outcome"):
+        accuse.send("final", payload, SETTINGS, case=case, approvals=approvals, allow_final=True, confirm=True,
+                    transport=flaky(calls, post=200, listing=[]))
+    assert sum(1 for c in calls if c.method == "POST") == 1
+    # the operator checked by hand and says it was not recorded
+    assert accuse.mark_not_sent("final", CULPRIT) == 1
     accuse.send("final", payload, SETTINGS, case=case, approvals=approvals, allow_final=True, confirm=True,
                 transport=flaky(calls, post=200, listing=[]))
-    assert sum(1 for c in calls if c.method == "POST") == 2
-    assert not accuse.unresolved_unknowns("final")
+    assert sum(1 for c in calls if c.method == "POST") == 2 and not accuse.unresolved_unknowns("final")
+
+
+def test_a_listing_of_the_person_with_other_entries_settles_as_standing():
+    case, facts, _ = ghost_case()
+    payload, _ = built()
+    approvals = approve(case, payload)
+    calls = []
+    with pytest.raises(accuse.AccuseError):
+        accuse.send("final", payload, SETTINGS, case=case, approvals=approvals, allow_final=True, confirm=True,
+                    transport=flaky(calls, post="timeout", listing=[]))
+    listed = [{"accusation_id": "acc-7", "name": payload["name"], "employee_id": payload["employee_id"],
+               "transaction_ids": ["OTHER-1"], "correct": None}]
+    with pytest.raises(accuse.AccuseRefused, match="standing accusation"):
+        accuse.send("final", payload, SETTINGS, case=case, approvals=approvals, allow_final=True, confirm=True,
+                    transport=flaky(calls, post=200, listing=listed))
+    assert sum(1 for c in calls if c.method == "POST") == 1
 
 
 def test_replace_withdraws_then_sends_on_final_only():
@@ -567,7 +589,12 @@ def authorized(fid, fp, *, batch="B-1", mode="vonage", verified=True, profile="f
                fingerprints={fid: fp})
 
 
-def write_rows(tmp_path, rows, *, tail="\n"):
+def write_rows(tmp_path, rows, *, tail="\n", otp=True):
+    """The rows as the server writes them; a verified authorisation is preceded by its consumed code."""
+    if otp:
+        rows = [x for r in rows for x in ([row("otp_consumed", run_id=r["run_id"], challenge_id=r["challenge_id"],
+                                                reason="verified")] if r.get("type") == "accusation_authorized"
+                                          and r.get("challenge_id") else []) + [r]]
     path = tmp_path / "approvals.jsonl"
     path.write_text("\n".join(json.dumps(r) for r in rows) + tail)
     return path
@@ -727,3 +754,109 @@ def test_a_forbidden_word_in_a_quote_drops_the_sentence_not_letters():
     facts[0] = facts[0].model_copy(update={"quote": "Confidential: Scoresby approved the record"})
     _, text = built(case, facts, clerk)
     assert "tial: sby" not in text and not accuse.FORBIDDEN.search(text)
+
+
+# ------------------------------------------------------------------ fix round 2: sending
+
+
+class Source:
+    """An approvals source whose content changes between reads (a revocation appended meanwhile)."""
+
+    def __init__(self, *versions):
+        self.versions, self.reads = list(versions), 0
+
+    def load(self):
+        self.reads += 1
+        return self.versions[min(self.reads - 1, len(self.versions) - 1)]
+
+
+def test_approvals_are_reread_immediately_before_each_send(tmp_path):
+    case, payload, fp = ready_payload()
+    good = [authorized("F-1", fp)]
+    revoked = good + [row("authorization_revoked", finding_id="F-1", fingerprint=fp, batch_id="B-1", reason="no")]
+    path = write_rows(tmp_path, good)
+    source = accuse.ApprovalSource(approvals_path=path, run_id=RUN)
+    assert source.load()  # what a caller saw before prepare()
+    write_rows(tmp_path, revoked)  # the auditor revokes while the CLI prepares
+    calls = []
+    with pytest.raises(accuse.AccuseRefused, match="no approval"):
+        accuse.send("final", payload, SETTINGS, case=case, approvals=source, allow_final=True, confirm=True,
+                    transport=transport(calls))
+    assert calls == []
+
+
+def test_a_damaged_file_at_send_time_refuses(tmp_path):
+    case, payload, fp = ready_payload()
+    path = write_rows(tmp_path, [authorized("F-1", fp)])
+    source = accuse.ApprovalSource(approvals_path=path, run_id=RUN)
+    path.write_text(path.read_text() + '{"v": 1')
+    with pytest.raises(accuse.AccuseRefused, match="damaged"):
+        accuse.send("final", payload, SETTINGS, case=case, approvals=source, allow_final=True, confirm=True,
+                    transport=transport([]))
+
+
+def test_a_preview_file_is_an_offline_approval_on_final(tmp_path):
+    case, payload, fp = ready_payload()
+    preview = tmp_path / "p.json"
+    preview.write_text(json.dumps([accuse.preview_record(case, payload)]))
+    approvals = accuse.load_approvals(approved_file=preview)
+    assert approvals[0].offline
+    calls = []
+    with pytest.raises(accuse.AccuseRefused, match="second factor"):
+        accuse.send("final", payload, SETTINGS, case=case, approvals=approvals, allow_final=True, confirm=True,
+                    transport=transport(calls))
+    accuse.send("final", payload, SETTINGS, case=case, approvals=approvals, allow_final=True, confirm=True,
+                accept_offline_approval=True, transport=transport(calls))
+    assert len(calls) == 1
+
+
+def test_a_changed_reasoning_is_never_sent_on_an_old_approval(tmp_path):
+    case, payload, fp = ready_payload()
+    old = {**payload, "reasoning": payload["reasoning"].replace("Lior S. Benwick", "Lior S. Benwick", 1) + " Also."}
+    preview = tmp_path / "p.json"
+    preview.write_text(json.dumps([accuse.preview_record(case, old)]))
+    approvals = accuse.load_approvals(approved_file=preview)
+    assert not hasattr(accuse, "with_approved_reasoning")
+    with pytest.raises(accuse.AccuseRefused, match="no approval"):
+        accuse.send("practice", payload, SETTINGS, case=case, approvals=approvals, transport=transport([]))
+
+
+def test_replace_runs_every_check_before_withdrawing(tmp_path):
+    case, payload, fp = ready_payload()
+    calls = []
+    accuse.send("final", payload, SETTINGS, case=case, approvals=approve(case, payload), allow_final=True,
+                confirm=True, transport=transport(calls))
+    changed = {**payload, "transaction_ids": [GHOST_PAY]}
+    fp2 = accuse.approval_fingerprint(case.hypothesis_id, case.person_id, changed)
+    offline = accuse.load_approvals(approvals_path=write_rows(
+        tmp_path, [authorized("F-2", fp2, mode="offline", verified=False)]), run_id=RUN)
+    with pytest.raises(accuse.AccuseRefused, match="second factor"):
+        accuse.replace("final", CULPRIT, changed, SETTINGS, case=case, approvals=offline, allow_final=True,
+                       confirm=True, transport=transport(calls))
+    assert [c.method for c in calls] == ["POST"]  # nothing withdrawn
+    assert [a["response"]["accusation_id"] for a in accuse.accusations("final")] == ["acc-1"]
+
+
+def test_vonage_needs_a_matching_verified_code_row(tmp_path):
+    case, payload, fp = ready_payload()
+    approvals = accuse.load_approvals(approvals_path=write_rows(tmp_path, [authorized("F-1", fp)], otp=False),
+                                      run_id=RUN)
+    assert approvals[0].offline  # verified on paper, but no consumed code for its challenge
+    with pytest.raises(accuse.AccuseRefused, match="second factor"):
+        send_final(case, payload, approvals, [])
+    no_challenge = authorized("F-1", fp)
+    no_challenge["challenge_id"] = None
+    approvals = accuse.load_approvals(approvals_path=write_rows(tmp_path, [no_challenge]), run_id=RUN)
+    assert approvals[0].offline
+
+
+@pytest.mark.parametrize("bad", ["empty profile", "objects as finding ids"])
+def test_contract_violations_in_authorisations_are_damage(tmp_path, bad):
+    case, payload, fp = ready_payload()
+    r = authorized("F-1", fp)
+    if bad == "empty profile":
+        r["profile"] = ""
+    else:
+        r["finding_ids"], r["fingerprints"] = [{"id": "F-1"}], {"F-1": fp}
+    with pytest.raises(accuse.ApprovalsDamaged):
+        accuse.load_approvals(approvals_path=write_rows(tmp_path, [r], otp=False), run_id=RUN)

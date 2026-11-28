@@ -448,3 +448,62 @@ def test_gap_requests_are_counted_from_the_log(mini):
     (state / "steps.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     inv = investigation(db, FakePbc())
     assert inv.parked == {"p-1|H-1|personnel_file|p-2": 2}
+
+
+# ------------------------------------------------------------------ fix round 2: the CLI sending path
+
+
+def test_send_never_writes_an_approval_file(offline_cli):
+    for argv in (["accuse", "practice", "--send", "--approved", "p.json", "--out", "p.json"],
+                 ["accuse", "final", "--replace", "p-1", "--approved", "p.json", "--out", "p.json", "--allow-final",
+                  "--confirm"],
+                 ["accuse", "practice", "--preview", "--reword", "--out", "p.json"]):
+        with pytest.raises(SystemExit) as stop:
+            cli.main(argv)
+        assert stop.value.code == 2, argv
+
+
+def test_mark_not_sent_is_explicit(offline_cli, capsys):
+    from auditclue import accuse
+
+    state = offline_cli / "final" / "state"
+    state.mkdir(parents=True)
+    (state / "accusations.jsonl").write_text(json.dumps({"at": "t", "attempt_id": "a-1", "outcome": "unknown",
+                                                         "person_id": "p-1", "payload": {"name": "X Y"}}) + "\n")
+    cli.main(["accuse", "final", "--mark-not-sent", "p-1"])
+    assert "1" in capsys.readouterr().out and not accuse.unresolved_unknowns("final")
+
+
+def preview_and_inv(db, tmp_path):
+    pbc = FakePbc()
+    inv = investigation(db, pbc)
+    inv.run()
+    preview = tmp_path / "preview.json"
+    cli.accuse_ready(inv, out=preview)
+    return inv, preview
+
+
+def final_handler(sent):
+    def handler(request):
+        sent.append(request)
+        if request.method == "GET":
+            return httpx.Response(200, json={"accusations": []})
+        return httpx.Response(200, json={"recorded": True, "correct": None, "message": "ok", "accusation_id": "a-1"})
+    return httpx.MockTransport(handler)
+
+
+def test_final_preview_file_needs_the_offline_flag_and_a_typed_employee_id(mini, tmp_path, monkeypatch):
+    from auditclue import accuse
+
+    db, root = mini
+    inv, preview = preview_and_inv(db, tmp_path)
+    inv.dataset = "final"  # the same payloads, as if on final
+    source = accuse.ApprovalSource(approved_file=preview)
+    sent, asked = [], []
+    common = dict(send=True, allow_final=True, confirm=True, approvals=source, transport=final_handler(sent))
+    assert cli.accuse_ready(inv, **common) == []  # offline without the flag: refused
+    assert cli.accuse_ready(inv, accept_offline_approval=True, ask=lambda prompt: asked.append(prompt) or "999",
+                            **common) == []  # wrong employee id typed
+    assert not [r for r in sent if r.method == "POST"] and asked
+    responses = cli.accuse_ready(inv, accept_offline_approval=True, ask=lambda prompt: "1005", **common)
+    assert len(responses) == 1 and len([r for r in sent if r.method == "POST"]) == 1

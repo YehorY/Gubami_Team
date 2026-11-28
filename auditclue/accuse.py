@@ -691,8 +691,11 @@ def read_server_approvals(path: Path) -> list[dict]:
             raise ApprovalsDamaged(f"{path} line {number}: keys do not match the {row['type']} record")
         if row["type"] == "accusation_authorized":
             ids, fps = row["finding_ids"], row["fingerprints"]
-            if not isinstance(ids, list) or not ids or len(set(ids)) != len(ids) or not isinstance(fps, dict) \
-                    or set(fps) != set(ids) or not isinstance(row["twofa_verified"], bool):
+            if not isinstance(ids, list) or not ids or not all(isinstance(i, str) and i for i in ids) \
+                    or len(set(ids)) != len(ids) or not isinstance(fps, dict) or set(fps) != set(ids) \
+                    or not all(isinstance(v, str) for v in fps.values()) \
+                    or not isinstance(row["twofa_verified"], bool) or row["profile"] not in ("practice", "final") \
+                    or row["challenge_id"] is not None and not isinstance(row["challenge_id"], str):
                 raise ApprovalsDamaged(f"{path} line {number}: malformed accusation_authorized record")
         rows.append(row)
     return rows
@@ -713,6 +716,8 @@ def load_approvals(*, approvals_path: Path | None = None, approved_file: Path | 
         rows = read_server_approvals(Path(approvals_path)) if Path(approvals_path).exists() else []
         last_auth: dict[str, tuple[int, dict]] = {}
         last_revoked: dict[str, int] = {}
+        verified_codes = {r["challenge_id"] for r in rows if r["type"] == "otp_consumed" and r["reason"] == "verified"
+                          and r["run_id"] == run_id}
         for index, row in enumerate(rows):
             if row["run_id"] != run_id:
                 continue
@@ -724,12 +729,14 @@ def load_approvals(*, approvals_path: Path | None = None, approved_file: Path | 
         for fid, (index, row) in last_auth.items():
             if index <= last_revoked.get(fid, -1):
                 continue
-            verified = row["twofa_mode"] == "vonage" and row["twofa_verified"] is True
+            verified = (row["twofa_mode"] == "vonage" and row["twofa_verified"] is True
+                        and isinstance(row["challenge_id"], str) and row["challenge_id"] in verified_codes)
             out.append(Approval(fingerprint=str(row["fingerprints"][fid]), source="server", offline=not verified,
                                 finding_id=fid, profile=row["profile"]))
     if approved_file is not None:
         for item in json.loads(Path(approved_file).read_text(encoding="utf-8")):
-            out.append(Approval(fingerprint=item["fingerprint"], source="cli", offline=False,
+            # a preview file the tool wrote is not a second factor: on final it counts as an offline approval
+            out.append(Approval(fingerprint=item["fingerprint"], source="cli", offline=True,
                                 payload=item.get("payload"), person_id=item.get("person_id", "")))
     return out
 
@@ -744,22 +751,38 @@ def preview_record(case: CaseFile, payload: dict, also: Iterable[CaseFile] = ())
 def approved_for(payload: dict, case: CaseFile, also: Iterable[CaseFile], approvals: list[Approval]) -> Approval | None:
     """The approval whose fingerprint equals this exact payload for this person (any of their hypotheses)."""
     wanted = {approval_fingerprint(h, case.person_id, payload) for h in _hypothesis_ids(case, also)}
-    return next((a for a in approvals if a.fingerprint in wanted), None)
+    matching = [a for a in approvals if a.fingerprint in wanted]
+    return min(matching, key=lambda a: a.offline) if matching else None
 
 
-def with_approved_reasoning(payload: dict, approvals: list[Approval], people: PeopleGraph) -> dict:
-    """A rebuilt payload with the reasoning the auditor approved, when that reasoning was an acceptable rewording
-    fixed at preview time (same IDs and names as the rebuilt template). Nothing is reworded at send time."""
-    for a in approvals:
-        old = a.payload or {}
-        same = all(old.get(k) == payload.get(k) for k in ("name", "employee_id", "transaction_ids", "document_ids"))
-        if same and old.get("reasoning") and old["reasoning"] != payload["reasoning"]:
-            text = old["reasoning"]
-            reworded = Reworded(text=text, document_ids=[i for i in ID_TOKEN.findall(text) if i.startswith("doc-")],
-                                entry_ids=[i for i in ID_TOKEN.findall(text) if not i.startswith("doc-")])
-            if _acceptable(payload["reasoning"], reworded, people):
-                return {**payload, "reasoning": text}
-    return payload
+class ApprovalSource:
+    """Where approvals come from, re-read from disk immediately before each send (under a shared lock on the
+    server's approvals file, held until the POST is done), so a revocation appended at any moment before the POST
+    stops it. A damaged file at that moment refuses the send."""
+
+    def __init__(self, *, approvals_path: Path | None = None, approved_file: Path | None = None,
+                 run_id: str | None = None):
+        self.approvals_path, self.approved_file, self.run_id = approvals_path, approved_file, run_id
+
+    def load(self) -> list[Approval]:
+        return load_approvals(approvals_path=self.approvals_path, approved_file=self.approved_file, run_id=self.run_id)
+
+    def locked(self):
+        import contextlib
+        import fcntl
+
+        @contextlib.contextmanager
+        def hold():
+            if self.approvals_path is None or not Path(self.approvals_path).exists():
+                yield
+                return
+            with open(self.approvals_path, "rb") as handle:
+                fcntl.flock(handle.fileno(), fcntl.LOCK_SH)
+                try:
+                    yield
+                finally:
+                    fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+        return hold()
 
 
 # ---------------------------------------------------------------- sending
@@ -790,8 +813,9 @@ def validate_payload(payload: dict, case: CaseFile) -> None:
 
 def check_send(dataset: str, payload: dict, case: CaseFile, *, also: Iterable[CaseFile] = (),
                approvals: list[Approval] = (), allow_final: bool = False, confirm: bool = False,
-               accept_offline_approval: bool = False) -> Approval:
-    """The approval this send rests on, or AccuseRefused when the rules forbid sending this payload now."""
+               accept_offline_approval: bool = False, ignore_standing: bool = False) -> Approval:
+    """The approval this send rests on, or AccuseRefused when the rules forbid sending this payload now.
+    `ignore_standing` skips only the one-standing-accusation rule (for `replace`, which withdraws it)."""
     also = list(also)
     for c in [case, *also]:
         if c.status != "ready":
@@ -812,7 +836,7 @@ def check_send(dataset: str, payload: dict, case: CaseFile, *, also: Iterable[Ca
         if _same_person(record, case, payload):
             raise AccuseRefused(f"{payload.get('name')}: an earlier attempt has an unknown outcome "
                                 f"({record.get('attempt_id')}); it must be reconciled with GET /accuse first")
-    for record in accusations(dataset):
+    for record in [] if ignore_standing else accusations(dataset):
         if _same_person(record, case, payload):
             raise AccuseRefused(f"{payload.get('name')} already has a standing accusation "
                                 f"({record['response'].get('accusation_id')}); replacing it is an explicit, separate "
@@ -822,13 +846,12 @@ def check_send(dataset: str, payload: dict, case: CaseFile, *, also: Iterable[Ca
 
 def reconcile(dataset: str, settings: Settings, *, transport: httpx.BaseTransport | None = None,
               allow_final: bool = False) -> list[dict]:
-    """Settle attempts with an unknown outcome against GET /api/<dataset>/accuse (free): an attempt that the API
-    lists (same person, same entries) stands and counts as an accusation; one it does not list did not happen.
-    If the listing fails, nothing is settled and those persons stay blocked."""
+    """Settle attempts with an unknown outcome against GET /api/<dataset>/accuse (free). When the API lists an
+    accusation for that person (same employee number or name, whatever its entries) the attempt is settled as
+    standing. A listing without the person is NOT proof it did not happen (the server may still be writing): the
+    attempt stays blocked until it is listed or the operator calls `mark_not_sent` after checking."""
     open_ = unresolved_unknowns(dataset)
-    if not open_:
-        return []
-    if dataset == "final" and not allow_final:
+    if not open_ or (dataset == "final" and not allow_final):
         return []
     try:
         with _client(settings, transport) as client:
@@ -842,36 +865,70 @@ def reconcile(dataset: str, settings: Settings, *, transport: httpx.BaseTranspor
     for record in open_:
         payload = record.get("payload") or {}
         match = next((a for a in listed if isinstance(a, dict)
-                      and (a.get("employee_id") == payload.get("employee_id") or a.get("name") == payload.get("name"))
-                      and set(a.get("transaction_ids") or []) == set(payload.get("transaction_ids") or [])), None)
-        row = {"at": _now(), "reconciled": record.get("attempt_id"), "standing": match is not None,
-               "person_id": record.get("person_id"), "hypothesis_ids": record.get("hypothesis_ids"), "payload": payload}
-        if match is not None:
-            row["response"] = {"accusation_id": match.get("accusation_id"), "recorded": True,
-                               "correct": match.get("correct"), "message": "listed by GET /accuse after an unknown outcome"}
+                      and ((payload.get("employee_id") and a.get("employee_id") == payload.get("employee_id"))
+                           or a.get("name") == payload.get("name"))), None)
+        if match is None:
+            continue
+        row = {"at": _now(), "reconciled": record.get("attempt_id"), "standing": True,
+               "person_id": record.get("person_id"), "hypothesis_ids": record.get("hypothesis_ids"),
+               "payload": {**payload, "transaction_ids": list(match.get("transaction_ids") or [])},
+               "response": {"accusation_id": match.get("accusation_id"), "recorded": True,
+                            "correct": match.get("correct"), "message": "listed by GET /accuse after an unknown outcome"}}
         _append(dataset, row)
         settled.append(row)
     return settled
 
 
+def mark_not_sent(dataset: str, person: str) -> int:
+    """The operator checked (GET /accuse, by hand) that an unknown attempt for `person` (person ID, employee number
+    or name) was not recorded: settle it as not standing. Returns how many attempts were settled."""
+    count = 0
+    for record in unresolved_unknowns(dataset):
+        payload = record.get("payload") or {}
+        if person in (record.get("person_id"), payload.get("employee_id"), payload.get("name")):
+            _append(dataset, {"at": _now(), "reconciled": record.get("attempt_id"), "standing": False,
+                              "person_id": record.get("person_id"), "by": "operator (mark_not_sent)"})
+            count += 1
+    return count
+
+
 def send(dataset: str, payload: dict, settings: Settings, *, case: CaseFile, also: Iterable[CaseFile] = (),
-         approvals: list[Approval] = (), allow_final: bool = False, confirm: bool = False,
+         approvals: "list[Approval] | ApprovalSource" = (), allow_final: bool = False, confirm: bool = False,
          accept_offline_approval: bool = False, transport: httpx.BaseTransport | None = None) -> dict:
     """POST one approved accusation after `reconcile` and `check_send`; every attempt goes to accusations.jsonl.
-    A timeout or a 5xx/429 is recorded as an unknown outcome, which blocks this person until reconciled."""
+    With an `ApprovalSource` the approvals are re-read from disk under the file lock immediately before the
+    POST. A timeout or a 5xx/429 is recorded as an unknown outcome, which blocks this person until reconciled."""
     also = list(also)
     meta = {"person_id": case.person_id, "hypothesis_ids": _hypothesis_ids(case, also),
             "statuses": [c.status for c in [case, *also]], "dataset": dataset}
     if dataset != "final" or (allow_final and confirm):
         reconcile(dataset, settings, transport=transport, allow_final=allow_final)
-    try:
-        approval = check_send(dataset, payload, case, also=also, approvals=approvals, allow_final=allow_final,
-                              confirm=confirm, accept_offline_approval=accept_offline_approval)
-    except AccuseRefused as exc:
-        _append(dataset, {"at": _now(), **meta, "refused": str(exc), "payload": payload})
-        raise
-    record = {"at": _now(), "attempt_id": str(uuid.uuid4()), **meta, "payload": payload,
-              "approval": {"fingerprint": approval.fingerprint, "source": approval.source, "offline": approval.offline}}
+    source = approvals if isinstance(approvals, ApprovalSource) else None
+    lock = source.locked() if source is not None else _nolock()
+    with lock:
+        try:
+            try:
+                current = source.load() if source is not None else list(approvals)
+            except ApprovalsDamaged as exc:
+                raise AccuseRefused(f"the approvals file is damaged at send time: {exc}") from None
+            approval = check_send(dataset, payload, case, also=also, approvals=current, allow_final=allow_final,
+                                  confirm=confirm, accept_offline_approval=accept_offline_approval)
+        except AccuseRefused as exc:
+            _append(dataset, {"at": _now(), **meta, "refused": str(exc), "payload": payload})
+            raise
+        return _post(dataset, payload, settings, record={
+            "at": _now(), "attempt_id": str(uuid.uuid4()), **meta, "payload": payload,
+            "approval": {"fingerprint": approval.fingerprint, "source": approval.source, "offline": approval.offline,
+                         "finding_id": approval.finding_id}}, transport=transport)
+
+
+def _nolock():
+    import contextlib
+
+    return contextlib.nullcontext()
+
+
+def _post(dataset: str, payload: dict, settings: Settings, *, record: dict, transport) -> dict:
     try:
         with _client(settings, transport) as client:
             response = client.post(f"/api/{dataset}/accuse", json=payload)
@@ -923,22 +980,23 @@ def withdraw(dataset: str, accusation_id: str, settings: Settings, *, allow_fina
 
 
 def replace(dataset: str, person_id: str, payload: dict, settings: Settings, *, case: CaseFile,
-            also: Iterable[CaseFile] = (), approvals: list[Approval] = (), allow_final: bool = False,
-            confirm: bool = False, accept_offline_approval: bool = False,
+            also: Iterable[CaseFile] = (), approvals: "list[Approval] | ApprovalSource" = (),
+            allow_final: bool = False, confirm: bool = False, accept_offline_approval: bool = False,
             transport: httpx.BaseTransport | None = None) -> dict:
-    """Explicitly replace a person's standing final accusation: withdraw it, then send the approved payload.
-    Never called by any automatic path."""
+    """Explicitly replace a person's standing final accusation: every send check runs first (all but the
+    standing-accusation rule); only if the new accusation would be sent is the old one withdrawn. Never called by
+    any automatic path."""
     if dataset != "final" or not (allow_final and confirm):
         raise AccuseRefused("replacing an accusation is final only and needs allow_final and confirm")
     if case.person_id != person_id:
         raise AccuseRefused("the case is about another person")
+    also = list(also)
     standing = [r for r in accusations(dataset) if _same_person(r, case, payload)]
     if not standing:
         raise AccuseRefused(f"{person_id} has no standing accusation to replace")
-    # check everything except the standing accusation before withdrawing anything
-    validate_payload(payload, case)
-    if approved_for(payload, case, list(also), list(approvals)) is None:
-        raise AccuseRefused("no approval matches this exact payload")
+    current = approvals.load() if isinstance(approvals, ApprovalSource) else list(approvals)
+    check_send(dataset, payload, case, also=also, approvals=current, allow_final=allow_final, confirm=confirm,
+               accept_offline_approval=accept_offline_approval, ignore_standing=True)
     for record in standing:
         withdraw(dataset, record["response"]["accusation_id"], settings, allow_final=allow_final, confirm=confirm,
                  transport=transport)
