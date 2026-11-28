@@ -27,10 +27,12 @@ ACC = {
     "baddebt": "X400 Debts written off",
     "interest": "X500 Interest charges",
     "loan": "L200 Bank facility",
+    "accr": "L300 Accrued costs",
 }
 CHART_TYPES = {"cash": "Asset", "ar": "Asset", "stock": "Asset", "equip": "Asset", "ap": "Liability",
                "equity": "Equity", "rev": "Revenue", "cogs": "Expense", "upkeep": "Expense", "loss": "Expense",
-               "baddebt": "Expense", "interest": "Expense", "loan": "Liability"}
+               "baddebt": "Expense", "interest": "Expense", "loan": "Liability",
+               "accr": "Liability"}
 
 STAFF = [
     ("p-201", "9101", "Ira B. Quell", "Account executive", "Sales"),

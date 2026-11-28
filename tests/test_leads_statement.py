@@ -11,7 +11,7 @@ import minicase
 import statement_case as sc
 from auditclue.leads import FINDERS
 from auditclue.leads import books
-from auditclue.leads import costs_as_assets, period_shift, self_funded_customer, writeoffs
+from auditclue.leads import costs_as_assets, manual_topside, period_shift, self_funded_customer, writeoffs
 from auditclue.people import PeopleGraph
 
 
@@ -392,4 +392,52 @@ def test_no_link_no_lead_and_a_note(tmp_path_factory):
 def test_clean_book_has_no_funded_customer(tmp_path_factory):
     book, _ = funded_book(planted=False)
     leads, _ = run_finder(tmp_path_factory, self_funded_customer, sc.setup_sql() + book.sql() + BANK)
+    assert [lead for lead in leads if lead.strength > 0.3] == []
+
+
+# ---------------------------------------------------------------- manual_topside
+
+
+def topside_book(d0=date(2025, 1, 1), *, planted=True):
+    """Sub-ledger sales and purchases; a monthly accrual and its reversal by one accountant (routine,
+    the same every month); optionally a cost accrual released at three quarter-ends by a colleague who
+    never posts such journals otherwise."""
+    book = sc.Book(d0)
+    book.opening()
+    book.background_sales(["Ulvane Drilling Ltd", "Varrow Mining Inc"], ["9101", "9102"], per_week=1)
+    book.background_costs()
+    for k in range(12):
+        m = d0.month - 1 + k + 1
+        end = date(d0.year + m // 12, m % 12 + 1, 1) - timedelta(days=1)
+        a = book.multi(end, "General", f"JV-A{k}", f"Accrual - upkeep {end:%Y-%m}",
+                       [("upkeep", 4000.0 + 10 * k, 0), ("accr", 0, 4000.0 + 10 * k)], preparer="p-210",
+                       approver="p-220")
+        book.multi(end + timedelta(days=1), "General", f"JV-R{k}", f"Reversal of {a} accrual - upkeep",
+                   [("accr", 4000.0 + 10 * k, 0), ("upkeep", 0, 4000.0 + 10 * k)], preparer="p-210",
+                   approver="p-220")
+        # a routine month-end release the accountant posts every month
+        book.multi(end, "General", f"JV-S{k}", "Release of unused accrual",
+                   [("accr", 300.0 + k, 0), ("upkeep", 0, 300.0 + k)], preparer="p-210", approver="p-220")
+    ids = []
+    if planted:
+        for end in quarter_ends(d0)[:3]:
+            ids.append(book.multi(end - timedelta(days=1), "General", "JV-X", "Adjustment per review",
+                                  [("accr", 26000.0 + end.month, 0), ("upkeep", 0, 26000.0 + end.month)],
+                                  preparer="p-211", approver="p-220"))
+    return book, ids
+
+
+def test_manual_profit_raising_journals_by_an_unusual_preparer_are_found(tmp_path_factory):
+    book, ids = topside_book()
+    leads, notes = run_finder(tmp_path_factory, manual_topside, sc.setup_sql() + book.sql())
+    found = [lead for lead in leads if set(ids) <= set(lead.entry_ids)]
+    assert len(found) == 1 and found[0].strength > 0.5
+    assert found[0].candidate_person_ids == []        # the preparer field alone is no candidate
+    assert "p-211" in found[0].summary and "preparer: p-211" in found[0].tags
+    assert [lead for lead in leads if lead is not found[0] and lead.strength > 0.3] == []
+
+
+def test_routine_accruals_and_releases_are_not_topside(tmp_path_factory):
+    book, _ = topside_book(planted=False)
+    leads, _ = run_finder(tmp_path_factory, manual_topside, sc.setup_sql() + book.sql())
     assert [lead for lead in leads if lead.strength > 0.3] == []

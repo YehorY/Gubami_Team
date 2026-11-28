@@ -539,3 +539,11 @@ def link_leads(leads, motives: list[Motive], db) -> tuple[list[MotiveLink], list
             why = ("; ".join(reasons[:3]) if reasons else "no documented target covers the period of its entries")
             lead.summary = f"{lead.summary} No computed link to a target: {why}."
     return links, notes
+
+
+def case_motives(db, case: Path) -> tuple[list[Motive], list[str]]:
+    """Motives of a case directory (records/ and the documents already held), periods read on the
+    ledger's own fiscal calendar."""
+    from auditclue.leads import books
+    fy = books.fiscal_calendar(db).fy_start_month
+    return load_motives(Path(case) / "records", Path(case) / "documents", fy_start_month=fy)
