@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import type { Backend } from "@/data/backend";
 import type { Snapshot } from "@/domain/contract";
@@ -92,6 +93,12 @@ export function Header({ snapshot, backend }: { snapshot: Snapshot; backend: Bac
             </span>
           </div>
         </div>
+        <Link
+          href="/guide"
+          className="flex-none rounded-[5px] border border-line2 bg-surface px-2.5 py-1.5 text-[12.5px] text-ink2"
+        >
+          Guide
+        </Link>
         <button
           type="button"
           onClick={() => setHealthOpen(!healthOpen)}
