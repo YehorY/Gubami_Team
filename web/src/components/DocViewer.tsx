@@ -361,11 +361,23 @@ function CsvTable({ text, reference }: { text: string; reference: Ref | null }) 
 
 /**
  * Marks the cited text in the page (the contract's passage rule: whitespace-insensitive, across
- * tags, trailing `…` dropped). Scripts are dropped; the frame cannot run them anyway.
+ * tags, trailing `…` dropped). Scripts, frames, forms, links and meta refreshes are dropped and a
+ * CSP allows no network fetch; the frame cannot run scripts anyway.
  */
 function markHtml(html: string, quote: string | null | undefined): { html: string; found: boolean } {
   const parsed = new DOMParser().parseFromString(html, "text/html");
-  parsed.querySelectorAll("script").forEach((node) => node.remove());
+  // The page comes from the company's files: it must not run, load anything from the network
+  // (tracking pixels, local-network probes), refresh itself away or submit a form.
+  parsed
+    .querySelectorAll("script, iframe, frame, object, embed, applet, form, base, link, meta[http-equiv]")
+    .forEach((node) => node.remove());
+  parsed.querySelectorAll("*").forEach((el) => {
+    for (const attr of [...el.attributes]) if (/^on/i.test(attr.name)) el.removeAttribute(attr.name);
+  });
+  const csp = parsed.createElement("meta");
+  csp.setAttribute("http-equiv", "Content-Security-Policy");
+  csp.setAttribute("content", "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:");
+  parsed.head.prepend(csp);
   const nodes: Text[] = [];
   const walker = parsed.createTreeWalker(parsed.body, NodeFilter.SHOW_TEXT, {
     acceptNode: (n) =>
