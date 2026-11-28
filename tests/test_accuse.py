@@ -254,7 +254,7 @@ def test_llm_rewording_that_adds_a_name_is_rejected():
 
 def test_llm_rewording_that_keeps_every_id_is_used():
     template = built()[1]
-    llm = FakeLlm(lambda t: t.replace("The documents show", "In the documents one sees"))
+    llm = FakeLlm(lambda t: t.replace("What the records show:", "In the documents one sees:"))
     reworded = built(llm=llm)[1]
     assert reworded != template and "In the documents one sees" in reworded
 
@@ -718,8 +718,8 @@ def two_leg_case():
 def test_reasoning_order_did_then_documents_then_not_an_error_then_not_to_blame():
     case, facts, clerk = two_leg_case()
     _, text = built(case, facts, clerk)
-    did, shows = text.index("What the records show Lior S. Benwick did"), text.index("The documents show")
-    knew, blame = text.index("This is not an error"), text.index("Odo T. Marrick only keyed")
+    did, shows = text.index("Lior S. Benwick created the staff records"), text.index("own payslip")
+    knew, blame = text.index("Why this is not an error:"), text.index("Odo T. Marrick (p-90002) keyed")
     assert did < shows < knew < blame
     assert "Further documents" not in text
 
@@ -727,7 +727,7 @@ def test_reasoning_order_did_then_documents_then_not_an_error_then_not_to_blame(
 def test_every_leg_of_the_scheme_is_shown():
     case, facts, clerk = two_leg_case()
     _, text = built(case, facts, clerk)
-    assert "ACCT-555" in text and "ACCT-556" in text and "doc-ch2" in text
+    assert "ACCT-555" in text and "p-90005" in text and "doc-ch2" in text  # both records the person created
 
 
 def test_names_not_internal_ids():
@@ -744,9 +744,10 @@ def test_compact_mode_keeps_the_act_and_every_leg():
     case, facts, clerk = two_leg_case()
     by_id = {f.fact_id: f for f in facts}
     entries = accuse.select_entries(case, by_id, people())
-    text = accuse._template(case, people(), by_id, entries, [], [clerk], [], None, compact=2)
-    assert "What the records show Lior S. Benwick did" in text and "ACCT-555" in text and "ACCT-556" in text
-    assert text.count("only keyed") <= 1  # shortened, not dropped
+    text = accuse._template(case, people(), by_id, entries, [], [clerk], [], None, compact=4)
+    assert "Lior S. Benwick created the staff records" in text and "ACCT-555" in text and "p-90005" in text
+    assert "own payslip" in text  # the tie between the person and the money stays
+    assert "Odo T. Marrick (p-90002) keyed the entries as their job" in text  # shortened, not dropped
 
 
 def test_a_forbidden_word_in_a_quote_drops_the_sentence_not_letters():
@@ -917,7 +918,8 @@ def test_each_cited_entry_is_explained_in_a_clause():
     case, facts, clerk, _ = judged_case()
     payload, text = built(case, facts, clerk)
     for entry in payload["transaction_ids"]:
-        assert re.search(re.escape(entry) + r"[^.;]{0,20}(is|pays|paid|records)", text), entry
+        assert re.search(r"^- " + re.escape(entry) + r": (the payment|a payment|[\d.]+ paid|the booking)", text,
+                         re.MULTILINE), entry
 
 
 def test_no_sentence_repeats_a_leg_in_check_wording():
@@ -931,8 +933,8 @@ def test_no_sentence_repeats_a_leg_in_check_wording():
 def test_references_are_unambiguous():
     case, facts, clerk, _ = judged_case()
     _, text = built(case, facts, clerk)
-    assert "a household contact of Lior S. Benwick" in text
-    assert "their household contact" not in text
+    assert "household contact" not in text and "their household" not in text.split("Why this is not an error:")[0]
+    assert "Kenji Q. Shade (p-90004)" in text and "p-90004's" not in text
 
 
 def test_one_sentence_on_extent_from_the_ledger():
@@ -976,3 +978,280 @@ def test_a_promotion_never_unlocks_a_held_or_merged_case():
         accuse.send("practice", payload, SETTINGS, case=case, approvals=approve(case, payload), promotions=promotions,
                     transport=transport(calls))
     assert calls == []
+
+
+# ------------------------------------------------------------------ task 22: the organiser's style
+
+
+SUPPLIER = "supplier-90010"
+ROUTED_PAY, ROUTED_PAY2 = "AP-0101", "AP-0102"
+ROUTED_WORDS = "The supplier has moved bank. The new details are on the record; please pay the next invoices there."
+INTERNAL = re.compile(r"\broute|component|\bgate\b|mismatch|hypothes|severity|strong candidate|self.dealing|"
+                      r"own.benefit|told.or.asserted|arranged.routing|routed.account|cross", re.IGNORECASE)
+
+
+def routed_case():
+    """Lior S. Benwick put his partner's account on a supplier record and told the clerk to pay into it."""
+    from auditclue.gate_counters import CounterFact
+    from auditclue.roles import Role
+
+    change = fact("doc-chg", "entry_change_history", "changed_by", [ROUTED_PAY], CULPRIT, counterparty=SUPPLIER,
+                  value="bank_notice", date="2025-02-04T09:55", label="Changed by",
+                  quote="2025-02-04 09:55 | Lior S. Benwick (p-90001) | supplier-90010 | vendors | bank_notice | - | ACCT-777")
+    change.details = {"Changed at": "2025-02-04T09:55", "Changed by": "Lior S. Benwick (p-90001)", "Record": SUPPLIER,
+                      "Record type": "vendors", "Field": "bank_notice", "Old value": "-", "New value": "ACCT-777"}
+    pay = fact("doc-pi", "payment_instruction", "payee_account", [ROUTED_PAY], counterparty="PAYREF-0101",
+               value="ACCT-777", label="Beneficiary account", quote="Beneficiary account: ACCT-777")
+    party = fact("doc-pi", "payment_instruction", "party", [ROUTED_PAY], counterparty="PAYREF-0101", value=SUPPLIER,
+                 label="Supplier", quote="Supplier: Brackwell Tools Ltd (supplier-90010)")
+    holder = fact("doc-ah", "account_holder", "account_holder", [ROUTED_PAY], counterparty="ACCT-777",
+                  label="Account holder", quote="Account holder: Mei R. Oaks")
+    holder_at = fact("doc-ah", "account_holder", "address", [ROUTED_PAY], counterparty="ACCT-777",
+                     value="12 Quarry Lane; Eastmere", label="Holder address",
+                     quote="Holder address: 12 Quarry Lane; Eastmere")
+    house = fact("doc-pf", "personnel_file", "household_contact", [], counterparty=CULPRIT, value="partner",
+                 label="Contact", quote="Mei R. Oaks | partner | 12 Quarry Lane; Eastmere")
+    house.details = {"Contact": "Mei R. Oaks", "Relationship": "partner", "Address": "12 Quarry Lane; Eastmere"}
+    home = fact("doc-pf", "personnel_file", "address", [], CULPRIT, counterparty=CULPRIT,
+                value="12 Quarry Lane; Eastmere", label="Home address", quote="Home address: 12 Quarry Lane; Eastmere")
+    msg = fact("doc-msg", "entry_correspondence", "sent_message", [ROUTED_PAY], CULPRIT, quote=ROUTED_WORDS,
+               counterparty="Odo T. Marrick (p-90002)", value="Bank details", date="2025-02-09", label="From")
+    statement = fact("doc-bs", "bank_statement", "bank_account", [ROUTED_PAY2], counterparty="ACCT-100",
+                     value="ACCT-777", label="Account",
+                     quote="2025-03-01 | AP-0102 | Supplier payment | 1200.00 | - | - | Brackwell Tools Ltd | ACCT-777")
+    statement.details = {"Date": "2025-03-01", "Journal entry": ROUTED_PAY2, "Description": "Supplier payment",
+                         "Paid out": "1200.00", "Paid in": "", "Balance": "", "Counterparty": "Brackwell Tools Ltd",
+                         "Account": "ACCT-777"}
+    facts = [change, pay, party, holder, holder_at, house, home, msg, statement]
+    ids = lambda *fs: [f.fact_id for f in fs]  # noqa: E731
+    hyp = Hypothesis(hypothesis_id="H-routed", subject_id=SUPPLIER, subject_kind="supplier", subject_name="Brackwell Tools Ltd",
+                     scheme="duplicate_payments", lead_ids=["dup-1"], entry_ids=[ROUTED_PAY, ROUTED_PAY2],
+                     leads=[LeadRef(lead_id="dup-1", pattern="duplicate_payment", strength=0.9,
+                                    entry_ids=[ROUTED_PAY, ROUTED_PAY2])], candidate_person_ids=[CULPRIT, CLERK])
+    comps = [
+        comp("contradiction", "payments owed to supplier-90010 went to account acct-777, held by Mei R. Oaks, their "
+                              "household contact", ids(pay, party, holder, holder_at, house, statement),
+             ["doc-pi", "doc-ah", "doc-pf", "doc-bs"], [ROUTED_PAY, ROUTED_PAY2], route="routed_account"),
+        comp("own_benefit", "Lior S. Benwick changed the record's bank account (entry_change_history doc-chg)",
+             ids(change, home), ["doc-chg", "doc-pf"], [ROUTED_PAY], route="arranged_routing"),
+        comp("knowledge", "Lior S. Benwick personally routed supplier-90010's money; that cannot be done unknowingly",
+             ids(change), ["doc-chg"], [ROUTED_PAY], route="self_dealing"),
+        comp("knowledge", "the cross-check shows Lior S. Benwick was told or asserted something the documents "
+                          "contradict", ids(msg), ["doc-msg"], [ROUTED_PAY], route="told_or_asserted"),
+    ]
+    case = CaseFile(person_id=CULPRIT, hypothesis_id="H-routed", lead_id="dup-1", hypothesis=hyp, status="ready",
+                    components=comps, component_facts=list(facts), person_name="Lior S. Benwick",
+                    title="HR business partner", received=sorted({f.document_id for f in facts}))
+    case.scheme_entry_ids = [ROUTED_PAY, ROUTED_PAY2]
+    case.scheme_entry_reasons = {ROUTED_PAY: "payment_instruction doc-pi pays acct-777 for supplier-90010"}
+    clerk = CaseFile(person_id=CLERK, hypothesis_id="H-routed", lead_id="dup-1", hypothesis=hyp, status="open",
+                     person_name="Odo T. Marrick", roles=[Role(role="preparer", strength="weak", entry_ids=[ROUTED_PAY])],
+                     not_to_blame="keyed 2 entries as Payroll administrator; no document shows an interest")
+    boss = CaseFile(person_id=APPROVER, hypothesis_id="H-routed", lead_id="dup-1", hypothesis=hyp, status="open",
+                    person_name="Basil K. Thorne", roles=[Role(role="approver", strength="weak", entry_ids=[ROUTED_PAY])])
+    declared = CaseFile(person_id=GHOST, hypothesis_id="H-routed", lead_id="dup-1", hypothesis=hyp, status="cleared",
+                        person_name="Kenji Q. Shade", roles=[Role(role="declared_interest", strength="weak")],
+                        counter=[CounterFact(counter_id="c-1", kind="declared_interest", clears=True, source="registry",
+                                             level=3, question="p-90004 declared an interest in Brackwell Tools Ltd",
+                                             ref={"type": "row", "file": "disclosures/all.csv", "row": 4,
+                                                  "filed_on": "2024-06-08"},
+                                             because="declared an interest in Brackwell Tools Ltd on the disclosures "
+                                                     "register (filed 2024-06-08), as the rules require; a declared "
+                                                     "interest is the innocent look-alike")])
+    return case, facts, [clerk, boss, declared]
+
+
+def routed_reasoning(**kw):
+    case, facts, around = routed_case()
+    return accuse.write_reasoning(case, people(), facts=facts, around=around, **kw)
+
+
+def numbered(text):
+    block = text.split("What the records show:", 1)[1].split("Why this is not an error:", 1)[0]
+    return [line.strip() for line in block.strip().splitlines() if line.strip()]
+
+
+def outside_quotes(text):
+    return re.sub(r'"[^"]*"', '""', text)
+
+
+def test_t22_sections_are_present_and_in_order():
+    text = routed_reasoning()
+    heads = ["What the records show:", "Why this is not an error:", "Entries:", "Not to blame:"]
+    where = [text.index(h) for h in heads]
+    assert where == sorted(where), where
+    opening = text[:where[0]].strip()
+    assert opening.startswith("Lior S. Benwick (p-90001), HR business partner, ")
+    assert len(accuse._sentences(opening)) == 1 and opening.endswith(".")  # one sentence
+    assert "Mei R. Oaks" in opening and "Brackwell Tools Ltd" in opening
+
+
+def test_t22_one_fact_per_numbered_sentence_each_with_its_document():
+    text = routed_reasoning()
+    lines = numbered(text)
+    assert len(lines) >= 4
+    for i, line in enumerate(lines, start=1):
+        assert line.startswith(f"{i}. "), line
+        assert re.search(r"\[(doc-[\w]+|[\w/.-]+\.csv row \d+)(, doc-[\w]+)*\]\.$", line), line
+
+
+def test_t22_every_cited_document_sits_next_to_a_fact():
+    case, facts, around = routed_case()
+    text = accuse.write_reasoning(case, people(), facts=facts, around=around)
+    payload = accuse.build_payload(case, people(), text, facts=facts, received=set(case.received))
+    bracketed = {d for group in re.findall(r"\[([^\]]+)\]", text) for d in re.findall(r"doc-\w+", group)}
+    assert payload["document_ids"] and set(payload["document_ids"]) <= bracketed
+    assert {"doc-chg", "doc-pi", "doc-ah", "doc-pf", "doc-msg"} <= bracketed
+
+
+def test_t22_the_persons_words_are_quoted_verbatim_and_in_full():
+    text = routed_reasoning()
+    assert f'"{ROUTED_WORDS}"' in text
+    assert "On 9 Feb 2025 Lior S. Benwick wrote to Odo T. Marrick (p-90002): " in text
+
+
+def test_t22_no_forbidden_or_internal_words_and_no_raw_rows():
+    text = routed_reasoning()
+    assert not accuse.FORBIDDEN.search(text) and not FORBIDDEN.search(text)
+    assert not INTERNAL.search(text), INTERNAL.search(text)
+    assert "|" not in outside_quotes(text) and "_" not in re.sub(r"[\w.-]*\d[\w.-]*", "", text)
+    assert "household contact" not in text and "This is not an error" not in text
+
+
+def test_t22_length_within_the_target():
+    text = routed_reasoning()
+    assert 900 <= len(text) <= 2000, len(text)
+
+
+def test_t22_change_log_row_as_a_sentence():
+    lines = numbered(routed_reasoning())
+    assert lines[0] == ("1. On 4 Feb 2025 Lior S. Benwick changed the bank account on the supplier record of Brackwell "
+                        "Tools Ltd to ACCT-777 [doc-chg].")  # the supplier's id came with its first mention
+
+
+def test_t22_the_tie_between_person_and_money():
+    text = routed_reasoning()
+    assert "The account holder record for ACCT-777 names Mei R. Oaks, at 12 Quarry Lane; Eastmere [doc-ah]." in text
+    assert "Lior S. Benwick's personnel file names Mei R. Oaks as partner, at the same address [doc-pf]." in text
+
+
+def test_t22_names_first_with_their_id_then_by_name_only():
+    text = outside_quotes(routed_reasoning())
+    for rid in ("p-90001", "p-90002", SUPPLIER):
+        assert text.count(f"({rid}") == 1, rid
+    assert re.search(r"(?<![\w(-])supplier-90010", text) is None  # never a bare id
+
+
+def test_t22_entries_each_with_what_it_is():
+    text = routed_reasoning()
+    entries = text.split("Entries:", 1)[1].split("Not to blame:", 1)[0]
+    assert "AP-0101: the payment for Brackwell Tools Ltd [doc-pi]" in entries  # one account: said once, above
+    assert "AP-0102: 1200.00 paid to Brackwell Tools Ltd on 1 Mar 2025 [doc-bs]" in entries
+
+
+def test_t22_not_to_blame_and_the_look_alike_with_its_records_path():
+    text = routed_reasoning()
+    blame = text.split("Not to blame:", 1)[1]
+    assert "Odo T. Marrick" in blame and "Basil K. Thorne" in blame
+    assert ("Kenji Q. Shade (p-90004) also has an interest in Brackwell Tools Ltd, but declared it on the disclosures "
+            "register on 8 Jun 2024 [disclosures/all.csv row 4].") in blame
+
+
+def test_t22_a_register_without_a_records_path_is_never_given_one():
+    case, facts, around = routed_case()
+    around[2].counter[0].ref = {"type": "row", "file": "disclosures", "row": 4, "filed_on": "2024-06-08"}
+    text = accuse.write_reasoning(case, people(), facts=facts, around=around)
+    assert "disclosures/" not in text and ".csv" not in text
+    assert "declared it on the disclosures register on 8 Jun 2024 (row 4)." in text
+
+
+def test_t22_why_it_is_not_an_error():
+    text = routed_reasoning()
+    why = text.split("Why this is not an error:", 1)[1].split("Entries:", 1)[0]
+    assert "Lior S. Benwick changed the bank details personally, and the money went to an account of their household." in why
+    assert len(accuse._sentences(why.strip())) <= 2
+
+
+def test_t22_asked_and_kept_it():
+    case, facts, clerk = ghost_case()
+    words = "The amounts are as submitted."
+    asked = "One receipt total differs from the amount claimed. Please confirm which is right."
+    msgs = []
+    for day in ("2025-10-11", "2025-12-11"):
+        msgs.append(fact("doc-mail", "entry_correspondence", "statement", [GHOST_PAY], CLERK, quote=asked,
+                         counterparty="Lior S. Benwick (p-90001)", date=day, value=f"asks {day}"))
+        msgs.append(fact("doc-mail", "entry_correspondence", "statement", [GHOST_PAY], CULPRIT, quote=words,
+                         counterparty="Odo T. Marrick (p-90002)", date=day[:-2] + "12", value=f"answers {day}"))
+    facts += msgs
+    case.components.append(comp("knowledge", "told", [m.fact_id for m in msgs], ["doc-mail"], [GHOST_PAY],
+                                route="told_or_asserted"))
+    case.received.append("doc-mail")
+    _, text = built(case, facts, clerk)
+    assert f'On 11 Oct 2025 Odo T. Marrick (p-90002) wrote to Lior S. Benwick: "{asked}" [doc-mail].' in text
+    assert f'On 12 Oct 2025 Lior S. Benwick replied: "{words}" [doc-mail].' in text
+    assert "The same messages were sent again on 11 Dec 2025 and 12 Dec 2025 [doc-mail]." in text
+    assert "Lior S. Benwick was asked about it twice and stood by it each time." in text
+
+
+def test_t22_approvals_recorded_in_another_name_make_that_person_the_trap():
+    case, facts, around = routed_case()
+    rows = []
+    for i, (entry, day) in enumerate(((ROUTED_PAY, "2025-01-14T14:08"), (ROUTED_PAY2, "2025-01-17T10:09"))):
+        f = fact(f"doc-ap{i}", "entry_change_history", "changed_by", [entry], CULPRIT, counterparty=entry,
+                 value="approval", date=day, label="Changed by",
+                 quote=f"{day.replace('T', ' ')} | Lior S. Benwick (p-90001) | {entry} | manual_journals | approval | "
+                       f"pending | approved as p-90003")
+        f.details = {"Changed at": day, "Record": entry, "Record type": "manual_journals", "Field": "approval",
+                     "Old value": "pending", "New value": "approved as p-90003"}
+        rows.append(f)
+    facts += rows
+    case.components.append(comp("contradiction", "approved as another", [f.fact_id for f in rows],
+                                ["doc-ap0", "doc-ap1"], [ROUTED_PAY], route="test"))
+    case.component_facts += rows
+    case.received += ["doc-ap0", "doc-ap1"]
+    text = accuse.write_reasoning(case, people(), facts=facts, around=around)
+    assert ("On 14 Jan 2025 and 17 Jan 2025 Lior S. Benwick changed the approval of entries AP-0101 and AP-0102 from "
+            "pending to approved as Basil K. Thorne (p-90003) [doc-ap0, doc-ap1].") in text
+    assert ("Basil K. Thorne's name is on the approvals, but the change log shows Lior S. Benwick recorded them "
+            "[doc-ap0, doc-ap1].") in text
+
+
+def test_t22_deterministic_across_hash_seeds():
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    tests = Path(__file__).resolve().parent
+    script = (f"import sys; sys.path[:0] = [{str(tests.parent)!r}, {str(tests)!r}]\n"
+              "import test_accuse as t\nsys.stdout.write(t.routed_reasoning())")
+    outputs = set()
+    for seed in ("0", "1", "2", "12345"):
+        env = {**os.environ, "PYTHONHASHSEED": seed}
+        done = subprocess.run([sys.executable, "-c", script], env=env, capture_output=True, text=True, check=True)
+        outputs.add(done.stdout)
+    assert len(outputs) == 1 and next(iter(outputs)) == routed_reasoning()
+
+
+def test_t22_a_promoted_finding_keeps_its_ending():
+    case, facts, around = routed_case()
+    case.status = "strong_candidate"
+    case.components = [c for c in case.components if c.name != "knowledge"]
+    promo = accuse.Promotion(hypothesis_id=case.hypothesis_id, person_id=case.person_id,
+                             case_fingerprint=accuse.case_fingerprint(case), promoted_by="Avery Q. Ledgerwood",
+                             reason="The supplier confirmed in writing that it never changed its bank.",
+                             acknowledged_checks=accuse.promotion_checks(case))
+    text = accuse.write_reasoning(case, people(), facts=facts, around=around, promotion=promo)
+    ending = accuse.judgement_sentence(case, promo, "Lior S. Benwick")
+    assert text.endswith("\n" + ending) and text.endswith(accuse.own_words(promo.reason))
+    assert text.count("judgement") == 1 and len(text) <= accuse.MAX_REASONING
+
+
+def test_t22_length_pressure_keeps_the_words_and_the_tie():
+    case, facts, around = routed_case()
+    long_words = " ".join(["The supplier asked me to confirm the new account by phone, which I did."] * 30)
+    msg = next(f for f in facts if f.kind == "sent_message")
+    msg.quote = long_words
+    text = accuse.write_reasoning(case, people(), facts=facts, around=around)
+    assert len(text) <= accuse.MAX_REASONING
+    assert long_words in text and "names Mei R. Oaks" in text

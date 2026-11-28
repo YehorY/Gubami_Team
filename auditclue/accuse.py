@@ -289,11 +289,6 @@ def _restore_ids(text: str, facts: Iterable[Fact]) -> str:
     return ID_TOKEN.sub(lambda m: originals.get(m.group(0).lower(), m.group(0)), text)
 
 
-def _docs_text(doc_ids: list[str], by_doc_kind: dict[str, str]) -> str:
-    parts = [f"{by_doc_kind.get(d, 'document').replace('_', ' ')} {d}" for d in doc_ids]
-    return ", ".join(parts)
-
-
 def _sentence(text: str) -> str:
     text = re.sub(r'([.!?])"\.\s*\(', r'\1" (', text.strip())
     return text if text.endswith(".") else text + "."
@@ -362,139 +357,753 @@ def _plain(text: str, name: str) -> str:
 
 
 ACCOUNT = re.compile(r"\bACCT-[0-9A-Za-z-]+", re.IGNORECASE)
-REASON_PAYS = re.compile(r"^(\w+) (doc-\w+) pays (\S+) for (\S+)$")
+REASON_PAYS = re.compile(r"^(\w+) (doc-\w+) pays (\S+)(?: for (.+))?$")
 
 
-def _entry_clause(entry: str, reason: str, docs: set[str], doc_kind: dict[str, str]) -> str:
-    """One clause per cited entry: what it is and why it belongs (from the gate's scheme-entry reason)."""
-    m = REASON_PAYS.match(reason.strip())
-    if m:
-        kind, doc, account, party = m.groups()
-        ref = f"{kind.replace('_', ' ')} {doc}" if doc in docs else kind.replace("_", " ")
-        return f"{entry} is the payment for {party} that the {ref} records as paid into {account.upper()}"
-    text = _plain(re.sub(r"^\w+: ", "", reason.strip()), "")
-    text = re.split(r", but |; ", text)[0]
-    paid = re.match(r"Account (ACCT-\S+) is recorded for (.+)$", text, re.IGNORECASE)
-    if paid:
-        return f"{entry} is a payment into {paid.group(1).upper()}, the account recorded for {paid.group(2)}"
-    text = ID_TOKEN.sub(lambda t: t.group(0) if not t.group(0).startswith("doc-") or t.group(0) in docs else
-                        doc_kind.get(t.group(0), "document").replace("_", " "), text)
-    return f"{entry} is the booking where {text[0].lower() + text[1:]}" if text else f"{entry} is a payment of the scheme"
+# ---------------------------------------------------------------- reasoning in the organiser's style (task 22)
+#
+# The shape of the organiser's worked example (docs/cortea/field_guide.txt): one opening sentence saying who did what,
+# then short sentences, one established fact each, in the order an auditor tells it (the act, where the money went,
+# how it ties to the person, what they said), each ending with its document; why it is not an error; the entries;
+# the extent; who is not to blame and the innocent look-alike. Built only from the case's established facts, in list
+# order with explicit sort keys (never set order), so the same case gives the same text in every process.
+
+MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+TARGET_REASONING = 2000
+PARTY_ID = r"(?:p|supplier|customer|vendor|landlord|lender)-\d+"
+PARTY_REF = re.compile(rf"^\s*(?P<name>[^()|]+?)\s*\((?P<id>{PARTY_ID})\)\s*$")
+BARE_ID = re.compile(rf"(?<![\w(-])({PARTY_ID})\b(?!\))")
+NOT_A_NAME = re.compile(r"as keyed|not given|unknown|^\W*$", re.IGNORECASE)
+WORD_KINDS = ("statement", "sent_message")
+ACT_ORDER = ("onboarded_by", "requested_by", "received_by", "claimed_by", "entered_by", "prepared_and_approved",
+             "prepared_by", "approved_by", "approval_recorded_by", "released_by", "overridden_by")
+ACT_VERB = {"onboarded_by": "onboarded", "requested_by": "requested", "received_by": "accepted the goods on",
+            "claimed_by": "submitted", "entered_by": "entered", "prepared_and_approved": "both prepared and approved",
+            "prepared_by": "prepared", "approved_by": "approved", "approval_recorded_by": "recorded the approval of",
+            "released_by": "released", "overridden_by": "overrode"}
+RECORD_WORDS = {"people": "staff record", "vendors": "supplier record", "suppliers": "supplier record",
+                "customers": "customer record"}
 
 
-def _opening(name: str, pid: str, title: str, cases: list[CaseFile], ids: list[str]) -> str:
-    routes = {getattr(c, "route", "") for case in cases for c in case.components}
-    count = f"{len(ids)} ledger entr{'y' if len(ids) == 1 else 'ies'}"
-    who = f"{name} ({pid}{', ' + title if title else ''})"
-    if routes & {"routed_account", "arranged_routing"}:
-        what = "payments owed to others were paid into an account of their own or of their household, by their own act"
-    elif routes & {"own_claim", "claim_above_receipt"}:
-        what = "their own claim asked for more than its receipt shows, and they kept it"
-    else:
-        what = "the contradictions set out below, and their part in them"
-    return f"The documents cited show, for {count}, that in the case of {who} {what}."
+def _day_text(value) -> str:
+    """'2025-02-04T09:55' -> '4 Feb 2025' ('' when it is not a date)."""
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", str(value or ""))
+    if not m or not 1 <= int(m.group(2)) <= 12:
+        return ""
+    return f"{int(m.group(3))} {MONTHS[int(m.group(2)) - 1]} {m.group(1)}"
+
+
+def _join(items: Iterable[str]) -> str:
+    items = [i for i in dict.fromkeys(items) if i]
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1] if items else ""
+
+
+def _days(values: Iterable[str]) -> str:
+    return _join(_day_text(v) for v in sorted({str(v)[:10] for v in values if _day_text(v)}))
+
+
+def _times(n: int) -> str:
+    return {1: "once", 2: "twice"}.get(n, f"{n} times")
+
+
+def _many(word: str, n: int) -> str:
+    if n == 1:
+        return word
+    if word.endswith("y") and not word.endswith("ey"):
+        return word[:-1] + "ies"
+    return word + ("es" if word.endswith(("s", "x", "ch")) else "s")
+
+
+def _kind(doc_kind: str) -> str:
+    return (doc_kind or "document").replace("_", " ")
+
+
+def _title(title: str) -> str:
+    """'Department manager' -> 'department manager'; 'HR business partner' stays."""
+    return title[0].lower() + title[1:] if len(title) > 1 and title[1].islower() else title
+
+
+def _poss(name: str) -> str:
+    return name + ("'" if name.endswith("s") else "'s")
+
+
+def _after_colon(text: str) -> str:
+    return text.split(":", 1)[1].strip() if ":" in (text or "") else (text or "").strip()
+
+
+def _same(a, b) -> bool:
+    return bool(a) and bool(b) and " ".join(str(a).split()).casefold() == " ".join(str(b).split()).casefold()
+
+
+def _acct_of(text) -> str:
+    return re.sub(r"\s+", "", str(text or "")).upper()
+
+
+def _outside_quotes(text: str, change) -> str:
+    """Apply `change` to the text outside quotations only (a person's own words are never edited)."""
+    parts = text.split('"')
+    if len(parts) % 2 == 0:  # an unbalanced quotation mark: leave everything as it is
+        return text
+    return '"'.join(change(p) if i % 2 == 0 else p for i, p in enumerate(parts))
+
+
+def _ids_once(text: str) -> str:
+    """Each internal id once, in brackets after the first mention of its name; later mentions by name only."""
+    seen: set[str] = set()
+
+    def strip(segment: str) -> str:
+        def repl(m: re.Match) -> str:
+            if m.group(1) not in seen:
+                seen.add(m.group(1))
+                return m.group(0)
+            return "" if m.group(2) == ")" else " ("
+        return re.sub(rf" \(({PARTY_ID})(\)|, )", repl, segment)
+    return _outside_quotes(text, strip)
+
+
+@dataclass
+class _Line:
+    text: str
+    docs: list[str]
+    weight: int = 0  # 0 the case itself (never dropped for length), 1 supporting, 2 detail
+    words: bool = False  # the person's own words: never dropped
+
+    def render(self) -> str:
+        cite = f" [{', '.join(self.docs)}]" if self.docs else ""
+        return f"{self.text}{cite}."
+
+
+class _Story:
+    """The established facts of one person's cases, deduplicated across document copies, in a stable order."""
+
+    def __init__(self, case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact], docs: list[str],
+                 also: list[CaseFile], entries: list[str], ledger: LedgerLike | None):
+        self.case, self.people, self.ledger, self.entries = case, people, ledger, entries
+        self.pid = case.person_id
+        person = people.by_id(self.pid)
+        self.name = (person.name if person else "") or case.person_name or self.pid
+        self.title = _title((person.title if person else case.title) or "")
+        self.cases = [case, *also]
+        self.rank = {d: i for i, d in enumerate(docs)}
+        self.names = _id_names(people, self.cases, list(by_id.values()))
+        raw: list[Fact] = []
+        self.subject: dict[str, str] = {}
+        self.routes: dict[str, set[str]] = {}
+        for c in self.cases:
+            for comp in c.components:
+                for i in comp.fact_ids:
+                    f = by_id.get(i)
+                    if f is None or not established(f):
+                        continue
+                    self.routes.setdefault(i, set()).add(getattr(comp, "route", "") or "")
+                    if i not in self.subject:
+                        self.subject[i] = c.hypothesis.subject_name or self.who(c.hypothesis.subject_id)
+                        raw.append(f)
+        self.on_doc: dict[str, list[Fact]] = {}
+        for f in raw:
+            self.on_doc.setdefault(f.document_id, []).append(f)
+        groups: dict[tuple, list[Fact]] = {}
+        for f in raw:
+            key = (f.kind, f.person_id or "", " ".join(f.quote.split()), f.value or "", (f.date or "")[:10],
+                   f.counterparty or "", f.label or "")
+            groups.setdefault(key, []).append(f)
+        self.copies: dict[str, list[str]] = {}
+        self.facts: list[Fact] = []
+        for copies in groups.values():
+            best = min(copies, key=lambda f: (self.doc_rank(f.document_id), f.document_id, f.fact_id))
+            self.facts.append(best)
+            self.copies[best.fact_id] = sorted({f.document_id for f in copies}, key=lambda d: (self.doc_rank(d), d))
+        self.facts.sort(key=lambda f: ((f.date or "")[:16], self.doc_rank(f.document_id), f.document_id, f.locator,
+                                       f.fact_id))
+        self.used: set[str] = set()
+        self.tie_of: dict[str, str] = {}  # account -> own / household / home
+        self.holder_of: dict[str, tuple[str, str]] = {}  # account -> (holder, relationship)
+
+    def doc_rank(self, doc: str) -> tuple[int, str]:
+        return (self.rank.get(doc, len(self.rank)), doc)
+
+    def who(self, ref) -> str:
+        """'Name (id)' for an id or a 'Name (id)' reference; anything else as written."""
+        ref = (ref or "").strip()
+        m = PARTY_REF.match(ref)
+        if m:
+            return f"{m.group('name').strip()} ({m.group('id')})"
+        if ref in self.names:
+            return f"{self.names[ref]} ({ref})"
+        return ref
+
+    def named(self, text: str) -> str:
+        return BARE_ID.sub(lambda m: self.who(m.group(1)), text or "")
+
+    def mine(self, *kinds: str) -> list[Fact]:
+        return [f for f in self.facts if f.kind in kinds and f.person_id == self.pid]
+
+    def docs(self, facts: Iterable[Fact], limit: int = 3) -> list[str]:
+        out = list(dict.fromkeys(f.document_id for f in facts))
+        return out[:limit]
+
+    # -------------------------------------------------- the act
+
+    def acts(self) -> list[_Line]:
+        out = self.changes()
+        acts = [f for f in self.facts if f.person_id == self.pid and f.kind in ACT_VERB]
+        prepared = {f.document_id for f in acts if f.kind == "prepared_by"}
+        approved = {f.document_id for f in acts if f.kind == "approved_by"}
+        groups: dict[tuple[str, str], list[Fact]] = {}
+        for f in acts:
+            kind = f.kind
+            if kind in ("prepared_by", "approved_by") and f.document_id in prepared & approved:
+                if kind == "approved_by":
+                    self.used.add(f.fact_id)
+                    continue
+                kind = "prepared_and_approved"
+            groups.setdefault((kind, f.doc_kind), []).append(f)
+        for (kind, doc_kind), facts in sorted(groups.items(), key=lambda kv: (ACT_ORDER.index(kv[0][0]), kv[0][1])):
+            facts = sorted(facts, key=lambda f: (f.counterparty or "", f.document_id))
+            refs = list(dict.fromkeys(f.counterparty for f in facts if f.counterparty))
+            if kind == "onboarded_by":
+                what = _join(self.subject.get(f.fact_id, "") for f in facts) or "the supplier"
+            elif kind == "entered_by":
+                what = f"{_many('account', len(refs))} {_join(refs)} on the {_kind(doc_kind)}"
+            elif kind in ("received_by", "requested_by") and refs and all(r.upper().startswith("PO") for r in refs):
+                what = f"{_many('order', len(refs))} {_join(refs)}"
+            else:
+                what = f"{_many(_kind(doc_kind), max(1, len(refs)))} {_join(refs)}".strip()
+            self.used.update(f.fact_id for f in facts)
+            out.append(_Line(f"{self.name} {ACT_VERB[kind]} {what}", self.docs(facts)))
+        return out
+
+    def changes(self) -> list[_Line]:
+        """Change-log rows as sentences, grouped by what changed to what."""
+        groups: dict[tuple[str, str, str, str], list[tuple[str, str, Fact]]] = {}
+        for f in self.mine("changed_by"):
+            d = dict(f.details)
+            cells = [c.strip() for c in f.quote.split("|")]
+            if not d and len(cells) == 7:
+                d = {"Changed at": cells[0], "Record": cells[2], "Record type": cells[3], "Field": cells[4],
+                     "Old value": cells[5], "New value": cells[6]}
+            field = d.get("Field") or f.value or ""
+            record = d.get("Record") or f.counterparty or ""
+            if not field or not record:
+                continue
+            key = (d.get("Record type", ""), field, d.get("Old value", "").strip(), d.get("New value", "").strip())
+            groups.setdefault(key, []).append((d.get("Changed at") or f.date or "", record, f))
+        out = []
+        for (rtype, field, old, new), rows in groups.items():
+            rows.sort(key=lambda r: (r[0], r[1]))
+            facts = [r[2] for r in rows]
+            records = list(dict.fromkeys(r[1] for r in rows))
+            when = _days(r[0] for r in rows)
+            on = f"On {when} " if when else ""
+            old = "" if old in ("", "-") else old
+            new = "" if new in ("", "-") else self.named(new)
+            noun = _many(RECORD_WORDS.get(rtype, "record"), len(records))
+            whose = _join(self.who(r) for r in records)
+            if field == "record" and new.lower() == "created":
+                text = f"{on}{self.name} created the {noun} of {whose}"
+            elif "bank" in field.lower():
+                what = "the payroll bank account of" if rtype == "people" else f"the bank account on the {noun} of"
+                text = f"{on}{self.name} changed {what} {whose}" + (f" from {old}" if old else "") + \
+                       (f" to {new}" if new else "")
+            elif field == "approval":
+                text = f"{on}{self.name} changed the approval of {_many('entry', len(records))} {_join(records)}" + \
+                       (f" from {old}" if old else "") + (f" to {new}" if new else "")
+            else:
+                text = f"{on}{self.name} changed the {field.replace('_', ' ')} of {whose}" + \
+                       (f" from {self.named(old)}" if old else "") + (f" to {new}" if new else "")
+            self.used.update(f.fact_id for f in facts)
+            out.append(_Line(text, self.docs(facts)))
+        return out
+
+    # -------------------------------------------------- where the money went
+
+    def payee(self, f: Fact) -> str:
+        if f.doc_kind == "payslip" and f.person_id:
+            return self.who(f.person_id)
+        for g in self.on_doc.get(f.document_id, []):
+            if g.kind == "party" and g.value and re.fullmatch(PARTY_ID, g.value):
+                self.used.add(g.fact_id)
+                return self.who(g.value) if g.value in self.names else self.who(_after_colon(g.quote))
+        for g in self.on_doc.get(f.document_id, []):
+            if g.kind in ("party", "beneficiary"):
+                self.used.add(g.fact_id)
+                return self.who(_after_colon(g.quote))
+        return self.subject.get(f.fact_id, "")
+
+    def payments(self) -> list[Fact]:
+        pays = [f for f in self.facts if f.kind == "payee_account" and f.value and f.person_id != self.pid]
+        instructed = {(f.counterparty, _acct_of(f.value)) for f in pays if f.doc_kind != "payment_confirmation"}
+        return [f for f in pays if f.doc_kind != "payment_confirmation"
+                or (f.counterparty, _acct_of(f.value)) not in instructed]
+
+    def accounts(self) -> list[str]:
+        found = [_acct_of(f.value) for f in self.payments()]
+        found += [_acct_of(f.value) for f in self.facts if f.kind == "bank_account" and f.doc_kind == "bank_statement"
+                  and f.value and not self.own_row(f)]
+        found += [account for account, _ in self.reason_pays()]
+        return list(dict.fromkeys(a for a in found if a))
+
+    def reason_pays(self) -> list[tuple[str, str]]:
+        """(account, payee) from the reasons that tie the cited entries: a payment document paying an account."""
+        out = []
+        for c in self.cases:
+            for e in self.entries:
+                m = REASON_PAYS.match((c.scheme_entry_reasons or {}).get(e, "").strip())
+                if m:
+                    party = m.group(4) or ""
+                    out.append((_acct_of(m.group(3)), self.who(party) if party in self.names else ""))
+        return out
+
+    def own_row(self, f: Fact) -> bool:
+        return bool(re.search(rf"\({re.escape(self.pid)}\)", f.details.get("Counterparty", "") or "")) or \
+            f.person_id == self.pid
+
+    def money(self) -> list[_Line]:
+        out = []
+        by_account: dict[tuple[str, str], list[Fact]] = {}
+        for f in self.payments():
+            by_account.setdefault((_acct_of(f.value), f.doc_kind), []).append(f)
+        for (account, doc_kind), facts in by_account.items():
+            facts = sorted(facts, key=lambda f: (f.counterparty or "", f.document_id))
+            refs = list(dict.fromkeys(f.counterparty for f in facts if f.counterparty))[:3]
+            shown = [f for f in facts if f.counterparty in refs] or facts[:3]
+            payees = _join(self.payee(f) for f in shown)
+            n = len(refs)
+            self.used.update(f.fact_id for f in shown)
+            if doc_kind == "payslip":
+                verb = "send" if n > 1 else "sends"
+                text = f"The {_many('payslip', n)} {_join(refs)} of {payees} {verb} the pay to {account}"
+            else:
+                text = f"{_many(_kind(doc_kind), n).capitalize()} {_join(refs)} " \
+                       f"{'send the payments' if n > 1 else 'sends the payment'} for {payees} to {account}"
+            out.append(_Line(re.sub(r"\s+", " ", text), self.docs(shown)))
+        out += self.claims()
+        return out
+
+    def claims(self) -> list[_Line]:
+        from decimal import Decimal, InvalidOperation
+
+        claimed = [f for f in self.mine("amount") if f.doc_kind == "claim_form"]
+        receipts = [f for f in self.facts if f.kind == "amount" and f.doc_kind == "expense_receipt"]
+        out = []
+        claim_ids = [g.counterparty for g in self.mine("claimed_by") if g.counterparty]
+        for f in claimed:
+            d = f.details
+            line = f" line {d['Line']}" if d.get("Line") else ""
+            merchant = f" for {d['Merchant']}" if d.get("Merchant") else ""
+            day = _day_text(d.get("Expense date") or f.date)
+            claim = f"Claim {claim_ids[0]}" if claim_ids else "The claim"
+            on = f" on {day}" if day else ""
+            out.append(_Line(f"{claim}{line} asks for {f.value}{merchant}{on}", [f.document_id]))
+            self.used.add(f.fact_id)
+        for f in receipts:
+            text = f"The receipt {f.counterparty or ''} shows a total of {_after_colon(f.quote)}".replace("  ", " ")
+            if len(claimed) == 1 and len(receipts) == 1:
+                try:
+                    diff = Decimal(claimed[0].value) - Decimal(f.value)
+                    if diff > 0:
+                        text += f", {diff} less than claimed"
+                except (InvalidOperation, TypeError):
+                    pass
+            out.append(_Line(text, [f.document_id]))
+            self.used.add(f.fact_id)
+        return out
+
+    # -------------------------------------------------- how it ties to the person
+
+    def ties(self) -> list[_Line]:
+        out = []
+        home = [f for f in self.mine("address") if "home" in (f.label or "").lower()]
+        household = [f for f in self.facts if f.kind == "household_contact" and (f.counterparty or "") == self.pid]
+        for account in self.accounts():
+            holder, holder_addr, lines = "", "", []
+            for f in self.facts:
+                if f.kind == "account_holder" and _acct_of(f.counterparty) == account:
+                    name = _after_colon(f.quote)
+                    if NOT_A_NAME.search(name):
+                        continue
+                    addr = next((g for g in self.on_doc.get(f.document_id, []) if g.kind == "address"
+                                 and _acct_of(g.counterparty) == account), None)
+                    holder, holder_addr = name, (addr.value if addr else "")
+                    self.used.update([f.fact_id] + ([addr.fact_id] if addr else []))
+                    lines.append(_Line(f"The account holder record for {account} names {self.who(name)}"
+                                       + (f", at {holder_addr}" if holder_addr else ""), [f.document_id]))
+                    break
+            keyed_name, keyed_addr, keyed = "", "", []
+            for f in self.facts:
+                if f.doc_kind == "payee_setup" and _acct_of(f.counterparty) == account \
+                        and f.kind in ("payee_name", "address"):
+                    value = _after_colon(f.quote) if f.kind == "payee_name" else f.value or ""
+                    if f.kind == "payee_name" and not NOT_A_NAME.search(value):
+                        keyed_name = keyed_name or value
+                        keyed.append(f)
+                    elif f.kind == "address" and value:
+                        keyed_addr = keyed_addr or value
+                        keyed.append(f)
+            tie = ""
+            for f in household:
+                contact = f.details.get("Contact") or f.subject_name or f.quote.split("|")[0].strip()
+                addr = f.details.get("Address") or (f.quote.split("|")[2].strip() if f.quote.count("|") >= 2 else "")
+                if not (_same(contact, holder) or _same(contact, keyed_name) or _same(addr, holder_addr)
+                        or _same(addr, keyed_addr)):
+                    continue
+                where = ", at the same address" if _same(addr, holder_addr) or _same(addr, keyed_addr) else \
+                    (f", at {addr}" if addr else "")
+                rel = f.value or "household contact"
+                self.used.add(f.fact_id)
+                lines.append(_Line(f"{self.name}'s personnel file names {contact} as {rel}{where}", [f.document_id]))
+                self.holder_of.setdefault(account, (contact, rel))
+                tie = tie or "household"
+                break
+            if keyed and (not holder or keyed_addr and not _same(keyed_addr, holder_addr)):
+                parts = ([f"the name {keyed_name}"] if keyed_name and not _same(keyed_name, holder) else []) + \
+                        ([f"the address {keyed_addr}"] if keyed_addr else [])
+                if parts:
+                    self.used.update(f.fact_id for f in keyed)
+                    lines.append(_Line(f"The payee setup for {account} gives {_join(parts)}", self.docs(keyed),
+                                       weight=1 if tie else 0))
+            for f in home:
+                if _same(f.value, holder_addr) or _same(f.value, keyed_addr):
+                    self.used.add(f.fact_id)
+                    lines.append(_Line(f"{self.name}'s personnel file gives {f.value} as their home address",
+                                       [f.document_id], weight=2 if tie else 0))  # with a household tie: detail
+                    tie = tie or "home"
+                    break
+            if tie == "home":
+                registered = [f for f in self.facts if f.kind == "address" and "registered" in (f.label or "").lower()]
+                payees = list(dict.fromkeys(self.payee(f) for f in self.payments() if _acct_of(f.value) == account))
+                for f in registered[:1]:
+                    self.used.add(f.fact_id)
+                    whose = _poss(payees[0]) if len(payees) == 1 else "the payee's"
+                    lines.append(_Line(f"The {_kind(f.doc_kind)} gives {whose} registered address as {f.value}",
+                                       [f.document_id]))
+            own = [f for f in self.mine("payee_account") if _acct_of(f.value) == account and f.doc_kind == "payslip"]
+            if own:
+                refs = [f.counterparty for f in own if f.counterparty]
+                self.used.update(f.fact_id for f in own)
+                lines.append(_Line(f"{self.name}'s own {_many('payslip', len(own))} {_join(refs)} sent their pay to "
+                                   f"{account}".replace("  ", " "), self.docs(own)))
+                tie = tie or "own"
+            for f in self.mine("bank_account"):
+                if f.doc_kind != "bank_change_history" or _acct_of(f.value) != account:
+                    continue
+                d, day = f.details, _day_text(f.details.get("Changed on"))
+                if _acct_of(d.get("Old account")) == account:
+                    text = f"{self.name}'s bank change history shows {account} as their payroll account" + \
+                           (f" until {day}" if day else "")
+                    self.former = True
+                elif _acct_of(d.get("New account")) == account:
+                    text = f"{self.name}'s bank change history shows their payroll account changed to {account}" + \
+                           (f" on {day}" if day else "")
+                else:
+                    text = f"{self.name}'s bank change history lists {account} as their account"
+                self.used.add(f.fact_id)
+                lines.append(_Line(text, [f.document_id]))
+                tie = tie or "own"
+            rows = [f for f in self.facts if f.kind == "bank_account" and f.doc_kind == "bank_statement"
+                    and _acct_of(f.value) == account and self.own_row(f)]
+            if rows:
+                self.used.update(f.fact_id for f in rows)
+                self.used.update(g.fact_id for f in rows for g in self.on_doc.get(f.document_id, [])
+                                 if g.kind == "bank_counterparty" and g.person_id == self.pid)
+                verb = "show" if len(rows) > 1 else "shows"
+                when = _days(f.details.get("Date") or f.date for f in rows)
+                lines.append(_Line(f"The bank {_many('statement', len(rows))} {verb} {self.name}'s own pay paid into "
+                                   f"{account} on {when}", self.docs(rows), weight=1))
+                tie = tie or "own"
+            if tie:
+                self.tie_of[account] = tie
+            out += lines
+        for f in self.facts:
+            if f.kind in ("owner_of", "director") and (f.person_id == self.pid or any(
+                    _same(f.subject_name, c) for c, _ in self.holder_of.values())):
+                self.used.add(f.fact_id)
+                owner = self.name if f.person_id == self.pid else f.subject_name
+                out.append(_Line(f"The company registry names {owner} as {f.kind.replace('_of', '')} of "
+                                 f"{self.who(f.counterparty)}", [f.document_id]))
+        return out
+
+    # -------------------------------------------------- what they said
+
+    def messages(self) -> list[Fact]:
+        out = []
+        for f in self.facts:
+            if f.kind not in WORD_KINDS or not f.person_id:
+                continue
+            if f.person_id == self.pid or "told_or_asserted" in self.routes.get(f.fact_id, set()) or \
+                    self.pid in (f.counterparty or ""):
+                out.append(f)
+        return sorted(out, key=lambda f: ((f.date or "")[:10], f.details.get("At", ""), f.person_id != self.pid,
+                                         self.doc_rank(f.document_id), f.fact_id))
+
+    def words(self) -> list[_Line]:
+        out, seen, again, previous = [], set(), [], None
+        self.asked = 0
+        for f in self.messages():
+            key = (f.person_id, " ".join(f.quote.split()))
+            if f.person_id != self.pid:
+                self.asked += 1
+            self.used.add(f.fact_id)
+            if key in seen:
+                again.append(f)
+                continue
+            seen.add(key)
+            day = _day_text(f.date)
+            on = f"On {day} " if day else ""
+            said = f'"{" ".join(f.quote.split())}"'
+            mine = f.person_id == self.pid
+            speaker = self.name if mine else self.who(f.person_id)
+            replied = mine and previous is not None and previous.person_id != self.pid and (
+                self.pid in (previous.counterparty or "")
+                or bool(set(self.copies[previous.fact_id]) & set(self.copies[f.fact_id])))
+            if replied:
+                text = f"{on}{speaker} replied: {said}"
+            elif f.counterparty and (PARTY_REF.match(f.counterparty) or f.counterparty in self.names):
+                text = f"{on}{speaker} wrote to {self.who(f.counterparty)}: {said}"
+            else:
+                text = f"{on}{speaker} wrote: {said}"
+            out.append(_Line(text, [f.document_id], words=mine))
+            previous = f
+        if again:
+            out.append(_Line(f"The same messages were sent again on {_days(f.date for f in again)}",
+                             self.docs(again), weight=1))
+        self.spoke = any(f.person_id == self.pid for f in self.messages())
+        return out
+
+    def others(self) -> list[_Line]:
+        """The person's own established facts that no sentence above covers, in neutral words."""
+        out = []
+        for f in self.facts:
+            if f.fact_id in self.used or f.person_id != self.pid or f.kind in ("field", "person_mention"):
+                continue
+            label = (f.label or _kind(f.kind)).strip()
+            ref = f" {f.counterparty}" if f.counterparty and not f.counterparty.startswith(self.pid) else ""
+            if f.value and f.value != self.pid:
+                text = f"The {_kind(f.doc_kind)}{ref} gives {label.lower()} {f.value} for {self.name}"
+            else:
+                text = f"The {_kind(f.doc_kind)}{ref} names {self.name} as {label.lower()}"
+            self.used.add(f.fact_id)
+            out.append(_Line(text, [f.document_id], weight=2))
+        return out
+
+    # -------------------------------------------------- why it is not an error
+
+    def why(self) -> list[str]:
+        out = []
+        tie = next((self.tie_of[a] for a in self.tie_of), "")
+        mine = {f.kind for f in self.facts if f.person_id == self.pid}
+        change_fields = " ".join(f.details.get("Field", "") or f.value or "" for f in self.mine("changed_by")).lower()
+        if "created" in " ".join(f.quote for f in self.mine("changed_by")):
+            act = "created the records"
+        elif "bank" in change_fields:
+            act = "changed the bank details"
+        elif "entered_by" in mine:
+            act = "entered the account"
+        elif {"prepared_by", "approved_by"} <= mine or {"prepared_by", "approval_recorded_by"} <= mine:
+            n = len({f.document_id for f in self.mine("prepared_by")})
+            act = f"prepared and approved the {_many('payment', n)}"
+        elif {"requested_by", "received_by"} <= mine:
+            act = "requested the orders and accepted the goods"
+        else:
+            act = ""
+        where = {"own": "their own account", "household": "an account of their household",
+                 "home": "an account at their home address"}.get(tie, "")
+        if act and where:
+            out.append(f"{self.name} {act} personally, and the money went to {where}.")
+        if getattr(self, "spoke", False):
+            out.append(f"{self.name} was asked about it {_times(self.asked)} and stood by it each time."
+                       if self.asked > 1 else f"{self.name} was asked about it and stood by it." if self.asked
+                       else f"{self.name} vouched for it in writing.")
+        if len(self.entries) > 1:
+            days = []
+            if self.ledger is not None:
+                days = [str(r.get("posting_date", ""))[:10] for r in self.ledger.rows(self.entries).values()]
+            days = sorted(d for d in days if _day_text(d))
+            span = f" between {_day_text(days[0])} and {_day_text(days[-1])}" if len(days) > 1 and days[0] != days[-1] \
+                else ""
+            out.append(f"It happened {_times(len(self.entries))}{span}.")
+        return out[:2]
+
+    # -------------------------------------------------- the entries
+
+    def entry_clause(self, entry: str, reason: str, docs: set[str]) -> str:
+        m = REASON_PAYS.match(reason.strip())
+        if m:
+            kind, doc, account, party = m.groups()
+            party = party or ""
+            name = self.who(party) if party in self.names else next(
+                (self.payee(f) for f in self.payments() if f.document_id == doc), "") or next(
+                (c.hypothesis.subject_name for c in self.cases if _same(c.hypothesis.subject_name, party)), party)
+            cite = f" [{doc}]" if doc in docs else f" ({_kind(kind)})"
+            into = f" into {_acct_of(account)}" if len(self.accounts()) > 1 or not name else ""
+            return (f"the payment for {name}{into}" if name else f"the payment{into}") + cite
+        row = next((f for f in self.facts if f.kind == "bank_account" and f.doc_kind == "bank_statement"
+                    and f.details.get("Journal entry") == entry), None)
+        if row is not None:
+            d = row.details
+            amount = d.get("Paid out") or d.get("Paid in") or ""
+            to = f" to {self.named(d['Counterparty'])}" if d.get("Counterparty") else ""
+            day = _day_text(d.get("Date") or row.date)
+            into = f" into {_acct_of(row.value)}" if len(self.accounts()) > 1 or not to else ""
+            return f"{amount} paid{to}{into}" + (f" on {day}" if day else "") + f" [{row.document_id}]"
+        if reason:
+            text = _plain(re.sub(r"^\w+: ", "", reason.strip()), self.name)
+            text = re.split(r", but |; ", text)[0]
+            paid = re.match(r"Account (ACCT-\S+) is recorded for (.+)$", text, re.IGNORECASE)
+            if paid:
+                return f"a payment into {paid.group(1).upper()}, the account recorded for {self.named(paid.group(2))}"
+            text = ID_TOKEN.sub(lambda t: t.group(0) if not t.group(0).startswith("doc-") or t.group(0) in docs else
+                                _kind(self.on_doc.get(t.group(0), [None])[0].doc_kind if self.on_doc.get(t.group(0))
+                                      else "document"), text)
+            if text:
+                return "the booking where " + self.named(text[0].lower() + text[1:])
+        return "a payment tied to the facts above"
+
+    # -------------------------------------------------- who is not to blame
+
+    def not_to_blame(self, around: list[CaseFile], body: str, short: bool) -> str:
+        keyed, approved, changed = [], [], []
+        for other in around:
+            if other.person_id == self.pid or other.status not in ("open", "cleared"):
+                continue
+            roles = {r.role for r in other.roles}
+            who = self.who(other.person_id) if other.person_id in self.names else other.person_name or other.person_id
+            if "preparer" in roles:
+                keyed.append(who)
+            elif "approver" in roles:
+                approved.append(who)
+            elif "changed_master_data" in roles:
+                changed.append(who)
+        keyed, approved = list(dict.fromkeys(keyed)), [a for a in dict.fromkeys(approved) if a not in keyed]
+        changed = [c for c in dict.fromkeys(changed) if c not in keyed and c not in approved]
+        out = []
+        trap, trapped = self.trap(approved)
+        if trap:
+            out.append(trap)
+            approved = [a for a in approved if a != trapped]
+        if short:  # the detail goes first: one name per group and no look-alike
+            keyed, approved, changed = keyed[:1], approved[:1], changed[:1]
+        parts = []
+        if keyed:
+            parts.append(f"{_join(keyed[:3])} keyed the entries as their job")
+        if approved:
+            parts.append(f"{_join(approved[:3])} approved {'them' if keyed else 'the entries'} in the ordinary chain")
+        if changed:
+            parts.append(f"{_join(changed[:2])} updated the staff records as their job")
+        holders = [h for h, _ in self.holder_of.values() if not _same(h, self.name)]
+        if holders:
+            parts.append(f"{_join(holders[:1])} only holds the account")
+        if parts:
+            people = "any of them" if len(keyed + approved + changed + holders[:1]) > 1 else "them"
+            out.append(_join(parts) + f"; no document shows {people} arranging the payments or gaining from them.")
+        look = "" if short else self.look_alike(around, body)
+        if look:
+            out.append(look)
+        return " ".join(out)
+
+    def trap(self, approved: list[str]) -> tuple[str, str]:
+        """An approver whose name the person put on the approvals themselves (a change-log row)."""
+        rows = [f for f in self.mine("changed_by") if (f.details.get("Field") or f.value) == "approval"]
+        for who in approved:
+            pid = PARTY_REF.match(who).group("id") if PARTY_REF.match(who) else ""
+            hits = [f for f in rows
+                    if pid and re.search(rf"\b{re.escape(pid)}\b", f.details.get("New value", "") or f.quote)]
+            if hits:
+                name = PARTY_REF.match(who).group("name")
+                return (f"{_poss(name)} name is on the approvals, but the change log shows {self.name} recorded them "
+                        f"[{', '.join(self.docs(hits))}].", who)
+        return "", ""
+
+    def look_alike(self, around: list[CaseFile], body: str) -> str:
+        """The innocent version that was checked and excluded: a declared interest on the register."""
+        for other in around:
+            if other.person_id == self.pid:
+                continue
+            for c in other.counter:
+                subject = other.hypothesis.subject_name or other.hypothesis.subject_id
+                if c.kind != "declared_interest" or not c.clears or not subject or subject not in body:
+                    continue
+                ref = c.ref or {}
+                day = _day_text(ref.get("filed_on"))
+                on = f" on {day}" if day else ""
+                who = self.who(other.person_id) if other.person_id in self.names else other.person_name
+                text = f"{who} also has an interest in {subject}, but declared it on the disclosures register{on}"
+                path, row = str(ref.get("file") or ""), ref.get("row")
+                if ref.get("type") == "row" and "/" in path and re.fullmatch(r"[\w./-]+\.\w+", path):
+                    return f"{text} [{path}" + (f" row {row}]." if row else "].")
+                if ref.get("type") == "document" and ref.get("document_id"):
+                    return f"{text} [{ref['document_id']}]."
+                return f"{text}" + (f" (row {row})." if row else ".")
+        return ""
+
+    # -------------------------------------------------- the opening
+
+    def opening(self, scheme: str) -> str:
+        who = f"{self.who(self.pid)}" + (f", {self.title}," if self.title else "")
+        legs = []
+        for account in self.accounts():
+            payees = _join(self.payee(f) for f in self.payments() if _acct_of(f.value) == account) or \
+                _join(p for a, p in self.reason_pays() if a == account)
+            pay = "pay" if any(f.doc_kind == "payslip" for f in self.payments() if _acct_of(f.value) == account) \
+                else "payments"
+            tie = self.tie_of.get(account)
+            if tie == "household":
+                holder, rel = self.holder_of[account]
+                dest = f"an account held by {holder}, their {rel}"
+            elif tie == "own":
+                dest = "their own former payroll account" if getattr(self, "former", False) else \
+                    "their own payroll account"
+            elif tie == "home":
+                dest = "an account held at their own home address"
+            else:
+                continue
+            legs.append(f"{pay} owed to {payees or 'others'} paid into {dest}")
+        if legs:
+            return f"{who} had " + ", and ".join(legs) + "."
+        if self.mine("claimed_by") and any(f.doc_kind == "expense_receipt" for f in self.facts if f.kind == "amount"):
+            kept = ", and kept the claim when asked" if getattr(self, "asked", 0) and getattr(self, "spoke", False) \
+                else ""
+            return f"{who} claimed more on their own expense claim than the receipt shows{kept}."
+        return f"{who} {SCHEME_TEXT.get(scheme, 'made the bookings set out below')}."
 
 
 def _template(case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact], entries: list[CitedEntry],
               docs: list[str], around: list[CaseFile], also: list[CaseFile], ledger: LedgerLike | None,
               compact: int = 0, extent: str = "") -> str:
-    """The reasoning: an opening that claims only what the cited documents show; the person's own words, in full,
-    and their recorded acts; every leg of the scheme once, in plain words; each cited entry in one clause; why it is
-    not an error; the extent the ledger shows beyond the cited entries; one sentence on who is not to blame.
-    `compact` 1 shortens the not-to-blame part and drops repeated knowing-act sentences, 2 shortens long summaries,
-    3 (last) shortens quotations: the person's own words are cut only when nothing else is left to cut."""
-    cases = [case, *also]
-    person = people.by_id(case.person_id)
-    name = person.name if person else case.person_name or case.person_id
-    title = (person.title if person else case.title) or ""
-    doc_kind = {f.document_id: f.doc_kind for f in by_id.values()}
-    facts = list(by_id.values())
-    docs_set = set(docs)
+    """The reasoning, in the organiser's shape: an opening sentence; "What the records show:" one numbered fact per
+    sentence, each ending with its document; "Why this is not an error:"; "Entries:"; "Extent:"; "Not to blame:".
+    `compact` 1 shortens who is not to blame, 2 also drops detail lines (a tie already shown another way), 3 the
+    extent, 4 supporting facts too; the person's own words and the tie between the person and the money stay."""
     ids = [e.entry_id for e in entries]
-    out = [_opening(name, case.person_id, title, cases, ids)]
-    # the person's own words (full) and recorded acts
-    words, acts, seen_q = [], [], set()
-    for c in cases:
-        for _, f in _component_facts(c, by_id):
-            key = re.sub(r"\s+", " ", f.quote.strip())
-            if f.person_id != case.person_id or f.kind not in ACT_KINDS or key in seen_q:
-                continue
-            seen_q.add(key)
-            (words if f.kind in ("statement", "sent_message") else acts).append(f)
-    quote_len = 2000 if compact < 3 else 160
-    if words:
-        said = "; ".join(f"\"{_quote(f.quote, quote_len)}\" ({f.doc_kind.replace('_', ' ')} {f.document_id})"
-                         for f in sorted(words, key=lambda f: (f.date or "", f.document_id, f.locator, f.fact_id))[:3])
-        out.append(_sentence(f"In {name}'s own words: {said}"))
-    form = [f for f in acts if f.kind != "claimed_by"]
-    if form:
-        did = "; ".join(f"\"{_quote(f.quote, quote_len if compact < 3 else 120)}\" ({f.doc_kind.replace('_', ' ')} "
-                        f"{f.document_id})" for f in form[:3])
-        out.append(_sentence(f"What the records show {name} did: {did}"))
-    # every leg once
-    covered_accounts: set[str] = set()
-    seen: list[str] = []
-    limit = {0: 2000, 1: 2000, 2: 450}.get(compact, 300)
-    legs = [comp for c in cases for comp in c.components if comp.name == "contradiction"]
-    legs.sort(key=lambda comp: getattr(comp, "route", "") != "routed_account")  # plain routing sentences first
-    for comp in legs:
-        summary = _plain(_clean(comp.summary), name)
-        accounts = {a.upper() for a in ACCOUNT.findall(summary)}
-        if getattr(comp, "route", "") != "routed_account" and accounts and accounts <= covered_accounts:
-            continue  # the same leg again in a check's words
-        key = re.sub(r"doc-\w+", "", summary)
-        if key in seen:
-            continue
-        seen.append(key)
-        if getattr(comp, "route", "") == "routed_account":
-            covered_accounts |= accounts
-        out.append(_sentence(f"The documents show: {_shorten(summary, limit).rstrip('.')} "
-                             f"({_docs_text(comp.document_ids[:4], doc_kind)})"))
-    for c in cases:
-        for comp in c.components:
-            if comp.name != "own_benefit":
-                continue
-            summary = _plain(_clean(comp.summary), name)
-            key = re.sub(r"doc-\w+", "", summary)
-            if key in seen or any(key in x or x in key for x in seen if len(x) > 40):
-                continue
-            seen.append(key)
-            out.append(_sentence(f"How {name} benefits: {_shorten(summary, limit)} "
-                                 f"({_docs_text(comp.document_ids[:4], doc_kind)})"))
-    # each cited entry in one clause
+    story = _Story(case, people, by_id, docs, also, ids, ledger)
+    acts = story.acts()
+    money = story.money()
+    ties = story.ties()
+    words = story.words()
+    lines = acts + money + ties + words + story.others()
+    lines = [ln for ln in lines if not FORBIDDEN.search(ln.text)]
+    lines = [ln for ln in lines if ln.words or ln.weight < {2: 2, 3: 2, 4: 1}.get(compact, 3)]
+    out = [story.opening(case.hypothesis.scheme)]
+    out.append("What the records show:\n" + "\n".join(f"{i}. {ln.render()}" for i, ln in enumerate(lines, start=1)))
+    why = [s for s in story.why() if not FORBIDDEN.search(s)]
+    if why:
+        out.append("Why this is not an error: " + " ".join(why))
     reasons: dict[str, str] = {}
-    for c in cases:
+    for c in [case, *also]:
         reasons.update(getattr(c, "scheme_entry_reasons", None) or {})
-    clauses = [_entry_clause(e, reasons.get(e, ""), docs_set, doc_kind) if reasons.get(e) else
-               f"{e} is a payment the documents above tie to the scheme" for e in ids]
+    clauses = [f"{e}: {story.entry_clause(e, reasons.get(e, ''), set(docs))}" for e in ids]
     if clauses:
-        out.append(_sentence("The entries cited: " + "; ".join(clauses)))
-    # why it is not an error (each knowing act once, by route)
-    knowing, routes_seen = [], set()
-    for c in cases:
-        for comp in c.components:
-            if comp.name not in ("knowledge", "motive", "decision"):
-                continue
-            route = getattr(comp, "route", "") or comp.summary
-            if compact >= 1 and route in routes_seen:
-                continue
-            summary = _plain(_clean(comp.summary), name)
-            key = re.sub(r"doc-\w+", "", summary)
-            if key in seen:
-                continue
-            seen.append(key)
-            routes_seen.add(route)
-            knowing.append((comp, summary))
-    for comp, summary in knowing[:3]:
-        out.append(_sentence(f"This is not an error: {_shorten(summary, limit)} "
-                             f"({_docs_text(comp.document_ids[:3], doc_kind)})"))
-    if extent:
-        out.append(_sentence(extent))
-    blameless = _not_to_blame(case, around, people, set(ids), short=compact >= 1)
-    if blameless:
-        out.append(blameless)
-    text = " ".join(out)
-    return _with_names(_restore_ids(text, facts), _id_names(people, cases, facts))
+        out.append("Entries:\n" + "\n".join(f"- {c}." for c in clauses))
+    if extent and compact < 3:
+        out.append("Extent: " + _sentence(extent))
+    body = "\n".join(out)
+    blame = story.not_to_blame(around, body, short=compact >= 1)
+    if blame and not FORBIDDEN.search(blame):
+        out.append("Not to blame: " + blame)
+    text = "\n".join(line for part in out for line in part.split("\n") if not FORBIDDEN.search(line))
+    text = _outside_quotes(text, lambda s: _with_names(_restore_ids(s, list(by_id.values())),
+                                                       _id_names(people, [case, *also], list(by_id.values()))))
+    return _ids_once(text)
 
 
 def extent_sentence(case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact], cited: list[str],
@@ -543,31 +1152,6 @@ def extent_sentence(case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact],
             f"change; the {len(cited)} cited are the ones for which documents were examined, so the others are not cited")
 
 
-def _not_to_blame(case: CaseFile, around: list[CaseFile], people: PeopleGraph, entries: set[str],
-                  short: bool = False) -> str:
-    keyed, approved = [], []
-    for other in around:
-        if other.person_id == case.person_id or other.status not in ("open", "cleared"):
-            continue
-        roles = {r.role for r in other.roles}
-        person = people.by_id(other.person_id)
-        who = person.name if person else other.person_name or other.person_id
-        if "preparer" in roles and who not in keyed:
-            keyed.append(who)
-        elif "approver" in roles and who not in approved:
-            approved.append(who)
-    if short:
-        keyed, approved = keyed[:1], approved[:1]
-    parts = []
-    if keyed:
-        parts.append(f"{', '.join(keyed[:3])} only keyed the entries")
-    if approved:
-        parts.append(f"{', '.join(approved[:3])} only approved {'them' if keyed else 'the entries'}")
-    if not parts:
-        return ""
-    return _sentence(" and ".join(parts) + "; no document shows them arranging the payments or benefiting")
-
-
 def _sentences(text: str) -> list[str]:
     """Split into sentences, never inside a quotation."""
     out, start = [], 0
@@ -577,25 +1161,6 @@ def _sentences(text: str) -> list[str]:
             start = m.end()
     out.append(text[start:])
     return [s for s in out if s]
-
-
-def _drop_forbidden(text: str) -> str:
-    """Drop any sentence carrying a word that does not belong in the reasoning (never edit inside a quote)."""
-    return " ".join(s for s in _sentences(text) if not FORBIDDEN.search(s))
-
-
-def _shorten(summary: str, limit: int) -> str:
-    """A long summary cut at a clause boundary ("; ") outside quotations, at most `limit` characters."""
-    if len(summary) <= limit:
-        return summary
-    parts, kept = summary.split("; "), []
-    for part in parts:
-        candidate = "; ".join([*kept, part])
-        if len(candidate) > limit and kept and candidate.count('"') % 2 == 0:
-            break
-        kept.append(part)
-    text = "; ".join(kept)
-    return text if text.count('"') % 2 == 0 else summary[:limit].rsplit('"', 1)[0].rstrip("; :")
 
 
 class Reworded(BaseModel):
@@ -649,18 +1214,20 @@ def write_reasoning(case: CaseFile, people: PeopleGraph, llm=None, *, facts: Ite
     entries = select_entries(case, by_id, people, also=also, ledger=ledger)
     docs = select_documents(case, by_id, received, also=also)
     extent = extent_sentence(case, people, by_id, [e.entry_id for e in entries], also=also, ledger=ledger)
-    for compact in (0, 1, 2, 3):
-        text = _drop_forbidden(_template(case, people, by_id, entries, docs, around, also, ledger, compact=compact,
-                                         extent=extent))
-        if len(text) <= limit:
+    for compact in (0, 1, 2, 3, 4):  # past the target: shorter "not to blame", then detail; past the limit: more
+        text = _template(case, people, by_id, entries, docs, around, also, ledger, compact=compact, extent=extent)
+        if len(text) <= (min(limit, TARGET_REASONING) if compact < 2 else limit):
             break
-    if len(text) > limit:  # still too long: whole sentences go from the end, never mid-quote
-        sentences = _sentences(text)
-        while len(" ".join(sentences)) > limit and len(sentences) > 2:
-            sentences.pop()
-        text = " ".join(sentences)
+    if len(text) > limit:  # still too long: whole lines go from the end, never the person's own words
+        lines = text.split("\n")
+        for i in range(len(lines) - 1, 0, -1):
+            if len("\n".join(lines)) <= limit:
+                break
+            if '"' not in lines[i] and not lines[i].endswith(":"):
+                del lines[i]
+        text = "\n".join(lines)
     if judgement:
-        return f"{text} {judgement}".strip()
+        return f"{text}\n{judgement}".strip()
     if llm is not None:
         try:
             result = llm.extract([REWORD_PROMPT, text], Reworded)
