@@ -66,6 +66,13 @@ class Context:
         self.entry_shapes = {re.sub(r"\d", "0", e) for f in facts for e in f.entry_ids}
         self.notes: dict[str, list[str]] = defaultdict(list)
         self._cache: dict[str, object] = {}
+        # per-document indexes (performance only): established facts, the entry a field names, the counterparty
+        # references, and reference -> documents in document order
+        self._established: dict[str, list[Fact]] = {}
+        self._named: dict[str, str | None] = {}
+        self._refs: dict[str, set[str]] = {}
+        self._docs_by_ref: dict[str, list[str]] | None = None
+        self._doc_pos = {doc: i for i, doc in enumerate(self.by_doc)}
         self._staff_by_name: dict[str, list[str]] = defaultdict(list)
         if people is not None:
             for person in people.persons():
@@ -81,7 +88,10 @@ class Context:
     # --- documents ---------------------------------------------------------------------------
 
     def doc_facts(self, doc: str) -> list[Fact]:
-        return [f for f in self.by_doc.get(doc, []) if established(f)]
+        found = self._established.get(doc)
+        if found is None:
+            found = self._established[doc] = [f for f in self.by_doc.get(doc, []) if established(f)]
+        return list(found)
 
     def doc_kind(self, doc: str) -> str:
         return self.by_doc[doc][0].doc_kind if self.by_doc.get(doc) else ""
@@ -96,9 +106,28 @@ class Context:
         return any(f.kind == kind for f in self.doc_facts(doc))
 
     def _named_entry(self, doc: str) -> str | None:
-        named = {f.value for f in self.doc_facts(doc) if f.kind == "field" and not f.details
-                 and self.is_entry_id(f.value)}
-        return named.pop() if len(named) == 1 else None
+        if doc not in self._named:
+            named = {f.value for f in self.doc_facts(doc) if f.kind == "field" and not f.details
+                     and self.is_entry_id(f.value)}
+            self._named[doc] = named.pop() if len(named) == 1 else None
+        return self._named[doc]
+
+    def _doc_refs(self, doc: str) -> set[str]:
+        if doc not in self._refs:
+            self._refs[doc] = {f.counterparty for f in self.doc_facts(doc) if f.counterparty}
+        return self._refs[doc]
+
+    def _docs_sharing_refs(self, doc: str) -> list[str]:
+        """Other documents sharing a counterparty reference with `doc`, in document order."""
+        if self._docs_by_ref is None:
+            index: dict[str, list[str]] = defaultdict(list)
+            for other in self.by_doc:
+                for ref in self._doc_refs(other):
+                    index[ref].append(other)
+            self._docs_by_ref = index
+        found = {other for ref in self._doc_refs(doc) for other in self._docs_by_ref.get(ref, ())}
+        found.discard(doc)
+        return sorted(found, key=self._doc_pos.__getitem__)
 
     def doc_entry(self, doc: str) -> str | None:
         """The ledger entry a document is about: a field naming one entry; else its only requested entry;
@@ -109,12 +138,10 @@ class Context:
         entries = self.doc_entries(doc)
         if len(entries) == 1:
             return entries[0]
-        refs = {f.counterparty for f in self.doc_facts(doc) if f.counterparty}
-        for other in self.by_doc:
-            if other != doc and refs & {f.counterparty for f in self.doc_facts(other) if f.counterparty}:
-                found = self._named_entry(other)
-                if found and found in entries:
-                    return found
+        for other in self._docs_sharing_refs(doc):
+            found = self._named_entry(other)
+            if found and found in entries:
+                return found
         return None
 
     def payment_date(self, facts: list[Fact]) -> tuple[date | None, Fact | None]:

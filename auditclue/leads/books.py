@@ -29,6 +29,7 @@ the person a memo names by employee number (`memo_person`).
 from __future__ import annotations
 
 import calendar
+import gc
 import json
 import re
 from collections import Counter, defaultdict
@@ -371,10 +372,24 @@ def fiscal_calendar(db: chs.Session) -> Calendar:
 # ---------------------------------------------------------------- entry rows
 
 
+_REFERENCE_TOKEN = re.compile(r"[A-Za-z]*\d[\w/.-]*")
+_NON_ALNUM = re.compile(r"[^A-Za-z0-9]+")
+
+
 def memo_family(memo: str) -> str:
     """The memo with digit runs and reference-like tokens collapsed: 'Acme inv 12-3' -> 'acme inv #'."""
-    text = re.sub(r"[A-Za-z]*\d[\w/.-]*", "#", memo.lower())
+    text = _REFERENCE_TOKEN.sub("#", memo.lower())
     return " ".join(text.split())
+
+
+def _query_compact(db: chs.Session, sql: str) -> list[dict]:
+    """`query_rows` read in one JSON document (JSONCompact: the same values, one parse instead of one per row)."""
+    data = db.query(sql, "JSONCompact").data()
+    if not data.strip():
+        return []
+    parsed = json.loads(data)
+    names = [m["name"] for m in parsed["meta"]]
+    return [dict(zip(names, row)) for row in parsed["data"]]
 
 
 def _staff_numbers(db: chs.Session, columns: dict[str, set[str]]) -> dict[str, str]:
@@ -391,12 +406,23 @@ def entry_rows(db: chs.Session) -> list[dict]:
     cache = _cache(db)
     if "rows" in cache:
         return cache["rows"]
+    # a million small containers: the cyclic collector would rescan them all again and again while they are built
+    enabled = gc.isenabled()
+    gc.disable()
+    try:
+        return _build_entry_rows(db, cache)
+    finally:
+        if enabled:
+            gc.enable()
+
+
+def _build_entry_rows(db: chs.Session, cache: dict) -> list[dict]:
     types = account_types(db)
     columns = table_columns(db)
     rev, exp = types.of("revenue"), types.of("expense")
     line_cols = columns.get("ledger_lines", set())
     source_expr = "min(toString(source))" if "source" in line_cols else "''"
-    lines = query_rows(db, f"""
+    lines = _query_compact(db, f"""
 SELECT entry_number, min(posting_date) AS d, {source_expr} AS source,
        toFloat64(sumIf(credit, account IN {_in(rev)}) - sumIf(debit, account IN {_in(rev)})) AS revenue_net,
        toFloat64(sumIf(debit, account IN {_in(exp)}) - sumIf(credit, account IN {_in(exp)})) AS expense_net,
@@ -409,7 +435,7 @@ FROM ledger_lines GROUP BY entry_number ORDER BY entry_number""")
     pick = [c for c in ("memo", "document_number", "preparer_id", "approver_id", "source") if c in ent_cols]
     meta = {}
     if "entries" in columns and pick:
-        for r in query_rows(db, f"SELECT entry_number, {', '.join(pick)} FROM entries ORDER BY entry_number"):
+        for r in _query_compact(db, f"SELECT entry_number, {', '.join(pick)} FROM entries ORDER BY entry_number"):
             meta[r["entry_number"]] = r
     numbers = _staff_numbers(db, columns)
     out = []
@@ -427,7 +453,7 @@ FROM ledger_lines GROUP BY entry_number ORDER BY entry_number""")
             "family": memo_family(memo),
         }
         row["profit"] = round(row["revenue_net"] - row["expense_net"], 2)
-        row["memo_tokens"] = [t for t in re.split(r"[^A-Za-z0-9]+", memo) if t]
+        row["memo_tokens"] = [t for t in _NON_ALNUM.split(memo) if t]
         out.append(row)
     _memo_persons(out, numbers)
     cache["rows"] = out
@@ -449,14 +475,18 @@ def _memo_persons(rows: list[dict], numbers: dict[str, str]) -> None:
         for t in set(r["memo_tokens"]):
             if t in numbers:
                 by_source[r["source"]][t] += 1
+    date_part: dict[str, re.Pattern] = {}  # compiled once per employee number (the re cache holds only 512)
     for r in rows:
         r["memo_person"] = ""
         common = by_source[r["source"]]
         for t in r["memo_tokens"]:
-            if t in numbers and common[t] * 2 <= size[r["source"]] and not re.search(
-                    rf"(?:^|\D)(?:{t}[-/.]\d{{1,2}}|\d{{1,2}}[-/.]{t})(?:\D|$)", r["memo"]):
-                r["memo_person"] = numbers[t]
-                break
+            if t in numbers and common[t] * 2 <= size[r["source"]]:
+                pattern = date_part.get(t)
+                if pattern is None:
+                    pattern = date_part[t] = re.compile(rf"(?:^|\D)(?:{t}[-/.]\d{{1,2}}|\d{{1,2}}[-/.]{t})(?:\D|$)")
+                if not pattern.search(r["memo"]):
+                    r["memo_person"] = numbers[t]
+                    break
 
 
 def rows_by_id(db: chs.Session) -> dict[str, dict]:
