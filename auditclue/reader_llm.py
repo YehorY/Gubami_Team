@@ -19,6 +19,7 @@ from pydantic import BaseModel
 from auditclue.facts import ACTOR_KINDS, FACT_KINDS, Fact
 from auditclue.models import Document
 from auditclue.reader_common import (
+    SENDER_LABELS,
     SIGNATORY_KEY,
     Parsed,
     clean,
@@ -188,31 +189,62 @@ def _registry_digits(text: str) -> str:
     return digits if len(digits) >= 6 else ""
 
 
+def _sender_role(fact: Fact) -> bool:
+    """A Gemini fact naming the document's issuer, seller or sender (never an addressee role)."""
+    return fact.kind == "issuer" or norm_label(fact.label or "") in SENDER_LABELS
+
+
+def _has_number(texts, value: str) -> bool:
+    wanted = _registry_digits(value)
+    return any(_squash(token) == _squash(value) or (wanted and _registry_digits(token) == wanted)
+               for text in texts if text for token in re.findall(r"[\w-]*\d[\w-]*", text))
+
+
 def _issuer_confirmed(fact: Fact, llm_facts: list[Fact]) -> bool:
-    """Gemini gives the same issuer name, and (when the parser attached one) the same registry number."""
-    if _squash(fact.subject_name or "") not in _names_written(llm_facts):
-        return False
-    if not fact.value:
-        return True
-    wanted = _registry_digits(fact.value)
-    # the number may be written inside a longer value ("9 Mill Lane; Tolland; REG-1234567")
-    return any(_squash(token) == _squash(fact.value) or (wanted and _registry_digits(token) == wanted)
-               for other in llm_facts for text in (other.value, other.subject_name, other.counterparty) if text
-               for token in re.findall(r"[\w-]*\d[\w-]*", text))
+    """ONE Gemini fact in an issuer/seller/sender role gives the issuer's name and, when the parser attached
+    one, its registry number: in that same fact, or in a fact with the very same quote. A name in an
+    addressee role, or a name and a number found in unrelated facts, is not agreement."""
+    for other in llm_facts:
+        if not _sender_role(other) or not same_name(other.subject_name or "", fact.subject_name or ""):
+            continue
+        if not fact.value:
+            return True
+        texts = [other.value, other.counterparty, other.quote]
+        texts += [t for g in llm_facts if g.quote and g.quote == other.quote for t in (g.value, g.subject_name)]
+        if _has_number(texts, fact.value):
+            return True
+    return False
 
 
-def _entity_checks(result: list[Fact], llm_facts: list[Fact], warnings: list[str]) -> list[Fact]:
-    """An owner/director link is established only if the entity it is attached to is: the parser's
-    entity row is established (Gemini named the same entity under the same label), or, with no entity
-    row, Gemini wrote that entity's name. A signatory's organisation is checked by `_agree`."""
+def _entity_checks(result: list[Fact], llm_facts: list[Fact], warnings: list[str], text: str | None
+                   ) -> list[Fact]:
+    """An owner/director link is established only on an established entity.
+
+    - With entity rows: the link's entity must be one of them, established (Gemini named the same
+      entity under the same label). An entity Gemini read that the parser did not puts every link on review.
+    - With no entity row: never by default. Only when Gemini names exactly one entity explicitly (a fact
+      labelled `entity`) and that name is in the document text; the link is then attached to that name.
+    A signatory's organisation is checked by `_agree`."""
     rows = {_squash(f.subject_name or ""): f for f in result if _is_entity_row(f) and f.source == "parser"}
-    written = _names_written(llm_facts)
+    named: dict[str, str] = {}
+    for other in llm_facts:
+        name = other.subject_name or other.value
+        if norm_label(other.label or "") == ENTITY_LABEL and name:
+            named.setdefault(_squash(name), clean(name))
+    unknown = [name for key, name in named.items() if rows and key not in rows]
+    if unknown:
+        warnings.append(f"review: Gemini read the entity {', '.join(repr(n) for n in unknown)} that the parser did "
+                        f"not ({', '.join(repr(f.subject_name) for f in rows.values())}); owner/director links "
+                        "need review")
+    sole = next(iter(named.values())) if len(named) == 1 and not rows else None
+    sole_found = sole is not None and text is not None and _squash(sole) in text
     checked = []
     for fact in result:
         if fact.kind in ENTITY_KINDS and fact.source == "parser" and not fact.needs_review:
-            entity = _squash(fact.counterparty or "")
-            row = rows.get(entity)
-            if not entity or (row.needs_review if row is not None else entity not in written):
+            row = rows.get(_squash(fact.counterparty or ""))
+            if not rows and sole_found:
+                fact = fact.model_copy(update={"counterparty": sole})
+            elif row is None or row.needs_review or unknown:
                 warnings.append(f"review: {fact.kind} {fact.subject_name!r} is attached to {fact.counterparty!r}, "
                                 "an entity Gemini did not confirm")
                 fact = fact.model_copy(update={"needs_review": True})
@@ -221,7 +253,8 @@ def _entity_checks(result: list[Fact], llm_facts: list[Fact], warnings: list[str
 
 
 def reconcile(parser_facts: list[Fact], llm_facts: list[Fact], primary_id: str | None = None, *,
-              pdf: bool = False, reading: list[Fact] | None = None) -> tuple[list[Fact], list[str]]:
+              pdf: bool = False, reading: list[Fact] | None = None, text: str | None = None
+              ) -> tuple[list[Fact], list[str]]:
     """Parser and Gemini read the same document. A person-naming fact is established only where both
     agree on (kind, person) (see `_agree`); otherwise both versions are kept with `needs_review=True` and
     the reason is returned. Non-person parser facts stay as they are (an uncertain one is confirmed when
@@ -268,7 +301,7 @@ def reconcile(parser_facts: list[Fact], llm_facts: list[Fact], primary_id: str |
         if index not in matched:
             warnings.append(f"review: Gemini read {fact.kind} {fact.subject_name!r}; the parser did not")
             result.append(fact.model_copy(update={"needs_review": True}))
-    result = _entity_checks(result, written, warnings)
+    result = _entity_checks(result, written, warnings, _squash(text) if text is not None else None)
     if primary_id:
         confirmed = any(names_person(f) and f.person_id == primary_id and not f.needs_review for f in result)
         if not confirmed:

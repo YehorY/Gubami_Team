@@ -234,6 +234,10 @@ class _Builder:
         self.reviewing = False  # facts added now come from a spot the parser was unsure about
         values = {norm_label(p.label): p.raw for p in parsed.pairs if not is_empty(p.raw)}
         self.entity = values.get("entity")
+        # every entity row, with its (page, line) when the format has lines: owner/director rows attach to
+        # the nearest entity row above their table (see `entity_for`)
+        self.entities = [(_position(p.locator), p.raw) for p in parsed.pairs
+                         if norm_label(p.label) == "entity" and not is_empty(p.raw)]
         primary_id = values.get(PRIMARY_ID_LABEL, "")
         self.primary_id = primary_id if PERSON_ID.match(primary_id) else None
         self.primary_pair = next(
@@ -333,12 +337,31 @@ class _Builder:
                  primary=primary, primary_name=is_primary)
         self.reviewing = reviewing
 
+    def entity_for(self, table) -> tuple[str | None, bool]:
+        """(entity, unclear) for an owner/director table: the one entity of the document, or the nearest
+        entity row above the table. With several entities and no entity row above it, it is unclear."""
+        names = list(dict.fromkeys(name for _, name in self.entities))
+        if len(names) <= 1:
+            return (names[0] if names else None), False
+        above = [(position, name) for position, name in self.entities
+                 if position is not None and table.position is not None and position < table.position]
+        if above:
+            return max(above)[1], False
+        self.warn(f"{table.locator}: owner/director rows with several entities in the document "
+                  f"({', '.join(repr(n) for n in names)}) and none above the table", unsure=True)
+        return None, True
+
     def table(self, table) -> None:
         rows = [(index, row) for index, row in enumerate(table.rows) if row and not all(is_empty(c) for c in row)]
         single = len(rows) == 1
         party_column = next((h for h in table.headers if norm_label(h) in LINE_PARTY_COLUMNS), None)
         first_header = table.headers[0] if table.headers else None
         registry = is_registry_kind(self.kind)
+        entity: str | None = None
+        unclear = False
+        if any(column_kind(table.title, h, headers=table.headers, registry=registry)[0] in ("owner_of", "director")
+               for h in table.headers):
+            entity, unclear = self.entity_for(table)
         for number, (index, row) in enumerate(rows, start=1):
             self.reviewing = index in table.uncertain_rows
             cells = dict(zip(table.headers, row, strict=False))
@@ -373,7 +396,7 @@ class _Builder:
                 if value_column:
                     value = next((details[h] or None for h in cells if norm_label(h) == value_column), None)
                 if kind in ("owner_of", "director"):
-                    counterparty = self.entity
+                    counterparty = entity
                 elif kind in ROW_COUNTERPARTY_COLUMN:
                     counterparty = next((c for h, c in cells.items() if norm_label(h) == ROW_COUNTERPARTY_COLUMN[kind]
                                          and not is_empty(c)), None) or (row_key if column != first_header else None)
@@ -381,7 +404,8 @@ class _Builder:
                     counterparty = row_key if column != first_header else None
                 if kind in ACTOR_KINDS:
                     self.add(kind, column, cell, locator, quote, counterparty=counterparty, value=value,
-                             date=_row_date(table.headers, row, kind), details=details)
+                             date=_row_date(table.headers, row, kind), details=details,
+                             needs_review=unclear and kind in ("owner_of", "director"))
                     emitted = True  # an actor fact carries the whole row in `details`
                 else:
                     self.add(kind, column, cell, locator, quote, counterparty=counterparty, details=details,
@@ -424,6 +448,30 @@ class _Builder:
                          refs[number].text)
 
 
+def _position(locator: str) -> tuple[int, int] | None:
+    match = re.match(r"page (\d+) line (\d+)", locator or "")
+    return (int(match.group(1)), int(match.group(2))) if match else None
+
+
+def _demote_unknown_signatories(builder: "_Builder") -> None:
+    """A signatory needs an organisation that is also a party of the document (a party, the issuer or
+    the entity): "Signed for Warehouse" with no party "Warehouse" is a plain field, not a signatory."""
+    parties = {_squash(f.subject_name or "") for f in builder.facts
+               if f.kind in ("party", "issuer") and f.subject_name and not f.details.get(SIGNATORY_KEY)}
+    parties |= {_squash(name) for _, name in builder.entities}
+    facts = []
+    for fact in builder.facts:
+        org = fact.details.get(SIGNATORY_KEY) if fact.kind == "party" else None
+        if org and _squash(org) not in parties:
+            data = fact.model_dump()
+            data.update(fact_id="", kind="field", subject_name=None, person_id=None, resolution=None,
+                        value=fact.subject_name, counterparty=builder.reference,
+                        details={k: v for k, v in fact.details.items() if k != SIGNATORY_KEY})
+            fact = Fact(**data)
+        facts.append(fact)
+    builder.facts = facts
+
+
 def build(doc: Document, parsed: Parsed) -> _Builder:
     builder = _Builder(doc, parsed)
     for pair in parsed.pairs:
@@ -433,6 +481,7 @@ def build(doc: Document, parsed: Parsed) -> _Builder:
     for message in parsed.messages:
         builder.message(message)
     builder.mentions()
+    _demote_unknown_signatories(builder)
     return builder
 
 

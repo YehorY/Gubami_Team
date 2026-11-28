@@ -54,7 +54,10 @@ _REGISTRY_ID = re.compile(r"^[A-Z]{2,}-\d{4,}$")
 _ISSUER_BLOCK_LINES = 15  # how far below the letterhead name its block (address, registry ID) may go
 _LETTERHEAD_LINES = 8
 _TABLE_GAP = 4  # more blank lines than this between rows ends a table
-_MARKER = re.compile(r"^\d{1,2}$")  # a printed field number ("ENTITY   01"): never a label's value
+# a printed field number: in a label grid where several labels on one line are each followed by a 1-2
+# digit number ("ENTITY  01   LEGAL FORM  02") and the values sit on the next line, the numbers are
+# markers, never values. Anywhere else a 1-2 digit value is kept ("Terms (days)  30").
+_MARKER = re.compile(r"^\d{1,2}$")
 _ENDS_WITH_REF = re.compile(r"\(\s*p-\d+\s*\)\s*$")
 _HAS_REF = re.compile(r"\(\s*p-\d+\s*\)")
 
@@ -145,6 +148,7 @@ class _Page:
         self.heading: str | None = None
         self.title_candidate: tuple[int, str] | None = None  # the previous line, when it is title-shaped
         self.header_lines: set[int] = set()  # line numbers of this page that look like table headers
+        self.marker_lines: set[int] = set()  # lines of this page in the field-number marker layout
         self.last_number = -10  # the previous non-empty line of this page
         self.pending: list[tuple[int, int, str, int]] = []  # lone labels: start, end, label, line
         # labelled values that a wrapped line may continue: label start, value start, value end, pair, line
@@ -154,6 +158,7 @@ class _Page:
         self.page = page_number
         self.pending, self.previous_pairs, self.heading = [], [], None
         self.title_candidate, self.header_lines, self.last_number = None, set(), -10
+        self.marker_lines = set()
         if self.table is not None:
             self.carried, self.break_noted = True, False
             # line numbers restart; nothing on the new page continues the last row of the old one
@@ -174,7 +179,7 @@ class _Page:
         if self.title_candidate is not None:
             title = self.title_candidate[1]  # the title line directly above the header, in any case
         base = f'page {self.page} table "{title}"' if title else f"page {self.page} table {number}"
-        self.table = Table(texts, [], base, title)
+        self.table = Table(texts, [], base, title, position=(self.page, number))
         self.spans = [(s, s + len(t)) for s, t in segs]
         self.parsed.tables.append(self.table)
         self.heading = None
@@ -284,7 +289,7 @@ class _Page:
             labels_a_row = (index is not None and index + 1 < len(segs) and bool(_LABEL_LIKE.match(segs[index][1]))
                             and not self.is_label(segs[index + 1][1])
                             and not any(_below(s, e, segs[index + 1]) for s, e, _, _ in self.pending))
-            if index is not None and _MARKER.match(segs[index][1]):
+            if index is not None and line_number in self.marker_lines and _MARKER.match(segs[index][1]):
                 index = None
             if index is not None and not self.is_label(segs[index][1]) and not labels_a_row:
                 consumed.add(index)
@@ -316,6 +321,9 @@ class _Page:
                 consumed.add(index)
                 self.parsed.pairs.append(Pair("Party", [text], f"{locator} party {index + 1}"))
             return
+        markers = sum(1 for i in range(len(segs) - 1) if self.is_label(segs[i][1]) and _MARKER.match(segs[i + 1][1]))
+        if markers >= 2:
+            self.marker_lines.add(number)
         index = 0
         while index < len(segs):
             if index in consumed:
@@ -324,7 +332,7 @@ class _Page:
             start, text = segs[index]
             following = segs[index + 1] if index + 1 < len(segs) and index + 1 not in consumed else None
             if self.is_label(text):
-                if following is not None and _MARKER.match(following[1]):
+                if following is not None and number in self.marker_lines and _MARKER.match(following[1]):
                     consumed.add(index + 1)  # "ENTITY  01": the value is below the label, not the marker
                     following = None
                 if following is not None and not self.is_label(following[1]):

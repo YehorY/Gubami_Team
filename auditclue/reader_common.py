@@ -36,6 +36,7 @@ class Table:
     locator: str  # base locator, e.g. 'lines "Shareholders"'
     title: str | None = None
     uncertain_rows: set[int] = field(default_factory=set)  # indexes into `rows` the parser guessed at
+    position: tuple[int, int] | None = None  # (page, line) of the header, when the format has lines (PDF)
 
 
 @dataclass
@@ -263,12 +264,13 @@ def label_kind(label: str, value: str) -> str:
 # Ownership and control tables (`owner_of` / `director` rows from a section title) are read only on a
 # registry-type document (its kind names a register) or from a table that has the kind's value column
 # (`holding`, `role`): "Team members" or "Account managers" elsewhere name no owner or director.
-REGISTRY_KIND_WORDS = ("registry", "register")
 _CONTROL_KINDS = ("owner_of", "director")
 
 
 def is_registry_kind(doc_kind: str) -> bool:
-    return any(word in (doc_kind or "").casefold() for word in REGISTRY_KIND_WORDS)
+    """A registry-type document: kind `registry` or `registry_<something>` (`registry_extract`)."""
+    kind = (doc_kind or "").casefold()
+    return kind == "registry" or kind.startswith("registry_")
 
 
 def column_kind(section: str | None, column: str, *, headers: list[str] | None = None,

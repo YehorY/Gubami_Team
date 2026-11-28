@@ -1438,8 +1438,8 @@ MARKED_REGISTRY = (
     + "    Company registry extract\n\n"
     + "    " + "ENTITY".ljust(86) + "01".ljust(11) + "LEGAL FORM".ljust(86) + "02\n"
     + "    " + "Quillon Rivet Works Ltd".ljust(97) + "Corporation\n\n"
-    + "    " + "STATUS".ljust(86) + "05\n"
-    + "    active\n\n"
+    + "    " + "STATUS".ljust(86) + "05".ljust(11) + "JURISDICTION".ljust(86) + "03\n"
+    + "    " + "active".ljust(97) + "State of Nowhere\n\n"
     + "    SHAREHOLDERS\n\n"
     + "   " + "NAME".ljust(60) + "HOLDING".ljust(40) + "SINCE\n\n"
     + "   " + "Ann B. Example".ljust(60) + "100 percent".ljust(40) + "31 Dec 2010\n\n"
@@ -1501,10 +1501,12 @@ def test_issuer_is_established_only_when_gemini_gives_the_same_name_and_number(t
     facts = read_document(doc, STAFF, None)
     issuer = only(facts, "issuer")
     assert (issuer.subject_name, issuer.value) == ("Sellco Gear Works Ltd", "REG-11111111") and issuer.needs_review
-    same = [{"kind": "party", "label": "FROM", "subject_name": "Sellco Gear Works Ltd", "quote": "Sellco Gear Works Ltd"},
+    same = [{"kind": "party", "label": "FROM", "subject_name": "Sellco Gear Works Ltd",
+             "quote": "Sellco Gear Works Ltd REG-11111111"},  # round 2: name and number in one sender fact
             {"kind": "field", "label": "REG", "value": "REG-11111111", "quote": "REG-11111111"}]
     assert not only(read_document(doc, STAFF, FakeLlm(same), cache_dir=tmp_path / "a"), "issuer").needs_review
-    other_number = [same[0], {"kind": "field", "label": "REG", "value": "REG-99999999", "quote": "REG-99999999"}]
+    other_number = [{"kind": "party", "label": "FROM", "subject_name": "Sellco Gear Works Ltd",
+                     "quote": "Sellco Gear Works Ltd REG-99999999"}]
     assert only(read_document(doc, STAFF, FakeLlm(other_number), cache_dir=tmp_path / "b"), "issuer").needs_review
     no_name = [same[1]]
     assert only(read_document(doc, STAFF, FakeLlm(no_name), cache_dir=tmp_path / "c"), "issuer").needs_review
@@ -1527,7 +1529,8 @@ def test_ownership_from_a_title_only_on_registry_documents_or_holding_role_table
 
 
 def test_signatories_carry_an_explicit_marker_and_the_prefix_rule_is_narrow(tmp_path, monkeypatch):
-    rows = [("Signed for Quillon Rivet Works Ltd", "Ann B. Example"), ("Signed for goods", "Bob C. Sample"),
+    rows = [("Customer", "Quillon Rivet Works Ltd"),  # round 2: the organisation signed for is a party
+            ("Signed for Quillon Rivet Works Ltd", "Ann B. Example"), ("Signed for goods", "Bob C. Sample"),
             ("Signed for delivery by", "Bob C. Sample"), ("Signed for on", "2025-01-02")]
     html = ('<html><head><title>Contract file C-1</title></head><body><table class="kv">'
             + "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in rows) + "</table></body></html>")
@@ -1535,7 +1538,8 @@ def test_signatories_carry_an_explicit_marker_and_the_prefix_rule_is_narrow(tmp_
     signed = [f for f in facts if is_signatory(f)]
     assert [(f.kind, f.subject_name, f.details["signatory_for"]) for f in signed] == [
         ("party", "Ann B. Example", "Quillon Rivet Works Ltd")]
-    assert not [f for f in facts if f.kind == "party" and f.label != "Signed for Quillon Rivet Works Ltd"]
+    assert not [f for f in facts if f.kind == "party" and f.label not in ("Signed for Quillon Rivet Works Ltd",
+                                                                           "Customer")]
 
 
 def test_signatory_agreement_needs_the_same_organisation(tmp_path, monkeypatch):
@@ -1572,3 +1576,136 @@ def test_malformed_cache_entry_leaves_only_that_document_pending(tmp_path, monke
     assert states["registry_extract-REG-12480740.pdf"]["llm_pending"] is True
     assert states["supplier_invoice-28949.pdf"]["llm_pending"] is True
     assert states["purchase_order-6.html"]["llm_pending"] is False
+
+
+# --- task 6b fix round 2: issuer in one Gemini fact, no vacuous entity, nearest entity, markers ------
+
+
+def issuer_after(tmp_path, monkeypatch, name, text, reading):
+    doc = fake_pdf(tmp_path, monkeypatch, name, text)
+    return only(read_document(doc, STAFF, FakeLlm(reading), cache_dir=tmp_path / str(len(list(tmp_path.iterdir())))),
+                "issuer")
+
+
+def test_issuer_needs_one_gemini_fact_in_a_sender_role_with_name_and_number(tmp_path, monkeypatch):
+    together = [{"kind": "party", "label": "Supplier", "subject_name": "Sellco Gear Works Ltd",
+                 "quote": "Sellco Gear Works Ltd 1 Station Street Tolland REG-11111111"}]
+    assert not issuer_after(tmp_path, monkeypatch, "supplier_invoice-71.pdf", INVENTED_INVOICE, together).needs_review
+    apart = [{"kind": "party", "label": "Supplier", "subject_name": "Sellco Gear Works Ltd",
+              "quote": "Sellco Gear Works Ltd"},
+             {"kind": "field", "label": "REG", "value": "REG-11111111", "quote": "REG-11111111"}]
+    assert issuer_after(tmp_path, monkeypatch, "supplier_invoice-72.pdf", INVENTED_INVOICE, apart).needs_review
+    # the name and number together, but in the addressee role: not the issuer
+    addressee = [{"kind": "party", "label": "BILL TO", "subject_name": "Sellco Gear Works Ltd",
+                  "quote": "Sellco Gear Works Ltd REG-11111111"}]
+    assert issuer_after(tmp_path, monkeypatch, "supplier_invoice-73.pdf", INVENTED_INVOICE, addressee).needs_review
+
+
+def test_a_buyer_read_as_issuer_is_never_confirmed_by_its_addressee_role(tmp_path, monkeypatch):
+    text = ("                                  BILL TO       Buyer Corp\n"
+            "Sellwide Parts Ltd                                 INVOICE\n1 Station Street\nTolland\n\n"
+            + "Date".ljust(20) + "2025-09-01\n" + "Purchase order".ljust(20) + "PO-1\n")
+    reading = [{"kind": "party", "label": "BILL TO", "subject_name": "Buyer Corp", "quote": "BILL TO Buyer Corp"},
+               {"kind": "party", "label": "Supplier", "subject_name": "Sellwide Parts Ltd",
+                "quote": "Sellwide Parts Ltd"}]
+    issuer = issuer_after(tmp_path, monkeypatch, "supplier_invoice-74.pdf", text, reading)
+    assert not (issuer.subject_name == "Buyer Corp" and not issuer.needs_review)
+
+
+NO_ENTITY_ROW = (
+    "            REGISTRAR OF COMPANIES\n                                   Registration number REG-11111111\n\n"
+    "Company name                          Acme Widgets Ltd\n\n"
+    "STATUS                                active\n\n"
+    "SHAREHOLDERS\n\n" + "  " + "NAME".ljust(60) + "HOLDING".ljust(40) + "SINCE\n\n"
+    + "  " + "Ann B. Example".ljust(60) + "60 percent".ljust(40) + "23 Mar 2021\n")
+
+
+def test_without_an_entity_row_the_entity_is_not_confirmed_by_default(tmp_path, monkeypatch):
+    doc = fake_pdf(tmp_path, monkeypatch, "registry_extract-REG-11111111.pdf", NO_ENTITY_ROW)
+    owner = [{"kind": "owner_of", "subject_name": "Ann B. Example", "value": "60 percent", "quote": "Ann B. Example"}]
+    facts = read_document(doc, STAFF, FakeLlm(owner), cache_dir=tmp_path / "a")
+    assert only(facts, "owner_of", source="parser").needs_review
+    # Gemini names the entity explicitly and the parser finds that name in the text: established on it
+    named = owner + [{"kind": "party", "label": "Entity", "subject_name": "Acme Widgets Ltd",
+                      "quote": "Acme Widgets Ltd"}]
+    facts = read_document(doc, STAFF, FakeLlm(named), cache_dir=tmp_path / "b")
+    link = only(facts, "owner_of", source="parser")
+    assert established(link) and link.counterparty == "Acme Widgets Ltd"
+    # a name the document does not contain never confirms
+    invented = owner + [{"kind": "party", "label": "Entity", "subject_name": "Nowhere Holdings Ltd",
+                         "quote": "Ann B. Example"}]
+    facts = read_document(doc, STAFF, FakeLlm(invented), cache_dir=tmp_path / "c")
+    assert only(facts, "owner_of", source="parser").needs_review
+
+
+def entity_page(entity, owner):
+    return ("            REGISTRAR OF COMPANIES\n\n" + "ENTITY".ljust(38) + entity + "\n\n"
+            + "STATUS".ljust(38) + "active\n\nSHAREHOLDERS\n\n" + "  " + "NAME".ljust(60) + "HOLDING".ljust(40)
+            + "SINCE\n\n" + "  " + owner.ljust(60) + "100 percent".ljust(40) + "23 Mar 2021\n")
+
+
+def two_entity_reading(*extra):
+    return ([{"kind": "owner_of", "subject_name": n, "quote": n} for n in ("Ann B. Example", "Carl D. Sample")]
+            + [{"kind": "party", "label": "ENTITY", "subject_name": e, "quote": e}
+               for e in ("Realco Mining Ltd", "Otherco Trading Ltd", *extra)])
+
+
+def test_owner_rows_attach_to_the_nearest_preceding_entity(tmp_path, monkeypatch):
+    pages = [entity_page("Realco Mining Ltd", "Ann B. Example"), entity_page("Otherco Trading Ltd", "Carl D. Sample")]
+    doc = fake_pdf(tmp_path, monkeypatch, "registry_extract-REG-80.pdf", "")
+    monkeypatch.setattr(reader, "pdf_pages", lambda path: pages)
+    facts = read_document(doc, STAFF, FakeLlm(two_entity_reading()), cache_dir=tmp_path / "a")
+    owners = {f.subject_name: f for f in facts if f.kind == "owner_of" and f.source == "parser"}
+    assert owners["Ann B. Example"].counterparty == "Realco Mining Ltd" and established(owners["Ann B. Example"])
+    carl = owners["Carl D. Sample"]  # not on the staff list: no person link, but the fact is not on review
+    assert carl.counterparty == "Otherco Trading Ltd" and not carl.needs_review
+    # Gemini reads an entity the parser did not: every link goes to review
+    facts, cached = facts_and_cache(tmp_path, doc, FakeLlm(two_entity_reading("Thirdco Ltd")))
+    assert all(f.needs_review for f in facts if f.kind == "owner_of" and f.source == "parser")
+
+
+def test_owner_table_with_no_unambiguous_entity_block_needs_review(tmp_path, monkeypatch):
+    table = ("SHAREHOLDERS\n\n" + "  " + "NAME".ljust(60) + "HOLDING".ljust(40) + "SINCE\n\n"
+             + "  " + "Ann B. Example".ljust(60) + "100 percent".ljust(40) + "23 Mar 2021\n\n\n\n\n\n")
+    text = (table + "ENTITY".ljust(38) + "Realco Mining Ltd\n\n" + "ENTITY".ljust(38) + "Otherco Trading Ltd\n")
+    doc = fake_pdf(tmp_path, monkeypatch, "registry_extract-REG-81.pdf", text)
+    facts, cached = facts_and_cache(tmp_path, doc, FakeLlm(two_entity_reading()))
+    assert only(facts, "owner_of", source="parser").needs_review
+    assert any("Realco Mining Ltd" in w and "Otherco Trading Ltd" in w for w in cached["parse_warnings"])
+
+
+def test_a_one_or_two_digit_value_is_kept_outside_the_marker_layout(tmp_path, monkeypatch):
+    text = ("Sellco Gear Works Ltd\n\n" + "Terms (days)".ljust(30) + "30\n" + "Department".ljust(30) + "07\n"
+            + "Order date".ljust(30) + "2025-01-02\n")
+    facts = read_document(fake_pdf(tmp_path, monkeypatch, "purchase_order-82.pdf", text), STAFF, None)
+    assert only(facts, "payment_terms").value == "30"
+    assert only(facts, "field", label="Department").value == "07"
+
+
+def test_registry_kind_is_exact_and_signatories_need_a_party_of_the_document(tmp_path):
+    from auditclue.reader_common import is_registry_kind
+
+    assert is_registry_kind("registry_extract") and not is_registry_kind("asset_register")
+    rows = [("Supplier", "Quillon Rivet Works Ltd"), ("Signed for Quillon Rivet Works Ltd", "Ann B. Example"),
+            ("Signed for Goods", "Bob C. Sample"), ("Signed for Warehouse", "Bob C. Sample")]
+    html = ('<html><head><title>Contract file C-2</title></head><body><table class="kv">'
+            + "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in rows) + "</table></body></html>")
+    facts = read_document(make_doc(tmp_path, "contract_file-c-2.html", html, "text/html"), STAFF, None)
+    assert [(f.subject_name, f.details["signatory_for"]) for f in facts if is_signatory(f)] == [
+        ("Ann B. Example", "Quillon Rivet Works Ltd")]
+    assert not [f for f in facts if f.kind == "party" and f.subject_name == "Bob C. Sample"]
+
+
+def test_a_document_that_raises_is_reported_as_failed(tmp_path, monkeypatch, capsys):
+    make_dataset(tmp_path, monkeypatch, ("purchase_order-6", "registry_extract-REG-12480740"))
+    real = reader.read_document
+
+    def broken(doc, *args, **kwargs):
+        if doc.filename.startswith("registry_extract"):
+            raise RuntimeError("parser exploded")
+        return real(doc, *args, **kwargs)
+
+    monkeypatch.setattr(reader, "read_document", broken)
+    reader.main(["practice", "--no-llm"])
+    out = capsys.readouterr().out
+    assert "documents that failed to read: 1" in out and "registry_extract-REG-12480740.pdf" in out

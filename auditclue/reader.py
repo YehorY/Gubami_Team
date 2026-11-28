@@ -70,7 +70,7 @@ from auditclue.reader_pdf import parse_pdf_text, pdf_pages
 __all__ = ["READER_VERSION", "Fact", "PeopleLike", "PersonLike", "PersonResolver", "doc_kind", "is_signatory",
            "normalise_amount", "normalise_date", "read_all", "read_document"]
 
-READER_VERSION = 6
+READER_VERSION = 7
 LLM_STEPS = ("document", "messages")
 DEFAULT_LLM_WORKERS = 6
 LLM_RETRIES = 2  # more tries per document after a 429, a 5xx or a timeout
@@ -117,9 +117,9 @@ def _combine(doc: Document, parsed: Parsed | None, builder: _Builder, readings: 
     if "document" in needed and "document" in readings:
         document_facts = document_reading_facts(doc, parsed, readings["document"])
         if reconciling:
+            whole = document_reading_facts(doc, parsed, readings["document"], verify=False)
             facts, notes = reconcile(facts, document_facts, primary_id=builder.primary_id if is_pdf else None,
-                                     pdf=is_pdf,
-                                     reading=document_reading_facts(doc, parsed, readings["document"], verify=False))
+                                     pdf=is_pdf, reading=whole, text=parsed.text if parsed is not None else None)
         else:
             facts = complement(facts, document_facts)
     elif "document" in needed and is_pdf:
@@ -330,7 +330,7 @@ def _cached(cache_dir: Path, doc: Document) -> dict:
 
 
 def _read_with_llm(documents: list[Document], people, llm: _LlmBudget, cache_dir: Path, workers: int,
-                   progress_every: int = PROGRESS_EVERY) -> dict[str, list[Fact]]:
+                   progress_every: int = PROGRESS_EVERY, failures: list | None = None) -> dict[str, list[Fact]]:
     """The LLM steps of `documents`, on a bounded thread pool. Each document is isolated: its failure
     leaves only it pending (with the error class in its cache), and its cache file is written as soon as
     it is done, so an interrupted run loses nothing already finished."""
@@ -338,7 +338,11 @@ def _read_with_llm(documents: list[Document], people, llm: _LlmBudget, cache_dir
     started, failed = time.monotonic(), 0
 
     def work(doc: Document) -> list[Fact]:
-        return read_document(doc, people, RetryingLlm(llm), cache_dir=cache_dir)
+        try:
+            return read_document(doc, people, RetryingLlm(llm), cache_dir=cache_dir)
+        except Exception as error:  # noqa: BLE001 - one broken document must not stop the run
+            _failed(doc, error, failures)
+            return []
 
     pool = ThreadPoolExecutor(max_workers=max(1, workers), thread_name_prefix="llm")
     try:
@@ -362,8 +366,16 @@ def _read_with_llm(documents: list[Document], people, llm: _LlmBudget, cache_dir
     return results
 
 
+def _failed(doc: Document, error: Exception, failures: list | None) -> None:
+    """A document whose reading raised: no facts from it this run, its old cache file stays as it was."""
+    print(f"reader failed on {doc.document_id} ({type(error).__name__}: {str(error)[:200]}); no facts from it",
+          file=sys.stderr)
+    if failures is not None:
+        failures.append((doc, type(error).__name__))
+
+
 def read_all(dataset: str, people: PeopleLike | None, llm=None, *, llm_limit: int | None = None,
-             llm_workers: int = DEFAULT_LLM_WORKERS) -> list[Fact]:
+             llm_workers: int = DEFAULT_LLM_WORKERS, failures: list | None = None) -> list[Fact]:
     """Facts from every locally held document of `dataset` (cached in state/facts/).
 
     The code reads every document first (sequentially; a new reader version reconciles again from the
@@ -380,14 +392,13 @@ def read_all(dataset: str, people: PeopleLike | None, llm=None, *, llm_limit: in
         try:
             facts_by_doc[doc.document_id] = read_document(doc, people, None, cache_dir=cache_dir)
         except Exception as error:  # noqa: BLE001 - one broken document must not stop the run
-            print(f"reader failed on {doc.document_id} ({type(error).__name__}: {str(error)[:200]}); "
-                  "no facts from it", file=sys.stderr)
+            _failed(doc, error, failures)
             facts_by_doc[doc.document_id] = []
     if llm is not None:
         waiting = [doc for doc in documents if _cached(cache_dir, doc).get("llm_pending")]
         if waiting:
             budget = _LlmBudget(llm, llm_limit if llm_limit is not None else float("inf"))
-            facts_by_doc.update(_read_with_llm(waiting, people, budget, cache_dir, llm_workers))
+            facts_by_doc.update(_read_with_llm(waiting, people, budget, cache_dir, llm_workers, failures=failures))
     return [fact for doc in documents for fact in facts_by_doc[doc.document_id]]
 
 
@@ -460,7 +471,9 @@ def main(argv: list[str] | None = None) -> int:
         else:
             print("no Gemini key configured: running without the LLM", file=sys.stderr)
     documents = [doc for doc in held_documents(args.dataset) if doc.path.exists()]
-    facts = read_all(args.dataset, people, llm, llm_limit=args.llm_limit, llm_workers=args.llm_workers)
+    failures: list = []
+    facts = read_all(args.dataset, people, llm, llm_limit=args.llm_limit, llm_workers=args.llm_workers,
+                     failures=failures)
     by_doc = Counter(fact.document_id for fact in facts)
     print(f"{len(documents)} documents, {len(facts)} facts")
     print("\nfacts per document kind:")
@@ -490,6 +503,9 @@ def main(argv: list[str] | None = None) -> int:
     for doc, cached in pending:
         error = f"  [{cached['llm_error']}]" if cached.get("llm_error") else ""
         print(f"  {doc.document_id} {doc.filename}{error}")
+    print(f"documents that failed to read: {len(failures)} (their old cache file, if any, is unchanged)")
+    for doc, error in failures:
+        print(f"  {doc.document_id} {doc.filename}  [{error}]")
     return 0
 
 
