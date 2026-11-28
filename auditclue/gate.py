@@ -209,7 +209,7 @@ def _get(obj, name: str, default=None):
 
 
 def _cid(*parts) -> str:
-    return "C-" + hashlib.sha1("|".join(str(p) for p in parts).encode()).hexdigest()[:10]
+    return "C-" + hashlib.sha1("|".join(str(p) for p in parts).encode(), usedforsecurity=False).hexdigest()[:10]
 
 
 def _amount(text) -> Decimal | None:
