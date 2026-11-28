@@ -1,0 +1,271 @@
+"""Who did what on one hypothesis: fine-grained roles derived from facts, ledger and records.
+
+A role never judges anyone by itself; it says what a document, ledger line or register row shows
+about one person and one hypothesis, with the IDs that establish it. How strong a role is follows
+the team playbook (docs/cortea_detection_playbook_EN.md §4):
+
+- very strong: owner_or_director of the counterparty; account_holder / payee of an account paid by
+  the entries when the person is shown not to be the rightful payee (the entries pay a known
+  counterparty, or a payslip/claim of another person routes the money to them; never assumed);
+- strong: receiver when the stores records hold no matching entry; pressed_for_payment (urgency,
+  or chasing when something will be paid) when the person also has another documented tie to the
+  purchase; undeclared_interest (owning/directing the counterparty or sharing its bank account,
+  proven by a document, and no matching row in the disclosures register);
+- medium: requester, onboarder, changed_master_data, instructed; receiver when no stores record is
+  held; pressed_for_payment with no other tie (chasing payment is part of an accounts-payable job);
+  account_holder / payee when the person is, or may be, the rightful payee;
+- weak: approver, receiver confirmed by an independent stores record;
+- none: preparer (keying is never responsibility), declared_interest (a counter).
+
+Only facts naming a staff member by a confirmed ID or exact staff name (`resolved`) create roles.
+A role-relevant fact with an unresolved name becomes a gap: it can never support anyone.
+"""
+
+import re
+from dataclasses import dataclass
+
+from pydantic import BaseModel, Field
+
+from auditclue.facts import Fact
+from auditclue.people import PeopleGraph, normalise, ref_id
+
+VERY_STRONG, STRONG, MEDIUM, WEAK, NONE = "very_strong", "strong", "medium", "weak", "none"
+RANK = {VERY_STRONG: 4, STRONG: 3, MEDIUM: 2, WEAK: 1, NONE: 0}
+
+ROLE_NAMES = (
+    "requester", "receiver", "approver", "preparer", "onboarder", "changed_master_data",
+    "owner_or_director", "account_holder", "payee", "pressed_for_payment", "undeclared_interest",
+    "declared_interest", "instructed",
+)
+# Roles that are a documented tie to the purchase (used to qualify pressed_for_payment).
+TIES = {"requester", "receiver", "onboarder", "changed_master_data", "owner_or_director",
+        "account_holder", "payee", "undeclared_interest"}
+
+KIND_ROLE = {
+    "requested_by": "requester",
+    "received_by": "receiver",
+    "approved_by": "approver",
+    "prepared_by": "preparer",
+    "approval_recorded_by": "preparer",  # recording someone else's approval is keying
+    "onboarded_by": "onboarder",
+    "changed_by": "changed_master_data",
+    "entered_by": "changed_master_data",
+}
+PAYEE_KINDS = {"payee_name", "beneficiary", "claimed_by"}
+MESSAGE_KINDS = {"statement", "sent_message"}
+RECEIPT_KINDS = {"received_by", "logged_by", "counted_by"}
+
+# Urgency, or chasing when something will be paid; a routine "please process final pay" is not pressing.
+PRESSING = re.compile(r"\b(prioriti[sz]\w*|urgent\w*|asap|quick\w*|faster|immediately|today|chas\w+|hurry|expedit\w*)\b"
+                      r"|\bwhen\b.{0,60}\b(paid|pay|payment)\b", re.IGNORECASE)
+INSTRUCTING = re.compile(r"\b(book|post|record|recogni[sz]e|capitali[sz]e|accrue|reclass\w*|bill)\b", re.IGNORECASE)
+STORES_DOC = re.compile(r"stock|stores|warehouse|inventory", re.IGNORECASE)
+
+
+class Role(BaseModel):
+    role: str
+    strength: str
+    fact_ids: list[str] = Field(default_factory=list)
+    entry_ids: list[str] = Field(default_factory=list)  # ledger entries (preparer / approver)
+    registry_refs: list[dict] = Field(default_factory=list)  # {"file", "row", "note"}
+    note: str = ""
+
+
+@dataclass(frozen=True)
+class EntryPeople:
+    """Who keyed and approved one ledger entry, and its posting date (ISO)."""
+
+    preparer_id: str = ""
+    approver_id: str = ""
+    posting_date: str = ""
+
+
+def matches_subject(text: str | None, subject_id: str, subject_name: str) -> bool:
+    """True when `text` names the hypothesis subject by id, by exact name, or as "Name (id)"."""
+    if not text or not (subject_id or subject_name):
+        return False
+    norm = normalise(text)
+    if subject_id and (norm == normalise(subject_id) or ref_id(text) == subject_id):
+        return True
+    return bool(subject_name) and (norm == normalise(subject_name)
+                                   or normalise(re.sub(r"\s*\([^()]*\)\s*$", "", text)) == normalise(subject_name))
+
+
+def related_facts(entry_ids: list[str], subject_id: str, subject_name: str, facts: list[Fact]) -> list[Fact]:
+    """Facts of any document returned for a hypothesis entry, plus facts naming the subject."""
+    entries = set(entry_ids)
+    docs = {f.document_id for f in facts if entries & set(f.entry_ids)}
+    return [f for f in facts if f.document_id in docs or matches_subject(f.counterparty, subject_id, subject_name)]
+
+
+def resolved(fact: Fact) -> bool:
+    """The fact names a staff member by a confirmed ID or an exact staff name. Newer readers keep an
+    ID the staff list does not confirm (`id_unknown`, `id_name_mismatch`); that never counts."""
+    return bool(fact.person_id) and fact.resolution in ("id", "name")
+
+
+def _acct(text: str | None) -> str:
+    return normalise(text or "").replace(" ", "")
+
+
+def _mentions(fact: Fact, ref: str) -> bool:
+    ref = normalise(ref)
+    texts = [fact.quote, fact.counterparty or "", fact.value or "", *fact.details.values()]
+    return any(re.search(rf"(?<![\w-]){re.escape(ref)}(?![\w-])", normalise(t)) for t in texts if t)
+
+
+@dataclass
+class RoleResult:
+    roles: dict[str, list[Role]]
+    facts: dict[str, Fact]
+    gaps: list[str]
+
+
+def derive_roles(entry_ids: list[str], subject_id: str, subject_kind: str, subject_name: str,
+                 related: list[Fact], people: PeopleGraph,
+                 entry_people: dict[str, EntryPeople] | None = None) -> RoleResult:
+    entries = set(entry_ids)
+    by_id = {f.fact_id: f for f in related}
+    found: dict[tuple[str, str], Role] = {}
+    gaps: list[str] = []
+
+    def add(pid: str, role: str, strength: str = NONE, fact: Fact | None = None, entry: str | None = None,
+            registry: dict | None = None, note: str = "") -> Role:
+        item = found.setdefault((pid, role), Role(role=role, strength=strength, note=note))
+        if fact is not None and fact.fact_id not in item.fact_ids:
+            item.fact_ids.append(fact.fact_id)
+        if entry and entry not in item.entry_ids:
+            item.entry_ids.append(entry)
+        if registry is not None:
+            item.registry_refs.append(registry)
+        return item
+
+    def unresolved(fact: Fact, what: str) -> None:
+        if fact.subject_name and not matches_subject(fact.subject_name, subject_id, subject_name):
+            gaps.append(f"{fact.doc_kind} {fact.document_id} names '{fact.subject_name}' as {what}, but the "
+                        f"name does not match one person on the staff list exactly, so it supports no one")
+
+    # accounts paid by the entries, and the counterparty's own bank accounts
+    paid = {_acct(f.value): f for f in related if f.kind == "payee_account" and entries & set(f.entry_ids) and f.value}
+    subject_accounts = {_acct(f.value) for f in related if f.kind == "bank_account" and f.value
+                        and matches_subject(f.counterparty, subject_id, subject_name)}
+
+    # people whose own payslip / claim the entries paid (the document's employee)
+    intended = {f.person_id for f in paid.values() if f.person_id}
+
+    def wrongful(pid: str, account: str | None = None) -> bool:
+        """Shown NOT to be the rightful payee; unknown -> False (never assumed)."""
+        if subject_kind == "employee" and subject_id == pid:
+            return False
+        if account and account in paid and paid[account].person_id:
+            return paid[account].person_id != pid
+        if intended:
+            return pid not in intended
+        return bool(subject_id) and subject_kind != "unknown"
+
+    for f in related:
+        pid = f.person_id if resolved(f) else None
+        if f.kind in KIND_ROLE:
+            if pid:
+                add(pid, KIND_ROLE[f.kind], fact=f)
+            elif f.kind in ("requested_by", "received_by", "onboarded_by"):
+                unresolved(f, KIND_ROLE[f.kind])
+        elif f.kind in ("owner_of", "director") and matches_subject(f.counterparty, subject_id, subject_name):
+            if pid:
+                add(pid, "owner_or_director", VERY_STRONG, f)
+            else:
+                unresolved(f, f"{'owner' if f.kind == 'owner_of' else 'director'} of {f.counterparty}")
+        elif f.kind == "account_holder" and _acct(f.counterparty) in (paid.keys() | subject_accounts):
+            account = _acct(f.counterparty)
+            if pid:
+                fair = not wrongful(pid, account)
+                note = "shares the counterparty's bank account" if account in subject_accounts else \
+                    "holds an account the entries paid"
+                add(pid, "account_holder", MEDIUM if fair else VERY_STRONG, f, note=note)
+                if account in paid:
+                    add(pid, "account_holder", fact=paid[account])
+            else:
+                unresolved(f, f"holder of account {f.counterparty}")
+        elif f.kind in PAYEE_KINDS and pid:
+            fair = f.kind == "claimed_by" or not wrongful(pid)
+            add(pid, "payee", MEDIUM if fair else VERY_STRONG, f)
+        elif f.kind in MESSAGE_KINDS and pid:
+            text = f"{f.quote} {f.value or ''}"
+            if PRESSING.search(text):
+                add(pid, "pressed_for_payment", fact=f)
+            if INSTRUCTING.search(text):
+                add(pid, "instructed", MEDIUM, f)
+        elif f.kind == "declared_interest" and pid and matches_subject(f.counterparty, subject_id, subject_name):
+            add(pid, "declared_interest", fact=f)
+
+    for entry in entry_ids:
+        who = (entry_people or {}).get(entry)
+        if who is None:
+            continue
+        if who.preparer_id:
+            add(who.preparer_id, "preparer", entry=entry)
+        if who.approver_id:
+            add(who.approver_id, "approver", entry=entry)
+
+    if subject_id or subject_name:
+        for index, row in enumerate(people.disclosures, start=1):
+            pid = ref_id(row.get("employee", ""))
+            supplier_id = (row.get("supplier_id") or "").strip()
+            if pid and ((subject_id and supplier_id == subject_id)
+                        or (not supplier_id.strip("-") and matches_subject(row.get("supplier"), "", subject_name))):
+                add(pid, "declared_interest", registry={"file": "disclosures", "row": index, "note": row.get("nature", ""),
+                                                        "filed_on": row.get("filed_on", "")})
+
+    persons = {pid for pid, _ in found}
+    for pid in persons:
+        declared = (pid, "declared_interest") in found
+        # an interest in the counterparty: owning/directing it, or sharing its bank account
+        # (merely receiving money is benefit, not an interest a disclosures register would hold)
+        interest = [r for (who, _), r in found.items() if who == pid and r.strength == VERY_STRONG and (
+            r.role == "owner_or_director" or (r.role == "account_holder" and r.note.startswith("shares")))]
+        if interest and not declared:
+            if not people.disclosures:
+                gaps.append("no disclosures register is loaded, so an undeclared interest cannot be shown")
+                continue
+            role = add(pid, "undeclared_interest", STRONG, registry={
+                "file": "disclosures", "row": None, "note": f"no declaration by {pid} naming {subject_name or subject_id}"})
+            for item in interest:
+                for fid in item.fact_ids:
+                    if fid not in role.fact_ids:
+                        role.fact_ids.append(fid)
+
+    for (pid, name), role in found.items():
+        if name == "approver":
+            role.strength = WEAK
+        elif name == "receiver":
+            role.strength, role.note = _receipt_strength(role, by_id, related)
+        elif name in ("requester", "onboarder", "changed_master_data"):
+            role.strength = MEDIUM
+        elif name == "pressed_for_payment":
+            tied = any((pid, t) in found for t in TIES)
+            role.strength = STRONG if tied else MEDIUM
+            role.note = "" if tied else "asked about payment, but no document ties them to the purchase"
+
+    roles: dict[str, list[Role]] = {}
+    for (pid, _), role in found.items():
+        roles.setdefault(pid, []).append(role)
+    for items in roles.values():
+        items.sort(key=lambda r: (-RANK[r.strength], ROLE_NAMES.index(r.role)))
+    return RoleResult(roles, by_id, list(dict.fromkeys(gaps)))
+
+
+def _receipt_strength(role: Role, by_id: dict[str, Fact], related: list[Fact]) -> tuple[str, str]:
+    """strong when a stores record is held and none of it mentions the received order; weak when an
+    independent record confirms the receipt; medium (with a note) when no stores record is held."""
+    receipts = [by_id[f] for f in role.fact_ids]
+    refs = {r.counterparty or r.value for r in receipts} - {None, ""}
+    own_docs = {r.document_id for r in receipts}
+    others = [f for f in related if f.document_id not in own_docs]
+    stores = [f for f in others if STORES_DOC.search(f.doc_kind)]
+    confirming = [f for f in others if (f in stores or f.kind in RECEIPT_KINDS) and any(_mentions(f, r) for r in refs)]
+    if confirming:
+        return WEAK, f"receipt confirmed by {confirming[0].doc_kind} {confirming[0].document_id}"
+    if stores and refs:
+        doc = stores[0]
+        return STRONG, f"{doc.doc_kind} {doc.document_id} holds no entry for {', '.join(sorted(refs))}"
+    return MEDIUM, "no independent stores record is held to confirm the receipt"
