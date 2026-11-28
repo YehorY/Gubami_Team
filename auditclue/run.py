@@ -2,6 +2,7 @@
 
 import argparse
 import sys
+from pathlib import Path
 
 from auditclue.config import DATASETS, load_settings
 from auditclue.ingest import ingest
@@ -254,12 +255,8 @@ def cmd_cases(args: argparse.Namespace) -> None:
         inv.close()
 
 
-def accuse_ready(inv, *, send: bool = False, allow_final: bool = False, confirm: bool = False, llm=None,
-                 transport=None) -> list[dict]:
-    """Print the payload for every person with a ready case; with `send`, send them (guarded by
-    `auditclue.accuse.send`). Returns the API responses of what was sent."""
-    import json
-
+def ready_payloads(inv, *, llm=None, person: str | None = None) -> list[tuple[list, dict]]:
+    """(the person's ready cases, payload) for every person with a ready case (or only `person`)."""
     from auditclue import accuse
     from auditclue.cases import load_pbc_log
 
@@ -268,9 +265,9 @@ def accuse_ready(inv, *, send: bool = False, allow_final: bool = False, confirm:
     facts = {f.fact_id: f for f in inv.facts}
     by_person: dict[str, list] = {}
     for case in inv.cases:
-        if case.status == "ready":
+        if case.status == "ready" and (person is None or case.person_id == person):
             by_person.setdefault(case.person_id, []).append(case)
-    responses = []
+    out = []
     for pid, cases in by_person.items():
         hyps = {c.hypothesis_id for c in cases}
         around = [c for c in inv.cases if c.hypothesis_id in hyps and c.person_id != pid]
@@ -282,9 +279,33 @@ def accuse_ready(inv, *, send: bool = False, allow_final: bool = False, confirm:
         except ValueError as exc:
             print(f"# {cases[0].person_name} ({pid}): no payload: {exc}")
             continue
-        why = accuse.entry_reasons(cases[0], inv.people, facts=facts, also=cases[1:], ledger=ledger)
-        print(f"# {payload['name']} ({pid}): {len(payload['transaction_ids'])} entries, "
-              f"{len(payload['document_ids'])} documents, hypotheses {', '.join(sorted(hyps))}")
+        out.append((cases, payload))
+    return out
+
+
+def accuse_ready(inv, *, send: bool = False, allow_final: bool = False, confirm: bool = False, llm=None,
+                 transport=None, approvals=None, accept_offline_approval: bool = False, person: str | None = None,
+                 out: Path | None = None) -> list[dict]:
+    """Print the payload for every person with a ready case (`out`: also write them as a preview file to
+    approve). With `send`, send only payloads whose exact fingerprint is in `approvals`; the payload is rebuilt
+    without any LLM and compared, so a changed case is never sent on an old approval."""
+    import json
+
+    from auditclue import accuse
+
+    if send and llm is not None:
+        raise ValueError("no rewording at send time")
+    built = ready_payloads(inv, llm=llm, person=person)
+    previews, responses = [], []
+    for cases, payload in built:
+        if send:  # a rewording fixed at preview time is kept only if it is an acceptable rewording of this text
+            payload = accuse.with_approved_reasoning(payload, list(approvals or []), inv.people)
+        record = accuse.preview_record(cases[0], payload, cases[1:])
+        previews.append(record)
+        why = accuse.entry_reasons(cases[0], inv.people, facts={f.fact_id: f for f in inv.facts}, also=cases[1:])
+        print(f"# {payload['name']} ({cases[0].person_id}): {len(payload['transaction_ids'])} entries, "
+              f"{len(payload['document_ids'])} documents, hypotheses {', '.join(record['hypothesis_ids'])}, "
+              f"fingerprint {record['fingerprint']}")
         for entry in payload["transaction_ids"]:
             print(f"#   {entry}: {why.get(entry, '')[:160]}")
         print(json.dumps(payload, indent=1, ensure_ascii=False))
@@ -292,26 +313,61 @@ def accuse_ready(inv, *, send: bool = False, allow_final: bool = False, confirm:
             continue
         try:
             response = accuse.send(inv.dataset, payload, inv.settings, case=cases[0], also=cases[1:],
-                                   allow_final=allow_final, confirm=confirm, transport=transport)
+                                   approvals=list(approvals or []), allow_final=allow_final, confirm=confirm,
+                                   accept_offline_approval=accept_offline_approval, transport=transport)
         except (accuse.AccuseRefused, accuse.AccuseError) as exc:
             print(f"# not sent: {exc}")
             continue
         print("# response:", json.dumps(response, ensure_ascii=False))
         responses.append(response)
-    if not by_person:
+    if out is not None:
+        Path(out).write_text(json.dumps(previews, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"# preview written to {out}: approve it by passing it back with --approved")
+    if not built:
         print("# no ready case")
     return responses
 
 
 def cmd_accuse(args: argparse.Namespace) -> None:
+    from auditclue import accuse
+
     if args.send and args.dataset == "final" and not (args.allow_final and args.confirm):
         print("refusing: sending on final needs --allow-final and --confirm", file=sys.stderr)
         sys.exit(2)
+    if (args.send or args.replace) and not (args.approved or args.approvals):
+        print("refusing: sending needs an approval (--approved FILE from --preview, or --approvals approvals.jsonl)",
+              file=sys.stderr)
+        sys.exit(2)
+    if args.send and args.reword:
+        print("refusing: no rewording at send time (reword at --preview)", file=sys.stderr)
+        sys.exit(2)
+    if args.replace and not (args.dataset == "final" and args.allow_final and args.confirm):
+        print("refusing: --replace is final only and needs --allow-final and --confirm", file=sys.stderr)
+        sys.exit(2)
+    approvals = accuse.load_approvals(approvals_path=args.approvals, approved_file=args.approved) \
+        if (args.approved or args.approvals) else []
     inv = _investigation(args)
     try:
         inv.prepare()
-        llm = _llm(argparse.Namespace(no_llm=not args.reword), inv.settings)
-        accuse_ready(inv, send=args.send, allow_final=args.allow_final, confirm=args.confirm, llm=llm)
+        if args.replace:
+            built = ready_payloads(inv, person=args.replace)
+            if not built:
+                print(f"# {args.replace} has no ready case")
+                return
+            cases, payload = built[0]
+            payload = accuse.with_approved_reasoning(payload, approvals, inv.people)
+            try:
+                response = accuse.replace(inv.dataset, args.replace, payload, inv.settings, case=cases[0],
+                                          also=cases[1:], approvals=approvals, allow_final=args.allow_final,
+                                          confirm=args.confirm, accept_offline_approval=args.accept_offline_approval)
+                print("# response:", response)
+            except (accuse.AccuseRefused, accuse.AccuseError) as exc:
+                print(f"# not replaced: {exc}")
+            return
+        llm = _llm(argparse.Namespace(no_llm=not args.reword), inv.settings) if not args.send else None
+        accuse_ready(inv, send=args.send, allow_final=args.allow_final, confirm=args.confirm, llm=llm,
+                     approvals=approvals, accept_offline_approval=args.accept_offline_approval, person=args.person,
+                     out=args.out)
     finally:
         inv.close()
 
@@ -363,8 +419,17 @@ def _investigation_parsers(commands) -> None:
     accuse_parser.add_argument("dataset", choices=DATASETS)
     accuse_parser.add_argument("--send", action="store_true", help="send them (final also needs both flags below)")
     accuse_parser.add_argument("--allow-final", action="store_true")
-    accuse_parser.add_argument("--confirm", action="store_true", help="confirm sending (final, or a repeated person)")
-    accuse_parser.add_argument("--reword", action="store_true", help="let Gemini reword the reasoning (checked)")
+    accuse_parser.add_argument("--confirm", action="store_true", help="confirm sending on final")
+    accuse_parser.add_argument("--reword", action="store_true", help="let Gemini reword the reasoning (preview only)")
+    accuse_parser.add_argument("--preview", action="store_true", help="print the payloads (the default without --send)")
+    accuse_parser.add_argument("--out", type=Path, help="with --preview: write the payloads to approve to this file")
+    accuse_parser.add_argument("--approved", type=Path, help="a preview file the auditor approved")
+    accuse_parser.add_argument("--approvals", type=Path, help="the API server's approvals.jsonl")
+    accuse_parser.add_argument("--accept-offline-approval", action="store_true",
+                               help="final: accept server approvals recorded without a real second factor")
+    accuse_parser.add_argument("--person", help="only this person ID")
+    accuse_parser.add_argument("--replace", metavar="PERSON", help="final: withdraw PERSON's standing accusation and "
+                                                                   "send the approved new one")
     accuse_parser.set_defaults(func=cmd_accuse)
 
 

@@ -104,6 +104,8 @@ def ghost_case(status="ready", extra_docs=0):
     case = CaseFile(person_id=CULPRIT, hypothesis_id="H-ghost", lead_id="crosscheck:x", hypothesis=hyp,
                     status=status, components=comps, person_name="Lior S. Benwick", title="HR business partner",
                     received=sorted({f.document_id for f in facts}))
+    case.scheme_entry_ids = [GHOST_PAY, GHOST_PAY2]
+    case.scheme_entry_reasons = {GHOST_PAY: "payslip doc-ps2 pays ACCT-555", GHOST_PAY2: "bank statement row pays ACCT-555"}
     clerk = CaseFile(person_id=CLERK, hypothesis_id="H-ghost", lead_id="crosscheck:x", hypothesis=hyp,
                      status="open", person_name="Odo T. Marrick", title="Payroll administrator",
                      not_to_blame="keyed 2 entries as Payroll administrator; no document shows an interest, request, "
@@ -146,25 +148,34 @@ def test_payload_has_the_api_shape():
     assert payload["name"] == "Lior S. Benwick" and payload["employee_id"] == "700001"
 
 
-def test_entries_exclude_where_the_person_is_the_rightful_payee():
+def test_entries_are_the_scheme_entries_only():
     payload, _ = built()
-    assert OWN_PAY not in payload["transaction_ids"]  # his own salary, merely paid into the same account
-    assert payload["transaction_ids"][0] == GHOST_PAY
+    assert payload["transaction_ids"] == [GHOST_PAY, GHOST_PAY2]
+    # his own salary (named by component facts and the hypothesis) and ledger look-alikes are never added
+    assert OWN_PAY not in payload["transaction_ids"] and "PR-0000" not in payload["transaction_ids"]
 
 
-def test_entries_include_the_ledger_repetition_of_an_arranged_record():
-    payload, _ = built()
-    assert GHOST_PAY2 in payload["transaction_ids"]  # later pay to the record he created
-    assert "PR-0000" not in payload["transaction_ids"]  # before he created it
-    assert OTHER not in payload["transaction_ids"]  # same digits in another source
+def test_the_requested_entry_and_lead_entries_never_add_an_entry():
+    case, facts, clerk = ghost_case()
+    case.hypothesis.leads.append(LeadRef(lead_id="dup-1", pattern="duplicate_payment", strength=0.9,
+                                         entry_ids=["AP-0100", "AP-0101"]))
+    facts.append(fact("doc-inv", "supplier_invoice", "amount", ["AP-0100"], value="500.00",
+                      quote="Total: 500.00"))  # served for the requested original
+    case.components[0].fact_ids.append(facts[-1].fact_id)
+    cited = [r.entry_id for r in accuse.select_entries(case, facts, people())]
+    assert cited == [GHOST_PAY, GHOST_PAY2]
+
+
+def test_a_rightful_payee_entry_is_dropped_even_if_the_gate_lists_it():
+    case, facts, _ = ghost_case()
+    case.scheme_entry_ids = [OWN_PAY, GHOST_PAY]
+    assert [r.entry_id for r in accuse.select_entries(case, facts, people())] == [GHOST_PAY]
 
 
 def test_each_entry_records_why_it_is_included():
     case, facts, _ = ghost_case()
-    rows = accuse.select_entries(case, facts, people(), ledger=accuse.ListLedger(LEDGER_ROWS))
-    why = {r.entry_id: r.why for r in rows}
-    assert "contradiction" in why[GHOST_PAY]
-    assert "700004" in why[GHOST_PAY2] or "Kenji Q. Shade" in why[GHOST_PAY2]
+    why = accuse.entry_reasons(case, people(), facts=facts)
+    assert "doc-ps2" in why[GHOST_PAY]
 
 
 def test_documents_trimmed_to_twenty_most_supported():
@@ -264,11 +275,39 @@ def transport(log, response=None, status=200):
     return httpx.MockTransport(handler)
 
 
+def approve(case, payload, also=()):
+    record = accuse.preview_record(case, payload, also)
+    return [accuse.Approval(fingerprint=record["fingerprint"], source="cli", offline=False, payload=payload)]
+
+
+def server_approvals(tmp_path, case, payload, *, offline):
+    path = tmp_path / "approvals.jsonl"
+    fp = accuse.approval_fingerprint(case.hypothesis_id, case.person_id, payload)
+    path.write_text(json.dumps({"type": "accusation_authorized", "batch_id": "B-1", "finding_ids": ["F-1"],
+                                "fingerprints": {"F-1": fp}, "twofa_mode": "offline" if offline else "vonage",
+                                "twofa_verified": not offline}) + "\n")
+    return accuse.load_approvals(approvals_path=path)
+
+
+def test_fingerprint_is_the_api_servers_definition():
+    from types import SimpleNamespace
+
+    from auditclue.api import fingerprint
+    from auditclue.contract import AccusationPreview
+
+    case, _, _ = ghost_case()
+    payload, _ = built()
+    finding = SimpleNamespace(hypothesis_id=case.hypothesis_id, person_id=case.person_id,
+                              accusation=AccusationPreview(**payload))
+    assert accuse.approval_fingerprint(case.hypothesis_id, case.person_id, payload) == fingerprint(finding)
+
+
 def test_send_posts_and_logs(data_dir):
     case, facts, _ = ghost_case()
     payload, _ = built()
     calls = []
-    result = accuse.send("practice", payload, SETTINGS, case=case, transport=transport(calls))
+    result = accuse.send("practice", payload, SETTINGS, case=case, approvals=approve(case, payload),
+                         transport=transport(calls))
     assert result["correct"] is True
     assert calls[0].url.path == "/api/practice/accuse"
     assert json.loads(calls[0].content) == payload
@@ -277,47 +316,95 @@ def test_send_posts_and_logs(data_dir):
     record = json.loads(lines[-1])
     assert record["payload"] == payload and record["response"]["accusation_id"] == "acc-1"
     assert record["person_id"] == CULPRIT and record["hypothesis_ids"] == ["H-ghost"] and record["at"]
+    assert record["outcome"] == "recorded" and record["approval"]["source"] == "cli"
     assert "secret-token" not in "\n".join(lines)
+
+
+def test_send_needs_an_approval_of_this_exact_payload():
+    case, facts, _ = ghost_case()
+    payload, _ = built()
+    calls = []
+    with pytest.raises(accuse.AccuseRefused, match="no approval"):
+        accuse.send("practice", payload, SETTINGS, case=case, transport=transport(calls))
+    changed = {**payload, "transaction_ids": [GHOST_PAY]}  # the case changed after the auditor approved
+    with pytest.raises(accuse.AccuseRefused, match="no approval"):
+        accuse.send("practice", changed, SETTINGS, case=case, approvals=approve(case, payload),
+                    transport=transport(calls))
+    assert calls == []
 
 
 def test_send_refuses_a_case_that_is_not_ready():
     case, facts, _ = ghost_case()
     payload, _ = built()
+    approvals = approve(case, payload)
     case.status = "strong_candidate"
     calls = []
     with pytest.raises(accuse.AccuseRefused):
-        accuse.send("practice", payload, SETTINGS, case=case, transport=transport(calls))
+        accuse.send("practice", payload, SETTINGS, case=case, approvals=approvals, transport=transport(calls))
     assert calls == []
+
+
+def test_send_validates_the_payload():
+    case, facts, _ = ghost_case()
+    payload, _ = built()
+    for bad in ({**payload, "name": "Someone Else"}, {**payload, "transaction_ids": [f"E-{i}" for i in range(150)]},
+                {**payload, "reasoning": "Calibration probe with low confidence, " * 3}):
+        with pytest.raises(accuse.AccuseRefused):
+            accuse.send("practice", bad, SETTINGS, case=case, approvals=approve(case, bad), transport=transport([]))
 
 
 def test_final_needs_allow_final_and_confirm():
     case, facts, _ = ghost_case()
     payload, _ = built()
+    approvals = approve(case, payload)
     calls = []
     with pytest.raises(accuse.AccuseRefused):
-        accuse.send("final", payload, SETTINGS, case=case, transport=transport(calls))
+        accuse.send("final", payload, SETTINGS, case=case, approvals=approvals, transport=transport(calls))
     with pytest.raises(accuse.AccuseRefused):
-        accuse.send("final", payload, SETTINGS, case=case, allow_final=True, transport=transport(calls))
+        accuse.send("final", payload, SETTINGS, case=case, approvals=approvals, allow_final=True,
+                    transport=transport(calls))
     assert calls == []
-    accuse.send("final", payload, SETTINGS, case=case, allow_final=True, confirm=True, transport=transport(calls))
+    accuse.send("final", payload, SETTINGS, case=case, approvals=approvals, allow_final=True, confirm=True,
+                transport=transport(calls))
     assert len(calls) == 1
 
 
-def test_duplicates_are_refused():
+def test_offline_server_approval_needs_an_extra_flag_on_final(tmp_path):
+    case, facts, _ = ghost_case()
+    payload, _ = built()
+    offline = server_approvals(tmp_path, case, payload, offline=True)
+    calls = []
+    with pytest.raises(accuse.AccuseRefused, match="second factor"):
+        accuse.send("final", payload, SETTINGS, case=case, approvals=offline, allow_final=True, confirm=True,
+                    transport=transport(calls))
+    assert calls == []
+    accuse.send("final", payload, SETTINGS, case=case, approvals=offline, allow_final=True, confirm=True,
+                accept_offline_approval=True, transport=transport(calls))
+    assert len(calls) == 1
+
+
+def test_verified_server_approval_is_enough_on_final(tmp_path):
     case, facts, _ = ghost_case()
     payload, _ = built()
     calls = []
-    accuse.send("practice", payload, SETTINGS, case=case, transport=transport(calls))
-    with pytest.raises(accuse.AccuseRefused):  # same person, same hypothesis
-        accuse.send("practice", payload, SETTINGS, case=case, transport=transport(calls))
+    accuse.send("final", payload, SETTINGS, case=case, approvals=server_approvals(tmp_path, case, payload, offline=False),
+                allow_final=True, confirm=True, transport=transport(calls))
+    assert len(calls) == 1
+
+
+def test_one_standing_accusation_per_person_confirm_never_bypasses():
+    case, facts, _ = ghost_case()
+    payload, _ = built()
+    calls = []
+    accuse.send("final", payload, SETTINGS, case=case, approvals=approve(case, payload), allow_final=True,
+                confirm=True, transport=transport(calls))
     other = case.model_copy(update={"hypothesis_id": "H-other"})
-    with pytest.raises(accuse.AccuseRefused):  # same person, same entries
-        accuse.send("practice", payload, SETTINGS, case=other, transport=transport(calls))
     changed = {**payload, "transaction_ids": ["PR-0099"]}
-    with pytest.raises(accuse.AccuseRefused):  # new entries: a new claim, needs confirm again
-        accuse.send("practice", changed, SETTINGS, case=other, transport=transport(calls))
-    accuse.send("practice", changed, SETTINGS, case=other, confirm=True, transport=transport(calls))
-    assert len(calls) == 2
+    for c, p in ((case, payload), (other, changed)):
+        with pytest.raises(accuse.AccuseRefused, match="standing accusation"):
+            accuse.send("final", p, SETTINGS, case=c, approvals=approve(c, p), allow_final=True, confirm=True,
+                        accept_offline_approval=True, transport=transport(calls))
+    assert len(calls) == 1
 
 
 def test_a_person_in_the_manual_log_counts_as_accused(data_dir):
@@ -329,7 +416,98 @@ def test_a_person_in_the_manual_log_counts_as_accused(data_dir):
         {"at": "2026-01-01T00:00:00+00:00", "payload": {**payload, "reasoning": "earlier"},
          "response": {"recorded": True, "correct": True, "found": 1, "culprits": 6, "wrong": 0}}) + "\n")
     with pytest.raises(accuse.AccuseRefused):
-        accuse.send("practice", payload, SETTINGS, case=case, transport=transport([]))
+        accuse.send("practice", payload, SETTINGS, case=case, approvals=approve(case, payload), transport=transport([]))
+
+
+def flaky(calls, *, post, listing):
+    """POST answers `post` ("timeout" or an HTTP status); GET /accuse lists `listing`."""
+    def handler(request):
+        calls.append(request)
+        if request.method == "GET":
+            return httpx.Response(200, json={"limit": 200, "accusations": listing})
+        if post == "timeout":
+            raise httpx.ReadTimeout("timed out", request=request)
+        if post == 200:
+            return httpx.Response(200, json={"recorded": True, "correct": None, "message": "Recorded.",
+                                             "accusation_id": "acc-new"})
+        return httpx.Response(post, json={"error": "bad gateway"})
+    return httpx.MockTransport(handler)
+
+
+@pytest.mark.parametrize("post", ["timeout", 502])
+def test_an_unknown_outcome_blocks_the_person_until_reconciled(post):
+    case, facts, _ = ghost_case()
+    payload, _ = built()
+    approvals = approve(case, payload)
+    calls = []
+    with pytest.raises(accuse.AccuseError, match="unknown"):
+        accuse.send("final", payload, SETTINGS, case=case, approvals=approvals, allow_final=True, confirm=True,
+                    transport=flaky(calls, post=post, listing=[]))
+    assert accuse.unresolved_unknowns("final")
+    # the listing fails: still blocked, no second POST
+    def broken(request):
+        calls.append(request)
+        return httpx.Response(503, json={})
+    with pytest.raises(accuse.AccuseRefused, match="unknown outcome"):
+        accuse.send("final", payload, SETTINGS, case=case, approvals=approvals, allow_final=True, confirm=True,
+                    transport=httpx.MockTransport(broken))
+    assert sum(1 for c in calls if c.method == "POST") == 1
+
+
+def test_reconcile_finds_the_accusation_standing():
+    case, facts, _ = ghost_case()
+    payload, _ = built()
+    approvals = approve(case, payload)
+    calls = []
+    with pytest.raises(accuse.AccuseError):
+        accuse.send("final", payload, SETTINGS, case=case, approvals=approvals, allow_final=True, confirm=True,
+                    transport=flaky(calls, post="timeout", listing=[]))
+    listed = [{"accusation_id": "acc-9", "name": payload["name"], "employee_id": payload["employee_id"],
+               "transaction_ids": payload["transaction_ids"], "correct": None}]
+    with pytest.raises(accuse.AccuseRefused, match="standing accusation"):
+        accuse.send("final", payload, SETTINGS, case=case, approvals=approvals, allow_final=True, confirm=True,
+                    transport=flaky(calls, post=200, listing=listed))
+    assert sum(1 for c in calls if c.method == "POST") == 1
+    assert [a["response"]["accusation_id"] for a in accuse.accusations("final")] == ["acc-9"]
+
+
+def test_reconcile_finds_nothing_and_the_person_can_be_sent():
+    case, facts, _ = ghost_case()
+    payload, _ = built()
+    approvals = approve(case, payload)
+    calls = []
+    with pytest.raises(accuse.AccuseError):
+        accuse.send("final", payload, SETTINGS, case=case, approvals=approvals, allow_final=True, confirm=True,
+                    transport=flaky(calls, post=502, listing=[]))
+    accuse.send("final", payload, SETTINGS, case=case, approvals=approvals, allow_final=True, confirm=True,
+                transport=flaky(calls, post=200, listing=[]))
+    assert sum(1 for c in calls if c.method == "POST") == 2
+    assert not accuse.unresolved_unknowns("final")
+
+
+def test_replace_withdraws_then_sends_on_final_only():
+    case, facts, _ = ghost_case()
+    payload, _ = built()
+    calls = []
+    accuse.send("final", payload, SETTINGS, case=case, approvals=approve(case, payload), allow_final=True,
+                confirm=True, transport=transport(calls))
+    changed = {**payload, "transaction_ids": [GHOST_PAY]}
+    with pytest.raises(accuse.AccuseRefused):
+        accuse.replace("practice", CULPRIT, changed, SETTINGS, case=case, approvals=approve(case, changed),
+                       allow_final=True, confirm=True, transport=transport(calls))
+    with pytest.raises(accuse.AccuseRefused):
+        accuse.replace("final", CULPRIT, changed, SETTINGS, case=case, approvals=approve(case, changed),
+                       allow_final=True, transport=transport(calls))
+
+    def handler(request):
+        calls.append(request)
+        if request.method == "DELETE":
+            return httpx.Response(200, json={"withdrawn": True})
+        return httpx.Response(200, json={"recorded": True, "correct": None, "message": "ok", "accusation_id": "acc-2"})
+    accuse.replace("final", CULPRIT, changed, SETTINGS, case=case, approvals=approve(case, changed),
+                   allow_final=True, confirm=True, transport=httpx.MockTransport(handler))
+    assert [c.method for c in calls] == ["POST", "DELETE", "POST"]
+    assert [a["response"]["accusation_id"] for a in accuse.accusations("final")] == ["acc-2"]
 
 
 def test_withdraw_final(data_dir):
@@ -372,20 +550,3 @@ def test_score_merges_both_logs(data_dir):
     assert result["accusations"][2]["entries_matched"] == 2
 
 
-def test_duplicate_pattern_cites_the_later_copy_not_the_original():
-    case, facts, clerk = ghost_case()
-    case.hypothesis.leads.append(LeadRef(lead_id="dup-1", pattern="duplicate_payment", strength=0.8,
-                                         entry_ids=["AP-0100", "AP-0101", "CD-0100", "CD-0101"]))
-    rows = LEDGER_ROWS + [
-        {"entry_number": "AP-0100", "posting_date": "2025-03-01", "source": "Accounts Payable", "amount": "500.00",
-         "document_number": "INV-1", "memo": "inv INV-1"},
-        {"entry_number": "AP-0101", "posting_date": "2025-03-20", "source": "Accounts Payable", "amount": "500.00",
-         "document_number": "INV-1R", "memo": "inv INV-1R"},
-        {"entry_number": "CD-0100", "posting_date": "2025-04-01", "source": "Cash Disbursements", "amount": "500.00",
-         "document_number": "PAY-1", "memo": "pymt inv INV-1"},
-        {"entry_number": "CD-0101", "posting_date": "2025-04-21", "source": "Cash Disbursements", "amount": "500.00",
-         "document_number": "PAY-2", "memo": "pymt inv INV-1R"},
-    ]
-    cited = [r.entry_id for r in accuse.select_entries(case, facts, people(), ledger=accuse.ListLedger(rows))]
-    assert "AP-0101" in cited and "CD-0101" in cited
-    assert "AP-0100" not in cited and "CD-0100" not in cited

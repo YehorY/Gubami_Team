@@ -22,7 +22,7 @@ STEP_KEYS = {"step", "choice", "documents", "new_facts", "mismatches_added", "ra
 
 
 def _claim_entry(led):
-    led.entry("EX-0001", 110, "Expense Claims", "EC-9001", "Expense claim EC-9001 employee 1005", "96.58",
+    led.entry("EX-0001", 110, "Expense Claims", "EC-9001", "Expense claim EC-9001 employee 1005", "88.40",
               "EXP 002 Travel", "CASH 001 Cash", preparer=CLERK, approver=TELLER)
 
 
@@ -36,21 +36,21 @@ def _kv(rows: list[tuple[str, str]]) -> str:
 
 CLAIM_FORM = _html("Expense claim form EC-9001", (
     "<h1>Expense claim form</h1>"
-    + _kv([("Claim", "EC-9001"), ("Submitted on", "2025-04-24")])
+    + _kv([("Claim", "EC-9001"), ("Submitted on", "2025-05-20")])
     + _kv([("Claimant", "Yuki Y. Blackford"), ("Employee number", "1005"), ("Person ID", CULPRIT),
-           ("Department", "Procurement"), ("Approved by", f"Cara S. Super ({TELLER})"), ("Reimbursed on", "2025-04-29"),
+           ("Department", "Procurement"), ("Approved by", f"Cara S. Super ({TELLER})"), ("Reimbursed on", "2025-05-28"),
            ("Reimbursed to account", "ACCT-100500"), ("Later adjustments", "None recorded")])
     + "<table class='lines'><thead><tr><th>Line</th><th>Category</th><th>Merchant</th><th>Expense date</th>"
       "<th>Claimed</th><th>Note</th></tr></thead><tbody>"
-      "<tr><td>1</td><td>Travel</td><td>Drivewell Car Rental</td><td>2025-04-05</td><td>96.58</td><td>-</td></tr>"
-      "</tbody></table><table class='totals'><tr class='grand'><th>Total claimed</th><td>USD 96.58</td></tr></table>"))
-RECEIPT = _html("Receipt R8034601", (
-    "<div class='c'><div class='name'>Drivewell Car Rental</div><div>89 Bridge Street</div></div>"
-    "<table><tr><td>Receipt No.</td><td class='a'>R8034601</td></tr><tr><td>Date</td><td class='a'>April 5, 2025</td>"
+      "<tr><td>1</td><td>Travel</td><td>Harrowgate Coach Hire</td><td>2025-05-05</td><td>88.40</td><td>-</td></tr>"
+      "</tbody></table><table class='totals'><tr class='grand'><th>Total claimed</th><td>USD 88.40</td></tr></table>"))
+RECEIPT = _html("Receipt H-55120", (
+    "<div class='c'><div class='name'>Harrowgate Coach Hire</div><div>14 Mill Row</div></div>"
+    "<table><tr><td>Receipt No.</td><td class='a'>H-55120</td></tr><tr><td>Date</td><td class='a'>5 April 2025</td>"
     "</tr><tr><td>Paid by</td><td class='a'>personal card</td></tr></table>"
-    "<table><tr><td>Travel</td><td class='a'>67.33</td></tr></table>"
-    "<table><tr class='tot'><td>Tax</td><td class='a'>4.03</td></tr><tr class='tot grand'><td>Total</td>"
-    "<td class='a'>USD 71.36</td></tr></table>"))
+    "<table><tr><td>Travel</td><td class='a'>57.00</td></tr></table>"
+    "<table><tr class='tot'><td>Tax</td><td class='a'>4.25</td></tr><tr class='tot grand'><td>Total</td>"
+    "<td class='a'>USD 61.25</td></tr></table>"))
 
 
 def _msg(sender, to, when, subject, text):
@@ -61,10 +61,10 @@ def _msg(sender, to, when, subject, text):
 CORRESPONDENCE = _html("Correspondence about a ledger entry EX-0001", (
     "<h1>Correspondence about a ledger entry</h1>"
     + _kv([("Mail archive search", f"EX-0001, EC-9001, {CULPRIT}"), ("Messages found", "2"), ("Further messages", "no")])
-    + _msg(f"Cara S. Super ({TELLER})", f"Yuki Y. Blackford ({CULPRIT})", "2025-10-11 14:26", "Claim query employee 1005",
-           "One receipt total differs from the amount claimed on your latest claim. Please confirm which is right.")
-    + _msg(f"Yuki Y. Blackford ({CULPRIT})", f"Cara S. Super ({TELLER})", "2025-10-12 10:37",
-           "Re: Claim query employee 1005", "The amounts are as submitted.")))
+    + _msg(f"Cara S. Super ({TELLER})", f"Yuki Y. Blackford ({CULPRIT})", "2025-06-02 09:15", "Your travel claim",
+           "The receipt you attached shows a lower total than the amount on your claim. Which figure should we pay?")
+    + _msg(f"Yuki Y. Blackford ({CULPRIT})", f"Cara S. Super ({TELLER})", "2025-06-02 16:40",
+           "Re: Your travel claim", "Please pay the claim as I entered it.")))
 
 
 def _invoice(entry: str) -> str:
@@ -219,15 +219,67 @@ def test_accuse_without_send_sends_nothing(mini, capsys):
     assert not (root / "practice" / "state" / "accusations.jsonl").exists()
 
 
-def test_cli_safety(monkeypatch):
+@pytest.fixture
+def offline_cli(tmp_path, monkeypatch):
+    """The CLI with a throwaway data dir, an empty token and every socket blocked."""
+    import socket
+
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    monkeypatch.setattr(cli, "load_settings", lambda: Settings(token="", gemini_keys=[], base_url="https://blocked.test"))
+
+    def refuse(*args, **kwargs):
+        raise OSError("network blocked in tests")
+
+    monkeypatch.setattr(socket.socket, "connect", refuse)
+    monkeypatch.setattr(socket, "create_connection", refuse)
+    return tmp_path
+
+
+def test_cli_safety(offline_cli):
     with pytest.raises(SystemExit):
         cli.main(["run", "practice"])  # --unit-cap is mandatory
-    with pytest.raises(SystemExit) as stop:
-        cli.main(["run", "final", "--unit-cap", "5"])  # final needs --allow-final
-    assert stop.value.code != 0
-    with pytest.raises(SystemExit) as stop:
-        cli.main(["step", "final", "--unit-cap", "5"])
-    assert stop.value.code != 0
-    with pytest.raises(SystemExit) as stop:
-        cli.main(["accuse", "final", "--send"])  # sending on final needs --allow-final and --confirm
-    assert stop.value.code != 0
+    for argv in (["run", "final", "--unit-cap", "5"], ["step", "final", "--unit-cap", "5"],
+                 ["accuse", "final", "--send"], ["accuse", "final", "--send", "--allow-final"],
+                 ["accuse", "practice", "--send"],  # no approval given
+                 ["accuse", "final", "--send", "--allow-final", "--confirm"],  # still no approval
+                 ["accuse", "practice", "--send", "--approved", "x.json", "--reword"],
+                 ["accuse", "practice", "--replace", "p-1", "--approved", "x.json"]):
+        with pytest.raises(SystemExit) as stop:
+            cli.main(argv)
+        assert stop.value.code == 2, argv
+
+
+def test_investigation_on_final_needs_allow_final(offline_cli):
+    with pytest.raises(PermissionError):
+        Investigation("final", SETTINGS, unit_cap=5)
+    Investigation("final", SETTINGS, unit_cap=0, dry_run=True)  # a dry run may prepare it
+
+
+def test_accuse_sends_only_the_approved_preview(mini, tmp_path):
+    from auditclue import accuse
+
+    db, root = mini
+    pbc = FakePbc()
+    inv = investigation(db, pbc)
+    inv.run()
+    preview = tmp_path / "preview.json"
+    cli.accuse_ready(inv, out=preview)
+    approved = json.loads(preview.read_text())
+    assert [p["person_id"] for p in approved] == [CULPRIT]
+    approvals = accuse.load_approvals(approved_file=preview)
+    sent = []
+
+    def handler(request):
+        sent.append(request)
+        if request.method == "GET":
+            return httpx.Response(200, json={"accusations": []})
+        return httpx.Response(200, json={"recorded": True, "correct": True, "message": "ok", "accusation_id": "a-1"})
+
+    other = [accuse.Approval(fingerprint="0" * 64, source="cli", offline=False)]  # approves something else
+    assert cli.accuse_ready(inv, send=True, approvals=other, transport=httpx.MockTransport(handler)) == []
+    assert not [r for r in sent if r.method == "POST"]
+    responses = cli.accuse_ready(inv, send=True, approvals=approvals, transport=httpx.MockTransport(handler))
+    assert len(responses) == 1 and json.loads(sent[-1].content) == approved[0]["payload"]
+    # sending again: one standing accusation per person
+    assert cli.accuse_ready(inv, send=True, approvals=approvals, transport=httpx.MockTransport(handler)) == []
+    assert len([r for r in sent if r.method == "POST"]) == 1

@@ -1,22 +1,24 @@
-"""Accusations: the payload, its reasoning, guarded sending, withdrawal and the practice score.
+"""Accusations: the payload, its reasoning, approval-bound sending, reconciliation, withdrawal and the score.
 
-Only a `ready` case file (see `auditclue.gate`) is ever accused. The payload cites:
+Only a `ready` case file (see `auditclue.gate`) is ever accused. The payload cites the case files'
+`scheme_entry_ids` only (entries an established payment fact ties to the scheme; never the requested entry,
+lead entries or ledger look-alikes) and the received documents holding the component facts, most decisive first.
 
-- entries the case's established component facts tie to the scheme, then the hypothesis' own ledger
-  pattern, then the ledger repetition of a staff record the person arranged (later entries of the same
-  kind naming that record); never an entry where the person is the rightful payee (their own pay or
-  claim, merely paid into an account that also matters) unless their own claim on it is contradicted;
-- the documents holding the component facts, most decisive first, all received from the PBC gateway.
+The reasoning is a deterministic template built only from the case's established facts; an LLM may reword it at
+preview time only, and the rewording is kept only if it carries exactly the same IDs and names.
 
-The reasoning is a deterministic template built only from the case's established facts. An LLM may
-reword it for readability, and the rewording is used only if it keeps exactly the same IDs and names and
-stays in range. Sending refuses anything but a ready case, refuses `final` without both `allow_final`
-and `confirm`, never repeats a (person, hypothesis), and treats a person already accused (in our log or
-in the hand-kept `accusations_manual.jsonl`) as a new claim only when the entries differ, with `confirm`.
+Sending rests on an approval: the SHA-256 fingerprint of (hypothesis, person, exact payload), the same definition
+as `auditclue.api.fingerprint`, from the API server's approvals.jsonl or from a preview file the auditor passed
+back. The payload is rebuilt at send time and sent only if its fingerprint was approved. One standing accusation
+per person, always (replacing is an explicit `replace` on final). An attempt whose outcome is unknown (timeout,
+5xx) blocks that person until GET /accuse settles it; `send` reconciles first. `final` also needs `allow_final`
+and `confirm`, and a server approval without a real second factor needs `accept_offline_approval`.
 """
 
+import hashlib
 import json
 import re
+import uuid
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -38,13 +40,9 @@ LOG_NAME = "accusations.jsonl"
 MANUAL_LOG_NAME = "accusations_manual.jsonl"
 COMPONENT_WEIGHT = {"contradiction": 4.0, "own_benefit": 3.0, "knowledge": 2.0, "decision": 2.0, "motive": 1.0}
 COMPONENT_ORDER = ("contradiction", "own_benefit", "knowledge", "decision", "motive")
-LEAD_WEIGHT = 1.0
-REPEAT_WEIGHT = 0.5
 ACT_KINDS = {"changed_by", "entered_by", "onboarded_by", "claimed_by", "requested_by", "received_by", "sent_message",
              "statement", "overridden_by", "approved_by", "released_by"}
-RECORD_ACTS = {"changed_by", "entered_by", "onboarded_by"}
 OWN_PAY_KINDS = {"payee_account"}
-DUPLICATE = re.compile(r"duplicate", re.IGNORECASE)
 OWN_CLAIM_ROLES = {"claimed_by", "payee"}
 FORBIDDEN = re.compile(r"confiden|probe|calibrat|\btool\b|score|strength|cross-?check|hypothes|\bgate\b|\bLLM\b|"
                        r"\bmodel\b|probabil|likel(y|ihood)", re.IGNORECASE)
@@ -200,93 +198,31 @@ def rightful_entries(case: CaseFile, facts: Iterable[Fact]) -> set[str]:
     return own - contradicted_own
 
 
-def _arranged_records(case: CaseFile, comp_facts: list[tuple[str, Fact]], people: PeopleGraph) -> list[tuple[Fact, str]]:
-    """Staff records (other than the person) whose data this person created or changed, per component facts."""
-    out = []
-    for name, f in comp_facts:
-        if name not in ("contradiction", "own_benefit") or f.kind not in RECORD_ACTS or f.person_id != case.person_id:
-            continue
-        record = (f.counterparty or "").strip()
-        person = people.by_id(record)
-        if person is not None and record != case.person_id and person.employee_no:
-            out.append((f, record))
-    return out
-
-
 def select_entries(case: CaseFile, facts: Iterable[Fact] | dict[str, Fact], people: PeopleGraph, *,
                    also: Iterable[CaseFile] = (), ledger: LedgerLike | None = None) -> list[CitedEntry]:
-    """Entries to cite, most strongly tied first, each with why; at most MAX_ENTRIES."""
+    """Entries to cite: the case files' `scheme_entry_ids` only (the gate's entries that an established payment
+    fact ties to the scheme), each with the gate's reason. The requested entry, the entry_ids a served document
+    carries, lead entries and ledger look-alikes never add an entry. Rightful-payee entries are dropped as a
+    second line of defence; so are entries the ledger does not know. At most MAX_ENTRIES, in the gate's order."""
     cases = [case, *also]
     by_id = _with_case_facts(_facts_by_id(facts), cases)
-    all_facts = list(by_id.values())
-    scored: dict[str, CitedEntry] = {}
-
-    def add(entry: str, weight: float, why: str) -> None:
-        if not entry:
-            return
-        found = scored.get(entry)
-        if found is None:
-            scored[entry] = CitedEntry(entry, weight, why)
-        elif weight > found.weight:
-            found.weight, found.why = weight + found.weight / 10, why
-        else:
-            found.weight += weight / 10
-
     excluded: set[str] = set()
+    rows: dict[str, CitedEntry] = {}
     for c in cases:
-        excluded |= rightful_entries(c, all_facts)
-        comp_facts = _component_facts(c, by_id)
-        for name, f in comp_facts:  # an entry the component's own facts name
-            for e in f.entry_ids:
-                if e in c.hypothesis.entry_ids or e in {x for comp in c.components for x in component_entries(comp)}:
-                    add(e, COMPONENT_WEIGHT.get(name, 1.0), f"{name.replace('_', ' ')}: {f.doc_kind} {f.document_id}")
-        for comp in c.components:
-            for e in component_entries(comp):
-                add(e, COMPONENT_WEIGHT.get(comp.name, 1.0) / 2, f"{comp.name.replace('_', ' ')}: {_clean(comp.summary)}")
+        excluded |= rightful_entries(c, list(by_id.values()))
+        scheme = list(getattr(c, "scheme_entry_ids", None) or [])
+        if not scheme and not hasattr(c, "scheme_entry_ids"):  # an older gate: the components' own entries
+            scheme = [e for comp in c.components for e in component_entries(comp)]
         reasons = getattr(c, "scheme_entry_reasons", None) or {}
-        for e in getattr(c, "scheme_entry_ids", None) or []:
-            add(e, COMPONENT_WEIGHT["contradiction"], f"tied by the documents: {_clean(reasons.get(e, 'a payment fact'))}")
-        direct = {e for _, f in comp_facts for e in f.entry_ids}
-        for ref in sorted(c.hypothesis.leads, key=lambda r: -r.strength):
-            if ledger is not None and DUPLICATE.search(ref.pattern):
-                excluded |= _originals(ref.entry_ids, ledger) - direct
-            for e in ref.entry_ids:
-                add(e, LEAD_WEIGHT, f"the ledger pattern ({_words(ref.pattern)}) on "
-                                    f"{c.hypothesis.subject_name or c.hypothesis.subject_id or 'these entries'}")
-        if ledger is not None:
-            for act, record in _arranged_records(c, comp_facts, people):
-                person = people.by_id(record)
-                tied = [e for e in scored if e not in excluded]
-                sources = {r.get("source") for r in ledger.rows(
-                    [e for e in tied if any(e in f.entry_ids for _, f in comp_facts if f.counterparty == record
-                                            or f.person_id == record)] or tied).values()}
-                since = (act.date or "")[:10]
-                for row in ledger.naming(person.employee_no):
-                    if row.get("source") in sources and (not since or str(row.get("posting_date", ""))[:10] >= since):
-                        add(row["entry_number"], REPEAT_WEIGHT,
-                            f"repetition: {row.get('source')} entry for {person.name} (employee {person.employee_no}), "
-                            f"whose record {case.person_name or case.person_id} changed on {since or 'record'}")
-    rows = [r for r in scored.values() if r.entry_id not in excluded]
+        for e in scheme:
+            if e and e not in rows:
+                rows[e] = CitedEntry(e, 1.0, f"tied by the documents: {_clean(reasons.get(e, 'a payment fact on this entry'))}")
+    out = [r for e, r in rows.items() if e not in excluded]
     if ledger is not None:
-        known = ledger.rows([r.entry_id for r in rows])
+        known = ledger.rows([r.entry_id for r in out])
         if known:  # only entries the ledger has (the API rejects others)
-            rows = [r for r in rows if r.entry_id in known]
-    rows.sort(key=lambda r: (-r.weight, r.entry_id))
-    return rows[:MAX_ENTRIES]
-
-
-def _originals(entry_ids: list[str], ledger: LedgerLike) -> set[str]:
-    """In a duplicate-payment pattern, the first booking of each (source, amount) group is the original
-    and legitimate one; the later copies are what the scheme added."""
-    groups: dict[tuple[str, str], list[dict]] = {}
-    for row in ledger.rows(entry_ids).values():
-        groups.setdefault((row.get("source", ""), str(row.get("amount", ""))), []).append(row)
-    out = set()
-    for rows in groups.values():
-        if len(rows) >= 2 and all(r.get("amount") not in (None, "") for r in rows):
-            first = min(rows, key=lambda r: (str(r.get("posting_date", "")), r["entry_number"]))
-            out.add(first["entry_number"])
-    return out
+            out = [r for r in out if r.entry_id in known]
+    return out[:MAX_ENTRIES]
 
 
 # ---------------------------------------------------------------- documents
@@ -577,9 +513,16 @@ def _append(dataset: str, record: dict) -> None:
         handle.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
+def _withdrawn_ids(dataset: str) -> set[str]:
+    return {r.get("accusation_id") for r in read_records(_log_path(dataset))
+            if r.get("withdrawn_at") and r.get("http") == 200}
+
+
 def accusations(dataset: str) -> list[dict]:
-    """Every recorded accusation (ours and the manual log), oldest first, each with its source file."""
+    """Every standing recorded accusation (ours, the manual log, and unknown outcomes the API later listed),
+    oldest first, each with its source file. Withdrawn ones are left out."""
     root = case_dir(dataset) / "state"
+    withdrawn = _withdrawn_ids(dataset)
     out = []
     for name in (MANUAL_LOG_NAME, LOG_NAME):
         for record in read_records(root / name):
@@ -587,9 +530,20 @@ def accusations(dataset: str) -> list[dict]:
                 (record if "accusation_id" in record else None)
             if not response or record.get("refused") or record.get("withdrawn_at"):
                 continue
+            if record.get("reconciled") and not record.get("standing"):
+                continue
+            if response.get("accusation_id") in withdrawn:
+                continue
             out.append({**record, "response": response, "source": name})
     out.sort(key=lambda r: r.get("at") or "")
     return out
+
+
+def unresolved_unknowns(dataset: str) -> list[dict]:
+    """Attempts whose outcome is unknown (timeout, 5xx) and that no reconciliation has settled yet."""
+    records = read_records(_log_path(dataset))
+    settled = {r.get("reconciled") for r in records if r.get("reconciled")}
+    return [r for r in records if r.get("outcome") == "unknown" and r.get("attempt_id") not in settled]
 
 
 def _same_person(record: dict, case: CaseFile, payload: dict) -> bool:
@@ -599,6 +553,75 @@ def _same_person(record: dict, case: CaseFile, payload: dict) -> bool:
     if old.get("employee_id") and old.get("employee_id") == payload.get("employee_id"):
         return True
     return bool(old.get("name")) and old.get("name") == payload.get("name")
+
+
+# ---------------------------------------------------------------- approvals
+
+
+def approval_fingerprint(hypothesis_id: str, person_id: str, payload: dict) -> str:
+    """SHA-256 of what the auditor approves. Same definition as `auditclue.api.fingerprint`: the hypothesis,
+    the person and the accusation (name, employee_id, transaction_ids, document_ids, reasoning), so the
+    whole payload is covered, not only the text."""
+    accusation = {"name": payload.get("name", ""), "employee_id": payload.get("employee_id", ""),
+                  "transaction_ids": list(payload.get("transaction_ids") or []),
+                  "document_ids": list(payload.get("document_ids") or []), "reasoning": payload.get("reasoning", "")}
+    data = {"hypothesis_id": hypothesis_id, "person_id": person_id, "accusation": accusation}
+    return hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+@dataclass
+class Approval:
+    fingerprint: str
+    source: str  # "server" (approvals.jsonl) or "cli" (a preview file passed back with --approved)
+    offline: bool  # a server approval without a real second factor
+    payload: dict | None = None  # the approved payload (CLI files carry it)
+    person_id: str = ""
+
+
+def load_approvals(*, approvals_path: Path | None = None, approved_file: Path | None = None) -> list[Approval]:
+    """Approvals from the API server's approvals.jsonl (`accusation_authorized` rows) and/or a preview file the
+    auditor passed back. Nothing else counts as an approval."""
+    out: list[Approval] = []
+    if approvals_path is not None and Path(approvals_path).exists():
+        for row in read_records(Path(approvals_path)):
+            if row.get("type") != "accusation_authorized":
+                continue
+            offline = row.get("twofa_mode") == "offline" or not row.get("twofa_verified")
+            for fp in (row.get("fingerprints") or {}).values():
+                out.append(Approval(fingerprint=str(fp), source="server", offline=offline))
+    if approved_file is not None:
+        for item in json.loads(Path(approved_file).read_text(encoding="utf-8")):
+            out.append(Approval(fingerprint=item["fingerprint"], source="cli", offline=False,
+                                payload=item.get("payload"), person_id=item.get("person_id", "")))
+    return out
+
+
+def preview_record(case: CaseFile, payload: dict, also: Iterable[CaseFile] = ()) -> dict:
+    """One entry of a preview file: what the auditor reads and approves (fingerprint over the primary case)."""
+    return {"person_id": case.person_id, "hypothesis_id": case.hypothesis_id,
+            "hypothesis_ids": _hypothesis_ids(case, also), "payload": payload,
+            "fingerprint": approval_fingerprint(case.hypothesis_id, case.person_id, payload)}
+
+
+def approved_for(payload: dict, case: CaseFile, also: Iterable[CaseFile], approvals: list[Approval]) -> Approval | None:
+    """The approval whose fingerprint equals this exact payload for this person (any of their hypotheses)."""
+    wanted = {approval_fingerprint(h, case.person_id, payload) for h in _hypothesis_ids(case, also)}
+    return next((a for a in approvals if a.fingerprint in wanted), None)
+
+
+def with_approved_reasoning(payload: dict, approvals: list[Approval], people: PeopleGraph) -> dict:
+    """A rebuilt payload with the reasoning the auditor approved, when that reasoning was an acceptable rewording
+    fixed at preview time (same IDs and names as the rebuilt template). Nothing is reworded at send time."""
+    for a in approvals:
+        old = a.payload or {}
+        same = all(old.get(k) == payload.get(k) for k in ("name", "employee_id", "transaction_ids", "document_ids"))
+        if same and old.get("reasoning") and old["reasoning"] != payload["reasoning"]:
+            text = old["reasoning"]
+            reworded = Reworded(text=text, document_ids=[i for i in ID_TOKEN.findall(text) if i.startswith("doc-")],
+                                entry_ids=[i for i in ID_TOKEN.findall(text) if not i.startswith("doc-")])
+            if _acceptable(payload["reasoning"], reworded, people):
+                return {**payload, "reasoning": text}
+    return payload
 
 
 # ---------------------------------------------------------------- sending
@@ -613,58 +636,122 @@ def _hypothesis_ids(case: CaseFile, also: Iterable[CaseFile]) -> list[str]:
     return list(dict.fromkeys([case.hypothesis_id, *(c.hypothesis_id for c in also)]))
 
 
+def validate_payload(payload: dict, case: CaseFile) -> None:
+    """Second line of defence: the payload's shape, limits and person (`build_payload` already ensures them)."""
+    if set(payload) - {"name", "employee_id", "transaction_ids", "document_ids", "reasoning"}:
+        raise AccuseRefused("the payload carries fields the API does not accept")
+    entries, docs = payload.get("transaction_ids") or [], payload.get("document_ids") or []
+    text = payload.get("reasoning") or ""
+    if not 1 <= len(entries) <= MAX_ENTRIES or not 1 <= len(docs) <= MAX_DOCUMENTS:
+        raise AccuseRefused(f"the payload cites {len(entries)} entries and {len(docs)} documents (limits 1-100, 1-20)")
+    if not MIN_REASONING <= len(text) <= MAX_REASONING or FORBIDDEN.search(text):
+        raise AccuseRefused("the reasoning is out of range or carries words that do not belong in it")
+    if case.person_name and payload.get("name") != case.person_name:
+        raise AccuseRefused(f"the payload names {payload.get('name')!r}, the case is about {case.person_name!r}")
+
+
 def check_send(dataset: str, payload: dict, case: CaseFile, *, also: Iterable[CaseFile] = (),
-               allow_final: bool = False, confirm: bool = False) -> None:
-    """Raise AccuseRefused when the rules forbid sending this payload now."""
+               approvals: list[Approval] = (), allow_final: bool = False, confirm: bool = False,
+               accept_offline_approval: bool = False) -> Approval:
+    """The approval this send rests on, or AccuseRefused when the rules forbid sending this payload now."""
     also = list(also)
     for c in [case, *also]:
         if c.status != "ready":
             raise AccuseRefused(f"case {c.person_id}/{c.hypothesis_id} is {c.status}; only a ready case is accused")
     if dataset == "final" and not (allow_final and confirm):
         raise AccuseRefused("dataset final needs both allow_final and confirm")
-    hyps = set(_hypothesis_ids(case, also))
-    entries = set(payload.get("transaction_ids") or [])
-    previous = [r for r in accusations(dataset) if _same_person(r, case, payload)]
-    for record in previous:
-        if set(record.get("hypothesis_ids") or []) & hyps and record.get("person_id") == case.person_id:
-            raise AccuseRefused(f"{payload.get('name')} was already accused on this hypothesis "
-                                f"({record['response'].get('accusation_id')})")
-        old = set((record.get("payload") or {}).get("transaction_ids") or [])
-        if entries <= old:
-            raise AccuseRefused(f"{payload.get('name')} was already accused citing these entries "
-                                f"({record['response'].get('accusation_id')})")
-    if previous and not confirm:
-        raise AccuseRefused(f"{payload.get('name')} already has a recorded accusation; these entries differ, so this "
-                            "is a new claim: send again with confirm")
+    validate_payload(payload, case)
+    approval = approved_for(payload, case, also, list(approvals))
+    if approval is None:
+        raise AccuseRefused(f"{payload.get('name')}: no approval matches this exact payload (never approved, or the "
+                            "rebuilt payload differs from the approved one)")
+    if dataset == "final" and approval.offline and not accept_offline_approval:
+        raise AccuseRefused(f"{payload.get('name')}: the approval was recorded without a real second factor (offline); "
+                            "pass accept_offline_approval to use it on final")
+    for record in unresolved_unknowns(dataset):
+        if _same_person(record, case, payload):
+            raise AccuseRefused(f"{payload.get('name')}: an earlier attempt has an unknown outcome "
+                                f"({record.get('attempt_id')}); it must be reconciled with GET /accuse first")
+    for record in accusations(dataset):
+        if _same_person(record, case, payload):
+            raise AccuseRefused(f"{payload.get('name')} already has a standing accusation "
+                                f"({record['response'].get('accusation_id')}); replacing it is an explicit, separate "
+                                "action (accuse --replace on final)")
+    return approval
+
+
+def reconcile(dataset: str, settings: Settings, *, transport: httpx.BaseTransport | None = None,
+              allow_final: bool = False) -> list[dict]:
+    """Settle attempts with an unknown outcome against GET /api/<dataset>/accuse (free): an attempt that the API
+    lists (same person, same entries) stands and counts as an accusation; one it does not list did not happen.
+    If the listing fails, nothing is settled and those persons stay blocked."""
+    open_ = unresolved_unknowns(dataset)
+    if not open_:
+        return []
+    if dataset == "final" and not allow_final:
+        return []
+    try:
+        with _client(settings, transport) as client:
+            response = client.get(f"/api/{dataset}/accuse")
+        listed = response.json().get("accusations") if response.status_code == 200 else None
+    except (httpx.HTTPError, ValueError, AttributeError):
+        listed = None
+    if not isinstance(listed, list):
+        return []
+    settled = []
+    for record in open_:
+        payload = record.get("payload") or {}
+        match = next((a for a in listed if isinstance(a, dict)
+                      and (a.get("employee_id") == payload.get("employee_id") or a.get("name") == payload.get("name"))
+                      and set(a.get("transaction_ids") or []) == set(payload.get("transaction_ids") or [])), None)
+        row = {"at": _now(), "reconciled": record.get("attempt_id"), "standing": match is not None,
+               "person_id": record.get("person_id"), "hypothesis_ids": record.get("hypothesis_ids"), "payload": payload}
+        if match is not None:
+            row["response"] = {"accusation_id": match.get("accusation_id"), "recorded": True,
+                               "correct": match.get("correct"), "message": "listed by GET /accuse after an unknown outcome"}
+        _append(dataset, row)
+        settled.append(row)
+    return settled
 
 
 def send(dataset: str, payload: dict, settings: Settings, *, case: CaseFile, also: Iterable[CaseFile] = (),
-         allow_final: bool = False, confirm: bool = False, transport: httpx.BaseTransport | None = None) -> dict:
-    """POST one accusation after `check_send`; every attempt is appended to state/accusations.jsonl."""
+         approvals: list[Approval] = (), allow_final: bool = False, confirm: bool = False,
+         accept_offline_approval: bool = False, transport: httpx.BaseTransport | None = None) -> dict:
+    """POST one approved accusation after `reconcile` and `check_send`; every attempt goes to accusations.jsonl.
+    A timeout or a 5xx/429 is recorded as an unknown outcome, which blocks this person until reconciled."""
     also = list(also)
     meta = {"person_id": case.person_id, "hypothesis_ids": _hypothesis_ids(case, also),
             "statuses": [c.status for c in [case, *also]], "dataset": dataset}
+    if dataset != "final" or (allow_final and confirm):
+        reconcile(dataset, settings, transport=transport, allow_final=allow_final)
     try:
-        check_send(dataset, payload, case, also=also, allow_final=allow_final, confirm=confirm)
+        approval = check_send(dataset, payload, case, also=also, approvals=approvals, allow_final=allow_final,
+                              confirm=confirm, accept_offline_approval=accept_offline_approval)
     except AccuseRefused as exc:
         _append(dataset, {"at": _now(), **meta, "refused": str(exc), "payload": payload})
         raise
-    record = {"at": _now(), **meta, "payload": payload}
+    record = {"at": _now(), "attempt_id": str(uuid.uuid4()), **meta, "payload": payload,
+              "approval": {"fingerprint": approval.fingerprint, "source": approval.source, "offline": approval.offline}}
     try:
         with _client(settings, transport) as client:
             response = client.post(f"/api/{dataset}/accuse", json=payload)
     except httpx.HTTPError as exc:
-        _append(dataset, {**record, "error": f"{type(exc).__name__}: outcome unknown; check before resending"})
-        raise AccuseError(f"accuse call failed ({type(exc).__name__}); the outcome is unknown") from None
+        _append(dataset, {**record, "outcome": "unknown", "error": f"{type(exc).__name__}"})
+        raise AccuseError(f"accuse call failed ({type(exc).__name__}); outcome unknown, the person is blocked "
+                          "until GET /accuse settles it") from None
     try:
         body = response.json()
     except ValueError:
         body = {"text": response.text[:500]}
     record |= {"http": response.status_code}
+    if response.status_code == 429 or response.status_code >= 500:
+        _append(dataset, {**record, "outcome": "unknown", "error": body})
+        raise AccuseError(f"accuse answered HTTP {response.status_code}; outcome unknown, the person is blocked until "
+                          "GET /accuse settles it")
     if response.status_code != 200:
-        _append(dataset, {**record, "error": body})
+        _append(dataset, {**record, "outcome": "rejected", "error": body})
         raise AccuseError(f"accuse refused by the API: HTTP {response.status_code} {str(body)[:300]}")
-    _append(dataset, {**record, "response": body})
+    _append(dataset, {**record, "outcome": "recorded", "response": body})
     return body
 
 
@@ -677,8 +764,13 @@ def withdraw(dataset: str, accusation_id: str, settings: Settings, *, allow_fina
         raise AccuseRefused("withdrawing on final needs both allow_final and confirm")
     if not re.fullmatch(r"[A-Za-z0-9-]{1,80}", accusation_id or ""):
         raise AccuseRefused(f"not an accusation id: {accusation_id!r}")
-    with _client(settings, transport) as client:
-        response = client.delete(f"/api/{dataset}/accuse/{accusation_id}")
+    try:
+        with _client(settings, transport) as client:
+            response = client.delete(f"/api/{dataset}/accuse/{accusation_id}")
+    except httpx.HTTPError as exc:
+        _append(dataset, {"at": _now(), "withdrawn_at": _now(), "accusation_id": accusation_id,
+                          "http": None, "error": type(exc).__name__})
+        raise AccuseError(f"withdraw failed ({type(exc).__name__}); check GET /accuse") from None
     try:
         body = response.json()
     except ValueError:
@@ -688,6 +780,30 @@ def withdraw(dataset: str, accusation_id: str, settings: Settings, *, allow_fina
     if response.status_code != 200:
         raise AccuseError(f"withdraw failed: HTTP {response.status_code} {str(body)[:300]}")
     return body
+
+
+def replace(dataset: str, person_id: str, payload: dict, settings: Settings, *, case: CaseFile,
+            also: Iterable[CaseFile] = (), approvals: list[Approval] = (), allow_final: bool = False,
+            confirm: bool = False, accept_offline_approval: bool = False,
+            transport: httpx.BaseTransport | None = None) -> dict:
+    """Explicitly replace a person's standing final accusation: withdraw it, then send the approved payload.
+    Never called by any automatic path."""
+    if dataset != "final" or not (allow_final and confirm):
+        raise AccuseRefused("replacing an accusation is final only and needs allow_final and confirm")
+    if case.person_id != person_id:
+        raise AccuseRefused("the case is about another person")
+    standing = [r for r in accusations(dataset) if _same_person(r, case, payload)]
+    if not standing:
+        raise AccuseRefused(f"{person_id} has no standing accusation to replace")
+    # check everything except the standing accusation before withdrawing anything
+    validate_payload(payload, case)
+    if approved_for(payload, case, list(also), list(approvals)) is None:
+        raise AccuseRefused("no approval matches this exact payload")
+    for record in standing:
+        withdraw(dataset, record["response"]["accusation_id"], settings, allow_final=allow_final, confirm=confirm,
+                 transport=transport)
+    return send(dataset, payload, settings, case=case, also=also, approvals=approvals, allow_final=allow_final,
+                confirm=confirm, accept_offline_approval=accept_offline_approval, transport=transport)
 
 
 # ---------------------------------------------------------------- score
