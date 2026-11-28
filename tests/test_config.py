@@ -29,3 +29,13 @@ def test_case_dir_creates_subfolders(tmp_path, monkeypatch):
     assert path == tmp_path / "final"
     for sub in ("raw", "records", "documents", "db", "state"):
         assert (path / sub).is_dir()
+
+
+def test_load_settings_reads_tavily_key(tmp_path, monkeypatch):
+    monkeypatch.delenv("TAVILY_API_KEY", raising=False)
+    env = tmp_path / ".env"
+    env.write_text("TAVILY_API_KEY=tv\n")
+    assert load_settings(env).tavily_key == "tv"
+
+    env.write_text("")
+    assert load_settings(env).tavily_key == ""

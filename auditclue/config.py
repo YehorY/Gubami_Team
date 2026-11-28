@@ -16,6 +16,7 @@ class Settings(BaseModel):
     token: str
     gemini_keys: list[str]
     base_url: str = DEFAULT_BASE_URL
+    tavily_key: str = ""
 
 
 def load_settings(env_path: Path | None = None) -> Settings:
@@ -27,6 +28,7 @@ def load_settings(env_path: Path | None = None) -> Settings:
         token=values.get("AUDIT_CLUE_TOKEN", ""),
         gemini_keys=[key for key in keys if key],
         base_url=values.get("AUDIT_CLUE_BASE_URL") or DEFAULT_BASE_URL,
+        tavily_key=values.get("TAVILY_API_KEY", ""),
     )
 
 
