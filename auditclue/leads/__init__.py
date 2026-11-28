@@ -704,6 +704,7 @@ def make_lead(pattern: str, entry_ids: list[str], request_entry_id: str | None =
     entry_ids = [e for e in dict.fromkeys(entry_ids) if e]
     if request_entry_id:
         entry_ids = [request_entry_id] + [e for e in entry_ids if e != request_entry_id]
+    # nosemgrep: python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1 (content id, not security)
     digest = hashlib.sha1(",".join(sorted(entry_ids)).encode(), usedforsecurity=False).hexdigest()[:10]
     return Lead(lead_id=f"{pattern}-{digest}", pattern=pattern, entry_ids=entry_ids,
                 request_entry_id=request_entry_id or (entry_ids[0] if entry_ids else None), **fields)

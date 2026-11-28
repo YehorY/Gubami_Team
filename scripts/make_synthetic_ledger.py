@@ -327,12 +327,14 @@ def _copy_documents(case: Path, target: int, clones: Clones, cache: dict) -> int
             old = d["document_id"]
             if old not in by_id or not (src_state / "facts" / f"{old}.json").is_file():
                 continue
+            # nosemgrep: python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1 (content id, not security)
             new = "doc-" + hashlib.sha1(f"clone1-{old}".encode(), usedforsecurity=False).hexdigest()[:20]
             shutil.copy2(by_id[old], docs / f"{new}__{d['filename']}")
             cached = (src_state / "facts" / f"{old}.json").read_text(encoding="utf-8")
             cached = cached.replace(old, new)
             cached = ENTRY_RE.sub(lambda m: f"GJ-{m.group(1)}-{100000 + int(m.group(2)):07d}", cached)
             cached = re.sub(r'"fact-([0-9a-f]{16})"',
+                            # nosemgrep: python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1 (content id, not security)
                             lambda m: '"fact-' + hashlib.sha1(f"{new}{m.group(1)}".encode(), usedforsecurity=False).hexdigest()[:16] + '"',
                             cached)
             (facts / f"{new}.json").write_text(cached, encoding="utf-8")

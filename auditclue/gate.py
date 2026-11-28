@@ -209,6 +209,7 @@ def _get(obj, name: str, default=None):
 
 
 def _cid(*parts) -> str:
+    # nosemgrep: python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1 (content id, not security)
     return "C-" + hashlib.sha1("|".join(str(p) for p in parts).encode(), usedforsecurity=False).hexdigest()[:10]
 
 

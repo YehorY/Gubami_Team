@@ -146,4 +146,5 @@ class Fact(BaseModel):
             key = "|".join(
                 str(part or "") for part in (self.document_id, self.kind, self.locator, self.subject_name, self.value)
             )
+            # nosemgrep: python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1 (content id, not security)
             self.fact_id = "fact-" + hashlib.sha1(key.encode("utf-8"), usedforsecurity=False).hexdigest()[:16]

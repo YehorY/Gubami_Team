@@ -112,6 +112,7 @@ def _num(value: Any) -> float:
 
 
 def _digest(*parts: Any, n: int = 12) -> str:
+    # nosemgrep: python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1 (content id, not security)
     return hashlib.sha1(json.dumps(parts, sort_keys=True, ensure_ascii=False, default=str).encode(), usedforsecurity=False).hexdigest()[:n]
 
 
