@@ -14,13 +14,28 @@ const ev = (
 
 const ledger = (entry_ids: string[]) => ({ type: "entries", entry_ids });
 
+// The backend's formula (auditclue/cases.py): 1/3/9/27 points per supporting item by
+// level, with level 1 capped at 2 points and level 2 at 6. Counter evidence adds nothing.
+const LEVEL_POINTS: Record<number, number> = { 1: 1, 2: 3, 3: 9, 4: 27 };
+const LEVEL_CAPS: Record<number, number> = { 1: 2, 2: 6 };
+
+export function evidencePoints(evidence: Evidence[]): number {
+  const totals: Record<number, number> = {};
+  for (const e of evidence) {
+    if (e.kind === "supporting") totals[e.level] = (totals[e.level] ?? 0) + (LEVEL_POINTS[e.level] ?? 0);
+  }
+  return Object.entries(totals).reduce(
+    (sum, [level, points]) => sum + Math.min(points, LEVEL_CAPS[Number(level)] ?? points),
+    0,
+  );
+}
+
 function hypothesis(
   id: string,
   subject_id: string,
   scheme: string,
   state: State,
   rank: number | null,
-  points: number,
   severity: [number, number | null, number, number],
   persons: [string, string[]][],
   evidence: Evidence[],
@@ -36,7 +51,7 @@ function hypothesis(
     state,
     rank,
     topsis_score: rank ? Math.round((0.9 - rank * 0.09) * 100) / 100 : null,
-    evidence_points: points,
+    evidence_points: evidencePoints(evidence),
     severity: {
       suspected_exposure: severity[0],
       verified_loss: severity[1],
@@ -164,7 +179,7 @@ export function createMockSnapshot(): Snapshot {
     })),
     hypotheses: [
       hypothesis(
-        "H-021", MOCKVALE, "phantom_supplier", "READY_FOR_REVIEW", 1, 39, [29400, 29400, 41, 3],
+        "H-021", MOCKVALE, "phantom_supplier", "READY_FOR_REVIEW", 1, [29400, 29400, 41, 3],
         [[DANA, ["approver", "interested_party"]], [ROBIN, ["preparer"]]],
         [
           ev("EV-002", "supporting", "registry", 3, "Supplier paid 11 times in 2025 but absent from the supplier list", { type: "row", file: "company/supplier-list.csv", row: null, note: "no matching row" }),
@@ -177,25 +192,25 @@ export function createMockSnapshot(): Snapshot {
         ["payment_terms_days", "approval_limit:purchasing_manager"],
       ),
       hypothesis(
-        "H-017", BRIGHTWELL, "duplicate_payments", "EVIDENCE_REQUESTED", 2, 24, [18750, null, 12, 3],
+        "H-017", BRIGHTWELL, "duplicate_payments", "EVIDENCE_REQUESTED", 2, [18750, null, 12, 3],
         [[LEE, ["approver"]], [ROBIN, ["preparer"]]],
         [
           ev("EV-021", "supporting", "history", 2, "Invoice number INV-7730 paid twice, 9 days apart", ledger(["GJ-2025-0015530", "GJ-2025-0015531"])),
-          ev("EV-022", "supporting", "document", 2, "DOC-87655 shows INV-7730 issued once; the second copy is unreadable", { type: "field", document_id: "DOC-87655", page: 1, field: "invoice_no", document_value: "INV-7730" }),
+          ev("EV-022", "supporting", "document", 4, "DOC-87655 shows INV-7730 issued once; the second copy is unreadable", { type: "field", document_id: "DOC-87655", page: 1, field: "invoice_no", document_value: "INV-7730" }),
         ],
         ["GJ-2025-0015544: document unreadable (poor quality)"],
       ),
       hypothesis(
-        "H-008", GHOST, "ghost_payroll", "SUSPICION", 3, 17, [84000, null, 210, 14],
+        "H-008", GHOST, "ghost_payroll", "SUSPICION", 3, [84000, null, 210, 14],
         [[MORGAN, ["preparer", "approver"]]],
         [
-          ev("EV-031", "supporting", "registry", 2, "p-99917 has no badge, benefits or tax record", { type: "row", file: "company/employee-registry.csv", row: 1204 }),
+          ev("EV-031", "supporting", "registry", 3, "p-99917 has no badge, benefits or tax record", { type: "row", file: "company/employee-registry.csv", row: 1204 }),
           ev("EV-032", "supporting", "history", 2, "Salary paid for 7 months to an account shared with p-99655", ledger(Array.from({ length: 14 }, (_, i) => `GJ-2025-00033${10 + i}`))),
         ],
         ["Request rejected by the organisers: payroll entries are outside the document pool"],
       ),
       hypothesis(
-        "H-012", NORTHGATE, "price_drift", "SUSPICION", 4, 9, [7900, null, 180, 6],
+        "H-012", NORTHGATE, "price_drift", "SUSPICION", 4, [7900, null, 180, 6],
         [[ROBIN, ["preparer"]]],
         [
           ev("EV-041", "supporting", "history", 2, "Rent rose 4 times in 6 months without a recorded amendment", ledger(["GJ-2025-0018207"])),
@@ -204,13 +219,13 @@ export function createMockSnapshot(): Snapshot {
         ["GJ-2025-0018207: lease page 2 of 3 missing", "Approver field is empty on all 6 entries"],
       ),
       hypothesis(
-        "H-026", UNKNOWN, "round_trip_transfers", "SUSPICION", 5, 6, [3300, null, 9, 2],
+        "H-026", UNKNOWN, "round_trip_transfers", "SUSPICION", 5, [3300, null, 9, 2],
         [],
         [ev("EV-051", "supporting", "history", 1, "Two transfers out and back within 9 days, same amount", ledger(["GJ-2025-0040110", "GJ-2025-0040188"]))],
         ["Subject kind unknown: no match in the supplier, customer or employee lists"],
       ),
       hypothesis(
-        "H-030", HARLAN, "split_purchases", "ACCUSED", null, 44, [61200, 61200, 96, 6],
+        "H-030", HARLAN, "split_purchases", "ACCUSED", null, [61200, 61200, 96, 6],
         [[CASEY, ["approver"]], [ROBIN, ["preparer"]]],
         [
           ev("EV-061", "supporting", "history", 2, "3 purchase orders one day apart, each under the $25,000 limit", ledger(["GJ-2025-0007711", "GJ-2025-0007719", "GJ-2025-0007732"])),
@@ -218,7 +233,7 @@ export function createMockSnapshot(): Snapshot {
         ],
       ),
       hypothesis(
-        "H-019", KESSLER, "fast_payment", "CLEARED_FOR_HYPOTHESIS", null, 4, [12600, 0, 30, 4],
+        "H-019", KESSLER, "fast_payment", "CLEARED_FOR_HYPOTHESIS", null, [12600, 0, 30, 4],
         [[LEE, ["approver"]]],
         [
           ev("EV-071", "supporting", "history", 2, "Paid in 2 days against 30-day terms", ledger(["GJ-2025-0011203", "GJ-2025-0011240"])),
@@ -324,12 +339,12 @@ interface MockStep {
 }
 
 const STEPS: MockStep[] = [
-  { hyp: "H-030", entries: ["GJ-2025-0007711", "GJ-2025-0007719", "GJ-2025-0007732"], why: "Highest exposure with a single approver; three purchase orders one day apart.", units: 3, docs: [["DOC-87001", "served"], ["DOC-87002", "served"], ["DOC-87003", "served"]], cmp: ["purchase_order_total", "3 × $20,400.00", "1 quotation, $61,200.00", "Differs: one purchase, split", "EV-062"], pts: [15, 44], st: ["SUSPICION", "READY_FOR_REVIEW"], before: ["H-030", "H-021", "H-008", "H-019"], after: ["H-021", "H-008", "H-019", "H-017"] },
-  { hyp: "H-019", entries: ["GJ-2025-0011203", "GJ-2025-0011240", "GJ-2025-0011262"], why: "Paid in 2 days against 30-day terms; a contract would explain it or confirm it.", units: 3, docs: [["DOC-87210", "served"], ["DOC-87211", "served"], ["DOC-87212", "served"]], cmp: ["payment_terms", "30 days (policy)", "2 days, 2% discount contract", "Explained: counter evidence", "EV-072"], pts: [14, 4], st: ["SUSPICION", "CLEARED_FOR_HYPOTHESIS"], before: ["H-021", "H-008", "H-019", "H-017"], after: ["H-021", "H-008", "H-017", "H-012"] },
+  { hyp: "H-030", entries: ["GJ-2025-0007711", "GJ-2025-0007719", "GJ-2025-0007732"], why: "Highest exposure with a single approver; three purchase orders one day apart.", units: 3, docs: [["DOC-87001", "served"], ["DOC-87002", "served"], ["DOC-87003", "served"]], cmp: ["purchase_order_total", "3 × $20,400.00", "1 quotation, $61,200.00", "Differs: one purchase, split", "EV-062"], pts: [3, 30], st: ["SUSPICION", "READY_FOR_REVIEW"], before: ["H-030", "H-021", "H-008", "H-019"], after: ["H-021", "H-008", "H-019", "H-017"] },
+  { hyp: "H-019", entries: ["GJ-2025-0011203", "GJ-2025-0011240", "GJ-2025-0011262"], why: "Paid in 2 days against 30-day terms; a contract would explain it or confirm it.", units: 3, docs: [["DOC-87210", "served"], ["DOC-87211", "served"], ["DOC-87212", "served"]], cmp: ["payment_terms", "30 days (policy)", "2 days, 2% discount contract", "Explained: counter evidence", "EV-072"], pts: [3, 3], st: ["SUSPICION", "CLEARED_FOR_HYPOTHESIS"], before: ["H-021", "H-008", "H-019", "H-017"], after: ["H-021", "H-008", "H-017", "H-012"] },
   { hyp: null, kind: "control", entries: ["GJ-2025-0030012"], why: "Control request on an entry with no open hypothesis, to check what the rules might be missing.", units: 0, docs: [["DOC-87410", "served"]], cmp: ["amount", "$1,240.00", "$1,240.00", "Match, as expected"], before: ["H-021", "H-008", "H-017", "H-012"], after: ["H-021", "H-008", "H-017", "H-012"] },
-  { hyp: "H-017", kind: "unreadable", entries: ["GJ-2025-0015530", "GJ-2025-0015531", "GJ-2025-0015544"], why: "Same invoice number on two payments; the invoices show whether one or two were issued.", units: 3, docs: [["DOC-87655", "served"], ["DOC-87656", "served"], ["DOC-87657", "served"]], cmp: ["invoice_number", "INV-7730 on 2 entries", "INV-7730, issued once", "Differs: paid twice", "EV-022"], pts: [11, 24], st: ["SUSPICION", "EVIDENCE_REQUESTED"], before: ["H-021", "H-008", "H-017", "H-012"], after: ["H-021", "H-017", "H-008", "H-012"] },
-  { hyp: "H-008", kind: "rejected", entries: ["GJ-2025-0003318", "GJ-2025-0004410", "GJ-2025-0005502"], why: "Ghost payroll has the largest exposure left; three payslips would confirm the account.", units: 0, before: ["H-021", "H-017", "H-008", "H-012"], after: ["H-021", "H-017", "H-008", "H-012"] },
-  { hyp: "H-012", kind: "limited", entries: ["GJ-2025-0018207"], why: "One lease invoice separates price drift from an indexed rent clause.", units: 1, docs: [["DOC-88102", "served"]], cmp: ["monthly_rent", "$3,950.00", "$3,950.00", "Match; rate page missing", "EV-042"], pts: [5, 9], st: ["SUSPICION", "SUSPICION"], before: ["H-021", "H-017", "H-008", "H-012"], after: ["H-021", "H-017", "H-008", "H-012"] },
+  { hyp: "H-017", kind: "unreadable", entries: ["GJ-2025-0015530", "GJ-2025-0015531", "GJ-2025-0015544"], why: "Same invoice number on two payments; the invoices show whether one or two were issued.", units: 3, docs: [["DOC-87655", "served"], ["DOC-87656", "served"], ["DOC-87657", "served"]], cmp: ["invoice_number", "INV-7730 on 2 entries", "INV-7730, issued once", "Differs: paid twice", "EV-022"], pts: [3, 30], st: ["SUSPICION", "EVIDENCE_REQUESTED"], before: ["H-021", "H-008", "H-017", "H-012"], after: ["H-021", "H-017", "H-008", "H-012"] },
+  { hyp: "H-008", kind: "rejected", entries: ["GJ-2025-0003318", "GJ-2025-0004410", "GJ-2025-0005502"], why: "Ghost payroll has the largest exposure left; three payslips would confirm the account.", units: 0, pts: [12, 12], st: ["SUSPICION", "SUSPICION"], before: ["H-021", "H-017", "H-008", "H-012"], after: ["H-021", "H-017", "H-008", "H-012"] },
+  { hyp: "H-012", kind: "limited", entries: ["GJ-2025-0018207"], why: "One lease invoice separates price drift from an indexed rent clause.", units: 1, docs: [["DOC-88102", "served"]], cmp: ["monthly_rent", "$3,950.00", "$3,950.00", "Match; rate page missing", "EV-042"], pts: [3, 3], st: ["SUSPICION", "SUSPICION"], before: ["H-021", "H-017", "H-008", "H-012"], after: ["H-021", "H-017", "H-008", "H-012"] },
   { hyp: "H-021", entries: ["GJ-2025-0021877", "GJ-2025-0021902"], why: "Top hypothesis H-021; entry serves 2 open hypotheses on the same supplier", units: 2, docs: [["DOC-88213", "served"], ["GJ-2025-0021902", "unavailable"]], cmp: ["supplier_bank_account", "payroll account of p-99901: •••• 4471", "•••• 4471", "Equal: supplier is paid into an employee account", "EV-014"], pts: [12, 39], st: ["EVIDENCE_REQUESTED", "READY_FOR_REVIEW"], before: ["H-021", "H-017", "H-008", "H-012"], after: ["H-021", "H-017", "H-008", "H-012"] },
 ];
 

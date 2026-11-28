@@ -104,7 +104,7 @@ const STEPS: Step[] = [
     title: "Replay how the investigation got here",
     lead: "The run feed keeps every request in order. Open a step to see what was requested and why, what came back, and how the evidence points and the ranking moved.",
     points: [
-      "A drop in evidence points is a result too: a document that clears a hypothesis saved a wrong accusation.",
+      "A document that clears a hypothesis is a result too: it saved a wrong accusation.",
       "Rejected and unreadable requests are shown, with what they cost.",
     ],
     where: "Run feed, bottom of the board → Show step card",
