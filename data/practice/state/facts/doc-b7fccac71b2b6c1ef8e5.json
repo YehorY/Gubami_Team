@@ -1,0 +1,199 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-b7fccac71b2b6c1ef8e5",
+ "filename": "payment_instruction-3247.html",
+ "sha256": "489fa465b2ef0920e3580f13f5731b3f0de1f3d6f9f780c8a442cfc152e31200",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-fa25b5565fd159a4",
+   "document_id": "doc-b7fccac71b2b6c1ef8e5",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "field",
+   "label": "Payment reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0326-00045",
+   "value": "PAYREF-0326-00045",
+   "date": null,
+   "quote": "Payment reference: PAYREF-0326-00045",
+   "locator": "ref \"Payment reference\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-9be5806766c4d3be",
+   "document_id": "doc-b7fccac71b2b6c1ef8e5",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "date",
+   "label": "Payment date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0326-00045",
+   "value": "2025-02-04",
+   "date": "2025-02-04",
+   "quote": "Payment date: 2025-02-04",
+   "locator": "cell \"Payment date\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-83bdcab6f36dc04e",
+   "document_id": "doc-b7fccac71b2b6c1ef8e5",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0326-00045",
+   "value": "GJ-2025-0003247",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0003247",
+   "locator": "cell \"Journal entry\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-e99ba3a3d7d45b35",
+   "document_id": "doc-b7fccac71b2b6c1ef8e5",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "field",
+   "label": "Payment run",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0326-00045",
+   "value": "326",
+   "date": null,
+   "quote": "Payment run: 326",
+   "locator": "cell \"Payment run\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-84588d7c61fa4a7c",
+   "document_id": "doc-b7fccac71b2b6c1ef8e5",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Fenridge Legal Services Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0326-00045",
+   "value": "supplier-00040",
+   "date": null,
+   "quote": "Supplier: Fenridge Legal Services Ltd (supplier-00040)",
+   "locator": "cell \"Supplier\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-cbe0616922b12a40",
+   "document_id": "doc-b7fccac71b2b6c1ef8e5",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "field",
+   "label": "Supplier invoice",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0326-00045",
+   "value": "INV-367948",
+   "date": null,
+   "quote": "Supplier invoice: INV-367948",
+   "locator": "cell \"Supplier invoice\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-19b49f14a8a15535",
+   "document_id": "doc-b7fccac71b2b6c1ef8e5",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0326-00045",
+   "value": "PO-60186",
+   "date": null,
+   "quote": "Purchase order: PO-60186",
+   "locator": "cell \"Purchase order\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-0b19b3035c753f53",
+   "document_id": "doc-b7fccac71b2b6c1ef8e5",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "payee_account",
+   "label": "Beneficiary account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0326-00045",
+   "value": "ACCT-559360840395",
+   "date": null,
+   "quote": "Beneficiary account: ACCT-559360840395",
+   "locator": "cell \"Beneficiary account\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-0d322788c953e57f",
+   "document_id": "doc-b7fccac71b2b6c1ef8e5",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "amount",
+   "label": "Amount",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0326-00045",
+   "value": "3229.20",
+   "date": null,
+   "quote": "Amount: 3,229.20",
+   "locator": "cell \"Amount\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

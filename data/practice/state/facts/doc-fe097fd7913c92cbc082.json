@@ -1,0 +1,130 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-fe097fd7913c92cbc082",
+ "filename": "entry_change_history-3247.csv",
+ "sha256": "b0f61fbc6559b70dfc7d76bde9a80885651a4fdb64f6adf17e3e4b783c0eb305",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-1e374d651fe4101e",
+   "document_id": "doc-fe097fd7913c92cbc082",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0003247"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0003247",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-28b5cc8fdc481ab0",
+   "document_id": "doc-fe097fd7913c92cbc082",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0003247"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0003247",
+   "value": "GJ-2025-0003247",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0003247",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-b4b88b1d01a960e6",
+   "document_id": "doc-fe097fd7913c92cbc082",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0003247"
+   ],
+   "kind": "field",
+   "label": "Records",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0003247",
+   "value": "GJ-2025-0003247, GJ-2025-0000006, supplier-00040",
+   "date": null,
+   "quote": "Records: GJ-2025-0003247, GJ-2025-0000006, supplier-00040",
+   "locator": "header \"Records\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-6778efb74d4ce42e",
+   "document_id": "doc-fe097fd7913c92cbc082",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0003247"
+   ],
+   "kind": "field",
+   "label": "Further changes",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0003247",
+   "value": "no",
+   "date": null,
+   "quote": "Further changes: no",
+   "locator": "header \"Further changes\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-acd7059f016fdac1",
+   "document_id": "doc-fe097fd7913c92cbc082",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0003247"
+   ],
+   "kind": "date",
+   "label": "Supplier onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0003247",
+   "value": "2024-01-29",
+   "date": "2024-01-29",
+   "quote": "Supplier onboarded on: 2024-01-29",
+   "locator": "header \"Supplier onboarded on\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-114bd7161030e60b",
+   "document_id": "doc-fe097fd7913c92cbc082",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0003247"
+   ],
+   "kind": "onboarded_by",
+   "label": "Supplier onboarded by",
+   "subject_name": "Bruno L. Caldworth",
+   "person_id": "p-00294",
+   "resolution": "id",
+   "counterparty": "GJ-2025-0003247",
+   "value": null,
+   "date": null,
+   "quote": "Supplier onboarded by: Bruno L. Caldworth (p-00294)",
+   "locator": "header \"Supplier onboarded by\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

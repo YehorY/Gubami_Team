@@ -1,0 +1,262 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-8d1e40f80479f2bda9bb",
+ "filename": "journal_voucher-5.csv",
+ "sha256": "c5b76c0dab7ecb54f256e9fd72b107699fcd7e7f3166b6cfadd57d8dec3a07b6",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-0e147b8723deb35d",
+   "document_id": "doc-8d1e40f80479f2bda9bb",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0000005"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000103",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-97b96c0471b947e6",
+   "document_id": "doc-8d1e40f80479f2bda9bb",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0000005"
+   ],
+   "kind": "field",
+   "label": "Voucher",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000103",
+   "value": "JV-000103",
+   "date": null,
+   "quote": "Voucher: JV-000103",
+   "locator": "header \"Voucher\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-82a4f30b87ad59cf",
+   "document_id": "doc-8d1e40f80479f2bda9bb",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0000005"
+   ],
+   "kind": "date",
+   "label": "Posting date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000103",
+   "value": "2025-01-02",
+   "date": "2025-01-02",
+   "quote": "Posting date: 2025-01-02",
+   "locator": "header \"Posting date\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-6e87ea90231ee502",
+   "document_id": "doc-8d1e40f80479f2bda9bb",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0000005"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000103",
+   "value": "GJ-2025-0000005",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0000005",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-2e9f06bd73ccc59f",
+   "document_id": "doc-8d1e40f80479f2bda9bb",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0000005"
+   ],
+   "kind": "field",
+   "label": "Journal type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000103",
+   "value": "bank_charge",
+   "date": null,
+   "quote": "Journal type: bank_charge",
+   "locator": "header \"Journal type\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-74c72de1b8c7e0b9",
+   "document_id": "doc-8d1e40f80479f2bda9bb",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0000005"
+   ],
+   "kind": "field",
+   "label": "Purpose",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000103",
+   "value": "Charge per bank statement",
+   "date": null,
+   "quote": "Purpose: Charge per bank statement",
+   "locator": "header \"Purpose\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-6f011a9fe59e6d26",
+   "document_id": "doc-8d1e40f80479f2bda9bb",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0000005"
+   ],
+   "kind": "field",
+   "label": "Reason",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000103",
+   "value": "Charge per bank statement",
+   "date": null,
+   "quote": "Reason: Charge per bank statement",
+   "locator": "header \"Reason\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-40494c775a4c8b19",
+   "document_id": "doc-8d1e40f80479f2bda9bb",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0000005"
+   ],
+   "kind": "prepared_by",
+   "label": "Prepared by",
+   "subject_name": "SYSTEM",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000103",
+   "value": null,
+   "date": null,
+   "quote": "Prepared by: SYSTEM",
+   "locator": "header \"Prepared by\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-8b55f156a99e44a2",
+   "document_id": "doc-8d1e40f80479f2bda9bb",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0000005"
+   ],
+   "kind": "field",
+   "label": "Approval route",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000103",
+   "value": "workflow",
+   "date": null,
+   "quote": "Approval route: workflow",
+   "locator": "header \"Approval route\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-2cc4b338e71ae007",
+   "document_id": "doc-8d1e40f80479f2bda9bb",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0000005"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000103",
+   "value": "BANK FEES 001 Bank charges",
+   "date": null,
+   "quote": "BANK FEES 001 Bank charges | 45.98 | ",
+   "locator": "table 1 row 1",
+   "details": {
+    "Account": "BANK FEES 001 Bank charges",
+    "Debit": "45.98",
+    "Credit": ""
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-cbe225607e86e4ad",
+   "document_id": "doc-8d1e40f80479f2bda9bb",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0000005"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000103",
+   "value": "CASH 001 Cash",
+   "date": null,
+   "quote": "CASH 001 Cash |  | 45.98",
+   "locator": "table 1 row 2",
+   "details": {
+    "Account": "CASH 001 Cash",
+    "Debit": "",
+    "Credit": "45.98"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-62e3b981cefe2b9c",
+   "document_id": "doc-8d1e40f80479f2bda9bb",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0000005"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000103",
+   "value": "Total",
+   "date": null,
+   "quote": "Total | 45.98 | 45.98",
+   "locator": "table 1 row 3",
+   "details": {
+    "Account": "Total",
+    "Debit": "45.98",
+    "Credit": "45.98"
+   },
+   "source": "parser"
+  }
+ ]
+}

@@ -1,0 +1,274 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-02a1dfb4bcfe3fe77365",
+ "filename": "vendor_master-supplier-00243.csv",
+ "sha256": "64220454baad0149bfc19572de24efe807e672ea6758168732055a5d13dddfce",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-81594e124f6a0736",
+   "document_id": "doc-02a1dfb4bcfe3fe77365",
+   "doc_kind": "vendor_master",
+   "entry_ids": [
+    "GJ-2025-0019843"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00243",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-043d68e368e4eab9",
+   "document_id": "doc-02a1dfb4bcfe3fe77365",
+   "doc_kind": "vendor_master",
+   "entry_ids": [
+    "GJ-2025-0019843"
+   ],
+   "kind": "field",
+   "label": "Number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00243",
+   "value": "supplier-00243",
+   "date": null,
+   "quote": "Number: supplier-00243",
+   "locator": "header \"Number\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-c6f067ee8f5e8278",
+   "document_id": "doc-02a1dfb4bcfe3fe77365",
+   "doc_kind": "vendor_master",
+   "entry_ids": [
+    "GJ-2025-0019843"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00243",
+   "value": "supplier-00243",
+   "date": null,
+   "quote": "Supplier ID: supplier-00243",
+   "locator": "table 1 row 1 col \"Supplier ID\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-315d19c8d4ab20bf",
+   "document_id": "doc-02a1dfb4bcfe3fe77365",
+   "doc_kind": "vendor_master",
+   "entry_ids": [
+    "GJ-2025-0019843"
+   ],
+   "kind": "field",
+   "label": "Name",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00243",
+   "value": "Wexley Consulting Co",
+   "date": null,
+   "quote": "Name: Wexley Consulting Co",
+   "locator": "table 1 row 1 col \"Name\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-6a198fdf5873342b",
+   "document_id": "doc-02a1dfb4bcfe3fe77365",
+   "doc_kind": "vendor_master",
+   "entry_ids": [
+    "GJ-2025-0019843"
+   ],
+   "kind": "bank_account",
+   "label": "Remittance account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00243",
+   "value": "ACCT-628820975883",
+   "date": null,
+   "quote": "supplier-00243 | Wexley Consulting Co | ACCT-628820975883 | services | REG-12480740 | 8921 Canal Avenue; Harlow Bay | - | 2021-07-07 | 30 | -",
+   "locator": "table 1 row 1 col \"Remittance account\"",
+   "details": {
+    "Supplier ID": "supplier-00243",
+    "Name": "Wexley Consulting Co",
+    "Remittance account": "ACCT-628820975883",
+    "Category": "services",
+    "Registry no": "REG-12480740",
+    "Registered address": "8921 Canal Avenue; Harlow Bay",
+    "Invoicing address": "",
+    "Onboarded on": "2021-07-07",
+    "Terms (days)": "30",
+    "Delivery terms": ""
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-767d7807a2dfcc80",
+   "document_id": "doc-02a1dfb4bcfe3fe77365",
+   "doc_kind": "vendor_master",
+   "entry_ids": [
+    "GJ-2025-0019843"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00243",
+   "value": "services",
+   "date": null,
+   "quote": "Category: services",
+   "locator": "table 1 row 1 col \"Category\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-815d7852dac8816e",
+   "document_id": "doc-02a1dfb4bcfe3fe77365",
+   "doc_kind": "vendor_master",
+   "entry_ids": [
+    "GJ-2025-0019843"
+   ],
+   "kind": "field",
+   "label": "Registry no",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00243",
+   "value": "REG-12480740",
+   "date": null,
+   "quote": "Registry no: REG-12480740",
+   "locator": "table 1 row 1 col \"Registry no\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-7873c6058ee60518",
+   "document_id": "doc-02a1dfb4bcfe3fe77365",
+   "doc_kind": "vendor_master",
+   "entry_ids": [
+    "GJ-2025-0019843"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00243",
+   "value": "8921 Canal Avenue; Harlow Bay",
+   "date": null,
+   "quote": "supplier-00243 | Wexley Consulting Co | ACCT-628820975883 | services | REG-12480740 | 8921 Canal Avenue; Harlow Bay | - | 2021-07-07 | 30 | -",
+   "locator": "table 1 row 1 col \"Registered address\"",
+   "details": {
+    "Supplier ID": "supplier-00243",
+    "Name": "Wexley Consulting Co",
+    "Remittance account": "ACCT-628820975883",
+    "Category": "services",
+    "Registry no": "REG-12480740",
+    "Registered address": "8921 Canal Avenue; Harlow Bay",
+    "Invoicing address": "",
+    "Onboarded on": "2021-07-07",
+    "Terms (days)": "30",
+    "Delivery terms": ""
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-278f4ee00dccd0b0",
+   "document_id": "doc-02a1dfb4bcfe3fe77365",
+   "doc_kind": "vendor_master",
+   "entry_ids": [
+    "GJ-2025-0019843"
+   ],
+   "kind": "date",
+   "label": "Onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00243",
+   "value": "2021-07-07",
+   "date": "2021-07-07",
+   "quote": "Onboarded on: 2021-07-07",
+   "locator": "table 1 row 1 col \"Onboarded on\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-db8e9f9823187a1b",
+   "document_id": "doc-02a1dfb4bcfe3fe77365",
+   "doc_kind": "vendor_master",
+   "entry_ids": [
+    "GJ-2025-0019843"
+   ],
+   "kind": "payment_terms",
+   "label": "Terms (days)",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00243",
+   "value": "30",
+   "date": null,
+   "quote": "supplier-00243 | Wexley Consulting Co | ACCT-628820975883 | services | REG-12480740 | 8921 Canal Avenue; Harlow Bay | - | 2021-07-07 | 30 | -",
+   "locator": "table 1 row 1 col \"Terms (days)\"",
+   "details": {
+    "Supplier ID": "supplier-00243",
+    "Name": "Wexley Consulting Co",
+    "Remittance account": "ACCT-628820975883",
+    "Category": "services",
+    "Registry no": "REG-12480740",
+    "Registered address": "8921 Canal Avenue; Harlow Bay",
+    "Invoicing address": "",
+    "Onboarded on": "2021-07-07",
+    "Terms (days)": "30",
+    "Delivery terms": ""
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-78119e23cf46e073",
+   "document_id": "doc-02a1dfb4bcfe3fe77365",
+   "doc_kind": "vendor_master",
+   "entry_ids": [
+    "GJ-2025-0019843"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00243",
+   "value": "supplier-00243",
+   "date": "2021-07-07",
+   "quote": "supplier-00243 | Wexley Consulting Co | ACCT-628820975883 | services | REG-12480740 | 8921 Canal Avenue; Harlow Bay | - | 2021-07-07 | 30 | -",
+   "locator": "table 1 row 1",
+   "details": {
+    "Supplier ID": "supplier-00243",
+    "Name": "Wexley Consulting Co",
+    "Remittance account": "ACCT-628820975883",
+    "Category": "services",
+    "Registry no": "REG-12480740",
+    "Registered address": "8921 Canal Avenue; Harlow Bay",
+    "Invoicing address": "",
+    "Onboarded on": "2021-07-07",
+    "Terms (days)": "30",
+    "Delivery terms": ""
+   },
+   "source": "parser"
+  }
+ ]
+}

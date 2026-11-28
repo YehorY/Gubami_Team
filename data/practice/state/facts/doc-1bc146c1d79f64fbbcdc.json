@@ -1,0 +1,146 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-1bc146c1d79f64fbbcdc",
+ "filename": "entry_change_history-12954.csv",
+ "sha256": "ffbb3915fbac17b91c2128c1f2b172083014ea6c7d6e544ab8a11daad64dfc03",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-87cd263105a1aa39",
+   "document_id": "doc-1bc146c1d79f64fbbcdc",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0012954",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-7d38cc1a24a939cc",
+   "document_id": "doc-1bc146c1d79f64fbbcdc",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0012954",
+   "value": "GJ-2025-0012954",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0012954",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-519054a6aea2c82c",
+   "document_id": "doc-1bc146c1d79f64fbbcdc",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "field",
+   "label": "Records",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0012954",
+   "value": "GJ-2025-0012954, p-00339",
+   "date": null,
+   "quote": "Records: GJ-2025-0012954, p-00339",
+   "locator": "header \"Records\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-53809d3318b4a583",
+   "document_id": "doc-1bc146c1d79f64fbbcdc",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "field",
+   "label": "Further changes",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0012954",
+   "value": "no",
+   "date": null,
+   "quote": "Further changes: no",
+   "locator": "header \"Further changes\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-8d74ca8da8683479",
+   "document_id": "doc-1bc146c1d79f64fbbcdc",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "changed_by",
+   "label": "Changed by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "p-00339",
+   "value": "expense_bank_ref",
+   "date": "2025-01-05",
+   "quote": "2025-01-05 14:10 | Emil K. Merwood (p-00339) | p-00339 | people | expense_bank_ref | - | ACCT-253172207343",
+   "locator": "table 1 row 1 col \"Changed by\"",
+   "details": {
+    "Changed at": "2025-01-05T14:10",
+    "Changed by": "Emil K. Merwood (p-00339)",
+    "Record": "p-00339",
+    "Record type": "people",
+    "Field": "expense_bank_ref",
+    "Old value": "",
+    "New value": "ACCT-253172207343"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-edffcfbef226cc3b",
+   "document_id": "doc-1bc146c1d79f64fbbcdc",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "changed_by",
+   "label": "Changed by",
+   "subject_name": "Jonas W. Caldfield",
+   "person_id": "p-00151",
+   "resolution": "id",
+   "counterparty": "p-00339",
+   "value": "payroll_bank_ref",
+   "date": "2025-03-06",
+   "quote": "2025-03-06 14:56 | Jonas W. Caldfield (p-00151) | p-00339 | people | payroll_bank_ref | ACCT-253172207343 | ACCT-804664295765",
+   "locator": "table 1 row 2 col \"Changed by\"",
+   "details": {
+    "Changed at": "2025-03-06T14:56",
+    "Changed by": "Jonas W. Caldfield (p-00151)",
+    "Record": "p-00339",
+    "Record type": "people",
+    "Field": "payroll_bank_ref",
+    "Old value": "ACCT-253172207343",
+    "New value": "ACCT-804664295765"
+   },
+   "source": "parser"
+  }
+ ]
+}

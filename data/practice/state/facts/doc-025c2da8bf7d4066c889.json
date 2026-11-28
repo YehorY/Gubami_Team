@@ -1,0 +1,338 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-025c2da8bf7d4066c889",
+ "filename": "personnel_file-p-00023.html",
+ "sha256": "a7660222b37c362215140aa5f381eae26a3858f95ae60a1d42b21f30a2963803",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-f86357545576e293",
+   "document_id": "doc-025c2da8bf7d4066c889",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "106504",
+   "date": null,
+   "quote": "Employee number: 106504",
+   "locator": "inline \"Employee number\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-358220fbb54819c2",
+   "document_id": "doc-025c2da8bf7d4066c889",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "employee",
+   "label": "Employee",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": null,
+   "date": null,
+   "quote": "Employee: Alex N. Blackton",
+   "locator": "table.kv row \"Employee\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-11d725851436a80c",
+   "document_id": "doc-025c2da8bf7d4066c889",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "p-00023",
+   "date": null,
+   "quote": "Person ID: p-00023",
+   "locator": "table.kv row \"Person ID\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-33d0d0621a5d902f",
+   "document_id": "doc-025c2da8bf7d4066c889",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Title",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "Production technician",
+   "date": null,
+   "quote": "Title: Production technician",
+   "locator": "table.kv row \"Title\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-c0a9a7813148cbe8",
+   "document_id": "doc-025c2da8bf7d4066c889",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Department",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "Production",
+   "date": null,
+   "quote": "Department: Production",
+   "locator": "table.kv row \"Department\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-d0ae6eb692ecb068",
+   "document_id": "doc-025c2da8bf7d4066c889",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "staff",
+   "date": null,
+   "quote": "Role: staff",
+   "locator": "table.kv row \"Role\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-ea78816f5b6909ee",
+   "document_id": "doc-025c2da8bf7d4066c889",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "Fabrication plant",
+   "date": null,
+   "quote": "Site: Fabrication plant",
+   "locator": "table.kv row \"Site\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-cc07124af9d424bd",
+   "document_id": "doc-025c2da8bf7d4066c889",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "manager",
+   "label": "Manager",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": null,
+   "date": null,
+   "quote": "Manager: Callum E. Northwood (p-00019)",
+   "locator": "table.kv row \"Manager\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-958dba020bf7abdb",
+   "document_id": "doc-025c2da8bf7d4066c889",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "date",
+   "label": "Hire date",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "2017-03-18",
+   "date": "2017-03-18",
+   "quote": "Hire date: 2017-03-18",
+   "locator": "table.kv row \"Hire date\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-9da0500409ad0bf5",
+   "document_id": "doc-025c2da8bf7d4066c889",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "amount",
+   "label": "Approval limit",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "0.00",
+   "date": null,
+   "quote": "Approval limit: 0.00",
+   "locator": "table.kv row \"Approval limit\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-e1be9ab0266de519",
+   "document_id": "doc-025c2da8bf7d4066c889",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "address",
+   "label": "Home address",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "8114 Quarry Avenue; Kettering Falls",
+   "date": null,
+   "quote": "Home address: 8114 Quarry Avenue; Kettering Falls",
+   "locator": "table.kv row \"Home address\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-5175e6b94fd00df6",
+   "document_id": "doc-025c2da8bf7d4066c889",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "bank_account",
+   "label": "Payroll account",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "ACCT-837401855177",
+   "date": null,
+   "quote": "Payroll account: ACCT-837401855177",
+   "locator": "table.kv row \"Payroll account\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-2feea862ceaf2d2a",
+   "document_id": "doc-025c2da8bf7d4066c889",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "amount",
+   "label": "Monthly gross pay",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "4174.21",
+   "date": null,
+   "quote": "Monthly gross pay: 4,174.21",
+   "locator": "table.kv row \"Monthly gross pay\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-1342be376d3f30b9",
+   "document_id": "doc-025c2da8bf7d4066c889",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "household_contact",
+   "label": "Contact",
+   "subject_name": "Omar K. Marlworth",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00023",
+   "value": "spouse",
+   "date": null,
+   "quote": "Omar K. Marlworth | spouse | 166 Larch Road; Tolland",
+   "locator": "lines \"Emergency contacts and household\" row 1 col \"Contact\"",
+   "details": {
+    "Contact": "Omar K. Marlworth",
+    "Relationship": "spouse",
+    "Address": "166 Larch Road; Tolland"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-4042d493bbeb2d7a",
+   "document_id": "doc-025c2da8bf7d4066c889",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Relationship",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00023",
+   "value": "spouse",
+   "date": null,
+   "quote": "Relationship: spouse",
+   "locator": "lines \"Emergency contacts and household\" row 1 col \"Relationship\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-6c3fbea2122f2837",
+   "document_id": "doc-025c2da8bf7d4066c889",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "address",
+   "label": "Address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00023",
+   "value": "166 Larch Road; Tolland",
+   "date": null,
+   "quote": "Omar K. Marlworth | spouse | 166 Larch Road; Tolland",
+   "locator": "lines \"Emergency contacts and household\" row 1 col \"Address\"",
+   "details": {
+    "Contact": "Omar K. Marlworth",
+    "Relationship": "spouse",
+    "Address": "166 Larch Road; Tolland"
+   },
+   "source": "parser"
+  }
+ ]
+}

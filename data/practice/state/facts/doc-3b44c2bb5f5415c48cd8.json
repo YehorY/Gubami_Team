@@ -1,0 +1,298 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-3b44c2bb5f5415c48cd8",
+ "filename": "delivery_note-3.html",
+ "sha256": "afb46b80f99812bb7ee97ef7c2e9e3912de2433a4138ed4d22ac2a610d163c97",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-fc0eaa394c9bf6d4",
+   "document_id": "doc-3b44c2bb5f5415c48cd8",
+   "doc_kind": "delivery_note",
+   "entry_ids": [
+    "GJ-2025-0000003"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "DN-11018",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-c28e452089d3c779",
+   "document_id": "doc-3b44c2bb5f5415c48cd8",
+   "doc_kind": "delivery_note",
+   "entry_ids": [
+    "GJ-2025-0000003"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "DN-11018",
+   "value": "DN-11018",
+   "date": null,
+   "quote": "No.: DN-11018",
+   "locator": "table.kv row \"No.\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-6e08ef02b3988dba",
+   "document_id": "doc-3b44c2bb5f5415c48cd8",
+   "doc_kind": "delivery_note",
+   "entry_ids": [
+    "GJ-2025-0000003"
+   ],
+   "kind": "date",
+   "label": "Shipped on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "DN-11018",
+   "value": "2025-01-02",
+   "date": "2025-01-02",
+   "quote": "Shipped on: 2025-01-02",
+   "locator": "table.kv row \"Shipped on\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-7df41f22dd1cdeaa",
+   "document_id": "doc-3b44c2bb5f5415c48cd8",
+   "doc_kind": "delivery_note",
+   "entry_ids": [
+    "GJ-2025-0000003"
+   ],
+   "kind": "party",
+   "label": "Deliver to",
+   "subject_name": "Quorridge Mining Consortium Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "DN-11018",
+   "value": null,
+   "date": null,
+   "quote": "Deliver to: Quorridge Mining Consortium Inc",
+   "locator": "party \"Deliver to\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-66d76fbc312d533a",
+   "document_id": "doc-3b44c2bb5f5415c48cd8",
+   "doc_kind": "delivery_note",
+   "entry_ids": [
+    "GJ-2025-0000003"
+   ],
+   "kind": "address",
+   "label": "Deliver to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "DN-11018",
+   "value": "1487 Bridge Avenue; Tolland",
+   "date": null,
+   "quote": "Deliver to address: 1487 Bridge Avenue; Tolland",
+   "locator": "party \"Deliver to\" address",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-8a63098fb2ce73a7",
+   "document_id": "doc-3b44c2bb5f5415c48cd8",
+   "doc_kind": "delivery_note",
+   "entry_ids": [
+    "GJ-2025-0000003"
+   ],
+   "kind": "field",
+   "label": "Dispatched from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "DN-11018",
+   "value": "Fabrication plant; 3768 Meadow Lane; Eastmere",
+   "date": null,
+   "quote": "Dispatched from: Fabrication plant; 3768 Meadow Lane; Eastmere",
+   "locator": "table.kv row \"Dispatched from\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-cd9189929aa30a2b",
+   "document_id": "doc-3b44c2bb5f5415c48cd8",
+   "doc_kind": "delivery_note",
+   "entry_ids": [
+    "GJ-2025-0000003"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "DN-11018",
+   "value": "SO-629806",
+   "date": null,
+   "quote": "Sales order: SO-629806",
+   "locator": "table.kv row \"Sales order\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-7e2ef9f1f6d91179",
+   "document_id": "doc-3b44c2bb5f5415c48cd8",
+   "doc_kind": "delivery_note",
+   "entry_ids": [
+    "GJ-2025-0000003"
+   ],
+   "kind": "field",
+   "label": "Customer invoice",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "DN-11018",
+   "value": "INV-33783",
+   "date": null,
+   "quote": "Customer invoice: INV-33783",
+   "locator": "table.kv row \"Customer invoice\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-6bd9c32667a420df",
+   "document_id": "doc-3b44c2bb5f5415c48cd8",
+   "doc_kind": "delivery_note",
+   "entry_ids": [
+    "GJ-2025-0000003"
+   ],
+   "kind": "field",
+   "label": "Customer order reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "DN-11018",
+   "value": "CPO-778087",
+   "date": null,
+   "quote": "Customer order reference: CPO-778087",
+   "locator": "table.kv row \"Customer order reference\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-7437c8a560265c27",
+   "document_id": "doc-3b44c2bb5f5415c48cd8",
+   "doc_kind": "delivery_note",
+   "entry_ids": [
+    "GJ-2025-0000003"
+   ],
+   "kind": "field",
+   "label": "Carrier",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "DN-11018",
+   "value": "Rail",
+   "date": null,
+   "quote": "Carrier: Rail",
+   "locator": "table.kv row \"Carrier\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-70bfa756696b1331",
+   "document_id": "doc-3b44c2bb5f5415c48cd8",
+   "doc_kind": "delivery_note",
+   "entry_ids": [
+    "GJ-2025-0000003"
+   ],
+   "kind": "field",
+   "label": "Delivery terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "DN-11018",
+   "value": "DDP buyer site",
+   "date": null,
+   "quote": "Delivery terms: DDP buyer site",
+   "locator": "table.kv row \"Delivery terms\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-c41b5fd350441f1e",
+   "document_id": "doc-3b44c2bb5f5415c48cd8",
+   "doc_kind": "delivery_note",
+   "entry_ids": [
+    "GJ-2025-0000003"
+   ],
+   "kind": "released_by",
+   "label": "Released by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "DN-11018",
+   "value": null,
+   "date": null,
+   "quote": "Released by: Tara C. Hartwood (p-00155)",
+   "locator": "table.kv row \"Released by\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-2cc40f53710335a1",
+   "document_id": "doc-3b44c2bb5f5415c48cd8",
+   "doc_kind": "delivery_note",
+   "entry_ids": [
+    "GJ-2025-0000003"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "DN-11018",
+   "value": "P-05",
+   "date": null,
+   "quote": "P-05 | Thruster assembly Mk II | 19 each",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "P-05",
+    "Description": "Thruster assembly Mk II",
+    "Quantity": "19 each"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-02806b1cff896439",
+   "document_id": "doc-3b44c2bb5f5415c48cd8",
+   "doc_kind": "delivery_note",
+   "entry_ids": [
+    "GJ-2025-0000003"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "DN-11018",
+   "value": "P-06",
+   "date": null,
+   "quote": "P-06 | Regolith drill Mk I | 8 each",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "P-06",
+    "Description": "Regolith drill Mk I",
+    "Quantity": "8 each"
+   },
+   "source": "parser"
+  }
+ ]
+}

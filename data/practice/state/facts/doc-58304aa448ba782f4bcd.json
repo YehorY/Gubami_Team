@@ -1,0 +1,110 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-58304aa448ba782f4bcd",
+ "filename": "contract_file-customer-000561.html",
+ "sha256": "135f5aab28ba2ba7c518b3e5b0107a44045668e0ceaedc3c265010635815e588",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-107feb9e58f75ed6",
+   "document_id": "doc-58304aa448ba782f4bcd",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000561",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-f1e1af7f35c1d3ab",
+   "document_id": "doc-58304aa448ba782f4bcd",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "field",
+   "label": "Party ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000561",
+   "value": "customer-000561",
+   "date": null,
+   "quote": "Party ID: customer-000561",
+   "locator": "inline \"Party ID\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-e3b2e394dffd5e79",
+   "document_id": "doc-58304aa448ba782f4bcd",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000561",
+   "value": null,
+   "date": null,
+   "quote": "Party: Anron Manufacturing, Inc.",
+   "locator": "addr \"Anron Manufacturing, Inc.\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-76c1c6c5052c7d1f",
+   "document_id": "doc-58304aa448ba782f4bcd",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "address",
+   "label": "Party address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000561",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Party address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "addr \"Anron Manufacturing, Inc.\" address",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-dd754cc71b1493e6",
+   "document_id": "doc-58304aa448ba782f4bcd",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Arbvard Extraction Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000561",
+   "value": null,
+   "date": null,
+   "quote": "Party: Arbvard Extraction Ltd",
+   "locator": "addr \"Arbvard Extraction Ltd\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

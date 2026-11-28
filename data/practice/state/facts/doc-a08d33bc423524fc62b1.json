@@ -1,0 +1,205 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-a08d33bc423524fc62b1",
+ "filename": "bank_change_history-p-00023.csv",
+ "sha256": "248c1553872c03e30097e3728a3e7a2772ebe7c7f8685d6f85f86523eb585e9b",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-fd654341cfbe8f45",
+   "document_id": "doc-a08d33bc423524fc62b1",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00023",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-1b6060b5a97ed39c",
+   "document_id": "doc-a08d33bc423524fc62b1",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "106504",
+   "date": null,
+   "quote": "Employee number: 106504",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-04f195365f4fa1a9",
+   "document_id": "doc-a08d33bc423524fc62b1",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": null,
+   "date": null,
+   "quote": "Name: Alex N. Blackton",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-b9056ceda18d9835",
+   "document_id": "doc-a08d33bc423524fc62b1",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "p-00023",
+   "date": null,
+   "quote": "Person ID: p-00023",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-de55e40236d80eea",
+   "document_id": "doc-a08d33bc423524fc62b1",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "date",
+   "label": "Changed on",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "2025-08-01",
+   "date": "2025-08-01",
+   "quote": "Changed on: 2025-08-01",
+   "locator": "table 1 row 1 col \"Changed on\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-b79e0d1319852b2a",
+   "document_id": "doc-a08d33bc423524fc62b1",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "bank_account",
+   "label": "Old account",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "ACCT-837401855177",
+   "value": "ACCT-381911530995",
+   "date": null,
+   "quote": "2025-08-01 | ACCT-381911530995 | ACCT-837401855177 | BCR-66430",
+   "locator": "table 1 row 1 col \"Old account\"",
+   "details": {
+    "Changed on": "2025-08-01",
+    "Old account": "ACCT-381911530995",
+    "New account": "ACCT-837401855177",
+    "Request": "BCR-66430"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-f0d395fbcaf31ba9",
+   "document_id": "doc-a08d33bc423524fc62b1",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "payee_account",
+   "label": "New account",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "ACCT-381911530995",
+   "value": "ACCT-837401855177",
+   "date": null,
+   "quote": "2025-08-01 | ACCT-381911530995 | ACCT-837401855177 | BCR-66430",
+   "locator": "table 1 row 1 col \"New account\"",
+   "details": {
+    "Changed on": "2025-08-01",
+    "Old account": "ACCT-381911530995",
+    "New account": "ACCT-837401855177",
+    "Request": "BCR-66430"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-58f804388508f965",
+   "document_id": "doc-a08d33bc423524fc62b1",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Request",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "BCR-66430",
+   "date": null,
+   "quote": "Request: BCR-66430",
+   "locator": "table 1 row 1 col \"Request\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-8db76896a1690d26",
+   "document_id": "doc-a08d33bc423524fc62b1",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "2025-08-01",
+   "date": "2025-08-01",
+   "quote": "2025-08-01 | ACCT-381911530995 | ACCT-837401855177 | BCR-66430",
+   "locator": "table 1 row 1",
+   "details": {
+    "Changed on": "2025-08-01",
+    "Old account": "ACCT-381911530995",
+    "New account": "ACCT-837401855177",
+    "Request": "BCR-66430"
+   },
+   "source": "parser"
+  }
+ ]
+}

@@ -1,0 +1,454 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-7c520f2f9d6c6ae87d31",
+ "filename": "stock_count_sheet-SC-2025-Q1-SITE-03.html",
+ "sha256": "c8baf044e5f9d3e3ee6367d243ce7e6ea8c99f11d33d6513b8aeb0f0cc538463",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-952988e3f59980c7",
+   "document_id": "doc-7c520f2f9d6c6ae87d31",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009382"
+   ],
+   "kind": "field",
+   "label": "Count",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-03",
+   "value": "SC-2025-Q1-SITE-03",
+   "date": null,
+   "quote": "Count: SC-2025-Q1-SITE-03",
+   "locator": "ref \"Count\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-84d7db9ac3f8d137",
+   "document_id": "doc-7c520f2f9d6c6ae87d31",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009382"
+   ],
+   "kind": "date",
+   "label": "Counted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-03",
+   "value": "2025-03-31",
+   "date": "2025-03-31",
+   "quote": "Counted on: 2025-03-31",
+   "locator": "cell \"Counted on\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-964ba3ce7e84a9eb",
+   "document_id": "doc-7c520f2f9d6c6ae87d31",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009382"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-03",
+   "value": "Final assembly plant (SITE-03), 8876 Cooper Street, Kettering Falls",
+   "date": null,
+   "quote": "Site: Final assembly plant (SITE-03), 8876 Cooper Street, Kettering Falls",
+   "locator": "cell \"Site\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-8cb1f62247421e6c",
+   "document_id": "doc-7c520f2f9d6c6ae87d31",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009382"
+   ],
+   "kind": "counted_by",
+   "label": "Counted by",
+   "subject_name": "Fatima W. Winwick",
+   "person_id": "p-00265",
+   "resolution": "id",
+   "counterparty": "SC-2025-Q1-SITE-03",
+   "value": null,
+   "date": null,
+   "quote": "Counted by: Fatima W. Winwick (p-00265)",
+   "locator": "cell \"Counted by\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-3a0ece9131c789e6",
+   "document_id": "doc-7c520f2f9d6c6ae87d31",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009382"
+   ],
+   "kind": "field",
+   "label": "Adjustment journal",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-03",
+   "value": "GJ-2025-0009382",
+   "date": null,
+   "quote": "Adjustment journal: GJ-2025-0009382",
+   "locator": "cell \"Adjustment journal\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-974ddd82807b4b57",
+   "document_id": "doc-7c520f2f9d6c6ae87d31",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009382"
+   ],
+   "kind": "amount",
+   "label": "Net variance",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-03",
+   "value": "-3407.13",
+   "date": null,
+   "quote": "Net variance: USD -3,407.13",
+   "locator": "table.totals row \"Net variance\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-940c67351d28af86",
+   "document_id": "doc-7c520f2f9d6c6ae87d31",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009382"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-03",
+   "value": "S00008-05",
+   "date": null,
+   "quote": "S00008-05 | Survey camera lens Type B | 2527 | 2508 | 16.27 | -309.13",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00008-05",
+    "Description": "Survey camera lens Type B",
+    "Book quantity": "2527",
+    "Counted quantity": "2508",
+    "Unit cost": "16.27",
+    "Variance": "-309.13"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-2a26afd47c895721",
+   "document_id": "doc-7c520f2f9d6c6ae87d31",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009382"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-03",
+   "value": "S00013-03",
+   "date": null,
+   "quote": "S00013-03 | Carbon fibre panel Series 2 | 2921 | 2921 | 12.62 | 0.00",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00013-03",
+    "Description": "Carbon fibre panel Series 2",
+    "Book quantity": "2921",
+    "Counted quantity": "2921",
+    "Unit cost": "12.62",
+    "Variance": "0.00"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-58ece9fb4c258983",
+   "document_id": "doc-7c520f2f9d6c6ae87d31",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009382"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-03",
+   "value": "S00016-01",
+   "date": null,
+   "quote": "S00016-01 | Power converter module Series 2 | 3725 | 3725 | 38.02 | 0.00",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00016-01",
+    "Description": "Power converter module Series 2",
+    "Book quantity": "3725",
+    "Counted quantity": "3725",
+    "Unit cost": "38.02",
+    "Variance": "0.00"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-6bc2fd20552c1cab",
+   "document_id": "doc-7c520f2f9d6c6ae87d31",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009382"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-03",
+   "value": "S00017-01",
+   "date": null,
+   "quote": "S00017-01 | Flange gasket Series 4 | 2126 | 2126 | 58.05 | 0.00",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "S00017-01",
+    "Description": "Flange gasket Series 4",
+    "Book quantity": "2126",
+    "Counted quantity": "2126",
+    "Unit cost": "58.05",
+    "Variance": "0.00"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-8684393891414cbb",
+   "document_id": "doc-7c520f2f9d6c6ae87d31",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009382"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-03",
+   "value": "S00054-01",
+   "date": null,
+   "quote": "S00054-01 | Star tracker baffle Series 2 | 1412 | 1412 | 34.80 | 0.00",
+   "locator": "lines 1 row 5",
+   "details": {
+    "Item": "S00054-01",
+    "Description": "Star tracker baffle Series 2",
+    "Book quantity": "1412",
+    "Counted quantity": "1412",
+    "Unit cost": "34.80",
+    "Variance": "0.00"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-dbedbebcbe4bf56e",
+   "document_id": "doc-7c520f2f9d6c6ae87d31",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009382"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-03",
+   "value": "S00073-03",
+   "date": null,
+   "quote": "S00073-03 | Solar array panel Type A | 1227 | 1227 | 97.44 | 0.00",
+   "locator": "lines 1 row 6",
+   "details": {
+    "Item": "S00073-03",
+    "Description": "Solar array panel Type A",
+    "Book quantity": "1227",
+    "Counted quantity": "1227",
+    "Unit cost": "97.44",
+    "Variance": "0.00"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-968c65aee9252b98",
+   "document_id": "doc-7c520f2f9d6c6ae87d31",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009382"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-03",
+   "value": "S00095-02",
+   "date": null,
+   "quote": "S00095-02 | Flange gasket Standard | 163 | 163 | 84.63 | 0.00",
+   "locator": "lines 1 row 7",
+   "details": {
+    "Item": "S00095-02",
+    "Description": "Flange gasket Standard",
+    "Book quantity": "163",
+    "Counted quantity": "163",
+    "Unit cost": "84.63",
+    "Variance": "0.00"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-a40b069434bb96bc",
+   "document_id": "doc-7c520f2f9d6c6ae87d31",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009382"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-03",
+   "value": "S00105-01",
+   "date": null,
+   "quote": "S00105-01 | Lidar window Heavy duty | 2748 | 2698 | 61.96 | -3,098.00",
+   "locator": "lines 1 row 8",
+   "details": {
+    "Item": "S00105-01",
+    "Description": "Lidar window Heavy duty",
+    "Book quantity": "2748",
+    "Counted quantity": "2698",
+    "Unit cost": "61.96",
+    "Variance": "-3098.00"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-40dac9d71d376438",
+   "document_id": "doc-7c520f2f9d6c6ae87d31",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009382"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-03",
+   "value": "S00106-02",
+   "date": null,
+   "quote": "S00106-02 | Radiator panel Heavy duty | 2674 | 2674 | 37.42 | 0.00",
+   "locator": "lines 1 row 9",
+   "details": {
+    "Item": "S00106-02",
+    "Description": "Radiator panel Heavy duty",
+    "Book quantity": "2674",
+    "Counted quantity": "2674",
+    "Unit cost": "37.42",
+    "Variance": "0.00"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-5a4cd4aa361e2543",
+   "document_id": "doc-7c520f2f9d6c6ae87d31",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009382"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-03",
+   "value": "S00134-05",
+   "date": null,
+   "quote": "S00134-05 | Dry-film lubricant kit Type A | 412 | 412 | 70.13 | 0.00",
+   "locator": "lines 1 row 10",
+   "details": {
+    "Item": "S00134-05",
+    "Description": "Dry-film lubricant kit Type A",
+    "Book quantity": "412",
+    "Counted quantity": "412",
+    "Unit cost": "70.13",
+    "Variance": "0.00"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-c352d7851781d662",
+   "document_id": "doc-7c520f2f9d6c6ae87d31",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009382"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-03",
+   "value": "S00143-02",
+   "date": null,
+   "quote": "S00143-02 | Spectrometer grating Series 2 | 3983 | 3983 | 98.54 | 0.00",
+   "locator": "lines 1 row 11",
+   "details": {
+    "Item": "S00143-02",
+    "Description": "Spectrometer grating Series 2",
+    "Book quantity": "3983",
+    "Counted quantity": "3983",
+    "Unit cost": "98.54",
+    "Variance": "0.00"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-fd63642a1d7b867a",
+   "document_id": "doc-7c520f2f9d6c6ae87d31",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009382"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-03",
+   "value": "S00143-04",
+   "date": null,
+   "quote": "S00143-04 | Survey camera lens Type B | 1694 | 1694 | 15.46 | 0.00",
+   "locator": "lines 1 row 12",
+   "details": {
+    "Item": "S00143-04",
+    "Description": "Survey camera lens Type B",
+    "Book quantity": "1694",
+    "Counted quantity": "1694",
+    "Unit cost": "15.46",
+    "Variance": "0.00"
+   },
+   "source": "parser"
+  }
+ ]
+}

@@ -1,0 +1,320 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-e3bc0f0a6181ea393f07",
+ "filename": "registry_extract-REG-98965561.html",
+ "sha256": "355f413f4c2a2a884623f2e6b5e3d2b234161a60455ab35e71b65ce295b447f2",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-d0de26aa4f837a7d",
+   "document_id": "doc-e3bc0f0a6181ea393f07",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Wenlow",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-98965561",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Wenlow",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-eab26010d1f33779",
+   "document_id": "doc-e3bc0f0a6181ea393f07",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-98965561",
+   "value": "REG-98965561",
+   "date": null,
+   "quote": "Registration number: REG-98965561",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-4abd9f74a27fae24",
+   "document_id": "doc-e3bc0f0a6181ea393f07",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Fenridge Legal Services Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-98965561",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Fenridge Legal Services Ltd",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-c087e7bfd69e26ef",
+   "document_id": "doc-e3bc0f0a6181ea393f07",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-98965561",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-8f3edda0108783b1",
+   "document_id": "doc-e3bc0f0a6181ea393f07",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-98965561",
+   "value": "State of Wenlow",
+   "date": null,
+   "quote": "Jurisdiction: State of Wenlow",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-067d2d74209ff795",
+   "document_id": "doc-e3bc0f0a6181ea393f07",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-98965561",
+   "value": "2016-01-31",
+   "date": "2016-01-31",
+   "quote": "Incorporated on: 2016-01-31",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-0832d1cebe53352e",
+   "document_id": "doc-e3bc0f0a6181ea393f07",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-98965561",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-c9ecf0749061a3db",
+   "document_id": "doc-e3bc0f0a6181ea393f07",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-98965561",
+   "value": "1312 Cooper Avenue; Wexcombe",
+   "date": null,
+   "quote": "Registered address: 1312 Cooper Avenue; Wexcombe",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-55d21c5bde8e30c9",
+   "document_id": "doc-e3bc0f0a6181ea393f07",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Anton W. Caldley",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Fenridge Legal Services Ltd",
+   "value": "33 percent",
+   "date": "2016-01-31",
+   "quote": "Anton W. Caldley | 33 percent | 2016-01-31",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Anton W. Caldley",
+    "Holding": "33 percent",
+    "Since": "2016-01-31"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-1d0b2c28da308f0d",
+   "document_id": "doc-e3bc0f0a6181ea393f07",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Leslie C. Marlwood",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Fenridge Legal Services Ltd",
+   "value": "34 percent",
+   "date": "2016-01-31",
+   "quote": "Leslie C. Marlwood | 34 percent | 2016-01-31",
+   "locator": "lines \"Shareholders\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Leslie C. Marlwood",
+    "Holding": "34 percent",
+    "Since": "2016-01-31"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-b23aa85dbcda21ab",
+   "document_id": "doc-e3bc0f0a6181ea393f07",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Lucas T. Halby",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Fenridge Legal Services Ltd",
+   "value": "33 percent",
+   "date": "2016-01-31",
+   "quote": "Lucas T. Halby | 33 percent | 2016-01-31",
+   "locator": "lines \"Shareholders\" row 3 col \"Name\"",
+   "details": {
+    "Name": "Lucas T. Halby",
+    "Holding": "33 percent",
+    "Since": "2016-01-31"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-70ecc2b5a69500bc",
+   "document_id": "doc-e3bc0f0a6181ea393f07",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Anton W. Caldley",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Fenridge Legal Services Ltd",
+   "value": "director",
+   "date": "2016-01-31",
+   "quote": "Anton W. Caldley | director | 2016-01-31",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Anton W. Caldley",
+    "Role": "director",
+    "Appointed on": "2016-01-31"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-cd1e7fc75697aac3",
+   "document_id": "doc-e3bc0f0a6181ea393f07",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-98965561",
+   "value": "director",
+   "date": null,
+   "quote": "Role: director",
+   "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-5b796133b67a6691",
+   "document_id": "doc-e3bc0f0a6181ea393f07",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-98965561",
+   "value": "2016-01-31",
+   "date": "2016-01-31",
+   "quote": "Appointed on: 2016-01-31",
+   "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

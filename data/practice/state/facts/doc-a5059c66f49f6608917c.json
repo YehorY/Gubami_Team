@@ -1,0 +1,408 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-a5059c66f49f6608917c",
+ "filename": "personnel_file-p-00317.html",
+ "sha256": "3e7038354c3a159782198cc1f487698e21fdbc842d3eec0f4acae29a82dfa7fb",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-500f3d88a1aae894",
+   "document_id": "doc-a5059c66f49f6608917c",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": "481815",
+   "date": null,
+   "quote": "Employee number: 481815",
+   "locator": "inline \"Employee number\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-7b980fe8b9eb477c",
+   "document_id": "doc-a5059c66f49f6608917c",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "employee",
+   "label": "Employee",
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": null,
+   "date": null,
+   "quote": "Employee: Elena D. Halwood",
+   "locator": "table.kv row \"Employee\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-67d0e35cacda3f84",
+   "document_id": "doc-a5059c66f49f6608917c",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": "p-00317",
+   "date": null,
+   "quote": "Person ID: p-00317",
+   "locator": "table.kv row \"Person ID\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-4228df6c4f72a244",
+   "document_id": "doc-a5059c66f49f6608917c",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "field",
+   "label": "Title",
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": "Machine operator",
+   "date": null,
+   "quote": "Title: Machine operator",
+   "locator": "table.kv row \"Title\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-8b08c3a0cfe9dac3",
+   "document_id": "doc-a5059c66f49f6608917c",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "field",
+   "label": "Department",
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": "Production",
+   "date": null,
+   "quote": "Department: Production",
+   "locator": "table.kv row \"Department\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-dfe5eb88633675fc",
+   "document_id": "doc-a5059c66f49f6608917c",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": "staff",
+   "date": null,
+   "quote": "Role: staff",
+   "locator": "table.kv row \"Role\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-437b18352f430ff3",
+   "document_id": "doc-a5059c66f49f6608917c",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": "Spares depot",
+   "date": null,
+   "quote": "Site: Spares depot",
+   "locator": "table.kv row \"Site\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-582c8d1c08d8f984",
+   "document_id": "doc-a5059c66f49f6608917c",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "manager",
+   "label": "Manager",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": null,
+   "date": null,
+   "quote": "Manager: Callum E. Northwood (p-00019)",
+   "locator": "table.kv row \"Manager\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-0dcbe359a9006625",
+   "document_id": "doc-a5059c66f49f6608917c",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "date",
+   "label": "Hire date",
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": "2021-09-17",
+   "date": "2021-09-17",
+   "quote": "Hire date: 2021-09-17",
+   "locator": "table.kv row \"Hire date\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-4a6690918166cbde",
+   "document_id": "doc-a5059c66f49f6608917c",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "date",
+   "label": "Leave date",
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": "2025-03-30",
+   "date": "2025-03-30",
+   "quote": "Leave date: 2025-03-30",
+   "locator": "table.kv row \"Leave date\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-92c17bfcefd70289",
+   "document_id": "doc-a5059c66f49f6608917c",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "amount",
+   "label": "Approval limit",
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": "0.00",
+   "date": null,
+   "quote": "Approval limit: 0.00",
+   "locator": "table.kv row \"Approval limit\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-b6fbc24a719bd5fa",
+   "document_id": "doc-a5059c66f49f6608917c",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "address",
+   "label": "Home address",
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": "9067 Weaver Road; Wexcombe",
+   "date": null,
+   "quote": "Home address: 9067 Weaver Road; Wexcombe",
+   "locator": "table.kv row \"Home address\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-183b33ec31f8ade6",
+   "document_id": "doc-a5059c66f49f6608917c",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "bank_account",
+   "label": "Payroll account",
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": "ACCT-630742710076",
+   "date": null,
+   "quote": "Payroll account: ACCT-630742710076",
+   "locator": "table.kv row \"Payroll account\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-ce277b1c1338fab4",
+   "document_id": "doc-a5059c66f49f6608917c",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "amount",
+   "label": "Monthly gross pay",
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": "4470.75",
+   "date": null,
+   "quote": "Monthly gross pay: 4,470.75",
+   "locator": "table.kv row \"Monthly gross pay\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-65da37eeed92de2f",
+   "document_id": "doc-a5059c66f49f6608917c",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "household_contact",
+   "label": "Contact",
+   "subject_name": "Leslie G. Carrworth",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00317",
+   "value": "spouse",
+   "date": null,
+   "quote": "Leslie G. Carrworth | spouse | 7723 Granary Street; Brightwater",
+   "locator": "lines \"Emergency contacts and household\" row 1 col \"Contact\"",
+   "details": {
+    "Contact": "Leslie G. Carrworth",
+    "Relationship": "spouse",
+    "Address": "7723 Granary Street; Brightwater"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-afb08cceff74ad3a",
+   "document_id": "doc-a5059c66f49f6608917c",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "field",
+   "label": "Relationship",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00317",
+   "value": "spouse",
+   "date": null,
+   "quote": "Relationship: spouse",
+   "locator": "lines \"Emergency contacts and household\" row 1 col \"Relationship\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-85a1c10a8cf6dd3b",
+   "document_id": "doc-a5059c66f49f6608917c",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "address",
+   "label": "Address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00317",
+   "value": "7723 Granary Street; Brightwater",
+   "date": null,
+   "quote": "Leslie G. Carrworth | spouse | 7723 Granary Street; Brightwater",
+   "locator": "lines \"Emergency contacts and household\" row 1 col \"Address\"",
+   "details": {
+    "Contact": "Leslie G. Carrworth",
+    "Relationship": "spouse",
+    "Address": "7723 Granary Street; Brightwater"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-2886f1dbadbf66ae",
+   "document_id": "doc-a5059c66f49f6608917c",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "line",
+   "label": "HR actions",
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": "severance_agreement",
+   "date": "2025-03-30",
+   "quote": "severance_agreement | 2025-03-30 | 3,412.37 | HR-69187",
+   "locator": "lines \"HR actions\" row 1",
+   "details": {
+    "HR action": "severance_agreement",
+    "Effective on": "2025-03-30",
+    "Amount": "3412.37",
+    "Reference": "HR-69187"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-9526d90b98b5430e",
+   "document_id": "doc-a5059c66f49f6608917c",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "line",
+   "label": "HR actions",
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": "termination",
+   "date": "2025-03-30",
+   "quote": "termination | 2025-03-30 | 0.00 | HR-76150",
+   "locator": "lines \"HR actions\" row 2",
+   "details": {
+    "HR action": "termination",
+    "Effective on": "2025-03-30",
+    "Amount": "0.00",
+    "Reference": "HR-76150"
+   },
+   "source": "parser"
+  }
+ ]
+}

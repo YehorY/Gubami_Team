@@ -1,0 +1,216 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-0e34b880c164043b6754",
+ "filename": "dispatch_record-2.csv",
+ "sha256": "a878b94617ec9db6c0285242c839560801d8b21c8f711bccad9e66f1498e05f2",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-1c81b3ea68ed7a40",
+   "document_id": "doc-0e34b880c164043b6754",
+   "doc_kind": "dispatch_record",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-629806",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-06322374d948f036",
+   "document_id": "doc-0e34b880c164043b6754",
+   "doc_kind": "dispatch_record",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-629806",
+   "value": "SO-629806",
+   "date": null,
+   "quote": "Sales order: SO-629806",
+   "locator": "header \"Sales order\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-76eb0ceb907a151b",
+   "document_id": "doc-0e34b880c164043b6754",
+   "doc_kind": "dispatch_record",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "field",
+   "label": "Customer invoice",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-629806",
+   "value": "INV-33783",
+   "date": null,
+   "quote": "Customer invoice: INV-33783",
+   "locator": "header \"Customer invoice\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-ccc96c3b1c99925b",
+   "document_id": "doc-0e34b880c164043b6754",
+   "doc_kind": "dispatch_record",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "field",
+   "label": "Order type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-629806",
+   "value": "goods",
+   "date": null,
+   "quote": "Order type: goods",
+   "locator": "header \"Order type\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-03c2e8557e79f1cb",
+   "document_id": "doc-0e34b880c164043b6754",
+   "doc_kind": "dispatch_record",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "field",
+   "label": "Delivery note",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-629806",
+   "value": "DN-11018",
+   "date": null,
+   "quote": "Delivery note: DN-11018",
+   "locator": "table 1 row 1 col \"Delivery note\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-0a0b1a834befe09c",
+   "document_id": "doc-0e34b880c164043b6754",
+   "doc_kind": "dispatch_record",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "date",
+   "label": "Shipped on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-629806",
+   "value": "2025-01-02",
+   "date": "2025-01-02",
+   "quote": "Shipped on: 2025-01-02",
+   "locator": "table 1 row 1 col \"Shipped on\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-591ddb9239212502",
+   "document_id": "doc-0e34b880c164043b6754",
+   "doc_kind": "dispatch_record",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "field",
+   "label": "Carrier",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-629806",
+   "value": "Rail",
+   "date": null,
+   "quote": "Carrier: Rail",
+   "locator": "table 1 row 1 col \"Carrier\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-89cc993bae294767",
+   "document_id": "doc-0e34b880c164043b6754",
+   "doc_kind": "dispatch_record",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-629806",
+   "value": "Fabrication plant",
+   "date": null,
+   "quote": "Site: Fabrication plant",
+   "locator": "table 1 row 1 col \"Site\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-047d6cc5524b0453",
+   "document_id": "doc-0e34b880c164043b6754",
+   "doc_kind": "dispatch_record",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-629806",
+   "value": "GJ-2025-0000003",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0000003",
+   "locator": "table 1 row 1 col \"Journal entry\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-d462d06f90d2146e",
+   "document_id": "doc-0e34b880c164043b6754",
+   "doc_kind": "dispatch_record",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-629806",
+   "value": "DN-11018",
+   "date": "2025-01-02",
+   "quote": "DN-11018 | 2025-01-02 | Rail | Fabrication plant | GJ-2025-0000003",
+   "locator": "table 1 row 1",
+   "details": {
+    "Delivery note": "DN-11018",
+    "Shipped on": "2025-01-02",
+    "Carrier": "Rail",
+    "Site": "Fabrication plant",
+    "Journal entry": "GJ-2025-0000003"
+   },
+   "source": "parser"
+  }
+ ]
+}

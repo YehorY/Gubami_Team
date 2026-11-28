@@ -1,0 +1,90 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-c49ef1121a92e9df3fe1",
+ "filename": "entry_change_history-2.csv",
+ "sha256": "231277b402ac0342fce80df144f8c779e07402874a780986c4de1c252fce84e8",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-6a991ee0baa0960d",
+   "document_id": "doc-c49ef1121a92e9df3fe1",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0000002",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-821eb5f5052f1dc5",
+   "document_id": "doc-c49ef1121a92e9df3fe1",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0000002",
+   "value": "GJ-2025-0000002",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0000002",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-71318fdb89cbc092",
+   "document_id": "doc-c49ef1121a92e9df3fe1",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "field",
+   "label": "Records",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0000002",
+   "value": "GJ-2025-0000002, customer-000641",
+   "date": null,
+   "quote": "Records: GJ-2025-0000002, customer-000641",
+   "locator": "header \"Records\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-3ff830c64a327763",
+   "document_id": "doc-c49ef1121a92e9df3fe1",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "field",
+   "label": "Further changes",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0000002",
+   "value": "no",
+   "date": null,
+   "quote": "Further changes: no",
+   "locator": "header \"Further changes\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

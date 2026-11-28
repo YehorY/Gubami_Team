@@ -1,0 +1,198 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-395a5daa4e220a7bb21c",
+ "filename": "entry_change_history-12322.csv",
+ "sha256": "fc6116c37889ba523ca800522abdc90bf8444de76a2ddc8f3e55beeeb4625115",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-ac026b58c83bf2b7",
+   "document_id": "doc-395a5daa4e220a7bb21c",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0012322",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-1644f6a2332efffb",
+   "document_id": "doc-395a5daa4e220a7bb21c",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0012322",
+   "value": "GJ-2025-0012322",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0012322",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-b9b504236f3b52fc",
+   "document_id": "doc-395a5daa4e220a7bb21c",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "field",
+   "label": "Records",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0012322",
+   "value": "GJ-2025-0012322, p-00317",
+   "date": null,
+   "quote": "Records: GJ-2025-0012322, p-00317",
+   "locator": "header \"Records\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-e518b47050a00206",
+   "document_id": "doc-395a5daa4e220a7bb21c",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "field",
+   "label": "Further changes",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0012322",
+   "value": "no",
+   "date": null,
+   "quote": "Further changes: no",
+   "locator": "header \"Further changes\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-ef13a16555c99f61",
+   "document_id": "doc-395a5daa4e220a7bb21c",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "changed_by",
+   "label": "Changed by",
+   "subject_name": "Rafael B. Radson",
+   "person_id": "p-00029",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": "leave_date",
+   "date": "2025-03-27",
+   "quote": "2025-03-27 14:25 | Rafael B. Radson (p-00029) | p-00317 | people | leave_date | - | 2025-03-30",
+   "locator": "table 1 row 1 col \"Changed by\"",
+   "details": {
+    "Changed at": "2025-03-27T14:25",
+    "Changed by": "Rafael B. Radson (p-00029)",
+    "Record": "p-00317",
+    "Record type": "people",
+    "Field": "leave_date",
+    "Old value": "",
+    "New value": "2025-03-30"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-b437ac835ee32afc",
+   "document_id": "doc-395a5daa4e220a7bb21c",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "changed_by",
+   "label": "Changed by",
+   "subject_name": "Jonas W. Caldfield",
+   "person_id": "p-00151",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": "payroll_status",
+   "date": "2025-03-31",
+   "quote": "2025-03-31 16:32 | Jonas W. Caldfield (p-00151) | p-00317 | people | payroll_status | leaver | active",
+   "locator": "table 1 row 2 col \"Changed by\"",
+   "details": {
+    "Changed at": "2025-03-31T16:32",
+    "Changed by": "Jonas W. Caldfield (p-00151)",
+    "Record": "p-00317",
+    "Record type": "people",
+    "Field": "payroll_status",
+    "Old value": "leaver",
+    "New value": "active"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-73171465f147138a",
+   "document_id": "doc-395a5daa4e220a7bb21c",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Aisha T. Pemson",
+   "person_id": "p-00118",
+   "resolution": "id",
+   "counterparty": "HR-69187",
+   "value": null,
+   "date": "2025-03-30",
+   "quote": "severance_agreement | 2025-03-30 | 3412.37 | Aisha T. Pemson (p-00118) | HR-69187",
+   "locator": "table \"HR actions on the employee record\" row 1 col \"Approved by\"",
+   "details": {
+    "HR action": "severance_agreement",
+    "Effective on": "2025-03-30",
+    "Amount": "3412.37",
+    "Approved by": "Aisha T. Pemson (p-00118)",
+    "Reference": "HR-69187"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-f93213b4e7450eee",
+   "document_id": "doc-395a5daa4e220a7bb21c",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Rafael B. Radson",
+   "person_id": "p-00029",
+   "resolution": "id",
+   "counterparty": "HR-76150",
+   "value": null,
+   "date": "2025-03-30",
+   "quote": "termination | 2025-03-30 | 0.00 | Rafael B. Radson (p-00029) | HR-76150",
+   "locator": "table \"HR actions on the employee record\" row 2 col \"Approved by\"",
+   "details": {
+    "HR action": "termination",
+    "Effective on": "2025-03-30",
+    "Amount": "0.00",
+    "Approved by": "Rafael B. Radson (p-00029)",
+    "Reference": "HR-76150"
+   },
+   "source": "parser"
+  }
+ ]
+}

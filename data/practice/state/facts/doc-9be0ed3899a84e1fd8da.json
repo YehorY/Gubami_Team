@@ -1,0 +1,130 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-9be0ed3899a84e1fd8da",
+ "filename": "payee_setup-ACCT-253172207343.html",
+ "sha256": "3c0155cbe75e64032ed60a0be574ce42739e1064f75f85dd3c2a49e5fee9ca0a",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-710fd24cbaced60d",
+   "document_id": "doc-9be0ed3899a84e1fd8da",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-253172207343",
+   "value": "ACCT-253172207343",
+   "date": null,
+   "quote": "Account: ACCT-253172207343",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-878ffc41da76bdd4",
+   "document_id": "doc-9be0ed3899a84e1fd8da",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "name",
+   "counterparty": "ACCT-253172207343",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Emil K. Merwood",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-b5958f958416cd63",
+   "document_id": "doc-9be0ed3899a84e1fd8da",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-253172207343",
+   "value": "5652 Orchard Avenue; Wexcombe",
+   "date": null,
+   "quote": "Address as keyed: 5652 Orchard Avenue; Wexcombe",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-b0ed96e54d6469ab",
+   "document_id": "doc-9be0ed3899a84e1fd8da",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-253172207343",
+   "value": "payee setup form",
+   "date": null,
+   "quote": "Set up from: payee setup form",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-c1bed519dfcc7849",
+   "document_id": "doc-9be0ed3899a84e1fd8da",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-253172207343",
+   "value": "2025-01-14",
+   "date": "2025-01-14",
+   "quote": "First paid on: 2025-01-14",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-ccff723cd20d1ac1",
+   "document_id": "doc-9be0ed3899a84e1fd8da",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-253172207343",
+   "value": "GJ-2025-0000995",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000995",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

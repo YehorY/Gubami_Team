@@ -1,0 +1,90 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-35a434962ce12522ff88",
+ "filename": "bank_change_history-p-00317.csv",
+ "sha256": "7ac101c558450cd4b568fbf5cc1946c891e7b23adf1361bcaaa6a9a2269a299c",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-344bb345c592f7ef",
+   "document_id": "doc-35a434962ce12522ff88",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00317",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-f6bd5bc69c169808",
+   "document_id": "doc-35a434962ce12522ff88",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": "481815",
+   "date": null,
+   "quote": "Employee number: 481815",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-ee59bde962889106",
+   "document_id": "doc-35a434962ce12522ff88",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": null,
+   "date": null,
+   "quote": "Name: Elena D. Halwood",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-dc3c334935faa24d",
+   "document_id": "doc-35a434962ce12522ff88",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": "p-00317",
+   "date": null,
+   "quote": "Person ID: p-00317",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

@@ -1,0 +1,428 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-92ec261738de14a0ecab",
+ "filename": "timesheet-p-00023.csv",
+ "sha256": "5e297c392103c1f62746a6fb00cacecc30f4fc2424c816498e39f143b8ff8d72",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-c5dbe3b2e062f720",
+   "document_id": "doc-92ec261738de14a0ecab",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00023",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-8dfd1c6f5cc25db7",
+   "document_id": "doc-92ec261738de14a0ecab",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "106504",
+   "date": null,
+   "quote": "Employee number: 106504",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-400e573d5623d4fd",
+   "document_id": "doc-92ec261738de14a0ecab",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": null,
+   "date": null,
+   "quote": "Name: Alex N. Blackton",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-88f594418a51d832",
+   "document_id": "doc-92ec261738de14a0ecab",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "p-00023",
+   "date": null,
+   "quote": "Person ID: p-00023",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-858aaeade7a0d0e0",
+   "document_id": "doc-92ec261738de14a0ecab",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "2025-01",
+   "date": null,
+   "quote": "2025-01 | 160 | 4 | 0 | GJ-2025-0002034",
+   "locator": "table 1 row 1",
+   "details": {
+    "Period": "2025-01",
+    "Regular hours": "160",
+    "Overtime hours": "4",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0002034"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-22ae2f528b8f787c",
+   "document_id": "doc-92ec261738de14a0ecab",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "2025-02",
+   "date": null,
+   "quote": "2025-02 | 160 | 6 | 1 | GJ-2025-0005284",
+   "locator": "table 1 row 2",
+   "details": {
+    "Period": "2025-02",
+    "Regular hours": "160",
+    "Overtime hours": "6",
+    "Days absent": "1",
+    "Payslip journal": "GJ-2025-0005284"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-0f71b69d66fd1485",
+   "document_id": "doc-92ec261738de14a0ecab",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "2025-03",
+   "date": null,
+   "quote": "2025-03 | 160 | 4 | 0 | GJ-2025-0008460",
+   "locator": "table 1 row 3",
+   "details": {
+    "Period": "2025-03",
+    "Regular hours": "160",
+    "Overtime hours": "4",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0008460"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-ba87a1bd368ea019",
+   "document_id": "doc-92ec261738de14a0ecab",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "2025-04",
+   "date": null,
+   "quote": "2025-04 | 160 | 16 | 2 | GJ-2025-0012186",
+   "locator": "table 1 row 4",
+   "details": {
+    "Period": "2025-04",
+    "Regular hours": "160",
+    "Overtime hours": "16",
+    "Days absent": "2",
+    "Payslip journal": "GJ-2025-0012186"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-8e696acf0f33158f",
+   "document_id": "doc-92ec261738de14a0ecab",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "2025-05",
+   "date": null,
+   "quote": "2025-05 | 160 | 8 | 1 | GJ-2025-0015690",
+   "locator": "table 1 row 5",
+   "details": {
+    "Period": "2025-05",
+    "Regular hours": "160",
+    "Overtime hours": "8",
+    "Days absent": "1",
+    "Payslip journal": "GJ-2025-0015690"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-2604e12909d3de73",
+   "document_id": "doc-92ec261738de14a0ecab",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "2025-06",
+   "date": null,
+   "quote": "2025-06 | 160 | 4 | 2 | GJ-2025-0019313",
+   "locator": "table 1 row 6",
+   "details": {
+    "Period": "2025-06",
+    "Regular hours": "160",
+    "Overtime hours": "4",
+    "Days absent": "2",
+    "Payslip journal": "GJ-2025-0019313"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-77ade369c5a2e5f3",
+   "document_id": "doc-92ec261738de14a0ecab",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "2025-07",
+   "date": null,
+   "quote": "2025-07 | 160 | 3 | 1 | GJ-2025-0022724",
+   "locator": "table 1 row 7",
+   "details": {
+    "Period": "2025-07",
+    "Regular hours": "160",
+    "Overtime hours": "3",
+    "Days absent": "1",
+    "Payslip journal": "GJ-2025-0022724"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-76aa1e4e188d9b1e",
+   "document_id": "doc-92ec261738de14a0ecab",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "2025-08",
+   "date": null,
+   "quote": "2025-08 | 160 | 3 | 2 | GJ-2025-0026080",
+   "locator": "table 1 row 8",
+   "details": {
+    "Period": "2025-08",
+    "Regular hours": "160",
+    "Overtime hours": "3",
+    "Days absent": "2",
+    "Payslip journal": "GJ-2025-0026080"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-1f1bd6cfb3712d6d",
+   "document_id": "doc-92ec261738de14a0ecab",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "2025-09",
+   "date": null,
+   "quote": "2025-09 | 160 | 6 | 1 | GJ-2025-0029700",
+   "locator": "table 1 row 9",
+   "details": {
+    "Period": "2025-09",
+    "Regular hours": "160",
+    "Overtime hours": "6",
+    "Days absent": "1",
+    "Payslip journal": "GJ-2025-0029700"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-561a4d91ed601ee9",
+   "document_id": "doc-92ec261738de14a0ecab",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "2025-10",
+   "date": null,
+   "quote": "2025-10 | 160 | 5 | 0 | GJ-2025-0033516",
+   "locator": "table 1 row 10",
+   "details": {
+    "Period": "2025-10",
+    "Regular hours": "160",
+    "Overtime hours": "5",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0033516"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-2fa25450b77ee12c",
+   "document_id": "doc-92ec261738de14a0ecab",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "2025-11",
+   "date": null,
+   "quote": "2025-11 | 160 | 8 | 3 | GJ-2025-0037321",
+   "locator": "table 1 row 11",
+   "details": {
+    "Period": "2025-11",
+    "Regular hours": "160",
+    "Overtime hours": "8",
+    "Days absent": "3",
+    "Payslip journal": "GJ-2025-0037321"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-9d3a31a686f9741a",
+   "document_id": "doc-92ec261738de14a0ecab",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "2025-12",
+   "date": null,
+   "quote": "2025-12 | 160 | 15 | 0 | GJ-2025-0040932",
+   "locator": "table 1 row 12",
+   "details": {
+    "Period": "2025-12",
+    "Regular hours": "160",
+    "Overtime hours": "15",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0040932"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-604c868cf564e9c9",
+   "document_id": "doc-92ec261738de14a0ecab",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "2026-01",
+   "date": null,
+   "quote": "2026-01 | 160 | 12 | 0 | GJ-2026-0044181",
+   "locator": "table 1 row 13",
+   "details": {
+    "Period": "2026-01",
+    "Regular hours": "160",
+    "Overtime hours": "12",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2026-0044181"
+   },
+   "source": "parser"
+  }
+ ]
+}

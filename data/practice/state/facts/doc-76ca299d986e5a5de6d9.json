@@ -1,0 +1,257 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-76ca299d986e5a5de6d9",
+ "filename": "bonus_plan_statement-p-00269.csv",
+ "sha256": "263773620f0eac620b57977f16c67883c1904769d6d935bcba1efc09bd8b7484",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-05a647ae4b67ecdd",
+   "document_id": "doc-76ca299d986e5a5de6d9",
+   "doc_kind": "bonus_plan_statement",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00269",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-3bd7a3f583199bc6",
+   "document_id": "doc-76ca299d986e5a5de6d9",
+   "doc_kind": "bonus_plan_statement",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "p-00269",
+   "value": "351462",
+   "date": null,
+   "quote": "Employee number: 351462",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-2324c082e043875f",
+   "document_id": "doc-76ca299d986e5a5de6d9",
+   "doc_kind": "bonus_plan_statement",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "employee",
+   "label": "Employee",
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "p-00269",
+   "value": null,
+   "date": null,
+   "quote": "Employee: Dev B. Greenley",
+   "locator": "header \"Employee\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-fd0b1f1cf07393f2",
+   "document_id": "doc-76ca299d986e5a5de6d9",
+   "doc_kind": "bonus_plan_statement",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "p-00269",
+   "value": "p-00269",
+   "date": null,
+   "quote": "Person ID: p-00269",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-589623b361b2764c",
+   "document_id": "doc-76ca299d986e5a5de6d9",
+   "doc_kind": "bonus_plan_statement",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "field",
+   "label": "Title",
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "p-00269",
+   "value": "Account executive",
+   "date": null,
+   "quote": "Title: Account executive",
+   "locator": "header \"Title\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-1f7b7999810cbe9f",
+   "document_id": "doc-76ca299d986e5a5de6d9",
+   "doc_kind": "bonus_plan_statement",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "field",
+   "label": "Department",
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "p-00269",
+   "value": "Sales",
+   "date": null,
+   "quote": "Department: Sales",
+   "locator": "header \"Department\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-fa3f3ca0184e1fe8",
+   "document_id": "doc-76ca299d986e5a5de6d9",
+   "doc_kind": "bonus_plan_statement",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "field",
+   "label": "Plan",
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "p-00269",
+   "value": "Q4 sales plan",
+   "date": null,
+   "quote": "Plan: Q4 sales plan",
+   "locator": "table 1 row 1 col \"Plan\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-dfb2966601356604",
+   "document_id": "doc-76ca299d986e5a5de6d9",
+   "doc_kind": "bonus_plan_statement",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "field",
+   "label": "Period",
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "p-00269",
+   "value": "2025-Q4",
+   "date": null,
+   "quote": "Period: 2025-Q4",
+   "locator": "table 1 row 1 col \"Period\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-dbb369e5569c746c",
+   "document_id": "doc-76ca299d986e5a5de6d9",
+   "doc_kind": "bonus_plan_statement",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "amount",
+   "label": "Target",
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "p-00269",
+   "value": "3531600.00",
+   "date": null,
+   "quote": "Target: 3531600.00",
+   "locator": "table 1 row 1 col \"Target\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-e815dbb193fe5c93",
+   "document_id": "doc-76ca299d986e5a5de6d9",
+   "doc_kind": "bonus_plan_statement",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "amount",
+   "label": "Booked",
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "p-00269",
+   "value": "3088692.47",
+   "date": null,
+   "quote": "Booked: 3088692.47",
+   "locator": "table 1 row 1 col \"Booked\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-22e50bbc25bd4ec5",
+   "document_id": "doc-76ca299d986e5a5de6d9",
+   "doc_kind": "bonus_plan_statement",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "amount",
+   "label": "Payout",
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "p-00269",
+   "value": "0.00",
+   "date": null,
+   "quote": "Payout: 0.00",
+   "locator": "table 1 row 1 col \"Payout\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-02cfbb451d5f5ff3",
+   "document_id": "doc-76ca299d986e5a5de6d9",
+   "doc_kind": "bonus_plan_statement",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "p-00269",
+   "value": "Q4 sales plan",
+   "date": null,
+   "quote": "Q4 sales plan | 2025-Q4 | 3531600.00 | 3088692.47 | 0.00 | None recorded",
+   "locator": "table 1 row 1",
+   "details": {
+    "Plan": "Q4 sales plan",
+    "Period": "2025-Q4",
+    "Target": "3531600.00",
+    "Booked": "3088692.47",
+    "Payout": "0.00",
+    "Paid in": ""
+   },
+   "source": "parser"
+  }
+ ]
+}

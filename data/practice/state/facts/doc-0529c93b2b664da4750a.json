@@ -1,0 +1,253 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-0529c93b2b664da4750a",
+ "filename": "credit_note-37055.html",
+ "sha256": "081b03c08f66cd131bd102edc9f0a03d7336b54a241ac73357d5b448995d529f",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-d61ee31c949fedee",
+   "document_id": "doc-0529c93b2b664da4750a",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-39912",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-a0c1973106267076",
+   "document_id": "doc-0529c93b2b664da4750a",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-39912",
+   "value": "CN-39912",
+   "date": null,
+   "quote": "No.: CN-39912",
+   "locator": "table.kv row \"No.\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-ddeb90b5391af7ac",
+   "document_id": "doc-0529c93b2b664da4750a",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-39912",
+   "value": "2025-11-21",
+   "date": "2025-11-21",
+   "quote": "Date: 2025-11-21",
+   "locator": "table.kv row \"Date\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-298a6885eafad222",
+   "document_id": "doc-0529c93b2b664da4750a",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Arbvard Extraction Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-39912",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Arbvard Extraction Ltd",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-e5ad0b239baad814",
+   "document_id": "doc-0529c93b2b664da4750a",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-39912",
+   "value": "7909 Mill Lane; Dunmore",
+   "date": null,
+   "quote": "Bill to address: 7909 Mill Lane; Dunmore",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-046298e888479439",
+   "document_id": "doc-0529c93b2b664da4750a",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "field",
+   "label": "Customer ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-39912",
+   "value": "customer-000561",
+   "date": null,
+   "quote": "Customer ID: customer-000561",
+   "locator": "table.kv row \"Customer ID\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-b7d4dd65788e28e5",
+   "document_id": "doc-0529c93b2b664da4750a",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "field",
+   "label": "Customer invoice",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-39912",
+   "value": "INV-39359",
+   "date": null,
+   "quote": "Customer invoice: INV-39359",
+   "locator": "table.kv row \"Customer invoice\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-9fbf089099aec523",
+   "document_id": "doc-0529c93b2b664da4750a",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "field",
+   "label": "Reason",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-39912",
+   "value": "goods returned",
+   "date": null,
+   "quote": "Reason: goods returned",
+   "locator": "table.kv row \"Reason\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-e8942e25851b37e9",
+   "document_id": "doc-0529c93b2b664da4750a",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "amount",
+   "label": "Amount credited",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-39912",
+   "value": "5687.11",
+   "date": null,
+   "quote": "Amount credited: USD 5,687.11",
+   "locator": "table.totals row \"Amount credited\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-c3a68a2b41f0859b",
+   "document_id": "doc-0529c93b2b664da4750a",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "field",
+   "label": "Description",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-39912",
+   "value": "Credit against invoice INV-39359",
+   "date": null,
+   "quote": "Description: Credit against invoice INV-39359",
+   "locator": "lines 1 row 1 col \"Description\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-97f7904346949b19",
+   "document_id": "doc-0529c93b2b664da4750a",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "amount",
+   "label": "Amount",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-39912",
+   "value": "5687.11",
+   "date": null,
+   "quote": "Amount: 5,687.11",
+   "locator": "lines 1 row 1 col \"Amount\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-161808ef935a58fc",
+   "document_id": "doc-0529c93b2b664da4750a",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-39912",
+   "value": "Credit against invoice INV-39359",
+   "date": null,
+   "quote": "Credit against invoice INV-39359 | 5,687.11",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Description": "Credit against invoice INV-39359",
+    "Amount": "5687.11"
+   },
+   "source": "parser"
+  }
+ ]
+}

@@ -1,0 +1,280 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-e8c202bfd044402d9a5b",
+ "filename": "entry_correspondence-6.html",
+ "sha256": "726b0f2655c38678c6d23ecd177212472c3d713c513d83d40d76d45a6a7a2302",
+ "llm_pending": false,
+ "llm_used": true,
+ "facts": [
+  {
+   "fact_id": "fact-1f46cd691799444d",
+   "document_id": "doc-e8c202bfd044402d9a5b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0000006",
+   "value": "GJ-2025-0000006, GJ-2025-0003247, INV-367948, PO-60186, supplier-00040",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0000006, GJ-2025-0003247, INV-367948, PO-60186, supplier-00040",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-aaf246445d50b38e",
+   "document_id": "doc-e8c202bfd044402d9a5b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0000006",
+   "value": "3",
+   "date": null,
+   "quote": "Messages found: 3",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-e179b59c5d50ef13",
+   "document_id": "doc-e8c202bfd044402d9a5b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0000006",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-7b7b900cd49f3d92",
+   "document_id": "doc-e8c202bfd044402d9a5b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Bruno L. Caldworth (p-00294)",
+   "value": "Please prioritise PO-64878",
+   "date": "2025-09-18",
+   "quote": "Please prioritise PO-64878 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Please prioritise PO-64878",
+    "At": "2025-09-18T17:41",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Bruno L. Caldworth (p-00294)"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-c9fd96c953769dc2",
+   "document_id": "doc-e8c202bfd044402d9a5b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Bruno L. Caldworth",
+   "person_id": "p-00294",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Please prioritise PO-64878",
+   "date": "2025-09-18",
+   "quote": "Please prioritise PO-64878 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Please prioritise PO-64878",
+    "At": "2025-09-18T17:41",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Bruno L. Caldworth (p-00294)"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-48c534e8dabca6cb",
+   "document_id": "doc-e8c202bfd044402d9a5b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Bruno L. Caldworth",
+   "person_id": "p-00294",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Receipt confirmation INV-268274",
+   "date": "2025-10-10",
+   "quote": "Please confirm the goods or services for INV-268274 were received so the invoice can be released.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Receipt confirmation INV-268274",
+    "At": "2025-10-10T13:49",
+    "From": "Bruno L. Caldworth (p-00294)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-de9f88b698270714",
+   "document_id": "doc-e8c202bfd044402d9a5b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Bruno L. Caldworth (p-00294)",
+   "value": "Receipt confirmation INV-268274",
+   "date": "2025-10-10",
+   "quote": "Please confirm the goods or services for INV-268274 were received so the invoice can be released.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Receipt confirmation INV-268274",
+    "At": "2025-10-10T13:49",
+    "From": "Bruno L. Caldworth (p-00294)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-b49dc8dfbcca87f5",
+   "document_id": "doc-e8c202bfd044402d9a5b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Bruno L. Caldworth (p-00294)",
+   "value": "Receipt confirmation PO-66678",
+   "date": "2025-12-19",
+   "quote": "Please confirm the goods or services for PO-66678 were received so the invoice can be released.",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Receipt confirmation PO-66678",
+    "At": "2025-12-19T14:02",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Bruno L. Caldworth (p-00294)"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-4e2ef320c6b47039",
+   "document_id": "doc-e8c202bfd044402d9a5b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Bruno L. Caldworth",
+   "person_id": "p-00294",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Receipt confirmation PO-66678",
+   "date": "2025-12-19",
+   "quote": "Please confirm the goods or services for PO-66678 were received so the invoice can be released.",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Receipt confirmation PO-66678",
+    "At": "2025-12-19T14:02",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Bruno L. Caldworth (p-00294)"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-92c83e34be5eda93",
+   "document_id": "doc-e8c202bfd044402d9a5b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Bruno L. Caldworth (p-00294)",
+   "value": "Requests to prioritise PO-64878 in the next run.",
+   "date": "2025-09-18",
+   "quote": "Please prioritise PO-64878 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm"
+  },
+  {
+   "fact_id": "fact-06c45a23de54bd3b",
+   "document_id": "doc-e8c202bfd044402d9a5b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Bruno L. Caldworth",
+   "person_id": "p-00294",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Requests confirmation that the goods or services for INV-268274 were received.",
+   "date": "2025-10-10",
+   "quote": "Please confirm the goods or services for INV-268274 were received so the invoice can be released.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm"
+  },
+  {
+   "fact_id": "fact-79536832daa0616f",
+   "document_id": "doc-e8c202bfd044402d9a5b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Bruno L. Caldworth (p-00294)",
+   "value": "Requests confirmation that the goods or services for PO-66678 were received.",
+   "date": "2025-12-19",
+   "quote": "Please confirm the goods or services for PO-66678 were received so the invoice can be released.",
+   "locator": "msg 3 body",
+   "details": {},
+   "source": "llm"
+  }
+ ]
+}

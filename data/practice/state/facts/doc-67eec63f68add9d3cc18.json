@@ -1,0 +1,248 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-67eec63f68add9d3cc18",
+ "filename": "supplier_invoice-328.html",
+ "sha256": "b497410196cb66ed1e995925e895f5050c54d7ea49bc8e9e83fe22d1852e409e",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-99ca7d425663ad49",
+   "document_id": "doc-67eec63f68add9d3cc18",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Belley Seals Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60252",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Belley Seals Co",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-53dedcc61dd91ac3",
+   "document_id": "doc-67eec63f68add9d3cc18",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60252",
+   "value": "PO-60252",
+   "date": null,
+   "quote": "Purchase order: PO-60252",
+   "locator": "cell \"Purchase order\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-319928264bffc867",
+   "document_id": "doc-67eec63f68add9d3cc18",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60252",
+   "value": "5 days",
+   "date": null,
+   "quote": "Payment terms: 5 days",
+   "locator": "cell \"Payment terms\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-385f3ed0af84ecd7",
+   "document_id": "doc-67eec63f68add9d3cc18",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60252",
+   "value": "690409",
+   "date": null,
+   "quote": "No.: 690409",
+   "locator": "inline \"No.\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-2efa822d908ccb19",
+   "document_id": "doc-67eec63f68add9d3cc18",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60252",
+   "value": "2024-12-31",
+   "date": "2024-12-31",
+   "quote": "Date: December 31, 2024",
+   "locator": "inline \"Date\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-a98a6b2afce2ca13",
+   "document_id": "doc-67eec63f68add9d3cc18",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60252",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-a580306169451314",
+   "document_id": "doc-67eec63f68add9d3cc18",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60252",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-4217130482e0f2a1",
+   "document_id": "doc-67eec63f68add9d3cc18",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60252",
+   "value": "5495.99",
+   "date": null,
+   "quote": "Total due: USD 5,495.99",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-7304e66cd68e20b1",
+   "document_id": "doc-67eec63f68add9d3cc18",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60252",
+   "value": "S00031-02",
+   "date": null,
+   "quote": "S00031-02 | Metal C-seal Type A | 98 each | 27.98 | 2,742.04",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00031-02",
+    "Description": "Metal C-seal Type A",
+    "Quantity": "98 each",
+    "Unit price": "27.98",
+    "Amount": "2742.04"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-f5bdb136fa0e9bfe",
+   "document_id": "doc-67eec63f68add9d3cc18",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60252",
+   "value": "S00031-03",
+   "date": null,
+   "quote": "S00031-03 | Bellows seal Type A | 93 each | 27.21 | 2,530.53",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00031-03",
+    "Description": "Bellows seal Type A",
+    "Quantity": "93 each",
+    "Unit price": "27.21",
+    "Amount": "2530.53"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-86685da4d19e6f88",
+   "document_id": "doc-67eec63f68add9d3cc18",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60252",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 223.42 | 223.42",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "223.42",
+    "Amount": "223.42"
+   },
+   "source": "parser"
+  }
+ ]
+}

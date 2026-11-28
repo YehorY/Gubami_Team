@@ -1,0 +1,201 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-534ee0e7b6a98e7491d8",
+ "filename": "payment_confirmation-944.html",
+ "sha256": "c2846f1a25b92d4e9273c362d53e2c32cb2738fb0a5193617b6233a91ce01d04",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-d36759e93f0e4aca",
+   "document_id": "doc-534ee0e7b6a98e7491d8",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Dunmore Credit Bank",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0320-00036",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Dunmore Credit Bank",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-1a328fe7c2e0ce92",
+   "document_id": "doc-534ee0e7b6a98e7491d8",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328"
+   ],
+   "kind": "amount",
+   "label": "Amount debited",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0320-00036",
+   "value": "5495.99",
+   "date": null,
+   "quote": "Amount debited: USD 5,495.99",
+   "locator": "big \"Amount debited\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-57cb26130e7672c2",
+   "document_id": "doc-534ee0e7b6a98e7491d8",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328"
+   ],
+   "kind": "field",
+   "label": "Reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0320-00036",
+   "value": "PAYREF-0320-00036",
+   "date": null,
+   "quote": "Reference: PAYREF-0320-00036",
+   "locator": "table.kv row \"Reference\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-22c32db73158e6e8",
+   "document_id": "doc-534ee0e7b6a98e7491d8",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328"
+   ],
+   "kind": "date",
+   "label": "Value date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0320-00036",
+   "value": "2025-01-14",
+   "date": "2025-01-14",
+   "quote": "Value date: January 14, 2025",
+   "locator": "table.kv row \"Value date\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-1cebb25ba93305a2",
+   "document_id": "doc-534ee0e7b6a98e7491d8",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0320-00036",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Anron Manufacturing, Inc.; 7751 Birch Road; Wexcombe",
+   "locator": "table.kv row \"Account holder\"",
+   "details": {
+    "Lines": "Anron Manufacturing, Inc.; 7751 Birch Road; Wexcombe"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-05872e77d23ea73b",
+   "document_id": "doc-534ee0e7b6a98e7491d8",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328"
+   ],
+   "kind": "bank_account",
+   "label": "Debited account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0320-00036",
+   "value": "ACCT-124220711502",
+   "date": null,
+   "quote": "Debited account: ACCT-124220711502",
+   "locator": "table.kv row \"Debited account\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-ca6430b26e3e7abe",
+   "document_id": "doc-534ee0e7b6a98e7491d8",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328"
+   ],
+   "kind": "beneficiary",
+   "label": "Beneficiary name",
+   "subject_name": "Belley Seals Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0320-00036",
+   "value": null,
+   "date": null,
+   "quote": "Beneficiary name: Belley Seals Co",
+   "locator": "table.kv row \"Beneficiary name\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-ae46deda18458ee9",
+   "document_id": "doc-534ee0e7b6a98e7491d8",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328"
+   ],
+   "kind": "payee_account",
+   "label": "Beneficiary account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0320-00036",
+   "value": "ACCT-680687177429",
+   "date": null,
+   "quote": "Beneficiary account: ACCT-680687177429",
+   "locator": "table.kv row \"Beneficiary account\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-d0bbde1ba180c616",
+   "document_id": "doc-534ee0e7b6a98e7491d8",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328"
+   ],
+   "kind": "field",
+   "label": "Beneficiary bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0320-00036",
+   "value": "Kettering Union Bank",
+   "date": null,
+   "quote": "Beneficiary bank: Kettering Union Bank",
+   "locator": "table.kv row \"Beneficiary bank\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

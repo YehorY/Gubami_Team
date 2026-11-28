@@ -1,0 +1,150 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-8d0e9b3bad0007df9c99",
+ "filename": "expense_receipt-12954.3.html",
+ "sha256": "5d9bd09b730ae5000fbfc67586ab3a017910560216aa1f6157e502338f7efe8b",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-deb67e89198486b4",
+   "document_id": "doc-8d0e9b3bad0007df9c99",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Skyline Air",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "12954.3",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Skyline Air",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-89606b9275cc1288",
+   "document_id": "doc-8d0e9b3bad0007df9c99",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "field",
+   "label": "Receipt No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "12954.3",
+   "value": "R3450507",
+   "date": null,
+   "quote": "Receipt No.: R3450507",
+   "locator": "table row \"Receipt No.\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-f0f6094f3ad7d5d4",
+   "document_id": "doc-8d0e9b3bad0007df9c99",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "12954.3",
+   "value": "2025-04-24",
+   "date": "2025-04-24",
+   "quote": "Date: 24 April 2025",
+   "locator": "table row \"Date\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-5d7b9107d2918319",
+   "document_id": "doc-8d0e9b3bad0007df9c99",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "field",
+   "label": "Paid by",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "12954.3",
+   "value": "personal card",
+   "date": null,
+   "quote": "Paid by: personal card",
+   "locator": "table row \"Paid by\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-b7a4ee5857e86e29",
+   "document_id": "doc-8d0e9b3bad0007df9c99",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "amount",
+   "label": "Travel",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "12954.3",
+   "value": "90.20",
+   "date": null,
+   "quote": "Travel: 90.20",
+   "locator": "table row \"Travel\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-ac704c01f3ecd1dc",
+   "document_id": "doc-8d0e9b3bad0007df9c99",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "amount",
+   "label": "Tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "12954.3",
+   "value": "5.41",
+   "date": null,
+   "quote": "Tax: 5.41",
+   "locator": "table row \"Tax\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-fe40bb794f73a705",
+   "document_id": "doc-8d0e9b3bad0007df9c99",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "12954.3",
+   "value": "95.61",
+   "date": null,
+   "quote": "Total: USD 95.61",
+   "locator": "table row \"Total\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-db6a0f2a4373b08e0d81",
+ "filename": "goods_receipt-6.html",
+ "sha256": "a8bdbf7a1082fd1f52a61e8c99970d13dfe4501ac8cd0d99cf20dd74bba04e38",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-50d1a4942eb5374e",
+   "document_id": "doc-db6a0f2a4373b08e0d81",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60186",
+   "value": "PO-60186",
+   "date": null,
+   "quote": "Purchase order: PO-60186",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-bddceae2f49224d5",
+   "document_id": "doc-db6a0f2a4373b08e0d81",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60186",
+   "value": "2025-01-02",
+   "date": "2025-01-02",
+   "quote": "Accepted on: 2025-01-02",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-78fcfa2148d5f4f8",
+   "document_id": "doc-db6a0f2a4373b08e0d81",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Fenridge Legal Services Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60186",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Fenridge Legal Services Ltd",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-c72382dcf8a493a7",
+   "document_id": "doc-db6a0f2a4373b08e0d81",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60186",
+   "value": "services",
+   "date": null,
+   "quote": "Category: services",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-a061fb8cd58a2fa7",
+   "document_id": "doc-db6a0f2a4373b08e0d81",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Bruno L. Caldworth",
+   "person_id": "p-00294",
+   "resolution": "id",
+   "counterparty": "PO-60186",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Bruno L. Caldworth (p-00294)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

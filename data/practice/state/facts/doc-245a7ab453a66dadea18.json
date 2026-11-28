@@ -1,0 +1,173 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-245a7ab453a66dadea18",
+ "filename": "rent_invoice-17.pdf",
+ "sha256": "fcb9d8a647c6b7fc4fbed2b1994b5390fbb40af9ac38c8c6007d2428fbca4f77",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-6fdba035d09761e4",
+   "document_id": "doc-245a7ab453a66dadea18",
+   "doc_kind": "rent_invoice",
+   "entry_ids": [
+    "GJ-2025-0000017"
+   ],
+   "kind": "field",
+   "label": "Lease",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "LS-02",
+   "value": "LS-02",
+   "date": null,
+   "quote": "Lease: LS-02",
+   "locator": "page 1 line 15",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-f47b990593f60477",
+   "document_id": "doc-245a7ab453a66dadea18",
+   "doc_kind": "rent_invoice",
+   "entry_ids": [
+    "GJ-2025-0000017"
+   ],
+   "kind": "party",
+   "label": "BILL TO",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "LS-02",
+   "value": null,
+   "date": null,
+   "quote": "BILL TO: Anron Manufacturing, Inc.",
+   "locator": "page 1 line 15-16",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-10e319f4a71ff83d",
+   "document_id": "doc-245a7ab453a66dadea18",
+   "doc_kind": "rent_invoice",
+   "entry_ids": [
+    "GJ-2025-0000017"
+   ],
+   "kind": "field",
+   "label": "Premises",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "LS-02",
+   "value": "Vacuum test facility (SITE-04),",
+   "date": null,
+   "quote": "Premises: Vacuum test facility (SITE-04),",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-635c27d27cc9cb73",
+   "document_id": "doc-245a7ab453a66dadea18",
+   "doc_kind": "rent_invoice",
+   "entry_ids": [
+    "GJ-2025-0000017"
+   ],
+   "kind": "field",
+   "label": "Rent period",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "LS-02",
+   "value": "2025-01",
+   "date": null,
+   "quote": "Rent period: 2025-01",
+   "locator": "page 1 line 18",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-aac360b17e962aec",
+   "document_id": "doc-245a7ab453a66dadea18",
+   "doc_kind": "rent_invoice",
+   "entry_ids": [
+    "GJ-2025-0000017"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "LS-02",
+   "value": "17000.00",
+   "date": null,
+   "quote": "Total due: USD 17,000.00",
+   "locator": "page 1 line 29",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-29dd06fe81842553",
+   "document_id": "doc-245a7ab453a66dadea18",
+   "doc_kind": "rent_invoice",
+   "entry_ids": [
+    "GJ-2025-0000017"
+   ],
+   "kind": "field",
+   "label": "DESCRIPTION",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "LS-02",
+   "value": "Rent 2025-01",
+   "date": null,
+   "quote": "DESCRIPTION: Rent 2025-01",
+   "locator": "page 1 table 24 row 1 col \"DESCRIPTION\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-6b671a2f75e5c8b1",
+   "document_id": "doc-245a7ab453a66dadea18",
+   "doc_kind": "rent_invoice",
+   "entry_ids": [
+    "GJ-2025-0000017"
+   ],
+   "kind": "amount",
+   "label": "AMOUNT",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "LS-02",
+   "value": "17000.00",
+   "date": null,
+   "quote": "AMOUNT: 17,000.00",
+   "locator": "page 1 table 24 row 1 col \"AMOUNT\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-46b69440f67f8da8",
+   "document_id": "doc-245a7ab453a66dadea18",
+   "doc_kind": "rent_invoice",
+   "entry_ids": [
+    "GJ-2025-0000017"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "LS-02",
+   "value": "Rent 2025-01",
+   "date": null,
+   "quote": "Rent 2025-01 | 17,000.00",
+   "locator": "page 1 table 24 row 1",
+   "details": {
+    "DESCRIPTION": "Rent 2025-01",
+    "AMOUNT": "17000.00"
+   },
+   "source": "parser"
+  }
+ ]
+}

@@ -1,0 +1,270 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-9169d2e9a59ebaffeac1",
+ "filename": "wire_instruction-24.pdf",
+ "sha256": "a4cf70af68dafe87de39a0d77601c404f2f6183323fedf2ea51f87923efb18b7",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-e5c18f19ddee6451",
+   "document_id": "doc-9169d2e9a59ebaffeac1",
+   "doc_kind": "wire_instruction",
+   "entry_ids": [
+    "GJ-2025-0000024"
+   ],
+   "kind": "field",
+   "label": "Wire reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "WIRE-3591",
+   "value": "WIRE-3591",
+   "date": null,
+   "quote": "Wire reference: WIRE-3591",
+   "locator": "page 1 line 8",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-14033978af709ede",
+   "document_id": "doc-9169d2e9a59ebaffeac1",
+   "doc_kind": "wire_instruction",
+   "entry_ids": [
+    "GJ-2025-0000024"
+   ],
+   "kind": "date",
+   "label": "Value date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "WIRE-3591",
+   "value": "2025-01-02",
+   "date": "2025-01-02",
+   "quote": "Value date: 2025-01-02",
+   "locator": "page 1 line 8",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-6408bb5a5ed86130",
+   "document_id": "doc-9169d2e9a59ebaffeac1",
+   "doc_kind": "wire_instruction",
+   "entry_ids": [
+    "GJ-2025-0000024"
+   ],
+   "kind": "amount",
+   "label": "AMOUNT",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "WIRE-3591",
+   "value": "65269.74",
+   "date": null,
+   "quote": "AMOUNT: USD 65,269.74",
+   "locator": "page 1 line 15-16",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-77f230ae3bc1925a",
+   "document_id": "doc-9169d2e9a59ebaffeac1",
+   "doc_kind": "wire_instruction",
+   "entry_ids": [
+    "GJ-2025-0000024"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "WIRE-3591",
+   "value": "GJ-2025-0000024",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0000024",
+   "locator": "page 1 line 23",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-f515bd1502cbe723",
+   "document_id": "doc-9169d2e9a59ebaffeac1",
+   "doc_kind": "wire_instruction",
+   "entry_ids": [
+    "GJ-2025-0000024"
+   ],
+   "kind": "party",
+   "label": "TO",
+   "subject_name": "Dunmore Credit Bank",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "WIRE-3591",
+   "value": null,
+   "date": null,
+   "quote": "TO: Dunmore Credit Bank",
+   "locator": "page 1 line 23-24",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-830075c89deb2fdc",
+   "document_id": "doc-9169d2e9a59ebaffeac1",
+   "doc_kind": "wire_instruction",
+   "entry_ids": [
+    "GJ-2025-0000024"
+   ],
+   "kind": "field",
+   "label": "Voucher",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "WIRE-3591",
+   "value": "JV-000106",
+   "date": null,
+   "quote": "Voucher: JV-000106",
+   "locator": "page 1 line 25",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-c31da37ca662eb59",
+   "document_id": "doc-9169d2e9a59ebaffeac1",
+   "doc_kind": "wire_instruction",
+   "entry_ids": [
+    "GJ-2025-0000024"
+   ],
+   "kind": "bank_account",
+   "label": "Debit account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "WIRE-3591",
+   "value": "ACCT-124220711502",
+   "date": null,
+   "quote": "Debit account: ACCT-124220711502",
+   "locator": "page 1 line 27",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-a1299c8682cf7c39",
+   "document_id": "doc-9169d2e9a59ebaffeac1",
+   "doc_kind": "wire_instruction",
+   "entry_ids": [
+    "GJ-2025-0000024"
+   ],
+   "kind": "beneficiary",
+   "label": "Beneficiary name",
+   "subject_name": "Havford Security Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "WIRE-3591",
+   "value": null,
+   "date": null,
+   "quote": "Beneficiary name: Havford Security Inc",
+   "locator": "page 1 line 29",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-d9160a38f3474539",
+   "document_id": "doc-9169d2e9a59ebaffeac1",
+   "doc_kind": "wire_instruction",
+   "entry_ids": [
+    "GJ-2025-0000024"
+   ],
+   "kind": "payee_account",
+   "label": "Beneficiary account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "WIRE-3591",
+   "value": "ACCT-707238105919",
+   "date": null,
+   "quote": "Beneficiary account: ACCT-707238105919",
+   "locator": "page 1 line 31",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-532a3a18e8eafe97",
+   "document_id": "doc-9169d2e9a59ebaffeac1",
+   "doc_kind": "wire_instruction",
+   "entry_ids": [
+    "GJ-2025-0000024"
+   ],
+   "kind": "field",
+   "label": "Beneficiary bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "WIRE-3591",
+   "value": "Marlow National Bank",
+   "date": null,
+   "quote": "Beneficiary bank: Marlow National Bank",
+   "locator": "page 1 line 33",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-d1d06aee3e30c916",
+   "document_id": "doc-9169d2e9a59ebaffeac1",
+   "doc_kind": "wire_instruction",
+   "entry_ids": [
+    "GJ-2025-0000024"
+   ],
+   "kind": "field",
+   "label": "Purpose",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "WIRE-3591",
+   "value": "settlement of account - Havford",
+   "date": null,
+   "quote": "Purpose: settlement of account - Havford",
+   "locator": "page 1 line 35",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-75a04398c01ae691",
+   "document_id": "doc-9169d2e9a59ebaffeac1",
+   "doc_kind": "wire_instruction",
+   "entry_ids": [
+    "GJ-2025-0000024"
+   ],
+   "kind": "prepared_by",
+   "label": "Prepared by",
+   "subject_name": "Cyrus C. Halworth",
+   "person_id": "p-00326",
+   "resolution": "id",
+   "counterparty": "WIRE-3591",
+   "value": null,
+   "date": null,
+   "quote": "Prepared by: Cyrus C. Halworth (p-00326)",
+   "locator": "page 1 line 38",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-25b06175efcc7aec",
+   "document_id": "doc-9169d2e9a59ebaffeac1",
+   "doc_kind": "wire_instruction",
+   "entry_ids": [
+    "GJ-2025-0000024"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Jordan G. Thornbrook",
+   "person_id": "p-00209",
+   "resolution": "id",
+   "counterparty": "WIRE-3591",
+   "value": null,
+   "date": null,
+   "quote": "Approved by: Jordan G. Thornbrook (p-00209)",
+   "locator": "page 1 line 40",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

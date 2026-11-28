@@ -1,0 +1,210 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-42216a664f5680e2e19f",
+ "filename": "entry_correspondence-1105.html",
+ "sha256": "c5d0a152c6a66ec3b8558131055066ffb8911d73adf9abd95858d83604a48706",
+ "llm_pending": false,
+ "llm_used": true,
+ "facts": [
+  {
+   "fact_id": "fact-b391c03ee2d3715f",
+   "document_id": "doc-42216a664f5680e2e19f",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0001105",
+   "value": "GJ-2025-0001105, GJ-2025-0001544, 843480, PO-60412, supplier-00031",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0001105, GJ-2025-0001544, 843480, PO-60412, supplier-00031",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-61c695cf4b4e9caf",
+   "document_id": "doc-42216a664f5680e2e19f",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0001105",
+   "value": "2",
+   "date": null,
+   "quote": "Messages found: 2",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-71d4e3b586ea5537",
+   "document_id": "doc-42216a664f5680e2e19f",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0001105",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-a90fe03761f6370b",
+   "document_id": "doc-42216a664f5680e2e19f",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Payment status 919023",
+   "date": "2025-04-11",
+   "quote": "The supplier is asking when 919023 will be paid. Which run is it in?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Payment status 919023",
+    "At": "2025-04-11T15:28",
+    "From": "Nora S. Keston (p-00105)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-beeaf265f2174ed0",
+   "document_id": "doc-42216a664f5680e2e19f",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Nora S. Keston (p-00105)",
+   "value": "Payment status 919023",
+   "date": "2025-04-11",
+   "quote": "The supplier is asking when 919023 will be paid. Which run is it in?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Payment status 919023",
+    "At": "2025-04-11T15:28",
+    "From": "Nora S. Keston (p-00105)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-97a5af2b2307e700",
+   "document_id": "doc-42216a664f5680e2e19f",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Nora S. Keston (p-00105)",
+   "value": "Payment status PO-67376",
+   "date": "2026-01-29",
+   "quote": "The supplier is asking when PO-67376 will be paid. Which run is it in?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Payment status PO-67376",
+    "At": "2026-01-29T08:16",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Nora S. Keston (p-00105)"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-1ee6b484e8113c88",
+   "document_id": "doc-42216a664f5680e2e19f",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Payment status PO-67376",
+   "date": "2026-01-29",
+   "quote": "The supplier is asking when PO-67376 will be paid. Which run is it in?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Payment status PO-67376",
+    "At": "2026-01-29T08:16",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Nora S. Keston (p-00105)"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-a783b3fc4012aeb6",
+   "document_id": "doc-42216a664f5680e2e19f",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "The supplier",
+   "value": "The sender states that the supplier is asking when 919023 will be paid.",
+   "date": "2025-04-11",
+   "quote": "The supplier is asking when 919023 will be paid.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm"
+  },
+  {
+   "fact_id": "fact-145d1a2e2f05086d",
+   "document_id": "doc-42216a664f5680e2e19f",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "The supplier",
+   "value": "The sender states that the supplier is asking when PO-67376 will be paid.",
+   "date": "2026-01-29",
+   "quote": "The supplier is asking when PO-67376 will be paid.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm"
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-49dd186e100e67356787",
+ "filename": "payee_setup-ACCT-408826812355.html",
+ "sha256": "20933f172ae15a5103c1dd5f1bca21ba786b0ef17e7bec688a20e6b61c5cbf66",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-41ce54543fc0de68",
+   "document_id": "doc-49dd186e100e67356787",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0007992"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-408826812355",
+   "value": "ACCT-408826812355",
+   "date": null,
+   "quote": "Account: ACCT-408826812355",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-0033a0a4d1399ce8",
+   "document_id": "doc-49dd186e100e67356787",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0007992"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Holwick Estates LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-408826812355",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Holwick Estates LLC",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-79b9ee9cc9ab46ed",
+   "document_id": "doc-49dd186e100e67356787",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0007992"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-408826812355",
+   "value": "2519 Juniper Plaza; Tolland",
+   "date": null,
+   "quote": "Address as keyed: 2519 Juniper Plaza; Tolland",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-7c4455557f77035c",
+   "document_id": "doc-49dd186e100e67356787",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0007992"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-408826812355",
+   "value": "payee setup form",
+   "date": null,
+   "quote": "Set up from: payee setup form",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-ccdf0654d5abebb5",
+   "document_id": "doc-49dd186e100e67356787",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0007992"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-408826812355",
+   "value": "2025-03-19",
+   "date": "2025-03-19",
+   "quote": "First paid on: 2025-03-19",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-6111fd85c47ac553",
+   "document_id": "doc-49dd186e100e67356787",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0007992"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-408826812355",
+   "value": "GJ-2025-0007992",
+   "date": null,
+   "quote": "First payment: GJ-2025-0007992",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-7b7a684a1aaddb26",
+   "document_id": "doc-49dd186e100e67356787",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0007992"
+   ],
+   "kind": "entered_by",
+   "label": "Account entered on that payment by",
+   "subject_name": "Cyrus C. Halworth",
+   "person_id": "p-00326",
+   "resolution": "id",
+   "counterparty": "ACCT-408826812355",
+   "value": null,
+   "date": null,
+   "quote": "Account entered on that payment by: Cyrus C. Halworth (p-00326)",
+   "locator": "cell \"Account entered on that payment by\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-d52bea440412f134641f",
+ "filename": "account_holder-ACCT-707238105919.html",
+ "sha256": "731ae2701d2267102bd87d8bd6b8b3f2e598a95344d6942a7ac6b6ad390c869d",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-4dd411f800bec322",
+   "document_id": "doc-d52bea440412f134641f",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000024"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-707238105919",
+   "value": "ACCT-707238105919",
+   "date": null,
+   "quote": "Account: ACCT-707238105919",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-6c34e69f1deaef3a",
+   "document_id": "doc-d52bea440412f134641f",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000024"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Havford Security Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-707238105919",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Havford Security Inc",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-71cf64c34a8c51e2",
+   "document_id": "doc-d52bea440412f134641f",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000024"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-707238105919",
+   "value": "4169 Station Street; Dunmore",
+   "date": null,
+   "quote": "Holder address: 4169 Station Street; Dunmore",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-e1295515576c8178",
+   "document_id": "doc-d52bea440412f134641f",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000024"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-707238105919",
+   "value": "Marlow National Bank",
+   "date": null,
+   "quote": "Bank: Marlow National Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

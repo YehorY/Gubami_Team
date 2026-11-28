@@ -1,0 +1,308 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-85f739cce9a03a5c6a00",
+ "filename": "registry_extract-REG-48866485.html",
+ "sha256": "ca30818005e7121acf3d6f7a40a821361e05b8233389c49c0b0550436873aee7",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-43e422d0e7a6e73c",
+   "document_id": "doc-85f739cce9a03a5c6a00",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Tessaly",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-48866485",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Tessaly",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-d24219d95d361c33",
+   "document_id": "doc-85f739cce9a03a5c6a00",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-48866485",
+   "value": "REG-48866485",
+   "date": null,
+   "quote": "Registration number: REG-48866485",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-873cce7a7b08373a",
+   "document_id": "doc-85f739cce9a03a5c6a00",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Quorridge Mining Consortium Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-48866485",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Quorridge Mining Consortium Inc",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-932ba97d8eb80d05",
+   "document_id": "doc-85f739cce9a03a5c6a00",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-48866485",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-b0af435e12a3cd74",
+   "document_id": "doc-85f739cce9a03a5c6a00",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-48866485",
+   "value": "State of Tessaly",
+   "date": null,
+   "quote": "Jurisdiction: State of Tessaly",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-12091b8603c21fd6",
+   "document_id": "doc-85f739cce9a03a5c6a00",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-48866485",
+   "value": "1997-07-09",
+   "date": "1997-07-09",
+   "quote": "Incorporated on: 09 Jul 1997",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-f2e1a85b18274dba",
+   "document_id": "doc-85f739cce9a03a5c6a00",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-48866485",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-64d4859a99b4a59a",
+   "document_id": "doc-85f739cce9a03a5c6a00",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-48866485",
+   "value": "1487 Bridge Avenue; Tolland",
+   "date": null,
+   "quote": "Registered address: 1487 Bridge Avenue; Tolland",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-57c2346dbb6a7c4c",
+   "document_id": "doc-85f739cce9a03a5c6a00",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Clara G. Dunson",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Quorridge Mining Consortium Inc",
+   "value": "50 percent",
+   "date": "1997-07-09",
+   "quote": "Clara G. Dunson | 50 percent | 09 Jul 1997",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Clara G. Dunson",
+    "Holding": "50 percent",
+    "Since": "1997-07-09"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-29f06598568e02da",
+   "document_id": "doc-85f739cce9a03a5c6a00",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Vera J. Oakstead",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Quorridge Mining Consortium Inc",
+   "value": "50 percent",
+   "date": "1997-07-09",
+   "quote": "Vera J. Oakstead | 50 percent | 09 Jul 1997",
+   "locator": "lines \"Shareholders\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Vera J. Oakstead",
+    "Holding": "50 percent",
+    "Since": "1997-07-09"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-ce971c4697ced69d",
+   "document_id": "doc-85f739cce9a03a5c6a00",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Clara G. Dunson",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Quorridge Mining Consortium Inc",
+   "value": "director",
+   "date": "1997-07-09",
+   "quote": "Clara G. Dunson | director | 09 Jul 1997",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Clara G. Dunson",
+    "Role": "director",
+    "Appointed on": "1997-07-09"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-61aa27a847ccb03f",
+   "document_id": "doc-85f739cce9a03a5c6a00",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-48866485",
+   "value": "director",
+   "date": null,
+   "quote": "Role: director",
+   "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-1921a74e1a789a99",
+   "document_id": "doc-85f739cce9a03a5c6a00",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-48866485",
+   "value": "1997-07-09",
+   "date": "1997-07-09",
+   "quote": "Appointed on: 09 Jul 1997",
+   "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

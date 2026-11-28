@@ -1,0 +1,94 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-8ce7d941ec007304fba9",
+ "filename": "vendor_change_history-supplier-00040.csv",
+ "sha256": "aa40d3275fc98dc9831791f385f3761d441d4af8ca1c1b52275d14c65a8f82b8",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-71d32dc393732d65",
+   "document_id": "doc-8ce7d941ec007304fba9",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00040",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-a552fd8e413b4786",
+   "document_id": "doc-8ce7d941ec007304fba9",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00040",
+   "value": "supplier-00040",
+   "date": null,
+   "quote": "Supplier ID: supplier-00040",
+   "locator": "header \"Supplier ID\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-8da9f904e37c5543",
+   "document_id": "doc-8ce7d941ec007304fba9",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Fenridge Legal Services Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00040",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Fenridge Legal Services Ltd",
+   "locator": "header \"Supplier\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-61f1cbffb04ea8aa",
+   "document_id": "doc-8ce7d941ec007304fba9",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "date",
+   "label": "Onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00040",
+   "value": "2024-01-29",
+   "date": "2024-01-29",
+   "quote": "Onboarded on: 2024-01-29",
+   "locator": "header \"Onboarded on\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

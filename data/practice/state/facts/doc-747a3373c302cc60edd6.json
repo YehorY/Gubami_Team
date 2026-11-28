@@ -1,0 +1,308 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-747a3373c302cc60edd6",
+ "filename": "customer_invoice-2.pdf",
+ "sha256": "495b8953724c142e09185c239269e6389b922e7d15094f05658dafcb09476e93",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-c485f1983da2a26a",
+   "document_id": "doc-747a3373c302cc60edd6",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-33783",
+   "value": "INV-33783",
+   "date": null,
+   "quote": "No.: INV-33783",
+   "locator": "page 1 line 4",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-80374fb341a585d3",
+   "document_id": "doc-747a3373c302cc60edd6",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-33783",
+   "value": "2025-01-02",
+   "date": "2025-01-02",
+   "quote": "Date: 2025-01-02",
+   "locator": "page 1 line 5",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-d94bae5c19c3a368",
+   "document_id": "doc-747a3373c302cc60edd6",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "field",
+   "label": "Customer ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-33783",
+   "value": "customer-000641",
+   "date": null,
+   "quote": "Customer ID: customer-000641",
+   "locator": "page 1 line 12",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-e86f3ba2fc0dc585",
+   "document_id": "doc-747a3373c302cc60edd6",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "party",
+   "label": "BILL TO",
+   "subject_name": "Quorridge Mining Consortium Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-33783",
+   "value": null,
+   "date": null,
+   "quote": "BILL TO: Quorridge Mining Consortium Inc",
+   "locator": "page 1 line 12-13",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-c0d68f14cb9c3942",
+   "document_id": "doc-747a3373c302cc60edd6",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-33783",
+   "value": "SO-629806",
+   "date": null,
+   "quote": "Sales order: SO-629806",
+   "locator": "page 1 line 13",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-a1254ebaf6a0d218",
+   "document_id": "doc-747a3373c302cc60edd6",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "field",
+   "label": "Customer order reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-33783",
+   "value": "CPO-778087",
+   "date": null,
+   "quote": "Customer order reference: CPO-778087",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-7ed7a7912e034476",
+   "document_id": "doc-747a3373c302cc60edd6",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-33783",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-dce43d4dfd58db11",
+   "document_id": "doc-747a3373c302cc60edd6",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "field",
+   "label": "Delivery terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-33783",
+   "value": "DDP buyer site",
+   "date": null,
+   "quote": "Delivery terms: DDP buyer site",
+   "locator": "page 1 line 17",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-6c5c01dfbbf2fc34",
+   "document_id": "doc-747a3373c302cc60edd6",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "amount",
+   "label": "Net",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-33783",
+   "value": "3956.96",
+   "date": null,
+   "quote": "Net: 3,956.96",
+   "locator": "page 1 line 30",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-9b96d59b5fe5defd",
+   "document_id": "doc-747a3373c302cc60edd6",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "amount",
+   "label": "Sales tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-33783",
+   "value": "257.20",
+   "date": null,
+   "quote": "Sales tax: 257.20",
+   "locator": "page 1 line 32",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-8476c67d950c606f",
+   "document_id": "doc-747a3373c302cc60edd6",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-33783",
+   "value": "4214.16",
+   "date": null,
+   "quote": "Total: USD 4,214.16",
+   "locator": "page 1 line 34",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-1cab78d019a52b32",
+   "document_id": "doc-747a3373c302cc60edd6",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-33783",
+   "value": "P-05",
+   "date": null,
+   "quote": "P-05 | Thruster assembly Mk II | 19 each | 141.57 | 2,689.83",
+   "locator": "page 1 table 21 row 1",
+   "details": {
+    "ITEM": "P-05",
+    "DESCRIPTION": "Thruster assembly Mk II",
+    "QUANTITY": "19 each",
+    "UNIT PRICE": "141.57",
+    "AMOUNT": "2689.83"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-7fc869e117ceb141",
+   "document_id": "doc-747a3373c302cc60edd6",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-33783",
+   "value": "P-06",
+   "date": null,
+   "quote": "P-06 | Regolith drill Mk I | 8 each | 129.14 | 1,033.12",
+   "locator": "page 1 table 21 row 2",
+   "details": {
+    "ITEM": "P-06",
+    "DESCRIPTION": "Regolith drill Mk I",
+    "QUANTITY": "8 each",
+    "UNIT PRICE": "129.14",
+    "AMOUNT": "1033.12"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-6ab164f9753c0167",
+   "document_id": "doc-747a3373c302cc60edd6",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-33783",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 234.01 | 234.01",
+   "locator": "page 1 table 21 row 3",
+   "details": {
+    "ITEM": "FRT",
+    "DESCRIPTION": "Freight and handling",
+    "QUANTITY": "1 lot",
+    "UNIT PRICE": "234.01",
+    "AMOUNT": "234.01"
+   },
+   "source": "parser"
+  }
+ ]
+}

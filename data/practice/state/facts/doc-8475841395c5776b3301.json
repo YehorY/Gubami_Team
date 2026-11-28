@@ -1,0 +1,288 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-8475841395c5776b3301",
+ "filename": "goods_receipt-1105.html",
+ "sha256": "3125700450e3274e8316362ba5a71b6080af786b54dadc9016464b83b2725898",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-5c85e27a1bfebc04",
+   "document_id": "doc-8475841395c5776b3301",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": "PO-60412",
+   "date": null,
+   "quote": "Purchase order: PO-60412",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-790a2d6750a06916",
+   "document_id": "doc-8475841395c5776b3301",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": "2025-01-16",
+   "date": "2025-01-16",
+   "quote": "Accepted on: 2025-01-16",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-27a19855b28965a3",
+   "document_id": "doc-8475841395c5776b3301",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Belley Seals Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Belley Seals Co",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-76a238d126e6de6c",
+   "document_id": "doc-8475841395c5776b3301",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-2bfe06444f81a233",
+   "document_id": "doc-8475841395c5776b3301",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "PO-60412",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Tara C. Hartwood (p-00155)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-67e2eb3696b40fb0",
+   "document_id": "doc-8475841395c5776b3301",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "date",
+   "label": "Stores log entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": "2025-01-16",
+   "date": "2025-01-16",
+   "quote": "Stores log entry: 2025-01-16",
+   "locator": "lines 1 row 1 col \"Stores log entry\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-9618f90f35e685a4",
+   "document_id": "doc-8475841395c5776b3301",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "logged_by",
+   "label": "Logged by",
+   "subject_name": "Fatima W. Winwick",
+   "person_id": "p-00265",
+   "resolution": "id",
+   "counterparty": "BAY-11",
+   "value": null,
+   "date": "2025-01-16",
+   "quote": "2025-01-16 | Fatima W. Winwick (p-00265) | BAY-11 | Collect | Spares depot",
+   "locator": "lines 1 row 1 col \"Logged by\"",
+   "details": {
+    "Stores log entry": "2025-01-16",
+    "Logged by": "Fatima W. Winwick (p-00265)",
+    "Bay": "BAY-11",
+    "Carrier": "Collect",
+    "Site": "Spares depot"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-7ce2e9995554d711",
+   "document_id": "doc-8475841395c5776b3301",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "field",
+   "label": "Bay",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": "BAY-11",
+   "date": null,
+   "quote": "Bay: BAY-11",
+   "locator": "lines 1 row 1 col \"Bay\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-e0890862286240d7",
+   "document_id": "doc-8475841395c5776b3301",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "field",
+   "label": "Carrier",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": "Collect",
+   "date": null,
+   "quote": "Carrier: Collect",
+   "locator": "lines 1 row 1 col \"Carrier\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-2470991c7cd0637e",
+   "document_id": "doc-8475841395c5776b3301",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": "Spares depot",
+   "date": null,
+   "quote": "Site: Spares depot",
+   "locator": "lines 1 row 1 col \"Site\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-6a050c459ab86ff1",
+   "document_id": "doc-8475841395c5776b3301",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": "S00031-04",
+   "date": null,
+   "quote": "S00031-04 | Bellows seal Heavy duty | 105 each",
+   "locator": "lines \"Items logged by stores\" row 1",
+   "details": {
+    "Item": "S00031-04",
+    "Description": "Bellows seal Heavy duty",
+    "Quantity": "105 each"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-e4dba8c96b35ba75",
+   "document_id": "doc-8475841395c5776b3301",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": "S00031-06",
+   "date": null,
+   "quote": "S00031-06 | Metal C-seal Series 4 | 23 each",
+   "locator": "lines \"Items logged by stores\" row 2",
+   "details": {
+    "Item": "S00031-06",
+    "Description": "Metal C-seal Series 4",
+    "Quantity": "23 each"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-4bf0725d6796fc7d",
+   "document_id": "doc-8475841395c5776b3301",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": "S00031-05",
+   "date": null,
+   "quote": "S00031-05 | Flange gasket Type A | 43 box",
+   "locator": "lines \"Items logged by stores\" row 3",
+   "details": {
+    "Item": "S00031-05",
+    "Description": "Flange gasket Type A",
+    "Quantity": "43 box"
+   },
+   "source": "parser"
+  }
+ ]
+}

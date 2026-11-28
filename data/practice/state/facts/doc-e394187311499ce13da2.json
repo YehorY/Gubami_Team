@@ -1,0 +1,98 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-e394187311499ce13da2",
+ "filename": "account_holder-ACCT-680687177429.html",
+ "sha256": "af7e5d442fad234f7534061fd08b0ac099206bc43323b4ffc07e1c226269bb8d",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-6426696a8406d34a",
+   "document_id": "doc-e394187311499ce13da2",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328",
+    "GJ-2025-0001105"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-680687177429",
+   "value": "ACCT-680687177429",
+   "date": null,
+   "quote": "Account: ACCT-680687177429",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-29cce10e3aa9f202",
+   "document_id": "doc-e394187311499ce13da2",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328",
+    "GJ-2025-0001105"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Belley Seals Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-680687177429",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Belley Seals Co",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-dd8edb7bd54bceb4",
+   "document_id": "doc-e394187311499ce13da2",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328",
+    "GJ-2025-0001105"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-680687177429",
+   "value": "886 Harbor Road; Wexcombe",
+   "date": null,
+   "quote": "Holder address: 886 Harbor Road; Wexcombe",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-543fea887bef0764",
+   "document_id": "doc-e394187311499ce13da2",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328",
+    "GJ-2025-0001105"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-680687177429",
+   "value": "Kettering Union Bank",
+   "date": null,
+   "quote": "Bank: Kettering Union Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

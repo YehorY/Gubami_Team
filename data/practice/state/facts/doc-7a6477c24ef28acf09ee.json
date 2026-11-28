@@ -1,0 +1,326 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-7a6477c24ef28acf09ee",
+ "filename": "registry_extract-REG-52668650.html",
+ "sha256": "c1e7b72bc1302c5d49d19c13626efb511f1a58c5bc3d70f4b914c7bcc4c155cf",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-0bf935f7e09d3794",
+   "document_id": "doc-7a6477c24ef28acf09ee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328",
+    "GJ-2025-0001105"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Wenlow",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52668650",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Wenlow",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-d8abfad90ad7c6f4",
+   "document_id": "doc-7a6477c24ef28acf09ee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328",
+    "GJ-2025-0001105"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52668650",
+   "value": "REG-52668650",
+   "date": null,
+   "quote": "Registration number: REG-52668650",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-553c032b969a5815",
+   "document_id": "doc-7a6477c24ef28acf09ee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328",
+    "GJ-2025-0001105"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Belley Seals Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52668650",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Belley Seals Co",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-aeb6b18a6151ea45",
+   "document_id": "doc-7a6477c24ef28acf09ee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328",
+    "GJ-2025-0001105"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52668650",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-0d979a0d16668bb8",
+   "document_id": "doc-7a6477c24ef28acf09ee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328",
+    "GJ-2025-0001105"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52668650",
+   "value": "State of Wenlow",
+   "date": null,
+   "quote": "Jurisdiction: State of Wenlow",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-e0da0ebed8ddfa22",
+   "document_id": "doc-7a6477c24ef28acf09ee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328",
+    "GJ-2025-0001105"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52668650",
+   "value": "2016-05-13",
+   "date": "2016-05-13",
+   "quote": "Incorporated on: 2016-05-13",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-413f0c5fefa9c6f9",
+   "document_id": "doc-7a6477c24ef28acf09ee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328",
+    "GJ-2025-0001105"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52668650",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-0d1fa428b6759cb0",
+   "document_id": "doc-7a6477c24ef28acf09ee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328",
+    "GJ-2025-0001105"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52668650",
+   "value": "886 Harbor Road; Wexcombe",
+   "date": null,
+   "quote": "Registered address: 886 Harbor Road; Wexcombe",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-204ea365b6d341de",
+   "document_id": "doc-7a6477c24ef28acf09ee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328",
+    "GJ-2025-0001105"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Mateo R. Stanwood",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Belley Seals Co",
+   "value": "100 percent",
+   "date": "2016-05-13",
+   "quote": "Mateo R. Stanwood | 100 percent | 2016-05-13",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Mateo R. Stanwood",
+    "Holding": "100 percent",
+    "Since": "2016-05-13"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-f85ef7276f9b4cbc",
+   "document_id": "doc-7a6477c24ef28acf09ee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328",
+    "GJ-2025-0001105"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52668650",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Shareholders\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-eb887a545161cd52",
+   "document_id": "doc-7a6477c24ef28acf09ee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328",
+    "GJ-2025-0001105"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52668650",
+   "value": "2016-05-13",
+   "date": "2016-05-13",
+   "quote": "Since: 2016-05-13",
+   "locator": "lines \"Shareholders\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-20163abe081172de",
+   "document_id": "doc-7a6477c24ef28acf09ee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328",
+    "GJ-2025-0001105"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Mateo R. Stanwood",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Belley Seals Co",
+   "value": "director",
+   "date": "2016-05-13",
+   "quote": "Mateo R. Stanwood | director | 2016-05-13",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Mateo R. Stanwood",
+    "Role": "director",
+    "Appointed on": "2016-05-13"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-ba2320d4df76f215",
+   "document_id": "doc-7a6477c24ef28acf09ee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328",
+    "GJ-2025-0001105"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52668650",
+   "value": "director",
+   "date": null,
+   "quote": "Role: director",
+   "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-56fd4881e20ee55a",
+   "document_id": "doc-7a6477c24ef28acf09ee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328",
+    "GJ-2025-0001105"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52668650",
+   "value": "2016-05-13",
+   "date": "2016-05-13",
+   "quote": "Appointed on: 2016-05-13",
+   "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

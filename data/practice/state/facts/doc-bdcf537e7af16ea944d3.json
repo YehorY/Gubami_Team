@@ -1,0 +1,150 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-bdcf537e7af16ea944d3",
+ "filename": "expense_receipt-12954.2.html",
+ "sha256": "2149c0bbc1fe3f579d5f3cfb0136a24627e30b34536885fd102564b884a664ad",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-5f857bff7f5f4a96",
+   "document_id": "doc-bdcf537e7af16ea944d3",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Drivewell Car Rental",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "12954.2",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Drivewell Car Rental",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-b94c34b72b9a5dae",
+   "document_id": "doc-bdcf537e7af16ea944d3",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "field",
+   "label": "Receipt No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "12954.2",
+   "value": "R8034601",
+   "date": null,
+   "quote": "Receipt No.: R8034601",
+   "locator": "table row \"Receipt No.\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-b9c631d4cc67a402",
+   "document_id": "doc-bdcf537e7af16ea944d3",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "12954.2",
+   "value": "2025-04-05",
+   "date": "2025-04-05",
+   "quote": "Date: April 5, 2025",
+   "locator": "table row \"Date\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-8be850250bf35b29",
+   "document_id": "doc-bdcf537e7af16ea944d3",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "field",
+   "label": "Paid by",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "12954.2",
+   "value": "personal card",
+   "date": null,
+   "quote": "Paid by: personal card",
+   "locator": "table row \"Paid by\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-f51e19d092febc01",
+   "document_id": "doc-bdcf537e7af16ea944d3",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "amount",
+   "label": "Travel",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "12954.2",
+   "value": "67.33",
+   "date": null,
+   "quote": "Travel: 67.33",
+   "locator": "table row \"Travel\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-5ccbc1786627ee1f",
+   "document_id": "doc-bdcf537e7af16ea944d3",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "amount",
+   "label": "Tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "12954.2",
+   "value": "4.03",
+   "date": null,
+   "quote": "Tax: 4.03",
+   "locator": "table row \"Tax\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-f1d07f3eb0885b0b",
+   "document_id": "doc-bdcf537e7af16ea944d3",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "12954.2",
+   "value": "71.36",
+   "date": null,
+   "quote": "Total: USD 71.36",
+   "locator": "table row \"Total\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

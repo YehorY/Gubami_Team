@@ -1,0 +1,303 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-f7069c143a6adfcc7e44",
+ "filename": "bonus_plan_statement-p-00179.csv",
+ "sha256": "c341d62228010f09a43541bd93411507e91573c481520527601d206cdc9842f5",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-aa47a6db5635be1d",
+   "document_id": "doc-f7069c143a6adfcc7e44",
+   "doc_kind": "bonus_plan_statement",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00179",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-8f890e6c5f62697d",
+   "document_id": "doc-f7069c143a6adfcc7e44",
+   "doc_kind": "bonus_plan_statement",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "p-00179",
+   "value": "541303",
+   "date": null,
+   "quote": "Employee number: 541303",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-0cbf1fa38968b7e0",
+   "document_id": "doc-f7069c143a6adfcc7e44",
+   "doc_kind": "bonus_plan_statement",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "employee",
+   "label": "Employee",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "p-00179",
+   "value": null,
+   "date": null,
+   "quote": "Employee: Diego C. Blackley",
+   "locator": "header \"Employee\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-d5e01309c6c25efd",
+   "document_id": "doc-f7069c143a6adfcc7e44",
+   "doc_kind": "bonus_plan_statement",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "p-00179",
+   "value": "p-00179",
+   "date": null,
+   "quote": "Person ID: p-00179",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-34d1df1a25b268c4",
+   "document_id": "doc-f7069c143a6adfcc7e44",
+   "doc_kind": "bonus_plan_statement",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "field",
+   "label": "Title",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "p-00179",
+   "value": "Account executive",
+   "date": null,
+   "quote": "Title: Account executive",
+   "locator": "header \"Title\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-5f6c5d9f442e9215",
+   "document_id": "doc-f7069c143a6adfcc7e44",
+   "doc_kind": "bonus_plan_statement",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "field",
+   "label": "Department",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "p-00179",
+   "value": "Sales",
+   "date": null,
+   "quote": "Department: Sales",
+   "locator": "header \"Department\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-d3ce868ff20eb414",
+   "document_id": "doc-f7069c143a6adfcc7e44",
+   "doc_kind": "bonus_plan_statement",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "field",
+   "label": "Plan",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "p-00179",
+   "value": "Q4 sales plan",
+   "date": null,
+   "quote": "Plan: Q4 sales plan",
+   "locator": "table 1 row 1 col \"Plan\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-7697cdee61a2acd8",
+   "document_id": "doc-f7069c143a6adfcc7e44",
+   "doc_kind": "bonus_plan_statement",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "field",
+   "label": "Period",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "p-00179",
+   "value": "2025-Q4",
+   "date": null,
+   "quote": "Period: 2025-Q4",
+   "locator": "table 1 row 1 col \"Period\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-dfdd8a8885b4eee0",
+   "document_id": "doc-f7069c143a6adfcc7e44",
+   "doc_kind": "bonus_plan_statement",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "amount",
+   "label": "Target",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "p-00179",
+   "value": "3068100.00",
+   "date": null,
+   "quote": "Target: 3068100.00",
+   "locator": "table 1 row 1 col \"Target\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-3b93343cba69d116",
+   "document_id": "doc-f7069c143a6adfcc7e44",
+   "doc_kind": "bonus_plan_statement",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "amount",
+   "label": "Booked",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "p-00179",
+   "value": "3429643.12",
+   "date": null,
+   "quote": "Booked: 3429643.12",
+   "locator": "table 1 row 1 col \"Booked\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-09b6fd47e34264f0",
+   "document_id": "doc-f7069c143a6adfcc7e44",
+   "doc_kind": "bonus_plan_statement",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "amount",
+   "label": "Payout",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "p-00179",
+   "value": "137185.72",
+   "date": null,
+   "quote": "Payout: 137185.72",
+   "locator": "table 1 row 1 col \"Payout\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-735df68ff46070ca",
+   "document_id": "doc-f7069c143a6adfcc7e44",
+   "doc_kind": "bonus_plan_statement",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "field",
+   "label": "Paid in",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "p-00179",
+   "value": "2026-01",
+   "date": null,
+   "quote": "Paid in: 2026-01",
+   "locator": "table 1 row 1 col \"Paid in\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-b28690adb611c807",
+   "document_id": "doc-f7069c143a6adfcc7e44",
+   "doc_kind": "bonus_plan_statement",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "p-00179",
+   "value": "Q4 sales plan",
+   "date": null,
+   "quote": "Q4 sales plan | 2025-Q4 | 3068100.00 | 3429643.12 | 137185.72 | 2026-01",
+   "locator": "table 1 row 1",
+   "details": {
+    "Plan": "Q4 sales plan",
+    "Period": "2025-Q4",
+    "Target": "3068100.00",
+    "Booked": "3429643.12",
+    "Payout": "137185.72",
+    "Paid in": "2026-01"
+   },
+   "source": "parser"
+  }
+ ]
+}

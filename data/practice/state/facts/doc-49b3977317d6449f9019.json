@@ -1,0 +1,330 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-49b3977317d6449f9019",
+ "filename": "journal_voucher-7992.csv",
+ "sha256": "955ca2bd7b8732a39928deaa90d6080ff34e7abac434977c8bea4ebc68b14ca3",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-dd73ffb5d9721a6c",
+   "document_id": "doc-49b3977317d6449f9019",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0007992"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000633",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-5275bd81164bed1c",
+   "document_id": "doc-49b3977317d6449f9019",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0007992"
+   ],
+   "kind": "field",
+   "label": "Voucher",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000633",
+   "value": "JV-000633",
+   "date": null,
+   "quote": "Voucher: JV-000633",
+   "locator": "header \"Voucher\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-06eda74a64ff61ae",
+   "document_id": "doc-49b3977317d6449f9019",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0007992"
+   ],
+   "kind": "date",
+   "label": "Posting date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000633",
+   "value": "2025-03-19",
+   "date": "2025-03-19",
+   "quote": "Posting date: 2025-03-19",
+   "locator": "header \"Posting date\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-79084754543508d3",
+   "document_id": "doc-49b3977317d6449f9019",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0007992"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000633",
+   "value": "GJ-2025-0007992",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0007992",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-64a5ae4795c8910e",
+   "document_id": "doc-49b3977317d6449f9019",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0007992"
+   ],
+   "kind": "field",
+   "label": "Journal type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000633",
+   "value": "property_purchase",
+   "date": null,
+   "quote": "Journal type: property_purchase",
+   "locator": "header \"Journal type\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-e710a7d14d3bef79",
+   "document_id": "doc-49b3977317d6449f9019",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0007992"
+   ],
+   "kind": "field",
+   "label": "Purpose",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000633",
+   "value": "Wire payment - Holwick Estates LLC purchase of Expansion warehouse",
+   "date": null,
+   "quote": "Purpose: Wire payment - Holwick Estates LLC purchase of Expansion warehouse",
+   "locator": "header \"Purpose\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-bd48fdd25cd7965d",
+   "document_id": "doc-49b3977317d6449f9019",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0007992"
+   ],
+   "kind": "field",
+   "label": "Reason",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000633",
+   "value": "Settlement of purchase of Expansion warehouse (PARCEL-468044)",
+   "date": null,
+   "quote": "Reason: Settlement of purchase of Expansion warehouse (PARCEL-468044)",
+   "locator": "header \"Reason\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-075e4867639e4ae2",
+   "document_id": "doc-49b3977317d6449f9019",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0007992"
+   ],
+   "kind": "prepared_by",
+   "label": "Prepared by",
+   "subject_name": "Cyrus C. Halworth",
+   "person_id": "p-00326",
+   "resolution": "id",
+   "counterparty": "JV-000633",
+   "value": null,
+   "date": null,
+   "quote": "Prepared by: Cyrus C. Halworth (p-00326)",
+   "locator": "header \"Prepared by\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-698842f9bd1994a0",
+   "document_id": "doc-49b3977317d6449f9019",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0007992"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Jordan G. Thornbrook",
+   "person_id": "p-00209",
+   "resolution": "id",
+   "counterparty": "JV-000633",
+   "value": null,
+   "date": null,
+   "quote": "Approved by: Jordan G. Thornbrook (p-00209)",
+   "locator": "header \"Approved by\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-08117a94eeef3490",
+   "document_id": "doc-49b3977317d6449f9019",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0007992"
+   ],
+   "kind": "field",
+   "label": "Approval route",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000633",
+   "value": "workflow",
+   "date": null,
+   "quote": "Approval route: workflow",
+   "locator": "header \"Approval route\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-40fd6f27db80e95f",
+   "document_id": "doc-49b3977317d6449f9019",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0007992"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000633",
+   "value": "LAND 001 Land",
+   "date": null,
+   "quote": "LAND 001 Land | 120000.00 | ",
+   "locator": "table 1 row 1",
+   "details": {
+    "Account": "LAND 001 Land",
+    "Debit": "120000.00",
+    "Credit": ""
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-535f78e5e8929edb",
+   "document_id": "doc-49b3977317d6449f9019",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0007992"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000633",
+   "value": "BUILDINGS 001 Buildings",
+   "date": null,
+   "quote": "BUILDINGS 001 Buildings | 180000.00 | ",
+   "locator": "table 1 row 2",
+   "details": {
+    "Account": "BUILDINGS 001 Buildings",
+    "Debit": "180000.00",
+    "Credit": ""
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-db918688600852df",
+   "document_id": "doc-49b3977317d6449f9019",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0007992"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000633",
+   "value": "PROF FEES 001 Professional fees",
+   "date": null,
+   "quote": "PROF FEES 001 Professional fees | 3750.00 | ",
+   "locator": "table 1 row 3",
+   "details": {
+    "Account": "PROF FEES 001 Professional fees",
+    "Debit": "3750.00",
+    "Credit": ""
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-872def89e98a9955",
+   "document_id": "doc-49b3977317d6449f9019",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0007992"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000633",
+   "value": "CASH 001 Cash",
+   "date": null,
+   "quote": "CASH 001 Cash |  | 303750.00",
+   "locator": "table 1 row 4",
+   "details": {
+    "Account": "CASH 001 Cash",
+    "Debit": "",
+    "Credit": "303750.00"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-546459d4557f0774",
+   "document_id": "doc-49b3977317d6449f9019",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0007992"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000633",
+   "value": "Total",
+   "date": null,
+   "quote": "Total | 303750.00 | 303750.00",
+   "locator": "table 1 row 5",
+   "details": {
+    "Account": "Total",
+    "Debit": "303750.00",
+    "Credit": "303750.00"
+   },
+   "source": "parser"
+  }
+ ]
+}

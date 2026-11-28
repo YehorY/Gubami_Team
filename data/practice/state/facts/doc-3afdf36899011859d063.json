@@ -1,0 +1,238 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-3afdf36899011859d063",
+ "filename": "entry_change_history-2034.csv",
+ "sha256": "87f361e971688acabba6240abdfbeaa010fea0ceb6f64d9c51676bbef9ebe1b3",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-23fa0fdb8d6353b2",
+   "document_id": "doc-3afdf36899011859d063",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0002034",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-614b9d438d17ec4f",
+   "document_id": "doc-3afdf36899011859d063",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0002034",
+   "value": "GJ-2025-0002034",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0002034",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-620ab13038d685a0",
+   "document_id": "doc-3afdf36899011859d063",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Records",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0002034",
+   "value": "GJ-2025-0002034, p-00023",
+   "date": null,
+   "quote": "Records: GJ-2025-0002034, p-00023",
+   "locator": "header \"Records\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-f38a827db54340e8",
+   "document_id": "doc-3afdf36899011859d063",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Further changes",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0002034",
+   "value": "no",
+   "date": null,
+   "quote": "Further changes: no",
+   "locator": "header \"Further changes\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-558f688d69c8e44b",
+   "document_id": "doc-3afdf36899011859d063",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "date",
+   "label": "Changed at",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0002034",
+   "value": "2025-08-01T09:33",
+   "date": "2025-08-01",
+   "quote": "Changed at: 2025-08-01 09:33",
+   "locator": "table 1 row 1 col \"Changed at\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-cc8b8207ec0487bc",
+   "document_id": "doc-3afdf36899011859d063",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "changed_by",
+   "label": "Changed by",
+   "subject_name": "Peter G. Elmson",
+   "person_id": "p-00160",
+   "resolution": "id",
+   "counterparty": "p-00023",
+   "value": "payroll_bank_ref",
+   "date": "2025-08-01",
+   "quote": "2025-08-01 09:33 | Peter G. Elmson (p-00160) | p-00023 | people | payroll_bank_ref | ACCT-381911530995 | ACCT-837401855177",
+   "locator": "table 1 row 1 col \"Changed by\"",
+   "details": {
+    "Changed at": "2025-08-01T09:33",
+    "Changed by": "Peter G. Elmson (p-00160)",
+    "Record": "p-00023",
+    "Record type": "people",
+    "Field": "payroll_bank_ref",
+    "Old value": "ACCT-381911530995",
+    "New value": "ACCT-837401855177"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-6204bc9e85095bce",
+   "document_id": "doc-3afdf36899011859d063",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Record",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0002034",
+   "value": "p-00023",
+   "date": null,
+   "quote": "Record: p-00023",
+   "locator": "table 1 row 1 col \"Record\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-4ab73ea680ddc230",
+   "document_id": "doc-3afdf36899011859d063",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Record type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0002034",
+   "value": "people",
+   "date": null,
+   "quote": "Record type: people",
+   "locator": "table 1 row 1 col \"Record type\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-701360dc49949639",
+   "document_id": "doc-3afdf36899011859d063",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Field",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0002034",
+   "value": "payroll_bank_ref",
+   "date": null,
+   "quote": "Field: payroll_bank_ref",
+   "locator": "table 1 row 1 col \"Field\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-fcec0b251152eb9f",
+   "document_id": "doc-3afdf36899011859d063",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Old value",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0002034",
+   "value": "ACCT-381911530995",
+   "date": null,
+   "quote": "Old value: ACCT-381911530995",
+   "locator": "table 1 row 1 col \"Old value\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-091b336e8c63945c",
+   "document_id": "doc-3afdf36899011859d063",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "New value",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0002034",
+   "value": "ACCT-837401855177",
+   "date": null,
+   "quote": "New value: ACCT-837401855177",
+   "locator": "table 1 row 1 col \"New value\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

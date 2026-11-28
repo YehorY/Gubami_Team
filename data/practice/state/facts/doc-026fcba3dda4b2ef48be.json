@@ -1,0 +1,136 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-026fcba3dda4b2ef48be",
+ "filename": "payee_setup-ACCT-559360840395.html",
+ "sha256": "5591bdb0dcab9ddf21411d4d8930dfd683ed1ef8e80ebffe1e6fe11777e32d17",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-a1097bcee360275f",
+   "document_id": "doc-026fcba3dda4b2ef48be",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-559360840395",
+   "value": "ACCT-559360840395",
+   "date": null,
+   "quote": "Account: ACCT-559360840395",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-99ecd17f47e1c694",
+   "document_id": "doc-026fcba3dda4b2ef48be",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Fenridge Legal Services Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-559360840395",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Fenridge Legal Services Ltd",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-ec1f990970167db7",
+   "document_id": "doc-026fcba3dda4b2ef48be",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-559360840395",
+   "value": "1312 Cooper Avenue; Wexcombe",
+   "date": null,
+   "quote": "Address as keyed: 1312 Cooper Avenue; Wexcombe",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-141237fba8513765",
+   "document_id": "doc-026fcba3dda4b2ef48be",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-559360840395",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-1d5fe0c024a32e20",
+   "document_id": "doc-026fcba3dda4b2ef48be",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-559360840395",
+   "value": "2025-01-28",
+   "date": "2025-01-28",
+   "quote": "First paid on: 2025-01-28",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-878a6b1659f0cdf0",
+   "document_id": "doc-026fcba3dda4b2ef48be",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-559360840395",
+   "value": "GJ-2025-0002455",
+   "date": null,
+   "quote": "First payment: GJ-2025-0002455",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

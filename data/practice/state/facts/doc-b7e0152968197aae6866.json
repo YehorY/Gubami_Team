@@ -1,0 +1,374 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-b7e0152968197aae6866",
+ "filename": "purchase_order-1105.html",
+ "sha256": "70d9a4cb9aa0419190e3b18fd04c8a728cf310fde4348e06a22671daa17b09d3",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-12f091c7f0325360",
+   "document_id": "doc-b7e0152968197aae6866",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-c197feca1e1e4ff3",
+   "document_id": "doc-b7e0152968197aae6866",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": "PO-60412",
+   "date": null,
+   "quote": "No.: PO-60412",
+   "locator": "table.kv row \"No.\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-f0f2e9a8b959f97a",
+   "document_id": "doc-b7e0152968197aae6866",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "date",
+   "label": "Order date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": "2025-01-13",
+   "date": "2025-01-13",
+   "quote": "Order date: 2025-01-13",
+   "locator": "table.kv row \"Order date\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-93b888cf8f673cd5",
+   "document_id": "doc-b7e0152968197aae6866",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Belley Seals Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Belley Seals Co",
+   "locator": "party \"Supplier\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-074e43c7d6d1dfee",
+   "document_id": "doc-b7e0152968197aae6866",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "address",
+   "label": "Supplier address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": "886 Harbor Road; Wexcombe; REG-52668650",
+   "date": null,
+   "quote": "Supplier address: 886 Harbor Road; Wexcombe; REG-52668650",
+   "locator": "party \"Supplier\" address",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-0f29939451f31c10",
+   "document_id": "doc-b7e0152968197aae6866",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "party",
+   "label": "Ship to",
+   "subject_name": "Spares depot",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": null,
+   "date": null,
+   "quote": "Ship to: Spares depot",
+   "locator": "party \"Ship to\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-f017543279875a91",
+   "document_id": "doc-b7e0152968197aae6866",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "address",
+   "label": "Ship to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": "2933 Granary Avenue; Wexcombe",
+   "date": null,
+   "quote": "Ship to address: 2933 Granary Avenue; Wexcombe",
+   "locator": "party \"Ship to\" address",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-15a9c11f11d7b19e",
+   "document_id": "doc-b7e0152968197aae6866",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": "supplier-00031",
+   "date": null,
+   "quote": "Supplier ID: supplier-00031",
+   "locator": "table.kv row \"Supplier ID\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-773aeef6aa37b958",
+   "document_id": "doc-b7e0152968197aae6866",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "table.kv row \"Category\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-d71a014dea28d001",
+   "document_id": "doc-b7e0152968197aae6866",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "requested_by",
+   "label": "Requested by",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "PO-60412",
+   "value": null,
+   "date": null,
+   "quote": "Requested by: Nora S. Keston (p-00105)",
+   "locator": "table.kv row \"Requested by\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-25a3bc54a0bf3c09",
+   "document_id": "doc-b7e0152968197aae6866",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": "5 days",
+   "date": null,
+   "quote": "Payment terms: 5 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-cd287d91b043a74f",
+   "document_id": "doc-b7e0152968197aae6866",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "field",
+   "label": "Delivery terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": "DAP buyer site",
+   "date": null,
+   "quote": "Delivery terms: DAP buyer site",
+   "locator": "table.kv row \"Delivery terms\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-41d1680f6cf18500",
+   "document_id": "doc-b7e0152968197aae6866",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "amount",
+   "label": "Order total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": "4025.28",
+   "date": null,
+   "quote": "Order total: USD 4,025.28",
+   "locator": "table.totals row \"Order total\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-c52fa5852e504917",
+   "document_id": "doc-b7e0152968197aae6866",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": "S00031-04",
+   "date": null,
+   "quote": "S00031-04 | Bellows seal Heavy duty | 105 each | 30.28 | 3,179.40",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00031-04",
+    "Description": "Bellows seal Heavy duty",
+    "Quantity": "105 each",
+    "Unit price": "30.28",
+    "Amount": "3179.40"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-8a02064afcd53778",
+   "document_id": "doc-b7e0152968197aae6866",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": "S00031-06",
+   "date": null,
+   "quote": "S00031-06 | Metal C-seal Series 4 | 23 each | 21.74 | 500.02",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00031-06",
+    "Description": "Metal C-seal Series 4",
+    "Quantity": "23 each",
+    "Unit price": "21.74",
+    "Amount": "500.02"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-d9306c061e45a1e1",
+   "document_id": "doc-b7e0152968197aae6866",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": "S00031-05",
+   "date": null,
+   "quote": "S00031-05 | Flange gasket Type A | 43 box | 7.42 | 319.06",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00031-05",
+    "Description": "Flange gasket Type A",
+    "Quantity": "43 box",
+    "Unit price": "7.42",
+    "Amount": "319.06"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-2a63f5f42173b9e3",
+   "document_id": "doc-b7e0152968197aae6866",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0001105"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60412",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 26.80 | 26.80",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "26.80",
+    "Amount": "26.80"
+   },
+   "source": "parser"
+  }
+ ]
+}

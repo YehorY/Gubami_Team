@@ -1,0 +1,300 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-afae26733b40cc200887",
+ "filename": "incentive_statement-p-00269.csv",
+ "sha256": "25c82b3b5dae7921df356197598a2a302553f95a825c607f653dd44240ebbcee",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-63379f36c003732f",
+   "document_id": "doc-afae26733b40cc200887",
+   "doc_kind": "incentive_statement",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00269",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-9beb6d886a939b02",
+   "document_id": "doc-afae26733b40cc200887",
+   "doc_kind": "incentive_statement",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "p-00269",
+   "value": "351462",
+   "date": null,
+   "quote": "Employee number: 351462",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-0bf92bd9ba0be122",
+   "document_id": "doc-afae26733b40cc200887",
+   "doc_kind": "incentive_statement",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "employee",
+   "label": "Employee",
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "p-00269",
+   "value": null,
+   "date": null,
+   "quote": "Employee: Dev B. Greenley",
+   "locator": "header \"Employee\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-9cd991087e820faa",
+   "document_id": "doc-afae26733b40cc200887",
+   "doc_kind": "incentive_statement",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "p-00269",
+   "value": "p-00269",
+   "date": null,
+   "quote": "Person ID: p-00269",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-ec9aa49e7c6ab6fb",
+   "document_id": "doc-afae26733b40cc200887",
+   "doc_kind": "incentive_statement",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "field",
+   "label": "Title",
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "p-00269",
+   "value": "Account executive",
+   "date": null,
+   "quote": "Title: Account executive",
+   "locator": "header \"Title\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-6f9ca5b77ec0ed63",
+   "document_id": "doc-afae26733b40cc200887",
+   "doc_kind": "incentive_statement",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "field",
+   "label": "Department",
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "p-00269",
+   "value": "Sales",
+   "date": null,
+   "quote": "Department: Sales",
+   "locator": "header \"Department\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-d4d3b5e624ae5d98",
+   "document_id": "doc-afae26733b40cc200887",
+   "doc_kind": "incentive_statement",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "field",
+   "label": "Period",
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "p-00269",
+   "value": "2025-Q4",
+   "date": null,
+   "quote": "Period: 2025-Q4",
+   "locator": "table 1 row 1 col \"Period\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-687fe2c1dda2fffc",
+   "document_id": "doc-afae26733b40cc200887",
+   "doc_kind": "incentive_statement",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "amount",
+   "label": "Prior year booked",
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "p-00269",
+   "value": "3428737.86",
+   "date": null,
+   "quote": "Prior year booked: 3428737.86",
+   "locator": "table 1 row 1 col \"Prior year booked\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-6138d252d4cfad0b",
+   "document_id": "doc-afae26733b40cc200887",
+   "doc_kind": "incentive_statement",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "amount",
+   "label": "Target",
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "p-00269",
+   "value": "3531600.00",
+   "date": null,
+   "quote": "Target: 3531600.00",
+   "locator": "table 1 row 1 col \"Target\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-be02af9dce3089c4",
+   "document_id": "doc-afae26733b40cc200887",
+   "doc_kind": "incentive_statement",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "amount",
+   "label": "Booked",
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "p-00269",
+   "value": "3088692.47",
+   "date": null,
+   "quote": "Booked: 3088692.47",
+   "locator": "table 1 row 1 col \"Booked\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-5f7d596a83624ca0",
+   "document_id": "doc-afae26733b40cc200887",
+   "doc_kind": "incentive_statement",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "amount",
+   "label": "Payout",
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "p-00269",
+   "value": "0.00",
+   "date": null,
+   "quote": "Payout: 0.00",
+   "locator": "table 1 row 1 col \"Payout\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-7e484de34ffacbf3",
+   "document_id": "doc-afae26733b40cc200887",
+   "doc_kind": "incentive_statement",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "amount",
+   "label": "Credited after the period",
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "p-00269",
+   "value": "0.00",
+   "date": null,
+   "quote": "Credited after the period: 0.00",
+   "locator": "table 1 row 1 col \"Credited after the period\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-64c5647c3e772e4e",
+   "document_id": "doc-afae26733b40cc200887",
+   "doc_kind": "incentive_statement",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "amount",
+   "label": "Clawback due",
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "p-00269",
+   "value": "0.00",
+   "date": null,
+   "quote": "Clawback due: 0.00",
+   "locator": "table 1 row 1 col \"Clawback due\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-15ed5e077ce05382",
+   "document_id": "doc-afae26733b40cc200887",
+   "doc_kind": "incentive_statement",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "p-00269",
+   "value": "2025-Q4",
+   "date": null,
+   "quote": "2025-Q4 | 3428737.86 | 3531600.00 | 3088692.47 | 0.00 | None recorded | 0.00 | 0.00 | None recorded",
+   "locator": "table 1 row 1",
+   "details": {
+    "Period": "2025-Q4",
+    "Prior year booked": "3428737.86",
+    "Target": "3531600.00",
+    "Booked": "3088692.47",
+    "Payout": "0.00",
+    "Paid in": "",
+    "Credited after the period": "0.00",
+    "Clawback due": "0.00",
+    "Clawback period": ""
+   },
+   "source": "parser"
+  }
+ ]
+}

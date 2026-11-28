@@ -1,0 +1,94 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-ad8371dc49369a2264dd",
+ "filename": "account_holder-ACCT-559360840395.html",
+ "sha256": "5c231ec3e03e46231d5c0a40bd710254844007df9311fa0181907c1bfcc331be",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-82cf2e07e6c8af42",
+   "document_id": "doc-ad8371dc49369a2264dd",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-559360840395",
+   "value": "ACCT-559360840395",
+   "date": null,
+   "quote": "Account: ACCT-559360840395",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-40844422288ec737",
+   "document_id": "doc-ad8371dc49369a2264dd",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Fenridge Legal Services Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-559360840395",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Fenridge Legal Services Ltd",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-92cbadcc151a4231",
+   "document_id": "doc-ad8371dc49369a2264dd",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-559360840395",
+   "value": "1312 Cooper Avenue; Wexcombe",
+   "date": null,
+   "quote": "Holder address: 1312 Cooper Avenue; Wexcombe",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-4f1e2cd886646ecd",
+   "document_id": "doc-ad8371dc49369a2264dd",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-559360840395",
+   "value": "Port Sorrel Trust",
+   "date": null,
+   "quote": "Bank: Port Sorrel Trust",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

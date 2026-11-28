@@ -1,0 +1,140 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-b352dadb2117f996a29d",
+ "filename": "entry_correspondence-2034.html",
+ "sha256": "140efd7257ffa4d8e6ba75f99b0832c91392dc067c774e5bb21c961e407ea13d",
+ "llm_pending": false,
+ "llm_used": true,
+ "facts": [
+  {
+   "fact_id": "fact-cd3e404343ca45ed",
+   "document_id": "doc-b352dadb2117f996a29d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0002034",
+   "value": "GJ-2025-0002034, p-00023",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0002034, p-00023",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-81f146ad174a30e8",
+   "document_id": "doc-b352dadb2117f996a29d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0002034",
+   "value": "1",
+   "date": null,
+   "quote": "Messages found: 1",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-736cc1fc6ba788fe",
+   "document_id": "doc-b352dadb2117f996a29d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0002034",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-cdc9372c88b962d5",
+   "document_id": "doc-b352dadb2117f996a29d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "Peter G. Elmson (p-00160)",
+   "value": "Bank details",
+   "date": "2025-07-31",
+   "quote": "My bank details have changed. The signed form is attached.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Bank details",
+    "At": "2025-07-31T13:47",
+    "From": "Alex N. Blackton (p-00023)",
+    "To": "Peter G. Elmson (p-00160)"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-6c966e4bcce50ffc",
+   "document_id": "doc-b352dadb2117f996a29d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Peter G. Elmson",
+   "person_id": "p-00160",
+   "resolution": "id",
+   "counterparty": "Alex N. Blackton (p-00023)",
+   "value": "Bank details",
+   "date": "2025-07-31",
+   "quote": "My bank details have changed. The signed form is attached.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Bank details",
+    "At": "2025-07-31T13:47",
+    "From": "Alex N. Blackton (p-00023)",
+    "To": "Peter G. Elmson (p-00160)"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-35af636a26bc176f",
+   "document_id": "doc-b352dadb2117f996a29d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "Peter G. Elmson (p-00160)",
+   "value": "States that their bank details have changed and a signed form is attached.",
+   "date": "2025-07-31",
+   "quote": "My bank details have changed. The signed form is attached.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm"
+  }
+ ]
+}

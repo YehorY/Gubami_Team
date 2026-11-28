@@ -1,0 +1,140 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-4a116a36193e68b97747",
+ "filename": "entry_correspondence-19843.html",
+ "sha256": "4bb43b8adc666f5c763f8bee1db91d6a26ffd44354d610201e2448df15620210",
+ "llm_pending": false,
+ "llm_used": true,
+ "facts": [
+  {
+   "fact_id": "fact-fec7a56ddcb835cf",
+   "document_id": "doc-4a116a36193e68b97747",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0019843"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0019843",
+   "value": "GJ-2025-0019843, supplier-00243",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0019843, supplier-00243",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-1fc2b53532c04d08",
+   "document_id": "doc-4a116a36193e68b97747",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0019843"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0019843",
+   "value": "1",
+   "date": null,
+   "quote": "Messages found: 1",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-7a6bda5bd7f3a79d",
+   "document_id": "doc-4a116a36193e68b97747",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0019843"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0019843",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-d0148e1fd4cb8b68",
+   "document_id": "doc-4a116a36193e68b97747",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0019843"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Nora L. Oakford (p-00245)",
+   "value": "Receipt confirmation PO-60489",
+   "date": "2025-01-22",
+   "quote": "Please confirm the goods or services for PO-60489 were received so the invoice can be released.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Receipt confirmation PO-60489",
+    "At": "2025-01-22T08:25",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Nora L. Oakford (p-00245)"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-de90f580a6269a6a",
+   "document_id": "doc-4a116a36193e68b97747",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0019843"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Nora L. Oakford",
+   "person_id": "p-00245",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Receipt confirmation PO-60489",
+   "date": "2025-01-22",
+   "quote": "Please confirm the goods or services for PO-60489 were received so the invoice can be released.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Receipt confirmation PO-60489",
+    "At": "2025-01-22T08:25",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Nora L. Oakford (p-00245)"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-1672138c43ef1a66",
+   "document_id": "doc-4a116a36193e68b97747",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0019843"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Nora L. Oakford (p-00245)",
+   "value": "Requests confirmation that goods or services for PO-60489 were received.",
+   "date": "2025-01-22",
+   "quote": "Please confirm the goods or services for PO-60489 were received so the invoice can be released.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm"
+  }
+ ]
+}

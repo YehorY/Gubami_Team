@@ -1,0 +1,311 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-351edca0ae35a21161d0",
+ "filename": "claim_form-12954.html",
+ "sha256": "cb55a9e3cc24602d2b4fc7bc229af48068a26adc1e983318fd8958c544aea5b1",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-38837b21bbfbd206",
+   "document_id": "doc-351edca0ae35a21161d0",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "EC-5746",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-2d5b26a54017ca2c",
+   "document_id": "doc-351edca0ae35a21161d0",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "field",
+   "label": "Claim",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-5746",
+   "value": "EC-5746",
+   "date": null,
+   "quote": "Claim: EC-5746",
+   "locator": "table.kv row \"Claim\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-bab8565584ed98c5",
+   "document_id": "doc-351edca0ae35a21161d0",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "date",
+   "label": "Submitted on",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-5746",
+   "value": "2025-04-24",
+   "date": "2025-04-24",
+   "quote": "Submitted on: 2025-04-24",
+   "locator": "table.kv row \"Submitted on\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-ed01fffc61536138",
+   "document_id": "doc-351edca0ae35a21161d0",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "claimed_by",
+   "label": "Claimant",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-5746",
+   "value": null,
+   "date": null,
+   "quote": "Claimant: Emil K. Merwood",
+   "locator": "table.kv row \"Claimant\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-718e3d7a627b3584",
+   "document_id": "doc-351edca0ae35a21161d0",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-5746",
+   "value": "414196",
+   "date": null,
+   "quote": "Employee number: 414196",
+   "locator": "table.kv row \"Employee number\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-a46fe0ccda8fbf1c",
+   "document_id": "doc-351edca0ae35a21161d0",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-5746",
+   "value": "p-00339",
+   "date": null,
+   "quote": "Person ID: p-00339",
+   "locator": "table.kv row \"Person ID\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-8791a741129f2cd8",
+   "document_id": "doc-351edca0ae35a21161d0",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "field",
+   "label": "Department",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-5746",
+   "value": "Field service",
+   "date": null,
+   "quote": "Department: Field service",
+   "locator": "table.kv row \"Department\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-22e77945798be9b0",
+   "document_id": "doc-351edca0ae35a21161d0",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-5746",
+   "value": null,
+   "date": null,
+   "quote": "Approved by: Peter L. Pemmore (p-00005)",
+   "locator": "table.kv row \"Approved by\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-da97f45fe8a98704",
+   "document_id": "doc-351edca0ae35a21161d0",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "date",
+   "label": "Reimbursed on",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-5746",
+   "value": "2025-04-29",
+   "date": "2025-04-29",
+   "quote": "Reimbursed on: 2025-04-29",
+   "locator": "table.kv row \"Reimbursed on\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-de1997a878636f90",
+   "document_id": "doc-351edca0ae35a21161d0",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "payee_account",
+   "label": "Reimbursed to account",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-5746",
+   "value": "ACCT-253172207343",
+   "date": null,
+   "quote": "Reimbursed to account: ACCT-253172207343",
+   "locator": "table.kv row \"Reimbursed to account\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-865c390aa1fa3696",
+   "document_id": "doc-351edca0ae35a21161d0",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "amount",
+   "label": "Total claimed",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-5746",
+   "value": "239.94",
+   "date": null,
+   "quote": "Total claimed: USD 239.94",
+   "locator": "table.totals row \"Total claimed\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-186a25352f50c362",
+   "document_id": "doc-351edca0ae35a21161d0",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-5746",
+   "value": "1",
+   "date": "2025-04-14",
+   "quote": "1 | Office and supplies | Paper and Ink | 2025-04-14 | 47.75 | -",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Line": "1",
+    "Category": "Office and supplies",
+    "Merchant": "Paper and Ink",
+    "Expense date": "2025-04-14",
+    "Claimed": "47.75",
+    "Note": ""
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-02f58e8db9096824",
+   "document_id": "doc-351edca0ae35a21161d0",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-5746",
+   "value": "2",
+   "date": "2025-04-05",
+   "quote": "2 | Travel | Drivewell Car Rental | 2025-04-05 | 96.58 | -",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Line": "2",
+    "Category": "Travel",
+    "Merchant": "Drivewell Car Rental",
+    "Expense date": "2025-04-05",
+    "Claimed": "96.58",
+    "Note": ""
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-c41743baceaa6f0b",
+   "document_id": "doc-351edca0ae35a21161d0",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-5746",
+   "value": "3",
+   "date": "2025-04-24",
+   "quote": "3 | Travel | Skyline Air | 2025-04-24 | 95.61 | -",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Line": "3",
+    "Category": "Travel",
+    "Merchant": "Skyline Air",
+    "Expense date": "2025-04-24",
+    "Claimed": "95.61",
+    "Note": ""
+   },
+   "source": "parser"
+  }
+ ]
+}

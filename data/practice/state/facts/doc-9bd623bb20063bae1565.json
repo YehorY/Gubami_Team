@@ -1,0 +1,194 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-9bd623bb20063bae1565",
+ "filename": "timesheet-p-00317.csv",
+ "sha256": "403fa7d9a398a729bd01ca454d83aeb403f274a7a0b3ca5aba644a7b58b10de2",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-10a2f4574edeaf92",
+   "document_id": "doc-9bd623bb20063bae1565",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00317",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-d9bc39650d365fb3",
+   "document_id": "doc-9bd623bb20063bae1565",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": "481815",
+   "date": null,
+   "quote": "Employee number: 481815",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-9b980b970707ea42",
+   "document_id": "doc-9bd623bb20063bae1565",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": null,
+   "date": null,
+   "quote": "Name: Elena D. Halwood",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-8b5ac3e7a18c1356",
+   "document_id": "doc-9bd623bb20063bae1565",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": "p-00317",
+   "date": null,
+   "quote": "Person ID: p-00317",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-fa90357a9644c1cd",
+   "document_id": "doc-9bd623bb20063bae1565",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": "2025-01",
+   "date": null,
+   "quote": "2025-01 | 160 | 2 | 0 | GJ-2025-0002170",
+   "locator": "table 1 row 1",
+   "details": {
+    "Period": "2025-01",
+    "Regular hours": "160",
+    "Overtime hours": "2",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0002170"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-83d66da590abd645",
+   "document_id": "doc-9bd623bb20063bae1565",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": "2025-02",
+   "date": null,
+   "quote": "2025-02 | 160 | 2 | 1 | GJ-2025-0005420",
+   "locator": "table 1 row 2",
+   "details": {
+    "Period": "2025-02",
+    "Regular hours": "160",
+    "Overtime hours": "2",
+    "Days absent": "1",
+    "Payslip journal": "GJ-2025-0005420"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-29c5dcf858a36393",
+   "document_id": "doc-9bd623bb20063bae1565",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": "2025-03",
+   "date": null,
+   "quote": "2025-03 | 160 | 0 | 3 | GJ-2025-0008598",
+   "locator": "table 1 row 3",
+   "details": {
+    "Period": "2025-03",
+    "Regular hours": "160",
+    "Overtime hours": "0",
+    "Days absent": "3",
+    "Payslip journal": "GJ-2025-0008598"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-f49cc9823eb2ca46",
+   "document_id": "doc-9bd623bb20063bae1565",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "p-00317",
+   "value": "2025-04",
+   "date": null,
+   "quote": "2025-04 | 160 | 5 | 0 | GJ-2025-0012322",
+   "locator": "table 1 row 4",
+   "details": {
+    "Period": "2025-04",
+    "Regular hours": "160",
+    "Overtime hours": "5",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0012322"
+   },
+   "source": "parser"
+  }
+ ]
+}

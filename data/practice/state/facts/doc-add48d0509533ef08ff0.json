@@ -1,0 +1,140 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-add48d0509533ef08ff0",
+ "filename": "entry_correspondence-12322.html",
+ "sha256": "2934454f58e6096e957ae7c03b22c0486c435701b06e6613ba9c05cd40e73cf7",
+ "llm_pending": false,
+ "llm_used": true,
+ "facts": [
+  {
+   "fact_id": "fact-a6b9cc67fabe8350",
+   "document_id": "doc-add48d0509533ef08ff0",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0012322",
+   "value": "GJ-2025-0012322, p-00317",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0012322, p-00317",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-b26d660a39d424e8",
+   "document_id": "doc-add48d0509533ef08ff0",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0012322",
+   "value": "1",
+   "date": null,
+   "quote": "Messages found: 1",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-5ddd3413ca40a92d",
+   "document_id": "doc-add48d0509533ef08ff0",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0012322",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-b889418176324b52",
+   "document_id": "doc-add48d0509533ef08ff0",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Rafael B. Radson",
+   "person_id": "p-00029",
+   "resolution": "id",
+   "counterparty": "Andre P. Hartwood (p-00108)",
+   "value": "Leaver 481815",
+   "date": "2025-03-27",
+   "quote": "Employee 481815 leaves on 2025-03-30. Please process final pay.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Leaver 481815",
+    "At": "2025-03-27T17:28",
+    "From": "Rafael B. Radson (p-00029)",
+    "To": "Andre P. Hartwood (p-00108)"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-b190dee1f81334ca",
+   "document_id": "doc-add48d0509533ef08ff0",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Andre P. Hartwood",
+   "person_id": "p-00108",
+   "resolution": "id",
+   "counterparty": "Rafael B. Radson (p-00029)",
+   "value": "Leaver 481815",
+   "date": "2025-03-27",
+   "quote": "Employee 481815 leaves on 2025-03-30. Please process final pay.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Leaver 481815",
+    "At": "2025-03-27T17:28",
+    "From": "Rafael B. Radson (p-00029)",
+    "To": "Andre P. Hartwood (p-00108)"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-34f637a30e2a3c74",
+   "document_id": "doc-add48d0509533ef08ff0",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Rafael B. Radson",
+   "person_id": "p-00029",
+   "resolution": "id",
+   "counterparty": "Employee 481815",
+   "value": "Requests to process final pay for Employee 481815.",
+   "date": "2025-03-27",
+   "quote": "Employee 481815 leaves on 2025-03-30. Please process final pay.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm"
+  }
+ ]
+}

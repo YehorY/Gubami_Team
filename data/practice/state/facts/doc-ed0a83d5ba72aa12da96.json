@@ -1,0 +1,270 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-ed0a83d5ba72aa12da96",
+ "filename": "payroll_register-2025-01.csv",
+ "sha256": "3250596471a6c16b752684fd5d0f54189bf4e0cd9442c55135add695f9cd23b0",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-984b0692ca887cb1",
+   "document_id": "doc-ed0a83d5ba72aa12da96",
+   "doc_kind": "payroll_register",
+   "entry_ids": [
+    "GJ-2025-0002033"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-83d1d0f366c96b0c",
+   "document_id": "doc-ed0a83d5ba72aa12da96",
+   "doc_kind": "payroll_register",
+   "entry_ids": [
+    "GJ-2025-0002033"
+   ],
+   "kind": "field",
+   "label": "Number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01",
+   "value": "Payroll register",
+   "date": null,
+   "quote": "Number: Payroll register",
+   "locator": "header \"Number\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-5d533a4f224595cc",
+   "document_id": "doc-ed0a83d5ba72aa12da96",
+   "doc_kind": "payroll_register",
+   "entry_ids": [
+    "GJ-2025-0002033"
+   ],
+   "kind": "field",
+   "label": "Filter",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01",
+   "value": "2025-01",
+   "date": null,
+   "quote": "Filter: 2025-01",
+   "locator": "header \"Filter\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-330173d969cb1100",
+   "document_id": "doc-ed0a83d5ba72aa12da96",
+   "doc_kind": "payroll_register",
+   "entry_ids": [
+    "GJ-2025-0002033"
+   ],
+   "kind": "field",
+   "label": "Period",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01",
+   "value": "2025-01",
+   "date": null,
+   "quote": "Period: 2025-01",
+   "locator": "table 1 row 1 col \"Period\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-7e94620e1a251464",
+   "document_id": "doc-ed0a83d5ba72aa12da96",
+   "doc_kind": "payroll_register",
+   "entry_ids": [
+    "GJ-2025-0002033"
+   ],
+   "kind": "field",
+   "label": "Headcount",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01",
+   "value": "328",
+   "date": null,
+   "quote": "Headcount: 328",
+   "locator": "table 1 row 1 col \"Headcount\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-2fac4e5409288ac5",
+   "document_id": "doc-ed0a83d5ba72aa12da96",
+   "doc_kind": "payroll_register",
+   "entry_ids": [
+    "GJ-2025-0002033"
+   ],
+   "kind": "amount",
+   "label": "Gross pay",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01",
+   "value": "1686507.11",
+   "date": null,
+   "quote": "Gross pay: 1686507.11",
+   "locator": "table 1 row 1 col \"Gross pay\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-4c1e58092160208e",
+   "document_id": "doc-ed0a83d5ba72aa12da96",
+   "doc_kind": "payroll_register",
+   "entry_ids": [
+    "GJ-2025-0002033"
+   ],
+   "kind": "amount",
+   "label": "Withheld",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01",
+   "value": "371030.00",
+   "date": null,
+   "quote": "Withheld: 371030.00",
+   "locator": "table 1 row 1 col \"Withheld\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-cbb70910749c6fe8",
+   "document_id": "doc-ed0a83d5ba72aa12da96",
+   "doc_kind": "payroll_register",
+   "entry_ids": [
+    "GJ-2025-0002033"
+   ],
+   "kind": "amount",
+   "label": "Employer tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01",
+   "value": "129016.13",
+   "date": null,
+   "quote": "Employer tax: 129016.13",
+   "locator": "table 1 row 1 col \"Employer tax\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-36ac89d80966d8bd",
+   "document_id": "doc-ed0a83d5ba72aa12da96",
+   "doc_kind": "payroll_register",
+   "entry_ids": [
+    "GJ-2025-0002033"
+   ],
+   "kind": "amount",
+   "label": "Net pay",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01",
+   "value": "1315477.11",
+   "date": null,
+   "quote": "Net pay: 1315477.11",
+   "locator": "table 1 row 1 col \"Net pay\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-311258e6e5a179b4",
+   "document_id": "doc-ed0a83d5ba72aa12da96",
+   "doc_kind": "payroll_register",
+   "entry_ids": [
+    "GJ-2025-0002033"
+   ],
+   "kind": "prepared_by",
+   "label": "Prepared by",
+   "subject_name": "Helen B. Oakfield",
+   "person_id": "p-00088",
+   "resolution": "id",
+   "counterparty": "GJ-2025-0002033",
+   "value": null,
+   "date": null,
+   "quote": "2025-01 | 328 | 1686507.11 | 371030.00 | 129016.13 | 1315477.11 | Helen B. Oakfield (p-00088) | Andre P. Hartwood (p-00108) | GJ-2025-0002033",
+   "locator": "table 1 row 1 col \"Prepared by\"",
+   "details": {
+    "Period": "2025-01",
+    "Headcount": "328",
+    "Gross pay": "1686507.11",
+    "Withheld": "371030.00",
+    "Employer tax": "129016.13",
+    "Net pay": "1315477.11",
+    "Prepared by": "Helen B. Oakfield (p-00088)",
+    "Approved by": "Andre P. Hartwood (p-00108)",
+    "Funding journal": "GJ-2025-0002033"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-bf32f4b3a3e94258",
+   "document_id": "doc-ed0a83d5ba72aa12da96",
+   "doc_kind": "payroll_register",
+   "entry_ids": [
+    "GJ-2025-0002033"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Andre P. Hartwood",
+   "person_id": "p-00108",
+   "resolution": "id",
+   "counterparty": "GJ-2025-0002033",
+   "value": null,
+   "date": null,
+   "quote": "2025-01 | 328 | 1686507.11 | 371030.00 | 129016.13 | 1315477.11 | Helen B. Oakfield (p-00088) | Andre P. Hartwood (p-00108) | GJ-2025-0002033",
+   "locator": "table 1 row 1 col \"Approved by\"",
+   "details": {
+    "Period": "2025-01",
+    "Headcount": "328",
+    "Gross pay": "1686507.11",
+    "Withheld": "371030.00",
+    "Employer tax": "129016.13",
+    "Net pay": "1315477.11",
+    "Prepared by": "Helen B. Oakfield (p-00088)",
+    "Approved by": "Andre P. Hartwood (p-00108)",
+    "Funding journal": "GJ-2025-0002033"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-92605aa26f9a2f90",
+   "document_id": "doc-ed0a83d5ba72aa12da96",
+   "doc_kind": "payroll_register",
+   "entry_ids": [
+    "GJ-2025-0002033"
+   ],
+   "kind": "field",
+   "label": "Funding journal",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01",
+   "value": "GJ-2025-0002033",
+   "date": null,
+   "quote": "Funding journal: GJ-2025-0002033",
+   "locator": "table 1 row 1 col \"Funding journal\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

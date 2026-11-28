@@ -1,0 +1,98 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-4516de22594a04c8609b",
+ "filename": "vendor_change_history-supplier-00031.csv",
+ "sha256": "cc70778cca9e83e602b3f88e74cfd71fbe6fd537416949c2b3b22661515e8634",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-82cc1a544d9f8c60",
+   "document_id": "doc-4516de22594a04c8609b",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328",
+    "GJ-2025-0001105"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00031",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-889a3293b7073fec",
+   "document_id": "doc-4516de22594a04c8609b",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328",
+    "GJ-2025-0001105"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00031",
+   "value": "supplier-00031",
+   "date": null,
+   "quote": "Supplier ID: supplier-00031",
+   "locator": "header \"Supplier ID\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-db7fd032bb30bfa3",
+   "document_id": "doc-4516de22594a04c8609b",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328",
+    "GJ-2025-0001105"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Belley Seals Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00031",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Belley Seals Co",
+   "locator": "header \"Supplier\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-785fd19bb024a405",
+   "document_id": "doc-4516de22594a04c8609b",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000944",
+    "GJ-2025-0000328",
+    "GJ-2025-0001105"
+   ],
+   "kind": "date",
+   "label": "Onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00031",
+   "value": "2017-12-28",
+   "date": "2017-12-28",
+   "quote": "Onboarded on: 2017-12-28",
+   "locator": "header \"Onboarded on\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

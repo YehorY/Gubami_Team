@@ -1,0 +1,150 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-7787e2d7c3ec409866f0",
+ "filename": "payee_setup-ACCT-707238105919.html",
+ "sha256": "eac449ed5fd5da8ef712728c2f12a55ae5210eb7c219a56738505071469278d2",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-76c1ee47ebbc3b11",
+   "document_id": "doc-7787e2d7c3ec409866f0",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000024"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-707238105919",
+   "value": "ACCT-707238105919",
+   "date": null,
+   "quote": "Account: ACCT-707238105919",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-e203e1ee62288fa8",
+   "document_id": "doc-7787e2d7c3ec409866f0",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000024"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Havford Security Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-707238105919",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Havford Security Inc",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-e6831e0252648bc4",
+   "document_id": "doc-7787e2d7c3ec409866f0",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000024"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-707238105919",
+   "value": "4169 Station Street; Dunmore",
+   "date": null,
+   "quote": "Address as keyed: 4169 Station Street; Dunmore",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-3d983d343bf466f0",
+   "document_id": "doc-7787e2d7c3ec409866f0",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000024"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-707238105919",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-89347284212f05a8",
+   "document_id": "doc-7787e2d7c3ec409866f0",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000024"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-707238105919",
+   "value": "2025-01-02",
+   "date": "2025-01-02",
+   "quote": "First paid on: 2025-01-02",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-634ae344c710076e",
+   "document_id": "doc-7787e2d7c3ec409866f0",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000024"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-707238105919",
+   "value": "GJ-2025-0000024",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000024",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-63906676f966d59c",
+   "document_id": "doc-7787e2d7c3ec409866f0",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000024"
+   ],
+   "kind": "entered_by",
+   "label": "Account entered on that payment by",
+   "subject_name": "Cyrus C. Halworth",
+   "person_id": "p-00326",
+   "resolution": "id",
+   "counterparty": "ACCT-707238105919",
+   "value": null,
+   "date": null,
+   "quote": "Account entered on that payment by: Cyrus C. Halworth (p-00326)",
+   "locator": "cell \"Account entered on that payment by\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

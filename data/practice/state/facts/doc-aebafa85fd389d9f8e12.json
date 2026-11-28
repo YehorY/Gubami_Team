@@ -1,0 +1,201 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-aebafa85fd389d9f8e12",
+ "filename": "payment_confirmation-3247.html",
+ "sha256": "c908db125342ffe052800b0e6d1c0674f25236b26726dc3287ea7a48ccb2effd",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-d2fc038042f6a5c2",
+   "document_id": "doc-aebafa85fd389d9f8e12",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Dunmore Credit Bank",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0326-00045",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Dunmore Credit Bank",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-c54e9485db51b2a9",
+   "document_id": "doc-aebafa85fd389d9f8e12",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "amount",
+   "label": "Amount debited",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0326-00045",
+   "value": "3229.20",
+   "date": null,
+   "quote": "Amount debited: USD 3,229.20",
+   "locator": "big \"Amount debited\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-ce5aa707d7f9f108",
+   "document_id": "doc-aebafa85fd389d9f8e12",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "field",
+   "label": "Reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0326-00045",
+   "value": "PAYREF-0326-00045",
+   "date": null,
+   "quote": "Reference: PAYREF-0326-00045",
+   "locator": "table.kv row \"Reference\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-7f29e4fb88b42631",
+   "document_id": "doc-aebafa85fd389d9f8e12",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "date",
+   "label": "Value date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0326-00045",
+   "value": "2025-02-04",
+   "date": "2025-02-04",
+   "quote": "Value date: February 4, 2025",
+   "locator": "table.kv row \"Value date\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-83f1868f85e7fdf2",
+   "document_id": "doc-aebafa85fd389d9f8e12",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0326-00045",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Anron Manufacturing, Inc.; 7751 Birch Road; Wexcombe",
+   "locator": "table.kv row \"Account holder\"",
+   "details": {
+    "Lines": "Anron Manufacturing, Inc.; 7751 Birch Road; Wexcombe"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-51966129165fbe2d",
+   "document_id": "doc-aebafa85fd389d9f8e12",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "bank_account",
+   "label": "Debited account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0326-00045",
+   "value": "ACCT-124220711502",
+   "date": null,
+   "quote": "Debited account: ACCT-124220711502",
+   "locator": "table.kv row \"Debited account\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-f518379fb81af1b7",
+   "document_id": "doc-aebafa85fd389d9f8e12",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "beneficiary",
+   "label": "Beneficiary name",
+   "subject_name": "Fenridge Legal Services Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0326-00045",
+   "value": null,
+   "date": null,
+   "quote": "Beneficiary name: Fenridge Legal Services Ltd",
+   "locator": "table.kv row \"Beneficiary name\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-1cc55ef19c6f54e9",
+   "document_id": "doc-aebafa85fd389d9f8e12",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "payee_account",
+   "label": "Beneficiary account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0326-00045",
+   "value": "ACCT-559360840395",
+   "date": null,
+   "quote": "Beneficiary account: ACCT-559360840395",
+   "locator": "table.kv row \"Beneficiary account\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-df8cf153d84f73be",
+   "document_id": "doc-aebafa85fd389d9f8e12",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000006",
+    "GJ-2025-0003247"
+   ],
+   "kind": "field",
+   "label": "Beneficiary bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0326-00045",
+   "value": "Port Sorrel Trust",
+   "date": null,
+   "quote": "Beneficiary bank: Port Sorrel Trust",
+   "locator": "table.kv row \"Beneficiary bank\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

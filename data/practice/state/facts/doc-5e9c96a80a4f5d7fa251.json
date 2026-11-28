@@ -1,0 +1,282 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-5e9c96a80a4f5d7fa251",
+ "filename": "journal_voucher-3464.csv",
+ "sha256": "2f0422c5b4b54d386f3f1c1405a334e892cb507ed4054ec1156a53c2d61ca12e",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-e5472d024cb5dcd8",
+   "document_id": "doc-5e9c96a80a4f5d7fa251",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000332",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-09e0cc5a4b2931ec",
+   "document_id": "doc-5e9c96a80a4f5d7fa251",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "field",
+   "label": "Voucher",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000332",
+   "value": "JV-000332",
+   "date": null,
+   "quote": "Voucher: JV-000332",
+   "locator": "header \"Voucher\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-bd02b14fada8bb84",
+   "document_id": "doc-5e9c96a80a4f5d7fa251",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "date",
+   "label": "Posting date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000332",
+   "value": "2025-02-05",
+   "date": "2025-02-05",
+   "quote": "Posting date: 2025-02-05",
+   "locator": "header \"Posting date\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-42be97d40b385c32",
+   "document_id": "doc-5e9c96a80a4f5d7fa251",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000332",
+   "value": "GJ-2025-0003464",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0003464",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-b261115fa78b5d41",
+   "document_id": "doc-5e9c96a80a4f5d7fa251",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "field",
+   "label": "Journal type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000332",
+   "value": "interest_payment",
+   "date": null,
+   "quote": "Journal type: interest_payment",
+   "locator": "header \"Journal type\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-6e84bdb01d037524",
+   "document_id": "doc-5e9c96a80a4f5d7fa251",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "field",
+   "label": "Purpose",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000332",
+   "value": "Interest TL-01 2025-01 Fenford Bank Corp",
+   "date": null,
+   "quote": "Purpose: Interest TL-01 2025-01 Fenford Bank Corp",
+   "locator": "header \"Purpose\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-82ab4067308338d0",
+   "document_id": "doc-5e9c96a80a4f5d7fa251",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "field",
+   "label": "Reason",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000332",
+   "value": "Interest paid to lender",
+   "date": null,
+   "quote": "Reason: Interest paid to lender",
+   "locator": "header \"Reason\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-95bd40bc09024e76",
+   "document_id": "doc-5e9c96a80a4f5d7fa251",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "prepared_by",
+   "label": "Prepared by",
+   "subject_name": "Cyrus C. Halworth",
+   "person_id": "p-00326",
+   "resolution": "id",
+   "counterparty": "JV-000332",
+   "value": null,
+   "date": null,
+   "quote": "Prepared by: Cyrus C. Halworth (p-00326)",
+   "locator": "header \"Prepared by\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-ee9134fbaf1c80c2",
+   "document_id": "doc-5e9c96a80a4f5d7fa251",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "JV-000332",
+   "value": null,
+   "date": null,
+   "quote": "Approved by: Kofi D. Mercombe (p-00197)",
+   "locator": "header \"Approved by\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-c3183c46a6f0683d",
+   "document_id": "doc-5e9c96a80a4f5d7fa251",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "field",
+   "label": "Approval route",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000332",
+   "value": "workflow",
+   "date": null,
+   "quote": "Approval route: workflow",
+   "locator": "header \"Approval route\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-ff9966b76dffacd7",
+   "document_id": "doc-5e9c96a80a4f5d7fa251",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000332",
+   "value": "ACCRUED INTEREST 001 Accrued interest payable",
+   "date": null,
+   "quote": "ACCRUED INTEREST 001 Accrued interest payable | 18000.00 | ",
+   "locator": "table 1 row 1",
+   "details": {
+    "Account": "ACCRUED INTEREST 001 Accrued interest payable",
+    "Debit": "18000.00",
+    "Credit": ""
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-38347049b45f8f02",
+   "document_id": "doc-5e9c96a80a4f5d7fa251",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000332",
+   "value": "CASH 001 Cash",
+   "date": null,
+   "quote": "CASH 001 Cash |  | 18000.00",
+   "locator": "table 1 row 2",
+   "details": {
+    "Account": "CASH 001 Cash",
+    "Debit": "",
+    "Credit": "18000.00"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-1f360ccd6dfa5f60",
+   "document_id": "doc-5e9c96a80a4f5d7fa251",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000332",
+   "value": "Total",
+   "date": null,
+   "quote": "Total | 18000.00 | 18000.00",
+   "locator": "table 1 row 3",
+   "details": {
+    "Account": "Total",
+    "Debit": "18000.00",
+    "Credit": "18000.00"
+   },
+   "source": "parser"
+  }
+ ]
+}

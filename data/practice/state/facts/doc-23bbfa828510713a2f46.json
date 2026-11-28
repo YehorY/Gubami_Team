@@ -1,0 +1,210 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-23bbfa828510713a2f46",
+ "filename": "loan_notice-7745.html",
+ "sha256": "8946b1ee91bf44b45d2e40932454686eb2c9eaae86604974daceb0e60fd62a1a",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-95b266e246a162c5",
+   "document_id": "doc-23bbfa828510713a2f46",
+   "doc_kind": "loan_notice",
+   "entry_ids": [
+    "GJ-2025-0007745"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Fenford Bank Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0007745",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Fenford Bank Corp",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-79c3daede8ebcef8",
+   "document_id": "doc-23bbfa828510713a2f46",
+   "doc_kind": "loan_notice",
+   "entry_ids": [
+    "GJ-2025-0007745"
+   ],
+   "kind": "party",
+   "label": "To",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0007745",
+   "value": null,
+   "date": null,
+   "quote": "To: Anron Manufacturing, Inc.",
+   "locator": "party \"To\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-d2baa00c7d9dac8a",
+   "document_id": "doc-23bbfa828510713a2f46",
+   "doc_kind": "loan_notice",
+   "entry_ids": [
+    "GJ-2025-0007745"
+   ],
+   "kind": "address",
+   "label": "To address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0007745",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "To address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"To\" address",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-d645d5689197f758",
+   "document_id": "doc-23bbfa828510713a2f46",
+   "doc_kind": "loan_notice",
+   "entry_ids": [
+    "GJ-2025-0007745"
+   ],
+   "kind": "date",
+   "label": "Value date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0007745",
+   "value": "2025-03-18",
+   "date": "2025-03-18",
+   "quote": "Value date: 03/18/2025",
+   "locator": "cell \"Value date\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-1694d2919c45d91c",
+   "document_id": "doc-23bbfa828510713a2f46",
+   "doc_kind": "loan_notice",
+   "entry_ids": [
+    "GJ-2025-0007745"
+   ],
+   "kind": "field",
+   "label": "Reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0007745",
+   "value": "GJ-2025-0007745",
+   "date": null,
+   "quote": "Reference: GJ-2025-0007745",
+   "locator": "cell \"Reference\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-de7fb82e86e61b30",
+   "document_id": "doc-23bbfa828510713a2f46",
+   "doc_kind": "loan_notice",
+   "entry_ids": [
+    "GJ-2025-0007745"
+   ],
+   "kind": "field",
+   "label": "Facility",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0007745",
+   "value": "RCF-01",
+   "date": null,
+   "quote": "Facility: RCF-01",
+   "locator": "cell \"Facility\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-ff4a65edc388cb67",
+   "document_id": "doc-23bbfa828510713a2f46",
+   "doc_kind": "loan_notice",
+   "entry_ids": [
+    "GJ-2025-0007745"
+   ],
+   "kind": "field",
+   "label": "Facility type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0007745",
+   "value": "revolving credit facility",
+   "date": null,
+   "quote": "Facility type: revolving credit facility",
+   "locator": "cell \"Facility type\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-072c7c40098f6391",
+   "document_id": "doc-23bbfa828510713a2f46",
+   "doc_kind": "loan_notice",
+   "entry_ids": [
+    "GJ-2025-0007745"
+   ],
+   "kind": "field",
+   "label": "Transaction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0007745",
+   "value": "drawdown",
+   "date": null,
+   "quote": "Transaction: drawdown",
+   "locator": "cell \"Transaction\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-87feeb1cd85cce77",
+   "document_id": "doc-23bbfa828510713a2f46",
+   "doc_kind": "loan_notice",
+   "entry_ids": [
+    "GJ-2025-0007745"
+   ],
+   "kind": "field",
+   "label": "Period",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0007745",
+   "value": "2025-03",
+   "date": null,
+   "quote": "Period: 2025-03",
+   "locator": "cell \"Period\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-84d5339a9914fdf8",
+   "document_id": "doc-23bbfa828510713a2f46",
+   "doc_kind": "loan_notice",
+   "entry_ids": [
+    "GJ-2025-0007745"
+   ],
+   "kind": "amount",
+   "label": "Amount",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0007745",
+   "value": "300000.00",
+   "date": null,
+   "quote": "Amount: 300,000.00",
+   "locator": "cell \"Amount\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

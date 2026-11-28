@@ -1,0 +1,90 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-540554459e698ed0573a",
+ "filename": "account_holder-ACCT-381911530995.html",
+ "sha256": "b4a7cc9be9f0e95c07e4a08f371727efdc87a093f1c669c9bb3b64a7395f40d9",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-2fc13bbaf2bd6c45",
+   "document_id": "doc-540554459e698ed0573a",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-381911530995",
+   "value": "ACCT-381911530995",
+   "date": null,
+   "quote": "Account: ACCT-381911530995",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-8c23e21d590af9be",
+   "document_id": "doc-540554459e698ed0573a",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "name",
+   "counterparty": "ACCT-381911530995",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Alex N. Blackton",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-3b7fe96c8139bc97",
+   "document_id": "doc-540554459e698ed0573a",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-381911530995",
+   "value": "8114 Quarry Avenue; Kettering Falls",
+   "date": null,
+   "quote": "Holder address: 8114 Quarry Avenue; Kettering Falls",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-7af04a187659a3c4",
+   "document_id": "doc-540554459e698ed0573a",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-381911530995",
+   "value": "Port Sorrel Trust",
+   "date": null,
+   "quote": "Bank: Port Sorrel Trust",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

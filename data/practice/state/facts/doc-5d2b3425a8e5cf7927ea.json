@@ -1,0 +1,250 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-5d2b3425a8e5cf7927ea",
+ "filename": "customer_master-customer-000561.csv",
+ "sha256": "0df5db3bcd9d464dba28bc4b733dd6ab8cb0215aaeb67da7c9ae404464118eae",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-bba0a601d960dad2",
+   "document_id": "doc-5d2b3425a8e5cf7927ea",
+   "doc_kind": "customer_master",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000561",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-c2300e36234cc1b2",
+   "document_id": "doc-5d2b3425a8e5cf7927ea",
+   "doc_kind": "customer_master",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "field",
+   "label": "Number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000561",
+   "value": "customer-000561",
+   "date": null,
+   "quote": "Number: customer-000561",
+   "locator": "header \"Number\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-bf722745bcbf2af1",
+   "document_id": "doc-5d2b3425a8e5cf7927ea",
+   "doc_kind": "customer_master",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "field",
+   "label": "Customer ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000561",
+   "value": "customer-000561",
+   "date": null,
+   "quote": "Customer ID: customer-000561",
+   "locator": "table 1 row 1 col \"Customer ID\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-2153790d7d8453a8",
+   "document_id": "doc-5d2b3425a8e5cf7927ea",
+   "doc_kind": "customer_master",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "field",
+   "label": "Name",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000561",
+   "value": "Arbvard Extraction Ltd",
+   "date": null,
+   "quote": "Name: Arbvard Extraction Ltd",
+   "locator": "table 1 row 1 col \"Name\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-0cbc4436ecc7ed91",
+   "document_id": "doc-5d2b3425a8e5cf7927ea",
+   "doc_kind": "customer_master",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "bank_account",
+   "label": "Bank account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000561",
+   "value": "ACCT-153797469321",
+   "date": null,
+   "quote": "customer-000561 | Arbvard Extraction Ltd | ACCT-153797469321 | 30 | REG-55249427 | 7909 Mill Lane; Dunmore | - | CPT buyer site | Dev B. Greenley (p-00269)",
+   "locator": "table 1 row 1 col \"Bank account\"",
+   "details": {
+    "Customer ID": "customer-000561",
+    "Name": "Arbvard Extraction Ltd",
+    "Bank account": "ACCT-153797469321",
+    "Terms (days)": "30",
+    "Registry no": "REG-55249427",
+    "Registered address": "7909 Mill Lane; Dunmore",
+    "Billing address": "",
+    "Delivery terms": "CPT buyer site",
+    "Account rep": "Dev B. Greenley (p-00269)"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-be1804c25b5b3c95",
+   "document_id": "doc-5d2b3425a8e5cf7927ea",
+   "doc_kind": "customer_master",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "payment_terms",
+   "label": "Terms (days)",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000561",
+   "value": "30",
+   "date": null,
+   "quote": "customer-000561 | Arbvard Extraction Ltd | ACCT-153797469321 | 30 | REG-55249427 | 7909 Mill Lane; Dunmore | - | CPT buyer site | Dev B. Greenley (p-00269)",
+   "locator": "table 1 row 1 col \"Terms (days)\"",
+   "details": {
+    "Customer ID": "customer-000561",
+    "Name": "Arbvard Extraction Ltd",
+    "Bank account": "ACCT-153797469321",
+    "Terms (days)": "30",
+    "Registry no": "REG-55249427",
+    "Registered address": "7909 Mill Lane; Dunmore",
+    "Billing address": "",
+    "Delivery terms": "CPT buyer site",
+    "Account rep": "Dev B. Greenley (p-00269)"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-65ba6b6ac6f8fe3d",
+   "document_id": "doc-5d2b3425a8e5cf7927ea",
+   "doc_kind": "customer_master",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "field",
+   "label": "Registry no",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000561",
+   "value": "REG-55249427",
+   "date": null,
+   "quote": "Registry no: REG-55249427",
+   "locator": "table 1 row 1 col \"Registry no\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-92d3c9969219f028",
+   "document_id": "doc-5d2b3425a8e5cf7927ea",
+   "doc_kind": "customer_master",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000561",
+   "value": "7909 Mill Lane; Dunmore",
+   "date": null,
+   "quote": "customer-000561 | Arbvard Extraction Ltd | ACCT-153797469321 | 30 | REG-55249427 | 7909 Mill Lane; Dunmore | - | CPT buyer site | Dev B. Greenley (p-00269)",
+   "locator": "table 1 row 1 col \"Registered address\"",
+   "details": {
+    "Customer ID": "customer-000561",
+    "Name": "Arbvard Extraction Ltd",
+    "Bank account": "ACCT-153797469321",
+    "Terms (days)": "30",
+    "Registry no": "REG-55249427",
+    "Registered address": "7909 Mill Lane; Dunmore",
+    "Billing address": "",
+    "Delivery terms": "CPT buyer site",
+    "Account rep": "Dev B. Greenley (p-00269)"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-deb67dc575a50150",
+   "document_id": "doc-5d2b3425a8e5cf7927ea",
+   "doc_kind": "customer_master",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "field",
+   "label": "Delivery terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000561",
+   "value": "CPT buyer site",
+   "date": null,
+   "quote": "Delivery terms: CPT buyer site",
+   "locator": "table 1 row 1 col \"Delivery terms\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-5c9648a95bd461bf",
+   "document_id": "doc-5d2b3425a8e5cf7927ea",
+   "doc_kind": "customer_master",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "sales_rep",
+   "label": "Account rep",
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "customer-000561",
+   "value": null,
+   "date": null,
+   "quote": "customer-000561 | Arbvard Extraction Ltd | ACCT-153797469321 | 30 | REG-55249427 | 7909 Mill Lane; Dunmore | - | CPT buyer site | Dev B. Greenley (p-00269)",
+   "locator": "table 1 row 1 col \"Account rep\"",
+   "details": {
+    "Customer ID": "customer-000561",
+    "Name": "Arbvard Extraction Ltd",
+    "Bank account": "ACCT-153797469321",
+    "Terms (days)": "30",
+    "Registry no": "REG-55249427",
+    "Registered address": "7909 Mill Lane; Dunmore",
+    "Billing address": "",
+    "Delivery terms": "CPT buyer site",
+    "Account rep": "Dev B. Greenley (p-00269)"
+   },
+   "source": "parser"
+  }
+ ]
+}

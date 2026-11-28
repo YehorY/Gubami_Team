@@ -1,0 +1,208 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-52ea0000cca0ccad584c",
+ "filename": "sales_order-2.html",
+ "sha256": "161befc929789ffda05b4adbb92688aec30a1433c732aae1327479df82a3d8da",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-06cc144343e7bf53",
+   "document_id": "doc-52ea0000cca0ccad584c",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-629806",
+   "value": "SO-629806",
+   "date": null,
+   "quote": "Sales order: SO-629806",
+   "locator": "ref \"Sales order\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-759784cd6d441334",
+   "document_id": "doc-52ea0000cca0ccad584c",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "party",
+   "label": "Customer",
+   "subject_name": "Quorridge Mining Consortium Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-629806",
+   "value": "customer-000641",
+   "date": null,
+   "quote": "Customer: Quorridge Mining Consortium Inc (customer-000641)",
+   "locator": "cell \"Customer\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-2eb8ccd49d427102",
+   "document_id": "doc-52ea0000cca0ccad584c",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "field",
+   "label": "Customer order reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-629806",
+   "value": "CPO-778087",
+   "date": null,
+   "quote": "Customer order reference: CPO-778087",
+   "locator": "cell \"Customer order reference\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-b534f41c510e0ce1",
+   "document_id": "doc-52ea0000cca0ccad584c",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "field",
+   "label": "Order type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-629806",
+   "value": "goods",
+   "date": null,
+   "quote": "Order type: goods",
+   "locator": "cell \"Order type\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-331732a445cbc6a3",
+   "document_id": "doc-52ea0000cca0ccad584c",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "sales_rep",
+   "label": "Sales representative",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "SO-629806",
+   "value": null,
+   "date": null,
+   "quote": "Sales representative: Diego C. Blackley (p-00179)",
+   "locator": "cell \"Sales representative\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-feab6939d8627a2e",
+   "document_id": "doc-52ea0000cca0ccad584c",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "amount",
+   "label": "Net order value",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-629806",
+   "value": "3956.96",
+   "date": null,
+   "quote": "Net order value: USD 3,956.96",
+   "locator": "table.totals row \"Net order value\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-3c0b7ae5f5401f52",
+   "document_id": "doc-52ea0000cca0ccad584c",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-629806",
+   "value": "P-05",
+   "date": null,
+   "quote": "P-05 | Thruster assembly Mk II | 19 each | 141.57 | 2,689.83",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "P-05",
+    "Description": "Thruster assembly Mk II",
+    "Quantity": "19 each",
+    "Unit price": "141.57",
+    "Amount": "2689.83"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-f0ed4e6cc42e9cb9",
+   "document_id": "doc-52ea0000cca0ccad584c",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-629806",
+   "value": "P-06",
+   "date": null,
+   "quote": "P-06 | Regolith drill Mk I | 8 each | 129.14 | 1,033.12",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "P-06",
+    "Description": "Regolith drill Mk I",
+    "Quantity": "8 each",
+    "Unit price": "129.14",
+    "Amount": "1033.12"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-310f63bdf6a4d852",
+   "document_id": "doc-52ea0000cca0ccad584c",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-629806",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 234.01 | 234.01",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "234.01",
+    "Amount": "234.01"
+   },
+   "source": "parser"
+  }
+ ]
+}

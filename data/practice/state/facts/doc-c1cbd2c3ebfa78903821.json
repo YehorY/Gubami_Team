@@ -1,0 +1,376 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-c1cbd2c3ebfa78903821",
+ "filename": "purchase_order-6.html",
+ "sha256": "58538dd090f14b0f8e2b44ccbe14b44e626d9e33c9be96dbd2934339fe9072d3",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-cdb1bf4f0a179c59",
+   "document_id": "doc-c1cbd2c3ebfa78903821",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60186",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-e5ec48b06f4ce5d5",
+   "document_id": "doc-c1cbd2c3ebfa78903821",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60186",
+   "value": "PO-60186",
+   "date": null,
+   "quote": "No.: PO-60186",
+   "locator": "table.kv row \"No.\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-897235b4e0214aec",
+   "document_id": "doc-c1cbd2c3ebfa78903821",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "date",
+   "label": "Order date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60186",
+   "value": "2024-12-28",
+   "date": "2024-12-28",
+   "quote": "Order date: 2024-12-28",
+   "locator": "table.kv row \"Order date\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-5f4df4aac5e5c09b",
+   "document_id": "doc-c1cbd2c3ebfa78903821",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Fenridge Legal Services Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60186",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Fenridge Legal Services Ltd",
+   "locator": "party \"Supplier\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-9616b0b320449efe",
+   "document_id": "doc-c1cbd2c3ebfa78903821",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "address",
+   "label": "Supplier address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60186",
+   "value": "1312 Cooper Avenue; Wexcombe; REG-98965561",
+   "date": null,
+   "quote": "Supplier address: 1312 Cooper Avenue; Wexcombe; REG-98965561",
+   "locator": "party \"Supplier\" address",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-aeff4e1beb85ec79",
+   "document_id": "doc-c1cbd2c3ebfa78903821",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "party",
+   "label": "Ship to",
+   "subject_name": "Head office",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60186",
+   "value": null,
+   "date": null,
+   "quote": "Ship to: Head office",
+   "locator": "party \"Ship to\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-d902cfa72a801f94",
+   "document_id": "doc-c1cbd2c3ebfa78903821",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "address",
+   "label": "Ship to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60186",
+   "value": "7751 Birch Road; Wexcombe",
+   "date": null,
+   "quote": "Ship to address: 7751 Birch Road; Wexcombe",
+   "locator": "party \"Ship to\" address",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-941a633111fa0f3d",
+   "document_id": "doc-c1cbd2c3ebfa78903821",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60186",
+   "value": "supplier-00040",
+   "date": null,
+   "quote": "Supplier ID: supplier-00040",
+   "locator": "table.kv row \"Supplier ID\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-a1dccd19657ec848",
+   "document_id": "doc-c1cbd2c3ebfa78903821",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60186",
+   "value": "services",
+   "date": null,
+   "quote": "Category: services",
+   "locator": "table.kv row \"Category\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-d826ef5e0eb9f75f",
+   "document_id": "doc-c1cbd2c3ebfa78903821",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "requested_by",
+   "label": "Requested by",
+   "subject_name": "Bruno L. Caldworth",
+   "person_id": "p-00294",
+   "resolution": "id",
+   "counterparty": "PO-60186",
+   "value": null,
+   "date": null,
+   "quote": "Requested by: Bruno L. Caldworth (p-00294)",
+   "locator": "table.kv row \"Requested by\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-1ae4f22ae5746d46",
+   "document_id": "doc-c1cbd2c3ebfa78903821",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60186",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-3cf4dfb67a2f2945",
+   "document_id": "doc-c1cbd2c3ebfa78903821",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "amount",
+   "label": "Order total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60186",
+   "value": "3229.20",
+   "date": null,
+   "quote": "Order total: USD 3,229.20",
+   "locator": "table.totals row \"Order total\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-50a245c77c1977ec",
+   "document_id": "doc-c1cbd2c3ebfa78903821",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "field",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60186",
+   "value": "S00040-03",
+   "date": null,
+   "quote": "Item: S00040-03",
+   "locator": "lines 1 row 1 col \"Item\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-0fd4081dea8ea79b",
+   "document_id": "doc-c1cbd2c3ebfa78903821",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "field",
+   "label": "Description",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60186",
+   "value": "Legal advice hours",
+   "date": null,
+   "quote": "Description: Legal advice hours",
+   "locator": "lines 1 row 1 col \"Description\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-f2620f7315cfa2e6",
+   "document_id": "doc-c1cbd2c3ebfa78903821",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "field",
+   "label": "Quantity",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60186",
+   "value": "20 hour",
+   "date": null,
+   "quote": "Quantity: 20 hour",
+   "locator": "lines 1 row 1 col \"Quantity\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-6040ad329d05972a",
+   "document_id": "doc-c1cbd2c3ebfa78903821",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "amount",
+   "label": "Unit price",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60186",
+   "value": "161.46",
+   "date": null,
+   "quote": "Unit price: 161.46",
+   "locator": "lines 1 row 1 col \"Unit price\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-bc67264c861f1b15",
+   "document_id": "doc-c1cbd2c3ebfa78903821",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "amount",
+   "label": "Amount",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60186",
+   "value": "3229.20",
+   "date": null,
+   "quote": "Amount: 3,229.20",
+   "locator": "lines 1 row 1 col \"Amount\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-fbf55cac73605b5c",
+   "document_id": "doc-c1cbd2c3ebfa78903821",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000006"
+   ],
+   "kind": "line",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60186",
+   "value": "S00040-03",
+   "date": null,
+   "quote": "S00040-03 | Legal advice hours | 20 hour | 161.46 | 3,229.20",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00040-03",
+    "Description": "Legal advice hours",
+    "Quantity": "20 hour",
+    "Unit price": "161.46",
+    "Amount": "3229.20"
+   },
+   "source": "parser"
+  }
+ ]
+}

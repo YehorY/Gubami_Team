@@ -1,0 +1,130 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-159b15a26f31a5af6ccb",
+ "filename": "payee_setup-ACCT-381911530995.html",
+ "sha256": "83dc464a3544af16f07624c1b41dadb57bb595fa7a11ba151916c8214bd6ff0b",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-d27a38984bdef523",
+   "document_id": "doc-159b15a26f31a5af6ccb",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-381911530995",
+   "value": "ACCT-381911530995",
+   "date": null,
+   "quote": "Account: ACCT-381911530995",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-71413314ced04d76",
+   "document_id": "doc-159b15a26f31a5af6ccb",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "name",
+   "counterparty": "ACCT-381911530995",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Alex N. Blackton",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-3d343eab96349df8",
+   "document_id": "doc-159b15a26f31a5af6ccb",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-381911530995",
+   "value": "8114 Quarry Avenue; Kettering Falls",
+   "date": null,
+   "quote": "Address as keyed: 8114 Quarry Avenue; Kettering Falls",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-7fcfafe6038c4a55",
+   "document_id": "doc-159b15a26f31a5af6ccb",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-381911530995",
+   "value": "payee setup form",
+   "date": null,
+   "quote": "Set up from: payee setup form",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-296b5e2cdf207e0f",
+   "document_id": "doc-159b15a26f31a5af6ccb",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-381911530995",
+   "value": "2025-01-27",
+   "date": "2025-01-27",
+   "quote": "First paid on: 2025-01-27",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-5ffdae9c2471fa64",
+   "document_id": "doc-159b15a26f31a5af6ccb",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-381911530995",
+   "value": "GJ-2025-0002034",
+   "date": null,
+   "quote": "First payment: GJ-2025-0002034",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

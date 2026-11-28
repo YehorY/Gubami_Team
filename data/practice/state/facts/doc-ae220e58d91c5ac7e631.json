@@ -1,0 +1,150 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-ae220e58d91c5ac7e631",
+ "filename": "ap_voucher-328.html",
+ "sha256": "039976fb4ef70088cb3313c7283184f717eec88246deccf3d130b101b77341d7",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-b437a574ea380d2f",
+   "document_id": "doc-ae220e58d91c5ac7e631",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0000328",
+   "value": "GJ-2025-0000328",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0000328",
+   "locator": "ref \"Journal entry\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-0a9cd4d79880f4d1",
+   "document_id": "doc-ae220e58d91c5ac7e631",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "date",
+   "label": "Invoice date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0000328",
+   "value": "2024-12-31",
+   "date": "2024-12-31",
+   "quote": "Invoice date: 2024-12-31",
+   "locator": "cell \"Invoice date\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-f89d6df0e35b239c",
+   "document_id": "doc-ae220e58d91c5ac7e631",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Belley Seals Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0000328",
+   "value": "supplier-00031",
+   "date": null,
+   "quote": "Supplier: Belley Seals Co (supplier-00031)",
+   "locator": "cell \"Supplier\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-b490dccdd7e050ef",
+   "document_id": "doc-ae220e58d91c5ac7e631",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "field",
+   "label": "Supplier invoice",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0000328",
+   "value": "690409",
+   "date": null,
+   "quote": "Supplier invoice: 690409",
+   "locator": "cell \"Supplier invoice\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-c7de797c1d234849",
+   "document_id": "doc-ae220e58d91c5ac7e631",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0000328",
+   "value": "PO-60252",
+   "date": null,
+   "quote": "Purchase order: PO-60252",
+   "locator": "cell \"Purchase order\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-a72e17184fb5bddf",
+   "document_id": "doc-ae220e58d91c5ac7e631",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "amount",
+   "label": "Invoice amount",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0000328",
+   "value": "5495.99",
+   "date": null,
+   "quote": "Invoice amount: 5,495.99",
+   "locator": "cell \"Invoice amount\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-0518a3da84990e8b",
+   "document_id": "doc-ae220e58d91c5ac7e631",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "field",
+   "label": "Duplicate check result",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0000328",
+   "value": "clear",
+   "date": null,
+   "quote": "Duplicate check result: clear",
+   "locator": "cell \"Duplicate check result\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

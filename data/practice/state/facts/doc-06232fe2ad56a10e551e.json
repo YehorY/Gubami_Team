@@ -1,0 +1,298 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-06232fe2ad56a10e551e",
+ "filename": "registry_extract-REGX-78720684.html",
+ "sha256": "2cc5b7eb2f5038d7b7970e0374935ca566b75cfcbf9aae3d86b343b13daceb23",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-6fe0ee03db608c7f",
+   "document_id": "doc-06232fe2ad56a10e551e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Brannock",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REGX-78720684",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Brannock",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-c646a692794b642e",
+   "document_id": "doc-06232fe2ad56a10e551e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REGX-78720684",
+   "value": "REGX-78720684",
+   "date": null,
+   "quote": "Registration number: REGX-78720684",
+   "locator": "div \"Registration number\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-02ae5bb9e43146fe",
+   "document_id": "doc-06232fe2ad56a10e551e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Fenford Bank Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REGX-78720684",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Fenford Bank Corp",
+   "locator": "cell \"Entity\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-ba2bbc0cf7780bb1",
+   "document_id": "doc-06232fe2ad56a10e551e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REGX-78720684",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "cell \"Legal form\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-e95a8bd921fa0870",
+   "document_id": "doc-06232fe2ad56a10e551e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REGX-78720684",
+   "value": "State of Brannock",
+   "date": null,
+   "quote": "Jurisdiction: State of Brannock",
+   "locator": "cell \"Jurisdiction\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-09fcb72293ef124d",
+   "document_id": "doc-06232fe2ad56a10e551e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REGX-78720684",
+   "value": "2008-09-29",
+   "date": "2008-09-29",
+   "quote": "Incorporated on: 29 Sep 2008",
+   "locator": "cell \"Incorporated on\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-4e4d559e158eaa7a",
+   "document_id": "doc-06232fe2ad56a10e551e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REGX-78720684",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "cell \"Status\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-7cb2a5af2de0c8d4",
+   "document_id": "doc-06232fe2ad56a10e551e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REGX-78720684",
+   "value": "4944 Bridge Plaza; Brightwater",
+   "date": null,
+   "quote": "Registered address: 4944 Bridge Plaza; Brightwater",
+   "locator": "cell \"Registered address\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-1b1c3f3fe0c92ad5",
+   "document_id": "doc-06232fe2ad56a10e551e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Ivan H. Cromwell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Fenford Bank Corp",
+   "value": "100 percent",
+   "date": "2008-09-29",
+   "quote": "Ivan H. Cromwell | 100 percent | 29 Sep 2008",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Ivan H. Cromwell",
+    "Holding": "100 percent",
+    "Since": "2008-09-29"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-d26cd3d4a1f3af34",
+   "document_id": "doc-06232fe2ad56a10e551e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REGX-78720684",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Shareholders\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-fd1a57803d14dbdf",
+   "document_id": "doc-06232fe2ad56a10e551e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REGX-78720684",
+   "value": "2008-09-29",
+   "date": "2008-09-29",
+   "quote": "Since: 29 Sep 2008",
+   "locator": "lines \"Shareholders\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-8ccda75d9b744f0b",
+   "document_id": "doc-06232fe2ad56a10e551e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Ivan H. Cromwell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Fenford Bank Corp",
+   "value": "director",
+   "date": "2008-09-29",
+   "quote": "Ivan H. Cromwell | director | 29 Sep 2008",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Ivan H. Cromwell",
+    "Role": "director",
+    "Appointed on": "2008-09-29"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-4bb116594413204b",
+   "document_id": "doc-06232fe2ad56a10e551e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REGX-78720684",
+   "value": "director",
+   "date": null,
+   "quote": "Role: director",
+   "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-f6d7b184dceacd3b",
+   "document_id": "doc-06232fe2ad56a10e551e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003464"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REGX-78720684",
+   "value": "2008-09-29",
+   "date": "2008-09-29",
+   "quote": "Appointed on: 29 Sep 2008",
+   "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser"
+  }
+ ]
+}

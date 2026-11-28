@@ -1,0 +1,416 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-1c4540f9e0df960f290b",
+ "filename": "payslip-2034.html",
+ "sha256": "c4531633309898502c946bbf5becc165a8857d2c8da3cc8b745117940f61d01b",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-ed643f8bc10a005d",
+   "document_id": "doc-1c4540f9e0df960f290b",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYSLIP-2025-01-106504",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-75009ffbc4d94d7d",
+   "document_id": "doc-1c4540f9e0df960f290b",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-01-106504",
+   "value": "PAYSLIP-2025-01-106504",
+   "date": null,
+   "quote": "No.: PAYSLIP-2025-01-106504",
+   "locator": "inline \"No.\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-9816b6e1dc0eeda1",
+   "document_id": "doc-1c4540f9e0df960f290b",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "date",
+   "label": "Pay date",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-01-106504",
+   "value": "2025-01-27",
+   "date": "2025-01-27",
+   "quote": "Pay date: 2025-01-27",
+   "locator": "inline \"Pay date\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-7e9aa97f5c1755f4",
+   "document_id": "doc-1c4540f9e0df960f290b",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "employee",
+   "label": "Employee",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-01-106504",
+   "value": null,
+   "date": null,
+   "quote": "Employee: Alex N. Blackton",
+   "locator": "party \"Employee\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-4834bbfb8d1e6e28",
+   "document_id": "doc-1c4540f9e0df960f290b",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-01-106504",
+   "value": "106504",
+   "date": null,
+   "quote": "Employee number: 106504",
+   "locator": "table.kv row \"Employee number\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-bb1606a7e9d0708b",
+   "document_id": "doc-1c4540f9e0df960f290b",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-01-106504",
+   "value": "p-00023",
+   "date": null,
+   "quote": "Person ID: p-00023",
+   "locator": "table.kv row \"Person ID\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-3484bef838419cc7",
+   "document_id": "doc-1c4540f9e0df960f290b",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Title",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-01-106504",
+   "value": "Production technician",
+   "date": null,
+   "quote": "Title: Production technician",
+   "locator": "table.kv row \"Title\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-916d3c28548f77e7",
+   "document_id": "doc-1c4540f9e0df960f290b",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Department",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-01-106504",
+   "value": "Production",
+   "date": null,
+   "quote": "Department: Production",
+   "locator": "table.kv row \"Department\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-157b95b32568664c",
+   "document_id": "doc-1c4540f9e0df960f290b",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Pay period",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-01-106504",
+   "value": "2025-01",
+   "date": null,
+   "quote": "Pay period: 2025-01",
+   "locator": "table.kv row \"Pay period\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-20c5694856a7d29c",
+   "document_id": "doc-1c4540f9e0df960f290b",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Pay type",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-01-106504",
+   "value": "regular",
+   "date": null,
+   "quote": "Pay type: regular",
+   "locator": "table.kv row \"Pay type\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-71920e572e6cb901",
+   "document_id": "doc-1c4540f9e0df960f290b",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "payee_account",
+   "label": "Paid to account",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-01-106504",
+   "value": "ACCT-381911530995",
+   "date": null,
+   "quote": "Paid to account: ACCT-381911530995",
+   "locator": "table.kv row \"Paid to account\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-4cba2d69b6bd80a7",
+   "document_id": "doc-1c4540f9e0df960f290b",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "amount",
+   "label": "Gross pay",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-01-106504",
+   "value": "4048.24",
+   "date": null,
+   "quote": "Gross pay: 4,048.24",
+   "locator": "section \"Earnings\" table.totals row \"Gross pay\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-cb23537a65e0b8d3",
+   "document_id": "doc-1c4540f9e0df960f290b",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "amount",
+   "label": "Total deductions",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-01-106504",
+   "value": "890.61",
+   "date": null,
+   "quote": "Total deductions: 890.61",
+   "locator": "section \"Deductions\" table.totals row \"Total deductions\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-42870efb4042c1c1",
+   "document_id": "doc-1c4540f9e0df960f290b",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "amount",
+   "label": "Net pay",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-01-106504",
+   "value": "3157.63",
+   "date": null,
+   "quote": "Net pay: USD 3,157.63",
+   "locator": "net \"Net pay\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-273e9b601dc351ad",
+   "document_id": "doc-1c4540f9e0df960f290b",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Description",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-01-106504",
+   "value": "Regular pay",
+   "date": null,
+   "quote": "Description: Regular pay",
+   "locator": "lines \"Earnings\" row 1 col \"Description\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-966631792d7f7b26",
+   "document_id": "doc-1c4540f9e0df960f290b",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "amount",
+   "label": "Amount",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-01-106504",
+   "value": "4048.24",
+   "date": null,
+   "quote": "Amount: 4,048.24",
+   "locator": "lines \"Earnings\" row 1 col \"Amount\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-04d635d8c301fee4",
+   "document_id": "doc-1c4540f9e0df960f290b",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "line",
+   "label": "Earnings",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-01-106504",
+   "value": "Regular pay",
+   "date": null,
+   "quote": "Regular pay | 4,048.24",
+   "locator": "lines \"Earnings\" row 1",
+   "details": {
+    "Description": "Regular pay",
+    "Amount": "4048.24"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-53fd61f79ca405a9",
+   "document_id": "doc-1c4540f9e0df960f290b",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "field",
+   "label": "Description",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-01-106504",
+   "value": "Tax and contributions withheld",
+   "date": null,
+   "quote": "Description: Tax and contributions withheld",
+   "locator": "lines \"Deductions\" row 1 col \"Description\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-279baa2fd39dcd88",
+   "document_id": "doc-1c4540f9e0df960f290b",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "amount",
+   "label": "Amount",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-01-106504",
+   "value": "890.61",
+   "date": null,
+   "quote": "Amount: 890.61",
+   "locator": "lines \"Deductions\" row 1 col \"Amount\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-516f59fbfbe3ae95",
+   "document_id": "doc-1c4540f9e0df960f290b",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0002034"
+   ],
+   "kind": "line",
+   "label": "Deductions",
+   "subject_name": "Alex N. Blackton",
+   "person_id": "p-00023",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-01-106504",
+   "value": "Tax and contributions withheld",
+   "date": null,
+   "quote": "Tax and contributions withheld | 890.61",
+   "locator": "lines \"Deductions\" row 1",
+   "details": {
+    "Description": "Tax and contributions withheld",
+    "Amount": "890.61"
+   },
+   "source": "parser"
+  }
+ ]
+}

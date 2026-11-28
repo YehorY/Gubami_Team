@@ -1,0 +1,266 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-78cedf55fb4e63cd730d",
+ "filename": "registry_extract-REG-55249427.html",
+ "sha256": "c93d3fe630ee5bbaecd9821228cf95140d2537cac2fb17fbbeee88af1c287771",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-ca473251be5e681d",
+   "document_id": "doc-78cedf55fb4e63cd730d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Tessaly",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55249427",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Tessaly",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-63f9fd8011f6d136",
+   "document_id": "doc-78cedf55fb4e63cd730d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55249427",
+   "value": "REG-55249427",
+   "date": null,
+   "quote": "Registration number: REG-55249427",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-df193956d3fbbd69",
+   "document_id": "doc-78cedf55fb4e63cd730d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Arbvard Extraction Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55249427",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Arbvard Extraction Ltd",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-5987abfe43798c66",
+   "document_id": "doc-78cedf55fb4e63cd730d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55249427",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-b0569191979b3660",
+   "document_id": "doc-78cedf55fb4e63cd730d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55249427",
+   "value": "State of Tessaly",
+   "date": null,
+   "quote": "Jurisdiction: State of Tessaly",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-9cd1e1861c268330",
+   "document_id": "doc-78cedf55fb4e63cd730d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55249427",
+   "value": "2003-10-13",
+   "date": "2003-10-13",
+   "quote": "Incorporated on: 13 Oct 2003",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-cf9f3bba8b073106",
+   "document_id": "doc-78cedf55fb4e63cd730d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55249427",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-15f52b3b68858350",
+   "document_id": "doc-78cedf55fb4e63cd730d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55249427",
+   "value": "7909 Mill Lane; Dunmore",
+   "date": null,
+   "quote": "Registered address: 7909 Mill Lane; Dunmore",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-3c3d65abf1e622bd",
+   "document_id": "doc-78cedf55fb4e63cd730d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Alex K. Kesworth",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Arbvard Extraction Ltd",
+   "value": "50 percent",
+   "date": "2003-10-13",
+   "quote": "Alex K. Kesworth | 50 percent | 13 Oct 2003",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Alex K. Kesworth",
+    "Holding": "50 percent",
+    "Since": "2003-10-13"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-94be61ddb0c8291a",
+   "document_id": "doc-78cedf55fb4e63cd730d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Fatima H. Halwick",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Arbvard Extraction Ltd",
+   "value": "50 percent",
+   "date": "2003-10-13",
+   "quote": "Fatima H. Halwick | 50 percent | 13 Oct 2003",
+   "locator": "lines \"Shareholders\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Fatima H. Halwick",
+    "Holding": "50 percent",
+    "Since": "2003-10-13"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-27c6ef3c516259ba",
+   "document_id": "doc-78cedf55fb4e63cd730d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Alex K. Kesworth",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Arbvard Extraction Ltd",
+   "value": "director",
+   "date": "2003-10-13",
+   "quote": "Alex K. Kesworth | director | 13 Oct 2003",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Alex K. Kesworth",
+    "Role": "director",
+    "Appointed on": "2003-10-13"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-1b0161a8eb166f9b",
+   "document_id": "doc-78cedf55fb4e63cd730d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037055"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Maria N. Drayley",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Arbvard Extraction Ltd",
+   "value": "secretary",
+   "date": "2003-10-13",
+   "quote": "Maria N. Drayley | secretary | 13 Oct 2003",
+   "locator": "lines \"Directors and officers\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Maria N. Drayley",
+    "Role": "secretary",
+    "Appointed on": "2003-10-13"
+   },
+   "source": "parser"
+  }
+ ]
+}

@@ -1,0 +1,358 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-943f8c142612a3d8a9b9",
+ "filename": "personnel_file-p-00339.html",
+ "sha256": "8b77b71609174bafd31c674e7f172cc0cccc9faf2d891809879ca99b8c593e3b",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-83c138acd45c9727",
+   "document_id": "doc-943f8c142612a3d8a9b9",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "p-00339",
+   "value": "414196",
+   "date": null,
+   "quote": "Employee number: 414196",
+   "locator": "inline \"Employee number\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-de7f5c1042d85164",
+   "document_id": "doc-943f8c142612a3d8a9b9",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "employee",
+   "label": "Employee",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "p-00339",
+   "value": null,
+   "date": null,
+   "quote": "Employee: Emil K. Merwood",
+   "locator": "table.kv row \"Employee\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-8d293ead1e706782",
+   "document_id": "doc-943f8c142612a3d8a9b9",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "p-00339",
+   "value": "p-00339",
+   "date": null,
+   "quote": "Person ID: p-00339",
+   "locator": "table.kv row \"Person ID\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-4125ea882e419890",
+   "document_id": "doc-943f8c142612a3d8a9b9",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "field",
+   "label": "Title",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "p-00339",
+   "value": "Department manager",
+   "date": null,
+   "quote": "Title: Department manager",
+   "locator": "table.kv row \"Title\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-c31e711407556e72",
+   "document_id": "doc-943f8c142612a3d8a9b9",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "field",
+   "label": "Department",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "p-00339",
+   "value": "Field service",
+   "date": null,
+   "quote": "Department: Field service",
+   "locator": "table.kv row \"Department\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-50b9624baaf044d2",
+   "document_id": "doc-943f8c142612a3d8a9b9",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "p-00339",
+   "value": "dept_mgr",
+   "date": null,
+   "quote": "Role: dept_mgr",
+   "locator": "table.kv row \"Role\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-8272777663340425",
+   "document_id": "doc-943f8c142612a3d8a9b9",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "p-00339",
+   "value": "Vacuum test facility",
+   "date": null,
+   "quote": "Site: Vacuum test facility",
+   "locator": "table.kv row \"Site\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-126bf1da19cdcea4",
+   "document_id": "doc-943f8c142612a3d8a9b9",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "manager",
+   "label": "Manager",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "p-00339",
+   "value": null,
+   "date": null,
+   "quote": "Manager: Peter L. Pemmore (p-00005)",
+   "locator": "table.kv row \"Manager\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-38ad69a3bd0580ba",
+   "document_id": "doc-943f8c142612a3d8a9b9",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "date",
+   "label": "Hire date",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "p-00339",
+   "value": "2017-01-05",
+   "date": "2017-01-05",
+   "quote": "Hire date: 2017-01-05",
+   "locator": "table.kv row \"Hire date\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-202b27a435ee5e78",
+   "document_id": "doc-943f8c142612a3d8a9b9",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "amount",
+   "label": "Approval limit",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "p-00339",
+   "value": "10000.00",
+   "date": null,
+   "quote": "Approval limit: 10,000.00",
+   "locator": "table.kv row \"Approval limit\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-aecc76abf2c7f213",
+   "document_id": "doc-943f8c142612a3d8a9b9",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "address",
+   "label": "Home address",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "p-00339",
+   "value": "5652 Orchard Avenue; Wexcombe",
+   "date": null,
+   "quote": "Home address: 5652 Orchard Avenue; Wexcombe",
+   "locator": "table.kv row \"Home address\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-81634993493aca70",
+   "document_id": "doc-943f8c142612a3d8a9b9",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "bank_account",
+   "label": "Payroll account",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "p-00339",
+   "value": "ACCT-804664295765",
+   "date": null,
+   "quote": "Payroll account: ACCT-804664295765",
+   "locator": "table.kv row \"Payroll account\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-e2cc5260ff38403b",
+   "document_id": "doc-943f8c142612a3d8a9b9",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "bank_account",
+   "label": "Expense reimbursement account",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "p-00339",
+   "value": "ACCT-253172207343",
+   "date": null,
+   "quote": "Expense reimbursement account: ACCT-253172207343",
+   "locator": "table.kv row \"Expense reimbursement account\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-744cc8cf15af5c82",
+   "document_id": "doc-943f8c142612a3d8a9b9",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "amount",
+   "label": "Monthly gross pay",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "p-00339",
+   "value": "10452.67",
+   "date": null,
+   "quote": "Monthly gross pay: 10,452.67",
+   "locator": "table.kv row \"Monthly gross pay\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-0166be8d73bf67c3",
+   "document_id": "doc-943f8c142612a3d8a9b9",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "household_contact",
+   "label": "Contact",
+   "subject_name": "Hugo Y. Bexridge",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00339",
+   "value": "friend",
+   "date": null,
+   "quote": "Hugo Y. Bexridge | friend | 5652 Orchard Avenue; Wexcombe",
+   "locator": "lines \"Emergency contacts and household\" row 1 col \"Contact\"",
+   "details": {
+    "Contact": "Hugo Y. Bexridge",
+    "Relationship": "friend",
+    "Address": "5652 Orchard Avenue; Wexcombe"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-7e7014bac44b8c52",
+   "document_id": "doc-943f8c142612a3d8a9b9",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "field",
+   "label": "Relationship",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00339",
+   "value": "friend",
+   "date": null,
+   "quote": "Relationship: friend",
+   "locator": "lines \"Emergency contacts and household\" row 1 col \"Relationship\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-26f8770f2e7f1c20",
+   "document_id": "doc-943f8c142612a3d8a9b9",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "address",
+   "label": "Address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00339",
+   "value": "5652 Orchard Avenue; Wexcombe",
+   "date": null,
+   "quote": "Hugo Y. Bexridge | friend | 5652 Orchard Avenue; Wexcombe",
+   "locator": "lines \"Emergency contacts and household\" row 1 col \"Address\"",
+   "details": {
+    "Contact": "Hugo Y. Bexridge",
+    "Relationship": "friend",
+    "Address": "5652 Orchard Avenue; Wexcombe"
+   },
+   "source": "parser"
+  }
+ ]
+}

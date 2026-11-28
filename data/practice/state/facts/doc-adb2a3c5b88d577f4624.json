@@ -1,0 +1,264 @@
+{
+ "reader_version": 1,
+ "document_id": "doc-adb2a3c5b88d577f4624",
+ "filename": "goods_receipt-328.html",
+ "sha256": "014964c4a61ec352d13bfb5e928865159e4c723afce592049e0fbc0abff42f0e",
+ "llm_pending": false,
+ "llm_used": false,
+ "facts": [
+  {
+   "fact_id": "fact-ff82681c7a0fc5c7",
+   "document_id": "doc-adb2a3c5b88d577f4624",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60252",
+   "value": "PO-60252",
+   "date": null,
+   "quote": "Purchase order: PO-60252",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-77a91ce9228cf1c2",
+   "document_id": "doc-adb2a3c5b88d577f4624",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60252",
+   "value": "2025-01-02",
+   "date": "2025-01-02",
+   "quote": "Accepted on: 2025-01-02",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-b2d1035ea511a52a",
+   "document_id": "doc-adb2a3c5b88d577f4624",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Belley Seals Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60252",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Belley Seals Co",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-f32acfd03c705c3b",
+   "document_id": "doc-adb2a3c5b88d577f4624",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60252",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-cbcc27eb05979ef1",
+   "document_id": "doc-adb2a3c5b88d577f4624",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Fatima W. Winwick",
+   "person_id": "p-00265",
+   "resolution": "id",
+   "counterparty": "PO-60252",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Fatima W. Winwick (p-00265)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-0f51e8a3bcb54540",
+   "document_id": "doc-adb2a3c5b88d577f4624",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "date",
+   "label": "Stores log entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60252",
+   "value": "2025-01-02",
+   "date": "2025-01-02",
+   "quote": "Stores log entry: 2025-01-02",
+   "locator": "lines 1 row 1 col \"Stores log entry\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-809b2783c061ad64",
+   "document_id": "doc-adb2a3c5b88d577f4624",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "logged_by",
+   "label": "Logged by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "BAY-20",
+   "value": null,
+   "date": "2025-01-02",
+   "quote": "2025-01-02 | Tara C. Hartwood (p-00155) | BAY-20 | Road | Fabrication plant",
+   "locator": "lines 1 row 1 col \"Logged by\"",
+   "details": {
+    "Stores log entry": "2025-01-02",
+    "Logged by": "Tara C. Hartwood (p-00155)",
+    "Bay": "BAY-20",
+    "Carrier": "Road",
+    "Site": "Fabrication plant"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-9315f986f612eba1",
+   "document_id": "doc-adb2a3c5b88d577f4624",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "field",
+   "label": "Bay",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60252",
+   "value": "BAY-20",
+   "date": null,
+   "quote": "Bay: BAY-20",
+   "locator": "lines 1 row 1 col \"Bay\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-04c01e27293e1495",
+   "document_id": "doc-adb2a3c5b88d577f4624",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "field",
+   "label": "Carrier",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60252",
+   "value": "Road",
+   "date": null,
+   "quote": "Carrier: Road",
+   "locator": "lines 1 row 1 col \"Carrier\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-2b6fc05b3a05d052",
+   "document_id": "doc-adb2a3c5b88d577f4624",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60252",
+   "value": "Fabrication plant",
+   "date": null,
+   "quote": "Site: Fabrication plant",
+   "locator": "lines 1 row 1 col \"Site\"",
+   "details": {},
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-7222ec4cba08d343",
+   "document_id": "doc-adb2a3c5b88d577f4624",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60252",
+   "value": "S00031-02",
+   "date": null,
+   "quote": "S00031-02 | Metal C-seal Type A | 98 each",
+   "locator": "lines \"Items logged by stores\" row 1",
+   "details": {
+    "Item": "S00031-02",
+    "Description": "Metal C-seal Type A",
+    "Quantity": "98 each"
+   },
+   "source": "parser"
+  },
+  {
+   "fact_id": "fact-99120d7686340a70",
+   "document_id": "doc-adb2a3c5b88d577f4624",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000328"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60252",
+   "value": "S00031-03",
+   "date": null,
+   "quote": "S00031-03 | Bellows seal Type A | 93 each",
+   "locator": "lines \"Items logged by stores\" row 2",
+   "details": {
+    "Item": "S00031-03",
+    "Description": "Bellows seal Type A",
+    "Quantity": "93 each"
+   },
+   "source": "parser"
+  }
+ ]
+}
