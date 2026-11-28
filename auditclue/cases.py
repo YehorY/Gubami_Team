@@ -59,7 +59,7 @@ SCHEME_SUBJECT = {"fast_payment": "supplier", "duplicate_payments": "supplier", 
 # own hypothesis (revenue_before_delivery, credit_after_period_no_return, costs_booked_as_asset, count_not_supported).
 NO_CASH = re.compile(r"period_end|period_shift|cut_?off|costs_as_assets|capitali[sz]|manual_journal|manual_topside|"
                      r"topside|write_?offs?|self_funded|revenue_before_delivery|credit_after_period|"
-                     r"costs_booked_as_asset|count_not_supported", re.IGNORECASE)
+                     r"costs_booked_as_asset|count_not_supported|reserve_released|scrapped_stock", re.IGNORECASE)
 CONTROL = re.compile(r"split|over_limit|self_approv|self_or_over", re.IGNORECASE)
 
 

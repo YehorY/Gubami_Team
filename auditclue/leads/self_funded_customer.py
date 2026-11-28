@@ -16,7 +16,8 @@ within AMOUNT_TOL of a. For each (payee, customer) the number of cycles k is com
 expected if the receipts fell at random in time: E = (pairs with matching amounts, whatever their
 dates) * WINDOW_DAYS / ledger span. by_chance = P(Poisson(E) >= k); strength = common strength(
 1 - by_chance, cycled amount, typical receipt, k) * (1 - by_chance), a single cycle capped at
-SINGLE_CAP. One lead per customer (its strongest circle; other payees named in the summary), at most
+SINGLE_CAP. Task 48: a round trip may also come back less a share the intermediary keeps; `_margin_leads` finds
+the same share returned on repeated cycles (see there). One lead per customer (its strongest circle; other payees named in the summary), at most
 books.MAX_LEADS leads (a note counts the dropped ones).
 """
 
@@ -24,6 +25,7 @@ from __future__ import annotations
 
 import bisect
 import re
+import statistics
 from collections import defaultdict
 
 from auditclue.leads import chance, finder, make_lead, money, query_rows, strength
@@ -37,6 +39,11 @@ AMOUNT_TOL = 0.001  # round trips come back to the cent or nearly; a looser matc
 MIN_UNLINKED = 2
 UNLINKED_MAX_CHANCE = 0.05
 SINGLE_CAP = 0.3
+MARGIN_MAX = 0.10  # task 48: a round trip may come back less up to a tenth (the intermediary's share) ...
+RATIO_TOL = 0.001  # ... the same share each time, to a tenth of a percent
+MARGIN_QUANTILE = 0.9  # only payments in the top decile are scanned for such trips
+MARGIN_POPULATION = 50  # ... when there are enough payments to speak of a decile
+MARGIN_SCAN = 500  # receipts in one payment's band beyond which amounts are too dense to tell
 ID_COLUMNS = re.compile(r"bank|account|iban|address|regist|owner|director|phone|email|e_mail|tax|vat|holder", re.I)
 REQUIRES = ["ledger_lines.entry_number", "ledger_lines.posting_date", "ledger_lines.account",
             "ledger_lines.debit", "ledger_lines.credit", "entries.memo"]
@@ -104,6 +111,97 @@ def _links(db, columns) -> tuple[dict[tuple[str, str], str], list[str]]:
     return links, notes
 
 
+def _margin_leads(payments, all_receipts, amounts, links, names, stats, span, typical) -> list[Lead]:
+    """Task 48: round trips that come back less a share the intermediary keeps (the company pays a vendor, the vendor's
+    owner buys from the company with that money). For a (payee, customer) pair without a to-the-cent cycle: receipts
+    within WINDOW_DAYS after a payment returning between 1 - MARGIN_MAX and 1 - AMOUNT_TOL of it, whose returned shares
+    agree within RATIO_TOL (one share kept on every trip). Chance: of the n such in-window pairs of the pair, the
+    largest group of equal shares has k members; if shares fell at random over the band, a group of width 2*RATIO_TOL
+    holds n * 2*RATIO_TOL / band on average (Poisson), times the band's positions and, without an identifying link, the
+    pairs tested. Only payments at or above the MARGIN_QUANTILE of all payments (of MARGIN_POPULATION or more) are scanned (round trips are large,
+    and dense small amounts would pair by chance), each against at most MARGIN_SCAN receipts in its band."""
+    big = sorted(p["amount"] for plist in payments.values() for p in plist)
+    if not big:
+        return []
+    floor = big[int(MARGIN_QUANTILE * len(big))] if len(big) >= MARGIN_POPULATION else 0.0
+    counts: dict = defaultdict(int)  # (payee, customer) -> in-window pairs in the band
+    bins: dict = defaultdict(list)  # (payee, customer, share bin) -> [(payment, receipt, gap, share)]
+    width = 2 * RATIO_TOL
+    for payee, plist in payments.items():
+        for p in sorted(plist, key=lambda x: (x["date"], x["entry_number"])):
+            if p["amount"] < floor or p["amount"] <= 0:
+                continue
+            lo = bisect.bisect_left(amounts, p["amount"] * (1 - MARGIN_MAX))
+            hi = bisect.bisect_left(amounts, p["amount"] * (1 - AMOUNT_TOL))
+            if hi - lo > MARGIN_SCAN:
+                continue
+            day = p["date"]
+            for _, cid, r in all_receipts[lo:hi]:
+                gap = (r["date"] - day).days
+                if 0 <= gap <= WINDOW_DAYS and payee != ("customer", cid):
+                    share = r["amount"] / p["amount"]
+                    counts[(payee, cid)] += 1
+                    bins[(payee, cid, int(share / width))].append((p, r, gap, share))
+    candidates = defaultdict(list)  # (payee, customer) -> shares of two neighbouring bins holding two or more
+    for (payee, cid, b), hits in bins.items():
+        if (stats.get((payee, cid)) or {}).get("hits"):
+            continue  # a to-the-cent cycle of the pair is reported by the main finder
+        merged = hits + bins.get((payee, cid, b + 1), [])
+        if len(merged) >= 2 or links.get((payee, cid)):
+            candidates[(payee, cid)].append(merged)
+    tested = len(counts)
+    positions = MARGIN_MAX / (2 * RATIO_TOL)
+    leads = []
+    for (payee, cid), groups in sorted(candidates.items(), key=lambda kv: (kv[0][0], kv[0][1])):
+        best: list = []
+        for found in groups:
+            found = sorted(found, key=lambda h: (h[3], h[0]["entry_number"], h[1]["entry_number"]))
+            for i, h in enumerate(found):  # the largest group of shares within RATIO_TOL, each payment/receipt once
+                group, used = [], set()
+                for g in found[i:]:
+                    if g[3] - h[3] > 2 * RATIO_TOL * h[3]:
+                        break
+                    if g[0]["entry_number"] not in used and g[1]["entry_number"] not in used:
+                        used.update((g[0]["entry_number"], g[1]["entry_number"]))
+                        group.append(g)
+                if len(group) > len(best):
+                    best = group
+        found = [None] * counts[(payee, cid)]
+        reason = links.get((payee, cid))
+        k = len(best)
+        if k < (1 if reason else MIN_UNLINKED):
+            continue
+        expected = len(found) * (2 * RATIO_TOL) / MARGIN_MAX
+        by_chance = min(1.0, chance(k, expected) * positions * (1 if reason else max(1, tested)))
+        if not reason and by_chance > UNLINKED_MAX_CHANCE:
+            continue
+        total = sum(r["amount"] for _, r, _, _ in best)
+        score = strength(1 - by_chance, total, typical, k) * (1 - by_chance)
+        if k == 1:
+            score = min(score, SINGLE_CAP)
+        if score < 0.05:
+            continue
+        share = statistics.median(h[3] for h in best)
+        payee_label = f"{names.get(payee, payee[1])} ({payee[1]})"
+        cust_label = f"{names.get(('customer', cid), cid)} ({cid})"
+        best.sort(key=lambda h: (h[0]["date"], h[0]["entry_number"]))
+        listed = "; ".join(f"paid {p['entry_number']} {p['date']} {money(p['amount'])} -> received {r['entry_number']} "
+                           f"{r['date']} {money(r['amount'])} ({g} days)" for p, r, g, _ in best)
+        why = f"the payee {reason}" if reason else f"no shared identifying value; linked only by {k} repeated cycles"
+        summary = (f"Customer {cust_label} paid back {share:.1%} of amounts the company had just paid out to "
+                   f"{payee_label} ({why}), the same share each time (the intermediary keeps the rest): {k} cycle(s) "
+                   f"within {WINDOW_DAYS} days, total {money(total)}; {len(found)} payment/receipt pairs of these two "
+                   f"in the window, chance {by_chance:.0%}. {listed}. The ledger ties no person to these entries "
+                   f"beyond the preparer field, so no candidate.")
+        ids = [e for p, r, _, _ in best for e in (p["entry_number"], r["entry_number"])]
+        leads.append(make_lead(PATTERN, ids, request_entry_id=best[0][1]["entry_number"],
+                               counterparties=[cust_label, payee_label], candidate_person_ids=[],
+                               proving_document_kinds=PROVING, strength=round(score, 4), innocent_checks=INNOCENT,
+                               summary=summary, tags=["circular_funding", "returned_share"]
+                               + ([f"link: {reason}"] if reason else [])))
+    return leads
+
+
 @finder(PATTERN, requires=REQUIRES, needs_prepared=False)
 def find(db, people: PeopleGraph) -> tuple[list[Lead], list[str]]:
     columns = table_columns(db)
@@ -161,7 +259,8 @@ def find(db, people: PeopleGraph) -> tuple[list[Lead], list[str]]:
                     st["used"].update((r["entry_number"], p["entry_number"]))
                     st["hits"].append((p, r, gap, exact))
     tested = sum(1 for st in stats.values() if st.get("exact"))
-    leads = []
+    leads = _margin_leads(payments, all_receipts, amounts, links, names, stats, span, typical)
+
     for (payee, cid), st in stats.items():
         if not st["hits"]:
             continue

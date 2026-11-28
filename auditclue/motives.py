@@ -47,6 +47,7 @@ from pydantic import BaseModel, Field
 MATERIAL = 0.5
 BASE_MIN_MULTIPLE = 2.0  # a ratio is recomputed only when the period's profit is at least twice the effect
 PERSON_REF = re.compile(r"\(([A-Za-z]{1,3}-?\d{2,})\)")
+BARE_PERSON_ID = re.compile(r"^[A-Za-z]{1,3}-\d{2,}$")  # a cell that is a person ID alone ("p-00019")
 NUMBER = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
 REQUIRED_HEAD = re.compile(r"required|threshold|limit|covenant level|minimum|maximum|test", re.I)
 REPORTED_HEAD = re.compile(r"reported|actual|achieved|result|value at|measured", re.I)
@@ -407,6 +408,8 @@ def _from_tables(header: dict[str, str], tables, rel: str, fy: int, origin: str)
             for j, cell in enumerate(row):
                 role = own_role if OWN_COLUMN.match(cols[j] or "") else "administers"
                 persons += _persons_in(cell, role)
+                if role == own_role and BARE_PERSON_ID.match((cell or "").strip()):  # task 48: a Person ID column
+                    persons.append(MotivePerson(person_id=cell.strip(), name="", role=role))
             pid = header.get("Person ID", "").strip()
             if pid and not any(p.person_id == pid for p in persons):
                 persons.append(MotivePerson(person_id=pid, name=header.get("Employee", ""), role=own_role))

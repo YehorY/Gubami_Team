@@ -1206,6 +1206,30 @@ def _preparers(ctx: Context, entries: list[str]) -> set[str]:
         f"SELECT preparer_id FROM entries WHERE entry_number IN ({listed})") if (r.get("preparer_id") or "").strip()}
 
 
+def _count_raisers(ctx: Context, x: dict) -> dict[str, tuple[list, list[str]]]:
+    """Task 48: person -> (change-log rows, "old -> new") of rows on the count's adjustment entry or count sheet that
+    raised the counted quantity of this item (the row names the item; its old and new values are quantities and the
+    new one is higher). The counter whose sheet was changed afterwards is not the one who raised it."""
+    out: dict[str, tuple[list, list[str]]] = {}
+    for f in ctx.by_kind.get("changed_by", []):
+        pid = ctx.resolve(f)
+        d = f.details or {}
+        if not pid or not (set(f.entry_ids) & set(x["entries"]) or (f.counterparty or "") == x["ref"]):
+            continue
+        text = " ".join([f.label or "", f.value or "", *d.values()])
+        if not re.search(r"(^|[^0-9A-Za-z])" + re.escape(x["item"]) + r"($|[^0-9A-Za-z])", text) \
+                or not re.search(r"count|quant|qty", text, re.I):
+            continue
+        old = next((_first_number(v) for k, v in d.items() if re.search(r"\bold\b|previous|before|\bfrom\b", k, re.I)), None)
+        new = next((_first_number(v) for k, v in d.items() if re.search(r"\bnew\b|after|\bto\b", k, re.I)), None)
+        if old is None or new is None or new <= old:
+            continue
+        rows, shown = out.setdefault(pid, ([], []))
+        rows.append(f)
+        shown.append(f"{old} -> {new}")
+    return out
+
+
 @crosscheck(B3, needs=(("counted_by",),),
             summary="A signed count above book for an item at a site that a complete held movement listing does not "
                     "support.")
@@ -1261,14 +1285,20 @@ def count_not_supported(ctx: Context) -> list[Mismatch]:
         own = counters & _preparers(ctx, x["entries"])
         own |= {ctx.resolve(f) for f in ctx.by_kind.get("changed_by", []) if ctx.resolve(f) in counters
                 and set(f.entry_ids) & set(x["entries"])}
-        persons = [(p, "counted_and_adjusted") for p in sorted(own)]
-        context = [(p, "counted_by") for p in sorted(counters - own)]
+        raised = _count_raisers(ctx, x)  # task 48: whoever raised this item's count in the change log acted, not the counter
+        persons = [(p, "counted_and_adjusted") for p in sorted(own)] + [
+            (p, "raised the counted quantity") for p in sorted(raised) if p not in own]
+        context = [(p, "counted_by") for p in sorted(counters - own - set(raised))]
         text = (f"Count {x['ref']} on {x['day']} ({x['site'] or 'site not stated'}) records {x['counted']} of "
                 f"{x['item']} against a book quantity of {x['book']}: {gain} more ({share:.1%}"
                 + (f", {money(value)} at unit cost" if x["cost"] is not None else "")
                 + f"; normal count variances in the held sheets stay below {bar:.1%})")
         if own:
             text += "; " + ", ".join(ctx.describe(p) for p in sorted(own)) + " signed the count and acted on its adjustment"
+        if set(raised) - own:
+            text += "; the change log shows " + ", ".join(
+                f"{ctx.describe(p)} raising the counted quantity ({', '.join(raised[p][1])})"
+                for p in sorted(set(raised) - own)) + " after the count was signed"
         if complete and not unit_note:
             text += (f"; the held movement listing {complete[0]} covering {x['item']} at that site shows no inbound "
                      f"movement within {COUNT_LATE_RECEIPT_DAYS} days of the count that would explain it")
@@ -1276,7 +1306,14 @@ def count_not_supported(ctx: Context) -> list[Mismatch]:
             # fact), so the finding shows both documents
             listing = [f for f in ctx.doc_facts(complete[0]) if f.details and x["item"] in f.details.values()][:1] \
                 or ctx.doc_facts(complete[0])[:1]
-            m = ctx.mismatch(B3, [x["fact"]] + x["counters"] + listing, text + ".", Severity(contradiction=0.5),
+            # task 48: the adjustment's own records that restate this count (its voucher's purpose naming the sheet) are
+            # the disputed booking, cited so that they never "explain" it
+            restating = [f for f in ctx.by_kind.get("field", []) if set(f.entry_ids) & set(x["entries"])
+                         and f.document_id != x["doc"] and not f.details and x["ref"] in (f.value or "")
+                         and f.value != x["ref"]][:2]
+            # the change-log rows that raised the count are cited: they restate the disputed count (never "explain" it)
+            m = ctx.mismatch(B3, [x["fact"]] + x["counters"] + listing + [f for p in sorted(raised) for f in raised[p][0]]
+                             + restating, text + ".", Severity(contradiction=0.5),
                              INNOCENT_COUNT,
                              persons=persons, context=context, auto_persons=False, doc_context=False,
                              counterparties=[x["ref"], x["item"]], scheme_entries=x["entries"])
