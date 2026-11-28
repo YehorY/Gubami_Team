@@ -169,6 +169,8 @@ def test_run_end_to_end_offline(mini):
     assert pbc.accuse_calls == 0
 
     rows = [json.loads(line) for line in (root / "practice" / "state" / "steps.jsonl").read_text().splitlines()]
+    assert all(r["type"] in ("step", "intent", "stop") for r in rows)
+    rows = [r for r in rows if r["type"] != "stop"]  # a dry-batch stop line, when the run ended that way
     lines = [r for r in rows if r["type"] == "step"]
     intents = [r for r in rows if r["type"] == "intent"]
     assert len(intents) == len(lines) == len(results)
@@ -540,11 +542,12 @@ def test_a_plain_403_on_one_entry_is_refused_and_skipped(mini):
 # ---------------------------------------------------------------- stop after dry batches
 
 
-def _fake_steps(inv, progress_by_step, monkeypatch):
-    """Replace step() with results carrying the given progress counts (a dict per batch, None = no more)."""
+def _fake_steps(inv, batches, monkeypatch):
+    """Replace step() with results carrying the given progress counts (a dict per batch; "refused" for a batch
+    whose every entry was refused; None = no more)."""
     from auditclue.loop import StepResult
 
-    calls = iter(progress_by_step)
+    calls = iter(batches)
 
     def step(batch=None):
         counts = next(calls, None)
@@ -552,23 +555,30 @@ def _fake_steps(inv, progress_by_step, monkeypatch):
             return None
         number = inv._next_step_number()
         inv._append_line({"type": "step", "step": number})
-        return StepResult(step=number, choice={"entry_id": f"E-{number}"}, progress=counts)
+        if counts == "refused":
+            return StepResult(step=number, choice={"entry_id": f"E-{number}"}, requested=[],
+                              problems={f"E-{number}": "refused: unknown transaction"}, progress=dict(DRY))
+        return StepResult(step=number, choice={"entry_id": f"E-{number}"}, requested=[f"E-{number}"], progress=counts)
 
     monkeypatch.setattr(inv, "step", step)
 
 
-DRY = {"status_changes": 0, "mismatches_added": 0, "person_facts_added": 0}
+DRY = {"status_changes": 0, "mismatches_added": 0, "person_links_added": 0}
+
+
+def _stops(root):
+    rows = [json.loads(line) for line in (root / "practice" / "state" / "steps.jsonl").read_text().splitlines()]
+    return [r for r in rows if r.get("type") == "stop"]
 
 
 def test_run_stops_after_three_dry_batches_and_logs_it(mini, monkeypatch):
     db, root = mini
     inv = investigation(db, FakePbc())
-    _fake_steps(inv, [{**DRY, "status_changes": 2}, DRY, {**DRY, "person_facts_added": 1}, DRY, DRY, DRY, DRY],
+    _fake_steps(inv, [{**DRY, "status_changes": 2}, DRY, {**DRY, "person_links_added": 1}, DRY, DRY, DRY, DRY],
                 monkeypatch)
     results = inv.run()
     assert len(results) == 6 and inv.stop_reason.startswith("no progress")
-    rows = [json.loads(line) for line in (root / "practice" / "state" / "steps.jsonl").read_text().splitlines()]
-    (stop,) = [r for r in rows if r.get("type") == "stop"]
+    (stop,) = _stops(root)
     assert stop["reason"] == "no progress" and stop["dry_batches"] == 3
     assert [c["step"] for c in stop["batches"]] == [4, 5, 6]
     assert all(c == {"step": c["step"], **DRY} for c in stop["batches"])
@@ -585,14 +595,50 @@ def test_dry_batches_zero_disables_the_stop(mini, monkeypatch):
     assert len(inv.run()) == 6 and not inv.stop_reason.startswith("no progress")
 
 
+def test_batches_whose_every_entry_is_refused_stop_after_two_with_their_own_reason(mini, monkeypatch):
+    db, root = mini
+    inv = investigation(db, FakePbc())
+    _fake_steps(inv, [DRY, "refused", DRY, "refused", "refused", DRY], monkeypatch)
+    results = inv.run()
+    assert len(results) == 5 and inv.stop_reason.startswith("all refused")
+    (stop,) = _stops(root)
+    assert stop["reason"] == "all refused" and [b["step"] for b in stop["batches"]] == [4, 5]
+
+
 def test_a_real_step_reports_its_progress_counts(mini):
     db, _ = mini
     inv = investigation(db, FakePbc(), batch=1)
     first = inv.step()
     assert set(first.progress) == set(DRY)
-    assert first.progress["status_changes"] == len(first.status_changes) > 0  # the claim case becomes ready
-    assert first.progress["mismatches_added"] == len(first.mismatches_added)
-    assert first.progress["person_facts_added"] > 0  # the claim form names the claimant by Person ID
+    # the claim case existed (the lead names the claimant) and goes open -> ready: a status change, no new link
+    assert first.progress["status_changes"] == len([c for c in first.status_changes if c["from"] != "new"]) > 0
+    assert first.progress["person_links_added"] == 0
+
+
+def test_documents_naming_only_already_linked_people_are_no_progress(mini):
+    """After the claim, the next requests return supplier invoices naming the clerk who prepared them: new
+    established facts about people already linked, no status change, no mismatch: the run stops."""
+    db, root = mini
+    pbc = FakePbc()
+    inv = investigation(db, pbc, batch=1, dry_batches=2, unit_cap=30)
+    results = inv.run()
+    assert inv.stop_reason.startswith("no progress"), inv.stop_reason
+    assert inv.gateway.units_used() < 30
+    dry = results[-2:]
+    assert all(r.new_facts > 0 and r.progress == DRY for r in dry)  # facts arrived, but linked nobody new
+    (stop,) = _stops(root)
+    assert stop["reason"] == "no progress"
+
+
+def test_a_dry_stop_with_paid_documents_missing_says_downloads_pending(mini):
+    db, root = mini
+    pbc = FlakyPbc(fail_downloads=10 ** 6)  # the claim form never downloads
+    inv = investigation(db, pbc, batch=1, dry_batches=2)
+    inv.run()
+    assert inv.stop_reason.startswith("downloads pending"), inv.stop_reason
+    assert CLAIM_ENTRY in inv.missing_documents()
+    (stop,) = _stops(root)
+    assert stop["reason"] == "downloads pending" and CLAIM_ENTRY in stop["documents_missing"]
 
 
 def test_cli_passes_dry_batches(offline_cli, monkeypatch):

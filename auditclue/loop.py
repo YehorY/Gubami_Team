@@ -5,9 +5,11 @@ graph, ledger leads, facts from documents already held, cross-checks and case fi
 selector for one entry, requests it through the PBC gateway (the only metered call), reads the new
 documents, re-runs the cross-checks, rebuilds the case files and logs what changed to
 `data/<dataset>/state/steps.jsonl`. `run()` repeats until the selector stops, the unit cap is reached or
-`max_steps` is done, or after `dry_batches` consecutive batches without progress (no case changed status, no
-new mismatch, no new established fact naming a staff member): that stop is logged in steps.jsonl with the
-counts, and a later `run()` may continue (a human decision). Nothing here ever calls the accuse endpoint.
+`max_steps` is done, or after `dry_batches` consecutive batches without progress (no existing case changed
+status, no new mismatch of severity MISMATCH_PROGRESS or more, no established fact linking a person to a
+hypothesis they were not yet linked to): that stop ("no progress", or "downloads pending" while paid documents
+are not on disk) is logged in steps.jsonl with the counts, and a later `run()` may continue (a human decision).
+ALL_REFUSED_BATCHES consecutive batches whose every entry was refused stop the run as "all refused". Nothing here ever calls the accuse endpoint.
 
 Paid work is never lost: listed documents missing on disk are downloaded (free) before every step and in
 `prepare()`, and an entry counts as held only when its documents are on disk; an intent line goes to
@@ -36,13 +38,15 @@ from auditclue.cases import CaseFile, build_cases, group_leads, load_entry_peopl
 from auditclue.config import Settings, case_dir
 from auditclue.models import Lead
 from auditclue.people import PeopleGraph
-from auditclue.roles import resolved
+from auditclue.roles import established, resolved
 from auditclue.selector import Choice, Strategy, next_request, ranking, subject_key, why_stopped
 
 STEPS_LOG = "steps.jsonl"
 REFUSED_LOG = "refused.jsonl"
 RANKING_TOP = 10
 DRY_BATCHES = 3  # consecutive batches without progress before run() stops (0 disables)
+ALL_REFUSED_BATCHES = 2  # consecutive batches whose every entry was refused before run() stops
+MISMATCH_PROGRESS = 0.3  # a new mismatch at least this severe is progress
 
 
 class StepResult(BaseModel):
@@ -62,7 +66,7 @@ class StepResult(BaseModel):
     status_changes: list[dict] = Field(default_factory=list)
     units_used: int = 0
     timing: dict[str, float] = Field(default_factory=dict)
-    progress: dict[str, int] = Field(default_factory=dict)  # status_changes, mismatches_added, person_facts_added
+    progress: dict[str, int] = Field(default_factory=dict)  # status_changes, mismatches_added, person_links_added
     dry_run: bool = False
     at: str = ""
 
@@ -569,8 +573,7 @@ class Investigation:
         added = [{"check": m.check, "description": m.description, "entry_ids": list(m.entry_ids),
                   "persons": list(getattr(m, "persons", []))}
                  for m in self.mismatches if (m.check, m.description) not in known_mismatches]
-        progress = {"status_changes": len(changes), "mismatches_added": len(added),
-                    "person_facts_added": sum(1 for f in self.facts if f.fact_id not in known_facts and resolved(f))}
+        progress = self._progress(before, after, changes, known_facts, known_mismatches)
         result = StepResult(step=number, choice=choice_rows[0], choices=choice_rows, requested=requested,
                             problems=problems, download_errors=download_errors, documents=docs,
                             new_facts=len({f.fact_id for f in self.facts} - known_facts), mismatches_added=added,
@@ -582,12 +585,43 @@ class Investigation:
             self.export()
         return result
 
+    def _progress(self, before: dict, after: dict, changes: list[dict], known_facts: set[str],
+                  known_mismatches: set) -> dict[str, int]:
+        """What a batch moved: existing cases that changed status, new mismatches of severity MISMATCH_PROGRESS or
+        more, and (person, hypothesis) links made by a new established fact naming that person. A new fact
+        about a person already linked to the hypothesis is no progress."""
+        new_facts = {f.fact_id: f for f in self.facts if f.fact_id not in known_facts and established(f)}
+        links = 0
+        for key, case in after.items():
+            if key in before:
+                continue
+            cited = {i for comp in case.components for i in comp.fact_ids}
+            cited |= {f.fact_id for f in getattr(case, "component_facts", [])}
+            if any(fid in new_facts and resolved(new_facts[fid]) and new_facts[fid].person_id == case.person_id
+                   for fid in cited):
+                links += 1
+        severe = sum(1 for m in self.mismatches if (m.check, m.description) not in known_mismatches
+                     and float(getattr(m, "severity_hint", 0.0) or 0.0) >= MISMATCH_PROGRESS)
+        return {"status_changes": sum(1 for c in changes if c["from"] != "new"), "mismatches_added": severe,
+                "person_links_added": links}
+
+    def _stop(self, reason: str, text: str, batches: list[dict]) -> None:
+        self.stop_reason = f"{reason}: {text}"
+        row = {"type": "stop", "at": _now(), **self._meta(), "reason": reason, "dry_batches": self.dry_batches,
+               "batches": batches, "units_before": self.gateway.units_used(), "units_used": self.gateway.units_used(),
+               "note": "a later run continues from here (an explicit human decision)"}
+        if self._missing:
+            row["documents_missing"] = {e: len(d) for e, d in self._missing.items()}
+        self._append_line(row)
+
     def run(self, max_steps: int | None = None, on_step=None) -> list[StepResult]:
-        """Steps until the selector stops, the unit cap is reached, `max_steps` are done or `dry_batches`
-        consecutive batches made no progress (logged as a `stop` line; calling run() again continues)."""
+        """Steps until the selector stops, the unit cap is reached, `max_steps` are done, `dry_batches`
+        consecutive batches made no progress or ALL_REFUSED_BATCHES consecutive batches were refused entirely
+        (each logged as a `stop` line; calling run() again continues)."""
         results = []
         dry: list[dict] = []
-        if self.stop_reason.startswith("no progress"):
+        refused: list[dict] = []
+        if self.stop_reason.startswith(("no progress", "downloads pending", "all refused")):
             self.stop_reason = ""
         while max_steps is None or len(results) < max_steps:
             result = self.step(self.batch)
@@ -600,14 +634,25 @@ class Investigation:
                 break
             if result.dry_run or not self.dry_batches:
                 continue
+            all_refused = (not result.requested and bool(result.problems)
+                           and all(str(v).startswith("refused") for v in result.problems.values()))
+            if all_refused:
+                refused.append({"step": result.step, "refused": sorted(result.problems)})
+                if len(refused) >= ALL_REFUSED_BATCHES:
+                    self._stop("all refused", f"{len(refused)} consecutive batches in which every entry was "
+                                              f"refused", refused)
+                    break
+                continue
+            refused = []
             dry = [] if any(result.progress.values()) else dry + [{"step": result.step, **result.progress}]
             if len(dry) >= self.dry_batches:
-                self.stop_reason = (f"no progress: {len(dry)} consecutive batches without a case status change, a "
-                                    f"new mismatch or a new established fact naming a staff member")
-                self._append_line({"type": "stop", "at": _now(), **self._meta(), "reason": "no progress",
-                                   "dry_batches": self.dry_batches, "batches": dry,
-                                   "units_used": self.gateway.units_used(),
-                                   "note": "a later run continues from here (an explicit human decision)"})
+                if self._missing:
+                    self._stop("downloads pending", f"{len(dry)} consecutive batches without progress while "
+                                                    f"{len(self._missing)} paid entr(ies) still have documents "
+                                                    f"missing on disk (retried before every step)", dry)
+                else:
+                    self._stop("no progress", f"{len(dry)} consecutive batches without a case status change, a new "
+                                              f"mismatch or a new person linked to a hypothesis", dry)
                 break
         if max_steps is not None and len(results) >= max_steps and not self.stop_reason:
             self.stop_reason = f"max steps ({max_steps}) done"
