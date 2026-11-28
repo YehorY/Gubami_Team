@@ -120,7 +120,7 @@ export function createMockSnapshot(): Snapshot {
     profile: "practice",
     dataset: "mock data",
     step: 7,
-    labels: { company: "Anron Manufacturing, Inc.", currency: "USD", person_level: true },
+    labels: { company: "Mockridge Fabrication, Inc.", currency: "USD", person_level: true },
     budget: { unit: "entries", cap: 300, spent: 12, floor: 6, control_reserved: 30, control_spent: 1 },
     stage0: {
       ledger_lines: 107930,
@@ -440,7 +440,7 @@ td{padding:7px 4px;border-top:1px solid #e2e4df;vertical-align:top}td:first-chil
 <div class="top"><div><h1>Mockvale Supply Co</h1><div class="muted">Invoice</div></div>
 <div style="text-align:right;font-family:monospace">INV-1207<br>2025-03-25</div></div>
 <table>
-<tr><td>Bill to</td><td>Anron Manufacturing, Inc.</td></tr>
+<tr><td>Bill to</td><td>Mockridge Fabrication, Inc.</td></tr>
 <tr><td>Description</td><td>Consulting services, March</td></tr>
 <tr><td>Amount due</td><td>$9,800.00</td></tr>
 <tr><td>Terms</td><td>Net 30</td></tr>
