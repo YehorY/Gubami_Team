@@ -1581,8 +1581,8 @@
       "covered_by": [
         "claim_above_receipt"
       ],
-      "coverage": "partial",
-      "coverage_note": "a receipt altered to match the claim is not detected",
+      "coverage": "full",
+      "coverage_note": "remaining gap: a receipt altered to match the claim cannot be seen in the documents; nothing to build",
       "cluster_id": "expense_overclaim",
       "in_scope": true,
       "scope_note": "",
@@ -3826,15 +3826,16 @@
         "possible_relative_or_alias"
       ],
       "coverage": "partial",
-      "coverage_note": "above-market prices paid to the related supplier are not checked",
-      "cluster_id": "conflict_of_interest",
+      "coverage_note": "the ownership link is checked; above-market prices paid to the related supplier are the price-drift gap",
+      "cluster_id": "price_drift",
       "in_scope": true,
       "scope_note": "",
       "detectable_with": [
-        "registry_extract",
-        "personnel_file",
+        "ledger",
         "purchase_order",
-        "free records: disclosures register"
+        "supplier_invoice",
+        "free records: item master",
+        "free records: authority matrix"
       ],
       "organiser_listed": true,
       "organiser_pattern": "employee_owned_supplier",
