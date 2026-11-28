@@ -4,18 +4,13 @@ from decimal import Decimal
 import pytest
 
 import minicase
-from auditclue.ingest import open_db
 from auditclue.people import PeopleGraph
 
 
-@pytest.fixture
-def people(tmp_path, monkeypatch):
-    minicase.build(tmp_path, monkeypatch)
-    db = open_db("practice")
-    try:
-        yield PeopleGraph.load(db)
-    finally:
-        db.close()
+@pytest.fixture(scope="module")
+def people(tmp_path_factory):
+    with minicase.session(tmp_path_factory) as db:
+        return PeopleGraph.load(db)
 
 
 def test_by_id_loads_staff(people):
@@ -67,16 +62,10 @@ def test_approval_limit(people):
     assert people.approval_limit("Astronaut") is None
 
 
-def test_load_survives_missing_tables(tmp_path, monkeypatch):
-    minicase.build(tmp_path, monkeypatch)
-    db = open_db("practice")
-    try:
-        db.query("DROP TABLE disclosures")
-        db.query("DROP TABLE delegations")
-        db.query("DROP TABLE authority_matrix")
+def test_load_survives_missing_tables(tmp_path_factory):
+    drops = ("DROP TABLE disclosures", "DROP TABLE delegations", "DROP TABLE authority_matrix")
+    with minicase.session(tmp_path_factory, *drops) as db:
         people = PeopleGraph.load(db)
-    finally:
-        db.close()
 
     assert people.by_id("p-005").name == "Yuki Y. Blackford"
     assert people.disclosures_of("p-005") == []

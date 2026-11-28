@@ -44,3 +44,4 @@ class Lead(BaseModel):
     strength: float = Field(ge=0.0, le=1.0)
     innocent_checks: list[str]
     summary: str
+    request_entry_id: str | None = None  # the single best entry to request first (also entry_ids[0])

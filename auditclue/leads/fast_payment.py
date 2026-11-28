@@ -1,25 +1,28 @@
 """fast_payment: supplier invoices paid much faster than usual.
 
-A payment ("... inv <number>" in the memo, payment source) is matched to the invoice entry of
-the same supplier whose document number is <number>. Its gap (payment date - invoice date) is
-flagged when it is below FAST_RATIO times both the supplier's median gap and the company's
-median gap. A supplier that is always paid quickly therefore never trips the finder; one
+A payment (an entry in an inferred payment source) is linked to the invoice entry of the same
+supplier whose document number its memo references (see `links_cte`). Its gap (payment date -
+invoice date) is flagged when it is below FAST_RATIO times both the supplier's median gap and the
+company's median gap. A supplier that is always paid quickly therefore never trips the finder; one
 payment rushed through for a normally slow-paid supplier does. One lead per supplier.
 
 Scoring discounts suppliers with many payments: with the company-wide fast rate r, a supplier
 with n payments is expected to have r * n fast ones by chance; the Poisson chance of seeing at
-least the observed number lowers the extremity.
+least the observed number lowers the extremity. A single fast payment is weak evidence on its
+own: unless there is an independent free signal (a disclosure naming the supplier, or a supplier
+first seen in the last 5/6 of the ledger period) its strength is capped at SINGLE_CAP.
 """
 
 from auditclue.leads import (
-    COUNTERPARTY_REQUIRES, INVOICE_SOURCES, PAYMENT_SOURCES, candidate_hints, chance, counterparty_cte,
-    counterparty_label, finder, make_lead, money, query_rows, sql_list, strength,
+    COUNTERPARTY_REQUIRES, candidate_hints, chance, counterparty_cte, counterparty_label, finder, links_cte,
+    make_lead, money, payments_health, query_rows, source_roles, strength,
 )
 from auditclue.models import Lead
 from auditclue.people import PeopleGraph
 
 PATTERN = "fast_payment"
 FAST_RATIO = 0.25
+SINGLE_CAP = 0.3
 
 PROVING = ["supplier_invoice", "purchase_order", "goods_receipt", "ap_voucher", "payment_instruction",
            "supplier_contract_file", "vendor_master", "entry_change_history"]
@@ -31,28 +34,18 @@ INNOCENT = [
 ]
 
 
-def _sql(db) -> str:
+def _sql(db, roles) -> str:
     return f"""
-WITH {counterparty_cte(db)},
-inv AS (
-    SELECT supplier_id, document_number AS invoice_no, min(posting_date) AS invoice_date,
-           argMin(entry_number, posting_date) AS invoice_entry,
-           argMin(preparer_id, posting_date) AS invoice_preparer,
-           argMin(approver_id, posting_date) AS invoice_approver
-    FROM cp_entries
-    WHERE source IN {sql_list(INVOICE_SOURCES)} AND document_number != ''
-    GROUP BY supplier_id, document_number
-),
+WITH {counterparty_cte(db)}, {links_cte(roles.invoice_sources, roles.payment_sources, db)},
 pay AS (
     SELECT p.entry_number AS entry_number, p.posting_date AS posting_date, toFloat64(p.amount) AS amount,
            p.supplier_id AS supplier_id, p.supplier_name AS supplier_name,
            p.preparer_id AS preparer_id, p.approver_id AS approver_id,
-           i.invoice_entry AS invoice_entry, i.invoice_preparer AS invoice_preparer,
-           i.invoice_approver AS invoice_approver,
-           dateDiff('day', i.invoice_date, p.posting_date) AS gap
+           l.invoice_entry AS invoice_entry, l.invoice_preparer AS invoice_preparer,
+           l.invoice_approver AS invoice_approver,
+           dateDiff('day', l.invoice_date, p.posting_date) AS gap
     FROM cp_entries AS p
-    INNER JOIN inv AS i ON i.supplier_id = p.supplier_id AND i.invoice_no = p.inv
-    WHERE p.source IN {sql_list(PAYMENT_SOURCES)} AND p.inv != '' AND gap >= 0
+    INNER JOIN cp_links AS l ON l.entry_number = p.entry_number
 ),
 supplier_stats AS (
     SELECT supplier_id, medianExact(gap) AS supplier_median, count() AS supplier_payments
@@ -62,21 +55,29 @@ company AS (
     SELECT medianExact(gap) AS company_median, medianExact(amount) AS typical_amount,
            count() AS company_payments
     FROM pay
+),
+first_seen AS (SELECT supplier_id, min(posting_date) AS first_date FROM cp_entries GROUP BY supplier_id),
+period AS (
+    SELECT min(posting_date) AS start, dateDiff('day', min(posting_date), max(posting_date)) + 1 AS span
+    FROM entries
 )
 SELECT p.supplier_id AS supplier_id, any(p.supplier_name) AS supplier_name,
        any(s.supplier_median) AS supplier_median, any(s.supplier_payments) AS supplier_payments,
        any(c.company_median) AS company_median, any(c.typical_amount) AS typical_amount,
        any(c.company_payments) AS company_payments,
        {FAST_RATIO} * least(any(s.supplier_median), any(c.company_median)) AS threshold,
-       arraySort(x -> tupleElement(x, 3),
+       dateDiff('day', any(pd.start), any(f.first_date)) * 6 > any(pd.span) AS new_supplier,
+       arraySort(x -> (tupleElement(x, 3), -tupleElement(x, 4)),
                  groupArray((p.invoice_entry, p.entry_number, p.gap, p.amount, p.posting_date))) AS hits,
        groupUniqArray(p.preparer_id) AS payment_preparers, groupUniqArray(p.approver_id) AS payment_approvers,
        groupUniqArray(p.invoice_preparer) AS invoice_preparers,
        groupUniqArray(p.invoice_approver) AS invoice_approvers
 FROM pay AS p
 INNER JOIN supplier_stats AS s ON s.supplier_id = p.supplier_id
+INNER JOIN first_seen AS f ON f.supplier_id = p.supplier_id
 CROSS JOIN company AS c
-WHERE p.gap < {FAST_RATIO} * least(s.supplier_median, c.company_median)
+CROSS JOIN period AS pd
+WHERE p.gap >= 0 AND p.gap < {FAST_RATIO} * least(s.supplier_median, c.company_median)
 GROUP BY p.supplier_id
 """
 
@@ -84,7 +85,8 @@ GROUP BY p.supplier_id
 def _lead(row: dict, people: PeopleGraph, fast_rate: float) -> Lead:
     """extremity = 0.5 * (1 - fastest gap / threshold)
                  + 0.5 * (1 - chance(fast count, fast_rate * supplier payments));
-    money = total fast-paid; count = fast payments."""
+    money = total fast-paid; count = fast payments; capped at SINGLE_CAP for a single fast payment
+    without a disclosure on the supplier or a newly seen supplier."""
     hits = row["hits"]
     threshold = float(row["threshold"])
     total = sum(float(h[3]) for h in hits)
@@ -94,27 +96,41 @@ def _lead(row: dict, people: PeopleGraph, fast_rate: float) -> Lead:
         "prepared the invoice": row["invoice_preparers"], "approved the invoice": row["invoice_approvers"],
         "prepared the payment": row["payment_preparers"], "approved the payment": row["payment_approvers"],
     })
+    disclosed = bool(people.disclosures_on_supplier(row["supplier_id"], row["supplier_name"]))
+    corroborated = len(hits) >= 2 or disclosed or bool(row["new_supplier"])
+    score = strength(extremity, total, float(row["typical_amount"]), len(hits))
+    if not corroborated:
+        score = min(score, SINGLE_CAP)
+    signals = [s for s, on in (("an employee disclosed an interest in this supplier", disclosed),
+                               ("the supplier first appears late in the period", bool(row["new_supplier"])))
+               if on]
     listed = "; ".join(f"{h[0]} -> {h[1]} paid {h[4]} after {h[2]} day(s), {money(float(h[3]))}" for h in hits)
     summary = (
         f"{row['supplier_name']} ({row['supplier_id']}): {len(hits)} of {row['supplier_payments']} invoice "
         f"payments made much faster than usual (median gap {float(row['supplier_median']):g} days for this "
         f"supplier, {float(row['company_median']):g} days company-wide; flagged below {threshold:g} days), "
-        f"total {money(total)} (chance of this many at the company-wide fast rate: {by_chance:.0%}). Invoice -> payment entries: {listed}. {hint}"
+        f"total {money(total)} (chance of this many at the company-wide fast rate: {by_chance:.0%})"
+        f"{'; other signals: ' + ', '.join(signals) if signals else ''}"
+        f"{'; a single fast payment with no other signal, so weak' if not corroborated else ''}. "
+        f"Invoice -> payment entries: {listed}. {hint}"
     )
     entry_ids = [e for h in hits for e in (h[0], h[1])]
     return make_lead(
         PATTERN, entry_ids,
         counterparties=[counterparty_label(row["supplier_id"], row["supplier_name"])],
         candidate_person_ids=ids, proving_document_kinds=PROVING,
-        strength=strength(extremity, total, float(row["typical_amount"]), len(hits)),
+        request_entry_id=hits[0][0], strength=score,
         innocent_checks=INNOCENT, summary=summary,
     )
 
 
-@finder(PATTERN, requires=COUNTERPARTY_REQUIRES)
+@finder(PATTERN, requires=COUNTERPARTY_REQUIRES, health=payments_health)
 def find(db, people: PeopleGraph) -> list[Lead]:
     """Supplier invoices paid much faster than that supplier's and the company's median."""
-    rows = query_rows(db, _sql(db))
+    roles = source_roles(db)
+    if not roles.payment_sources:
+        return []
+    rows = query_rows(db, _sql(db, roles))
     if not rows:
         return []
     fast_rate = sum(len(row["hits"]) for row in rows) / int(rows[0]["company_payments"])

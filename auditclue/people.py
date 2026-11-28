@@ -100,6 +100,9 @@ class PeopleGraph:
         return cls(persons, _rows(db, "disclosures", columns), _rows(db, "delegations", columns),
                    _rows(db, "authority_matrix", columns))
 
+    def persons(self) -> list[Person]:
+        return list(self._by_id.values())
+
     def by_id(self, person_id: str) -> Person | None:
         return self._by_id.get((person_id or "").strip())
 

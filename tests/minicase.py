@@ -6,10 +6,13 @@ so tests can assert on exact entry numbers.
 
 import csv
 import gzip
+from contextlib import contextmanager
 from datetime import date, timedelta
 from pathlib import Path
 
-from auditclue.ingest import LEDGER_COLUMNS, ingest
+import pytest
+
+from auditclue.ingest import LEDGER_COLUMNS, ingest, open_db
 
 D0 = date(2025, 1, 1)
 
@@ -32,6 +35,12 @@ SUPPLIERS = [
     ("supplier-006", "Fir Legal LLC", "services", "Town"),          # two under-limit a month apart
     ("supplier-007", "Oak Partners Ltd", "services", "Town"),       # name-matching tests
     ("supplier-008", "Oak Partners Ltd Holdings", "services", "Town"),
+    ("supplier-009", "Gale Retainers LLC", "services", "Town"),     # monthly retainers: not duplicates
+    ("supplier-010", "Hazel Pumps Inc", "goods", "Town"),           # void and reissue in payment source
+    ("supplier-011", "Ivy Valves Co", "goods", "Town"),             # void and reissue via a journal
+    ("supplier-012", "Juniper Labs Co", "services", "Town"),        # invoice and its own reversal
+    ("supplier-013", "Kestrel Linen LLC", "services", "Town"),      # even weekly series under the limit
+    ("supplier-014", "Larch Media Inc", "services", "Town"),        # cluster under a limit approver lacks
 ]
 
 AUTHORITY = [
@@ -44,6 +53,7 @@ AUTHORITY = [
 DISCLOSURES = [
     ("2023-01-04", "Yuki Y. Blackford (p-005)", "Cedar Tools Ltd", "supplier-003", "small shareholding in a supplier"),
     ("2022-05-14", "Ann Q. Clerk (p-001)", "-", "-", "outside directorship"),
+    ("2024-06-01", "Ghost Person (p-999)", "Cedar Tools Ltd", "supplier-003", "family interest"),
 ]
 
 DELEGATIONS = [
@@ -56,6 +66,20 @@ PLANTED = {
     "duplicate_payment": ["AP-0301", "CD-0301", "CD-0302"],
     "split_under_limit": ["AP-0501", "AP-0502", "AP-0503"],
 }
+# The entry an investigator should request first for each planted lead.
+REQUEST_FIRST = {"fast_payment": "AP-0105", "duplicate_payment": "AP-0301", "split_under_limit": "AP-0503"}
+# (pattern, supplier) pairs that must never produce a lead.
+LOOK_ALIKES = [
+    ("fast_payment", "supplier-002"),
+    ("duplicate_payment", "supplier-004"),
+    ("duplicate_payment", "supplier-009"),
+    ("duplicate_payment", "supplier-010"),
+    ("duplicate_payment", "supplier-011"),
+    ("split_under_limit", "supplier-006"),
+    ("split_under_limit", "supplier-012"),
+    ("split_under_limit", "supplier-013"),
+    ("split_under_limit", "supplier-014"),
+]
 
 
 class Ledger:
@@ -126,6 +150,35 @@ def build_ledger() -> Ledger:
               "100.00", "EXP 001 Expenses", "CASH 001 Cash", approver="p-003")
     led.entry("GJ-0704", 143, "General", "GJ-0704", "Wire payment - Oak Partners Ltdx retainer",
               "100.00", "EXP 001 Expenses", "CASH 001 Cash", approver="p-003")
+    # Gale Retainers LLC: four monthly retainers, same amount, distinct numbers, each paid once.
+    for i, day in enumerate([10, 40, 70, 100]):
+        led.invoice(f"AP-090{i + 1}", day, "Gale Retainers LLC", f"2025-000{i + 1}", "3000.00")
+        led.payment(f"CD-090{i + 1}", day + 30, "Gale Retainers LLC", f"2025-000{i + 1}", "3000.00")
+    # Hazel Pumps Inc: paid, the payment voided in the payment source, then reissued.
+    led.invoice("AP-1001", 15, "Hazel Pumps Inc", "INV-3001", "6000.00")
+    led.payment("CD-1001", 45, "Hazel Pumps Inc", "INV-3001", "6000.00")
+    led.entry("CD-1002", 47, "Cash Disbursements", "PAYREF-CD-1002", "AP pymt void - Hazel Pumps Inc inv INV-3001",
+              "6000.00", "CASH 001 Cash", "AP 001 Accounts payable", preparer="p-002", approver="p-004")
+    led.payment("CD-1003", 50, "Hazel Pumps Inc", "INV-3001", "6000.00")
+    # Ivy Valves Co: paid, the payment reversed by a journal, then reissued.
+    led.invoice("AP-1101", 16, "Ivy Valves Co", "INV-4001", "7000.00")
+    led.payment("CD-1101", 46, "Ivy Valves Co", "INV-4001", "7000.00")
+    led.entry("GJ-1101", 48, "General", "GJ-1101", "Reversal of payment - Ivy Valves Co inv INV-4001",
+              "7000.00", "CASH 001 Cash", "AP 001 Accounts payable", approver="p-003")
+    led.payment("CD-1102", 52, "Ivy Valves Co", "INV-4001", "7000.00")
+    # Juniper Labs Co: an under-limit invoice and its own reversal two days later.
+    led.invoice("AP-1201", 150, "Juniper Labs Co", "J-1", "9400.00", approver="p-003")
+    led.entry("AP-1202", 152, "Accounts Payable", "J-1", "Void duplicate entry - Juniper Labs Co inv J-1",
+              "9400.00", "AP 001 Accounts payable", "EXP 001 Expenses", approver="p-003")
+    # Kestrel Linen LLC: an even weekly series of deliveries just under the limit.
+    for i in range(6):
+        led.invoice(f"AP-130{i + 1}", 200 + 7 * i, "Kestrel Linen LLC", f"K-{i}", "9000.00", approver="p-003")
+    # Larch Media Inc: two invoices just under 10,000 within days, approved by the unlimited CFO.
+    led.invoice("AP-1401", 170, "Larch Media Inc", "L-1", "9300.00", approver="p-006")
+    led.invoice("AP-1402", 172, "Larch Media Inc", "L-2", "9600.00", approver="p-006")
+    # Payroll line naming an employee number (coverage report).
+    led.entry("PR-0001", 31, "Payroll", "PAYSLIP-1001", "Payroll 2025-01 employee 1001", "2500.00",
+              "WAGES 001 Wages", "CASH 001 Cash")
     return led
 
 
@@ -156,8 +209,54 @@ def write_case(root: Path) -> None:
     _write_csv(records / "delegations" / "all.csv", ["From", "To", "Valid from", "Valid to", "Scope"], DELEGATIONS)
 
 
-def build(tmp_path: Path, monkeypatch) -> None:
-    """Point AUDIT_CLUE_DATA_DIR at tmp_path and ingest the mini case as dataset 'practice'."""
-    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
-    write_case(tmp_path)
+def build(root: Path, monkeypatch) -> None:
+    """Write and ingest the mini case under root (for ad-hoc probes; tests use `session`)."""
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(root))
+    write_case(root)
     ingest("practice")
+
+
+_ROOT: Path | None = None
+
+
+@contextmanager
+def session(tmp_path_factory, *mutations: str):
+    """Open the mini case (built once per test run, always at the same path) and yield a chDB session.
+
+    chDB runs one embedded server per process, bound to one path, so every test uses this one
+    path and closes its session at once. With `mutations`, the tables are copied into a scratch
+    database, the SQL statements are applied there, and the scratch database is dropped afterwards.
+    """
+    global _ROOT
+    with pytest.MonkeyPatch.context() as mp:
+        if _ROOT is None:
+            root = tmp_path_factory.mktemp("minicase")
+            mp.setenv("AUDIT_CLUE_DATA_DIR", str(root))
+            write_case(root)
+            ingest("practice")
+            _ROOT = root
+        mp.setenv("AUDIT_CLUE_DATA_DIR", str(_ROOT))
+        db = open_db("practice")
+        try:
+            if mutations:
+                tables = db.query("SELECT name FROM system.tables WHERE database = 'default'", "CSV").data()
+                db.query("DROP DATABASE IF EXISTS scratch")
+                db.query("CREATE DATABASE scratch")
+                for name in tables.split():
+                    name = name.strip('"')
+                    db.query(f"CREATE TABLE scratch.`{name}` ENGINE = MergeTree ORDER BY tuple() "
+                             f"AS SELECT * FROM default.`{name}`")
+                db.query("USE scratch")
+                for sql in mutations:
+                    db.query(sql)
+            yield db
+        finally:
+            if mutations:
+                db.query("USE default")
+                db.query("DROP DATABASE IF EXISTS scratch")
+            db.close()
+
+
+def update(table: str, assignment: str, where: str = "1") -> str:
+    """An ALTER TABLE ... UPDATE that completes before returning."""
+    return f"ALTER TABLE {table} UPDATE {assignment} WHERE {where} SETTINGS mutations_sync = 1"
