@@ -160,6 +160,38 @@ def cmd_loop(args: argparse.Namespace) -> None:
         )
 
 
+def cmd_replay(args: argparse.Namespace) -> None:
+    from pathlib import Path
+    from auditclue.replay import replay
+
+    report = replay(
+        args.dataset,
+        rounds=args.rounds,
+        batch_size=args.batch_size,
+        unit_cap=args.unit_cap,
+        max_dry_rounds=args.max_dry_rounds,
+        mode=args.mode,
+        method=args.method,
+        source_data_dir=Path(args.source_dir) if args.source_dir else None,
+    )
+    if args.json:
+        print(json.dumps(report, indent=2))
+        return
+    print(
+        f"replay {report['dataset']} mode={report['mode']} method={report['method']} "
+        f"oracle={report['oracle_entries']} spent={report['total_units_spent']}/{report['unit_cap']} "
+        f"stop={report['stop_reason']} max_per_subject={report['max_buys_per_subject']}"
+    )
+    print(f"  ready_persons ({len(report['ready_persons'])}): {', '.join(report['ready_persons']) or 'none'}")
+    print(f"  first_discovery_units: {report['first_discovery_units']}")
+    for r in report["rounds"]:
+        bought = ", ".join(f"{b['entry_number']}({b['tier']})" for b in r["bought"])
+        print(
+            f"  round {r['round']}: spent={r['units_spent']} (total={r['total_units_spent']}) "
+            f"ready={r['ready_persons']} bought=[{bought}]"
+        )
+
+
 def cmd_serve(args: argparse.Namespace) -> None:
     import uvicorn
 
@@ -213,6 +245,17 @@ def main(argv: list[str] | None = None) -> None:
     loop_parser.add_argument("--live", action="store_true", help="S5 buys planned entries (metered; capped by [acquire] unit_cap)")
     loop_parser.add_argument("--skip-free", action="store_true", help="reuse existing S0-S3 tables in chDB")
     loop_parser.set_defaults(func=cmd_loop)
+    replay_parser = commands.add_parser("replay", help="offline virtual-zero replay over cached PBC documents (0 API calls)")
+    replay_parser.add_argument("dataset", choices=DATASETS)
+    replay_parser.add_argument("--rounds", type=int, default=10, help="max rounds (default: 10)")
+    replay_parser.add_argument("--batch-size", type=int, default=5, help="entries per round (default: 5)")
+    replay_parser.add_argument("--unit-cap", type=int, default=40, help="virtual budget cap (default: 40)")
+    replay_parser.add_argument("--max-dry-rounds", type=int, default=2, help="stop after N dry rounds (default: 2)")
+    replay_parser.add_argument("--mode", choices=("cached_only", "full"), default="cached_only")
+    replay_parser.add_argument("--method", help="override [prioritize] method (e.g. hybrid_topsis_wpm, simple, vikor)")
+    replay_parser.add_argument("--source-dir", help="optional source AUDIT_CLUE_DATA_DIR containing cached pbc.jsonl")
+    replay_parser.add_argument("--json", action="store_true", help="print full JSON report")
+    replay_parser.set_defaults(func=cmd_replay)
     serve_parser = commands.add_parser("serve", help="serve the read-only API")
     serve_parser.add_argument("--host", default="127.0.0.1")
     serve_parser.add_argument("--port", type=int, default=8000)

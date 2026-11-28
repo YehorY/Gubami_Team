@@ -343,6 +343,7 @@ def prioritize(
     *,
     plan_size_override: int | None = None,
     reference_bounds: tuple[np.ndarray, np.ndarray] | None = None,
+    allowed_entries: set[str] | None = None,
 ) -> dict:
     checks = CheckList("S4")
     summary: dict = {"status": "running", "tables": {}, "metrics": {}}
@@ -417,8 +418,8 @@ def prioritize(
     # Depth-1 profile follow-up (anti-cascade: at most 1 payroll/expense entry per active candidate missing a personnel_file).
     # Unlocks former payroll accounts (`bank_change_history`) and home addresses (`personnel_file`) for suspects named on
     # held vendor/wire documents (practice: Clara N. Merwell, Cyrus C. Halworth, Nora S. Keston) without snowballing.
-    profile_steps = _profile_followups(db, held, params, info)
-    plan = _plan(db, units, held_units, held, plan_size, info, profile_steps=profile_steps)
+    profile_steps = _profile_followups(db, held, params, info, allowed_entries=allowed_entries)
+    plan = _plan(db, units, held_units, held, plan_size, info, profile_steps=profile_steps, allowed_entries=allowed_entries)
     if plan:
         db.query("INSERT INTO request_plan VALUES " + ", ".join(
             f"({p['step']}, {quote(p['entry_number'])}, {p['units']}, {p['cached']}, {quote(p['unit'])}, {quote(p['tier'])}, "
@@ -504,7 +505,14 @@ PROFILE_TRIGGER_ROLES = (
 )
 
 
-def _profile_followups(db: chs.Session, held: set[str], params: dict, info: dict[str, dict]) -> list[dict]:
+def _profile_followups(
+    db: chs.Session,
+    held: set[str],
+    params: dict,
+    info: dict[str, dict],
+    *,
+    allowed_entries: set[str] | None = None,
+) -> list[dict]:
     """Depth-1 personnel_file follow-up: for staff named in active arrangement roles on held documents of
     non-excluded hypotheses who do not yet have a held `personnel_file`, suggest 1 unheld Payroll entry."""
     if not params.get("profile_followups", True) or not table_exists(db, "doc_roles") or not table_exists(db, "documents"):
@@ -529,13 +537,17 @@ def _profile_followups(db: chs.Session, held: set[str], params: dict, info: dict
     if not pids:
         return []
     pid_in = "(" + ", ".join(quote(p) for p in pids) + ")"
+    allowed_sql = ""
+    if allowed_entries is not None:
+        allowed_sql = " AND e.entry_number IN (" + (", ".join(quote(e) for e in sorted(allowed_entries)) or "''") + ")"
     payroll = {}
     for r in rows(
         db,
-        "SELECT pr.person_id AS person_id, argMax(e.entry_number, e.posting_date) AS entry_number, "
+        "SELECT pr.person_id AS person_id, "
+        "argMax(e.entry_number, (toUInt8(e.source = 'Payroll'), e.posting_date)) AS entry_number, "
         "max(toFloat64(e.amount)) AS amount FROM person_roles AS pr "
         "INNER JOIN entries AS e ON e.entry_number = pr.entry_number "
-        f"WHERE pr.role = 'beneficiary' AND e.source = 'Payroll' AND pr.person_id IN {pid_in} "
+        f"WHERE pr.role = 'beneficiary' AND e.source IN ('Payroll', 'Expense Claims') AND pr.person_id IN {pid_in}{allowed_sql} "
         "GROUP BY pr.person_id",
     ):
         if r["entry_number"] not in held:
@@ -568,6 +580,7 @@ def _plan(
     info: dict[str, dict],
     *,
     profile_steps: list[dict] | None = None,
+    allowed_entries: set[str] | None = None,
 ) -> list[dict]:
     """units: (tier, unit_id, hypotheses) in priority order. Returns plan steps covering units.
 
@@ -646,7 +659,12 @@ def _plan(
         unit_subjects = {f"{info[h]['subject_type']}:{info[h]['subject_id']}" for h in hs if h in info}
         if tier != "actor" and unit_subjects and unit_subjects <= planned_subjects:
             continue
-        options = [m for m in by_unit.get(uid, []) if m["entry_number"] not in held and m["entry_number"] not in planned_entries]
+        options = [
+            m for m in by_unit.get(uid, [])
+            if m["entry_number"] not in held
+            and m["entry_number"] not in planned_entries
+            and (allowed_entries is None or m["entry_number"] in allowed_entries)
+        ]
         if not options:
             continue
         primary_schemes = {s for h in hs if h in info for s in info[h].get("schemes", [])}
