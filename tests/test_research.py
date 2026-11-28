@@ -188,7 +188,7 @@ sales commission paid on orders later cancelled""".splitlines()
     "B.r.o.o.k.f.a.n.e", "Brookfane.Talia", "talia_brookfane", "Quillmont's", "QUILLMONT", "Quill mont invoices",
     # non-ASCII look-alikes and invisible characters
     "Вrookfane severance", "Brookfаne severance", "Ｂｒｏｏｋｆａｎｅ",
-    "Brook​fane", "Brook­fane", "Bröökfâne severance",
+    "Brook\u200bfane", "Brook\u00adfane", "Bröökfâne severance",
     # the audited company, cities and sites (round 2, Important 3)
     "Vorlund Fabrication invoices", "Vorlund", "supplier in Tarnham paid fast", "Pellwick Bay supplier",
     "supplier in Pellwick paid fast", "Launch-site integration bay engineer severance",

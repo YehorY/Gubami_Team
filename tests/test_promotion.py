@@ -626,12 +626,12 @@ def test_i2_every_element_has_plain_wording_and_unknown_ones_a_neutral_sentence(
 @pytest.mark.parametrize("reason", [
     "she told me so.” The bank statement doc-ps2 shows the money reached her own account. “End",
     "it is obvious from the file. (payslip doc-ps1 shows a receipt of 9,999.00 on PR-0002)",
-    "first line of the reason is here Second paragraph: the documents show a transfer.",
-    "a line paragraph separator inside the reason text here.",
+    "first line of the reason is here\u2028Second paragraph: the documents show a transfer.",
+    "a line\u2029paragraph separator inside the reason text here.",
     "a next-line\u0085character inside the reason text right here.",
     "Odo T. Marrick is the one who really did this in my view, not Lior.",
     "Marrick is the one who really did this in my view, not the accused.",
-    "I am con​fident she knew of the account change at the time it was made.",
+    "I am con\u200bfident she knew of the account change at the time it was made.",
     "I am con.fident she knew of the account change at the time it was made.",
     "She probably knew of the change, given her role in the payroll team.",
     "I suspect she knew of the change, given her role in the payroll team.",
