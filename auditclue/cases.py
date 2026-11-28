@@ -177,7 +177,7 @@ def group_leads(leads: list[Lead], people: PeopleGraph | None = None) -> list[Hy
         scheme = SCHEME_OF_PATTERN.get(members[0].pattern, members[0].pattern.removeprefix("crosscheck:"))
         subject_id, subject_name = _subject(members[0].counterparties[0]) if members[0].counterparties else ("", "")
         digest = hashlib.sha1(json.dumps([scheme, list(key[1]) if isinstance(key[1], tuple) else key[1]])
-                              .encode()).hexdigest()[:10]
+                              .encode(), usedforsecurity=False).hexdigest()[:10]
         out.append(Hypothesis(
             hypothesis_id=f"H-{digest}", subject_id=subject_id, subject_name=subject_name, scheme=scheme,
             subject_kind=_subject_kind(subject_id, scheme, people),
@@ -240,7 +240,7 @@ def strong_leads(leads: list[Lead]) -> dict[str, dict]:
 
 def _mismatch_lead(m: MismatchRef) -> Lead:
     """Same shape as `auditclue.crosschecks.mismatches_to_leads`, without importing the package."""
-    digest = hashlib.sha1(",".join(sorted(m.fact_ids)).encode()).hexdigest()[:10]
+    digest = hashlib.sha1(",".join(sorted(m.fact_ids)).encode(), usedforsecurity=False).hexdigest()[:10]
     pattern = f"crosscheck:{m.check}"
     return Lead(lead_id=f"{pattern}-{digest}", pattern=pattern, entry_ids=list(m.entry_ids),
                 counterparties=list(m.counterparties), candidate_person_ids=list(m.persons), proving_document_kinds=[],
