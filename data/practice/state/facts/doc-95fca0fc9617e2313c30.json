@@ -1,0 +1,146 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-95fca0fc9617e2313c30",
+ "filename": "expense_receipt-11919.2.pdf",
+ "sha256": "1b8aa2bd7c40607171d73f7075dd4608d1f8433e95e2e82127066e26c0561627",
+ "llm_pending": true,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-81027b1a26975a04",
+   "document_id": "doc-95fca0fc9617e2313c30",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "field",
+   "label": "Receipt No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2613532",
+   "value": "R2613532",
+   "date": null,
+   "quote": "Receipt No.: R2613532",
+   "locator": "page 1 line 6",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-39dd562b083840a3",
+   "document_id": "doc-95fca0fc9617e2313c30",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2613532",
+   "value": "2025-04-16",
+   "date": "2025-04-16",
+   "quote": "Date: 16 April 2025",
+   "locator": "page 1 line 7",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fbe648a40cdfb39c",
+   "document_id": "doc-95fca0fc9617e2313c30",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "field",
+   "label": "Paid by",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2613532",
+   "value": "personal card",
+   "date": null,
+   "quote": "Paid by: personal card",
+   "locator": "page 1 line 8",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bc76bae64d9811d1",
+   "document_id": "doc-95fca0fc9617e2313c30",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "amount",
+   "label": "Meals and entertainment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2613532",
+   "value": "166.39",
+   "date": null,
+   "quote": "Meals and entertainment: 166.39",
+   "locator": "page 1 line 11",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c16961fb410ca134",
+   "document_id": "doc-95fca0fc9617e2313c30",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "amount",
+   "label": "Tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2613532",
+   "value": "9.98",
+   "date": null,
+   "quote": "Tax: 9.98",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-24e5e4a647baebb0",
+   "document_id": "doc-95fca0fc9617e2313c30",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2613532",
+   "value": "176.37",
+   "date": null,
+   "quote": "Total: USD 176.37",
+   "locator": "page 1 line 15",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

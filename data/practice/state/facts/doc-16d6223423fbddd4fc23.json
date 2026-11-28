@@ -1,0 +1,102 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-16d6223423fbddd4fc23",
+ "filename": "entry_change_history-11449.csv",
+ "sha256": "eb3530123fca112153e088093d3b75a71cd415b63ff50693f2a825fe37a2fd37",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-45463298937ecec8",
+   "document_id": "doc-16d6223423fbddd4fc23",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0011449"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0011449",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-89e6177080eb298d",
+   "document_id": "doc-16d6223423fbddd4fc23",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0011449"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0011449",
+   "value": "GJ-2025-0011449",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0011449",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-00e8769450ae10ed",
+   "document_id": "doc-16d6223423fbddd4fc23",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0011449"
+   ],
+   "kind": "field",
+   "label": "Records",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0011449",
+   "value": "GJ-2025-0011449, p-00255",
+   "date": null,
+   "quote": "Records: GJ-2025-0011449, p-00255",
+   "locator": "header \"Records\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e73f1005331fa808",
+   "document_id": "doc-16d6223423fbddd4fc23",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0011449"
+   ],
+   "kind": "field",
+   "label": "Further changes",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0011449",
+   "value": "no",
+   "date": null,
+   "quote": "Further changes: no",
+   "locator": "header \"Further changes\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

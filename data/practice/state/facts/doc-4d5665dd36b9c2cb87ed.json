@@ -1,0 +1,102 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-4d5665dd36b9c2cb87ed",
+ "filename": "account_holder-ACCT-593913530644.html",
+ "sha256": "5252a33188add73dd6d4e306c8c4163d137be500241072c5e674590708c24c52",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-df0b6f6f0c4563dd",
+   "document_id": "doc-4d5665dd36b9c2cb87ed",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-593913530644",
+   "value": "ACCT-593913530644",
+   "date": null,
+   "quote": "Account: ACCT-593913530644",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ea02492b10be52a0",
+   "document_id": "doc-4d5665dd36b9c2cb87ed",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "name",
+   "counterparty": "ACCT-593913530644",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Omar F. Carrman",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-938ab370511b882c",
+   "document_id": "doc-4d5665dd36b9c2cb87ed",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-593913530644",
+   "value": "6665 Larch Lane; Wexcombe",
+   "date": null,
+   "quote": "Holder address: 6665 Larch Lane; Wexcombe",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-48ebec8a21352f6d",
+   "document_id": "doc-4d5665dd36b9c2cb87ed",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-593913530644",
+   "value": "Brightwater Mutual",
+   "date": null,
+   "quote": "Bank: Brightwater Mutual",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

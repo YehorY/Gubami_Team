@@ -1,0 +1,1219 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-60f78d63c805ebe02285",
+ "filename": "expense_claims_list-p-00257.csv",
+ "sha256": "ca0c811869b381ae29c91cb3ba2161f617770414b60d70f349c6fe2e8d505529",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-2bf0068c71dab17b",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00257",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f8ad041781771c3c",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Esme D. Northwell",
+   "person_id": "p-00257",
+   "resolution": "id",
+   "counterparty": "p-00257",
+   "value": "620901",
+   "date": null,
+   "quote": "Employee number: 620901",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1f6fbe4bdd5b6c4c",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Esme D. Northwell",
+   "person_id": "p-00257",
+   "resolution": "id",
+   "counterparty": "p-00257",
+   "value": null,
+   "date": null,
+   "quote": "Name: Esme D. Northwell",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bb86b02ab9495488",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Esme D. Northwell",
+   "person_id": "p-00257",
+   "resolution": "id",
+   "counterparty": "p-00257",
+   "value": "p-00257",
+   "date": null,
+   "quote": "Person ID: p-00257",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7809fdc205d71f3c",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "field",
+   "label": "Page",
+   "subject_name": "Esme D. Northwell",
+   "person_id": "p-00257",
+   "resolution": "id",
+   "counterparty": "p-00257",
+   "value": "1",
+   "date": null,
+   "quote": "Page: 1",
+   "locator": "header \"Page\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ed9b5184c26d973b",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "field",
+   "label": "Further pages",
+   "subject_name": "Esme D. Northwell",
+   "person_id": "p-00257",
+   "resolution": "id",
+   "counterparty": "p-00257",
+   "value": "no",
+   "date": null,
+   "quote": "Further pages: no",
+   "locator": "header \"Further pages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-21fb45c4082dc08f",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-5199",
+   "value": null,
+   "date": "2025-01-01",
+   "quote": "EC-5199 | 2025-01-01 | 428.34 | Emil K. Merwood (p-00339) | 2025-01-06 | GJ-2025-0000191",
+   "locator": "table 1 row 1 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5199",
+    "Submitted on": "2025-01-01",
+    "Amount": "428.34",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-01-06",
+    "Journal entry": "GJ-2025-0000191"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ef8790ba36aaa915",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-5214",
+   "value": null,
+   "date": "2025-01-02",
+   "quote": "EC-5214 | 2025-01-02 | 89.73 | Emil K. Merwood (p-00339) | 2025-01-09 | GJ-2025-0000640",
+   "locator": "table 1 row 2 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5214",
+    "Submitted on": "2025-01-02",
+    "Amount": "89.73",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-01-09",
+    "Journal entry": "GJ-2025-0000640"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8c619061f94442dc",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-5217",
+   "value": null,
+   "date": "2025-01-03",
+   "quote": "EC-5217 | 2025-01-03 | 183.05 | Emil K. Merwood (p-00339) | 2025-01-10 | GJ-2025-0000707",
+   "locator": "table 1 row 3 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5217",
+    "Submitted on": "2025-01-03",
+    "Amount": "183.05",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-01-10",
+    "Journal entry": "GJ-2025-0000707"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-879537e92a6fe4fb",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-5251",
+   "value": null,
+   "date": "2025-01-15",
+   "quote": "EC-5251 | 2025-01-15 | 464.84 | Emil K. Merwood (p-00339) | 2025-01-17 | GJ-2025-0001279",
+   "locator": "table 1 row 4 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5251",
+    "Submitted on": "2025-01-15",
+    "Amount": "464.84",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-01-17",
+    "Journal entry": "GJ-2025-0001279"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b29d919e6bdd81dd",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-5438",
+   "value": null,
+   "date": "2025-02-21",
+   "quote": "EC-5438 | 2025-02-21 | 155.83 | Emil K. Merwood (p-00339) | 2025-02-27 | GJ-2025-0006019",
+   "locator": "table 1 row 5 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5438",
+    "Submitted on": "2025-02-21",
+    "Amount": "155.83",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-02-27",
+    "Journal entry": "GJ-2025-0006019"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b8e8ecdcb06e9a6b",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-5537",
+   "value": null,
+   "date": "2025-03-18",
+   "quote": "EC-5537 | 2025-03-18 | 483.37 | Emil K. Merwood (p-00339) | 2025-03-20 | GJ-2025-0008180",
+   "locator": "table 1 row 6 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5537",
+    "Submitted on": "2025-03-18",
+    "Amount": "483.37",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-03-20",
+    "Journal entry": "GJ-2025-0008180"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-944a840ad26a90e9",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-5562",
+   "value": null,
+   "date": "2025-03-21",
+   "quote": "EC-5562 | 2025-03-21 | 51.18 | Emil K. Merwood (p-00339) | 2025-03-26 | GJ-2025-0008979",
+   "locator": "table 1 row 7 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5562",
+    "Submitted on": "2025-03-21",
+    "Amount": "51.18",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-03-26",
+    "Journal entry": "GJ-2025-0008979"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4661d65d39f768ee",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-5708",
+   "value": null,
+   "date": "2025-04-16",
+   "quote": "EC-5708 | 2025-04-16 | 498.37 | Emil K. Merwood (p-00339) | 2025-04-23 | GJ-2025-0011919",
+   "locator": "table 1 row 8 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5708",
+    "Submitted on": "2025-04-16",
+    "Amount": "498.37",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-04-23",
+    "Journal entry": "GJ-2025-0011919"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cb442a0b1d5924bd",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-5770",
+   "value": null,
+   "date": "2025-04-25",
+   "quote": "EC-5770 | 2025-04-25 | 465.45 | Emil K. Merwood (p-00339) | 2025-05-02 | GJ-2025-0013393",
+   "locator": "table 1 row 9 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5770",
+    "Submitted on": "2025-04-25",
+    "Amount": "465.45",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-05-02",
+    "Journal entry": "GJ-2025-0013393"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-de668d2950f879af",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-5839",
+   "value": null,
+   "date": "2025-05-12",
+   "quote": "EC-5839 | 2025-05-12 | 713.36 | Peter L. Pemmore (p-00005) | 2025-05-19 | GJ-2025-0015002",
+   "locator": "table 1 row 10 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5839",
+    "Submitted on": "2025-05-12",
+    "Amount": "713.36",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-05-19",
+    "Journal entry": "GJ-2025-0015002"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b554aa06aa902866",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-5886",
+   "value": null,
+   "date": "2025-05-20",
+   "quote": "EC-5886 | 2025-05-20 | 170.35 | Emil K. Merwood (p-00339) | 2025-05-28 | GJ-2025-0016344",
+   "locator": "table 1 row 11 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5886",
+    "Submitted on": "2025-05-20",
+    "Amount": "170.35",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-05-28",
+    "Journal entry": "GJ-2025-0016344"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e198745d8c503126",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-5942",
+   "value": null,
+   "date": "2025-05-30",
+   "quote": "EC-5942 | 2025-05-30 | 472.59 | Emil K. Merwood (p-00339) | 2025-06-05 | GJ-2025-0017370",
+   "locator": "table 1 row 12 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5942",
+    "Submitted on": "2025-05-30",
+    "Amount": "472.59",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-06-05",
+    "Journal entry": "GJ-2025-0017370"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-07a55ef680f39524",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-6038",
+   "value": null,
+   "date": "2025-06-20",
+   "quote": "EC-6038 | 2025-06-20 | 477.10 | Emil K. Merwood (p-00339) | 2025-06-23 | GJ-2025-0019044",
+   "locator": "table 1 row 13 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6038",
+    "Submitted on": "2025-06-20",
+    "Amount": "477.10",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-06-23",
+    "Journal entry": "GJ-2025-0019044"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6b02baf6842b28e5",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-6072",
+   "value": null,
+   "date": "2025-06-20",
+   "quote": "EC-6072 | 2025-06-20 | 16.12 | Emil K. Merwood (p-00339) | 2025-06-26 | GJ-2025-0019827",
+   "locator": "table 1 row 14 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6072",
+    "Submitted on": "2025-06-20",
+    "Amount": "16.12",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-06-26",
+    "Journal entry": "GJ-2025-0019827"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-efc641489b41d5d8",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-6152",
+   "value": null,
+   "date": "2025-07-03",
+   "quote": "EC-6152 | 2025-07-03 | 243.85 | Emil K. Merwood (p-00339) | 2025-07-10 | GJ-2025-0021299",
+   "locator": "table 1 row 15 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6152",
+    "Submitted on": "2025-07-03",
+    "Amount": "243.85",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-07-10",
+    "Journal entry": "GJ-2025-0021299"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-319809b779f768b0",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-6161",
+   "value": null,
+   "date": "2025-07-03",
+   "quote": "EC-6161 | 2025-07-03 | 485.69 | Emil K. Merwood (p-00339) | 2025-07-11 | GJ-2025-0021414",
+   "locator": "table 1 row 16 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6161",
+    "Submitted on": "2025-07-03",
+    "Amount": "485.69",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-07-11",
+    "Journal entry": "GJ-2025-0021414"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0bf9106f68936cfb",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-6289",
+   "value": null,
+   "date": "2025-07-28",
+   "quote": "EC-6289 | 2025-07-28 | 184.00 | Emil K. Merwood (p-00339) | 2025-07-31 | GJ-2025-0023819",
+   "locator": "table 1 row 17 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6289",
+    "Submitted on": "2025-07-28",
+    "Amount": "184.00",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-07-31",
+    "Journal entry": "GJ-2025-0023819"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e2a00839f3a680e4",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-6297",
+   "value": null,
+   "date": "2025-07-29",
+   "quote": "EC-6297 | 2025-07-29 | 469.15 | Emil K. Merwood (p-00339) | 2025-08-04 | GJ-2025-0023971",
+   "locator": "table 1 row 18 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6297",
+    "Submitted on": "2025-07-29",
+    "Amount": "469.15",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-08-04",
+    "Journal entry": "GJ-2025-0023971"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0f1bb7827c0ae126",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-6309",
+   "value": null,
+   "date": "2025-07-29",
+   "quote": "EC-6309 | 2025-07-29 | 464.41 | Emil K. Merwood (p-00339) | 2025-08-05 | GJ-2025-0024168",
+   "locator": "table 1 row 19 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6309",
+    "Submitted on": "2025-07-29",
+    "Amount": "464.41",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-08-05",
+    "Journal entry": "GJ-2025-0024168"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-be7ca23ee3740ea4",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-6325",
+   "value": null,
+   "date": "2025-07-31",
+   "quote": "EC-6325 | 2025-07-31 | 227.58 | Emil K. Merwood (p-00339) | 2025-08-07 | GJ-2025-0024477",
+   "locator": "table 1 row 20 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6325",
+    "Submitted on": "2025-07-31",
+    "Amount": "227.58",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-08-07",
+    "Journal entry": "GJ-2025-0024477"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3c27f87e812e1629",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-6378",
+   "value": null,
+   "date": "2025-08-15",
+   "quote": "EC-6378 | 2025-08-15 | 48.45 | Emil K. Merwood (p-00339) | 2025-08-19 | GJ-2025-0025473",
+   "locator": "table 1 row 21 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6378",
+    "Submitted on": "2025-08-15",
+    "Amount": "48.45",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-08-19",
+    "Journal entry": "GJ-2025-0025473"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-df73cb72165e9ea3",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-6415",
+   "value": null,
+   "date": "2025-08-19",
+   "quote": "EC-6415 | 2025-08-19 | 33.39 | Emil K. Merwood (p-00339) | 2025-08-25 | GJ-2025-0025994",
+   "locator": "table 1 row 22 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6415",
+    "Submitted on": "2025-08-19",
+    "Amount": "33.39",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-08-25",
+    "Journal entry": "GJ-2025-0025994"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e8ca7875e0e461c2",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-6446",
+   "value": null,
+   "date": "2025-08-22",
+   "quote": "EC-6446 | 2025-08-22 | 35.83 | Emil K. Merwood (p-00339) | 2025-08-29 | GJ-2025-0027022",
+   "locator": "table 1 row 23 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6446",
+    "Submitted on": "2025-08-22",
+    "Amount": "35.83",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-08-29",
+    "Journal entry": "GJ-2025-0027022"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8d4776cdf49bb338",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-6529",
+   "value": null,
+   "date": "2025-09-05",
+   "quote": "EC-6529 | 2025-09-05 | 462.29 | Emil K. Merwood (p-00339) | 2025-09-12 | GJ-2025-0028384",
+   "locator": "table 1 row 24 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6529",
+    "Submitted on": "2025-09-05",
+    "Amount": "462.29",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-09-12",
+    "Journal entry": "GJ-2025-0028384"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0794834f8a2b4a03",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-6543",
+   "value": null,
+   "date": "2025-09-12",
+   "quote": "EC-6543 | 2025-09-12 | 395.58 | Emil K. Merwood (p-00339) | 2025-09-15 | GJ-2025-0028565",
+   "locator": "table 1 row 25 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6543",
+    "Submitted on": "2025-09-12",
+    "Amount": "395.58",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-09-15",
+    "Journal entry": "GJ-2025-0028565"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c6f51729e0a33d82",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-6557",
+   "value": null,
+   "date": "2025-09-10",
+   "quote": "EC-6557 | 2025-09-10 | 461.08 | Emil K. Merwood (p-00339) | 2025-09-17 | GJ-2025-0028793",
+   "locator": "table 1 row 26 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6557",
+    "Submitted on": "2025-09-10",
+    "Amount": "461.08",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-09-17",
+    "Journal entry": "GJ-2025-0028793"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b397be17166fdebd",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-6805",
+   "value": null,
+   "date": "2025-10-27",
+   "quote": "EC-6805 | 2025-10-27 | 192.62 | Emil K. Merwood (p-00339) | 2025-10-29 | GJ-2025-0034143",
+   "locator": "table 1 row 27 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6805",
+    "Submitted on": "2025-10-27",
+    "Amount": "192.62",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-10-29",
+    "Journal entry": "GJ-2025-0034143"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-049b5eb9d32d5a62",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-6927",
+   "value": null,
+   "date": "2025-11-10",
+   "quote": "EC-6927 | 2025-11-10 | 713.47 | Peter L. Pemmore (p-00005) | 2025-11-13 | GJ-2025-0036208",
+   "locator": "table 1 row 28 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6927",
+    "Submitted on": "2025-11-10",
+    "Amount": "713.47",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-11-13",
+    "Journal entry": "GJ-2025-0036208"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-41454e4524bff750",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-6958",
+   "value": null,
+   "date": "2025-11-14",
+   "quote": "EC-6958 | 2025-11-14 | 382.92 | Emil K. Merwood (p-00339) | 2025-11-20 | GJ-2025-0036902",
+   "locator": "table 1 row 29 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6958",
+    "Submitted on": "2025-11-14",
+    "Amount": "382.92",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-11-20",
+    "Journal entry": "GJ-2025-0036902"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-407a176f3d900058",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-6981",
+   "value": null,
+   "date": "2025-11-20",
+   "quote": "EC-6981 | 2025-11-20 | 146.33 | Emil K. Merwood (p-00339) | 2025-11-26 | GJ-2025-0037917",
+   "locator": "table 1 row 30 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6981",
+    "Submitted on": "2025-11-20",
+    "Amount": "146.33",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-11-26",
+    "Journal entry": "GJ-2025-0037917"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c042a069d9304da7",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-7046",
+   "value": null,
+   "date": "2025-12-05",
+   "quote": "EC-7046 | 2025-12-05 | 58.02 | Emil K. Merwood (p-00339) | 2025-12-09 | GJ-2025-0039319",
+   "locator": "table 1 row 31 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-7046",
+    "Submitted on": "2025-12-05",
+    "Amount": "58.02",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2025-12-09",
+    "Journal entry": "GJ-2025-0039319"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-356b6536cab953b9",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-7196",
+   "value": null,
+   "date": "2026-01-07",
+   "quote": "EC-7196 | 2026-01-07 | 1147.40 | Peter L. Pemmore (p-00005) | 2026-01-15 | GJ-2026-0043304",
+   "locator": "table 1 row 32 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-7196",
+    "Submitted on": "2026-01-07",
+    "Amount": "1147.40",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2026-01-15",
+    "Journal entry": "GJ-2026-0043304"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5a1f99f15cb16769",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-7210",
+   "value": null,
+   "date": "2026-01-14",
+   "quote": "EC-7210 | 2026-01-14 | 754.47 | Peter L. Pemmore (p-00005) | 2026-01-20 | GJ-2026-0043566",
+   "locator": "table 1 row 33 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-7210",
+    "Submitted on": "2026-01-14",
+    "Amount": "754.47",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2026-01-20",
+    "Journal entry": "GJ-2026-0043566"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5759cbc2c2c4a1e2",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-7215",
+   "value": null,
+   "date": "2026-01-16",
+   "quote": "EC-7215 | 2026-01-16 | 307.30 | Emil K. Merwood (p-00339) | 2026-01-21 | GJ-2026-0043771",
+   "locator": "table 1 row 34 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-7215",
+    "Submitted on": "2026-01-16",
+    "Amount": "307.30",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2026-01-21",
+    "Journal entry": "GJ-2026-0043771"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-45492bb97f9bfcb5",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-7254",
+   "value": null,
+   "date": "2026-01-23",
+   "quote": "EC-7254 | 2026-01-23 | 346.71 | Emil K. Merwood (p-00339) | 2026-01-29 | GJ-2026-0044917",
+   "locator": "table 1 row 35 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-7254",
+    "Submitted on": "2026-01-23",
+    "Amount": "346.71",
+    "Approved by": "Emil K. Merwood (p-00339)",
+    "Reimbursed on": "2026-01-29",
+    "Journal entry": "GJ-2026-0044917"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e3d647ac68bc07c2",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-7255",
+   "value": null,
+   "date": "2026-01-23",
+   "quote": "EC-7255 | 2026-01-23 | 1152.23 | Peter L. Pemmore (p-00005) | 2026-01-29 | GJ-2026-0044957",
+   "locator": "table 1 row 36 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-7255",
+    "Submitted on": "2026-01-23",
+    "Amount": "1152.23",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2026-01-29",
+    "Journal entry": "GJ-2026-0044957"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5b93d0453b4b0b62",
+   "document_id": "doc-60f78d63c805ebe02285",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-7259",
+   "value": null,
+   "date": "2026-01-26",
+   "quote": "EC-7259 | 2026-01-26 | 1175.27 | Peter L. Pemmore (p-00005) | 2026-01-30 | GJ-2026-0045125",
+   "locator": "table 1 row 37 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-7259",
+    "Submitted on": "2026-01-26",
+    "Amount": "1175.27",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2026-01-30",
+    "Journal entry": "GJ-2026-0045125"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

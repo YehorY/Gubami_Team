@@ -1,0 +1,372 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-25b4b389405f2a5c6985",
+ "filename": "claim_form-7373.html",
+ "sha256": "198fa44127f222c32f9f1932ab3f73eca56c869df00c8ffcd3617f92b03e9c08",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-b1f4d83f6045d544",
+   "document_id": "doc-25b4b389405f2a5c6985",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "EC-5505",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d0376c5e94ce7d47",
+   "document_id": "doc-25b4b389405f2a5c6985",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "field",
+   "label": "Claim",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "EC-5505",
+   "value": "EC-5505",
+   "date": null,
+   "quote": "Claim: EC-5505",
+   "locator": "table.kv row \"Claim\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-98db65fe97ca3e10",
+   "document_id": "doc-25b4b389405f2a5c6985",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "date",
+   "label": "Submitted on",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "EC-5505",
+   "value": "2025-03-11",
+   "date": "2025-03-11",
+   "quote": "Submitted on: 2025-03-11",
+   "locator": "table.kv row \"Submitted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ca34dcb52a321e46",
+   "document_id": "doc-25b4b389405f2a5c6985",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "claimed_by",
+   "label": "Claimant",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "EC-5505",
+   "value": null,
+   "date": null,
+   "quote": "Claimant: Omar F. Carrman",
+   "locator": "table.kv row \"Claimant\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d46c338804d7b131",
+   "document_id": "doc-25b4b389405f2a5c6985",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "EC-5505",
+   "value": "699445",
+   "date": null,
+   "quote": "Employee number: 699445",
+   "locator": "table.kv row \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fd2dbbe9eb0e795a",
+   "document_id": "doc-25b4b389405f2a5c6985",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "EC-5505",
+   "value": "p-00053",
+   "date": null,
+   "quote": "Person ID: p-00053",
+   "locator": "table.kv row \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3a6ab63898912d31",
+   "document_id": "doc-25b4b389405f2a5c6985",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "field",
+   "label": "Department",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "EC-5505",
+   "value": "Sales",
+   "date": null,
+   "quote": "Department: Sales",
+   "locator": "table.kv row \"Department\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a777be935a5c24c8",
+   "document_id": "doc-25b4b389405f2a5c6985",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5505",
+   "value": null,
+   "date": null,
+   "quote": "Approved by: Signe H. Marlcombe (p-00089)",
+   "locator": "table.kv row \"Approved by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bb551f86861feb15",
+   "document_id": "doc-25b4b389405f2a5c6985",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "date",
+   "label": "Reimbursed on",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "EC-5505",
+   "value": "2025-03-13",
+   "date": "2025-03-13",
+   "quote": "Reimbursed on: 2025-03-13",
+   "locator": "table.kv row \"Reimbursed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-553ef7e99b1dedc6",
+   "document_id": "doc-25b4b389405f2a5c6985",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "payee_account",
+   "label": "Reimbursed to account",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "EC-5505",
+   "value": "ACCT-593913530644",
+   "date": null,
+   "quote": "Reimbursed to account: ACCT-593913530644",
+   "locator": "table.kv row \"Reimbursed to account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-17f8cb598eda23d9",
+   "document_id": "doc-25b4b389405f2a5c6985",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "amount",
+   "label": "Total claimed",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "EC-5505",
+   "value": "491.06",
+   "date": null,
+   "quote": "Total claimed: USD 491.06",
+   "locator": "table.totals row \"Total claimed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-507141bad8603f7a",
+   "document_id": "doc-25b4b389405f2a5c6985",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "amount",
+   "label": "Claimed",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Park and Fly",
+   "value": "121.65",
+   "date": "2025-02-28",
+   "quote": "1 | Travel | Park and Fly | 2025-02-28 | 121.65 | -",
+   "locator": "lines 1 row 1 col \"Claimed\"",
+   "details": {
+    "Line": "1",
+    "Category": "Travel",
+    "Merchant": "Park and Fly",
+    "Expense date": "2025-02-28",
+    "Claimed": "121.65",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-681e5378adece9ee",
+   "document_id": "doc-25b4b389405f2a5c6985",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "line",
+   "label": "Line",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "EC-5505",
+   "value": "1",
+   "date": "2025-02-28",
+   "quote": "1 | Travel | Park and Fly | 2025-02-28 | 121.65 | -",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Line": "1",
+    "Category": "Travel",
+    "Merchant": "Park and Fly",
+    "Expense date": "2025-02-28",
+    "Claimed": "121.65",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aab9d3797f38bc06",
+   "document_id": "doc-25b4b389405f2a5c6985",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "amount",
+   "label": "Claimed",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "The Copper Pot",
+   "value": "369.41",
+   "date": "2025-02-25",
+   "quote": "2 | Meals and entertainment | The Copper Pot | 2025-02-25 | 369.41 | -",
+   "locator": "lines 1 row 2 col \"Claimed\"",
+   "details": {
+    "Line": "2",
+    "Category": "Meals and entertainment",
+    "Merchant": "The Copper Pot",
+    "Expense date": "2025-02-25",
+    "Claimed": "369.41",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-730be3ff065e1f5d",
+   "document_id": "doc-25b4b389405f2a5c6985",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "line",
+   "label": "Line",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "EC-5505",
+   "value": "2",
+   "date": "2025-02-25",
+   "quote": "2 | Meals and entertainment | The Copper Pot | 2025-02-25 | 369.41 | -",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Line": "2",
+    "Category": "Meals and entertainment",
+    "Merchant": "The Copper Pot",
+    "Expense date": "2025-02-25",
+    "Claimed": "369.41",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

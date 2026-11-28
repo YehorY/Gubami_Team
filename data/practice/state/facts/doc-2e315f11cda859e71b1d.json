@@ -1,0 +1,188 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-2e315f11cda859e71b1d",
+ "filename": "entry_correspondence-7373.html",
+ "sha256": "eda9f7e5cca53f3fb8289fe36d334ead49f6d8d47c53db75dc10ee3835e2f611",
+ "llm_pending": true,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-7220bd7548a26d60",
+   "document_id": "doc-2e315f11cda859e71b1d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0007373",
+   "value": "GJ-2025-0007373, EC-5505, p-00053",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0007373, EC-5505, p-00053",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-197e3b873b8fe941",
+   "document_id": "doc-2e315f11cda859e71b1d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0007373",
+   "value": "2",
+   "date": null,
+   "quote": "Messages found: 2",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cbe92fa893d7b6f7",
+   "document_id": "doc-2e315f11cda859e71b1d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0007373",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-013e6e7ead44791e",
+   "document_id": "doc-2e315f11cda859e71b1d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "Claim EC-6474",
+   "date": "2025-09-04",
+   "quote": "Claim EC-6474 is approved and will be reimbursed in the next run.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Claim EC-6474",
+    "At": "2025-09-04T10:41",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Omar F. Carrman (p-00053)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-27c1e104ab46a896",
+   "document_id": "doc-2e315f11cda859e71b1d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Claim EC-6474",
+   "date": "2025-09-04",
+   "quote": "Claim EC-6474 is approved and will be reimbursed in the next run.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Claim EC-6474",
+    "At": "2025-09-04T10:41",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Omar F. Carrman (p-00053)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e14bc3d7289237d9",
+   "document_id": "doc-2e315f11cda859e71b1d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "Claim EC-6489",
+   "date": "2025-09-05",
+   "quote": "Claim EC-6489 is approved and will be reimbursed in the next run.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Claim EC-6489",
+    "At": "2025-09-05T13:52",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Omar F. Carrman (p-00053)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cf849146647a2a4b",
+   "document_id": "doc-2e315f11cda859e71b1d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Claim EC-6489",
+   "date": "2025-09-05",
+   "quote": "Claim EC-6489 is approved and will be reimbursed in the next run.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Claim EC-6489",
+    "At": "2025-09-05T13:52",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Omar F. Carrman (p-00053)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

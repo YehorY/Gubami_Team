@@ -1,0 +1,102 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-f071cd7bab14f54cbd27",
+ "filename": "account_holder-ACCT-444550069290.html",
+ "sha256": "8f567fb3ea40f9a799c1140aa9527a14d445266370d43fd334bc9fb57696f4c9",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-a08c3c11e08192f0",
+   "document_id": "doc-f071cd7bab14f54cbd27",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-444550069290",
+   "value": "ACCT-444550069290",
+   "date": null,
+   "quote": "Account: ACCT-444550069290",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c07cd0855419c5b4",
+   "document_id": "doc-f071cd7bab14f54cbd27",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Esme D. Northwell",
+   "person_id": "p-00257",
+   "resolution": "name",
+   "counterparty": "ACCT-444550069290",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Esme D. Northwell",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d7588ae16b8b6acb",
+   "document_id": "doc-f071cd7bab14f54cbd27",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-444550069290",
+   "value": "9147 Orchard Avenue; Dunmore",
+   "date": null,
+   "quote": "Holder address: 9147 Orchard Avenue; Dunmore",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0bdc5a37a0df1d54",
+   "document_id": "doc-f071cd7bab14f54cbd27",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-444550069290",
+   "value": "Eastmere Savings Bank",
+   "date": null,
+   "quote": "Bank: Eastmere Savings Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

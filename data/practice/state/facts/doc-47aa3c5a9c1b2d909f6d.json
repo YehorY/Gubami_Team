@@ -1,0 +1,146 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-47aa3c5a9c1b2d909f6d",
+ "filename": "payee_setup-ACCT-397463751968.html",
+ "sha256": "d8063991563e5123a8e1d54a232192991e2d3b5fd15b76b9095a4cfdb655e923",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-741fb2654e641c65",
+   "document_id": "doc-47aa3c5a9c1b2d909f6d",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-397463751968",
+   "value": "ACCT-397463751968",
+   "date": null,
+   "quote": "Account: ACCT-397463751968",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9b9c1daa87937517",
+   "document_id": "doc-47aa3c5a9c1b2d909f6d",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "name",
+   "counterparty": "ACCT-397463751968",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Lena T. Winley",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-de699d883488a79e",
+   "document_id": "doc-47aa3c5a9c1b2d909f6d",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-397463751968",
+   "value": "4305 Cooper Street; Kettering Falls",
+   "date": null,
+   "quote": "Address as keyed: 4305 Cooper Street; Kettering Falls",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9669061a85a757be",
+   "document_id": "doc-47aa3c5a9c1b2d909f6d",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-397463751968",
+   "value": "payroll bank form",
+   "date": null,
+   "quote": "Set up from: payroll bank form",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a86528f4bb9c1a36",
+   "document_id": "doc-47aa3c5a9c1b2d909f6d",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-397463751968",
+   "value": "2025-01-13",
+   "date": "2025-01-13",
+   "quote": "First paid on: 2025-01-13",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7d432eae1b54f362",
+   "document_id": "doc-47aa3c5a9c1b2d909f6d",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-397463751968",
+   "value": "GJ-2025-0000747",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000747",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

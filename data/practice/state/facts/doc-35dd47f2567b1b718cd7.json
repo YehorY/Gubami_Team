@@ -1,0 +1,102 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-35dd47f2567b1b718cd7",
+ "filename": "account_holder-ACCT-632852612109.html",
+ "sha256": "233e65457b70b9ba310493d2ab17951ecd37057846aba3daa075963bc8008e96",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-016955b8374787be",
+   "document_id": "doc-35dd47f2567b1b718cd7",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0011449"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-632852612109",
+   "value": "ACCT-632852612109",
+   "date": null,
+   "quote": "Account: ACCT-632852612109",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-87eae25279b8d30a",
+   "document_id": "doc-35dd47f2567b1b718cd7",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0011449"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Robin P. Fenfield",
+   "person_id": "p-00255",
+   "resolution": "name",
+   "counterparty": "ACCT-632852612109",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Robin P. Fenfield",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-046b67d1696b1c52",
+   "document_id": "doc-35dd47f2567b1b718cd7",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0011449"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-632852612109",
+   "value": "3508 Granary Street; Dunmore",
+   "date": null,
+   "quote": "Holder address: 3508 Granary Street; Dunmore",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b0a1a60ca111bd8f",
+   "document_id": "doc-35dd47f2567b1b718cd7",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0011449"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-632852612109",
+   "value": "Kettering Union Bank",
+   "date": null,
+   "quote": "Bank: Kettering Union Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

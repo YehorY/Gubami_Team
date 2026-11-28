@@ -1,0 +1,1393 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-e2d5fb4a5d0c251b3540",
+ "filename": "expense_claims_list-p-00349.csv",
+ "sha256": "8988b1c9495498d670befd2da6bd051e44bc066b0fa2fc761d86abde25abcd49",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-6c2da9f48c389065",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00349",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e8987ee718204d8e",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "p-00349",
+   "value": "673733",
+   "date": null,
+   "quote": "Employee number: 673733",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3d404976cddf98cd",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "p-00349",
+   "value": null,
+   "date": null,
+   "quote": "Name: Lena T. Winley",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6251d51591cd4afa",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "p-00349",
+   "value": "p-00349",
+   "date": null,
+   "quote": "Person ID: p-00349",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c0e4655ba66e3a7a",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "field",
+   "label": "Page",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "p-00349",
+   "value": "1",
+   "date": null,
+   "quote": "Page: 1",
+   "locator": "header \"Page\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-56ffac9d769486e7",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "field",
+   "label": "Further pages",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "p-00349",
+   "value": "no",
+   "date": null,
+   "quote": "Further pages: no",
+   "locator": "header \"Further pages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f7d1644bca2e1059",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-5221",
+   "value": null,
+   "date": "2025-01-09",
+   "quote": "EC-5221 | 2025-01-09 | 299.93 | Peter L. Pemmore (p-00005) | 2025-01-13 | GJ-2025-0000747",
+   "locator": "table 1 row 1 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5221",
+    "Submitted on": "2025-01-09",
+    "Amount": "299.93",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-01-13",
+    "Journal entry": "GJ-2025-0000747"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-01a1f17d4ffa0902",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-5260",
+   "value": null,
+   "date": "2025-01-17",
+   "quote": "EC-5260 | 2025-01-17 | 99.69 | Peter L. Pemmore (p-00005) | 2025-01-21 | GJ-2025-0001463",
+   "locator": "table 1 row 2 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5260",
+    "Submitted on": "2025-01-17",
+    "Amount": "99.69",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-01-21",
+    "Journal entry": "GJ-2025-0001463"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9cb15025e0797c03",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-5278",
+   "value": null,
+   "date": "2025-01-17",
+   "quote": "EC-5278 | 2025-01-17 | 67.70 | Peter L. Pemmore (p-00005) | 2025-01-23 | GJ-2025-0001800",
+   "locator": "table 1 row 3 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5278",
+    "Submitted on": "2025-01-17",
+    "Amount": "67.70",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-01-23",
+    "Journal entry": "GJ-2025-0001800"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-75eae7fd7463680d",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-5292",
+   "value": null,
+   "date": "2025-01-24",
+   "quote": "EC-5292 | 2025-01-24 | 90.24 | Peter L. Pemmore (p-00005) | 2025-01-27 | GJ-2025-0002374",
+   "locator": "table 1 row 4 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5292",
+    "Submitted on": "2025-01-24",
+    "Amount": "90.24",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-01-27",
+    "Journal entry": "GJ-2025-0002374"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8baaac8ed67992eb",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-5309",
+   "value": null,
+   "date": "2025-01-24",
+   "quote": "EC-5309 | 2025-01-24 | 491.24 | Peter L. Pemmore (p-00005) | 2025-01-30 | GJ-2025-0002721",
+   "locator": "table 1 row 5 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5309",
+    "Submitted on": "2025-01-24",
+    "Amount": "491.24",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-01-30",
+    "Journal entry": "GJ-2025-0002721"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e0cebb49efb0ba90",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-5377",
+   "value": null,
+   "date": "2025-02-05",
+   "quote": "EC-5377 | 2025-02-05 | 462.86 | Peter L. Pemmore (p-00005) | 2025-02-13 | GJ-2025-0004363",
+   "locator": "table 1 row 6 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5377",
+    "Submitted on": "2025-02-05",
+    "Amount": "462.86",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-02-13",
+    "Journal entry": "GJ-2025-0004363"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d8fd2a7372bec104",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-5400",
+   "value": null,
+   "date": "2025-02-13",
+   "quote": "EC-5400 | 2025-02-13 | 485.87 | Peter L. Pemmore (p-00005) | 2025-02-19 | GJ-2025-0004841",
+   "locator": "table 1 row 7 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5400",
+    "Submitted on": "2025-02-13",
+    "Amount": "485.87",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-02-19",
+    "Journal entry": "GJ-2025-0004841"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3df11710ef57a277",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Robert E. Langman",
+   "person_id": "p-00066",
+   "resolution": "id",
+   "counterparty": "EC-5408",
+   "value": null,
+   "date": "2025-02-18",
+   "quote": "EC-5408 | 2025-02-18 | 690.06 | Robert E. Langman (p-00066) | 2025-02-21 | GJ-2025-0005060",
+   "locator": "table 1 row 8 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5408",
+    "Submitted on": "2025-02-18",
+    "Amount": "690.06",
+    "Approved by": "Robert E. Langman (p-00066)",
+    "Reimbursed on": "2025-02-21",
+    "Journal entry": "GJ-2025-0005060"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-85a3f831d782b559",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-5459",
+   "value": null,
+   "date": "2025-02-27",
+   "quote": "EC-5459 | 2025-02-27 | 227.73 | Peter L. Pemmore (p-00005) | 2025-03-04 | GJ-2025-0006450",
+   "locator": "table 1 row 9 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5459",
+    "Submitted on": "2025-02-27",
+    "Amount": "227.73",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-03-04",
+    "Journal entry": "GJ-2025-0006450"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4118a689a005d8ef",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-5622",
+   "value": null,
+   "date": "2025-03-27",
+   "quote": "EC-5622 | 2025-03-27 | 24.60 | Peter L. Pemmore (p-00005) | 2025-04-04 | GJ-2025-0010119",
+   "locator": "table 1 row 10 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5622",
+    "Submitted on": "2025-03-27",
+    "Amount": "24.60",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-04-04",
+    "Journal entry": "GJ-2025-0010119"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f62e3348536a2ded",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-5662",
+   "value": null,
+   "date": "2025-04-10",
+   "quote": "EC-5662 | 2025-04-10 | 229.68 | Peter L. Pemmore (p-00005) | 2025-04-14 | GJ-2025-0010925",
+   "locator": "table 1 row 11 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5662",
+    "Submitted on": "2025-04-10",
+    "Amount": "229.68",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-04-14",
+    "Journal entry": "GJ-2025-0010925"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e41df6f35b89e0c4",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-5706",
+   "value": null,
+   "date": "2025-04-15",
+   "quote": "EC-5706 | 2025-04-15 | 468.12 | Peter L. Pemmore (p-00005) | 2025-04-23 | GJ-2025-0011889",
+   "locator": "table 1 row 12 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5706",
+    "Submitted on": "2025-04-15",
+    "Amount": "468.12",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-04-23",
+    "Journal entry": "GJ-2025-0011889"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8a0c3a51fadbd28c",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-5707",
+   "value": null,
+   "date": "2025-04-18",
+   "quote": "EC-5707 | 2025-04-18 | 248.64 | Peter L. Pemmore (p-00005) | 2025-04-23 | GJ-2025-0011910",
+   "locator": "table 1 row 13 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5707",
+    "Submitted on": "2025-04-18",
+    "Amount": "248.64",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-04-23",
+    "Journal entry": "GJ-2025-0011910"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-541b0068b5827b78",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-5786",
+   "value": null,
+   "date": "2025-05-05",
+   "quote": "EC-5786 | 2025-05-05 | 486.52 | Peter L. Pemmore (p-00005) | 2025-05-07 | GJ-2025-0013853",
+   "locator": "table 1 row 14 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5786",
+    "Submitted on": "2025-05-05",
+    "Amount": "486.52",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-05-07",
+    "Journal entry": "GJ-2025-0013853"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f33a1be429ee6d9c",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-5787",
+   "value": null,
+   "date": "2025-04-30",
+   "quote": "EC-5787 | 2025-04-30 | 453.16 | Peter L. Pemmore (p-00005) | 2025-05-07 | GJ-2025-0013858",
+   "locator": "table 1 row 15 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5787",
+    "Submitted on": "2025-04-30",
+    "Amount": "453.16",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-05-07",
+    "Journal entry": "GJ-2025-0013858"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-45ed6172a3f0856e",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-5800",
+   "value": null,
+   "date": "2025-05-02",
+   "quote": "EC-5800 | 2025-05-02 | 48.64 | Peter L. Pemmore (p-00005) | 2025-05-09 | GJ-2025-0014164",
+   "locator": "table 1 row 16 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5800",
+    "Submitted on": "2025-05-02",
+    "Amount": "48.64",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-05-09",
+    "Journal entry": "GJ-2025-0014164"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-89d2b2e24a42092b",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-5866",
+   "value": null,
+   "date": "2025-05-15",
+   "quote": "EC-5866 | 2025-05-15 | 218.16 | Peter L. Pemmore (p-00005) | 2025-05-22 | GJ-2025-0015507",
+   "locator": "table 1 row 17 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5866",
+    "Submitted on": "2025-05-15",
+    "Amount": "218.16",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-05-22",
+    "Journal entry": "GJ-2025-0015507"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aa2e17cd6fc30944",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-5949",
+   "value": null,
+   "date": "2025-06-03",
+   "quote": "EC-5949 | 2025-06-03 | 499.04 | Peter L. Pemmore (p-00005) | 2025-06-09 | GJ-2025-0017488",
+   "locator": "table 1 row 18 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5949",
+    "Submitted on": "2025-06-03",
+    "Amount": "499.04",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-06-09",
+    "Journal entry": "GJ-2025-0017488"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d5a012fe3226fac3",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-6014",
+   "value": null,
+   "date": "2025-06-13",
+   "quote": "EC-6014 | 2025-06-13 | 171.06 | Peter L. Pemmore (p-00005) | 2025-06-19 | GJ-2025-0018685",
+   "locator": "table 1 row 19 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6014",
+    "Submitted on": "2025-06-13",
+    "Amount": "171.06",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-06-19",
+    "Journal entry": "GJ-2025-0018685"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-80b8bbb9842f32bf",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-6073",
+   "value": null,
+   "date": "2025-06-24",
+   "quote": "EC-6073 | 2025-06-24 | 223.51 | Peter L. Pemmore (p-00005) | 2025-06-26 | GJ-2025-0019829",
+   "locator": "table 1 row 20 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6073",
+    "Submitted on": "2025-06-24",
+    "Amount": "223.51",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-06-26",
+    "Journal entry": "GJ-2025-0019829"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0a550ed2bc538c76",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-6076",
+   "value": null,
+   "date": "2025-06-18",
+   "quote": "EC-6076 | 2025-06-18 | 126.22 | Peter L. Pemmore (p-00005) | 2025-06-26 | GJ-2025-0019861",
+   "locator": "table 1 row 21 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6076",
+    "Submitted on": "2025-06-18",
+    "Amount": "126.22",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-06-26",
+    "Journal entry": "GJ-2025-0019861"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e9a4e8e6a73a4abe",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-6111",
+   "value": null,
+   "date": "2025-06-27",
+   "quote": "EC-6111 | 2025-06-27 | 348.91 | Peter L. Pemmore (p-00005) | 2025-07-02 | GJ-2025-0020544",
+   "locator": "table 1 row 22 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6111",
+    "Submitted on": "2025-06-27",
+    "Amount": "348.91",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-07-02",
+    "Journal entry": "GJ-2025-0020544"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dad02a18ad01ca8e",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-6190",
+   "value": null,
+   "date": "2025-07-11",
+   "quote": "EC-6190 | 2025-07-11 | 31.21 | Peter L. Pemmore (p-00005) | 2025-07-17 | GJ-2025-0021946",
+   "locator": "table 1 row 23 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6190",
+    "Submitted on": "2025-07-11",
+    "Amount": "31.21",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-07-17",
+    "Journal entry": "GJ-2025-0021946"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c58c66c6efdd2d51",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-6231",
+   "value": null,
+   "date": "2025-07-18",
+   "quote": "EC-6231 | 2025-07-18 | 67.81 | Peter L. Pemmore (p-00005) | 2025-07-23 | GJ-2025-0022527",
+   "locator": "table 1 row 24 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6231",
+    "Submitted on": "2025-07-18",
+    "Amount": "67.81",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-07-23",
+    "Journal entry": "GJ-2025-0022527"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b7e815e66303b0fc",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-6248",
+   "value": null,
+   "date": "2025-07-25",
+   "quote": "EC-6248 | 2025-07-25 | 94.29 | Peter L. Pemmore (p-00005) | 2025-07-28 | GJ-2025-0023128",
+   "locator": "table 1 row 25 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6248",
+    "Submitted on": "2025-07-25",
+    "Amount": "94.29",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-07-28",
+    "Journal entry": "GJ-2025-0023128"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9dbd8c8cf6cd2e6b",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-6354",
+   "value": null,
+   "date": "2025-08-11",
+   "quote": "EC-6354 | 2025-08-11 | 34.26 | Peter L. Pemmore (p-00005) | 2025-08-13 | GJ-2025-0025039",
+   "locator": "table 1 row 26 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6354",
+    "Submitted on": "2025-08-11",
+    "Amount": "34.26",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-08-13",
+    "Journal entry": "GJ-2025-0025039"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f3c3186c05246e49",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-6361",
+   "value": null,
+   "date": "2025-08-08",
+   "quote": "EC-6361 | 2025-08-08 | 213.46 | Peter L. Pemmore (p-00005) | 2025-08-14 | GJ-2025-0025212",
+   "locator": "table 1 row 27 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6361",
+    "Submitted on": "2025-08-08",
+    "Amount": "213.46",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-08-14",
+    "Journal entry": "GJ-2025-0025212"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f1eec65caabba87b",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-6482",
+   "value": null,
+   "date": "2025-08-29",
+   "quote": "EC-6482 | 2025-08-29 | 411.14 | Peter L. Pemmore (p-00005) | 2025-09-05 | GJ-2025-0027673",
+   "locator": "table 1 row 28 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6482",
+    "Submitted on": "2025-08-29",
+    "Amount": "411.14",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-09-05",
+    "Journal entry": "GJ-2025-0027673"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-37f28e313f963e5a",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-6698",
+   "value": null,
+   "date": "2025-10-06",
+   "quote": "EC-6698 | 2025-10-06 | 397.96 | Peter L. Pemmore (p-00005) | 2025-10-10 | GJ-2025-0031791",
+   "locator": "table 1 row 29 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6698",
+    "Submitted on": "2025-10-06",
+    "Amount": "397.96",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-10-10",
+    "Journal entry": "GJ-2025-0031791"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b925864463093fab",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-6716",
+   "value": null,
+   "date": "2025-10-13",
+   "quote": "EC-6716 | 2025-10-13 | 32.62 | Peter L. Pemmore (p-00005) | 2025-10-15 | GJ-2025-0032248",
+   "locator": "table 1 row 30 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6716",
+    "Submitted on": "2025-10-13",
+    "Amount": "32.62",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-10-15",
+    "Journal entry": "GJ-2025-0032248"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a4a1aba9a65d1244",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-6776",
+   "value": null,
+   "date": "2025-10-20",
+   "quote": "EC-6776 | 2025-10-20 | 55.46 | Peter L. Pemmore (p-00005) | 2025-10-23 | GJ-2025-0033172",
+   "locator": "table 1 row 31 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6776",
+    "Submitted on": "2025-10-20",
+    "Amount": "55.46",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-10-23",
+    "Journal entry": "GJ-2025-0033172"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3ff424b2ff44f47c",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-6792",
+   "value": null,
+   "date": "2025-10-24",
+   "quote": "EC-6792 | 2025-10-24 | 166.45 | Peter L. Pemmore (p-00005) | 2025-10-27 | GJ-2025-0033845",
+   "locator": "table 1 row 32 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6792",
+    "Submitted on": "2025-10-24",
+    "Amount": "166.45",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-10-27",
+    "Journal entry": "GJ-2025-0033845"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fd4751a6d825c790",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-6815",
+   "value": null,
+   "date": "2025-10-24",
+   "quote": "EC-6815 | 2025-10-24 | 98.75 | Peter L. Pemmore (p-00005) | 2025-10-30 | GJ-2025-0034229",
+   "locator": "table 1 row 33 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6815",
+    "Submitted on": "2025-10-24",
+    "Amount": "98.75",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-10-30",
+    "Journal entry": "GJ-2025-0034229"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6b5d3c09666a79a0",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-6833",
+   "value": null,
+   "date": "2025-10-29",
+   "quote": "EC-6833 | 2025-10-29 | 498.16 | Peter L. Pemmore (p-00005) | 2025-10-31 | GJ-2025-0034500",
+   "locator": "table 1 row 34 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6833",
+    "Submitted on": "2025-10-29",
+    "Amount": "498.16",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-10-31",
+    "Journal entry": "GJ-2025-0034500"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d5f3c952df96585d",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-6915",
+   "value": null,
+   "date": "2025-11-06",
+   "quote": "EC-6915 | 2025-11-06 | 275.39 | Peter L. Pemmore (p-00005) | 2025-11-12 | GJ-2025-0036014",
+   "locator": "table 1 row 35 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6915",
+    "Submitted on": "2025-11-06",
+    "Amount": "275.39",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-11-12",
+    "Journal entry": "GJ-2025-0036014"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5968758f653fa7c0",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-6930",
+   "value": null,
+   "date": "2025-11-11",
+   "quote": "EC-6930 | 2025-11-11 | 473.39 | Peter L. Pemmore (p-00005) | 2025-11-14 | GJ-2025-0036230",
+   "locator": "table 1 row 36 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6930",
+    "Submitted on": "2025-11-11",
+    "Amount": "473.39",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-11-14",
+    "Journal entry": "GJ-2025-0036230"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-74928c748c5f20d2",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-7002",
+   "value": null,
+   "date": "2025-11-28",
+   "quote": "EC-7002 | 2025-11-28 | 30.13 | Peter L. Pemmore (p-00005) | 2025-12-01 | GJ-2025-0038164",
+   "locator": "table 1 row 37 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-7002",
+    "Submitted on": "2025-11-28",
+    "Amount": "30.13",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-12-01",
+    "Journal entry": "GJ-2025-0038164"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ffd8bf4c89685bfe",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-7007",
+   "value": null,
+   "date": "2025-11-28",
+   "quote": "EC-7007 | 2025-11-28 | 497.45 | Peter L. Pemmore (p-00005) | 2025-12-01 | GJ-2025-0038251",
+   "locator": "table 1 row 38 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-7007",
+    "Submitted on": "2025-11-28",
+    "Amount": "497.45",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-12-01",
+    "Journal entry": "GJ-2025-0038251"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b30a418b6cb318ee",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-7072",
+   "value": null,
+   "date": "2025-12-08",
+   "quote": "EC-7072 | 2025-12-08 | 465.48 | Peter L. Pemmore (p-00005) | 2025-12-16 | GJ-2025-0040007",
+   "locator": "table 1 row 39 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-7072",
+    "Submitted on": "2025-12-08",
+    "Amount": "465.48",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-12-16",
+    "Journal entry": "GJ-2025-0040007"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2ddfda919a15597b",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-7076",
+   "value": null,
+   "date": "2025-12-10",
+   "quote": "EC-7076 | 2025-12-10 | 43.29 | Peter L. Pemmore (p-00005) | 2025-12-16 | GJ-2025-0040057",
+   "locator": "table 1 row 40 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-7076",
+    "Submitted on": "2025-12-10",
+    "Amount": "43.29",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-12-16",
+    "Journal entry": "GJ-2025-0040057"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6503a5eeb8a17980",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-7090",
+   "value": null,
+   "date": "2025-12-10",
+   "quote": "EC-7090 | 2025-12-10 | 75.95 | Peter L. Pemmore (p-00005) | 2025-12-18 | GJ-2025-0040320",
+   "locator": "table 1 row 41 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-7090",
+    "Submitted on": "2025-12-10",
+    "Amount": "75.95",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-12-18",
+    "Journal entry": "GJ-2025-0040320"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2ec169c529e10145",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-7116",
+   "value": null,
+   "date": "2025-12-19",
+   "quote": "EC-7116 | 2025-12-19 | 291.29 | Peter L. Pemmore (p-00005) | 2025-12-26 | GJ-2025-0041272",
+   "locator": "table 1 row 42 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-7116",
+    "Submitted on": "2025-12-19",
+    "Amount": "291.29",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2025-12-26",
+    "Journal entry": "GJ-2025-0041272"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ba8623bb185e117f",
+   "document_id": "doc-e2d5fb4a5d0c251b3540",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-7154",
+   "value": null,
+   "date": "2025-12-29",
+   "quote": "EC-7154 | 2025-12-29 | 166.29 | Peter L. Pemmore (p-00005) | 2026-01-06 | GJ-2026-0042208",
+   "locator": "table 1 row 43 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-7154",
+    "Submitted on": "2025-12-29",
+    "Amount": "166.29",
+    "Approved by": "Peter L. Pemmore (p-00005)",
+    "Reimbursed on": "2026-01-06",
+    "Journal entry": "GJ-2026-0042208"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

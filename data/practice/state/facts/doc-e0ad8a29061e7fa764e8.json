@@ -1,0 +1,134 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-e0ad8a29061e7fa764e8",
+ "filename": "entry_correspondence-11919.html",
+ "sha256": "34613cc2106be296a1c7b2e3d82ed5505877dcea332a6fdc24c8449e116befb8",
+ "llm_pending": true,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-1855e23d03e9eae4",
+   "document_id": "doc-e0ad8a29061e7fa764e8",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0011919",
+   "value": "GJ-2025-0011919, EC-5708, p-00257",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0011919, EC-5708, p-00257",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6d3ed811a205b7d3",
+   "document_id": "doc-e0ad8a29061e7fa764e8",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0011919",
+   "value": "1",
+   "date": null,
+   "quote": "Messages found: 1",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-244876a155ab9505",
+   "document_id": "doc-e0ad8a29061e7fa764e8",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0011919",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c3eb99aec460dd27",
+   "document_id": "doc-e0ad8a29061e7fa764e8",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Esme D. Northwell (p-00257)",
+   "value": "Claim EC-6415",
+   "date": "2025-08-25",
+   "quote": "Claim EC-6415 is approved and will be reimbursed in the next run.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Claim EC-6415",
+    "At": "2025-08-25T10:35",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Esme D. Northwell (p-00257)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b0c7fad70fc8c62a",
+   "document_id": "doc-e0ad8a29061e7fa764e8",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Esme D. Northwell",
+   "person_id": "p-00257",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Claim EC-6415",
+   "date": "2025-08-25",
+   "quote": "Claim EC-6415 is approved and will be reimbursed in the next run.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Claim EC-6415",
+    "At": "2025-08-25T10:35",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Esme D. Northwell (p-00257)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

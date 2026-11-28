@@ -1,0 +1,146 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-2b2f65f770c3c0de5f99",
+ "filename": "payee_setup-ACCT-632852612109.html",
+ "sha256": "1695df82c34dd2180c083ed2d7ef618a87a302fad5f7e79f851a953696fb76f1",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-5f0acb48d1616111",
+   "document_id": "doc-2b2f65f770c3c0de5f99",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0011449"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-632852612109",
+   "value": "ACCT-632852612109",
+   "date": null,
+   "quote": "Account: ACCT-632852612109",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f044b7537b86c361",
+   "document_id": "doc-2b2f65f770c3c0de5f99",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0011449"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Robin P. Fenfield",
+   "person_id": "p-00255",
+   "resolution": "name",
+   "counterparty": "ACCT-632852612109",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Robin P. Fenfield",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e11e39147e324d17",
+   "document_id": "doc-2b2f65f770c3c0de5f99",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0011449"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-632852612109",
+   "value": "3508 Granary Street; Dunmore",
+   "date": null,
+   "quote": "Address as keyed: 3508 Granary Street; Dunmore",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f35a85b3d520005d",
+   "document_id": "doc-2b2f65f770c3c0de5f99",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0011449"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-632852612109",
+   "value": "payroll bank form",
+   "date": null,
+   "quote": "Set up from: payroll bank form",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e0c1adea7d68dc36",
+   "document_id": "doc-2b2f65f770c3c0de5f99",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0011449"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-632852612109",
+   "value": "2025-01-06",
+   "date": "2025-01-06",
+   "quote": "First paid on: 2025-01-06",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-650c689534547fec",
+   "document_id": "doc-2b2f65f770c3c0de5f99",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0011449"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-632852612109",
+   "value": "GJ-2025-0000212",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000212",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}
