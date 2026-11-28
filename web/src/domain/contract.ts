@@ -213,6 +213,8 @@ export interface Finding {
   severity?: CaseSeverity | null;
   /** Task 37: the person acted on a superior's written instruction; review who is responsible. */
   review_notes?: string[];
+  /** Task 46: on a withdrawn finding, when the latest withdrawal happened. Only decisions after it count. */
+  withdrawn_at?: string | null;
   /** Task 40: who the accusation text clears, sentence by sentence, with the sources it cites. */
   not_to_blame?: NotToBlameRow[];
 }
@@ -260,6 +262,9 @@ export interface Candidate {
   promoted: boolean;
   /** Task 25. */
   severity?: CaseSeverity | null;
+  /** Task 37: the second person of a pair, next to the primary's finding or strong candidate. */
+  kind?: "accomplice";
+  accomplice_of?: { person_id: string; hypothesis_id: string; relation: "peer" | "instructing_superior" | string };
   /** API overlay: the standing promotion; `current: false` means the evidence changed and it lapsed. */
   promotion?: {
     promoted_by: string;

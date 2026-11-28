@@ -13,6 +13,8 @@ interface Props {
   backend: Backend;
   /** Runs a backend action, then reloads the snapshot. */
   run: (action: () => Promise<unknown>) => Promise<void>;
+  /** Opens another case (an accomplice's primary). */
+  select?: (hypothesisId: string) => void;
 }
 
 const field = "rounded border border-line2 bg-surface px-2 py-1.5 text-base";
@@ -28,24 +30,28 @@ const when = (iso: string) => {
  * shows, acknowledges every open check, and may promote it by a recorded, reasoned decision.
  * Promoting sends nothing and authorises nothing.
  */
-export function CandidateCard({ snapshot, candidate: c, backend, run }: Props) {
+export function CandidateCard({ snapshot, candidate: c, backend, run, select }: Props) {
   const name = findNode(snapshot, c.person_id)?.label ?? c.person_id;
   const promotion = c.promotion;
   const standing = !!promotion?.current;
 
   return (
     <div
+      id={`candidate-${c.person_id}`}
       className="flex flex-col gap-2.5 rounded-md border-[1.5px] border-dashed bg-surface px-4 py-3"
       style={{ borderColor: "var(--amber-line)" }}
     >
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <Caps>Strong candidate · not accused automatically</Caps>
+        <Caps>
+          {c.kind === "accomplice" ? "Possible accomplice" : "Strong candidate"} · not accused automatically
+        </Caps>
         <span className="text-base font-semibold">{name}</span>
         <span className="font-mono text-xs text-ink3">{c.person_id}</span>
         {standing && (
           <span className="rounded-sm border border-ink px-1.5 text-2xs font-semibold uppercase">promoted</span>
         )}
       </div>
+      {c.accomplice_of && <ActedWith snapshot={snapshot} candidate={c} select={select} />}
       {c.severity && <SeverityLine severity={c.severity} />}
       <div className="flex flex-col gap-0.5">
         <span className="text-sm font-semibold">No document shows</span>
@@ -275,6 +281,39 @@ function RevokeForm({ candidate: c, backend, run }: Omit<Props, "snapshot">) {
         </button>
       </div>
       {error && <div className="text-sm font-semibold text-red">{error}</div>}
+    </div>
+  );
+}
+
+/** Task 37: "acted together with <primary>", with a link to the primary's case. */
+function ActedWith({
+  snapshot,
+  candidate: c,
+  select,
+}: {
+  snapshot: Snapshot;
+  candidate: Candidate;
+  select?: (hypothesisId: string) => void;
+}) {
+  const link = c.accomplice_of!;
+  const primary = findNode(snapshot, link.person_id)?.label ?? link.person_id;
+  const elsewhere = link.hypothesis_id !== c.hypothesis_id;
+  return (
+    <div className="flex flex-wrap items-baseline gap-x-2 text-sm" data-testid="acted-with">
+      <span>
+        Acted together with <strong>{primary}</strong>
+        {link.relation === "instructing_superior" ? " (their superior, who instructed it)" : ""}. Promoting needs the
+        auditor&apos;s own judgement that the two acted together.
+      </span>
+      {elsewhere && select && (
+        <button
+          type="button"
+          onClick={() => select(link.hypothesis_id)}
+          className="font-semibold underline underline-offset-2"
+        >
+          {primary}&apos;s case →
+        </button>
+      )}
     </div>
   );
 }

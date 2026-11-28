@@ -153,7 +153,8 @@ export function App({ backendSearch, initialCase }: { backendSearch: string; ini
     }
   };
   const actions: PanelActions = {
-    review: (id, decision, reason, fingerprint) => run(() => backend.review(id, decision, reason, fingerprint)),
+    review: (id, decision, reason, fingerprint, notes) =>
+      run(() => backend.review(id, decision, reason, fingerprint, notes)),
     run,
     openSource: setSource,
     select: (id) => {

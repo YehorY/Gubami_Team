@@ -26,6 +26,7 @@ export interface PanelActions {
     decision: "approved" | "rejected",
     reason?: string,
     fingerprint?: string,
+    acknowledgedNotes?: string[],
   ) => Promise<void>;
   /** Runs a backend action, then reloads the snapshot (also after a refusal). */
   run: (action: () => Promise<unknown>) => Promise<void>;
@@ -137,10 +138,38 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
           {carriers.map((f) => (
             <PartOf key={f.finding_id} snapshot={snapshot} finding={f} select={actions.select} />
           ))}
+          {/* Task 37: a possible second person next to this case's finding or candidate. */}
+          {(snapshot.candidates ?? [])
+            .filter(
+              (c) =>
+                c.accomplice_of?.hypothesis_id === h.hypothesis_id,
+            )
+            .map((c) => (
+              <button
+                key={`${c.hypothesis_id}-${c.person_id}`}
+                type="button"
+                data-testid="possible-second"
+                onClick={() =>
+                  c.hypothesis_id !== h.hypothesis_id
+                    ? actions.select(c.hypothesis_id)
+                    : document.getElementById(`candidate-${c.person_id}`)?.scrollIntoView({ block: "center" })
+                }
+                className="self-start text-left text-sm font-semibold underline underline-offset-2"
+              >
+                Possible second person: {findNode(snapshot, c.person_id)?.label ?? c.person_id} →
+              </button>
+            ))}
           {(snapshot.candidates ?? [])
             .filter((c) => c.hypothesis_id === h.hypothesis_id)
             .map((c) => (
-              <CandidateCard key={c.person_id} snapshot={snapshot} candidate={c} backend={backend} run={actions.run} />
+              <CandidateCard
+                key={c.person_id}
+                snapshot={snapshot}
+                candidate={c}
+                backend={backend}
+                run={actions.run}
+                select={actions.select}
+              />
             ))}
         </header>
 
@@ -722,8 +751,16 @@ function Decision(props: {
   const withdrawn = f.external_status === "withdrawn" || accusation?.status === "withdrawn";
   const sent = f.external_status === "accused";
   const decision = f.review.decision;
-  const done = sent || withdrawn || decision != null;
-  const reconsider = decision === "approved" && !sent && !withdrawn && canReviewLater(f, backend);
+  // Task 46: a withdrawn finding can be approved again; only decisions after the withdrawal are shown.
+  const withdrawnIdle = withdrawn && decision == null && !f.authorization;
+  const done = sent || decision != null;
+  const reconsider = decision === "approved" && !sent && canReviewLater(f, backend);
+  // Task 46: review notes (a superior's written instruction) must each be acknowledged before approving.
+  // After a 409 the server's current notes replace the ones this snapshot carried.
+  const [serverNotes, setNotes] = useState<string[] | null>(null);
+  const notes = serverNotes ?? f.review_notes ?? [];
+  const [ticked, setTicked] = useState<string[]>([]);
+  const notesOk = notes.every((n) => ticked.includes(n));
   const canReview = passed && !backend.readOnly;
 
   async function submit(kind: "approved" | "rejected") {
@@ -731,10 +768,23 @@ function Decision(props: {
     setError(null);
     try {
       // The fingerprint of the text on screen: a decision is never recorded against other text.
-      await props.review(f.finding_id, kind, kind === "rejected" ? reason.trim() : undefined, f.fingerprint);
+      await props.review(
+        f.finding_id,
+        kind,
+        kind === "rejected" ? reason.trim() : undefined,
+        f.fingerprint,
+        kind === "approved" && notes.length ? notes : undefined,
+      );
       setPending(null);
       setChanged(null);
     } catch (e) {
+      if (e instanceof ApiError && e.code === "review_notes_unacknowledged") {
+        // The notes changed since this page loaded: show the server's current ones, nothing ticked.
+        const current = e.details?.review_notes;
+        if (Array.isArray(current)) setNotes(current.map(String));
+        setTicked([]);
+        setPending(null);
+      }
       if (e instanceof ApiError && e.code === "text_changed") {
         const current = e.details?.accusation as Finding["accusation"] | undefined;
         setChanged(current ?? f.accusation);
@@ -750,7 +800,7 @@ function Decision(props: {
   const result = resultIsCurrent(accusation, f) ? accusation?.practice_result : null;
   const earlier = !result && accusation?.practice_result ? accusation.practice_result : null;
   const auth = f.authorization;
-  const doneBox = withdrawn
+  const doneBox = withdrawnIdle
     ? { text: "Withdrawn · accusation recalled", color: "var(--ink3)", bg: "transparent", strike: true }
     : sent
       ? {
@@ -853,7 +903,8 @@ function Decision(props: {
               </button>
               <button
                 type="button"
-                disabled={!canReview}
+                disabled={!canReview || !notesOk}
+                title={notesOk ? undefined : "Acknowledge every review note first"}
                 onClick={() => setPending("approve")}
                 className={`${primary} border-accent bg-accent text-on-accent`}
               >
@@ -863,6 +914,33 @@ function Decision(props: {
           )
         )}
       </div>
+      {!done && withdrawn && (
+        <div className="border-t border-line pt-2.5 text-sm font-semibold text-pretty">
+          Withdrawn{f.withdrawn_at ? ` at ${new Date(f.withdrawn_at).toLocaleString()}` : ""} — approve again to
+          re-send. The earlier approval no longer counts: a new approval of the text below is needed, and it is sent
+          once more only after it is authorised.
+        </div>
+      )}
+      {!done && notes.length > 0 && (
+        <fieldset
+          data-testid="review-notes"
+          className="flex flex-col gap-1.5 rounded border-[1.5px] px-3 py-2"
+          style={{ borderColor: "var(--amber-line)" }}
+        >
+          <legend className="px-1 text-sm font-semibold">Review notes · acknowledge each before approving</legend>
+          {notes.map((note) => (
+            <label key={note} className="flex cursor-pointer items-start gap-2 text-sm text-pretty">
+              <input
+                type="checkbox"
+                checked={ticked.includes(note)}
+                onChange={(e) => setTicked((t) => (e.target.checked ? [...t, note] : t.filter((x) => x !== note)))}
+                className="mt-0.5 size-4 flex-none accent-ink"
+              />
+              <span>{note}</span>
+            </label>
+          ))}
+        </fieldset>
+      )}
       {!done && pending === "approve" && (
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-2.5">
           <span className="min-w-0 flex-1 text-base">
@@ -874,7 +952,7 @@ function Decision(props: {
             </button>
             <button
               type="button"
-              disabled={busy}
+              disabled={busy || !notesOk}
               onClick={() => submit("approved")}
               className={`${primary} border-orange bg-orange text-on-orange`}
             >

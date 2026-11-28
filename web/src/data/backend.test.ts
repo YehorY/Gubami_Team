@@ -63,6 +63,20 @@ describe("mock backend", () => {
     expect(s.finding.external_status).toBe("withdrawn");
   });
 
+  it("refuses an approval that does not acknowledge every review note (task 46)", async () => {
+    const note = "instruction from Hector B. Mockline on 2025-03-01 [doc-99990000000000000a01]: review who is responsible";
+    const backend = createMockBackend({ reviewNotes: { "F-004": [note] } });
+    expect((await state(backend)).finding.review_notes).toEqual([note]);
+    await expect(backend.review("F-004", "approved")).rejects.toMatchObject({
+      code: "review_notes_unacknowledged",
+      details: { review_notes: [note] },
+    });
+    await backend.review("F-004", "rejected", "no"); // a rejection needs no acknowledgement
+    const other = createMockBackend({ reviewNotes: { "F-004": [note] } });
+    await other.review("F-004", "approved", undefined, undefined, [note]);
+    expect((await state(other)).finding.review.decision).toBe("approved");
+  });
+
   it("checks an offline code that is sent, as the server does (task 40)", async () => {
     const backend = createMockBackend({ profile: "final", twofa: "offline", pipeline: "later" });
     await backend.review("F-004", "approved");

@@ -103,7 +103,14 @@ export interface Backend {
    * Records a decision. `fingerprint` is the approval hash of the text on screen; if the text has
    * changed since, the server answers `409 text_changed` with the current text in `details`.
    */
-  review(findingId: string, decision: "approved" | "rejected", reason?: string, fingerprint?: string): Promise<void>;
+  review(
+    findingId: string,
+    decision: "approved" | "rejected",
+    reason?: string,
+    fingerprint?: string,
+    /** Task 46: an approval of a finding with `review_notes` names exactly those notes (else 409 review_notes_unacknowledged). */
+    acknowledgedNotes?: string[],
+  ): Promise<void>;
   /** Starts the second factor, bound to exactly these findings. */
   requestOtp(findingIds: string[]): Promise<OtpChallenge>;
   /** Records the batch as authorised (202). Sends nothing: the pipeline sends it later. */
@@ -325,11 +332,12 @@ export function createHttpBackend(base: string, token: string | null = null): Ba
       if (added.length) events = [...events, ...added];
       return { snapshot, runlog: events };
     },
-    async review(findingId, decision, reason, fingerprint) {
+    async review(findingId, decision, reason, fingerprint, acknowledgedNotes) {
       await json("POST", `/findings/${encodeURIComponent(findingId)}/review`, {
         decision,
         reason: reason ?? null,
         ...(fingerprint ? { fingerprint } : {}),
+        ...(decision === "approved" && acknowledgedNotes?.length ? { acknowledged_review_notes: acknowledgedNotes } : {}),
       });
     },
     async requestOtp(findingIds) {
@@ -468,13 +476,20 @@ export function mockFingerprint(f: Pick<Finding, "hypothesis_id" | "person_id" |
  * once. With `"later"` it stops where the real server stops: authorised, waiting to send.
  */
 export function createMockBackend(
-  options: { profile?: Profile; twofa?: TwofaMode; pipeline?: "instant" | "later" } = {},
+  options: {
+    profile?: Profile;
+    twofa?: TwofaMode;
+    pipeline?: "instant" | "later";
+    /** Task 46: review notes per finding id, to rehearse their acknowledgement. */
+    reviewNotes?: Record<string, string[]>;
+  } = {},
 ): Backend {
   const twofa = options.twofa ?? "vonage";
   const instant = (options.pipeline ?? "instant") === "instant";
   const snapshot = createMockSnapshot();
   snapshot.profile = options.profile ?? "practice";
   for (const a of snapshot.accusations) a.twofa_mode = twofa;
+  for (const f of snapshot.findings) if (options.reviewNotes?.[f.finding_id]) f.review_notes = options.reviewNotes[f.finding_id];
   const runlog = createMockRunlog();
   let otp: { ids: string[]; code: string | null } | null = null;
 
@@ -505,7 +520,7 @@ export function createMockBackend(
       for (const f of snapshot.findings) f.fingerprint = mockFingerprint(f);
       return { snapshot: structuredClone(snapshot), runlog };
     },
-    async review(findingId, decision, reason, fingerprint) {
+    async review(findingId, decision, reason, fingerprint, acknowledgedNotes) {
       const f = finding(findingId);
       if (f.verification_status !== "passed") fail(409, "not_verified", "409: verification has not passed");
       if (fingerprint && fingerprint !== mockFingerprint(f)) {
@@ -515,6 +530,12 @@ export function createMockBackend(
         });
       }
       if (decision === "rejected" && !reason?.trim()) fail(400, "reason_required", "400: a reason is required to reject");
+      // Task 46: an approval acknowledges exactly the finding's current review notes, in any order.
+      const notes = f.review_notes ?? [];
+      const acked = acknowledgedNotes ?? [];
+      if (decision === "approved" && notes.length && (acked.length !== notes.length || notes.some((n) => !acked.includes(n)))) {
+        fail(409, "review_notes_unacknowledged", "Acknowledge every review note before approving.", { review_notes: notes });
+      }
       if (decision === "approved" && f.authorization) fail(409, "already_authorized", "409: already authorised");
       if (decision === "rejected") f.authorization = null;
       f.review = { decision, reason: reason?.trim() || null, at: new Date().toISOString() };

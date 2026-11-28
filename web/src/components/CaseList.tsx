@@ -113,7 +113,11 @@ export function CaseList({ snapshot, hypotheses, selectedId, onSelect }: Props) 
               .concat(
                 (snapshot.candidates ?? [])
                   .filter((c) => c.hypothesis_id === h.hypothesis_id && !c.promoted)
-                  .map((c) => findNode(snapshot, c.person_id)?.label ?? c.person_id),
+                  .map((c) => {
+                    const name = findNode(snapshot, c.person_id)?.label ?? c.person_id;
+                    const with_ = c.accomplice_of ? findNode(snapshot, c.accomplice_of.person_id)?.label : null;
+                    return with_ ? `${name} (acted together with ${with_})` : name;
+                  }),
               );
             return (
               <button

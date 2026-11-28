@@ -279,9 +279,11 @@ function Item(props: {
   const { snapshot, finding: f, practice } = props;
   const h = snapshot.hypotheses.find((x) => x.hypothesis_id === f.hypothesis_id);
   const accusation = snapshot.accusations.find((a) => a.finding_id === f.finding_id);
-  const withdrawn = f.external_status === "withdrawn" || accusation?.status === "withdrawn";
-  const sent = f.external_status === "accused";
   const authorization = f.authorization;
+  // Task 46: a withdrawn finding approved again is back in the flow; "withdrawn" is only its past.
+  const again = !!authorization || f.review.decision === "approved" || /authorized/.test(props.justAuthorized ?? "");
+  const withdrawn = (f.external_status === "withdrawn" || accusation?.status === "withdrawn") && !again;
+  const sent = f.external_status === "accused";
   const waiting = !sent && !withdrawn && (!!authorization || /authorized/.test(props.justAuthorized ?? ""));
   const withdrawalRequested = accusation?.withdrawal_requested_at ?? (props.requested ? new Date().toISOString() : null);
   // Task 40: a result is shown as this payload's only when it belongs to it.

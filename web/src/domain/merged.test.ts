@@ -91,3 +91,32 @@ describe("the backend a board talks to", () => {
     expect(backendKey("?golden&case=H-1")).toBe("golden=");
   });
 });
+
+describe("follow-ups from tasks 37, 39 and 46", () => {
+  it("files a withdrawn case approved again under Approved, and a plain withdrawn one under Withdrawn", () => {
+    const s = structuredClone(golden);
+    const h = s.hypotheses.find((x) => x.hypothesis_id === "H-021")!;
+    const f = s.findings.find((x) => x.finding_id === "F-004")!;
+    h.state = "WITHDRAWN";
+    f.external_status = "withdrawn";
+    f.withdrawn_at = "2026-11-28T10:00:00Z";
+    f.review = { decision: null, reason: null, at: null };
+    expect(caseGroup(s, h)).toBe("withdrawn");
+    f.review = { decision: "approved", reason: null, at: "2026-11-28T11:00:00Z" };
+    expect(caseGroup(s, h)).toBe("approved");
+  });
+
+  it("builds the replay from a run log with events and fields it does not know (new tiers, paused finders)", async () => {
+    const { buildSteps } = await import("./view");
+    const runlog = [
+      { seq: 1, ts: "t", run_id: "r", type: "finder_paused", step: 1, finder: "x", tier: "T_COVER" },
+      {
+        seq: 2, ts: "t", run_id: "r", type: "request", step: 1, request_id: "R-1", hypothesis_ids: ["H-021"],
+        entry_ids: ["GJ-1"], units: 1, selection_reason: "T5 rest tier: single signal", tier: "T5", is_control: false,
+      },
+    ] as unknown as Parameters<typeof buildSteps>[0];
+    const steps = buildSteps(runlog, golden);
+    expect(steps).toHaveLength(1);
+    expect(steps[0].reason).toBe("T5 rest tier: single signal");
+  });
+});

@@ -80,6 +80,8 @@ export function caseGroup(snapshot: Snapshot, h: Hypothesis): CaseGroupId {
     case "CLEARED_FOR_HYPOTHESIS":
       return "cleared";
     case "WITHDRAWN":
+      // Task 46: approved again after the withdrawal (before the next export moves the hypothesis).
+      if (ownFindings(snapshot, h).some((f) => f.authorization || f.review?.decision === "approved")) return "approved";
       return "withdrawn";
   }
   // A strong candidate stays SUSPICION in the state machine; candidates[] says what it is.
