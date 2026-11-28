@@ -56,7 +56,7 @@ uv run python -m auditclue.run ingest practice
 uv run python -m auditclue.run leads practice          # free
 uv run python -m auditclue.run plan practice --n 30    # what would be requested, and why; requests nothing
 uv run python -m auditclue.run run practice --unit-cap 50 --batch 10   # metered; writes out/practice/
-uv run python -m auditclue.api --run-dir out/practice --dataset practice   # http://127.0.0.1:8000
+AUDITCLUE_UI_TOKEN=<16+ characters> uv run python -m auditclue.api --run-dir out/practice --dataset practice   # http://127.0.0.1:8000; --no-auth for local use without a token
 (cd web && pnpm install && pnpm dev)                   # open http://localhost:3000/?api=http://127.0.0.1:8000
 # review and approve in the UI, then:
 uv run python -m auditclue.run accuse practice --send --approvals out/practice/approvals.jsonl
