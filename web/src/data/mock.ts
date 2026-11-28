@@ -1,4 +1,4 @@
-import type { Evidence, Hypothesis, RunEvent, Snapshot, State } from "@/domain/contract";
+import type { Evidence, HiddenLink, Hypothesis, RunEvent, Snapshot, State } from "@/domain/contract";
 
 // Invented data in the shape of contract v0.2, for building and demoing the UI
 // without a backend. None of these names occur in the practice data.
@@ -96,7 +96,7 @@ const edge = (
   roles: [number, number, boolean],
   total_amount: number,
   state: State,
-  hidden_links: { type: string; evidence_id?: string; declared?: boolean; declared_on?: string }[] = [],
+  hidden_links: HiddenLink[] = [],
 ) => ({
   edge_id: `${person_id}|${subject_id}`,
   person_id,
@@ -153,14 +153,15 @@ export function createMockSnapshot(): Snapshot {
       subject(KESSLER, "Kessler Freight", "supplier", "CLEARED_FOR_HYPOTHESIS"),
     ],
     edges: [
-      edge(DANA, MOCKVALE, [0, 11, true], 107800, "READY_FOR_REVIEW", [{ type: "supplier_bank_matches_employee", evidence_id: "EV-014" }]),
+      edge(DANA, MOCKVALE, [0, 11, true], 107800, "READY_FOR_REVIEW", [{ type: "supplier_bank_matches_employee", evidence_id: "EV-014", declared: false }]),
       edge(ROBIN, MOCKVALE, [11, 0, false], 107800, "UNFLAGGED"),
       edge(ROBIN, BRIGHTWELL, [3, 0, false], 18750, "UNFLAGGED"),
       edge(LEE, BRIGHTWELL, [0, 3, false], 18750, "EVIDENCE_REQUESTED"),
-      edge(LEE, KESSLER, [0, 4, true], 12600, "CLEARED_FOR_HYPOTHESIS", [{ type: "relative_works_at_supplier", declared: true, declared_on: "2024-03-11" }]),
+      edge(LEE, KESSLER, [0, 4, true], 12600, "CLEARED_FOR_HYPOTHESIS", [{ type: "relative_works_at_supplier", declared: true, declared_on: "2024-03-11", declared_late: false }]),
       edge(CASEY, HARLAN, [0, 6, false], 61200, "ACCUSED"),
       edge(ROBIN, HARLAN, [6, 0, false], 61200, "UNFLAGGED"),
-      edge(MORGAN, GHOST, [14, 14, false], 84000, "SUSPICION"),
+      // A link the disclosures register was not checked for: "not checked", never "hidden".
+      edge(MORGAN, GHOST, [14, 14, false], 84000, "SUSPICION", [{ type: "shares_pay_account", evidence_id: "EV-032" }]),
       edge(ROBIN, NORTHGATE, [6, 0, false], 7900, "UNFLAGGED"),
     ],
     entries: [
@@ -258,7 +259,7 @@ export function createMockSnapshot(): Snapshot {
         ] },
       { document_id: null, request_id: "R-007", entry_id: "GJ-2025-0021902", filename: null, content_type: null, status: "unavailable", parsed_by: "none", reason: "Invoice not on file" },
       { document_id: "DOC-87657", request_id: "R-004", entry_id: "GJ-2025-0015544", filename: "invoice-INV-7730-copy.jpg", content_type: "image/jpeg", status: "poor_quality", parsed_by: "none" },
-      { document_id: "DOC-88102", request_id: "R-006", entry_id: "GJ-2025-0018207", filename: "lease-northgate.pdf", content_type: "application/pdf", status: "partial", parsed_by: "pdf_text" },
+      { document_id: "DOC-88102", request_id: "R-006", entry_id: "GJ-2025-0018207", filename: "lease-northgate.pdf", content_type: "application/pdf", status: "partial", parsed_by: "gemini" },
     ],
     findings: [
       {
@@ -321,6 +322,24 @@ export function createMockSnapshot(): Snapshot {
         review: { decision: "approved", reason: null, at: "2026-11-28T12:40:00Z" },
         external_status: "accused",
         accusation_id: "acc_0001",
+      },
+    ],
+    // Task 19a: a strong candidate the gate will not accuse by itself; an auditor may promote it.
+    candidates: [
+      {
+        hypothesis_id: "H-008",
+        person_id: MORGAN,
+        employee_no: "10655",
+        status: "strong_candidate",
+        case_fingerprint: "5d0c1f6be2a94c3e8f7a1b2c3d4e5f60718293a4b5c6d7e8f90112233445566a",
+        missing_elements: ["that Morgan A. Testwell knew the entries were wrong"],
+        checks: [
+          "open check: confirm p-99917 is not a seasonal worker paid through an agency",
+          "document needed: payslip for GJ-2025-0003318",
+        ],
+        refusals: [],
+        promotable: true,
+        promoted: false,
       },
     ],
     accusations: [

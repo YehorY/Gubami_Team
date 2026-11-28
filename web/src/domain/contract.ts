@@ -67,8 +67,21 @@ export interface Edge {
   entry_count: number;
   total_amount: number;
   state: State;
-  /** 0.3: `declared` missing or false means the link is hidden; a declared link speaks for the person. */
-  hidden_links: { type: string; evidence_id?: string; declared?: boolean; declared_on?: string }[];
+  /** Labelled "links" on screen; the field name is frozen. */
+  hidden_links: HiddenLink[];
+}
+
+/**
+ * 0.3, tri-state `declared`: true = on the disclosures register (`declared_on` set, `declared_late`
+ * set when the timing can be told); false = register checked, not on it (hidden); absent = not
+ * checked (never shown as hidden).
+ */
+export interface HiddenLink {
+  type: string;
+  evidence_id?: string;
+  declared?: boolean | null;
+  declared_on?: string | null;
+  declared_late?: boolean | null;
 }
 
 export interface EntryLine {
@@ -142,7 +155,9 @@ export interface DocumentRecord {
   filename: string | null;
   content_type: string | null;
   status: "served" | "partial" | "unavailable" | "poor_quality" | string;
+  /** "csv" | "html" | "pdf_text" | "gemini" | "none". */
   parsed_by?: string;
+  sha256?: string;
   view_url?: string;
   reason?: string;
   /** Proposed: what the reader extracted from this document, field by field. */
@@ -169,6 +184,44 @@ export interface Finding {
   review: { decision: "approved" | "rejected" | null; reason: string | null; at: string | null };
   external_status: "not_accused" | "accused" | "withdrawn";
   accusation_id: string | null;
+  /** API overlay: the approval hash of the payload above. Echo it with every review. */
+  fingerprint?: string;
+  /** API overlay: authorised for accusation, the pipeline has not sent it yet. */
+  authorization?: FindingAuthorization | null;
+  /** Task 19a: a strong candidate an auditor promoted. The three keys come together or not at all. */
+  promoted?: true | null;
+  missing_elements?: string[] | null;
+  promotion?: { promoted_by: string; reason: string; at: string; case_fingerprint: string } | null;
+}
+
+export interface FindingAuthorization {
+  status: "authorized";
+  batch_id: string;
+  at: string;
+  twofa_mode: TwofaMode;
+  twofa_verified: boolean;
+}
+
+/** Task 19a: a strong-candidate case and what an auditor promoting it must see and send. */
+export interface Candidate {
+  hypothesis_id: string;
+  person_id: string;
+  employee_no: string;
+  status: "strong_candidate";
+  case_fingerprint: string;
+  missing_elements: string[];
+  checks: string[];
+  refusals: string[];
+  promotable: boolean;
+  promoted: boolean;
+  /** API overlay: the standing promotion; `current: false` means the evidence changed and it lapsed. */
+  promotion?: {
+    promoted_by: string;
+    reason: string;
+    at: string;
+    case_fingerprint: string;
+    current: boolean;
+  } | null;
 }
 
 export interface PracticeResult {
@@ -188,6 +241,8 @@ export interface Accusation {
   sent_at: string | null;
   twofa_mode: TwofaMode;
   practice_result: PracticeResult | null;
+  /** API overlay: a withdrawal was requested for this sent accusation. */
+  withdrawal_requested_at?: string | null;
 }
 
 export interface Snapshot {
@@ -228,6 +283,8 @@ export interface Snapshot {
   findings: Finding[];
   requests?: DocumentRequest[];
   accusations: Accusation[];
+  /** Task 19a: strong candidates (absent in golden data and in every older snapshot). */
+  candidates?: Candidate[] | null;
 }
 
 /** One paid ask for the documents behind one to three entries. */

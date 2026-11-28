@@ -51,7 +51,7 @@ describe("mock backend", () => {
   it("asks for a one-time code on the final and lets an accusation be withdrawn", async () => {
     const backend = createMockBackend({ profile: "final" });
     await backend.review("F-004", "approved");
-    expect(await backend.requestOtp()).toEqual({ twofa_mode: "vonage" });
+    expect(await backend.requestOtp(["F-004"])).toMatchObject({ twofa_mode: "vonage", finding_ids: ["F-004"] });
     await expect(backend.accuse(["F-004"], "12")).rejects.toThrow(/403/);
     await backend.accuse(["F-004"], "123456");
     let s = await state(backend);
@@ -66,7 +66,7 @@ describe("mock backend", () => {
   it("skips the code when two-factor is offline", async () => {
     const backend = createMockBackend({ profile: "final", twofa: "offline" });
     await backend.review("F-004", "approved");
-    expect(await backend.requestOtp()).toEqual({ twofa_mode: "offline" });
+    expect(await backend.requestOtp(["F-004"])).toMatchObject({ twofa_mode: "offline" });
     await backend.accuse(["F-004"], null);
     expect((await state(backend)).accusation.status).toBe("sent");
   });

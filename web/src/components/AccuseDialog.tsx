@@ -67,7 +67,7 @@ export function AccuseDialog({ snapshot, backend, run, onClose }: Props) {
 
   const primary = () => {
     if (practice) return send(null);
-    return attempt(async () => setTwofa((await backend.requestOtp()).twofa_mode), () => setStage("code"));
+    return attempt(async () => setTwofa((await backend.requestOtp(ids)).twofa_mode), () => setStage("code"));
   };
 
   const title =
