@@ -393,6 +393,9 @@ def build_cases(leads: list[Lead], facts: list[Fact], people: PeopleGraph, *,
     cases = []
     strong = set(strong_leads(leads)) if prune else set()
     pruned_pairs = pruned_hyps = 0
+    # task 45: the flagged motive facts depend on `facts` and `motive_ids` only, so they are listed once (this scan of
+    # every fact ran once per hypothesis); each hypothesis below still builds its own lists from it
+    flagged_all = [f for f in facts if f.fact_id in motive_ids]
     for hyp in attach_mismatches(group_leads(leads, people), refs, people):
         mismatch_entries = [e for m in hyp.mismatches for e in m.entry_ids]
         related = related_facts(list(dict.fromkeys(hyp.entry_ids + mismatch_entries)), hyp.subject_id,
@@ -409,7 +412,7 @@ def build_cases(leads: list[Lead], facts: list[Fact], people: PeopleGraph, *,
                          motives=list(motives or []), motive_links=list(motive_links or []))
         gaps = list(result.gaps) + [f"{e}: {reason} (a missing document is a gap, not evidence)"
                                     for e, reason in (unavailable or {}).items() if e in hyp.entry_ids]
-        flagged = [f for f in facts if f.fact_id in motive_ids]  # the caller vouches for their relevance
+        flagged = list(flagged_all)  # the caller vouches for their relevance
         built: list[CaseFile] = []
         for pid in dict.fromkeys([*hyp.candidate_person_ids, *result.roles]):
             if not pid:

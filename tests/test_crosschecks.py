@@ -2559,3 +2559,38 @@ def test_undated_or_late_disclosure_never_explains_a_tied_account(filed):
                   "supplier_id": "supplier-72", "nature": "family interest"}
     m = one(tobin_l2(), TIED, graph=p17(disclosures=[disclosure]))
     assert m.severity_components["explained"] is False and m.person_components["p-72"].get("explained") is False
+
+
+def test_ledger_answers_are_reused_only_for_the_same_data(tmp_path):
+    """Task 45: a cross-check question is answered from the cache only while the database's tables and parts are the
+    ones it was asked on; an insert (new part) or another database gives a new key and the question is asked again."""
+    from auditclue.crosschecks.base import Ledger
+
+    class Counting:
+        def __init__(self, db):
+            self.db, self.asked = db, []
+
+        def query(self, sql, *args, **kwargs):
+            if not sql.startswith("SELECT name, engine") and "system." not in sql:
+                self.asked.append(sql)
+            return self.db.query(sql, *args, **kwargs)
+
+    db = chs.Session(str(tmp_path / "db"))
+    db.query("CREATE DATABASE IF NOT EXISTS t45 ENGINE = Atomic")
+    db.query("USE t45")
+    db.query("CREATE TABLE entries (entry_number String, posting_date Date, source String, document_number String, "
+             "memo String, amount Decimal(18, 2)) ENGINE = MergeTree ORDER BY entry_number")
+    db.query("CREATE TABLE ledger_lines (entry_number String, line UInt32, account String, debit Decimal(18, 2), "
+             "credit Decimal(18, 2)) ENGINE = MergeTree ORDER BY (entry_number, line)")
+    db.query("INSERT INTO entries VALUES ('E1', '2025-01-02', 'AP', 'INV-1', 'Invoice', 10)")
+    first = Counting(db)
+    assert Ledger(first).later_references("E1") == []
+    again = Counting(db)
+    assert Ledger(again).later_references("E1") == [] and again.asked == []  # same data: no question asked
+    db.query("INSERT INTO entries VALUES ('E2', '2025-01-05', 'AP', 'n/a', 'Reversal of E1', 10)")
+    after = Counting(db)
+    assert Ledger(after).later_references("E1") == ["E2"] and len(after.asked) == len(first.asked)
+    rows = Ledger(Counting(db)).entry("E1")
+    rows["memo"] = "edited by a caller"
+    assert Ledger(Counting(db)).entry("E1")["memo"] == "Invoice"  # every caller gets its own parsed rows
+    db.close()

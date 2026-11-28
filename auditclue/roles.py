@@ -22,6 +22,7 @@ Only facts naming a staff member by a confirmed ID or exact staff name (`resolve
 A role-relevant fact with an unresolved name becomes a gap: it can never support anyone.
 """
 
+import operator
 import re
 from dataclasses import dataclass
 
@@ -134,7 +135,7 @@ class _RelatedIndex:
         last = cls._last
         # reused only for the very same list holding the very same fact objects (a list changed in place is re-indexed)
         if last is None or last.facts is not facts or len(last.snapshot) != len(facts) \
-                or any(a is not b for a, b in zip(last.snapshot, facts)):
+                or not all(map(operator.is_, last.snapshot, facts)):  # task 45: the same test, element by element in C
             cls._last = last = cls(facts)
         return last
 

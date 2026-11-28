@@ -349,6 +349,54 @@ class Change:
     facts: list[Fact] = field(default_factory=list)
 
 
+# Task 45: query text -> JSONEachRow answer, for the database whose content key is _ANSWERS_KEY. The loop re-runs
+# the cross-checks every batch on an unchanged database, asking the same few hundred questions again (later
+# references, entries, first entries naming a party). Invalidation: the key is every table of the database with its
+# engine, metadata time and columns, plus every active part with its path, modification time, rows and checksum. Parts
+# are immutable (an insert, mutation or merge makes new ones), DDL changes the columns or tables, and the path names the
+# database directory and table UUID, so any change of the data or a different database gives a new key, and a new key
+# empties the cache. The key is read once per Ledger (one cross-check run) and per accuse.DbLedger; only MergeTree
+# tables are trusted.
+_ANSWERS: dict[str, str] = {}
+_ANSWERS_KEY: tuple | None = None
+_ANSWERS_MAX = 50_000
+
+
+def _content_key(db) -> tuple | None:
+    """The content key of `db` (see `_ANSWERS`), or None when it cannot be read or a table is not a MergeTree."""
+    try:
+        tables = db.query("SELECT name, engine, toString(metadata_modification_time), toString(uuid) "
+                          "FROM system.tables WHERE database = currentDatabase() ORDER BY name", "TSV").data()
+        parts = db.query("SELECT table, name, path, toString(modification_time), rows, hash_of_all_files "
+                         "FROM system.parts WHERE database = currentDatabase() AND active ORDER BY table, name",
+                         "TSV").data()
+        columns = db.query("SELECT table, name, type FROM system.columns WHERE database = currentDatabase() "
+                           "ORDER BY table, position", "TSV").data()
+    except Exception:  # noqa: BLE001 - no key, no cache
+        return None
+    if any(len(row.split("\t")) < 2 or not row.split("\t")[1].endswith("MergeTree")
+           for row in tables.splitlines() if row):
+        return None
+    return (tables, columns, parts)
+
+
+def cached_answer(db, key: tuple | None, sql: str) -> str:
+    """`db.query(sql, "JSONEachRow").data()`, from `_ANSWERS` when `key` (`_content_key(db)`) is the cache's key.
+    Raises as the query does; only answers are cached. Callers parse the text themselves (their rows are their own)."""
+    global _ANSWERS_KEY
+    if key is not None and key == _ANSWERS_KEY:
+        data = _ANSWERS.get(sql)
+        if data is not None:
+            return data
+    data = db.query(sql, "JSONEachRow").data()
+    if key is not None:
+        if key != _ANSWERS_KEY or len(_ANSWERS) >= _ANSWERS_MAX:
+            _ANSWERS.clear()
+            _ANSWERS_KEY = key
+        _ANSWERS[sql] = data
+    return data
+
+
 class Ledger:
     """Read-only view of the case tables (ledger, access rights); every lookup may come back empty."""
 
@@ -356,15 +404,19 @@ class Ledger:
         self.db = db
         self._entries: dict[str, dict | None] = {}
         self._rights: dict[str, list[str]] | None = None
+        self._key: tuple | None = None
+        self._keyed = False
 
     def _query(self, sql: str) -> list[dict]:
         import json
 
+        if not self._keyed:
+            self._key, self._keyed = _content_key(self.db), True
         try:
-            data = self.db.query(sql, "JSONEachRow").data()
+            data = cached_answer(self.db, self._key, sql)
         except Exception:  # missing table or column: nothing to say
             return []
-        return [json.loads(line) for line in data.splitlines() if line.strip()]
+        return [json.loads(line) for line in data.splitlines() if line.strip()]  # parsed anew: callers may edit rows
 
     def _file_order(self, sql: str) -> list[dict]:
         """`_query` of a plain SELECT from one record table, in the record file's row order (people.file_order)."""
