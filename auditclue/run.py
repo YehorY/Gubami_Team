@@ -12,6 +12,14 @@ from auditclue.pbc import PbcError, PbcGateway
 def cmd_ingest(args: argparse.Namespace) -> None:
     for table, count in ingest(args.dataset).items():
         print(table, count)
+    from auditclue.ingest import open_db
+    from auditclue.leads import books
+
+    db = open_db(args.dataset)
+    try:  # task 45: the detected fiscal calendar and its evidence, for a human to check before anything is bought
+        print("fiscal calendar:", books.calendar_report(db)["evidence"])
+    finally:
+        db.close()
 
 
 def _print_plan(gateway: PbcGateway) -> None:
