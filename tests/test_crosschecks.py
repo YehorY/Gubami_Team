@@ -1724,8 +1724,8 @@ def test_a_record_created_at_someones_request_does_not_make_the_clerk_a_candidat
     assert m.persons == ["p-20"]
     alone = [f for f in ONE_SUPPLIER if f.kind != "changed_by"] + vm + [created]
     [m2] = r_run(alone, HOLDER)
-    assert "p-21" not in m2.persons and "p-21" in m2.context_persons
-    assert m2.persons == ["p-20"]  # round 4 (R-f): the requester is the candidate
+    assert m2.persons == ["p-21"]  # round 5: the creator is the (inferred) candidate
+    assert m2.context_roles["p-20"] == ["named_as_requester"]
 
 
 # --- Important 3: verbatim quotes, never the summary -----------------------------------------------
@@ -2067,20 +2067,25 @@ def _clerk_notice(extra=None):
 CLERK_BASE = [f for f in ONE_SUPPLIER if f.kind != "changed_by" and f.document_id != "ch21"]
 
 
-def test_requester_named_in_the_change_reason_is_the_candidate_with_benefit():
+def test_requester_named_in_the_change_reason_is_context_only():
+    # round 5 (N1/N2): a name typed by the clerk never replaces the clerk and never carries benefit or knowledge
     [m] = r4_run(CLERK_BASE + _clerk_notice({"Reason": "at request of Kit B. Manager (p-20)"}) + r_mgr_file())
-    assert m.persons == ["p-20"] and m.person_components["p-20"]["benefit"] is True
-    assert "p-45" in m.context_persons
+    assert m.persons == ["p-45"]
+    assert m.context_roles["p-20"] == ["named_as_requester"]
+    assert all(not c["benefit"] and not c["knowledge"] for c in m.person_components.values())
+    assert "named by Quin J. Ledger as requester, not confirmed by any document of their own" in m.description
 
 
 def test_requester_who_asked_the_clerk_by_message_is_the_candidate():
     ask = r_message("Kit B. Manager", "p-20", "Quin J. Ledger (p-45)", "2025-02-03", "Banking change Yar Consulting Ltd",
                     "Please enter the new account from the attached notice for Yar Consulting Ltd.", doc="co21")
     [m] = r4_run(CLERK_BASE + _clerk_notice() + r_mgr_file() + ask)
-    assert m.persons == ["p-20"] and m.person_components["p-20"]["benefit"] is True
+    assert set(m.persons) == {"p-20", "p-45"}  # the enterer stays a candidate (N1)
+    assert m.person_roles["p-20"] == ["requested_change"] and m.person_components["p-20"]["benefit"] is True
+    assert m.person_components["p-45"]["benefit"] is False
 
 
-def test_record_created_at_request_by_name_or_on_behalf_names_the_requester():
+def test_record_created_at_request_by_name_or_on_behalf_names_the_requester_as_context():
     vm = [P("vm21", "vendor_master", "field", "Supplier ID", e=("XJ-2031-0000031",), cp="supplier-21",
             value="supplier-21"),
           P("vm21", "vendor_master", "bank_account", "Remittance account", e=("XJ-2031-0000031",), cp="supplier-21",
@@ -2089,9 +2094,9 @@ def test_record_created_at_request_by_name_or_on_behalf_names_the_requester():
         created = p_change("Sam D. Super", "p-21", "supplier-21", "2024-03-05T12:00", text, old="", field="record",
                            doc="chv", entry="XJ-2031-0000031")
         [m] = r4_run(CLERK_BASE + vm + [created] + r_mgr_file())
-        assert m.persons == ["p-20"], text
-        assert m.person_components["p-20"]["benefit"] is True
-        assert "p-21" in m.context_persons
+        assert m.persons == ["p-21"], text  # the creator stays the (inferred) candidate
+        assert m.context_roles["p-20"] == ["named_as_requester"]
+        assert m.person_components["p-21"]["benefit"] is False
 
 
 # --- R-h: a payee paid into someone's former account ----------------------------------------------------
@@ -2235,3 +2240,104 @@ def test_former_account_lead_does_not_count_records():
     assert "records" not in m.description.split("inferred")[-1] or "on 2 records" not in m.description
     assert "on 2 records" not in m.description
     assert "XJ-2031-0000061" not in m.entry_ids  # his own January pay is context, not the scheme
+
+
+# =============================================================================================
+# Round 5 (task-13-review-5.md): requesters join, never replace; named-only requesters are context;
+# household by contact or address; employee-owned suppliers; maintaining means reasserting.
+# =============================================================================================
+
+CLERK_FILE = r_mgr_file(pid="p-45", name="Quin J. Ledger", partner="Pat L. Outside", home=OUT_HOME, doc="pfq",
+                        payroll="ACCT-454545Q")
+
+
+def test_an_earlier_unrelated_message_does_not_hide_the_clerk():
+    recon = r_message("Gus V. Clerk", "p-7", "Quin J. Ledger (p-45)", "2024-11-20", "Month end",
+                      "Please reconcile the Yar Consulting Ltd account before month end.", doc="comr")
+    [m] = r4_run(CLERK_BASE + _clerk_notice() + CLERK_FILE + recon)
+    assert m.persons == ["p-45"] and m.person_components["p-45"]["benefit"] is True
+
+
+def test_a_clerk_who_types_someone_else_as_requester_stays_the_candidate():
+    [m] = r4_run(CLERK_BASE + _clerk_notice({"Reason": "at request of Kit B. Manager (p-20)"}) + CLERK_FILE)
+    assert m.persons == ["p-45"] and m.person_components["p-45"]["benefit"] is True
+    assert m.context_roles["p-20"] == ["named_as_requester"]
+
+
+def test_requested_by_supplier_approved_by_someone_names_no_requester():
+    facts = CLERK_BASE + _clerk_notice({"Reason": "requested by supplier; approved by Hal W. Approver (p-8)"})
+    [m] = r4_run(facts)
+    assert "p-8" not in m.persons and "named_as_requester" not in m.context_roles.get("p-8", [])
+    assert m.persons == ["p-45"]
+
+
+def test_hr_keying_their_childs_pay_to_the_other_parent_is_household():
+    child_acct = "ACCT-929292929C"
+    home = "4 Quarry Avenue; Bright"
+    created = p_change("Lou H. Partner", "p-22", "p-23", "2025-05-07T17:07", "created", old="", field="record",
+                       doc="chn")
+    facts = (p_payslip(child_acct, pid="p-23", name="Ned G. Newhire", doc="psn", entry="XJ-2031-0000062")
+             + p_file(child_acct, pid="p-23", name="Ned G. Newhire", home=home, doc="pfn")
+             + r4_holder(child_acct, "Mo V. Elmtree", home) + [created]
+             + r_mgr_file(pid="p-22", name="Lou H. Partner", partner="Mo V. Elmtree", home=home, doc="pfl",
+                          payroll="ACCT-707070L"))
+    [m] = r4_run(facts)
+    assert all(not c["benefit"] and not c["knowledge"] for c in m.person_components.values())
+    assert "same address" in m.description
+
+
+def test_one_spouse_entering_the_joint_account_on_both_records_is_household():
+    facts = (r4_slips(JOINT, "p-40", "Rob E. Tarlow", MONTHS4[:2]) + r4_slips(JOINT, "p-41", "Ida F. Tarlow", MONTHS4[:2])
+             + p_file(JOINT, pid="p-40", name="Rob E. Tarlow", home=HOME4, doc="pf40")
+             + p_file(JOINT, pid="p-41", name="Ida F. Tarlow", home=HOME4, doc="pf41")
+             + [p_change("Rob E. Tarlow", "p-40", "p-40", "2024-06-01T09:00", JOINT, old="ACCT-111111OLD", doc="ch40"),
+                p_change("Rob E. Tarlow", "p-40", "p-41", "2024-06-02T09:00", JOINT, old="ACCT-222222OLD", doc="ch41")])
+    _household_ok(r4_run(facts))
+
+
+def test_an_employee_owned_supplier_is_not_another_party_for_routing():
+    own = "ACCT-303030303Z"
+    e = ("XJ-2031-0000031",)
+    facts = ([P("vm44", "vendor_master", "field", "Supplier ID", e=e, cp="supplier-44", value="supplier-44"),
+              P("vm44", "vendor_master", "field", "Name", e=e, cp="supplier-44", value="Morrow Fixings"),
+              P("vm44", "vendor_master", "bank_account", "Remittance account", e=e, cp="supplier-44", value=own),
+              P("vm44", "vendor_master", "field", "Registry no", e=e, cp="supplier-44", value="REG-744")]
+             + r_supplier_pay("supplier-44", "Morrow Fixings", own, "XJ-2031-0000042", "2025-03-04", 44)
+             + r4_holder(own, "Zed I. Morrow", HOME4, pid="p-44")
+             + p_file(own, pid="p-44", name="Zed I. Morrow", home=HOME4, doc="pf44")
+             + [p_records("ch44", "XJ-2031-0000031", "supplier-44"),
+                p_change("Zed I. Morrow", "p-44", "supplier-44", "2025-01-10T09:00", own, old="", field="bank_notice",
+                         doc="ch44", entry="XJ-2031-0000031")]
+             + [P("re44", "registry_extract", "field", "Registration number", e=e, cp="REG-744", value="REG-744"),
+                P("re44", "registry_extract", "party", "Entity", e=e, name="Morrow Fixings", cp="REG-744"),
+                P("re44", "registry_extract", "owner_of", "Name", e=e, name="Zed I. Morrow", pid="p-44", res="name",
+                  cp="Morrow Fixings", value="100 percent", details={"Name": "Zed I. Morrow"})])
+    for m in r4_run(facts):
+        assert all(not c["benefit"] for c in m.person_components.values())
+        assert "ownership" in m.description
+
+
+def test_maintaining_means_reasserting_the_amount():
+    tell = _st("Gus V. Clerk", "p-7", "Ann Q. Payee (p-1)", "2025-05-01", "Asks.",
+               "The receipt shows a lower total than the amount claimed.", 1)
+    for text in ("I attach the second receipt for the remaining amount.", "Which receipt do you mean?",
+                 "Thanks for letting me know about the claim."):
+        reply = _st("Ann Q. Payee", "p-1", "Gus V. Clerk (p-7)", "2025-05-02", "Replies.", text, 2)
+        [m] = p_run(_claim_with([tell, reply]), "claim_above_receipt")
+        assert m.severity_components["knowledge"] is False, text
+
+
+def test_approval_notes_and_not_less_than_are_not_tells():
+    keep = _st("Ann Q. Payee", "p-1", "Gus V. Clerk (p-7)", "2025-05-02", "Replies.", "I stand by the amounts I entered.", 2)
+    for text in ("Line 2 approved: 88.40 claimed; receipt 63.25 plus the 25.15 fuel slip on file.",
+                 "The receipt total is not less than the amount claimed, all fine."):
+        tell = _st("Gus V. Clerk", "p-7", "Ann Q. Payee (p-1)", "2025-05-01", "Notes.", text, 1)
+        [m] = p_run(_claim_with([tell, keep]), "claim_above_receipt")
+        assert m.severity_components["knowledge"] is False, text
+
+
+def test_contract_termination_counts_as_leaving():
+    facts = (p_file("ACCT-555555A") + [p_records("ch", GE, "p-1"), p_hr("contract_termination", "0.00", eff="2025-03-30")]
+             + p_payslip("ACCT-555555A", day="2025-04-25", net="900.00", doc="psa", entry="XJ-2031-0000051")
+             + p_payslip("ACCT-555555A", day="2025-05-25", net="900.00", doc="psb", entry="XJ-2031-0000052"))
+    assert p_run(facts, LEAVER)

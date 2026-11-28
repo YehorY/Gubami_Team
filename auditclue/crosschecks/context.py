@@ -15,8 +15,11 @@ from decimal import Decimal
 from auditclue.crosschecks.base import (
     ACCOUNT_LIKE,
     ACTING_KINDS,
+    APPROVAL_NOTE,
     CLAIM_OBJECT,
     CONCESSION,
+    MAINTAIN,
+    SUPPLYING,
     DISCREPANCY,
     NEGATED_DISCREPANCY,
     RECEIPT_WORD,
@@ -238,7 +241,8 @@ class Context:
         text, a difference between the receipt and the claim for this claim (a discrepancy phrase with the words
         receipt and amount/claim, not negated; or both figures), followed by the claimant maintaining the claim:
         the claimant's next message to that sender in the same document, before the sender writes again, within
-        the typical reply time, about the claim, and not a concession. When in doubt, no pair."""
+        the typical reply time, that reasserts the amounts or refuses a correction. An approval note or a negated
+        sentence is not a tell. When in doubt, no pair."""
         entries = set(self.doc_entries(claim_doc))
         shape = re.sub(r"\d", "0", ref) if ref else None
         figures = {f"{a:.2f}" for a in (claimed, total) if a is not None}
@@ -248,10 +252,9 @@ class Context:
             teller, day, text = self.resolve(f), fact_date(f), (f.quote or "")
             if not teller or teller == pid or self._addressee(f) != pid or day is None:
                 continue
-            stated = (DISCREPANCY.search(text) and RECEIPT_WORD.search(text) and CLAIM_OBJECT.search(text)
-                      and not NEGATED_DISCREPANCY.search(text))
+            stated = (DISCREPANCY.search(text) and RECEIPT_WORD.search(text) and CLAIM_OBJECT.search(text))
             both = len(figures) == 2 and all(re.search(rf"(?<![\d.]){re.escape(x)}(?![\d])", text) for x in figures)
-            if not (stated or both):
+            if not (stated or both) or NEGATED_DISCREPANCY.search(text) or APPROVAL_NOTE.search(text):
                 continue
             refs = {t for t in re.findall(r"\b[A-Z]{1,5}-\d+\b", text) if shape and re.sub(r"\d", "0", t) == shape}
             if (refs and ref not in refs) or not (set(f.entry_ids) & entries or (ref and ref in text)):
@@ -266,10 +269,11 @@ class Context:
                 continue
             reply = answers[0]
             reply_text = reply.quote or ""
-            on_topic = CLAIM_OBJECT.search(reply_text) or RECEIPT_WORD.search(reply_text) or any(
-                x in reply_text for x in figures)
-            if ((fact_date(reply) - day).days <= self.reply_window() and on_topic
-                    and not CONCESSION.search(reply_text)):
+            # maintaining = reasserting the amounts or refusing a correction; a document, a question or an
+            # acknowledgement is not; when in doubt, no knowledge
+            maintains = (MAINTAIN.search(reply_text) and "?" not in reply_text and not SUPPLYING.search(reply_text)
+                         and not CONCESSION.search(reply_text))
+            if (fact_date(reply) - day).days <= self.reply_window() and maintains:
                 pairs.append((f, reply))
         return pairs
 

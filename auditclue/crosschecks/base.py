@@ -61,7 +61,8 @@ REHIRE_ACTIONS = {"rehire", "rehired", "reinstatement", "reinstated", "reengagem
 SETTLEMENT_ACTIONS = {"severance", "settlement", "final"}
 NEGATED_ACTIONS = {"withdrawn", "withdraw", "cancelled", "canceled", "rescinded", "reversed", "revoked", "void"}
 NEGATIONS = NEGATED_ACTIONS | {"no", "not", "non"}
-LEAVING_MODIFIERS = {"voluntary", "involuntary", "compulsory", "employment", "mutual", "agreed", "summary", "immediate"}
+LEAVING_MODIFIERS = {"voluntary", "involuntary", "compulsory", "employment", "contract", "mutual", "agreed", "summary",
+                     "immediate"}
 STATUS_FIELDS = {"payroll", "employment", "employee"}
 PAY_SOURCE_WORDS = {"payroll", "pay", "salary", "salaries", "wages"}  # ledger sources that record an employee's pay
 PAYMENT_SOURCE_WORDS = {"payable", "payables", "disbursement", "disbursements", "payment", "payments", "cash"}  # the status field that says whether someone is employed
@@ -73,7 +74,16 @@ DISCREPANCY = re.compile(r"\b(differs?|difference|discrepanc\w*|mismatch\w*|does
 RECEIPT_WORD = re.compile(r"\breceipts?\b", re.I)
 CLAIM_OBJECT = re.compile(r"\b(amounts?|totals?|claim|claims|claimed)\b", re.I)
 NEGATED_DISCREPANCY = re.compile(r"\b(no|not any|without)\s+(difference|discrepanc\w*|mismatch\w*)\b|\bdo(es)? not differ\b|"
-                                 r"\bagrees?\b|(?<!not )(?<!n't )\bmatch(es)?\b", re.I)
+                                 r"\bagrees?\b|(?<!not )(?<!n't )\bmatch(es)?\b|\bnot (less|lower|more|higher) than\b|"
+                                 r"\ball (fine|good|in order)\b", re.I)
+# A note that accepts the claim (approval, documents on file) is not telling the claimant of a difference.
+APPROVAL_NOTE = re.compile(r"\b(approved|approve|on file|accepted|in order)\b", re.I)
+# Maintaining a claim: the claimant reasserts the amounts or refuses a correction. Supplying a document, asking a
+# question or acknowledging is not maintaining.
+MAINTAIN = re.compile(r"\b(as submitted|stand by|amounts? (are|is) (correct|right|as claimed)|amounts? stands?|"
+                      r"is correct|are correct|no (change|correction) (is )?needed|will not (change|amend|correct)|"
+                      r"won't (change|amend|correct)|refuse|keep the amounts?)\b", re.I)
+SUPPLYING = re.compile(r"\b(attach|attached|enclose|enclosed|send|sending|second receipt|another receipt)\b", re.I)
 CONCESSION = re.compile(r"\b(repay|refund|pay back|correct(ed|ion)?|mistake|error|you are right|apologi[sz]e|sorry)\b",
                         re.I)
 # Holder knowledge: what a message by the arranger must be about besides naming the party.

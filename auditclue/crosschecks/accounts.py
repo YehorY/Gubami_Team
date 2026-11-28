@@ -140,21 +140,35 @@ def _named_person(ctx: Context, text: str | None) -> str | None:
     return hits.pop() if len(hits) == 1 else None
 
 
-def _requester(ctx: Context, fact, party_words: list[str]) -> tuple[str | None, object]:
-    """Who asked for this change or record: a person named in a 'request'/'behalf' cell of the row, or the
-    sender of a message to the person who entered it, before it, about these parties' bank details."""
-    for value in fact.details.values():
-        if value and words(value) & {"request", "requested", "behalf"}:
-            pid = _named_person(ctx, value)
+REQUEST_SPAN = re.compile(r"(?:request(?:ed)?\s+(?:of|by)|(?:on\s+)?behalf\s+of)\s+([^;,]+)", re.I)
+BANK_STRICT = re.compile(r"\b(bank|remittance|new account|account details|account number)\b", re.I)
+
+
+def _typed_requester(ctx: Context, fact) -> str | None:
+    """A staff member a row names directly after 'request of/by' or 'behalf of' (typed by someone else)."""
+    texts = list(fact.details.values()) + [_old_new_text(fact.details)[1]]
+    for value in texts:
+        for m in REQUEST_SPAN.finditer(value or ""):
+            pid = _named_person(ctx, m.group(1))
             if pid and pid != ctx.resolve(fact):
-                return pid, fact
+                return pid
+    return None
+
+
+def _own_request(ctx: Context, fact, account: str, party_words: list[str]):
+    """A message by someone else to the person who entered the change, shortly before it, asking about THIS
+    change: it names the account, or names the party together with its bank details."""
     clerk, day = ctx.resolve(fact), fact_date(fact)
+    if not clerk or not day:
+        return None, None
+    window = max(ctx.reply_window(), 14.0)
     for f in ctx.by_kind.get("sent_message", []) + ctx.by_kind.get("statement", []):
-        sender = ctx.resolve(f)
+        sender, sent = ctx.resolve(f), fact_date(f)
         text = f"{f.value or ''} {f.quote or ''}"
-        if (sender and sender != clerk and ctx._addressee(f) == clerk and fact_date(f) and day
-                and fact_date(f) <= day and BANK_TOPIC.search(text)
-                and any(w and w.casefold() in text.casefold() for w in party_words)):
+        if not sender or sender == clerk or ctx._addressee(f) != clerk or not sent or not (0 <= (day - sent).days <= window):
+            continue
+        names_party = any(w and w.casefold() in text.casefold() for w in party_words)
+        if account in text or (names_party and BANK_STRICT.search(text)):
             return sender, f
     return None, None
 
@@ -163,11 +177,12 @@ def arrangers(ctx: Context, payee: str, account: str, party_words: list[str] = (
     """Who the documents show put THIS account on the payee's record or on the payment:
     ([(fact, plain words, person ID, inferred, payee key)], [(person ID, role, fact)] context).
 
-    A bank-detail change row setting the account, or a payee setup 'entered by', shows it directly; when the row
-    says it was done at someone's request (a request/behalf cell, or that person's message to the clerk asking
-    for it), the requester is the candidate and the clerk is context. Only when no such change row is held does
-    the creator of the record that carries the account count, as an inference; a record created at someone's
-    request or on someone's behalf names that person instead."""
+    The person who entered a bank-detail change row (or keyed the account on a payee setup) is always a
+    candidate. Someone who asked for it by their own message to that person, shortly before, about this change
+    joins as a second candidate ('requested_change'). A name typed into the row by someone else ('at request of
+    X') is context only ('named_as_requester'): no benefit, no knowledge. Only when no change row for the account
+    is held does the creator of the record that carries the account count, as an inference; a requester named
+    in the creation row is again context only."""
     found, context = [], []
     words_for_party = list(party_words) + [payee]
     rows = [c for c in ctx.changes() if c.record == payee and c.new == account]
@@ -176,15 +191,17 @@ def arrangers(ctx: Context, payee: str, account: str, party_words: list[str] = (
             if f.kind != "changed_by":
                 continue
             when = c.day.isoformat() if c.day else "?"
-            requester, source = _requester(ctx, f, words_for_party)
-            if requester:
-                found.append((source if source is not f else f,
-                              f"{ctx.person_name(requester)} asked for it and {c.changer_name} changed "
-                              f"{c.field_name or 'the bank details'} to {c.new} on {when}", requester, False, payee))
-                context.append((ctx.resolve(f), "entered_at_request", f))
-            else:
-                found.append((f, f"{c.changer_name} changed {c.field_name or 'the bank details'} to {c.new} on {when}",
-                              ctx.resolve(f), False, payee))
+            text = f"{c.changer_name} changed {c.field_name or 'the bank details'} to {c.new} on {when}"
+            typed = _typed_requester(ctx, f)
+            if typed:
+                text += (f" ({ctx.person_name(typed)} is named by {c.changer_name} as requester, not confirmed by any "
+                         f"document of their own)")
+                context.append((typed, "named_as_requester", f))
+            found.append((f, text, ctx.resolve(f), False, payee))
+            sender, message = _own_request(ctx, f, account, words_for_party)
+            if sender:
+                found.append((message, f"{ctx.person_name(sender)} asked {c.changer_name} for it by message on "
+                                       f"{message.date}: {quoted(message)}", sender, False, payee))
     for f in _account_doc_facts(ctx, account, "entered_by"):
         found.append((f, f"{f.subject_name} keyed the account by hand", ctx.resolve(f), False, payee))
     if not rows and account in {m.account for m in ctx.masters_by_key().get(payee, [])}:
@@ -193,42 +210,52 @@ def arrangers(ctx: Context, payee: str, account: str, party_words: list[str] = (
             if f.counterparty != payee or "created" not in words(new) or not ctx.resolve(f):
                 continue
             record = ctx.person_name(payee) or payee
-            requester = _named_person(ctx, new) if words(new) & {"request", "requested", "behalf"} else None
-            if requester and requester != ctx.resolve(f):
-                found.append((f, f"{f.subject_name} created the record of {record}, which carries the account, on "
-                                 f"{f.date or '?'} at the request of {ctx.person_name(requester)} (inferred: no change "
-                                 f"row putting the account there is held)", requester, True, payee))
-                context.append((ctx.resolve(f), "created_record", f))
-            else:
-                found.append((f, f"{f.subject_name} created the record of {record}, which carries the account, on "
-                                 f"{f.date or '?'} (inferred: no change row putting the account there is held, so the "
-                                 f"record's creator is taken to have entered it)", ctx.resolve(f), True, payee))
+            text = (f"{f.subject_name} created the record of {record}, which carries the account, on {f.date or '?'} "
+                    f"(inferred: no change row putting the account there is held, so the record's creator is taken "
+                    f"to have entered it)")
+            typed = _typed_requester(ctx, f)
+            if typed:
+                text += (f"; {ctx.person_name(typed)} is named by {f.subject_name} as requester, not confirmed by any "
+                         f"document of their own")
+                context.append((typed, "named_as_requester", f))
+            found.append((f, text, ctx.resolve(f), True, payee))
     return found, context
 
 
-def _household_of(ctx: Context, pid: str) -> set[str]:
-    """Normalised names of the people a held personnel file links to this person as household."""
-    names = set()
-    for f in ctx.by_kind.get("household_contact", []):
-        if f.subject_name and (f.counterparty == pid or pid in ctx.doc_subjects(f.document_id)):
-            names.add(normalise(f.subject_name))
-    me = normalise(ctx.person_name(pid) or "")
-    for f in ctx.by_kind.get("household_contact", []):  # listed in someone else's file
-        if f.subject_name and normalise(f.subject_name) == me:
-            owner = f.counterparty if ctx.person_name(f.counterparty) else next(
-                iter(ctx.doc_subjects(f.document_id)), None)
-            if owner:
-                names.add(normalise(ctx.person_name(owner) or ""))
-    return names
+def _home(ctx: Context, pid: str) -> set[str]:
+    return {normalise(a.value) for a in ctx.address_facts_of(pid) if not a.details}
+
+
+def _household_link(ctx: Context, pid: str, key: str) -> str | None:
+    """How held personnel files link two people as one household: 'contact' (listed contact name, either way)
+    or 'address' (the same full home address, street and town); None when they show no link."""
+    other = ctx.person_name(key)
+    if not other:
+        return None
+    for a, b in ((pid, key), (key, pid)):
+        names = {normalise(f.subject_name) for f in ctx.by_kind.get("household_contact", [])
+                 if f.subject_name and (f.counterparty == a or a in ctx.doc_subjects(f.document_id))}
+        if normalise(ctx.person_name(b) or "") in names:
+            return "contact"
+    if _home(ctx, pid) & _home(ctx, key):
+        return "address"
+    return None
+
+
+def _owns_party(ctx: Context, pid: str, key: str, labels: dict | None) -> object:
+    """A held registry fact naming the arranger as owner/director of the party the record belongs to."""
+    names = {n for n, k in ctx.party_names().items() if k == key}
+    if labels and labels.get(key):
+        names.add(normalise(labels[key]))
+    for f in ctx.by_kind.get("owner_of", []) + ctx.by_kind.get("director", []):
+        if ctx.resolve(f) == pid and normalise(f.counterparty or "") in names:
+            return f
+    return None
 
 
 def _another_party(ctx: Context, pid: str, key: str) -> bool:
     """The record the account was put on belongs to someone else than the arranger and their household."""
-    if key == pid:
-        return False
-    if ctx.person_name(key):
-        return normalise(ctx.person_name(key)) not in _household_of(ctx, pid)
-    return True
+    return key != pid and not _household_link(ctx, pid, key)
 
 
 def _arranger_benefit(ctx: Context, pid: str, account: str, holder_name: str | None, holder_address,
@@ -292,8 +319,21 @@ def _score_arrangers(ctx: Context, acted, account, holder_name, holder_address, 
         if not pid or pid in components and components[pid]["benefit"]:
             continue
         components.setdefault(pid, {"benefit": False, "knowledge": False})
-        if not _another_party(ctx, pid, key):
+        if key == pid:
             continue  # own pay or own reimbursements to one's own, joint or partner's account: ordinary banking
+        link = _household_link(ctx, pid, key)
+        if link == "address":
+            texts.append(f"{ctx.person_name(pid)} and {ctx.person_name(key)} have the same address: household or "
+                         f"fabricated record - the personnel file and time records decide")
+        if link:
+            continue  # a household member's pay to their own or a household account
+        owned = _owns_party(ctx, pid, key, labels)
+        if owned is not None:
+            texts.append(f"the registry names {ctx.person_name(pid)} as {owned.kind.replace('_of', '')} of "
+                         f"{owned.counterparty}, so the money went to their own firm: see the ownership and disclosure "
+                         f"check (registry_owner_is_employee) rather than routing")
+            cited.append(owned)
+            continue
         b_texts, b_cited, b_around = _arranger_benefit(ctx, pid, account, holder_name, holder_address, holder_pid)
         if not b_texts:
             continue
@@ -318,7 +358,7 @@ def _acted_persons(ctx: Context, acted) -> list[tuple[str, str]]:
         if not pid:
             continue
         if inferred:
-            role = "created_record" if ctx.resolve(f) == pid else "requested_record"
+            role = "created_record"
         elif f.kind == "entered_by":
             role = "entered_by"
         elif ctx.resolve(f) == pid and f.kind == "changed_by":
