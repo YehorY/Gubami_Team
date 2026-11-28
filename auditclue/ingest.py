@@ -279,6 +279,8 @@ def map_ledger_columns(header: list[str], override: dict[str, str] | None = None
                              f"{header}")
         if header_name:
             mapping[meaning] = header_name
+        elif meaning in ("entry_number", "posting_date"):  # task 46: every line needs both
+            raise ValueError(f"{OVERRIDE_COLUMNS}: {meaning} cannot be absent; name its header in {header}")
     claimed = set(mapping.values())
     for meaning, aliases in LEDGER_ALIASES.items():
         if meaning in override:
@@ -385,6 +387,17 @@ class LedgerLayout:
             raise ValueError(f"{OVERRIDE_COLUMNS} is not JSON: {exc}") from None
         self.mapping, self.report = map_ledger_columns(self.header, override_map)
         self.formats = _detect(db, ledger, self.header, self.delimiter, self.mapping)
+        self.credits_negated = False
+        if "side" in self.mapping and "amount" in self.mapping and not {"debit", "credit"} <= set(self.mapping):
+            # task 46: a signed amount next to a side column. Credits all written as negatives (some exports repeat
+            # the side in the sign): a credit is minus the value. Otherwise the sign is the line's own (a reversal
+            # keyed on the original side with a negative amount stays negative there).
+            value, credit_side = self.amount("amount"), self.credit_side()
+            row = _query_json(db, f"SELECT countIf({credit_side} AND {value} > 0) AS pos, "  # nosec B608 # headers via _ident, values via _quote
+                                  f"countIf({credit_side} AND {value} < 0) AS neg FROM {self.source()} {self.settings()}")
+            self.credits_negated = int(row["pos"]) == 0 and int(row["neg"]) > 0
+            self.formats["side_sign"] = ("credits written as negative amounts" if self.credits_negated
+                                         else "amounts signed per line, on the side given")
 
     def source(self) -> str:
         return _ledger_source(self.path, self.header)
@@ -406,13 +419,15 @@ class LedgerLayout:
         if "debit" in self.mapping and "credit" in self.mapping:
             return self.amount("debit"), self.amount("credit")
         value = self.amount("amount")
-        side = self.col("side")
-        if side:
-            credit_side = f"match(lowerUTF8(trimBoth({side})), '^(c|cr|credit|h|haben|-1|-)$')"
-            absolute = f"if({value} < 0, -{value}, {value})"
-            return (f"if({credit_side}, toDecimal64(0, 2), {absolute})", f"if({credit_side}, {absolute}, "
-                                                                         f"toDecimal64(0, 2))")
+        if self.col("side"):
+            credit_side = self.credit_side()
+            credit = f"-{value}" if getattr(self, "credits_negated", False) else value
+            return (f"if({credit_side}, toDecimal64(0, 2), {value})", f"if({credit_side}, {credit}, "
+                                                                      f"toDecimal64(0, 2))")
         return (f"if({value} > 0, {value}, toDecimal64(0, 2))", f"if({value} < 0, -{value}, toDecimal64(0, 2))")
+
+    def credit_side(self) -> str:
+        return f"match(lowerUTF8(trimBoth({self.col('side')})), '^(c|cr|credit|h|haben|-1|-)$')"
 
     def text(self, meaning: str) -> str:
         if meaning == "account" and "account_name" in self.mapping:
@@ -433,7 +448,7 @@ def _check_ledger(db: chs.Session, layout: LedgerLayout) -> None:
     checks.append((layout.mapping["posting_date"], f"(trimBoth({c}) != '' AND isNull({layout.date()}))"))
     checks.append((layout.mapping["posting_date"] + " (blank)", f"(trimBoth({c}) = '')"))
     for meaning in ("debit", "credit", "amount"):
-        if meaning in layout.mapping and (meaning == "amount") == ("debit" not in layout.mapping):
+        if meaning in layout.mapping and (meaning == "amount") != ({"debit", "credit"} <= set(layout.mapping)):
             checks.append((layout.mapping[meaning], f"isNull({layout.amount(meaning)})"))
     if "side" in layout.mapping:
         s = layout.col("side")
