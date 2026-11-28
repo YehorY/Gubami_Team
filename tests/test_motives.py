@@ -154,3 +154,81 @@ def test_incentive_link_for_the_paid_person(tmp_path_factory, tmp_path):
     assert inc[0].missed_without is True
     assert any(t.startswith("motive:") for t in lead.tags)
     assert not [k for k in links if k.kind == "incentive" and k.lead_id == other.lead_id and k.attached]
+
+
+# ---------------------------------------------------------------- fix round 1: who is tied, other formats
+
+REGISTER = """Record,Sales targets register
+Source,Quillon Works Ltd
+
+Rep,Period,Target,Booked,Approved by,Plan administrator
+Lea E. Quell (p-204),2025-Q3,800000.00,810000.00,Sam K. Chief (p-220),Ola H. Ledger (p-211)
+"""
+
+CERT_PREPARED = """<table class="kv"><tr><th>Facility</th><td>BF-7</td></tr>
+<tr><th>Quarter</th><td>2025-Q1</td></tr>
+<tr><th>Prepared by</th><td>Ned G. Ledger (p-210)</td></tr>
+<tr><th>Certified by</th><td>Sam K. Chief (p-220)</td></tr></table>
+<table class="lines"><tr><th>Covenant</th><th>Required</th><th>Reported</th></tr>
+<tr><td>Interest cover</td><td>at least 3.0</td><td>3.4</td></tr></table>"""
+
+INCENTIVE_HTML = """<html><body><table class="kv">
+<tr><th>Employee</th><td>Lea E. Quell</td></tr><tr><th>Person ID</th><td>p-204</td></tr></table>
+<table class="lines"><thead><tr><th>Plan</th><th>Period</th><th>Target</th><th>Booked</th><th>Payout</th></tr></thead>
+<tbody><tr><td>Q2 plan</td><td>2025-Q2</td><td>700,000.00</td><td>712,500.00</td><td>900.00</td></tr></tbody>
+</table></body></html>"""
+
+
+def _pdf(lines: list[str]) -> bytes:
+    """A minimal one-page text PDF (Helvetica), enough for a text extractor."""
+    body = "BT /F1 10 Tf 40 780 Td 14 TL " + " ".join(
+        "(" + ln.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)") + ") Tj T*" for ln in lines) + " ET"
+    objs = ["<< /Type /Catalog /Pages 2 0 R >>", "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+            "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Contents 4 0 R "
+            "/Resources << /Font << /F1 5 0 R >> >> >>",
+            f"<< /Length {len(body)} >>\nstream\n{body}\nendstream",
+            "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
+    out, offsets = b"%PDF-1.4\n", []
+    for i, o in enumerate(objs, start=1):
+        offsets.append(len(out))
+        out += f"{i} 0 obj\n{o}\nendobj\n".encode()
+    xref = len(out)
+    out += f"xref\n0 {len(objs) + 1}\n0000000000 65535 f \n".encode()
+    out += "".join(f"{o:010d} 00000 n \n" for o in offsets).encode()
+    out += f"trailer\n<< /Size {len(objs) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode()
+    return out
+
+
+def test_only_the_person_whose_target_it_is_is_paid_on_it(tmp_path):
+    (tmp_path / "targets").mkdir()
+    (tmp_path / "targets" / "all.csv").write_text(REGISTER)
+    (tmp_path / "covenant_certificate").mkdir()
+    (tmp_path / "covenant_certificate" / "BF-7.html").write_text(CERT_PREPARED)
+    found, _ = motives.load_motives(tmp_path)
+    reg = [m for m in found if m.threshold == 800000.0][0]
+    roles = {p.person_id: p.role for p in reg.persons}
+    assert roles["p-204"] in ("paid_on", "measured_by")
+    assert roles.get("p-220") == "administers" and roles.get("p-211") == "administers"
+    cert = [m for m in found if m.metric == "Interest cover"][0]
+    roles = {p.person_id: p.role for p in cert.persons}
+    assert roles == {"p-220": "certifies", "p-210": "administers"}
+    assert [m.kind for m in motives.motives_for(found, person_id="p-211")] == []
+
+
+def test_held_incentive_statements_in_html_and_pdf_are_read(tmp_path):
+    records, docs = tmp_path / "records", tmp_path / "documents"
+    records.mkdir()
+    docs.mkdir()
+    (docs / "doc-1__incentive_statement-p-204.html").write_text(INCENTIVE_HTML)
+    (docs / "doc-2__bonus_plan_statement-p-202.pdf").write_bytes(_pdf([
+        "Incentive plan statement", "Employee Jon C. Quell", "Person ID p-202",
+        "Plan Period Target Booked Payout Paid in", "Q3 plan 2025-Q3 640,000.00 655,100.00 800.00 2025-10"]))
+    (docs / "doc-3__incentive_statement-p-203.pdf").write_bytes(b"%PDF-1.4 broken")
+    found, notes = motives.load_motives(records, docs)
+    html = [m for m in found if m.threshold == 700000.0]
+    assert html and html[0].reported == 712500.0 and html[0].period == "2025-Q2"
+    assert ("p-204", "paid_on") in [(p.person_id, p.role) for p in html[0].persons]
+    pdf = [m for m in found if m.threshold == 640000.0]
+    assert pdf and pdf[0].reported == 655100.0 and pdf[0].period == "2025-Q3"
+    assert ("p-202", "paid_on") in [(p.person_id, p.role) for p in pdf[0].persons]
+    assert any("doc-3__incentive_statement-p-203.pdf" in n for n in notes)

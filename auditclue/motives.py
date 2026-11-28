@@ -54,7 +54,12 @@ TARGET_HEAD = re.compile(r"^(target|threshold|budget|quota|goal|required|limit)\
 ACHIEVED_HEAD = re.compile(r"^(booked|actual|achieved|reported|result|sales|revenue)\b", re.I)
 PERIOD_LABEL = re.compile(r"^(quarter|period|year|month|financial year|fiscal year|test date|as at|plan period)$",
                           re.I)
-CERTIFIER_LABEL = re.compile(r"certified by|signed by|prepared by|submitted by|attested by", re.I)
+CERTIFIER_LABEL = re.compile(r"certified by|signed by|attested by", re.I)
+ADMIN_LABEL = re.compile(r"prepared by|submitted by|approved by|administ\w*|reviewed by|checked by", re.I)
+# columns that hold the person whose target or payout the row states
+OWN_COLUMN = re.compile(r"^(rep|sales ?rep\w*|sales ?person|employee|owner|person|participant|account "
+                        r"(exec\w*|manager)|staff|name|payee|holder)\b", re.I)
+STATEMENT_FILE = re.compile(r"incentive|bonus|commission|target|quota|covenant|plan_statement", re.I)
 SUBJECT_LABEL = re.compile(r"^(facility|plan|loan|agreement|scheme|department)$", re.I)
 INVERSE = re.compile(r"leverage|debt\s*(to|/)|gearing|net debt", re.I)
 PROFIT = re.compile(r"cover|coverage|ebitda|ebit|profit|margin|income|earnings|dscr|debt service", re.I)
@@ -66,7 +71,7 @@ KV_THRESHOLD = re.compile(r"^(?P<metric>.+?)\s+(?P<dir>max|min|maximum|minimum|c
 class MotivePerson(BaseModel):
     person_id: str
     name: str = ""
-    role: Literal["certifies", "measured_by", "paid_on"]
+    role: Literal["certifies", "measured_by", "paid_on", "administers"]  # administers: never a motive
 
 
 class Motive(BaseModel):
@@ -284,6 +289,8 @@ def _from_html(text: str, rel: str, fy: int, origin: str) -> list[Motive]:
         period_label = parse_period(Path(rel).stem, fy)[0]
     subject = next((v for k, v in kv.items() if SUBJECT_LABEL.match(k.strip())), "") or Path(rel).stem
     persons = [p for k, v in kv.items() if CERTIFIER_LABEL.search(k) for p in _persons_in(v, "certifies")]
+    persons += [p for k, v in kv.items() if ADMIN_LABEL.search(k) and not CERTIFIER_LABEL.search(k)
+                for p in _persons_in(v, "administers")]
     out: list[Motive] = []
     header = None
     for i, row in enumerate(parser.rows):
@@ -346,6 +353,13 @@ def _csv_blocks(text: str) -> tuple[dict[str, str], list[tuple[str, list[str], l
 
 def _from_csv(text: str, rel: str, fy: int, origin: str) -> list[Motive]:
     header, tables = _csv_blocks(text)
+    return _from_tables(header, tables, rel, fy, origin)
+
+
+def _from_tables(header: dict[str, str], tables, rel: str, fy: int, origin: str) -> list[Motive]:
+    """Target/achieved tables (CSV, HTML or PDF text). The person whose target the row states is the one in a
+    rep/employee/owner column or the file's own Person ID; anyone else named (approver, administrator) only
+    `administers` it."""
     record = " ".join([header.get("Record", ""), rel])
     incentive = bool(re.search(r"incentive|bonus|commission|plan", record, re.I))
     out = []
@@ -359,16 +373,19 @@ def _from_csv(text: str, rel: str, fy: int, origin: str) -> list[Motive]:
         has_payout = any(re.match(r"payout|bonus|commission|incentive", c, re.I) for c in cols)
         kind = "incentive" if (incentive or has_payout) else ("budget" if re.search("budget", cols[t], re.I)
                                                               else "target")
+        own_role = "paid_on" if kind == "incentive" else "measured_by"
         for k, row in enumerate(rows):
             row = row + [""] * (len(cols) - len(row))
             threshold = _num(row[t])
             if threshold is None:
                 continue
-            persons = [p for c in row for p in _persons_in(c, "paid_on" if kind == "incentive" else "measured_by")]
+            persons = []
+            for j, cell in enumerate(row):
+                role = own_role if OWN_COLUMN.match(cols[j] or "") else "administers"
+                persons += _persons_in(cell, role)
             pid = header.get("Person ID", "").strip()
             if pid and not any(p.person_id == pid for p in persons):
-                persons.append(MotivePerson(person_id=pid, name=header.get("Employee", ""),
-                                            role="paid_on" if kind == "incentive" else "measured_by"))
+                persons.append(MotivePerson(person_id=pid, name=header.get("Employee", ""), role=own_role))
             metric = (row[mcol] if mcol is not None and row[mcol] else cols[a]).strip()
             if kind == "incentive" and not REVENUE.search(metric) and not PROFIT.search(metric):
                 metric = f"{cols[a]} sales"
@@ -378,6 +395,59 @@ def _from_csv(text: str, rel: str, fy: int, origin: str) -> list[Motive]:
                                                        if SUBJECT_LABEL.match(c) and row[j]), "") or title
             out.append(_make(kind, metric, "min", threshold, _num(row[a]), period_label, fy, subject, persons, rel,
                              f"line {first_line + k}: " + ",".join(row), origin))
+    return out
+
+
+def _html_tables(parser: "_Html") -> tuple[dict[str, str], list]:
+    """Header key/values (two-cell rows, label/value pairs) and target tables from an HTML statement."""
+    header = {r[0]: r[1] for r in parser.rows if len(r) == 2 and r[0]}
+    header.update({k: v for k, v in parser.pairs if k not in header})
+    tables, i = [], 0
+    while i < len(parser.rows):
+        row = parser.rows[i]
+        if any(TARGET_HEAD.match(c) for c in row) and any(ACHIEVED_HEAD.match(c) for c in row):
+            body, j = [], i + 1
+            while j < len(parser.rows) and len(parser.rows[j]) == len(row):
+                body.append(parser.rows[j])
+                j += 1
+            tables.append(("", row, body, i + 2))
+            i = j
+        else:
+            i += 1
+    return header, tables
+
+
+def _pdf_text(path: Path) -> str:
+    from pypdf import PdfReader
+    return "\n".join(page.extract_text() or "" for page in PdfReader(str(path)).pages)
+
+
+def _from_pdf_text(text: str, rel: str, fy: int, origin: str) -> list[Motive]:
+    """A statement's text layout: 'Person ID p-1' style header lines, a header line naming Target and Booked
+    (or Actual), then value lines whose numbers follow the numeric columns in order."""
+    lines = [" ".join(ln.split()) for ln in text.splitlines() if ln.strip()]
+    header = {}
+    for ln in lines:
+        m = re.match(r"^(Person ID|Employee number|Employee|Title|Department|Record)\s+(.+)$", ln)
+        if m:
+            header.setdefault(m.group(1), m.group(2))
+    if lines and "Record" not in header:
+        header["Record"] = lines[0]
+    out = []
+    for i, ln in enumerate(lines):
+        words = ln.split()
+        if not any(TARGET_HEAD.match(w) for w in words) or not any(ACHIEVED_HEAD.match(w) for w in words):
+            continue
+        numeric_cols = [w for w in words if TARGET_HEAD.match(w) or ACHIEVED_HEAD.match(w)
+                        or re.match(r"^(payout|bonus|commission|prior|credited|clawback)", w, re.I)]
+        for k, value_line in enumerate(lines[i + 1:i + 6], start=i + 2):
+            period = re.search(r"\b(?:FY\s?)?\d{4}[- ]?Q[1-4]\b|\bQ[1-4][- ]\d{4}\b|\b\d{4}-\d{2}\b", value_line)
+            nums = [n for n in re.findall(r"-?\d[\d,]*\.\d+", value_line)]
+            if not period or len(nums) < 2:
+                continue
+            cols = ["Period"] + numeric_cols[:len(nums)]
+            row = [period.group(0)] + nums[:len(cols) - 1]
+            out += _from_tables(header, [("", cols, [row], k)], rel, fy, origin)
     return out
 
 
@@ -397,11 +467,26 @@ def load_motives(records_dir: Path, documents_dir: Path | None = None,
             suffix = path.suffix.lower()
             try:
                 if suffix == ".pdf":
-                    if origin == "records":  # held documents are not target sources unless CSV/HTML
+                    if origin == "records" and not STATEMENT_FILE.search(rel):
                         unread.append(rel)
-                    continue
-                if suffix in (".html", ".htm"):
-                    found = _from_html(path.read_text(encoding="utf-8", errors="replace"), rel, fy_start_month, origin)
+                        continue
+                    if origin == "documents" and not STATEMENT_FILE.search(rel):
+                        continue
+                    try:
+                        found = _from_pdf_text(_pdf_text(path), rel, fy_start_month, origin)
+                    except Exception:  # noqa: BLE001 - a PDF the parser cannot read is listed below
+                        found = []
+                    if not found:
+                        unread.append(rel)
+                elif suffix in (".html", ".htm"):
+                    text = path.read_text(encoding="utf-8", errors="replace")
+                    found = _from_html(text, rel, fy_start_month, origin)
+                    parser = _Html()
+                    parser.feed(text)
+                    if not found:  # no covenant table: a target statement (Target / Booked) in HTML
+                        found = _from_tables(*_html_tables(parser), rel, fy_start_month, origin)
+                    if not found and origin == "documents" and STATEMENT_FILE.search(rel):
+                        unread.append(rel)
                 elif suffix == ".csv":
                     found = _from_csv(path.read_text(encoding="utf-8-sig", errors="replace"), rel, fy_start_month,
                                       origin)
@@ -417,7 +502,8 @@ def load_motives(records_dir: Path, documents_dir: Path | None = None,
                     seen.add(key)
                     motives.append(m)
     if unread:
-        notes.append(f"motives: {len(unread)} PDF file(s) unread (no LLM in this step): " + ", ".join(unread))
+        notes.append(f"motives: {len(unread)} file(s) unread (PDF without a parsable target table, or a held "
+                     f"statement-like file with none; no LLM in this step): " + ", ".join(unread))
     return motives, notes
 
 
@@ -427,7 +513,7 @@ def motives_for(motives: list[Motive], person_id: str | None = None, account: st
     'revenue'/'expense'/'asset' or an account name), and/or covering a date or period label."""
     out = []
     for m in motives:
-        if person_id and person_id not in {p.person_id for p in m.persons}:
+        if person_id and person_id not in {p.person_id for p in m.persons if p.role != "administers"}:
             continue
         if account:
             kind = account.lower() if account.lower() in ("revenue", "expense", "asset", "liability", "equity") else (

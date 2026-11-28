@@ -14,7 +14,7 @@ Account types (`account_types`), in order of preference:
 A balance-sheet account is an asset when its net balance over the ledger is a debit, otherwise a
 liability/equity; a profit and loss account is revenue when its net is a credit, otherwise expense.
 Methods 2 and 3 add a note. Roles are derived from flows: receivable = asset most debited in
-revenue entries; cash = asset most debited in entries that credit a receivable (or, without
+revenue entries; cash = asset most debited in entries that credit a receivable and are not credit notes (or, without
 receivables, the asset credited by the most entries that debit a liability).
 
 Fiscal calendar (`fiscal_calendar`): the fiscal year starts in the month of the opening entry; without
@@ -31,6 +31,7 @@ from __future__ import annotations
 import calendar
 import re
 from collections import Counter, defaultdict
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 
@@ -78,19 +79,46 @@ class AccountTypes:
 
 
 def _db_key(db: chs.Session) -> tuple:
-    row = query_rows(db, "SELECT currentDatabase() AS d, "
-                         "(SELECT count() FROM system.tables WHERE database = currentDatabase()) AS t")[0]
+    """The identity of the data (not of the session): table row counts and columns, plus a checksum of the
+    ledger, so a new session on the same case reuses the cached account types and entry rows."""
+    tables = query_rows(db, "SELECT name, toString(total_rows) AS n FROM system.tables "
+                            "WHERE database = currentDatabase() ORDER BY name")
     columns = table_columns(db)
-    n = 0
-    if "ledger_lines" in columns:
-        n = int(query_rows(db, "SELECT count() AS n FROM ledger_lines")[0]["n"])
-    return (id(db), row["d"], int(row["t"]), n)
+    shape = tuple((t["name"], t["n"]) for t in tables)
+    cols = tuple(sorted((t, tuple(sorted(c))) for t, c in columns.items()))
+    check = ()
+    if {"entry_number", "debit", "posting_date"} <= columns.get("ledger_lines", set()):
+        r = query_rows(db, "SELECT count() AS n, toString(sum(debit)) AS s, max(entry_number) AS e, "
+                           "toString(min(posting_date)) AS a, toString(max(posting_date)) AS b, "
+                           "toString(sum(cityHash64(account, memo))) AS h FROM ledger_lines")[0]
+        check = tuple(r.values())
+    return (shape, cols, check)
 
 
 _CACHE: dict[tuple, dict] = {}
 
 
+_PIN: tuple | None = None
+
+
+@contextmanager
+def pinned(db: chs.Session):
+    """Within the block the data identity of `db` is computed once (callers that make many lookups)."""
+    global _PIN
+    if _PIN is not None and _PIN[0] is db:
+        yield
+        return
+    store = _cache(db)
+    _PIN = (db, store)
+    try:
+        yield
+    finally:
+        _PIN = None
+
+
 def _cache(db: chs.Session) -> dict:
+    if _PIN is not None and _PIN[0] is db:
+        return _PIN[1]
     key = _db_key(db)
     if key not in _CACHE:
         _CACHE.clear()
@@ -240,6 +268,7 @@ GROUP BY account ORDER BY n DESC LIMIT 1""")
 SELECT toString(account) AS account, uniqExact(entry_number) AS n FROM ledger_lines
 WHERE debit > 0 AND account IN {_in(assets - types.receivable)}
   AND entry_number IN (SELECT entry_number FROM ledger_lines WHERE credit > 0 AND account IN {_in(types.receivable)})
+  AND entry_number NOT IN (SELECT entry_number FROM ledger_lines WHERE debit > 0 AND account IN {_in(revenue)})
 GROUP BY account ORDER BY n DESC LIMIT 1""")
         types.cash = {rows[0]["account"]} if rows else set()
     if liabilities and assets:
