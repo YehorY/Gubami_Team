@@ -4,7 +4,7 @@ Background only: this informs which finders and cross-checks to build; it never 
 
 **What is sourced and what is suggested.** Scheme names, descriptions and source URLs come from cached web search results. Ledger signals were extracted from those sources by the model and are often paraphrased: 30 of 103 schemes have at least one signal whose words are mostly not in the cited text (marked *inferred* below). Proving documents are suggested by the model from the tool's document kinds, not by the sources. Clusters, scope, coverage, the organiser flag and *what to build* are a hand review (`REVIEW` and `CLUSTERS` in auditclue/research.py).
 
-**What practice has confirmed.** Three confirmed culprits each arranged something in the records that routes money to themselves or their household: an own expense claim above its receipt; supplier bank details changed to a household account, with re-numbered invoice copies; ghost employee records paid into the creator's or his household's account. Six confirmed decoys looked suspicious but were innocent: a passive household account holder; a requester who also accepted the goods and onboarded the supplier, with an outside owner; duplicate-check overrides on duplicates paid to the supplier itself; self-approval under a valid delegation; allowances just under a threshold with no contradicting document; a sales rep passing a bonus target narrowly with no document contradicting the sales. Given that pattern, the reviewer suggests building next (the payroll-outlier finder, payroll_outliers, is now built): same expense claimed twice; hours or rate inflated; refund of an overpayment diverted; customer receipts diverted; goods shipped to an employee.
+**What practice has confirmed.** Six confirmed culprits each arranged something in the records that routes money to themselves or their household: an own expense claim above its receipt; supplier bank details changed to a household account, with re-numbered invoice copies; ghost employee records paid into the creator's or his household's account; wires to an unregistered payee whose account is the employee's own former payroll account, prepared and approved by the employee; a supplier whose account sits at the employee's home address, with goods the employee requested and accepted; wires to a payee keyed at the employee's home address, with the approval recorded in a manager's name. The last three were found by the payee itself: not set up from the supplier list, its account or address tied to the employee, and the employee's own act on the approval or the receipt. Six confirmed decoys looked suspicious but were innocent: a passive household account holder; a requester who also accepted the goods and onboarded the supplier, with an outside owner; duplicate-check overrides on duplicates paid to the supplier itself; self-approval under a valid delegation; allowances just under a threshold with no contradicting document; a sales rep passing a bonus target narrowly with no document contradicting the sales. Given that pattern, the reviewer suggests building next (the payroll-outlier finder, payroll_outliers, is now built): same expense claimed twice; hours or rate inflated; refund of an overpayment diverted; customer receipts diverted; goods shipped to an employee.
 
 103 schemes in 42 clusters. In scope: 36 clusters (84 schemes): 25 to build, 5 fully covered, 6 not detectable with available data. Out of scope: 6 clusters (19 schemes).
 
@@ -30,29 +30,29 @@ In scope, detectable with the ledger, free records or requestable documents, and
 |---|---------|-------|-----------|-------------|---------|---------------|
 | 1 | Same expense claimed twice | ledger finder + cross-check | yes | partial | 7 domains | Same amount, date and merchant across one employee's claims and claim lines; the same receipt number claimed twice. |
 | 2 | Prices drifting up for one supplier under one approver (kickbacks) | ledger finder + cross-check | yes | partial | 16 domains | Per supplier and item, unit prices rising over time on orders approved by the same person; compare with the item master price. |
-| 3 | Sales booked in the wrong period | ledger finder | yes | partial | 17 domains | Revenue in the last days before period end credited or reversed in the first weeks after, by customer and sales rep; invoices before dispatch (bill-and-hold). |
-| 4 | Stock or assets written off with thin paperwork | ledger finder + cross-check | yes | partial | 6 domains | Write-off, scrap and disposal entries by preparer and approver, without a count sheet or disposal paperwork. |
-| 5 | Count not supported by movements | cross-check | yes | partial | 3 domains | Stock count sheet quantities against the stock movements for the same items, and who counted. |
+| 3 | Sales booked in the wrong period | ledger finder | yes | partial | 14 domains | Revenue in the last days before period end credited or reversed in the first weeks after, by customer and sales rep; invoices before dispatch (bill-and-hold). |
+| 4 | Stock or assets written off with thin paperwork | ledger finder + cross-check | yes | partial | 5 domains | Write-off, scrap and disposal entries by preparer and approver, without a count sheet or disposal paperwork. |
+| 5 | Count not supported by movements | cross-check | yes | partial | 2 domains | Stock count sheet quantities against the stock movements for the same items, and who counted. |
 | 6 | Costs recorded as assets | ledger finder | yes | partial | 4 domains | Postings to asset or project accounts from expense-type suppliers or with expense memos, manual, near period end. |
-| 7 | Customer funded by the company | ledger finder + cross-check | yes | partial | 5 domains | A customer's receipts coming from an account the company paid out to shortly before (supplier, loan, advance). |
+| 7 | Customer funded by the company | ledger finder + cross-check | yes | partial | 4 domains | A customer's receipts coming from an account the company paid out to shortly before (supplier, loan, advance). |
 | 8 | Pay to someone who isn't there | ledger finder + cross-check | yes | partial | 9 domains | Payroll payees with no manager, no timesheet rows or no HR actions; shared accounts, leaver pay and payroll outliers (not in the staff directory, pay above peers) are already checked. |
 | 9 | Manual journal entries near period end | ledger finder |  | partial | 5 domains | Manual entries by senior staff near period end: round amounts, unusual account pairs, approval recorded by SYSTEM or by nobody. |
-| 10 | Shell or fictitious supplier | cross-check | yes | partial | 22 domains | Supplier with no registry entry, a registered address that is no business address, or never a stores receipt; owner or address matching staff is already checked. |
-| 11 | Invoice paid twice or overpaid, refund diverted | ledger finder | yes | partial | 5 domains | Payments above the invoice amount, and supplier refunds received into an account that is not the company's; exact and re-keyed duplicates are already found. |
+| 10 | Shell or fictitious supplier | cross-check | yes | partial | 20 domains | Supplier with no registry entry, a registered address that is no business address, or never a stores receipt; owner or address matching staff is already checked. |
+| 11 | Invoice paid twice or overpaid, refund diverted | ledger finder | yes | partial | 4 domains | Payments above the invoice amount, and supplier refunds received into an account that is not the company's; exact and re-keyed duplicates are already found. |
 | 12 | Inflated or false supplier invoices | cross-check |  | partial | 9 domains | Invoice total, quantities or unit prices above the purchase order and the goods receipt. |
 | 13 | Altered or forged payments | cross-check |  | partial | 6 domains | Amount and account are checked; preparer and approver on the wire instruction against the authority matrix remain. |
 | 14 | Hours or pay rate inflated | cross-check |  | partial | 5 domains | Payslip hours and rate against the timesheet and the personnel file; rate changes made by payroll staff in the change history; pay above peers is already flagged by payroll_outliers. |
 | 15 | Supplier bank details redirected | cross-check |  | partial | 2 domains | Account changes and payee accounts are checked; falsified onboarding papers and fabricated invoices paid to the real account remain. |
-| 16 | Personal spending charged to the company | cross-check |  | none | 14 domains | Receipt merchant and items against the claimed business category; orders delivered to a non-company address. |
-| 17 | Customer receipts diverted and concealed (lapping, credit notes, understated sales) | cross-check |  | none | 7 domains | Receipt payer different from the invoice customer; credit notes without a return against paid invoices; sales order value above the posted invoice. |
-| 18 | Fictitious sales or inflated customer invoices | cross-check |  | none | 7 domains | Customer invoice without a matching sales order, dispatch record or receipt; invoice above the sales order. |
-| 19 | Reserves and allowances managed (cookie jar) | ledger finder |  | none | 7 domains | Reserve and accrual entries built up and released in a later period, manual, near period end. |
-| 20 | Fabricated receipts | cross-check |  | none | 6 domains | Receipt numbering, merchant details and templates inconsistent across an employee's receipts. |
-| 21 | Unrecorded liabilities and expenses | cross-check |  | none | 6 domains | Supplier invoices dated in the period but posted after period end; missing accruals. |
-| 22 | Recorded cash taken | ledger finder |  | none | 5 domains | Receipts recorded in the ledger missing from the bank statement, or banked late or short. |
-| 23 | Goods shipped to an employee | cross-check |  | none | 2 domains | Dispatch or delivery address matching an employee's home address. |
-| 24 | Related-party loans and advances | cross-check |  | none | 2 domains | Loans or advances to entities whose registry owners or officers are staff; terms below market. |
-| 25 | Fictitious supplier debit memos | cross-check |  | none | 1 domain | AP adjustment notes and claims against suppliers without a contract basis. |
+| 16 | Personal spending charged to the company | cross-check |  | none | 13 domains | Receipt merchant and items against the claimed business category; orders delivered to a non-company address. |
+| 17 | Customer receipts diverted and concealed (lapping, credit notes, understated sales) | cross-check |  | none | 6 domains | Receipt payer different from the invoice customer; credit notes without a return against paid invoices; sales order value above the posted invoice. |
+| 18 | Fabricated receipts | cross-check |  | none | 6 domains | Receipt numbering, merchant details and templates inconsistent across an employee's receipts. |
+| 19 | Fictitious sales or inflated customer invoices | cross-check |  | none | 6 domains | Customer invoice without a matching sales order, dispatch record or receipt; invoice above the sales order. |
+| 20 | Unrecorded liabilities and expenses | cross-check |  | none | 6 domains | Supplier invoices dated in the period but posted after period end; missing accruals. |
+| 21 | Reserves and allowances managed (cookie jar) | ledger finder |  | none | 5 domains | Reserve and accrual entries built up and released in a later period, manual, near period end. |
+| 22 | Recorded cash taken | ledger finder |  | none | 3 domains | Receipts recorded in the ledger missing from the bank statement, or banked late or short. |
+| 23 | Related-party loans and advances | cross-check |  | none | 2 domains | Loans or advances to entities whose registry owners or officers are staff; terms below market. |
+| 24 | Fictitious supplier debit memos | cross-check |  | none | 1 domain | AP adjustment notes and claims against suppliers without a contract basis. |
+| 25 | Goods shipped to an employee | cross-check |  | none | 1 domain | Dispatch or delivery address matching an employee's home address. |
 
 ### Details
 
@@ -81,7 +81,7 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Ledger signals: Revenue recorded without corresponding actual shipments; Discrepancies between recognized sales volume and inventory reductions; Billing for goods physically held by the company; Premature increase in sales revenue in current period; Increase to accounts receivable without corresponding physical shipment; Subsequent cancellations or concessions affecting sales in later periods; Sales posted prematurely or early recording of sales; Inflated sales near period-end *(inferred)*; Complex or last-minute transactions lacking economic substance *(inferred)*; Orders reversed as returns or credit notes six to ten weeks into the new period; … 16 more in catalog.json
 - Documents (suggested by the model): customer_invoice, dispatch_record, delivery_note, sales_order, stock_count_sheet, stock_movements, entry_correspondence, contract_file, credit_note, bonus_plan_statement
 - Existing detectors that partly help: period_shift, revenue_before_delivery, credit_after_period_no_return (sales taken back just after a period end and end-of-period bunching per sales owner, against chance)
-- Source domains: bonadio.com, compliancepodcastnetwork.net, dodig.mil, dummies.com, experts.com, facebook.com, forensicrisk.com, help.fiskl.com, isolvedhcm.com, legal500.com, linkedin.com, mgocpa.com, northropindia.com, quizlet.com, researchgate.net, sec.gov, sidley.com
+- Source domains: bonadio.com, compliancepodcastnetwork.net, dodig.mil, dummies.com, experts.com, forensicrisk.com, help.fiskl.com, isolvedhcm.com, legal500.com, mgocpa.com, northropindia.com, researchgate.net, sec.gov, sidley.com
 
 #### 4. Stock or assets written off with thin paperwork
 
@@ -90,7 +90,7 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Ledger signals: Frequent inventory write-offs; Significant transfers to scrap accounts or inventory write-off accounts; Posting false obsolete-stock write-offs that flow through perpetual records and the ledger; Lack of approval requirements for journal entries or write-offs; Significant gains or losses on disposal that lack supporting documentation; Scrap sale proceeds that cannot be reconciled; Disposal accounting entries removing asset costs and accumulated depreciation without corresponding authorization; Unconcealed shrinkage; Inventory shrinkage exceeding industry norms; Inventory variances between physical counts and perpetual records; … 3 more in catalog.json
 - Documents (suggested by the model): journal_voucher, stock_count_sheet, stock_movements, customer_invoice, scrap receipts, destruction certificates, auction records, dispatch_record, check-in check-out logs, physical verification records
 - Existing detectors that partly help: writeoffs, writeoff_without_count (write-offs followed by a sale or receipt, and concentration by item, site, customer or person)
-- Source domains: chegg.com, dodig.mil, joeyfriedmancpa.com, redbeam.com, tagmyassets.com, trustedinstitute.com
+- Source domains: dodig.mil, joeyfriedmancpa.com, redbeam.com, tagmyassets.com, trustedinstitute.com
 
 #### 5. Count not supported by movements
 
@@ -99,7 +99,7 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Ledger signals: Inventory rising faster than total assets; Falling cost of sales as a percentage of sales; Cost of goods sold on the books not agreeing with tax returns; Significant adjusting entries that have increased the inventory balance; Ratio of cost of sales to total sales decreased over time; Inventory turnover slowed over time; Falling shipping costs compared with total inventory; Unsupported journal entries increasing inventory; Suspicious entries in the inventory system; Sudden increase in cost of goods sold percentage while sales remain the same; … 4 more in catalog.json
 - Documents (suggested by the model): stock_count_sheet, delivery_note, goods_receipt, purchase_order, supplier_invoice, journal_voucher, dispatch_record, stock_movements, sales_order
 - Existing detectors that partly help: count_not_supported (count gains above book that the held movements do not support; shortfalls are the write-off checks)
-- Source domains: bonadio.com, journalofaccountancy.com, linkedin.com
+- Source domains: bonadio.com, journalofaccountancy.com
 
 #### 6. Costs recorded as assets
 
@@ -117,7 +117,7 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Ledger signals: Increase in sales without a commensurate uptick in amounts receivable, i.e. amounts owed by customers.; attempt to conceal the transaction substance by netting the receivables balances against the corresponding liability, i.e. amount owed to the supplier.; If one or both companies within a round-tripping scheme record the outflow of funds as the purchase of an asset (for example, a fixed asset), this creates a mismatch in the accounting effects of the corresponding transactions.; Inventory maintained at artificially high levels to support fictitious sales volumes used to create an artificial impression of demand.; selling an unused asset to another company, while at the same time agreeing to buy back the same or similar assets at about the same price.
 - Documents (suggested by the model): bank_statement, customer_invoice, supplier_invoice, sales_order, purchase_order, credit_note, contract_file, delivery_note, goods_receipt, dispatch_record
 - Existing detectors that partly help: self_funded_customer (linked by identity, name or shared identifying columns; bank documents settle it)
-- Source domains: carajput.com, en.wikipedia.org, forensicrisk.com, linkedin.com, seduloforensic.co.uk
+- Source domains: carajput.com, en.wikipedia.org, forensicrisk.com, seduloforensic.co.uk
 
 #### 8. Pay to someone who isn't there
 
@@ -144,7 +144,7 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Ledger signals: Consecutively numbered or mis-numbered invoices; Invoices lacking detail or physical addresses, or listing PO box addresses only; Vendor addresses matching or closely matching employee addresses; Invoices with round-number amounts or missing purchase order references; Abnormal levels of purchases from a particular supplier; Vendors with only a single client or unapproved vendors not on the approved vendor list; consistent presence of unknown or new vendors; Frequent changes in vendor names or billing addresses; vendors that have only a post office box address; vendor addresses that match employee addresses; … 34 more in catalog.json
 - Documents (suggested by the model): supplier_invoice, vendor_master, payee_setup, purchase_order, bank_statement, registry_extract, personnel_file, vendor_change_history, payment_instruction, payment_confirmation
 - Existing detectors that partly help: fast_payment, registry_owner_is_employee, registry_owner_household_or_address, possible_relative_or_alias, requester_accepted_no_stores, payee_account_held_by_other, manual_approval_band, unregistered_payee, self_accepted_tied_supplier, payee_account_tied_to_employee (a supplier with no registry entry or no real address is not checked; the mark-up over the real supplier's price is not checked; a contractor with no registry entry or no real address is not checked)
-- Source domains: acarp-edu.org, ashconversions.com, bdo.com, blog.approvalmax.com, corpay.com, cpabr.com, dfinsolutions.com, eisneramper.com, gma-cpa.com, greeneforensicas.com, iacrc.org, linkedin.com, netsuite.com, peakflo.co, procuredesk.com, redflagreporting.com, rmsiusa.com, rsisinternational.org, sumsub.com, wd.cpa, weaver.com, wizedu.com
+- Source domains: acarp-edu.org, ashconversions.com, bdo.com, blog.approvalmax.com, corpay.com, cpabr.com, dfinsolutions.com, eisneramper.com, gma-cpa.com, greeneforensicas.com, iacrc.org, netsuite.com, peakflo.co, procuredesk.com, redflagreporting.com, rmsiusa.com, rsisinternational.org, sumsub.com, wd.cpa, weaver.com
 
 #### 11. Invoice paid twice or overpaid, refund diverted
 
@@ -153,7 +153,7 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Ledger signals: Matching invoice amounts and dates; Identical invoice numbers or slightly altered invoice numbers submitted for payment; Multiple payments issued against the same vendor reference; Multiple entries or payments with identical or slightly altered invoice numbers; Identical payment amounts disbursed multiple times to the same supplier; Unusual adjustments or write-offs in accounts payable records; Duplicate payment amounts to the same vendor within a timeframe; Payments with amounts adjusted slightly or line items altered by a few dollars; Invoices with dates shifted by a week or submitted well after original payment processing; Sequential invoice numbers on different invoices for the same transaction; … 19 more in catalog.json
 - Documents (suggested by the model): supplier_invoice, payment_confirmation, purchase_order, ap_voucher, ap_adjustment_note, payment_instruction, bank_statement, entry_correspondence, credit_note, vendor_master
 - Existing detectors that partly help: duplicate_payment, split_under_limit (the diverted refund of an overpayment is not checked; overpayments that are not duplicates are not checked)
-- Source domains: eisneramper.com, gma-cpa.com, greeneforensicas.com, redflagreporting.com, wizedu.com
+- Source domains: eisneramper.com, gma-cpa.com, greeneforensicas.com, redflagreporting.com
 
 #### 12. Inflated or false supplier invoices
 
@@ -198,7 +198,7 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Ledger signals: Invoices or claims for non-business purchases submitted to accounts payable; Credit card ledger charges for personal expenses *(inferred)*; Missing purchase order references or irregular merchant descriptions *(inferred)*; invoice disbursements for personal purchases; manager-approved payments for personal purchases; company credit card charges for personal purchases; changes in billed amounts; Expense entries with merchant types inconsistent with employee roles or stated business purposes; Out-of-territory charges posted to general business accounts; Personal transactions relabeled to business expense categories; … 3 more in catalog.json
 - Documents (suggested by the model): supplier_invoice, expense_receipt, expense_claims_list, purchase_order, bank_statement, payment_instruction, payment_confirmation, claim_form, journal_voucher
 - Existing detectors that partly help: none
-- Source domains: appzen.com, blog.approvalmax.com, bonadio.com, cpabr.com, cpahalltalk.com, docklands.ai, eisneramper.com, emburse.com, gma-cpa.com, greeneforensicas.com, order.co, redflagreporting.com, sage.com, wizedu.com
+- Source domains: appzen.com, blog.approvalmax.com, bonadio.com, cpabr.com, cpahalltalk.com, docklands.ai, eisneramper.com, emburse.com, gma-cpa.com, greeneforensicas.com, order.co, redflagreporting.com, sage.com
 
 #### 17. Customer receipts diverted and concealed (lapping, credit notes, understated sales)
 
@@ -207,27 +207,9 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Ledger signals: Sales transactions recorded at lower amounts than actually paid by customers; Merchant copy of receipt reflects a lower sales price than customer payment; Aging reports showing accounts slow to clear or delayed posting of payments; Frequent reapplications of payments and persistent timing differences; Accounts that require repeated manual intervention; Unusual write-offs, credits, discounts, or adjustments to receivables; Different amounts recorded in accounts than actually paid by customers; creates a credit note in the accounting system that offsets the customer’s invoice balance; invoice appears resolved even though the payment was never recorded properly; unauthorized credit adjustments: Issuing credits without documented returns or billing errors; … 4 more in catalog.json
 - Documents (suggested by the model): customer_invoice, receipt_advice, bank_statement, credit_note, journal_voucher
 - Existing detectors that partly help: none
-- Source domains: bill.com, cliffsnotes.com, help.fiskl.com, hyperbots.com, nationalinsiderthreatsig.org, trustedinstitute.com, zouzias.com
+- Source domains: bill.com, help.fiskl.com, hyperbots.com, nationalinsiderthreatsig.org, trustedinstitute.com, zouzias.com
 
-#### 18. Fictitious sales or inflated customer invoices
-
-- Schemes: Fictitious Revenue and Sales (`fictitious-revenue-and-sales`); Phantom Revenue Posting (`phantom-revenue-posting`); Fictitious receivables with fixed asset offsetting (`fictitious-receivables-with-fixed-asset-offsetting`); Inflated customer invoices (`inflated-customer-invoices`); Fictitious Sales to Related Parties (`fictitious-sales-to-related-parties`)
-- Needs: ledger, customer_invoice, sales_order, dispatch_record, receipt_advice, customer_master
-- Ledger signals: Recurring negative operating cash flows despite reported earnings; Long-overdue accounts receivable, especially when customers are difficult to verify; Inflated sales near period-end or to entities not subject to normal audit scrutiny; Complex or last-minute transactions lacking economic substance; High Days Sales Outstanding (DSO) ratios without a clear business rationale; Significant related-party transactions or dealings with entities outside normal operations; Revenue postings for items under consignment; Sales posted before they are made or prior to payment; Reinvoiced past due accounts; Prebilled future sales; … 9 more in catalog.json
-- Documents (suggested by the model): customer_invoice, sales_order, dispatch_record, delivery_note, customer_master, receipt_advice, contract_file, bank_statement
-- Existing detectors that partly help: none
-- Source domains: experts.com, legal500.com, linkedin.com, mgocpa.com, nationalinsiderthreatsig.org, purdueglobal.edu, web.nacva.com
-
-#### 19. Reserves and allowances managed (cookie jar)
-
-- Schemes: Cookie Jar Accounting (`cookie-jar-accounting`); Failure to account for uncollectible customer accounts (`failure-to-account-for-uncollectible-customer-accounts`)
-- Needs: ledger, journal_voucher, free records: trial balance
-- Ledger signals: Overstatement of expense accruals and reserve accounts, such as allowance for doubtful accounts and warranty reserves, during profitable periods; Reversals or reductions of reserve liabilities credited to boost income or reduce operating expenses during leaner periods; Uncharacteristically stable or smooth reported earnings over successive periods despite underlying business volatility; Unexplained or sharp balance fluctuations in reserve and liability accrual accounts; Past-due accounts receivable retained without corresponding additions to the allowance for doubtful accounts; Gradual increase in days in accounts receivable over multiple quarters *(inferred)*
-- Documents (suggested by the model): journal_voucher, entry_change_history, entry_correspondence, bonus_plan_statement, incentive_statement, customer_invoice, receipt_advice, customer_master
-- Existing detectors that partly help: none
-- Source domains: cookie-jar-reserves-accounting.pages.dev, dummies.com, fastercapital.com, investmentfraudattorneys.com, linkedin.com, nationalinsiderthreatsig.org, superfastcpa.com
-
-#### 20. Fabricated receipts
+#### 18. Fabricated receipts
 
 - Schemes: Fictitious Expense Documentation (`fictitious-expense-documentation`); Colluding with vendors (`colluding-with-vendors`)
 - Needs: claim_form, expense_receipt
@@ -236,7 +218,16 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Existing detectors that partly help: none
 - Source domains: appzen.com, bonadio.com, docklands.ai, eisneramper.com, emburse.com, sage.com
 
-#### 21. Unrecorded liabilities and expenses
+#### 19. Fictitious sales or inflated customer invoices
+
+- Schemes: Fictitious Revenue and Sales (`fictitious-revenue-and-sales`); Phantom Revenue Posting (`phantom-revenue-posting`); Fictitious receivables with fixed asset offsetting (`fictitious-receivables-with-fixed-asset-offsetting`); Inflated customer invoices (`inflated-customer-invoices`); Fictitious Sales to Related Parties (`fictitious-sales-to-related-parties`)
+- Needs: ledger, customer_invoice, sales_order, dispatch_record, receipt_advice, customer_master
+- Ledger signals: Recurring negative operating cash flows despite reported earnings; Long-overdue accounts receivable, especially when customers are difficult to verify; Inflated sales near period-end or to entities not subject to normal audit scrutiny; Complex or last-minute transactions lacking economic substance; High Days Sales Outstanding (DSO) ratios without a clear business rationale; Significant related-party transactions or dealings with entities outside normal operations; Revenue postings for items under consignment; Sales posted before they are made or prior to payment; Reinvoiced past due accounts; Prebilled future sales; … 9 more in catalog.json
+- Documents (suggested by the model): customer_invoice, sales_order, dispatch_record, delivery_note, customer_master, receipt_advice, contract_file, bank_statement
+- Existing detectors that partly help: none
+- Source domains: experts.com, legal500.com, mgocpa.com, nationalinsiderthreatsig.org, purdueglobal.edu, web.nacva.com
+
+#### 20. Unrecorded liabilities and expenses
 
 - Schemes: Understating Expenses (`understating-expenses`); Liability and Expense Omission (`liability-and-expense-omission`)
 - Needs: ledger, supplier_invoice, ap_voucher, journal_voucher
@@ -245,6 +236,15 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Existing detectors that partly help: none
 - Source domains: experts.com, harvestcpafirm.com, listening.com, mgocpa.com, netsuite.com, peasebell.com
 
+#### 21. Reserves and allowances managed (cookie jar)
+
+- Schemes: Cookie Jar Accounting (`cookie-jar-accounting`); Failure to account for uncollectible customer accounts (`failure-to-account-for-uncollectible-customer-accounts`)
+- Needs: ledger, journal_voucher, free records: trial balance
+- Ledger signals: Overstatement of expense accruals and reserve accounts, such as allowance for doubtful accounts and warranty reserves, during profitable periods; Reversals or reductions of reserve liabilities credited to boost income or reduce operating expenses during leaner periods; Uncharacteristically stable or smooth reported earnings over successive periods despite underlying business volatility; Unexplained or sharp balance fluctuations in reserve and liability accrual accounts; Past-due accounts receivable retained without corresponding additions to the allowance for doubtful accounts; Gradual increase in days in accounts receivable over multiple quarters *(inferred)*
+- Documents (suggested by the model): journal_voucher, entry_change_history, entry_correspondence, bonus_plan_statement, incentive_statement, customer_invoice, receipt_advice, customer_master
+- Existing detectors that partly help: none
+- Source domains: cookie-jar-reserves-accounting.pages.dev, dummies.com, investmentfraudattorneys.com, nationalinsiderthreatsig.org, superfastcpa.com
+
 #### 22. Recorded cash taken
 
 - Schemes: Cash Larceny (`cash-larceny`); Cash misappropriation (`cash-misappropriation`)
@@ -252,18 +252,9 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Ledger signals: Discrepancies between cash on hand and recorded balances; Frequent cash shortages or overages; Unsupported journal entries, often to suspense or miscellaneous accounts, to force the cash account to agree with records (force balancing); Frequent reversing entries or a large amount of reversals and voids; Reversing credits with fictitious discounts, write-offs, or adjustments; Unusual or unauthorized write-offs, discounts, or credits applied to customer accounts; Worsening accounts receivable aging schedules without explanation; Declining ratio of cash deposits or cash-to-total receipts while sales remain stable; Deposit lags and deposits in transit that never clear; Unexplained transactions; … 2 more in catalog.json
 - Documents (suggested by the model): bank_statement, journal_voucher, credit_note, stock_count_sheet, deposit slips, cash count sheets, customer complaints, payment_confirmation, payment_instruction
 - Existing detectors that partly help: none
-- Source domains: dodig.mil, joeyfriedmancpa.com, linkedin.com, studocu.com, trustedinstitute.com
+- Source domains: dodig.mil, joeyfriedmancpa.com, trustedinstitute.com
 
-#### 23. Goods shipped to an employee
-
-- Schemes: Falsified shipments (`falsified-shipments`)
-- Needs: dispatch_record, delivery_note, customer_master, personnel_file
-- Ledger signals: Inventory shrinkage exceeding industry norms; Missing or backdated documentation; Transactions that do not line up with expectations, such as unusual amounts or unexpected destination entries
-- Documents (suggested by the model): dispatch_record, delivery_note, sales_order, stock_movements, customer_invoice
-- Existing detectors that partly help: none
-- Source domains: joeyfriedmancpa.com, linkedin.com
-
-#### 24. Related-party loans and advances
+#### 23. Related-party loans and advances
 
 - Schemes: Undisclosed or Uncommercial Related-Party Loans and Advances (`undisclosed-or-uncommercial-related-party-loans-and-advances`)
 - Needs: ledger, loan_notice, registry_extract, free records: loan agreements
@@ -272,7 +263,7 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Existing detectors that partly help: none
 - Source domains: aaptcorp.com, web.nacva.com
 
-#### 25. Fictitious supplier debit memos
+#### 24. Fictitious supplier debit memos
 
 - Schemes: Fraudulent Vendor Debit Memos (`fraudulent-vendor-debit-memos`)
 - Needs: ledger, ap_adjustment_note, supplier_contract_file, entry_correspondence
@@ -280,6 +271,15 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Documents (suggested by the model): ap_adjustment_note, credit_note, supplier_contract_file, supplier_invoice
 - Existing detectors that partly help: none
 - Source domains: listening.com
+
+#### 25. Goods shipped to an employee
+
+- Schemes: Falsified shipments (`falsified-shipments`)
+- Needs: dispatch_record, delivery_note, customer_master, personnel_file
+- Ledger signals: Inventory shrinkage exceeding industry norms; Missing or backdated documentation; Transactions that do not line up with expectations, such as unusual amounts or unexpected destination entries
+- Documents (suggested by the model): dispatch_record, delivery_note, sales_order, stock_movements, customer_invoice
+- Existing detectors that partly help: none
+- Source domains: joeyfriedmancpa.com
 
 ## Fully covered
 

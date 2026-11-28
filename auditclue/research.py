@@ -17,7 +17,14 @@ unusual findings. Background for the auditor only: research never changes a case
 2. `write_scheme_gaps`: research/scheme_gaps.md, a build list with one row per cluster that is in scope,
    detectable with the data the tool can get, and not fully covered by an existing detector.
 3. `research_anomaly`: an unusual finding that no detector explains, described generically, is matched against
-   the in-scope catalog first; only if nothing matches is there one web search and a short summary with sources.
+   the in-scope catalog first; only if nothing matches (or with `force_web`) is there one web search and a short
+   summary with sources.
+4. For the API (auditclue/api.py): `scheme_brief` (a hypothesis' scheme to its reviewed cluster: description,
+   signals, documents, look-alikes, sources) and `summarise_lookup` for `POST /research/lookup`, which searches
+   through `TavilySearch` like everything else here. Summaries use `ResearchLLM`, with its own instruction.
+
+Low-quality domains (EXCLUDED_DOMAINS: social networks, homework sites, content farms) are excluded in every
+search and dropped from every source list.
 
 Query safety: a query must already be generic; `check_query` never scrubs it, it raises UnsafeQuery.
 - Structure: after Unicode normalisation (NFKC, format characters such as zero-width spaces removed, accents
@@ -37,7 +44,7 @@ is sent only in the Authorization header and is never written, printed or put in
 
 Live use:
     uv run python -m auditclue.research catalog <dataset>
-    uv run python -m auditclue.research anomaly <dataset> "<generic description>"
+    uv run python -m auditclue.research anomaly <dataset> "<generic description>" [--web]
 """
 
 import csv
@@ -46,6 +53,7 @@ import hashlib
 import json
 import re
 import sys
+import threading
 import unicodedata
 from collections.abc import Iterable
 from dataclasses import dataclass
@@ -65,6 +73,13 @@ LIVE_MODEL = "gemini-3.8-flash"  # "gemini-flash-latest" returns 404 for this AP
 MAX_SEARCHES = 40
 ANOMALY_SEARCH_CAP = 10  # uncached anomaly searches per process
 _anomaly_searches = 0
+_ANOMALY_LOCK = threading.Lock()
+# Low-quality domains (social networks, homework and essay sites, content farms): sent to Tavily as
+# `exclude_domains` and dropped from every result and every source list. A subdomain counts too.
+EXCLUDED_DOMAINS = (
+    "linkedin.com", "facebook.com", "instagram.com", "tiktok.com", "pinterest.com", "quizlet.com", "chegg.com",
+    "studocu.com", "coursehero.com", "cliffsnotes.com", "scribd.com", "brainly.com", "wizedu.com", "fastercapital.com",
+)
 
 # The fixed catalog searches: generic topics only. At most MAX_SEARCHES.
 CATALOG_QUERIES = [
@@ -209,7 +224,7 @@ def _normalise(query: str) -> str:
     text = "".join(ch for ch in text if unicodedata.category(ch) != "Cf")
     text = "".join(ch for ch in unicodedata.normalize("NFKD", text) if not unicodedata.combining(ch))
     if any(ch.isalpha() and not ch.isascii() for ch in text):
-        raise UnsafeQuery("query contains non-Latin letters; describe the finding in plain ASCII")
+        raise UnsafeQuery("query contains non-Latin letters; describe the finding in plain ASCII", "non_latin")
     return text
 
 
@@ -259,6 +274,12 @@ class CaseTerms(BaseModel):
     def names(self) -> list[str]:
         return self.persons + self.companies + self.places + self.streets + self.document_orgs
 
+    def merged(self, other: "CaseTerms") -> "CaseTerms":
+        """Both term lists together (order kept, duplicates dropped)."""
+        return CaseTerms(**{field: list(dict.fromkeys(getattr(self, field) + getattr(other, field)))
+                            for field in ("persons", "companies", "places", "streets", "document_orgs",
+                                          "employee_numbers")})
+
     @classmethod
     def from_names(cls, names: Iterable[str]) -> "CaseTerms":
         """Split plain names into companies (a legal form among the words) and persons."""
@@ -266,6 +287,16 @@ class CaseTerms(BaseModel):
         for name in names:
             (companies if LEGAL_FORMS & set(_words(name)) else persons).append(name)
         return cls(persons=persons, companies=companies)
+
+    @classmethod
+    def from_labels(cls, persons: Iterable[str], parties: Iterable[str]) -> "CaseTerms":
+        """Display labels (the board's people, subjects and company): a party that reads like a person's
+        name ("Mira K. Weswold") is a person, any other a company. Blank labels are dropped."""
+        people = [p.strip() for p in persons if p and p.strip()]
+        companies = []
+        for party in (p.strip() for p in parties if p and p.strip()):
+            (people if _PERSON_NAME.match(party) else companies).append(party)
+        return cls(persons=list(dict.fromkeys(people)), companies=list(dict.fromkeys(companies)))
 
     @functools.cached_property
     def token_sets(self) -> tuple[frozenset[str], frozenset[str], frozenset[str], frozenset[str]]:
@@ -313,22 +344,23 @@ def check_query(query: str, terms: CaseTerms | None = None) -> None:
     """Raise UnsafeQuery if the query names a case party or place, or carries anything like an ID.
 
     The query is never echoed in the error and never scrubbed: the caller must describe the finding generically.
+    The error's `rule` says which check fired: non_latin, number, case_identifier or case_name.
     """
     text = _normalise(query)
     if not _digits_allowed(text):
         raise UnsafeQuery("query contains a number that could identify something; only small counts, years, "
-                          "percentages and ordinals are allowed")
+                          "percentages and ordinals are allowed", "number")
     if terms is None:
         return
     all_digits = re.sub(r"\D", "", text)
     if any(n and re.sub(r"\D", "", n) in all_digits for n in terms.employee_numbers if re.sub(r"\D", "", n)):
-        raise UnsafeQuery("query contains a case identifier; describe the finding generically")
+        raise UnsafeQuery("query contains a case identifier; describe the finding generically", "case_identifier")
     words, phrases, compact = terms.tokens()
     query_words = _words(text)
     joined = f" {' '.join(query_words)} "
     if (words & set(query_words) or any(f" {phrase} " in joined for phrase in phrases)
             or any(_fused_match(token, query_words) for token in compact)):
-        raise UnsafeQuery("query contains a name from the case; describe the finding generically")
+        raise UnsafeQuery("query contains a name from the case; describe the finding generically", "case_name")
 
 
 def _fused_match(token: str, query_words: list[str]) -> bool:
@@ -382,38 +414,47 @@ def _record_sources(records: Path) -> list[str]:
 
 
 def load_case_terms(dataset: str) -> CaseTerms:
-    """Names, places and employee numbers from data/<dataset>/records/ that must never reach a web query.
+    """Names, places and employee numbers from data/<dataset>/records/ (and the dataset's document facts) that
+    must never reach a web query. See `load_case_terms_from`."""
+    base = case_dir(dataset)
+    return load_case_terms_from(base / "records", base / "state" / "facts", label=repr(dataset))
+
+
+def load_case_terms_from(records: Path, facts_dir: Path | None, *, label: str) -> CaseTerms:
+    """Names, places and employee numbers from a records directory and a document facts directory.
 
     Staff names and employee numbers, supplier and customer names (all required), the audited company's name
-    (`Source` lines of the records files), and every city and site value. Raises RuntimeError when a file, a
-    needed column or a list is missing or empty.
+    (`Source` lines of the records files), every city and site value, and the parties named in the document
+    facts (`facts_dir` None or missing: none read yet). Raises RuntimeError when a file, a needed column or a
+    list is missing or empty; the message names `label` and file names, never a path.
     """
-    records = case_dir(dataset) / "records"
+    dataset = label
     folder = records / "company"
     files = {"staff": "staff-directory.csv", "suppliers": "supplier-list.csv", "customers": "customer-list.csv"}
     missing = [name for name in files.values() if not (folder / name).exists()]
     if missing:
-        raise RuntimeError(f"cannot load case names for {dataset!r}: missing {', '.join(missing)}")
+        raise RuntimeError(f"cannot load case names for {dataset}: missing {', '.join(missing)}")
     tables = {key: _csv_rows(folder / name, "Name") for key, name in files.items()}
     for key, (header, rows, _) in tables.items():
         if "Name" not in header or not [r for r in rows if r.get("Name", "").strip()]:
-            raise RuntimeError(f"cannot load case names for {dataset!r}: no names in {files[key]}")
+            raise RuntimeError(f"cannot load case names for {dataset}: no names in {files[key]}")
     staff_header, staff, _ = tables["staff"]
     if "Employee no" not in staff_header:
-        raise RuntimeError(f"cannot load case names for {dataset!r}: no 'Employee no' column in staff directory")
+        raise RuntimeError(f"cannot load case names for {dataset}: no 'Employee no' column in staff directory")
     if not any(r.get("Employee no", "").strip() for r in staff):
-        raise RuntimeError(f"cannot load case names for {dataset!r}: no employee numbers in staff directory")
+        raise RuntimeError(f"cannot load case names for {dataset}: no employee numbers in staff directory")
     sources = list(dict.fromkeys([s for _, _, srcs in tables.values() for s in srcs] + _record_sources(records)))
     if not sources:
-        raise RuntimeError(f"cannot load case names for {dataset!r}: no audited-company name (no Source line)")
+        raise RuntimeError(f"cannot load case names for {dataset}: no audited-company name (no Source line)")
     if not any(col in header for header, _, _ in tables.values() for col in ("City", "Site")):
-        raise RuntimeError(f"cannot load case names for {dataset!r}: no City or Site column")
+        raise RuntimeError(f"cannot load case names for {dataset}: no City or Site column")
     places = {r.get(col, "").strip() for _, rows, _ in tables.values() for r in rows for col in ("City", "Site")}
     if not any(places):
-        raise RuntimeError(f"cannot load case names for {dataset!r}: no City or Site value")
+        raise RuntimeError(f"cannot load case names for {dataset}: no City or Site value")
     companies = sources + [r["Name"].strip() for key in ("suppliers", "customers") for r in tables[key][1]
                            if r.get("Name", "").strip()]
-    documents = _document_terms(case_dir(dataset) / "state" / "facts")
+    documents = _document_terms(facts_dir) if facts_dir is not None else \
+        {"persons": [], "orgs": [], "places": [], "streets": []}
     return CaseTerms(
         persons=list(dict.fromkeys([r["Name"].strip() for r in staff if r.get("Name", "").strip()]
                                    + documents["persons"])),
@@ -511,7 +552,11 @@ def _as_terms(forbidden_terms: "CaseTerms | Iterable[str]") -> CaseTerms:
 
 
 class UnsafeQuery(ValueError):
-    """A web query that names someone or something from the case data."""
+    """A web query that names someone or something from the case data. `rule`: which check fired."""
+
+    def __init__(self, message: str, rule: str = "case_name") -> None:
+        super().__init__(message)
+        self.rule = rule
 
 
 class SearchCapReached(RuntimeError):
@@ -553,6 +598,7 @@ class AnomalyResearch(BaseModel):
     matching_scheme_ids: list[str]
     summary: str
     sources: list[str]
+    web_searched: bool = False
 
 
 class SchemeDraft(BaseModel):
@@ -589,6 +635,10 @@ class AnomalySummary(BaseModel):
     source_urls: list[str]
 
 
+class LookupSummary(BaseModel):
+    summary: str
+
+
 # --- Tavily ---------------------------------------------------------------------------------------
 
 
@@ -601,17 +651,30 @@ def query_key(query: str) -> str:
     return _sha256(" ".join(query.casefold().split()))
 
 
+def _domain_excluded(url: str, excluded: Iterable[str]) -> bool:
+    domain = _domain(url)
+    return any(domain == d or domain.endswith("." + d) for d in excluded)
+
+
+def good_sources(urls: Iterable[str]) -> list[str]:
+    """URLs without the EXCLUDED_DOMAINS, order kept."""
+    return [u for u in urls if not _domain_excluded(u, EXCLUDED_DOMAINS)]
+
+
 class TavilySearch:
-    """Cached Tavily search. Cached queries are free; uncached ones count against `max_searches`."""
+    """Cached Tavily search. Cached queries are free; uncached ones count against `max_searches` (thread-safe).
+    Results from `exclude_domains` (default EXCLUDED_DOMAINS) are asked away and dropped."""
 
     def __init__(self, key: str, cache_dir: Path, *, terms: "CaseTerms | Iterable[str]", max_searches: int,
-                 transport: httpx.BaseTransport | None = None):
+                 transport: httpx.BaseTransport | None = None, exclude_domains: Iterable[str] = EXCLUDED_DOMAINS):
         self._terms = _as_terms(terms)  # required: every query is checked here, the one place that sends
         self._key = key
         self.cache_dir = cache_dir
         self.max_searches = max_searches
         self.searches = 0
         self._transport = transport
+        self.exclude_domains = [d.casefold().removeprefix("www.") for d in exclude_domains]
+        self._lock = threading.Lock()
 
     def __repr__(self) -> str:
         return f"TavilySearch(searches={self.searches}, max_searches={self.max_searches})"
@@ -622,17 +685,22 @@ class TavilySearch:
     def is_cached(self, query: str) -> bool:
         return self._path(query).exists()
 
+    def _keep(self, results: list[dict]) -> list[dict]:
+        return [r for r in results if not _domain_excluded(str(r.get("url") or ""), self.exclude_domains)]
+
     def search(self, query: str) -> list[dict]:
         check_query(query, self._terms)
         path = self._path(query)
         if path.exists():
-            return json.loads(path.read_text())["results"]
-        if self.searches >= self.max_searches:
-            raise SearchCapReached(f"Tavily search cap of {self.max_searches} reached")
+            return self._keep(json.loads(path.read_text())["results"])
         if not self._key:
             raise RuntimeError("no Tavily API key configured (TAVILY_API_KEY)")
-        self.searches += 1
-        body = {"query": query, "search_depth": "advanced", "max_results": 5, "include_answer": False}
+        with self._lock:  # check and count together, so concurrent searches never pass the cap
+            if self.searches >= self.max_searches:
+                raise SearchCapReached(f"Tavily search cap of {self.max_searches} reached")
+            self.searches += 1
+        body = {"query": query, "search_depth": "advanced", "max_results": 5, "include_answer": False,
+                "exclude_domains": list(self.exclude_domains)}
         with httpx.Client(transport=self._transport, timeout=60) as client:
             response = client.post(TAVILY_URL, json=body, headers={"Authorization": f"Bearer {self._key}"})
         if response.status_code != 200:
@@ -643,7 +711,7 @@ class TavilySearch:
         ]
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({"query": query, "results": results}, indent=2, ensure_ascii=False) + "\n")
-        return results
+        return self._keep(results)
 
 
 def _format_results(results: list[dict]) -> str:
@@ -1307,17 +1375,37 @@ situations could produce this finding and what documents would tell them apart. 
 you used, copied exactly. This is background only; do not assess any person."""
 
 
+def _web_search(description: str, settings: Settings, terms: CaseTerms, root: Path,
+                transport: httpx.BaseTransport | None) -> list[dict]:
+    """One anomaly web search under the per-process cap; a slot is reserved under a lock before searching."""
+    global _anomaly_searches
+    query = f"{description} fraud scheme red flags"
+    check_query(query, terms)
+    with _ANOMALY_LOCK:
+        allowed = 1 if _anomaly_searches < ANOMALY_SEARCH_CAP else 0
+        _anomaly_searches += allowed
+    tavily = TavilySearch(settings.tavily_key, root / "cache", terms=terms, max_searches=allowed,
+                          transport=transport)
+    try:
+        return tavily.search(query)
+    finally:
+        if allowed and not tavily.searches:  # answered from the cache, or failed before sending
+            with _ANOMALY_LOCK:
+                _anomaly_searches -= 1
+
+
 def research_anomaly(description: str, settings: Settings, llm: LLM, *, catalog: list[Scheme],
                      forbidden_terms: "CaseTerms | Iterable[str]", root: Path = RESEARCH_DIR,
-                     transport: httpx.BaseTransport | None = None) -> AnomalyResearch:
+                     transport: httpx.BaseTransport | None = None, force_web: bool = False) -> AnomalyResearch:
     """Match a generic description of a finding against the in-scope catalog; else one web search. Cached.
 
     `forbidden_terms` (required, non-empty): the case's staff, supplier and customer names and employee numbers.
+    `force_web`: search the web as well when the catalog matches (the summary then comes from the web sources,
+    the catalog's matching schemes are kept).
     """
-    global _anomaly_searches
     terms = _as_terms(forbidden_terms)
     check_query(description, terms)
-    cache = root / "anomalies" / f"{_sha256(description)}.json"
+    cache = root / "anomalies" / f"{_sha256(description + (chr(0) + 'web' if force_web else ''))}.json"
     if cache.exists():
         return AnomalyResearch.model_validate_json(cache.read_text())
 
@@ -1328,27 +1416,46 @@ def research_anomaly(description: str, settings: Settings, llm: LLM, *, catalog:
         f"{s.description} | {'; '.join(s.ledger_signals)}" for s in candidates)
     match = llm.extract([MATCH_PROMPT.format(description=description), listing], AnomalyMatch)
     ids = [i for i in dict.fromkeys(match.matching_scheme_ids) if i in by_id]
-    if ids:
-        result = AnomalyResearch(known=True, matching_scheme_ids=ids, summary=match.summary,
-                                 sources=_union(by_id[i].sources for i in ids))
+    catalog_sources = good_sources(_union(by_id[i].sources for i in ids))
+    if ids and not force_web:
+        result = AnomalyResearch(known=True, matching_scheme_ids=ids, summary=match.summary, sources=catalog_sources)
     else:
-        query = f"{description} fraud scheme red flags"
-        check_query(query, terms)
-        tavily = TavilySearch(settings.tavily_key, root / "cache", terms=terms,
-                              max_searches=max(0, ANOMALY_SEARCH_CAP - _anomaly_searches), transport=transport)
-        try:
-            results = tavily.search(query)
-        finally:
-            _anomaly_searches += tavily.searches
+        results = _web_search(description, settings, terms, root, transport)
         allowed = {item["url"] for item in results}
         summary = llm.extract([SUMMARY_PROMPT.format(description=description), _format_results(results)],
                               AnomalySummary)
-        result = AnomalyResearch(known=False, matching_scheme_ids=[], summary=summary.summary,
-                                 sources=[u for u in dict.fromkeys(summary.source_urls) if u in allowed])
+        web = [u for u in dict.fromkeys(summary.source_urls) if u in allowed]
+        text = summary.summary if not ids else f"{summary.summary} Catalog: {match.summary}".strip()
+        result = AnomalyResearch(known=bool(ids), matching_scheme_ids=ids, summary=text,
+                                 sources=_union([web, catalog_sources]), web_searched=True)
     cache.parent.mkdir(parents=True, exist_ok=True)
     cache.write_text(json.dumps({"description": description, **result.model_dump()}, indent=2,
                                 ensure_ascii=False) + "\n")
     return result
+
+
+# --- live lookup for the API ----------------------------------------------------------------------
+
+LOOKUP_SUMMARY_PROMPT = """An auditor describes, in generic words, something unusual in a company's records:
+{description}
+Using only the web sources that follow, write exactly three short, neutral sentences: which fraud schemes could
+produce this, which legitimate situations look the same, and which documents would tell them apart. Background
+only: do not assess any person or company."""
+
+RESEARCH_SYSTEM_PROMPT = """You summarise public web sources about fraud schemes in company accounting for an
+auditor. This is general background, never a judgement about a case.
+Rules:
+- Use only what the given sources and catalog lines say; do not invent facts, cases or statistics.
+- Write generically and neutrally. Never name, assess or accuse any person or company, and never suggest that
+  anyone did anything.
+- Keep to the length asked for. When asked for URLs, copy them exactly as given."""
+
+
+def summarise_lookup(description: str, results: list[dict], llm: LLM) -> str:
+    """Three neutral sentences on what could produce a (safe, generic) finding, from the search results only."""
+    out = llm.extract([LOOKUP_SUMMARY_PROMPT.format(description=description), _format_results(results)],
+                      LookupSummary)
+    return " ".join(out.summary.split())
 
 
 # --- build list -----------------------------------------------------------------------------------
@@ -1368,10 +1475,15 @@ RUNNER_UP = ("management_override", "Manual journal entries near period end")
 
 # What the practice dataset confirmed (generic wording: no names), and the build order it suggests.
 PRACTICE_FINDINGS = (
-    "**What practice has confirmed.** Three confirmed culprits each arranged something in the records that routes "
+    "**What practice has confirmed.** Six confirmed culprits each arranged something in the records that routes "
     "money to themselves or their household: an own expense claim above its receipt; supplier bank details changed "
     "to a household account, with re-numbered invoice copies; ghost employee records paid into the creator's or "
-    "his household's account. Six confirmed decoys looked suspicious but were innocent: a passive household "
+    "his household's account; wires to an unregistered payee whose account is the employee's own former payroll "
+    "account, prepared and approved by the employee; a supplier whose account sits at the employee's home address, "
+    "with goods the employee requested and accepted; wires to a payee keyed at the employee's home address, with "
+    "the approval recorded in a manager's name. The last three were found by the payee itself: not set up from the "
+    "supplier list, its account or address tied to the employee, and the employee's own act on the approval or the "
+    "receipt. Six confirmed decoys looked suspicious but were innocent: a passive household "
     "account holder; a requester who also accepted the goods and onboarded the supplier, with an outside owner; "
     "duplicate-check overrides on duplicates paid to the supplier itself; self-approval under a valid delegation; "
     "allowances just under a threshold with no contradicting document; a sales rep passing a bonus target "
@@ -1426,7 +1538,7 @@ class _Row:
 
     @property
     def domain_names(self) -> list[str]:
-        return sorted({_domain(u) for s in self.counted for u in s.sources})
+        return sorted({_domain(u) for s in self.counted for u in good_sources(s.sources)})
 
     @property
     def domains(self) -> int:
@@ -1555,8 +1667,10 @@ PRACTICE_STATUS = {
     "ghost_employee": "confirmed culprit; pay after leaving was looked for and explained by approved HR actions",
     "duplicate_or_overpayment": "confirmed look-alike: duplicates paid to the supplier itself, check overridden",
     "payroll_diversion": "confirmed look-alike: approved severance into a household account",
-    "shell_vendor": "confirmed look-alike: requester accepted and onboarded, outside owner; otherwise not found",
-    "check_tampering": "confirmed look-alike: own wires approved under a valid delegation",
+    "shell_vendor": "confirmed culprit: payees tied to the employee (former payroll account, home address); "
+                    "confirmed look-alike: requester accepted and onboarded, outside owner",
+    "check_tampering": "confirmed culprit: approval recorded in a manager's name; confirmed look-alike: own wires "
+                       "approved under a valid delegation",
     "management_override": "confirmed look-alike: own wires approved under a valid delegation",
     "below_threshold_expense": "confirmed look-alike: round allowances under the line, no contradicting document",
     "fictitious_revenue": "confirmed look-alike: bonus target passed narrowly, no contradicting document",
@@ -1586,13 +1700,18 @@ SCHEMES_INTRO = [
 SCHEMES_PRACTICE = [
     "## What practice has confirmed",
     "",
-    "Three confirmed culprits. Each one arranged something in the records that routes money to themselves or their "
+    "Six confirmed culprits. Each one arranged something in the records that routes money to themselves or their "
     "household, while a document contradicts the booking:",
     "",
     "- an expense claim above its receipt, kept after being told about the difference;",
     "- supplier bank details changed to a household partner's account, with re-numbered copies of invoices paid "
     "there;",
-    "- two employee records created and paid into the creator's own former account and his partner's account.",
+    "- two ghost employee records created and paid into the creator's own former account and his partner's account;",
+    "- wires to an unregistered payee whose account is the employee's own former payroll account, prepared and "
+    "approved by the employee;",
+    "- a supplier whose account sits at the employee's home address, with goods the employee requested and "
+    "accepted;",
+    "- wires to a payee keyed at the employee's home address, with the approval recorded in a manager's name.",
     "",
     "Six confirmed innocent look-alikes:",
     "",
@@ -1684,7 +1803,7 @@ def _short(text: str, limit: int = MAX_CELL_WORDS) -> str:
 
 def _pick_signals(members: list[Scheme], budget: int = MAX_CELL_WORDS) -> str:
     """Two or three whole signals of 3 to 14 words, sourced ones first, from the best-sourced members first."""
-    ordered = sorted(members, key=lambda s: -len({_domain(u) for u in s.sources}))
+    ordered = sorted(members, key=lambda s: -len({_domain(u) for u in good_sources(s.sources)}))
     sourced = [(x, s) for s in ordered for x in s.ledger_signals if x not in s.inferred_signals]
     inferred = [(x, s) for s in ordered for x in s.ledger_signals if x in s.inferred_signals]
     picked: list[str] = []
@@ -1766,7 +1885,7 @@ def write_schemes_doc(catalog: list[Scheme], path: Path) -> None:
         "|---|---|---|---|---|---|---|",
     ]
     for row in table:
-        members = sorted(row.counted, key=lambda s: -len({_domain(u) for u in s.sources}))
+        members = sorted(row.counted, key=lambda s: -len({_domain(u) for u in good_sources(s.sources)}))
         what = CLUSTER_SUMMARY.get(row.cluster_id) or _first_safe((s.description for s in members), MAX_CELL_WORDS,
                                                                   row.title)
         documents = ", ".join([k for k in row.cluster.needs if k in kinds][:5]) or "none"
@@ -1782,23 +1901,182 @@ def write_schemes_doc(catalog: list[Scheme], path: Path) -> None:
         lines.append(f"- {row.title}: out of scope, {'; '.join(reasons)}.")
     lines += ["", "## Sources", ""]
     for row in table:
-        urls = _union(s.sources for s in sorted(row.counted, key=lambda s: -len(s.sources)))[:3]
+        urls = good_sources(_union(s.sources for s in sorted(row.counted, key=lambda s: -len(s.sources))))[:3]
         lines.append(f"- {row.title}: {' '.join(urls)}")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n")
 
 
+# --- scheme briefs for the API -------------------------------------------------------------------
+
+BRIEF_SOURCES = 5
+BRIEF_SIGNALS = 6
+BRIEF_LOOKALIKES = 4
+BRIEF_BASIS = ("Ledger signals, innocent look-alikes and sources come from cached web research (Tavily), extracted "
+               "by a model and reviewed by the team; the description and the documents are hand-written. Background "
+               "only: it never changes a case.")
+
+
+@functools.lru_cache(maxsize=4)
+def _catalog_cached(path: Path) -> tuple[Scheme, ...]:
+    return tuple(load_catalog(path))
+
+
+@functools.lru_cache(maxsize=4)
+def _source_titles(cache_dir: Path) -> dict[str, str]:
+    titles: dict[str, str] = {}
+    for path in sorted(cache_dir.glob("*.json")) if cache_dir.exists() else []:
+        for item in json.loads(path.read_text()).get("results", []):
+            if item.get("url") and item.get("title"):
+                titles.setdefault(item["url"], " ".join(str(item["title"]).split()))
+    return titles
+
+
+def _scheme_patterns(scheme: str) -> set[str]:
+    """The detector names behind a hypothesis scheme (`cases.SCHEME_OF_PATTERN` read backwards)."""
+    try:
+        from auditclue.cases import SCHEME_OF_PATTERN
+    except Exception:  # noqa: BLE001 - the brief then rests on the name alone
+        SCHEME_OF_PATTERN = {}
+    names = {scheme, scheme.removeprefix("crosscheck:")}
+    names |= {p.removeprefix("crosscheck:") for p, s in SCHEME_OF_PATTERN.items() if s == scheme}
+    return names
+
+
+def _brief_clusters(scheme: str, catalog: Iterable[Scheme]) -> list[str]:
+    """Clusters for a scheme: itself when it names a cluster or a catalog scheme, else the clusters whose
+    reviewed schemes list one of its detectors, most such schemes first."""
+    if scheme in CLUSTERS:
+        return [scheme]
+    by_id = {s.scheme_id: s for s in catalog}
+    if scheme in by_id:
+        return [by_id[scheme].cluster_id]
+    patterns = _scheme_patterns(scheme)
+    counts: dict[str, int] = {}
+    for entry in REVIEW.values():
+        if not entry.scope and patterns & set(entry.detectors):
+            counts[entry.cluster] = counts.get(entry.cluster, 0) + 1
+    order = list(CLUSTERS)
+    return sorted(counts, key=lambda c: (-counts[c], order.index(c)))
+
+
+def scheme_brief(scheme: str, *, root: Path = RESEARCH_DIR) -> dict | None:
+    """The researched brief for a hypothesis' scheme (or pattern, cluster id or catalog scheme id), or None.
+
+    Plain description, ledger signals, the documents that settle it, innocent look-alikes and up to
+    BRIEF_SOURCES sources (title and URL, no EXCLUDED_DOMAINS), from research/catalog.json via REVIEW/CLUSTERS.
+    Out-of-scope clusters have no brief. Every text passes the structural query check (no ID-like numbers).
+    """
+    if not scheme:
+        return None
+    catalog = _catalog_cached(root / "catalog.json")
+    clusters = [c for c in _brief_clusters(scheme, catalog) if c in CLUSTERS]
+    rows = {r.cluster_id: r for r in _rows(list(catalog))}
+    clusters = [c for c in clusters if c in rows and rows[c].in_scope]
+    if not clusters:
+        return None
+    row = rows[clusters[0]]
+    members = sorted(row.in_scope, key=lambda s: -len({_domain(u) for u in good_sources(s.sources)}))
+    signals: list[dict] = []
+    seen: set[str] = set()
+    for sourced in (True, False):
+        for member in members:
+            for text in member.ledger_signals:
+                clean = " ".join(text.split()).rstrip(".")
+                if (text in member.inferred_signals) == sourced or clean.casefold() in seen:
+                    continue
+                if not 3 <= len(clean.split()) <= 20 or not _safe(clean) or len(signals) >= BRIEF_SIGNALS:
+                    continue
+                seen.add(clean.casefold())
+                signals.append({"text": clean[:1].upper() + clean[1:], "sourced": sourced})
+    lookalikes: list[str] = []
+    for text in (x for s in members for x in s.innocent_lookalikes):
+        clean = " ".join(text.split()).rstrip(".")
+        if 3 <= len(clean.split()) <= 25 and _safe(clean) and clean.casefold() not in {x.casefold() for x in lookalikes}:
+            lookalikes.append(clean[:1].upper() + clean[1:])
+        if len(lookalikes) >= BRIEF_LOOKALIKES:
+            break
+    titles = _source_titles(root / "cache")
+    urls = good_sources(_union(s.sources for s in sorted(members, key=lambda s: -len(s.sources))))[:BRIEF_SOURCES]
+    kinds = set(DOCUMENT_KINDS)
+    return {
+        "scheme": scheme,
+        "cluster_id": row.cluster_id,
+        "title": row.title,
+        "description": CLUSTER_SUMMARY.get(row.cluster_id)
+        or _first_safe((s.description for s in members), MAX_CELL_WORDS, row.title),
+        "ledger_signals": signals,
+        "documents": [k for k in row.cluster.needs if k in kinds],
+        "free_records": [k.removeprefix("free records: ") for k in row.cluster.needs if k.startswith("free records: ")],
+        "innocent_lookalikes": lookalikes,
+        "sources": [{"title": titles.get(u) or _domain(u), "url": u} for u in urls],
+        "detectors": _union(s.covered_by for s in row.in_scope),
+        "coverage": row.coverage,
+        "detectable": row.detectable,
+        "practice": PRACTICE_STATUS.get(row.cluster_id, "not looked for"),
+        "related": [{"cluster_id": c, "title": rows[c].title} for c in clusters[1:]],
+        "basis": BRIEF_BASIS,
+    }
+
+
 # --- live -----------------------------------------------------------------------------------------
 
 
+def _genai_client(api_key: str):
+    from google import genai
+
+    return genai.Client(api_key=api_key, http_options={"api_version": "v1beta", "timeout": 60_000})
+
+
+class ResearchLLM:
+    """Gemini for research summaries with its own system instruction (RESEARCH_SYSTEM_PROMPT).
+
+    Not `auditclue.gemini.GeminiClient`: that client always sends the document-reading instruction ("quote
+    verbatim"), which is wrong for summarising web sources, and offers no way to replace it. Same keys, same
+    v1beta API; a key answering 429 hands over to the next one. `client_factory(api_key)` is for tests.
+    """
+
+    def __init__(self, settings: Settings, *, model: str = "", client_factory=None):
+        if not settings.gemini_keys:
+            raise ValueError("no Gemini API key configured (GEMINI_API_KEY)")
+        self.model = model or LIVE_MODEL
+        self._keys = list(settings.gemini_keys)
+        self._factory = client_factory or _genai_client
+        self._clients: dict[int, object] = {}
+        self._lock = threading.Lock()
+
+    def __repr__(self) -> str:
+        return f"ResearchLLM(model={self.model!r}, keys={len(self._keys)})"
+
+    def extract(self, parts: list, schema: type[BaseModel]) -> BaseModel:
+        from google.genai import types
+
+        config = types.GenerateContentConfig(system_instruction=RESEARCH_SYSTEM_PROMPT,
+                                             response_mime_type="application/json", response_schema=schema,
+                                             temperature=0.0)
+        for index in range(len(self._keys)):
+            with self._lock:
+                if index not in self._clients:
+                    self._clients[index] = self._factory(self._keys[index])
+                client = self._clients[index]
+            try:
+                response = client.models.generate_content(model=self.model, contents=list(parts), config=config)
+            except Exception as error:  # noqa: BLE001 - the SDK raises several error types
+                if getattr(error, "code", None) == 429 or "RESOURCE_EXHAUSTED" in str(error):
+                    continue
+                raise
+            parsed = getattr(response, "parsed", None)
+            return parsed if isinstance(parsed, schema) else schema.model_validate_json(response.text or "{}")
+        raise RuntimeError(f"all {len(self._keys)} Gemini key(s) hit their quota (HTTP 429)")
+
+
 def live_llm(settings: Settings) -> LLM:
-    """The project's GeminiClient on the flash model."""
-    from auditclue.gemini import GeminiClient
-
-    return GeminiClient(settings, model=LIVE_MODEL)
+    """Gemini on the flash model with the research instruction (see ResearchLLM)."""
+    return ResearchLLM(settings, model=LIVE_MODEL)
 
 
-USAGE = 'usage: python -m auditclue.research catalog <dataset> | anomaly <dataset> "<generic description>"'
+USAGE = ('usage: python -m auditclue.research catalog <dataset> | anomaly <dataset> "<generic description>" '
+         '[--web]')
 
 
 def main(argv: list[str]) -> int:
@@ -1810,12 +2088,13 @@ def main(argv: list[str]) -> int:
         write_schemes_doc(catalog, SCHEMES_PATH)
         print(f"{len(catalog)} schemes; build list written to {GAPS_PATH.relative_to(REPO_ROOT)}")
         return 0
-    if argv[:1] == ["anomaly"] and len(argv) == 3:
+    force_web = argv[3:] == ["--web"]
+    if argv[:1] == ["anomaly"] and (len(argv) == 3 or (len(argv) == 4 and force_web)):
         terms = load_case_terms(argv[1])  # refuses to run without the case's names
         check_query(argv[2], terms)
         settings = load_settings()
         result = research_anomaly(argv[2], settings, live_llm(settings), catalog=load_catalog(),
-                                  forbidden_terms=terms)
+                                  forbidden_terms=terms, force_web=force_web)
         print(result.model_dump_json(indent=2))
         return 0
     print(USAGE, file=sys.stderr)

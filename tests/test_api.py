@@ -866,6 +866,7 @@ def test_exactly_these_routes(client):
         ("GET", "/records/{path:path}"), ("POST", "/findings/{finding_id}/review"),
         ("POST", "/accusations/otp"), ("POST", "/accusations"), ("DELETE", "/accusations/{accusation_id}"),
         ("POST", "/candidates/{hypothesis_id}/promote"), ("POST", "/candidates/{hypothesis_id}/promotion/revoke"),
+        ("GET", "/research/schemes/{scheme}"), ("POST", "/research/lookup"),
     }
 
 
@@ -1707,3 +1708,275 @@ def test_main_cors_origin_flag_overrides_settings(run_dir, monkeypatch, fake_uvi
     assert c.get("/snapshot", headers={"Origin": "https://b.example"}).headers.get(
         "access-control-allow-origin") == "https://b.example"
     assert "access-control-allow-origin" not in c.get("/snapshot", headers={"Origin": "https://a.example"}).headers
+
+
+# --- task 29 parts A/C: research routes ---------------------------------------------------------
+
+from auditclue import research as research_module  # noqa: E402
+
+TAVILY_KEY = "tvly-test-secret-key"
+GENERIC = "payments to a vendor with no registered address approved by the person who prepared them"
+
+
+class FakeTavily:
+    def __init__(self, status: int = 200) -> None:
+        self.requests: list[httpx.Request] = []
+        self.status = status
+
+    def handler(self, request: httpx.Request) -> httpx.Response:
+        self.requests.append(request)
+        if self.status != 200:
+            return httpx.Response(self.status, json={"detail": "nope"})
+        query = json.loads(request.content)["query"]
+        return httpx.Response(200, json={"query": query, "results": [
+            {"title": "Billing schemes explained", "url": "https://good.example.org/a", "content": "c" * 900,
+             "score": 0.9},
+            {"title": "Post", "url": "https://www.linkedin.com/pulse/x", "content": "y", "score": 0.5},
+            {"title": "Vendor fraud red flags", "url": "https://other.example.net/b", "content": "short", "score": 0.4},
+        ]})
+
+    @property
+    def transport(self) -> httpx.MockTransport:
+        return httpx.MockTransport(self.handler)
+
+
+class FakeSummaryLLM:
+    def __init__(self, fail: bool = False) -> None:
+        self.calls: list[list] = []
+        self.fail = fail
+
+    def extract(self, parts, schema):
+        self.calls.append(parts)
+        if self.fail:
+            raise RuntimeError("gemini down")
+        return research_module.LookupSummary(summary="One. Two. Three.")
+
+
+CUSTOMERS = ("Record,Customer list\nSource,\"Mockridge Fabrication, Inc.\"\n\nCustomer ID,Name,City\n"
+             "customer-99931,Fauxton Retail Group,Samplemouth\n")
+
+
+@pytest.fixture
+def research_run(run_dir, tmp_path):
+    (run_dir / "records" / "company" / "customer-list.csv").write_text(CUSTOMERS, encoding="utf-8")
+    facts = tmp_path / "facts"
+    facts.mkdir()
+    (facts / "doc-1.json").write_text(json.dumps({"document_id": "doc-1", "facts": [
+        {"kind": "household_contact", "label": "Contact", "subject_name": "Quorra V. Dumbleton",
+         "counterparty": None, "value": "spouse"}]}), encoding="utf-8")
+    return run_dir, facts
+
+
+def research_client(research_run, clock, *, tavily=None, llm=None, gemini=False, key=TAVILY_KEY, **kw):
+    run_dir, facts = research_run
+    s = Settings(token="tok-secret", ui_token=UI_TOKEN, tavily_key=key, gemini_keys=["g-secret"] if gemini else [])
+    kw.setdefault("facts_dir", facts)
+    return make_client(run_dir, clock, settings=s, research_transport=(tavily or FakeTavily()).transport,
+                       research_llm=llm, **kw)
+
+
+def lookup(client, description=GENERIC, **headers):
+    return client.post("/research/lookup", json={"description": description}, headers=headers)
+
+
+def lookup_log(run_dir) -> list[dict]:
+    path = run_dir / "research_lookups.jsonl"
+    return [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
+
+
+def test_scheme_brief_route(client):
+    r = client.get("/research/schemes/phantom_supplier")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["cluster_id"] == "shell_vendor" and body["title"] and body["description"]
+    assert body["ledger_signals"] and body["documents"] and 1 <= len(body["sources"]) <= 5
+    assert all(set(s) == {"title", "url"} for s in body["sources"])
+    for scheme in [h["scheme"] for h in golden_snapshot()["hypotheses"]]:
+        r = client.get(f"/research/schemes/{scheme}")
+        assert r.status_code in (200, 404), scheme
+        if r.status_code == 404:
+            assert_error(r, 404, "not_found")
+
+
+def test_scheme_brief_unknown_is_neutral_404(client):
+    err = assert_error(client.get("/research/schemes/Mockford-secret-scheme"), 404, "not_found")
+    assert "Mockford" not in err["message"]
+    assert_unauthorized(no_auth_client(client).get("/research/schemes/phantom_supplier"))
+
+
+def test_lookup_passes_calls_tavily_once_and_logs(research_run, clock):
+    tavily, llm = FakeTavily(), FakeSummaryLLM()
+    c = research_client(research_run, clock, tavily=tavily, llm=llm, gemini=True)
+    r = lookup(c)
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert len(tavily.requests) == 1
+    sent = json.loads(tavily.requests[0].content)
+    assert sent["query"].startswith(GENERIC) and "linkedin.com" in sent["exclude_domains"]
+    assert tavily.requests[0].headers["authorization"] == f"Bearer {TAVILY_KEY}"
+    assert body["check"] == {"result": "passed", "rule": None}
+    assert body["query"] == sent["query"] and body["cached"] is False
+    assert [x["url"] for x in body["results"]] == ["https://good.example.org/a", "https://other.example.net/b"]
+    assert all(set(x) == {"title", "url", "snippet"} for x in body["results"])
+    assert len(body["results"][0]["snippet"]) <= 400
+    assert body["summary"] == "One. Two. Three." and len(llm.calls) == 1
+    assert GENERIC in llm.calls[0][0]
+    assert "notice" in body and TAVILY_KEY not in r.text and "g-secret" not in r.text
+    log = lookup_log(research_run[0])
+    assert len(log) == 1
+    assert log[0]["query"] == sent["query"] and log[0]["result"] == "passed" and log[0]["rule"] is None
+    assert log[0]["results"] == 2 and log[0]["live"] is True and log[0]["at"]
+    assert TAVILY_KEY not in (research_run[0] / "research_lookups.jsonl").read_text()
+
+
+def test_lookup_without_gemini_key_has_no_summary(research_run, clock):
+    llm = FakeSummaryLLM()
+    r = lookup(research_client(research_run, clock, llm=llm))
+    assert r.status_code == 200 and r.json()["summary"] is None and llm.calls == []
+
+
+def test_lookup_summary_failure_still_returns_results(research_run, clock):
+    r = lookup(research_client(research_run, clock, llm=FakeSummaryLLM(fail=True), gemini=True))
+    assert r.status_code == 200 and r.json()["summary"] is None and r.json()["results"]
+
+
+@pytest.mark.parametrize("description,rule,term", [
+    ("payments approved by Mockford", "case_name", "Mockford"),          # staff directory
+    ("invoices from Plainmock paid fast", "case_name", "Plainmock"),     # supplier list
+    ("supplier in Samplemouth paid twice", "case_name", "Samplemouth"),  # city
+    ("refunds to Fauxton customers", "case_name", "Fauxton"),            # customer list
+    ("household contact Dumbleton holds the account", "case_name", "Dumbleton"),  # document facts
+    ("payee Phantomly set up by the clerk", "case_name", "Phantomly"),   # snapshot subject node
+    ("invoice 99505 paid twice", "number", "99505"),
+    ("account ACCT-999900004471 changed", "number", "999900004471"),
+    ("платёж to a vendor", "non_latin", "плат"),
+])
+def test_lookup_blocked_by_each_rule_without_echo(research_run, clock, description, rule, term):
+    tavily = FakeTavily()
+    c = research_client(research_run, clock, tavily=tavily)
+    r = lookup(c, description)
+    err = assert_error(r, 400, "unsafe_query", details=True)
+    assert err["details"] == {"rule": rule}
+    assert term.casefold() not in r.text.casefold()
+    assert tavily.requests == []
+    log = lookup_log(research_run[0])
+    assert log[-1]["result"] == "blocked" and log[-1]["rule"] == rule and log[-1]["query"] is None
+    assert term.casefold() not in (research_run[0] / "research_lookups.jsonl").read_text().casefold()
+
+
+def test_lookup_case_identifier_rule(research_run, clock):
+    run_dir, facts = research_run
+    staff = run_dir / "records" / "company" / "staff-directory.csv"
+    staff.write_text(staff.read_text().replace("900001", "417"), encoding="utf-8")
+    r = lookup(research_client(research_run, clock), "item 417 posted twice")
+    assert assert_error(r, 400, "unsafe_query", details=True)["details"] == {"rule": "case_identifier"}
+
+
+def test_lookup_without_tavily_key_is_503(research_run, clock):
+    tavily = FakeTavily()
+    r = lookup(research_client(research_run, clock, tavily=tavily, key=""))
+    assert "Tavily" in assert_error(r, 503, "research_unavailable")["message"]
+    assert tavily.requests == []
+
+
+def test_lookup_with_unloadable_terms_is_503_and_says_why(research_run, clock):
+    tavily = FakeTavily()
+    run_dir, _ = research_run
+    (run_dir / "records" / "company" / "customer-list.csv").unlink()
+    r = lookup(research_client(research_run, clock, tavily=tavily))
+    err = assert_error(r, 503, "research_unavailable")
+    assert "customer-list.csv" in err["message"] and str(run_dir) not in r.text
+    assert tavily.requests == []
+
+
+def test_lookup_with_missing_city_column_is_503(research_run, clock):
+    run_dir, _ = research_run
+    for name in ("staff-directory.csv", "supplier-list.csv", "customer-list.csv"):
+        path = run_dir / "records" / "company" / name
+        path.write_text(path.read_text().replace(",Site,", ",Location,").replace(",City", ",Town"), encoding="utf-8")
+    err = assert_error(lookup(research_client(research_run, clock)), 503, "research_unavailable")
+    assert "City or Site" in err["message"]
+
+
+def test_lookup_without_facts_dir_is_503(research_run, clock):
+    tavily = FakeTavily()
+    r = lookup(research_client(research_run, clock, tavily=tavily, facts_dir=None))
+    assert "--dataset" in assert_error(r, 503, "research_unavailable")["message"]
+    assert tavily.requests == []
+
+
+def test_lookup_unreadable_facts_is_503(research_run, clock):
+    (research_run[1] / "doc-2.json").write_text("{broken", encoding="utf-8")
+    assert_error(lookup(research_client(research_run, clock)), 503, "research_unavailable")
+
+
+def test_lookup_without_snapshot_is_503(research_run, clock):
+    (research_run[0] / "snapshot.json").unlink()
+    assert_error(lookup(research_client(research_run, clock)), 503, "research_unavailable")
+
+
+def test_lookup_rate_limit_and_cap(research_run, clock):
+    tavily = FakeTavily()
+    c = research_client(research_run, clock, tavily=tavily, research_max_searches=2)
+    assert lookup(c).status_code == 200
+    r = lookup(c, "ghost employee paid above grade")
+    assert_error(r, 429, "research_rate_limited")
+    assert int(r.headers["retry-after"]) == 10
+    clock.t += 4
+    assert int(lookup(c, "ghost employee paid above grade").headers["retry-after"]) == 6
+    assert lookup(c).json()["cached"] is True  # a cached query is free and not rate limited
+    clock.t += 10
+    assert lookup(c, "ghost employee paid above grade").status_code == 200
+    clock.t += 10
+    assert_error(lookup(c, "expense claim higher than its receipt"), 429, "research_cap_reached")
+    assert len(tavily.requests) == 2
+    # the cap is counted from the log, so a restart does not reset it
+    c2 = research_client(research_run, clock, tavily=tavily, research_max_searches=2)
+    clock.t += 60
+    assert_error(lookup(c2, "expense claim higher than its receipt"), 429, "research_cap_reached")
+    assert len(tavily.requests) == 2
+
+
+def test_lookup_provider_error_is_502_and_logged(research_run, clock):
+    r = lookup(research_client(research_run, clock, tavily=FakeTavily(status=500)))
+    err = assert_error(r, 502, "research_provider_error")
+    assert TAVILY_KEY not in r.text and "500" in err["message"]
+    assert lookup_log(research_run[0])[-1]["result"] == "error"
+
+
+def test_lookup_guards(research_run, clock):
+    tavily = FakeTavily()
+    c = research_client(research_run, clock, tavily=tavily)
+    assert_unauthorized(no_auth_client(c).post("/research/lookup", json={"description": GENERIC}))
+    assert_error(c.post("/research/lookup", content=json.dumps({"description": GENERIC})), 403, "json_required")
+    assert_error(c.post("/research/lookup", json={"description": GENERIC},
+                        headers={"origin": "https://evil.example"}), 403, "origin_not_allowed")
+    assert_error(c.post("/research/lookup", json={"description": GENERIC, "force": True}), 422, "invalid_request")
+    assert_error(c.post("/research/lookup", json={"description": ""}), 422, "invalid_request")
+    long = c.post("/research/lookup", json={"description": "word " * 100})
+    assert_error(long, 422, "invalid_request")
+    assert "word word" not in long.text
+    assert tavily.requests == []
+
+
+def test_lookup_changes_no_case_state(research_run, clock):
+    run_dir, _ = research_run
+    c = research_client(research_run, clock)
+    before = c.get("/snapshot").json()
+    assert lookup(c).status_code == 200
+    assert c.get("/snapshot").json() == before
+    assert not approvals(run_dir)
+
+
+def test_research_files_for_a_run_dir_in_tests_go_to_out(clock, tmp_path):
+    app = create_app(GOLDEN, settings=settings(), clock=clock)
+    assert not app.state.research_dir.resolve().is_relative_to(api_module.TESTS_DIR.resolve())
+
+
+def test_main_passes_the_dataset_facts_dir(run_dir, monkeypatch, fake_uvicorn, tmp_path):
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path / "data"))
+    monkeypatch.setattr(api_module, "load_settings", lambda *a, **k: settings())
+    api_module.main(["--run-dir", str(run_dir), "--dataset", "final"])
+    assert fake_uvicorn.ran[0][0].state.facts_dir == tmp_path / "data" / "final" / "state" / "facts"
+    api_module.main(["--run-dir", str(run_dir), "--facts-dir", str(tmp_path / "f")])
+    assert fake_uvicorn.ran[1][0].state.facts_dir == tmp_path / "f"

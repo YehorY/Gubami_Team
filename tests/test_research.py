@@ -363,7 +363,8 @@ def test_build_catalog_structures_dedups_saves_and_caches(tmp_path):
     assert request.url == "https://api.tavily.com/search"
     assert request.headers["authorization"] == f"Bearer {KEY}"
     body = json.loads(request.content)
-    assert body == {"query": QUERIES[0], "search_depth": "advanced", "max_results": 5, "include_answer": False}
+    assert body == {"query": QUERIES[0], "search_depth": "advanced", "max_results": 5, "include_answer": False,
+                    "exclude_domains": list(research.EXCLUDED_DOMAINS)}
 
     cache = tmp_path / "cache" / f"{query_key(QUERIES[0])}.json"
     assert cache.exists()
@@ -711,7 +712,7 @@ def test_write_schemes_doc_from_a_synthetic_catalog(tmp_path):
     assert rows[1][1] == research.CLUSTER_SUMMARY["ghost_employee"]
     ghost = rows[1]
     assert ghost[5].startswith("partial:") and "confirmed culprit" in ghost[6]
-    assert rows[0][6] == "looked for, not found" and rows[2][6].startswith("confirmed look-alike")
+    assert rows[0][6] == "looked for, not found" and rows[2][6].startswith("confirmed culprit") and "confirmed look-alike" in rows[2][6]
     assert "$5,000" not in text  # a cell that the safety check would reject is not used
     tail = text.split("## Out of scope or not detectable", 1)[1]
     assert CLUSTERS["bid_rigging"].title in tail and "construction" in tail.lower()
@@ -901,3 +902,281 @@ def test_schemes_doc_marks_every_confirmed_lookalike_and_built_finders(tmp_path)
     assert CLUSTERS["below_threshold_expense"].title not in table  # built by expense_claims
     assert "payroll payee outliers" not in text.split("## Build list", 1)[0]
     assert "Six confirmed" in text
+
+
+# --- task 29: rules, choke point fixes, force_web, research LLM, scheme briefs ------------------
+
+import threading
+import time
+
+from auditclue.research import (
+    EXCLUDED_DOMAINS,
+    LookupSummary,
+    ResearchLLM,
+    load_case_terms_from,
+    scheme_brief,
+    summarise_lookup,
+)
+
+
+@pytest.mark.parametrize("query,rule,term", [
+    ("payments to Brookfane", "case_name", "brookfane"),
+    ("supplier in Tarnham", "case_name", "tarnham"),
+    ("invoice 2025-00123 paid twice", "number", "00123"),
+    ("account ACCT 99881234", "number", "99881234"),
+    ("заявка on expenses", "non_latin", "заявка"),
+])
+def test_unsafe_query_names_the_rule_without_echo(query, rule, term):
+    with pytest.raises(UnsafeQuery) as exc:
+        check_query(query, TERMS)
+    assert exc.value.rule == rule
+    assert term not in str(exc.value).casefold()
+
+
+def test_case_identifier_rule():
+    terms = TERMS.model_copy(update={"employee_numbers": ["739"]})
+    with pytest.raises(UnsafeQuery) as exc:
+        check_query("payroll item 739 duplicated", terms)
+    assert exc.value.rule == "case_identifier"
+
+
+def test_load_case_terms_from_paths_matches_dataset_loader(tmp_path, monkeypatch):
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    write_records(tmp_path)
+    write_facts(tmp_path, DOCUMENT_FACTS)
+    by_dataset = load_case_terms("final")
+    by_path = load_case_terms_from(tmp_path / "final" / "records", tmp_path / "final" / "state" / "facts",
+                                   label="the served run")
+    assert by_path == by_dataset
+    (tmp_path / "final" / "records" / "company" / "customer-list.csv").unlink()
+    with pytest.raises(RuntimeError) as exc:
+        load_case_terms_from(tmp_path / "final" / "records", None, label="the served run")
+    assert "the served run" in str(exc.value) and str(tmp_path) not in str(exc.value)
+
+
+def test_case_terms_merge():
+    merged = TERMS.merged(CaseTerms(persons=["Mira K. Weswold"], companies=["Kelmoor Leasing Ltd"]))
+    for query in ("Weswold claims", "Kelmoor invoices", "Brookfane claims"):
+        with pytest.raises(UnsafeQuery):
+            check_query(query, merged)
+
+
+class DomainTavily(FakeTavily):
+    def handler(self, request):
+        self.requests.append(request)
+        query = json.loads(request.content)["query"]
+        results = [{"title": "good", "url": "https://good.example.org/a", "content": "x", "score": 0.9},
+                   {"title": "bad", "url": "https://www.linkedin.com/pulse/x", "content": "y", "score": 0.8},
+                   {"title": "bad2", "url": "https://de.quizlet.com/z", "content": "z", "score": 0.7}]
+        return httpx.Response(200, json={"query": query, "results": results})
+
+
+def test_tavily_excludes_low_quality_domains(tmp_path):
+    tavily = DomainTavily()
+    search = research.TavilySearch(KEY, tmp_path, terms=TERMS, max_searches=5, transport=tavily.transport)
+    results = search.search("ghost employee payroll fraud")
+    assert [r["url"] for r in results] == ["https://good.example.org/a"]
+    body = json.loads(tavily.requests[0].content)
+    assert set(EXCLUDED_DOMAINS) <= set(body["exclude_domains"]) and "linkedin.com" in body["exclude_domains"]
+    custom = research.TavilySearch(KEY, tmp_path / "c", terms=TERMS, max_searches=5, transport=tavily.transport,
+                                   exclude_domains=["good.example.org"])
+    assert [r["url"] for r in custom.search("ghost employee payroll fraud")] == [
+        "https://www.linkedin.com/pulse/x", "https://de.quizlet.com/z"]
+
+
+def test_tavily_search_counter_is_thread_safe(tmp_path):
+    class Slow(FakeTavily):
+        def handler(self, request):
+            time.sleep(0.02)
+            return super().handler(request)
+
+    tavily = Slow()
+    search = research.TavilySearch(KEY, tmp_path, terms=TERMS, max_searches=3, transport=tavily.transport)
+    errors = []
+
+    def run(n):
+        try:
+            search.search(f"payroll fraud variant number {n}")
+        except SearchCapReached:
+            errors.append(n)
+
+    threads = [threading.Thread(target=run, args=(n,)) for n in range(12)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert len(tavily.requests) == 3 and search.searches == 3 and len(errors) == 9
+
+
+def test_research_anomaly_force_web_searches_even_when_the_catalog_matches(tmp_path, monkeypatch):
+    monkeypatch.setattr(research, "_anomaly_searches", 0)
+    tavily = FakeTavily()
+    catalog = make_catalog()
+    first_id = next(s.scheme_id for s in catalog if s.in_scope)
+
+    def summarise(parts):
+        return AnomalySummary(summary="Web view.", source_urls=urls_in(parts)[:1])
+
+    llm = FakeLLM(AnomalyMatch=AnomalyMatch(matching_scheme_ids=[first_id], summary="Catalog view."),
+                  AnomalySummary=summarise)
+    description = "wire amount on the instruction differs from the bank statement"
+    plain = research_anomaly(description, SETTINGS, llm, catalog=catalog, forbidden_terms=TERMS, root=tmp_path,
+                             transport=tavily.transport)
+    assert plain.known and not plain.web_searched and tavily.requests == []
+    forced = research_anomaly(description, SETTINGS, llm, catalog=catalog, forbidden_terms=TERMS, root=tmp_path,
+                              transport=tavily.transport, force_web=True)
+    assert len(tavily.requests) == 1
+    assert forced.known and forced.web_searched and forced.matching_scheme_ids == [first_id]
+    assert url_for(tavily.queries[0], 1) in forced.sources and "Web view." in forced.summary
+    again = research_anomaly(description, SETTINGS, llm, catalog=catalog, forbidden_terms=TERMS, root=tmp_path,
+                             transport=tavily.transport, force_web=True)
+    assert again == forced and len(tavily.requests) == 1  # cached
+
+
+def test_anomaly_search_cap_holds_under_threads(tmp_path, monkeypatch):
+    monkeypatch.setattr(research, "_anomaly_searches", 0)
+    monkeypatch.setattr(research, "ANOMALY_SEARCH_CAP", 2)
+
+    class Slow(FakeTavily):
+        def handler(self, request):
+            time.sleep(0.02)
+            return super().handler(request)
+
+    tavily = Slow()
+    capped = []
+
+    def run(n):
+        try:
+            research_anomaly(f"unusual finding variant {n}", SETTINGS, unmatched_llm(), catalog=make_catalog(),
+                             forbidden_terms=TERMS, root=tmp_path, transport=tavily.transport)
+        except SearchCapReached:
+            capped.append(n)
+
+    threads = [threading.Thread(target=run, args=(n,)) for n in range(8)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert len(tavily.requests) == 2 and len(capped) == 6 and research._anomaly_searches == 2
+
+
+def test_cli_anomaly_web_flag(tmp_path, monkeypatch):
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    write_records(tmp_path)
+    seen = {}
+
+    def fake(description, settings, llm, **kw):
+        seen.update(kw, description=description)
+        return research.AnomalyResearch(known=False, matching_scheme_ids=[], summary="s", sources=[])
+
+    monkeypatch.setattr(research, "research_anomaly", fake)
+    monkeypatch.setattr(research, "live_llm", lambda settings: FakeLLM())
+    monkeypatch.setattr(research, "load_settings", lambda *a: SETTINGS)
+    assert research.main(["anomaly", "final", "severance paid to another account", "--web"]) == 0
+    assert seen["force_web"] is True
+    assert research.main(["anomaly", "final", "severance paid to another account"]) == 0
+    assert seen["force_web"] is False
+
+
+class FakeGenai:
+    """Stands in for google.genai.Client: records model, contents and config; can answer 429 first."""
+
+    def __init__(self, key, fail_first=False):
+        self.key, self.calls, self.fail_first = key, [], fail_first
+        self.models = self
+
+    def generate_content(self, *, model, contents, config):
+        self.calls.append((model, contents, config))
+        if self.fail_first and len(self.calls) == 1:
+            error = RuntimeError("429 RESOURCE_EXHAUSTED")
+            error.code = 429
+            raise error
+        return type("R", (), {"parsed": LookupSummary(summary="Three neutral sentences."), "text": ""})()
+
+
+def test_research_llm_uses_its_own_instruction_not_the_document_reader_prompt():
+    from auditclue.gemini import SYSTEM_PROMPT
+
+    clients = {}
+
+    def factory(key):
+        clients[key] = FakeGenai(key, fail_first=(key == "k1"))
+        return clients[key]
+
+    llm = ResearchLLM(Settings(token="", gemini_keys=["k1", "k2"]), client_factory=factory)
+    out = llm.extract(["summarise this"], LookupSummary)
+    assert out.summary == "Three neutral sentences."
+    config = clients["k2"].calls[0][2]
+    instruction = config.system_instruction
+    assert instruction != SYSTEM_PROMPT and "verbatim" not in instruction.lower()
+    assert "never name" in instruction.lower() or "do not name" in instruction.lower()
+    assert clients["k2"].calls[0][0] == research.LIVE_MODEL
+    assert "k1" not in repr(llm) and "k2" not in repr(llm)
+    assert isinstance(research.live_llm(Settings(token="", gemini_keys=["k"])), ResearchLLM)
+    with pytest.raises(ValueError):
+        ResearchLLM(Settings(token="", gemini_keys=[]))
+
+
+def test_summarise_lookup_prompt_and_result():
+    calls = []
+
+    class LLM:
+        def extract(self, parts, schema):
+            calls.append((parts, schema))
+            return LookupSummary(summary="  One. Two. Three.  ")
+
+    results = [{"title": "T", "url": "https://a.example/1", "content": "body text"}]
+    assert summarise_lookup("payments to a vendor with no registered address", results, LLM()) == "One. Two. Three."
+    parts, schema = calls[0]
+    assert schema is LookupSummary and "payments to a vendor with no registered address" in parts[0]
+    assert "three" in parts[0].lower() and "https://a.example/1" in parts[1]
+
+
+@pytest.mark.parametrize("scheme,cluster", [
+    ("phantom_supplier", "shell_vendor"), ("expense_claims", "expense_overclaim"),
+    ("ghost_payroll", "ghost_employee"), ("duplicate_payments", "duplicate_or_overpayment"),
+    ("split_purchases", "split_purchases"), ("unregistered_payee", "shell_vendor"),
+    ("crosscheck:claim_above_receipt", "expense_overclaim"), ("shell_vendor", "shell_vendor"),
+    ("ghost-employee-scheme", "ghost_employee"), ("payee_account_vs_master", "vendor_bank_redirection"),
+])
+def test_scheme_brief_maps_hypothesis_schemes_to_clusters(scheme, cluster):
+    brief = scheme_brief(scheme)
+    assert brief is not None and brief["cluster_id"] == cluster, brief and brief["cluster_id"]
+    assert brief["title"] == CLUSTERS[cluster].title
+    assert brief["description"] == research.CLUSTER_SUMMARY[cluster]
+    assert brief["ledger_signals"] and all(set(s) == {"text", "sourced"} for s in brief["ledger_signals"])
+    assert brief["documents"] and set(brief["documents"]) <= set(research.DOCUMENT_KINDS)
+    assert 1 <= len(brief["sources"]) <= 5
+    for source in brief["sources"]:
+        assert set(source) == {"title", "url"} and source["url"].startswith("http")
+        assert not any(research._domain(source["url"]).endswith(d) for d in EXCLUDED_DOMAINS)
+    for text in [brief["description"]] + [s["text"] for s in brief["ledger_signals"]] + brief["innocent_lookalikes"]:
+        check_query(text, PLACES_TERMS)
+    assert cluster not in [r["cluster_id"] for r in brief["related"]]
+
+
+def test_scheme_brief_unknown_is_none():
+    assert scheme_brief("no_such_scheme") is None
+    assert scheme_brief("oos_retail") is None  # out of scope: no brief
+    assert scheme_brief("") is None
+
+
+def test_practice_findings_name_six_confirmed_culprits(tmp_path):
+    for text in (research.PRACTICE_FINDINGS, "\n".join(research.SCHEMES_PRACTICE)):
+        assert "Six confirmed culprits" in text
+        for phrase in ("expense claim above", "household", "ghost employee", "former payroll account",
+                       "home address", "manager's name"):
+            assert phrase in text, phrase
+        check_query(text.replace("research/cache", "the cache"), PLACES_TERMS)
+    assert "confirmed culprit" in research.PRACTICE_STATUS["shell_vendor"]
+    assert "confirmed culprit" in research.PRACTICE_STATUS["check_tampering"]
+    committed = (research.RESEARCH_DIR / "SCHEMES.md").read_text()
+    assert "Six confirmed culprits" in committed and "Three confirmed culprits" not in committed
+    assert "Six confirmed culprits" in (research.RESEARCH_DIR / "scheme_gaps.md").read_text()
+
+
+def test_committed_docs_cite_no_excluded_domain():
+    for name in ("SCHEMES.md", "scheme_gaps.md"):
+        text = (research.RESEARCH_DIR / name).read_text()
+        for domain in EXCLUDED_DOMAINS:
+            assert f"/{domain}" not in text and f".{domain}" not in text and f" {domain}" not in text, (name, domain)

@@ -1,8 +1,9 @@
 """HTTP API over one run directory (frontend contract §5 plus 0.3's `GET /records/{path}`).
 
 The server only reads what a run wrote and records the auditor's decisions in an approvals file.
-It never calls Audit Clue, Gemini or Tavily, never computes findings, and never sends or withdraws
-an accusation:
+It never calls Audit Clue, never computes findings, and never sends or withdraws an accusation.
+The only outside calls are the auditor's research lookups (one Tavily search behind the case-name
+firewall, and a Gemini summary of its results) and the Vonage second factor:
 
 | Route | What it does |
 |---|---|
@@ -17,6 +18,8 @@ an accusation:
 | `DELETE /accusations/{id}` | Final only: records a withdrawal **request** (202). Nothing is sent. |
 | `POST /candidates/{hypothesis_id}/promote` | Records an auditor's promotion of a strong candidate (task 19a). Nothing is sent or authorised. |
 | `POST /candidates/{hypothesis_id}/promotion/revoke` | Revokes a standing promotion (and a pending authorisation of its finding). |
+| `GET /research/schemes/{scheme}` | The researched brief for a hypothesis' scheme (research/catalog.json). Background only. |
+| `POST /research/lookup` | "What else could this be?": a generic description, checked against the case's names (fail closed), then one Tavily search. Changes no case. |
 
 The pipeline's sender reads the approvals file (record format and the `fingerprint` definition are
 in API_CONTRACT.md) and reflects what it sent in the next snapshot. The file fails closed: one
@@ -41,6 +44,7 @@ import hashlib
 import hmac
 import json
 import logging
+import math
 import os
 import re
 import secrets
@@ -770,6 +774,23 @@ class PromoteBody(_Body):
     employee_no: str  # typed by the auditor; must equal the candidate's `employee_no`
 
 
+LOOKUP_MAX_CHARS = 300
+
+
+class LookupBody(_Body):
+    """Task 29: a generic description of something unusual; never names, IDs or amounts."""
+
+    description: str = Field(min_length=1, max_length=LOOKUP_MAX_CHARS)
+
+    @field_validator("description")
+    @classmethod
+    def _one_line(cls, v: str) -> str:
+        v = " ".join(v.split())
+        if not v:
+            raise ValueError("describe the finding in a few generic words")
+        return v
+
+
 class RevokePromotionBody(_Body):
     person_id: str = Field(min_length=1)
     revoked_by: str = Field(min_length=1, max_length=PROMOTED_BY_MAX)
@@ -777,6 +798,32 @@ class RevokePromotionBody(_Body):
 
 
 # --- app --------------------------------------------------------------------------------------
+
+
+RESEARCH_INTERVAL_S = 10  # at most one live Tavily search per 10 s
+RESEARCH_MAX_SEARCHES = 20  # live Tavily searches per run directory, counted from its lookup log
+RESEARCH_SNIPPET_CHARS = 400
+SCHEME_PARAM = re.compile(r"^[A-Za-z0-9_:\-]{1,80}$")
+RESEARCH_NOTICE = ("Background from a public web search; it changes no case and no one's status. Only the generic "
+                   "description above was sent, after it passed the check against the case's names.")
+
+
+def default_research_dir(run_dir: Path) -> Path:
+    """Where the lookup log and the lookup cache go: `run_dir`, or `out/research-<name>` for a run
+    directory inside the repo's `tests/` (like the approvals file)."""
+    resolved = run_dir.resolve()
+    if resolved.is_relative_to(TESTS_DIR.resolve()):
+        return DEFAULT_OUT_DIR / f"research-{resolved.name}"
+    return run_dir
+
+
+def snapshot_terms(snap: Snapshot) -> Any:
+    """The names the board shows (people, subjects, the company), as extra case terms for the firewall."""
+    from auditclue.research import CaseTerms
+
+    persons = [n.label for n in snap.nodes if n.kind == "person"]
+    parties = [n.label for n in snap.nodes if n.kind != "person"]
+    return CaseTerms.from_labels(persons, [snap.labels.company, *parties])
 
 
 def default_approvals_path(run_dir: Path) -> Path:
@@ -805,6 +852,12 @@ def create_app(
     otp_cooldown_s: int = OTP_COOLDOWN_S,
     otp_code_length: int = OTP_CODE_LENGTH,
     no_auth: bool = False,
+    facts_dir: Path | str | None = None,
+    research_dir: Path | str | None = None,
+    research_transport: httpx.BaseTransport | None = None,
+    research_llm: Any = None,
+    research_interval_s: float = RESEARCH_INTERVAL_S,
+    research_max_searches: int = RESEARCH_MAX_SEARCHES,
 ) -> FastAPI:
     """The API over `run_dir` (snapshot.json, run.jsonl). `records_dir` / `documents_dir` default to
     `run_dir/records` / `run_dir/documents`; the approvals file to `default_approvals_path`, and it
@@ -812,7 +865,9 @@ def create_app(
     `settings.twofa_mode` (default offline); vonage without credentials fails here, at startup.
     Every route but `GET /health` needs the bearer `settings.ui_token` unless `no_auth`; a missing or
     short token, or one equal to the organisers' `settings.token`, fails here too. CORS origins are
-    `cors_origins`, else `settings.cors_origins`, else DEFAULT_CORS_ORIGINS."""
+    `cors_origins`, else `settings.cors_origins`, else DEFAULT_CORS_ORIGINS. Research lookups need
+    `settings.tavily_key` and `facts_dir` (the dataset's document facts); without them the lookup
+    route answers 503 and the server still starts."""
     run_dir = Path(run_dir)
     records_dir = Path(records_dir) if records_dir is not None else run_dir / "records"
     documents_dir = Path(documents_dir) if documents_dir is not None else run_dir / "documents"
@@ -855,6 +910,8 @@ def create_app(
 
     app = FastAPI(title="Audit Clue API", docs_url=None, redoc_url=None, openapi_url=None, redirect_slashes=False)
     app.state.approvals_path = approvals
+    app.state.facts_dir = Path(facts_dir) if facts_dir is not None else None
+    app.state.research_dir = Path(research_dir) if research_dir is not None else default_research_dir(run_dir)
     app.add_middleware(CORSMiddleware, allow_origins=list(cors_origins), allow_credentials=False,
                        allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
                        allow_headers=["authorization", "content-type"],
@@ -1254,6 +1311,119 @@ def create_app(
             return JSONResponse({"hypothesis_id": hypothesis_id, "person_id": body.person_id,
                                  "status": "promotion_revoked", "authorizations_revoked": revoked})
 
+    # -- research (task 29): background for the auditor, never a change to a case --
+
+    @app.get("/research/schemes/{scheme}")
+    def get_scheme_brief(scheme: str) -> JSONResponse:
+        from auditclue.research import scheme_brief
+
+        brief = scheme_brief(scheme) if SCHEME_PARAM.match(scheme) else None
+        if brief is None:
+            raise ApiError(404, "not_found", "No research brief for this scheme.")
+        return JSONResponse(brief)
+
+    research_lock = threading.Lock()
+    research_state: dict[str, Any] = {"last_live": None, "llm": research_llm}
+
+    def research_unavailable(why: str) -> ApiError:
+        return ApiError(503, "research_unavailable", f"Research lookups are unavailable: {why}")
+
+    def lookup_log_path() -> Path:
+        return app.state.research_dir / "research_lookups.jsonl"
+
+    def research_log(**entry: Any) -> None:
+        """One line per lookup: time, the query (only a query that passed the check), result, rule, count."""
+        path = lookup_log_path()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        line = json.dumps({"at": _iso(clock()), **entry}, ensure_ascii=False, separators=(",", ":")) + "\n"
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(line)
+
+    def live_searches() -> int:
+        try:
+            lines = lookup_log_path().read_text(encoding="utf-8").splitlines()
+        except FileNotFoundError:
+            return 0
+        count = 0
+        for line in lines:
+            try:
+                count += bool(json.loads(line).get("live"))
+            except (ValueError, AttributeError):
+                count += 1  # a damaged line counts as a search: the cap fails closed
+        return count
+
+    def summary_of(description: str, results: list[dict]) -> str | None:
+        from auditclue.research import ResearchLLM, summarise_lookup
+
+        if not settings.gemini_keys or not results:
+            return None
+        try:
+            if research_state["llm"] is None:
+                research_state["llm"] = ResearchLLM(settings)
+            return summarise_lookup(description, results, research_state["llm"]) or None
+        except Exception as exc:  # noqa: BLE001 - the results stand without a summary
+            log.warning("research summary unavailable (%s)", type(exc).__name__)
+            return None
+
+    @app.post("/research/lookup")
+    def post_research_lookup(body: LookupBody) -> JSONResponse:
+        from auditclue.research import TavilySearch, UnsafeQuery, check_query, load_case_terms_from
+
+        description = body.description
+        if not settings.tavily_key:
+            raise research_unavailable("no Tavily key is configured (TAVILY_API_KEY).")
+        if app.state.facts_dir is None:
+            raise research_unavailable("the server was started without the case's document facts, so the check "
+                                       "against the case's names would be incomplete; start it with --dataset "
+                                       "(or --facts-dir).")
+        snap = snapshot_file.get()
+        if snap is None:
+            raise research_unavailable("no valid snapshot yet, so the names on the board cannot be checked.")
+        try:  # fail closed: no term list, no search
+            terms = load_case_terms_from(records_dir, app.state.facts_dir, label="the served run") \
+                .merged(snapshot_terms(snap))
+            tavily = TavilySearch(settings.tavily_key, app.state.research_dir / "research_cache", terms=terms,
+                                  max_searches=1, transport=research_transport)
+        except (RuntimeError, ValueError) as exc:
+            log.warning("research lookups unavailable: %s", exc)
+            raise research_unavailable(f"{exc}.") from None
+        query = f"{description} fraud scheme red flags"
+        try:
+            check_query(description, terms)
+            check_query(query, terms)
+        except UnsafeQuery as exc:
+            research_log(query=None, result="blocked", rule=exc.rule, results=0, live=False, cached=False)
+            log.info("research lookup blocked by rule %s (query not logged)", exc.rule)
+            raise ApiError(400, "unsafe_query", f"{exc}. Nothing was searched.", details={"rule": exc.rule}) from None
+        with research_lock:
+            cached = tavily.is_cached(query)
+            if not cached:
+                now = clock()
+                last = research_state["last_live"]
+                if last is not None and now - last < research_interval_s:
+                    wait = max(1, math.ceil(research_interval_s - (now - last)))
+                    raise ApiError(429, "research_rate_limited", f"One web search per {int(research_interval_s)} s; "
+                                   f"wait {wait} s.", {"Retry-After": str(wait)})
+                if live_searches() >= research_max_searches:
+                    raise ApiError(429, "research_cap_reached",
+                                   f"The {research_max_searches} web searches for this run are used up.")
+                research_state["last_live"] = now
+            try:
+                raw = tavily.search(query)
+            except (RuntimeError, httpx.HTTPError) as exc:
+                message = str(exc) if isinstance(exc, RuntimeError) else f"Tavily is unreachable ({type(exc).__name__})"
+                research_log(query=query, result="error", rule=None, results=0, live=not cached, cached=cached)
+                log.error("research lookup failed: %s", message)
+                raise ApiError(502, "research_provider_error", f"{message}.") from None
+        results = [{"title": " ".join(str(r.get("title") or r["url"]).split())[:200], "url": r["url"],
+                    "snippet": " ".join(str(r.get("content") or "").split())[:RESEARCH_SNIPPET_CHARS]}
+                   for r in raw if isinstance(r.get("url"), str) and re.match(r"^https?://", r["url"])]
+        research_log(query=query, result="passed", rule=None, results=len(results), live=not cached, cached=cached)
+        log.info("research lookup: %d result(s)%s", len(results), " (cached)" if cached else "")
+        return JSONResponse({"query": query, "check": {"result": "passed", "rule": None}, "cached": cached,
+                             "results": results, "summary": summary_of(description, results),
+                             "notice": RESEARCH_NOTICE})
+
     return app
 
 
@@ -1273,6 +1443,9 @@ def main(argv: list[str] | None = None) -> None:
                         f"default: AUDITCLUE_CORS_ORIGINS, else {', '.join(DEFAULT_CORS_ORIGINS)})")
     parser.add_argument("--allow-host", action="append", default=[],
                         help=f"extra allowed Host name (repeatable; always: {', '.join(DEFAULT_ALLOWED_HOSTS)})")
+    parser.add_argument("--facts-dir", type=Path,
+                        help="the case's document facts, for the research firewall (default with --dataset: "
+                             "data/<dataset>/state/facts; without either, research lookups answer 503)")
     parser.add_argument("--no-auth", action="store_true",
                         help="serve without the bearer token (local work only; default: AUDITCLUE_UI_TOKEN required)")
     parser.add_argument("--host", default="127.0.0.1")
@@ -1281,17 +1454,19 @@ def main(argv: list[str] | None = None) -> None:
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)  # it logs Vonage request URLs at INFO
-    records, documents = args.records_dir, args.documents_dir
+    records, documents, facts = args.records_dir, args.documents_dir, args.facts_dir
     if args.dataset:
         base = case_dir(args.dataset)
         records = records or base / "records"
+        facts = facts or base / "state" / "facts"
         documents = documents or base / "documents"
     run_dir = args.run_dir if args.run_dir.is_absolute() else Path.cwd() / args.run_dir
     try:
         app = create_app(run_dir, records, documents, load_settings(REPO_ROOT / ".env"), twofa_mode=args.twofa,
                          approvals_path=args.approvals_file,
                          cors_origins=tuple(args.cors_origin) if args.cors_origin else None,
-                         allowed_hosts=(*DEFAULT_ALLOWED_HOSTS, *args.allow_host), no_auth=args.no_auth)
+                         allowed_hosts=(*DEFAULT_ALLOWED_HOSTS, *args.allow_host), no_auth=args.no_auth,
+                         facts_dir=facts)
     except ValueError as exc:  # the messages name settings, never their values
         parser.error(str(exc))
     log.info("approvals file: %s", app.state.approvals_path.name)

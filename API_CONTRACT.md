@@ -170,7 +170,7 @@ Environment (or `.env`):
 - `AUDITCLUE_UI_TOKEN`: the bearer token the UI sends. Required unless `--no-auth`; at least 16 characters (`python -c "import secrets; print(secrets.token_urlsafe(24))"`). It is **not** the organisers' `AUDIT_CLUE_TOKEN`: the server refuses to start if the two are equal, also with `--no-auth`. It is never logged and never returned.
 - `AUDITCLUE_CORS_ORIGINS`: comma-separated allowed origins, replacing the defaults `http://localhost:3000`, `http://localhost:3111`, `https://auditclue-two.vercel.app`. `--cors-origin` overrides it.
 
-The server reads the run's files and records the auditor's decisions. It never calls Audit Clue, Gemini or Tavily, and it never sends or withdraws an accusation.
+The server reads the run's files and records the auditor's decisions. It never calls Audit Clue, and it never sends or withdraws an accusation. Its only outside calls are the auditor's research lookups (`POST /research/lookup`: one Tavily search behind the case-name firewall, plus a Gemini summary when a Gemini key is set) and the Vonage second factor.
 
 ### Requests and errors
 
@@ -295,7 +295,7 @@ A `strong_candidate` case (route B, capped by the gate, or route A one element s
 
 **Reason rules** (`reason_invalid` / CLI refusal; the text is refused, never cleaned): 30-400 characters; only ASCII letters, digits, spaces and `. , ; : ( ) - ' /  %` (so no quotation marks of any kind, no line or paragraph separators, no zero-width or control characters, no other non-ASCII); no document, entry, account or person ID token and no run of 5+ digits; no name (full name, first name or surname) of a staff member other than the accused; no hedge (`probably`, `I suspect`, `maybe`, `possibly`, `perhaps`, `I think`, `believe`, `seems`, `might`, `in my view`, …) and none of the words the reasoning forbids, also checked after NFKC and after removing punctuation between letters.
 
-### Routes (the API now has 10, plus `GET /health`)
+### Routes (promotion; the API's full route list is in `auditclue/api.py`)
 
 - **`POST /candidates/{hypothesis_id}/promote`** (same Host / Origin / JSON guards as the other POSTs):
   - **Body** (all required, no other keys): `{"person_id", "promoted_by", "reason", "acknowledged_checks": [exactly the candidate's checks, any order, no repeats], "case_fingerprint": the candidate's, "employee_no": typed by the auditor}`.
@@ -311,6 +311,109 @@ A `strong_candidate` case (route B, capped by the gate, or route A one element s
 - `uv run python -m auditclue.run cases revoke-promotion <dataset> --hypothesis H --person P --by NAME --reason TEXT`.
 - `accuse --send --approvals <run dir>/approvals.jsonl` builds and sends a promoted finding only under rule 5 above; a preview file (`--approved`) never approves a promoted case.
 - `cases revoke-promotion` works without a valid snapshot: it voids every pending authorisation of `F-<person>` from the approvals rows and appends the revocation.
+
+## Research routes (task 29): "What else could this be?"
+
+Background for the auditor only. Neither route changes a case, a finding, a review or anyone's status, and neither writes to the approvals file. Both need the bearer token and keep every guard (Host, Origin, JSON content type on the POST).
+
+### `GET /research/schemes/{scheme}`
+
+`{scheme}` is a hypothesis' `scheme` from the snapshot (`phantom_supplier`, `ghost_payroll`, `expense_claims`, `duplicate_payments`, `split_purchases`, a lead pattern such as `unregistered_payee` or `self_approval`), a cluster id or a catalog scheme id. It is mapped through the hand review in `auditclue/research.py` (`cases.SCHEME_OF_PATTERN` backwards to the detectors, then the `REVIEW` entries that list those detectors, then their `CLUSTERS`) to research/catalog.json. No network call.
+
+```
+GET /research/schemes/ghost_payroll
+Authorization: Bearer <token>
+```
+
+`200` (lists shortened):
+
+```json
+{
+  "scheme": "ghost_payroll",
+  "cluster_id": "ghost_employee",
+  "title": "Pay to someone who isn't there",
+  "description": "Pay goes to someone who does not work there: a made-up person or a leaver still on the payroll.",
+  "ledger_signals": [
+    {"text": "Duplicate bank routing/account numbers across \"different\" employees", "sourced": true},
+    {"text": "Records with unusually low or no tax withholding and missing benefits elections", "sourced": true}
+  ],
+  "documents": ["personnel_file", "timesheet", "payslip", "payroll_register"],
+  "free_records": ["staff directory"],
+  "innocent_lookalikes": [
+    "Legitimate duplicates happen (married couples, roommates), but they should be rare and explainable",
+    "Paying former employees after their termination date due to an administrative error"
+  ],
+  "sources": [
+    {"title": "Ghosts on the Ledger: How Payroll Analytics Can Help Exorcise Phantom Employees and Employers",
+     "url": "https://tax.thomsonreuters.com/news/ghosts-on-the-ledger-how-payroll-analytics-can-help-exorcise-phantom-employees-and-employers"},
+    {"title": "Ghost Payroll Fraud: Warning Signs & How to Stop It (2026) | Steph's Books",
+     "url": "https://stephsbooks.com/blog/ghost-payroll-fraud"}
+  ],
+  "detectors": ["payee_account_held_by_other", "leaver_paid_or_reactivated", "payroll_outliers"],
+  "coverage": "partial",
+  "detectable": true,
+  "practice": "confirmed culprit; pay after leaving was looked for and explained by approved HR actions",
+  "related": [],
+  "basis": "Ledger signals, innocent look-alikes and sources come from cached web research (Tavily), extracted by a model and reviewed by the team; the description and the documents are hand-written. Background only: it never changes a case."
+}
+```
+
+- `ledger_signals` (at most 6): `sourced: true` when the signal's words occur in the cited web text, `false` when the model paraphrased it (show it as "inferred"). `innocent_lookalikes` at most 4, `sources` at most 5, never from the excluded low-quality domains (social networks, homework sites, content farms: `research.EXCLUDED_DOMAINS`).
+- `documents` are document kinds the tool can request; `free_records` are records files. `related` lists other clusters that share a detector (`{"cluster_id", "title"}`); fetch them with the same route.
+- `404 not_found` `{"error": {"code": "not_found", "message": "No research brief for this scheme."}}` for a scheme with no brief (unknown, or out of scope). The message never repeats the path.
+
+### `POST /research/lookup`
+
+```
+POST /research/lookup
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{"description": "payments to a vendor with no registered address approved by the person who prepared them"}
+```
+
+The body is exactly `{"description": str}` (1 to 300 characters, whitespace collapsed; other keys give `422`).
+
+**The firewall, fail closed.** On every lookup the server loads the case's terms afresh: the records of the served run (`RUN_DIR/records`: staff names and employee numbers, supplier and customer names, the company's `Source` name, every City and Site), the document facts of the dataset (`--dataset`, or `--facts-dir`: household contacts, owners, banks, addresses read from fetched documents) and the names the board shows (the snapshot's person and subject nodes and `labels.company`). If any of this cannot be loaded, nothing is searched: `503 research_unavailable` says why, for example `Research lookups are unavailable: cannot load case names for the served run: no City or Site column.` Then `auditclue.research.check_query` checks the description and the full query; the search itself goes through `TavilySearch.search`, which checks again (the one place that sends). A query is never scrubbed, only refused.
+
+`200`:
+
+```json
+{
+  "query": "payments to a vendor with no registered address approved by the person who prepared them fraud scheme red flags",
+  "check": {"result": "passed", "rule": null},
+  "cached": false,
+  "results": [
+    {"title": "Billing schemes explained", "url": "https://good.example.org/a", "snippet": "first 400 characters of the page text ..."}
+  ],
+  "summary": "Three neutral sentences from Gemini, or null.",
+  "notice": "Background from a public web search; it changes no case and no one's status. Only the generic description above was sent, after it passed the check against the case's names."
+}
+```
+
+- `results`: at most 5 (Tavily's `max_results`), excluded domains dropped, only `http(s)` URLs, `snippet` at most 400 characters. `summary` is `null` without a Gemini key, without results, or if Gemini fails; the results stand either way.
+- `cached: true`: the same query (case and spacing ignored) was searched before for this run directory; the answer comes from `RUN_DIR/research_cache/` and costs no search.
+
+**Blocked:** `400` with the rule that fired and nothing searched. The blocked word is never repeated, in the response or the log:
+
+```json
+{"error": {"code": "unsafe_query",
+           "message": "query contains a name from the case; describe the finding generically. Nothing was searched.",
+           "details": {"rule": "case_name"}}}
+```
+
+| `details.rule` | Fires on |
+|---|---|
+| `case_name` | any distinctive word of a staff, supplier, customer or company name, a city, site or street, a party from the documents, or a name on the board (also fused or inflected, e.g. "Brookfanes") |
+| `number` | a number that could identify something: anything but a count of up to 3 digits, a year 1900-2099, a percentage or an ordinal; digits joined to letters; more than two numbers |
+| `case_identifier` | an employee number of the case |
+| `non_latin` | letters outside the Latin script |
+
+**Other errors:** `503 research_unavailable` (no Tavily key, the server was started without `--dataset`/`--facts-dir`, no valid snapshot, or the case's terms cannot be loaded; the message says which); `429 research_rate_limited` with `Retry-After` (one live search per 10 s); `429 research_cap_reached` (20 live searches per run directory, counted from the lookup log, so a restart does not reset it); `502 research_provider_error` (Tavily failed, e.g. `Tavily search failed with HTTP 401.`); `422 invalid_request`. A cached query is neither rate limited nor counted.
+
+**Log:** `RUN_DIR/research_lookups.jsonl` (`out/research-<name>/` for a run directory inside `tests/`), one line per lookup: `{"at", "query", "result": "passed" | "blocked" | "error", "rule", "results", "live", "cached"}`. `query` is written only for a query that passed the check; for a blocked one it is `null`.
+
+**Start:** the server still starts without `TAVILY_API_KEY`; the route then answers 503. For lookups on a real run: `uv run python -m auditclue.api --run-dir out/final --dataset final` (the dataset gives the facts directory).
 
 ## Adapter (`auditclue/adapter.py`): the run directory from the pipeline
 
@@ -383,6 +486,10 @@ A `strong_candidate` case (route B, capped by the gate, or route A one element s
 12. **Port:** run `next dev` on 3000 or 3111, or start the server with `--cors-origin http://localhost:<port>`. Use `http://localhost:8000` or `http://127.0.0.1:8000` as the API base; another host name needs `--allow-host`.
 13. **Content type:** send `Content-Type: application/json` on every POST and DELETE, including the bodyless OTP request. The current `post()` helper already does this for POST.
 14. **Token:** send `Authorization: Bearer <token>` on every call except `GET /health`; fetch documents and records with the header (a link or `<iframe src>` cannot carry it, and the query string is never accepted). On `401 unauthorized` go back to the start screen. `GET /health` answers without a token: use it for "connected" / "cannot reach the backend".
+
+15. **Research drawer and lookup box (task 29):**
+    - **"Scheme brief & sources" drawer** on each hypothesis, next to its scheme name: `GET /research/schemes/{hypothesis.scheme}` (URL-encode it). Show `title`, `description`, `ledger_signals` (mark `sourced: false` as "inferred"), `documents` ("documents that settle it"), `innocent_lookalikes`, `sources` as links (`title`, opening `url` in a new tab with `rel="noopener noreferrer"`), `practice`, and `related` as further drawers. On 404 hide the drawer. Label it as background from web research that never changes the case.
+    - **"What else could this be?" box:** a one-line text field and a button; `POST /research/lookup {"description"}`. Show a badge from the outcome: **passed** (`check.result == "passed"`) with the `summary` (if not null) and the `results` as source links with their `snippet`; **blocked** (`400 unsafe_query`) in red with `error.message` and `details.rule`, keeping the text field so the auditor can rephrase; `503`/`429`/`502` as a neutral note with `error.message` (respect `Retry-After`). Show `notice` under the results. Tell the auditor in the placeholder to describe the pattern without names, numbers or places, e.g. "payments to a vendor with no registered address approved by the person who prepared them". Never prefill it from the case.
 
 ### Answers to the frontend's questions (BACKEND_TASKS task 6, from the code)
 
