@@ -21,7 +21,10 @@ entries, what the metric would have been without the lead's entries:
   else the lead's candidate persons);
 - profit-driven ratios (interest cover, margin: proportional to profit; leverage, debt/EBITDA:
   inverse): reported * (P - d) / P or reported * P / (P - d), with P the ledger profit of the period
-  (revenue - expenses, these entries included) and d the lead's profit effect in it;
+  before non-cash charges (revenue - expenses + expenses booked against accounts that only accumulate,
+  such as accumulated depreciation, never debited and never credited by an entry naming a party or a
+  person; these entries included) and d the lead's profit effect in it; when P
+  is not at least BASE_MIN_MULTIPLE times d the ratio is not recomputed (the reason goes in the summary);
 - absolute profit metrics (EBITDA, profit): reported - d.
 A link is attached when the entries move the metric toward the threshold and, without them, the
 threshold would be missed or at least MATERIAL of the headroom would be gone. Attached links add a
@@ -42,6 +45,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 MATERIAL = 0.5
+BASE_MIN_MULTIPLE = 2.0  # a ratio is recomputed only when the period's profit is at least twice the effect
 PERSON_REF = re.compile(r"\(([A-Za-z]{1,3}-?\d{2,})\)")
 NUMBER = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
 REQUIRED_HEAD = re.compile(r"required|threshold|limit|covenant level|minimum|maximum|test", re.I)
@@ -464,11 +468,32 @@ def link_leads(leads, motives: list[Motive], db) -> tuple[list[MotiveLink], list
         notes.append("motives: no target with a reported value and a period; no lead can be linked")
     profit_cache: dict[tuple, float] = {}
 
+    # liabilities that only ever accumulate (never debited after the opening entry): contra accounts
+    # such as accumulated depreciation; expenses booked against them are non-cash and added back.
+    debited_ever, credited_ever = set(), set()
+    for r in rows:
+        if r["entry_number"] != types.opening_entry:
+            debited_ever |= r["debited"]
+            credited_ever |= r["credited"]
+    accumulating = (types.of("liability") & credited_ever) - debited_ever
+    named = set()
+    for table, col in (("suppliers", "supplier_id"), ("customers", "customer_id")):
+        named |= set(books.party_matches(db, table, col))
+    for r in rows:  # an account credited by bills that name a party or a person is a payable, not a contra
+        if r["entry_number"] in named or r["memo_person"]:
+            accumulating -= r["credited"]
+
     def period_profit(m: Motive) -> float:
+        """Operating profit before non-cash charges (an EBITDA-like base) of the motive's period."""
         key = (m.period_start, m.period_end)
         if key not in profit_cache:
-            profit_cache[key] = sum(r["profit"] for r in rows if m.period_start <= r["date"] <= m.period_end
-                                    and r["entry_number"] != types.opening_entry)
+            total = 0.0
+            for r in rows:
+                if m.period_start <= r["date"] <= m.period_end and r["entry_number"] != types.opening_entry:
+                    total += r["profit"]
+                    if r["credited"] and r["credited"] <= accumulating:
+                        total += r["expense_net"]
+            profit_cache[key] = total
         return profit_cache[key]
 
     links: list[MotiveLink] = []
@@ -500,8 +525,10 @@ def link_leads(leads, motives: list[Motive], db) -> tuple[list[MotiveLink], list
                 base = period_profit(m)
                 if m.form == "absolute":
                     without = m.reported - effect
-                elif base <= 0 or base - effect <= 0:
-                    without = float("-inf") if m.form == "proportional" else float("inf")
+                elif base <= 0 or base < BASE_MIN_MULTIPLE * abs(effect):
+                    reasons.append(f"{m.metric} ({m.period}): the ledger profit of the period ({base:,.2f}) is too "
+                                   f"small against the entries' effect ({effect:,.2f}) to recompute the ratio")
+                    continue
                 else:
                     without = m.reported * ((base - effect) / base if m.form == "proportional"
                                             else base / (base - effect))

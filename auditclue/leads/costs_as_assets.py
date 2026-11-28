@@ -16,8 +16,9 @@ SINGLE_CAP unless it lies at a period end inside the supplier's expense amounts.
 always bills assets (a machine builder) or splits its bills between stock and costs never trips it.
 
 Signal 2 - reclassification from expense to asset (tag `reclass`): an entry that only debits asset
-accounts and credits expense accounts. extremity 1 in the last days of a quarter or year, 0.5
-otherwise; an entry later taken back (same accounts, same amount the other way) is dropped as a
+accounts and credits expense accounts, on account pairs never booked the other way (stock count gains
+on an account that also takes count losses are adjustments). extremity 1 in the last days of a quarter
+or year, 0.5 otherwise; an entry later taken back (same accounts, same amount the other way) is dropped as a
 corrected error. One lead per entry.
 """
 
@@ -138,7 +139,12 @@ def find(db, people: PeopleGraph) -> tuple[list[Lead], list[str]]:
                                strength=round(score, 4), innocent_checks=INNOCENT, summary=summary,
                                tags=["supplier_history"]))
     taken_back = {(frozenset(r["debited"]), frozenset(r["credited"]), r["amount"]) for r in rows}
+    # pairs also booked the other way (asset credited, expense debited) are two-way adjustment flows,
+    # such as stock count gains and losses, not reclassifications
+    two_way = {(a, e) for r in rows for a in r["credited"] & assets for e in r["debited"] & expenses}
     for r in reclasses:
+        if any((a, e) in two_way for a in r["debited"] for e in r["credited"]):
+            continue
         if (frozenset(r["credited"]), frozenset(r["debited"]), r["amount"]) in taken_back:
             later = [o for o in rows if o["debited"] == r["credited"] and o["credited"] == r["debited"]
                      and o["amount"] == r["amount"] and o["date"] >= r["date"]]

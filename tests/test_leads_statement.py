@@ -441,3 +441,23 @@ def test_routine_accruals_and_releases_are_not_topside(tmp_path_factory):
     book, _ = topside_book(planted=False)
     leads, _ = run_finder(tmp_path_factory, manual_topside, sc.setup_sql() + book.sql())
     assert [lead for lead in leads if lead.strength > 0.3] == []
+
+
+def test_stock_count_gains_are_not_reclassifications(tmp_path_factory):
+    book, routine, _, _ = writeoff_book(planted=False)
+    leads, _ = run_finder(tmp_path_factory, costs_as_assets, sc.setup_sql() + book.sql())
+    assert [lead for lead in leads if set(lead.entry_ids) & set(routine)] == []
+
+
+def test_ratio_not_recomputed_when_period_profit_is_too_small(tmp_path_factory, tmp_path):
+    import test_motives as tm
+    from auditclue import motives
+    tm.write_records(tmp_path, quarter="2025-Q3", cover="6.00", lev="1.50")
+    found, _ = motives.load_motives(tmp_path)
+    book, _, q4, _ = tm.link_book()
+    s = book.sale(date(2025, 9, 29), "Tamber Rigs Co", "9104", 5000.0)  # Q3 profit is this sale alone
+    lead = tm.lead_of([s])
+    with minicase.session(tmp_path_factory, *(sc.setup_sql() + book.sql())) as db:
+        links, _ = motives.link_leads([lead], found, db)
+    assert [k for k in links if k.period == "2025-Q3" and k.kind == "covenant"] == []
+    assert "too small" in lead.summary
