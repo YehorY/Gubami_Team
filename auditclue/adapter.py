@@ -112,7 +112,7 @@ def _num(value: Any) -> float:
 
 
 def _digest(*parts: Any, n: int = 12) -> str:
-    return hashlib.sha1(json.dumps(parts, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()[:n]
+    return hashlib.sha1(json.dumps(parts, sort_keys=True, ensure_ascii=False, default=str).encode(), usedforsecurity=False).hexdigest()[:n]
 
 
 def _sha256(path: Path) -> str:
