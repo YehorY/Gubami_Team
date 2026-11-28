@@ -265,7 +265,8 @@ def claim_above_receipt(ctx: Context) -> list[Mismatch]:
             material = excess >= max(Decimal("1.00"), claimed * Decimal("0.02"))
             pairs = ctx.told_about_claim(claimant_pid, doc, reference, claimed, total) if (claimant_pid and material) \
                 else []
-            told = sorted({f.fact_id: f for pair in pairs for f in pair}.values(), key=lambda f: (f.date or "", f.locator))
+            told = sorted({f.fact_id: f for pair in pairs for f in pair}.values(),
+                          key=lambda f: (f.date or "", f.locator, f.document_id, f.fact_id))
             contradiction = (0.5 + 0.5 * float(min(Decimal(1), excess / (total or Decimal(1))))) if material else 0.1
             severity = Severity(contradiction=contradiction)
             facts = [line, total_fact, *actors, *told]

@@ -227,8 +227,9 @@ class Context:
         def build():
             gaps = []
             for doc in self.by_doc:
-                rows = sorted(((d, self.resolve(f), self._addressee(f)) for f in self.doc_facts(doc)
-                               if f.kind == "statement" and (d := fact_date(f))), key=lambda r: r[0])
+                dated = [(d, f) for f in self.doc_facts(doc) if f.kind == "statement" and (d := fact_date(f))]
+                rows = [(d, self.resolve(f), self._addressee(f))
+                        for d, f in sorted(dated, key=lambda r: (r[0], r[1].locator, r[1].fact_id))]
                 for (d1, a1, b1), (d2, a2, b2) in zip(rows, rows[1:]):
                     if a1 and b1 and a2 == b1 and b2 == a1:
                         gaps.append((d2 - d1).days)

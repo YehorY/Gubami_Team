@@ -120,7 +120,8 @@ class DbLedger:
         ids = sorted(set(entry_ids))
         if not ids:
             return {}
-        found = query_rows(self.db, f"SELECT {self.COLUMNS} FROM entries WHERE entry_number IN {sql_list(ids)}")
+        found = query_rows(self.db, f"SELECT {self.COLUMNS} FROM entries WHERE entry_number IN {sql_list(ids)} "
+                                       f"ORDER BY entry_number")
         return {r["entry_number"]: r for r in found}
 
     def naming(self, token: str) -> list[dict]:
@@ -130,7 +131,7 @@ class DbLedger:
             return []
         regex = sql_str(rf"(^|[^0-9A-Za-z]){token}([^0-9A-Za-z]|$)")
         return query_rows(self.db, f"SELECT {self.COLUMNS} FROM entries WHERE match(memo, {regex}) "
-                                   f"OR match(document_number, {regex})")
+                                   f"OR match(document_number, {regex}) ORDER BY entry_number")
 
     def mentioning(self, text: str) -> list[dict]:
         from auditclue.leads import query_rows, sql_str
@@ -138,7 +139,8 @@ class DbLedger:
         if len((text or "").strip()) < 3:
             return []
         return query_rows(self.db, f"SELECT {self.COLUMNS} FROM entries "
-                                   f"WHERE positionCaseInsensitiveUTF8(memo, {sql_str(text.strip())}) > 0")
+                                   f"WHERE positionCaseInsensitiveUTF8(memo, {sql_str(text.strip())}) > 0 "
+                                   f"ORDER BY entry_number")
 
 
 # ---------------------------------------------------------------- entries
@@ -422,7 +424,7 @@ def _template(case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact], entri
     quote_len = 2000 if compact < 3 else 160
     if words:
         said = "; ".join(f"\"{_quote(f.quote, quote_len)}\" ({f.doc_kind.replace('_', ' ')} {f.document_id})"
-                         for f in sorted(words, key=lambda f: (f.date or "", f.document_id))[:3])
+                         for f in sorted(words, key=lambda f: (f.date or "", f.document_id, f.locator, f.fact_id))[:3])
         out.append(_sentence(f"In {name}'s own words: {said}"))
     form = [f for f in acts if f.kind != "claimed_by"]
     if form:

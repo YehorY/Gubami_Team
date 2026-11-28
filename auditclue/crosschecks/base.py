@@ -358,6 +358,18 @@ class Ledger:
             return []
         return [json.loads(line) for line in data.splitlines() if line.strip()]
 
+    def _file_order(self, sql: str) -> list[dict]:
+        """`_query` of a plain SELECT from one record table, in the record file's row order (people.file_order)."""
+        import json
+
+        from auditclue.people import file_order
+
+        try:
+            data = file_order(self.db, sql)
+        except Exception:  # missing table or column: nothing to say
+            return []
+        return [json.loads(line) for line in data.splitlines() if line.strip()]
+
     @staticmethod
     def _q(text: str) -> str:
         return "'" + text.replace("\\", "\\\\").replace("'", "\\'") + "'"
@@ -405,14 +417,14 @@ class Ledger:
                 for r in rows]
 
     def sources(self) -> list[str]:
-        return [r["src"] for r in self._query("SELECT DISTINCT toString(source) AS src FROM entries")]
+        return [r["src"] for r in self._query("SELECT DISTINCT toString(source) AS src FROM entries ORDER BY src")]
 
     def sources_naming(self, token: str, until: date) -> list[str]:
         """Ledger sources of entries up to a date whose memo names the token, most frequent first."""
         pattern = self._q(r"(^|[^0-9A-Za-z])" + re.escape(token) + r"($|[^0-9A-Za-z])")
         rows = self._query(f"SELECT toString(source) AS src, count() AS n FROM entries "
                            f"WHERE posting_date <= toDate({self._q(until.isoformat())}) AND match(memo, {pattern}) "
-                           f"GROUP BY src ORDER BY n DESC")
+                           f"GROUP BY src ORDER BY n DESC, src")
         return [r["src"] for r in rows]
 
     def first_entry_naming(self, name: str, sources: set[str] | None = None) -> dict | None:
@@ -432,7 +444,7 @@ class Ledger:
         """Access rights by normalised title (empty when the records have none)."""
         if self._rights is None:
             self._rights = {}
-            for row in self._query("SELECT title, `right` FROM access_rights"):
+            for row in self._file_order("SELECT title, `right` FROM access_rights"):
                 title = " ".join(str(row.get("title", "")).split()).casefold()
                 if title:
                     self._rights.setdefault(title, []).append(str(row.get("right", "")))

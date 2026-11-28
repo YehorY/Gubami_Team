@@ -178,7 +178,7 @@ def counters(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:
         payees = {r for p in idx.payments.get(account, []) for r in idx.payment_records(p) if idx.is_staff(r)}
         for h in idx.holders.get(account, []):
             holder_id = normalise(h.person_id) if resolved(h) else None
-            for payee in payees:
+            for payee in sorted(payees):
                 if payee == holder_id:
                     continue
                 names, homes, _ = idx.household(payee)

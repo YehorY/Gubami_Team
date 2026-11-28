@@ -80,7 +80,8 @@ def payee_account_vs_master(ctx: Context) -> list[Mismatch]:
         later = [c for c in ctx.changes() if c.new == p.account and c.record == p.payee_key
                  and c.day and p.day and p.day < c.day]
         if later:
-            early.append((p, min(later, key=lambda c: c.day)))
+            early.append((p, min(later, key=lambda c: (c.day, c.new or "", c.changer_pid or "",
+                                                            [f.fact_id for f in c.facts]))))
             continue
         if p.payee_key not in masters or p.account in {m.account for m in masters[p.payee_key]}:
             continue
@@ -308,7 +309,7 @@ def _instructions(ctx: Context, pid: str, party_words: list[str]) -> list:
                 and any(w and w.casefold() in text.casefold() for w in party_words)):
             seen.add(message)
             cited.append(f)
-    return sorted(cited, key=lambda f: (f.date or "", f.locator))
+    return sorted(cited, key=lambda f: (f.date or "", f.locator, f.document_id, f.fact_id))
 
 
 def _score_arrangers(ctx: Context, acted, account, holder_name, holder_address, holder_pid, party_words,
@@ -691,7 +692,8 @@ def _next_payment(ctx: Context, change: Change) -> Payment | None:
     later = [p for p in ctx.payments() if p.account == change.new and p.day and change.day and p.day >= change.day]
     own = [p for p in later if p.payee_key == change.record]
     pool = own or later
-    return min(pool, key=lambda p: (p.day, p.source != "document", p.source != "bank")) if pool else None
+    return min(pool, key=lambda p: (p.day, p.source != "document", p.source != "bank", p.entry or "",
+                                    p.document_id, p.account_fact.fact_id if p.account_fact else "")) if pool else None
 
 
 def _departments(ctx: Context, changes: list[Change]) -> set[str]:
@@ -869,7 +871,7 @@ def _not_another(ctx: Context, pid: str, key: str, names: set[str]) -> str:
     person = normalise(ctx.person_name(pid) or "")
     if person and person in names:
         return "the payee carries their own name (their own business: see the ownership and disclosure check)"
-    owned = _owns_party(ctx, pid, key, {key: next(iter(names), "")})
+    owned = _owns_party(ctx, pid, key, {key: min(names, default="")})
     if owned is not None or any(ctx.resolve(f) == pid and normalise(f.counterparty or "") in names
                                 for f in ctx.by_kind.get("owner_of", []) + ctx.by_kind.get("director", [])):
         return "the registry names them owner or director of the payee (see the ownership and disclosure check)"
@@ -945,7 +947,7 @@ def _l2(ctx: Context, account: str, key: str, names: set[str], homes: dict, requ
     return found
 
 
-def _recorded_in_others_name(ctx: Context, pid: str, docs: set[str]) -> list:
+def _recorded_in_others_name(ctx: Context, pid: str, docs) -> list:
     """The approval recorded by the person in another approver's name: 'Approval recorded by' them on the voucher and
     their own change row setting the approval ('approved as ...')."""
     recorded = [f for d in docs for f in ctx.doc_facts(d) if f.kind == "approval_recorded_by" and ctx.resolve(f) == pid]
@@ -971,7 +973,8 @@ def _tie_acts_uncached(ctx: Context, pid: str, account: str, key: str, names: se
     for p in pays:
         if p.source != "document":
             continue
-        docs = {p.document_id} | (_entry_docs(ctx).get(p.entry, set()) if p.entry else set())
+        # the payment's own document first, then the entry's other documents by id (a total order)
+        docs = list(dict.fromkeys([p.document_id, *sorted(_entry_docs(ctx).get(p.entry, set()) if p.entry else ())]))
         prepared = [f for d in docs for f in ctx.actors(d) if f.kind == "prepared_by" and ctx.resolve(f) == pid]
         approved = [f for d in docs for f in ctx.actors(d) if f.kind == "approved_by" and ctx.resolve(f) == pid]
         recorded = [] if approved else _recorded_in_others_name(ctx, pid, docs)

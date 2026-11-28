@@ -77,7 +77,7 @@ def run_crosschecks_report(facts: list[Fact], db, people: PeopleGraph | None) ->
                 merged[key] = m
         run.mismatches.extend(merged.values())
     run.notes = {k: v for k, v in ctx.notes.items() if v}
-    run.mismatches.sort(key=lambda m: (-m.severity_hint, m.check, m.document_ids))
+    run.mismatches.sort(key=lambda m: (-m.severity_hint, m.check, m.document_ids, m.description, m.fact_ids))
     return run
 
 

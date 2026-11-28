@@ -176,7 +176,10 @@ def first_difference(a: Path, b: Path, stage: str, context: int = 2) -> str:
     return f"lengths differ: {len(left)} vs {len(right)} lines"
 
 
-def check(case: str, seeds: list[str], scratch: Path, source: Path | None = None) -> tuple[dict[str, bool], dict]:
+def check(case: str, seeds: list[str], scratch: Path, source: Path | None = None,
+          jobs: int = 1) -> tuple[dict[str, bool], dict]:
+    from concurrent.futures import ThreadPoolExecutor
+
     scratch.mkdir(parents=True, exist_ok=True)
     runs: dict[str, Path] = {}
     if case == "mini":
@@ -191,8 +194,11 @@ def check(case: str, seeds: list[str], scratch: Path, source: Path | None = None
         else:
             (data / "practice").parent.mkdir(parents=True, exist_ok=True)
             _copytree(source, data / "practice")
-        _subprocess([f"worker-{case}", str(data), str(out)], seed, scratch / f"run-{seed}.log")
         runs[seed] = out
+    with ThreadPoolExecutor(max_workers=max(1, jobs)) as pool:  # one process per seed, each on its own copy
+        for done in [pool.submit(_subprocess, [f"worker-{case}", str(scratch / f"data-{seed}"), str(runs[seed])], seed,
+                                 scratch / f"run-{seed}.log") for seed in seeds]:
+            done.result()
     same = compare(runs)
     first = runs[seeds[0]]
     details = {stage: {seed: first_difference(first, path, stage) for seed, path in runs.items()
@@ -209,6 +215,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--seeds", nargs="+", default=list(DEFAULT_SEEDS))
     parser.add_argument("--scratch", type=Path, help="a new directory for the copies (default: a fresh temp dir)")
     parser.add_argument("--source", type=Path, default=REPO / "data" / "practice", help="the practice case to copy")
+    parser.add_argument("--jobs", type=int, default=1, help="seeds run in parallel (each its own process and copy)")
     args = parser.parse_args(argv)
     if args.mode == "worker-practice":
         worker_practice(*args.paths)
@@ -222,7 +229,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.scratch is not None and args.scratch.exists() and any(args.scratch.iterdir()):
         raise SystemExit(f"{args.scratch} is not empty: the check runs on a new copy only")
     scratch = args.scratch or Path(tempfile.mkdtemp(prefix="determinism_"))
-    same, info = check(args.mode, args.seeds, scratch, source=args.source)
+    same, info = check(args.mode, args.seeds, scratch, source=args.source, jobs=args.jobs)
     for stage, ok in same.items():
         print(f"{stage:13} identical: {'yes' if ok else 'NO'}")
     for stage, diffs in info["details"].items():

@@ -389,8 +389,8 @@ class AccountIndex:
 
     def registered(self, record: str) -> list[Fact]:
         """Registered addresses of a payee: its master record or a registry extract (by registry number or entity)."""
-        found = {f.fact_id: f for n in self.party_names(record) for f in self.reg_addresses.get(n, [])}
-        return list(found.values())
+        found = {f.fact_id: f for n in sorted(self.party_names(record)) for f in self.reg_addresses.get(n, [])}
+        return sorted(found.values(), key=lambda f: (f.document_id, f.fact_id))
 
     def is_payment_fact(self, f: Fact) -> bool:
         """A payment document's payee account (the document states an amount) or a bank-statement row: never a
@@ -597,7 +597,9 @@ class AccountIndex:
                 records = self.payee_of(p)
                 if not records or normalise(pid) in self.payment_records(p) or not self.is_payment_fact(p):
                     continue
-                docs = {p.document_id} | {d for e in self.entries_of(p) or p.entry_ids for d in self.entry_docs.get(e, ())}
+                # the payment's own document first, then the entry's other documents by id (a total order)
+                docs = list(dict.fromkeys([p.document_id, *sorted(
+                    {d for e in self.entries_of(p) or p.entry_ids for d in self.entry_docs.get(e, ())})]))
                 own = {k: [f for d in docs for f in self.by_doc.get(d, []) if f.kind == k and not f.details
                            and resolved(f) and f.person_id == pid] for k in ("prepared_by", "approved_by")}
                 if not own["approved_by"]:  # the approval recorded by the preparer in another approver's name
@@ -626,7 +628,7 @@ class AccountIndex:
             if not names or not asked or not brought:
                 continue
             record = self.record_of(names)
-            for account in self.paid_accounts(record):
+            for account in sorted(self.paid_accounts(record)):
                 out.append(Arrangement(account, record, f, "onboarded the supplier and requested and accepted its goods "
                                        "themselves, with no stores entry", True, acts=[brought[0], asked[0], f],
                                        kind="own_goods", knowing=False, entries=set(f.entry_ids)))
@@ -811,7 +813,7 @@ class AccountIndex:
                 account = self.account(f.counterparty)
                 for p in self.payments.get(account, []):
                     if set(p.entry_ids) & set(f.entry_ids):
-                        for record in self.payment_records(p):
+                        for record in sorted(self.payment_records(p)):
                             out.append(Arrangement(account, record, f, "keyed the account on the payment", True))
         out += self.own_acts(pid)
         for arr in out:
@@ -976,7 +978,7 @@ def repetition_index(mismatches: list[MismatchRef], facts: dict[str, Fact], inde
     unrepaid contradictions by the person's own act (review 2, I2 and I3)."""
     out: dict[tuple[str, str], dict[frozenset, set[str]]] = {}
     for m in mismatches:
-        for pid in set(m.persons) | set(m.person_components):
+        for pid in sorted(set(m.persons) | set(m.person_components)):
             reading = read_mismatch(m, pid, facts, index)
             if not reading or not reading.facts or not reading.scheme:
                 continue
@@ -1055,7 +1057,7 @@ def components(case: "CaseFile", ctx: HypContext) -> tuple[list[Component], dict
             continue
         own_facts, how = mine
         for p in payments:
-            for e in set(p.entry_ids) & set(scheme):
+            for e in sorted(set(p.entry_ids) & set(scheme)):
                 reasons.setdefault(e, f"{p.doc_kind} {p.document_id} pays {arr.account} for {arr.record}")
         pay = [p for p in payments if set(idx.entries_of(p)) & set(scheme)]
         out.append(_comp("contradiction", "routed_account", f"payments owed to {arr.record} went to account {arr.account}, "
@@ -1105,8 +1107,8 @@ def components(case: "CaseFile", ctx: HypContext) -> tuple[list[Component], dict
             mine_here = frozenset(f.document_id for f in reading.facts if f.kind in PAYMENT_KINDS)
             if len(distinct) >= REPEAT_MIN and mine_here in distinct:
                 entries = sorted({e for es in distinct.values() for e in es})
-                for key, es in distinct.items():
-                    for e in es:
+                for key, es in sorted(distinct.items(), key=lambda kv: sorted(kv[0])):
+                    for e in sorted(es):
                         reasons.setdefault(e, f"{m.check}: the same contradiction on documents {', '.join(sorted(key))}")
                 out.append(_comp("knowledge", "repetition", f"the same material contradiction ({m.check}) by {who}'s own "
                                  f"act {len(distinct)} times, on distinct documents ({len(entries)} scheme entries)",
@@ -1432,14 +1434,14 @@ def assess(case: "CaseFile", ctx: HypContext, received: set[str]) -> "CaseFile":
     from auditclue.gate_counters import counters, open_checks
 
     case.components, case.scheme_entry_reasons, notes = components(case, ctx)
-    cited = {i for c in case.components for i in c.fact_ids}
+    cited = dict.fromkeys(i for c in case.components for i in c.fact_ids)  # first citation order (not a set)
     case.component_facts = [ctx.facts[i] for i in cited if i in ctx.facts]
     case.received = sorted(set(case.received) | ({d for c in case.components for d in c.document_ids} & received))
     case.gaps = list(dict.fromkeys(case.gaps + notes))
     case.scheme_entry_ids = sorted({e for c in case.components if c.name in CORE for e in c.scheme_entry_ids})
     case.counter = counters(case, ctx)  # after the scheme entries are known (review 2, I1)
     case.open_checks = open_checks(case, ctx)
-    case.scheme_entry_reasons = {e: r for e, r in case.scheme_entry_reasons.items()}
+    case.scheme_entry_reasons = dict(sorted(case.scheme_entry_reasons.items()))
     return refresh(case)
 
 

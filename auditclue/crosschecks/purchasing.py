@@ -456,8 +456,8 @@ class _Index:
                     by_name[normalise(p.payee_name)].append(p)
             self._payments = (by_key, by_name)
         by_key, by_name = self._payments
-        found = {id(p): p for k in ids for p in by_key.get(k, [])}
-        found.update({id(p): p for n in names for p in by_name.get(n, [])})
+        found = {id(p): p for k in sorted(ids) for p in by_key.get(k, [])}
+        found.update({id(p): p for n in sorted(names) for p in by_name.get(n, [])})
         return list(found.values())
 
 
@@ -490,7 +490,7 @@ def _ties(ctx: Context, pid: str, names: set[str], ids: set[str]) -> list[tuple[
                 found.append(([f, c], f"the registry names {f.subject_name} as {_role_text(f)} of {f.counterparty}, "
                                       f"listed as {c.value or 'household contact'} in {who}'s personnel file"))
     homes = {normalise(a.value): a for a in ctx.address_facts_of(pid) if not a.details}
-    for doc in {f.document_id for f in owners}:
+    for doc in sorted({f.document_id for f in owners}):
         for a in ix.facts_of.get(doc, []):
             if a.kind == "address" and a.value and normalise(a.value) in homes:
                 found.append(([a, homes[normalise(a.value)]], f"the supplier is registered at {a.value}, "
@@ -633,7 +633,7 @@ def self_accepted_tied_supplier(ctx: Context) -> list[Mismatch]:
                 records += rec
                 backed.append(o)
         records = list({(how, f.quote or f.value or f.fact_id): (d, f, how)
-                        for d, f, how in sorted(records, key=lambda r: r[0], reverse=True)}.values())  # earliest date
+                        for d, f, how in sorted(records, key=lambda r: (r[0], r[1].fact_id), reverse=True)}.values())  # earliest date
         first_record = min((d for d, _, _ in records), default=None)
         knowing = [st for st in said if first_record and st["day"] and st["day"] >= first_record]
         knowledge = bool(records) and bool(knowing)
@@ -692,7 +692,8 @@ def _standard_costs(ctx: Context) -> dict[str, tuple[Decimal, str | None]]:
     def build():
         if ctx.ledger is None:
             return {}
-        cols = ctx.ledger._query("SELECT table, name FROM system.columns WHERE database = currentDatabase()")
+        cols = ctx.ledger._query("SELECT table, name FROM system.columns WHERE database = currentDatabase() "
+                                 "ORDER BY table, position")
         tables = defaultdict(list)
         for r in cols:
             tables[r["table"]].append(r["name"])
@@ -703,8 +704,8 @@ def _standard_costs(ctx: Context) -> dict[str, tuple[Decimal, str | None]]:
             unit = next((n for n in names if re.fullmatch(r"unit|uom|unit_of_measure|unit_of_issue", n, re.I)), None)
             if item and cost:
                 u = f"toString(`{unit}`)" if unit else "''"
-                rows = ctx.ledger._query(f"SELECT toString(`{item}`) AS i, toString(`{cost}`) AS c, {u} AS u "
-                                         f"FROM `{table}`")
+                rows = ctx.ledger._file_order(f"SELECT toString(`{item}`) AS i, toString(`{cost}`) AS c, {u} AS u "
+                                              f"FROM `{table}`")
                 return {r["i"].strip(): (v, _unit("1 " + r["u"]) if r["u"] else None) for r in rows
                         if (v := to_amount((r["c"] or "").replace(",", "")))}
         return {}
@@ -719,10 +720,10 @@ def _price_lists(ctx: Context, ix: _Index) -> dict[tuple[str, str], list[tuple[D
         skip = {d for o in ix.orders.values() for d in o.docs + o.receipt_docs} | {i.doc for i in ix.invoices}
         skip |= {f.document_id for k in ("claimed_by", "counted_by") for f in ctx.by_kind.get(k, [])}
         suppliers = set().union(*(o.suppliers for o in ix.orders.values())) if ix.orders else set()
-        ids = {i: s for o in ix.orders.values() for i in o.supplier_ids for s in o.suppliers}
+        ids = {i: s for o in ix.orders.values() for i in sorted(o.supplier_ids) for s in sorted(o.suppliers)}
         out = defaultdict(list)
         docs = {f.document_id for f in ctx.by_kind.get("line", []) if f.details} - skip
-        for doc in docs:
+        for doc in sorted(docs):
             facts = ix.facts_of.get(doc, [])
             named = {normalise(f.subject_name) for f in facts if f.kind in ("party", "issuer") and f.subject_name} & suppliers
             named |= {ids[f.value] for f in facts if f.kind == "field" and f.value in ids}
@@ -1161,7 +1162,7 @@ RECOUNT_DAYS = 120
 
 def _count_lines(ctx: Context, ix: _Index) -> list[dict]:
     out = []
-    for doc in {f.document_id for f in ctx.by_kind.get("counted_by", [])}:
+    for doc in sorted({f.document_id for f in ctx.by_kind.get("counted_by", [])}):
         facts = ix.facts_of.get(doc, [])
         counters = [f for f in facts if f.kind == "counted_by" and ctx.resolve(f)]
         day = next((d for f in facts if f.kind == "date" and not f.details and (d := fact_date(f))), None)

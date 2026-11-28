@@ -270,8 +270,8 @@ def load_entry_people(db, entry_ids: list[str]) -> dict[str, EntryPeople]:
     prep = "toString(preparer_id)" if "preparer_id" in columns else "''"
     appr = "toString(approver_id)" if "approver_id" in columns else "''"
     posted = "toString(posting_date)" if "posting_date" in columns else "''"
-    rows = query_rows(db, f"SELECT entry_number, any({prep}) AS p, any({appr}) AS a, any({posted}) AS d FROM entries "
-                          f"WHERE entry_number IN {sql_list(entry_ids)} GROUP BY entry_number")
+    rows = query_rows(db, f"SELECT entry_number, min({prep}) AS p, min({appr}) AS a, min({posted}) AS d FROM entries "
+                          f"WHERE entry_number IN {sql_list(entry_ids)} GROUP BY entry_number ORDER BY entry_number")
     return {r["entry_number"]: EntryPeople(r["p"].strip(), r["a"].strip(), r["d"][:10]) for r in rows}
 
 
@@ -284,7 +284,8 @@ def load_ledger_rows(db) -> list[dict]:
     if not {"entry_number", "memo", "amount"} <= columns:
         return []
     return query_rows(db, "SELECT entry_number, memo, toString(amount) AS amount, toString(posting_date) AS posting_date "
-                          "FROM entries WHERE match(lower(memo), 'repa(y|id)|refund|revers|void|credit note|returned')")
+                          "FROM entries WHERE match(lower(memo), 'repa(y|id)|refund|revers|void|credit note|returned') "
+                          "ORDER BY entry_number")
 
 
 def build_cases(leads: list[Lead], facts: list[Fact], people: PeopleGraph, *,

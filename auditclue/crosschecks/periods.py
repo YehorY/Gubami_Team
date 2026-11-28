@@ -125,11 +125,11 @@ class _Index:
             raise _NoLedger
         doc = "document_number" if "document_number" in cols else "''"
         rows = ctx.ledger._query(f"""
-SELECT entry_number, toString(min(posting_date)) AS d, any({doc}) AS doc,
-       groupArray((toString(account), toFloat64(debit), toFloat64(credit))) AS legs
+SELECT entry_number, toString(min(posting_date)) AS d, min({doc}) AS doc,
+       arraySort(groupArray((toString(account), toFloat64(debit), toFloat64(credit)))) AS legs
 FROM ledger_lines
 WHERE upper(entry_number) IN ({ref_list}) OR upper({doc}) IN ({ref_list})
-GROUP BY entry_number""")
+GROUP BY entry_number ORDER BY entry_number""")
         self.rows = {}
         for r in rows:
             legs = [(a, d, c) for a, d, c in r["legs"]]
@@ -306,7 +306,7 @@ def revenue_before_delivery(ctx: Context):
         period_label = ix.cal.period_of(row["date"], level).label
         text = (f"{entry} books revenue of {row['revenue']:,.2f} on {row['date']} in {period_label} (ends {end}), but "
                 f"the held dispatch {'records show' if len(ships) > 1 else 'record shows'} "
-                + ", ".join(f"'{label}' {day}" for day, _, label in sorted(ships, key=lambda s: s[0]))
+                + ", ".join(f"'{label}' {day}" for day, _, label in sorted(ships, key=lambda s: (s[0], s[2])))
                 + (f": {len(late)} of {len(ships)} shipments after the period end (partial)" if share < 1 else
                    ": shipped after the period end")
                 + ".")

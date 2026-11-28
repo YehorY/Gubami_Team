@@ -158,7 +158,7 @@ def _first_payment_uncached(ctx: Context, entity: str, ids: set[str]) -> tuple[d
         if row and to_date(row["posting_date"]):
             found.append((to_date(row["posting_date"]), f"the first ledger entry naming {entity} ({row['entry_number']}: "
                                                          f"{row['memo']})"))
-    return min(found, key=lambda x: x[0]) if found else (None, "")
+    return min(found, key=lambda x: (x[0], x[1])) if found else (None, "")
 
 
 def _onboarding(ctx: Context, ids: set[str]) -> date | None:
@@ -310,7 +310,7 @@ def registry_owner_household_or_address(ctx: Context) -> list[Mismatch]:
             found.append(ctx.mismatch("registry_owner_household_or_address", [f, contact], text, Severity(conduct=0.4),
                                       [DECLARED, SAME_NAME], persons=[(employee, "household_of_owner")],
                                       names=[f.subject_name], counterparties=[entity], doc_context=False))
-    for doc in {f.document_id for f in _owner_facts(ctx)}:
+    for doc in sorted({f.document_id for f in _owner_facts(ctx)}):
         entity = next((f.counterparty for f in _owner_facts(ctx) if f.document_id == doc), "the registered entity")
         ids = _entity_ids(ctx, doc)
         first, _ = _first_payment(ctx, entity, ids)

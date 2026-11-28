@@ -51,7 +51,7 @@ def hr_rows(ctx: Context) -> dict[str, list]:
     for f in ctx.by_kind.get("approved_by", []):
         if not f.details or _cell(f.details, "action") is None or to_date(_cell(f.details, "effective")) is None:
             continue
-        for pid in ctx.doc_subjects(f.document_id):
+        for pid in sorted(ctx.doc_subjects(f.document_id)):
             rows.setdefault(pid, []).append(f)
     return rows
 

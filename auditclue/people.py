@@ -41,10 +41,24 @@ def table_columns(db: chs.Session) -> dict[str, set[str]]:
     return columns
 
 
+FILE_ORDER = (" ORDER BY _part, _part_offset"  # the order the rows were loaded in (the record file's order)
+              " SETTINGS query_plan_optimize_lazy_materialization = 0")  # avoids a chDB lazy-column bug
+
+
+def file_order(db: chs.Session, sql: str, fmt: str = "JSONEachRow") -> str:
+    """The result of `sql` (a plain SELECT ... FROM one record table) in the record file's row order, explicitly:
+    MergeTree tables (as ingested) by part and offset; a table without those columns (Memory, in tests) reads in
+    insertion order already, so `sql` runs as it is."""
+    try:
+        return db.query(sql + FILE_ORDER, fmt).data()
+    except Exception:  # noqa: BLE001 - no _part/_part_offset: an engine that reads in insertion order
+        return db.query(sql, fmt).data()
+
+
 def _rows(db: chs.Session, table: str, columns: dict[str, set[str]]) -> list[dict[str, str]]:
     if table not in columns:
         return []
-    data = db.query(f"SELECT * FROM `{table}`", "JSONEachRow").data()
+    data = file_order(db, f"SELECT * FROM `{table}`")
     return [json.loads(line) for line in data.splitlines()]
 
 
