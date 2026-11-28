@@ -31,14 +31,13 @@ Today anyone who knows the address can read the case and approve or authorize ac
 
 - Every route requires `Authorization: Bearer <token>`, except `GET /health` (task 3) and CORS
   preflight (`OPTIONS`).
-- Two tokens, so a link can be handed to the jury safely:
-  - a **viewer** token: `GET` routes only;
-  - a **reviewer** token: everything, including `POST` and `DELETE`.
-- Tokens come from the environment, for example `AUDITCLUE_UI_VIEWER_TOKEN` and
-  `AUDITCLUE_UI_REVIEWER_TOKEN`. Please do not reuse `AUDIT_CLUE_TOKEN`: that is the organisers'
-  token and must never reach a browser.
-- The server refuses to start without tokens unless a flag such as `--no-auth` is passed for local
-  work.
+- One static token is enough for the demo. It comes from the environment, for example
+  `AUDITCLUE_UI_TOKEN`. Please do not reuse `AUDIT_CLUE_TOKEN`: that is the organisers' token and
+  must never reach a browser.
+- No accounts, login or roles. This is a demo; the second factor on sending (task 7) covers the
+  one action that cannot be undone.
+- The server refuses to start without the token unless a flag such as `--no-auth` is passed for
+  local work.
 - Compare with `hmac.compare_digest`.
 - Never accept the token in the query string. The frontend fetches documents and records with the
   header and shows them from memory, so no link ever carries the token.
@@ -49,10 +48,9 @@ Today anyone who knows the address can read the case and approve or authorize ac
 |---|---|---|
 | No or malformed header | 401, with `WWW-Authenticate: Bearer` | `{"error": {"code": "unauthorized", "message": "..."}}` |
 | Wrong token | 401 | same shape |
-| Viewer token on `POST` or `DELETE` | 403 | `{"error": {"code": "forbidden", "message": "..."}}` |
 
-**Done when** a request without the header gets 401 on all eight routes, a viewer token gets 403 on
-the four write routes, and the golden tests still pass with a token.
+**Done when** a request without the header gets 401 on all eight routes and the golden tests still
+pass with the token.
 
 ## Task 2 — CORS for the deployed frontend
 
@@ -114,6 +112,16 @@ The frontend was written from the contract text. Please confirm or correct:
    stable enough to branch on (`wrong_code`, `code_expired`, `not_approved`)?
 4. **`GET /runlog`** — the UI asks for `after_seq=0` on every poll. Is that acceptable for a Final
    run, or should it send the last `seq` it has?
+
+## Task 7 — Run the second factor on Vonage for the demo and the Final
+
+`auditclue/api.py` defaults to `offline`, which by its own description is not a second factor.
+Vonage is one of the four partner technologies the event requires, so it has to be really used:
+
+- Start the server with the Vonage mode for the demo, the video and the Final run.
+- Try one real SMS early, on the phone that will be on stage.
+- Keep `offline` as the fallback if the SMS does not arrive; the UI then shows
+  "2FA bypassed: offline".
 
 ## Nice to have
 
