@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import type { Backend } from "@/data/backend";
-import type { Evidence, Finding, Hypothesis, RunEvent, Snapshot } from "@/domain/contract";
+import type { Evidence, Finding, HiddenLink, Hypothesis, RunEvent, Snapshot } from "@/domain/contract";
 import { ACCUSATION_LIMITS, schemeDescription } from "@/domain/schemes";
 import {
   findNode,
   formatRef,
   humanize,
+  linkLabel,
   money,
   pointsChange,
   roleLines,
@@ -237,7 +238,9 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
               </div>
             ))}
             {findings.map((f) => (
-              <FindingCard key={f.finding_id} finding={f} open={actions.openSource} />
+              <FindingCard key={f.finding_id} finding={f} open={actions.openSource}>
+                <NotToBlame snapshot={snapshot} hypothesis={h} finding={f} open={actions.openSource} />
+              </FindingCard>
             ))}
           </section>
           </div>
@@ -306,9 +309,7 @@ function People({
           const note =
             p.not_responsible_reason ??
             (grey && !hasFinding ? "The trap: named on the ledger lines, no finding against them." : "");
-          const reasons = (p.not_responsible_evidence_ids ?? []).flatMap(
-            (id) => evidence.find((e) => e.evidence_id === id) ?? [],
-          );
+          const reasons = p.not_responsible_evidence_ids ?? [];
           const links = edge?.hidden_links ?? [];
           return (
             <div
@@ -339,37 +340,100 @@ function People({
                   <span key={role}>{role}</span>
                 ))}
               </div>
-              {links.map((link) =>
-                link.declared ? (
-                  <div key={link.type} className="text-sm font-semibold text-green">
-                    Declared link: {humanize(link.type)}
-                    {link.declared_on ? `, ${link.declared_on}` : ""}
-                  </div>
-                ) : (
-                  <div key={link.type} className="text-sm font-semibold text-ink">
-                    ⚑ Hidden link: {humanize(link.type)}
-                  </div>
-                ),
+              {links.map((link) => (
+                <LinkLine key={`${link.type}-${link.evidence_id ?? ""}`} link={link} evidence={evidence} open={open} />
+              ))}
+              {note && (
+                <div className="text-sm text-pretty">
+                  {p.not_responsible_reason && <Caps className="block">Why not this person</Caps>}
+                  {note}
+                </div>
               )}
-              {note && <div className="text-sm text-pretty">{note}</div>}
-              {reasons.map(
-                (e) =>
-                  e.ref && (
-                    <button
-                      key={e.evidence_id}
-                      type="button"
-                      onClick={() => open({ ref: e.ref, summary: e.summary, level: e.level, source: e.source })}
-                      className="self-start text-left font-mono text-xs underline underline-offset-2"
-                    >
-                      {formatRef(e.ref)} · view ↗
-                    </button>
-                  ),
-              )}
+              <EvidenceIds ids={reasons} evidence={evidence} open={open} />
             </div>
           );
         })}
       </div>
     </section>
+  );
+}
+
+/** Evidence IDs as links to the record each one cites. An ID with no source to open stays plain. */
+function EvidenceIds({ ids, evidence, open }: { ids: string[]; evidence: Evidence[]; open: (target: ViewerTarget) => void }) {
+  if (ids.length === 0) return null;
+  return (
+    <div className="flex flex-col items-start gap-0.5">
+      {ids.map((id) => {
+        const e = evidence.find((x) => x.evidence_id === id);
+        if (!e?.ref) {
+          return (
+            <span key={id} className="font-mono text-xs text-ink3">
+              {id}
+            </span>
+          );
+        }
+        return (
+          <button
+            key={id}
+            type="button"
+            title={e.summary}
+            onClick={() => open({ ref: e.ref, summary: e.summary, level: e.level, source: e.source })}
+            className="text-left font-mono text-xs underline underline-offset-2"
+          >
+            {id} · {formatRef(e.ref)} ↗
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/** A person–subject link, read tri-state: declared on a date (late or not), hidden, or not checked. */
+function LinkLine({ link, evidence, open }: { link: HiddenLink; evidence: Evidence[]; open: (target: ViewerTarget) => void }) {
+  const label = linkLabel(link);
+  const tone =
+    label.kind === "declared" ? (label.late ? "text-amber" : "text-green") : label.kind === "hidden" ? "text-ink" : "text-ink3";
+  return (
+    <div className={`flex flex-col gap-0.5 text-sm ${label.kind === "unchecked" ? "" : "font-semibold"} ${tone}`}>
+      <span>{label.text}</span>
+      {label.late && <span className="text-xs font-normal text-ink2">A late declaration clears no one.</span>}
+      {link.evidence_id && <EvidenceIds ids={[link.evidence_id]} evidence={evidence} open={open} />}
+    </div>
+  );
+}
+
+/**
+ * On the finding: everyone else on the hypothesis and why they are not the one accused, with the
+ * records that say so. Same sentences as on the person cards.
+ */
+function NotToBlame({
+  snapshot,
+  hypothesis: h,
+  finding: f,
+  open,
+}: {
+  snapshot: Snapshot;
+  hypothesis: Hypothesis;
+  finding: Finding;
+  open: (target: ViewerTarget) => void;
+}) {
+  const evidence = [...h.supporting_evidence, ...h.counter_evidence];
+  const others = h.persons.filter((p) => p.person_id !== f.person_id && p.not_responsible_reason);
+  if (others.length === 0) return null;
+  return (
+    <div className="flex flex-col gap-2 border-t border-line px-3 py-2.5">
+      <Caps>Not to blame · the others on these entries</Caps>
+      {others.map((p) => (
+        <div key={p.person_id} className="flex flex-col gap-0.5">
+          <span className="text-sm">
+            <span className="font-semibold">{findNode(snapshot, p.person_id)?.label ?? p.person_id}</span>
+            <span className="text-ink3"> · {p.roles.map(humanize).join(", ")}</span>
+          </span>
+          <span className="text-sm text-pretty">{p.not_responsible_reason}</span>
+          <EvidenceIds ids={p.not_responsible_evidence_ids ?? []} evidence={evidence} open={open} />
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -718,7 +782,15 @@ export function IdLinks({ ids, title, onOpen }: { ids: string[]; title: string; 
   );
 }
 
-function FindingCard({ finding: f, open }: { finding: Finding; open: (target: ViewerTarget) => void }) {
+function FindingCard({
+  finding: f,
+  open,
+  children,
+}: {
+  finding: Finding;
+  open: (target: ViewerTarget) => void;
+  children?: React.ReactNode;
+}) {
   const passed = f.verification_status === "passed";
 
   return (
@@ -789,6 +861,7 @@ function FindingCard({ finding: f, open }: { finding: Finding; open: (target: Vi
           </dl>
         </div>
       </div>
+      {children}
     </div>
   );
 }

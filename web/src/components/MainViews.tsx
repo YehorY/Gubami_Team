@@ -1,7 +1,7 @@
 "use client";
 
 import type { Hypothesis, RunEvent, Snapshot } from "@/domain/contract";
-import { findNode, humanize, money, scatterZones, stateLine, stateStyle } from "@/domain/view";
+import { findNode, humanize, linkLabel, money, scatterZones, stateLine, stateStyle } from "@/domain/view";
 
 interface Props {
   snapshot: Snapshot;
@@ -200,7 +200,8 @@ function Graph({ snapshot, hypotheses, selectedId, onSelect }: Props) {
           {edges.map((e) => {
             const [x1, y1] = position.get(e.person_id)!;
             const [x2, y2] = position.get(e.subject_id)!;
-            const hidden = e.hidden_links.some((link) => !link.declared);
+            // Only `declared: false` is hidden; an absent `declared` was never checked.
+            const hidden = e.hidden_links.some((link) => link.declared === false);
             return (
               <line
                 key={e.edge_id}
@@ -233,11 +234,19 @@ function Graph({ snapshot, hypotheses, selectedId, onSelect }: Props) {
             >
               <div>{roles.join(" · ")}</div>
               <div className="font-mono text-ink2">{money(e.total_amount, currency)}</div>
-              {e.hidden_links.map((link) => (
-                <div key={link.type} className="max-w-[180px] font-semibold whitespace-normal">
-                  {link.declared ? "declared" : "⚑ hidden"}: {humanize(link.type)}
-                </div>
-              ))}
+              {e.hidden_links.map((link) => {
+                const label = linkLabel(link);
+                return (
+                  <div
+                    key={`${link.type}-${link.evidence_id ?? ""}`}
+                    className={`max-w-[180px] whitespace-normal ${label.kind === "unchecked" ? "text-ink3" : "font-semibold"} ${
+                      label.kind === "declared" ? (label.late ? "text-amber" : "text-green") : ""
+                    }`}
+                  >
+                    {label.text}
+                  </div>
+                );
+              })}
             </div>
           );
         })}
