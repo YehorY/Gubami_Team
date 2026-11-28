@@ -1,0 +1,6 @@
+Entry number,Line,Line ID,Parent line ID,Posting date,Source,Document number,Memo,Account,Debit,Credit,Preparer,Approver,Status,Company,Company code,Preparer ID,Approver ID
+JE-0001,1,L-001,L-001,01/31/2025,General,DOC-1,"Accrual, January",EXP 001 Expenses,100.50,,Ann Preparer,Bob Approver,posted,"Example Co, Inc.",EX1,p-001,p-002
+JE-0001,2,L-002,L-002,01/31/2025,General,DOC-1,"Accrual, January",EXP 002 Other expenses,20.00,,Ann Preparer,Bob Approver,posted,"Example Co, Inc.",EX1,p-001,p-002
+JE-0001,3,L-003,L-003,01/31/2025,General,DOC-1,"Accrual, January",ACCRUED 001 Accrued expenses,,120.50,Ann Preparer,Bob Approver,posted,"Example Co, Inc.",EX1,p-001,p-002
+JE-0002,1,L-004,L-004,02/01/2025,Bank,BANK-1,Bank charge,BANK FEES 001 Bank charges,5.25,,SYSTEM,,posted,"Example Co, Inc.",EX1,,
+JE-0002,2,L-005,L-005,02/01/2025,Bank,BANK-1,Bank charge,CASH 001 Cash,,5.25,SYSTEM,,posted,"Example Co, Inc.",EX1,,
