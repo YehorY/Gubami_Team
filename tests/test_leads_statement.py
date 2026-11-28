@@ -514,3 +514,13 @@ def test_a_single_crossing_pair_is_weak_however_large(tmp_path_factory):
     book.credit(end + timedelta(days=2), "Tamber Rigs Co", 900000.0)
     leads, _ = run_finder(tmp_path_factory, period_shift, sc.setup_sql() + book.sql())
     assert all(lead.strength <= 0.3 for lead in leads if s in lead.entry_ids)
+
+
+def test_calendar_report_names_the_detected_fiscal_start_and_its_evidence(tmp_path_factory):
+    book, *_ = period_book(date(2025, 1, 1))
+    with minicase.session(tmp_path_factory, *(sc.setup_sql() + book.sql())) as db:
+        report = books.calendar_report(db)
+
+    assert report["method"] in ("opening_entry", "first_month")
+    assert report["evidence"].startswith("fiscal year start")
+    assert 1 <= report["fy_start_month"] <= 12 and report["first"] <= report["last"]

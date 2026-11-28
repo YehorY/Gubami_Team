@@ -312,6 +312,7 @@ class Calendar:
     last: date
     method: str
     notes: list[str] = field(default_factory=list)
+    evidence: str = ""  # what the detection saw, in words (for the prepare summary)
 
     def _add_months(self, d: date, months: int) -> date:
         m = d.month - 1 + months
@@ -361,12 +362,25 @@ def fiscal_calendar(db: chs.Session) -> Calendar:
     types = account_types(db)
     if types.opening_date is not None:
         cal = Calendar(types.opening_date.month, first, last, "opening_entry")
+        cal.evidence = (f"fiscal year starts in {calendar.month_name[cal.fy_start_month]}: the opening entry "
+                        f"{types.opening_entry} on {types.opening_date} (the largest entry on the first posting date) "
+                        f"carries the opening balances; ledger {first} to {last}")
     else:
         cal = Calendar(first.month, first, last, "first_month",
                        [f"fiscal year start not evident (no opening entry): assumed to be the ledger's first month "
                         f"({calendar.month_name[first.month]})"])
+        cal.evidence = (f"fiscal year start assumed {calendar.month_name[first.month]} (the ledger's first month): no "
+                        f"entry on the first posting date {first} has {OPENING_MIN_LINES}+ lines of opening balances; "
+                        f"ledger {first} to {last}")
     cache["calendar"] = cal
     return cal
+
+
+def calendar_report(db: chs.Session) -> dict:
+    """The detected fiscal calendar and its evidence, for a human to check (prepare summary)."""
+    cal = fiscal_calendar(db)
+    return {"fy_start_month": cal.fy_start_month, "method": cal.method, "first": str(cal.first),
+            "last": str(cal.last), "evidence": cal.evidence, "notes": list(cal.notes)}
 
 
 # ---------------------------------------------------------------- entry rows
