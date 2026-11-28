@@ -340,7 +340,8 @@ def build_cases(leads: list[Lead], facts: list[Fact], people: PeopleGraph, *,
                 mismatches: list | None = None, received: set[str] | None = None,
                 entry_people: dict[str, EntryPeople] | None = None, unavailable: dict[str, str] | None = None,
                 motive_fact_ids: set[str] | None = None, ledger_rows: list[dict] | None = None,
-                motives: list | None = None, motive_links: list | None = None) -> list[CaseFile]:
+                motives: list | None = None, motive_links: list | None = None, prune: bool = False,
+                notes: list[str] | None = None) -> list[CaseFile]:
     """One case per (person, hypothesis), already assessed.
 
     `mismatches`: `auditclue.crosschecks.Mismatch` objects (or MismatchRef), see `run_crosschecks`.
@@ -354,6 +355,10 @@ def build_cases(leads: list[Lead], facts: list[Fact], people: PeopleGraph, *,
     hypothesis and the person among the motive's persons (certifies, measured by, paid on).
     `ledger_rows`: ledger entries ({entry_number, memo, amount, posting_date}) to find repayments, refunds,
     voids and reversals of a contradicted amount (see `load_ledger_rows`).
+    `prune` (task 21, speed): a hypothesis whose every case would be an open file with no component and no document
+    request, and none of whose leads is a strong single signal (`strong_leads`), keeps no case files (every case is still
+    assessed first: free records alone can clear one). The count goes to `notes`. Such a hypothesis stays visible to
+    the selector through its leads, exactly like one without cases.
     """
     received = set(received or ())
     motive_ids = set(motive_fact_ids or ())
@@ -362,6 +367,8 @@ def build_cases(leads: list[Lead], facts: list[Fact], people: PeopleGraph, *,
     index = AccountIndex(facts, people)
     repetition = repetition_index(refs, by_id, index, list(ledger_rows or []), people)
     cases = []
+    strong = set(strong_leads(leads)) if prune else set()
+    pruned_pairs = pruned_hyps = 0
     for hyp in attach_mismatches(group_leads(leads, people), refs, people):
         mismatch_entries = [e for m in hyp.mismatches for e in m.entry_ids]
         related = related_facts(list(dict.fromkeys(hyp.entry_ids + mismatch_entries)), hyp.subject_id,
@@ -370,6 +377,8 @@ def build_cases(leads: list[Lead], facts: list[Fact], people: PeopleGraph, *,
         related = list({f.fact_id: f for f in related}.values())
         result = derive_roles(hyp.entry_ids, hyp.subject_id, hyp.subject_kind, hyp.subject_name, related,
                               people, entry_people)
+        # assessed even with no related document fact: free records alone can clear a case (a timely disclosure)
+        weak = prune and not any(r.lead_id in strong for r in hyp.leads)
         ctx = HypContext(related=list(result.facts.values()), facts=by_id, mismatches=hyp.mismatches,
                          all_mismatches=refs, people=people, entry_people=entry_people or {},
                          repetition=repetition, motive_ids=motive_ids, index=index, ledger_rows=list(ledger_rows or []),
@@ -377,6 +386,7 @@ def build_cases(leads: list[Lead], facts: list[Fact], people: PeopleGraph, *,
         gaps = list(result.gaps) + [f"{e}: {reason} (a missing document is a gap, not evidence)"
                                     for e, reason in (unavailable or {}).items() if e in hyp.entry_ids]
         flagged = [f for f in facts if f.fact_id in motive_ids]  # the caller vouches for their relevance
+        built: list[CaseFile] = []
         for pid in dict.fromkeys([*hyp.candidate_person_ids, *result.roles]):
             if not pid:
                 continue
@@ -394,5 +404,13 @@ def build_cases(leads: list[Lead], facts: list[Fact], people: PeopleGraph, *,
                 person_name=person.name if person else "", title=person.title if person else "",
             )
             assess(case, ctx, received)
-            cases.append(case)
+            built.append(case)
+        if weak and built and all(c.status == "open" and not c.components and not c.document_requests for c in built):
+            pruned_pairs += len(built)
+            pruned_hyps += 1
+            continue
+        cases += built
+    if prune and notes is not None:
+        notes.append(f"cases: {pruned_pairs} case file(s) on {pruned_hyps} hypothesis(es) not built: open, no evidence "
+                     f"component, no document request, and no strong single signal (they stay visible as leads)")
     return cases
