@@ -22,6 +22,7 @@ import re
 import uuid
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from functools import lru_cache
 from pathlib import Path
 from typing import Iterable, Protocol
 
@@ -126,25 +127,36 @@ class DbLedger:
 
     def __init__(self, db):
         self.db = db
+        self._key: tuple | None = None
+        self._keyed = False
+
+    def _rows(self, sql: str) -> list[dict]:
+        """`query_rows`, answered from the cross-check answer cache while the data is unchanged (task 45; see
+        `auditclue.crosschecks.base._ANSWERS` for the key and its invalidation; the key is read once per DbLedger)."""
+        from auditclue.crosschecks.base import _content_key, cached_answer
+
+        if not self._keyed:
+            self._key, self._keyed = _content_key(self.db), True
+        return [json.loads(line) for line in cached_answer(self.db, self._key, sql).splitlines()]
 
     def rows(self, entry_ids: Iterable[str]) -> dict[str, dict]:
-        from auditclue.leads import query_rows, sql_list
+        from auditclue.leads import sql_list
 
         ids = sorted(set(entry_ids))
         if not ids:
             return {}
-        found = query_rows(self.db, f"SELECT {self.COLUMNS} FROM entries WHERE entry_number IN {sql_list(ids)} "
-                                       f"ORDER BY entry_number")
+        found = self._rows(f"SELECT {self.COLUMNS} FROM entries WHERE entry_number IN {sql_list(ids)} "
+                           f"ORDER BY entry_number")
         return {r["entry_number"]: r for r in found}
 
     def naming(self, token: str) -> list[dict]:
-        from auditclue.leads import query_rows, sql_str
+        from auditclue.leads import sql_str
 
         if not re.fullmatch(r"[A-Za-z0-9-]{3,}", token or ""):
             return []
         regex = sql_str(rf"(^|[^0-9A-Za-z]){token}([^0-9A-Za-z]|$)")
-        return query_rows(self.db, f"SELECT {self.COLUMNS} FROM entries WHERE match(memo, {regex}) "
-                                   f"OR match(document_number, {regex}) ORDER BY entry_number")
+        return self._rows(f"SELECT {self.COLUMNS} FROM entries WHERE match(memo, {regex}) "
+                          f"OR match(document_number, {regex}) ORDER BY entry_number")
 
     def mentioning(self, text: str) -> list[dict]:
         from auditclue.leads import query_rows, sql_str
@@ -292,13 +304,19 @@ def _clean(text: str) -> str:
     return text
 
 
-def _restore_ids(text: str, facts: Iterable[Fact]) -> str:
-    """The gate lower-cases account numbers; write them as the documents do."""
+def _id_originals(facts: Iterable[Fact]) -> dict[str, str]:
     originals = {}
     for f in facts:
         for value in (f.value, f.counterparty):
             if value and ID_TOKEN.fullmatch(value.strip()):
                 originals[value.strip().lower()] = value.strip()
+    return originals
+
+
+def _restore_ids(text: str, facts: Iterable[Fact], originals: dict[str, str] | None = None) -> str:
+    """The gate lower-cases account numbers; write them as the documents do. `originals`: `_id_originals(facts)`,
+    when the caller restores several texts from the same facts (task 45)."""
+    originals = _id_originals(facts) if originals is None else originals
     return ID_TOKEN.sub(lambda m: originals.get(m.group(0).lower(), m.group(0)), text)
 
 
@@ -328,12 +346,22 @@ def _id_names(people: PeopleGraph, cases: list[CaseFile], facts: list[Fact]) -> 
     for c in cases:
         if c.hypothesis.subject_id and c.hypothesis.subject_name and c.hypothesis.subject_name != c.hypothesis.subject_id:
             names.setdefault(c.hypothesis.subject_id, c.hypothesis.subject_name)
-    ref = re.compile(r"([A-Z][^()|;:]{1,80}?)\s*\(((?:p|supplier|customer|vendor|landlord|lender)-\d+)\)")
     for f in facts:
         for text in (f.quote, f.value or "", f.counterparty or ""):
-            for name, rid in ref.findall(text or ""):
-                names.setdefault(rid, name.strip())
+            if text and "(" in text:  # a reference has one; the same result, without a lookup per text
+                for name, rid in _name_refs(text):
+                    names.setdefault(rid, name.strip())
     return names
+
+
+NAME_REF = re.compile(r"([A-Z][^()|;:]{1,80}?)\s*\(((?:p|supplier|customer|vendor|landlord|lender)-\d+)\)")
+
+
+@lru_cache(maxsize=1 << 18)
+def _name_refs(text: str) -> tuple[tuple[str, str], ...]:
+    """The "Name (id)" references in one text (task 45: `_id_names` ran this regex over every fact for every case and
+    every quotation segment). A pure function of `text`, so the cache needs no invalidation; it is bounded."""
+    return tuple(NAME_REF.findall(text))
 
 
 def _with_names(text: str, names: dict[str, str]) -> str:
@@ -1631,8 +1659,9 @@ def _template(case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact], entri
     if blame:
         out.append("Not to blame: " + blame)
     text = "\n".join(line for part in out for line in part.split("\n") if not FORBIDDEN.search(line))
-    text = _outside_quotes(text, lambda s: _with_names(_restore_ids(s, list(by_id.values())),
-                                                       _id_names(people, [case, *also], list(by_id.values()))))
+    facts_now = list(by_id.values())  # task 45: names once per accusation, not once per quotation segment
+    names_now, originals_now = _id_names(people, [case, *also], facts_now), _id_originals(facts_now)
+    text = _outside_quotes(text, lambda s: _with_names(_restore_ids(s, facts_now, originals_now), names_now))
     listed = [d for d in dict.fromkeys(DOC_REF.findall(text)) if d in story.allowed][:MAX_DOCUMENTS]
     return _ids_once(_strip_unlisted(text, set(listed)))
 

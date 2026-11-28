@@ -4,6 +4,7 @@ import copy
 import hashlib
 import importlib.util
 import json
+import os
 import re
 from pathlib import Path
 
@@ -772,6 +773,23 @@ def test_runlog_two_writers_rereads_last_seq(tmp_path):
     assert a.append(_end(0)) == 1
     assert b.append(_end(0)) == 2
     assert a.append(_end(0)) == 3
+
+
+def test_runlog_sees_any_outside_write_between_its_own_appends(tmp_path):
+    """Task 45: an append skips the re-read only while the file is exactly as its own last append left it."""
+    log = RunLog(tmp_path)
+    assert log.append(_end(0)) == 1 and log.append(_end(0)) == 2
+    path = tmp_path / "run.jsonl"
+    with path.open("a", encoding="utf-8") as f:  # an outside writer: a line with a higher seq and a torn tail
+        f.write('{"seq":7,"ts":"2026-11-29T10:00:00Z","run_id":"r","type":"run_end","budget_spent":0,'
+                '"stop_reason":"x"}\n{"seq":8,"ts')
+    assert log.append(_end(0)) == 8
+    assert [e["seq"] for e in log.read()] == [1, 2, 7, 8]
+    replaced = tmp_path / "other.jsonl"  # the file replaced by another one (new inode)
+    replaced.write_text('{"seq":40,"ts":"2026-11-29T10:00:00Z","run_id":"r","type":"run_end","budget_spent":0,'
+                        '"stop_reason":"x"}\n', encoding="utf-8")
+    os.replace(replaced, path)
+    assert log.append(_end(0)) == 41
 
 
 def test_runlog_two_processes_never_share_a_seq(tmp_path):

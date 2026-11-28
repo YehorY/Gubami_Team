@@ -396,15 +396,20 @@ def _contract_ref(raw: Any, ctx: _Ctx, summary: str | None = None) -> dict | Non
 
 def _ledger(db, entry_ids: list[str]) -> dict[str, dict]:
     """entry id -> {date, source, invoice_no, memo, amount, preparer_id, approver_id, lines}; one query."""
-    from auditclue.leads import query_rows, sql_list
+    from auditclue.leads import sql_list
 
     if not entry_ids:
         return {}
+    from auditclue.crosschecks.base import _content_key, cached_answer
+
     out: dict[str, dict] = {}
-    rows = query_rows(db, "SELECT entry_number, line, line_id, toString(posting_date) AS d, toString(source) AS source, "
-                          "document_number, memo, toString(account) AS account, toString(debit) AS debit, "
-                          "toString(credit) AS credit, preparer_id, approver_id FROM ledger_lines "
-                          f"WHERE entry_number IN {sql_list(sorted(set(entry_ids)))} ORDER BY entry_number, line")
+    # task 45: answered from the cross-check answer cache while the data is unchanged (key and invalidation:
+    # auditclue.crosschecks.base._ANSWERS); parsed as query_rows parses
+    rows = [json.loads(line) for line in cached_answer(db, _content_key(db), (
+        "SELECT entry_number, line, line_id, toString(posting_date) AS d, toString(source) AS source, "
+        "document_number, memo, toString(account) AS account, toString(debit) AS debit, "
+        "toString(credit) AS credit, preparer_id, approver_id FROM ledger_lines "
+        f"WHERE entry_number IN {sql_list(sorted(set(entry_ids)))} ORDER BY entry_number, line")).splitlines()]
     for r in rows:
         e = out.setdefault(r["entry_number"], {"date": r["d"][:10], "source": r["source"],
                                                "invoice_no": r["document_number"].strip() or None, "memo": r["memo"],
@@ -1027,7 +1032,8 @@ def not_to_blame(reasoning: str, accused: str, people, ctx: _Ctx) -> list[dict]:
     out = []
     for sentence in _sentences(line[len(NOT_TO_BLAME):].strip()):
         ids = NAMED_ID.findall(sentence)
-        ids += [pid for name, pid in staff.items() if re.search(rf"(?<!\w){re.escape(name)}(?!\w)", sentence)]
+        ids += [pid for name, pid in staff.items()  # task 45: a name must be in the sentence before its pattern is
+                if name in sentence and re.search(rf"(?<!\w){re.escape(name)}(?!\w)", sentence)]  # compiled
         ids = [i for i in dict.fromkeys(ids) if i != accused and i in ctx.persons]  # a person node of the snapshot
         if not ids:
             continue
@@ -1116,14 +1122,33 @@ class _Texts:
 
     def text(self, document_id: str) -> str | None:
         if document_id not in self._text:
-            from auditclue.contract import record_text
-
             path = self.files.get(document_id)
             try:
-                self._text[document_id] = record_text(path) if path is not None else None
+                self._text[document_id] = _record_text(path) if path is not None else None
             except Exception:  # noqa: BLE001 - an unreadable file gives no quote
                 self._text[document_id] = None
         return self._text[document_id]
+
+
+# Task 45: file -> its contract.record_text, kept across exports (every export re-extracted every served PDF and HTML).
+# Invalidation: keyed on the absolute path and the file's (device, inode, size, mtime_ns, ctime_ns); any write to or
+# replacement of the file changes the stat, so the text is extracted again. Bounded; cleared when full.
+_RECORD_TEXTS: dict[tuple, str] = {}
+_RECORD_TEXTS_MAX = 20_000
+
+
+def _record_text(path: Path) -> str:
+    from auditclue.contract import record_text
+
+    st = os.stat(path)
+    key = (str(Path(path).resolve()), st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+    text = _RECORD_TEXTS.get(key)
+    if text is None:
+        text = record_text(path)
+        if len(_RECORD_TEXTS) >= _RECORD_TEXTS_MAX:
+            _RECORD_TEXTS.clear()
+        _RECORD_TEXTS[key] = text
+    return text
 
 
 def verbatim_quote(fact, text: str | None) -> str | None:
@@ -1621,6 +1646,7 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
 
     for row in accusation_rows:
         row.pop("_record", None)
+    hyps_by_entry = _hyps_by_entry(hyps)  # task 45: for _request_hyps below
     snapshot = {
         "contract_version": CONTRACT_VERSION, "run_id": run_id, "generated_at": None,
         "profile": "final" if dataset == "final" else "practice", "dataset": dataset,
@@ -1635,7 +1661,7 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
         "findings": findings,
         "requests": [{"request_id": r.request_id, "api_request_id": r.api_request_id, "step": r.step,
                       "entry_ids": r.entry_ids,
-                      "hypothesis_ids": _request_hyps(r, hyp_index, hyps),
+                      "hypothesis_ids": _request_hyps(r, hyp_index, hyps, hyps_by_entry),
                       "selection_reason": r.choice_reason, "units": r.units, "charged": r.units > 0,
                       "cache_hit": False, "is_control": False}
                      for r in requests],
@@ -1652,10 +1678,25 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
     return snapshot, log_ctx
 
 
-def _request_hyps(req: _Request, hyp_index: dict, hyps: list) -> list[str]:
+def _request_hyps(req: _Request, hyp_index: dict, hyps: list,
+                  by_entry: dict[str, list[int]] | None = None) -> list[str]:
+    """`by_entry`: `_hyps_by_entry(hyps)` of this same list, when the caller asks for many requests (task 45: every
+    hypothesis was tested against every request); the same hypotheses in the same order."""
     out = [h for h in req.choice_hyps if h in hyp_index]
-    out += [h.hypothesis_id for h in hyps if set(req.entry_ids) & set(h.entry_ids)]
+    if by_entry is None:
+        out += [h.hypothesis_id for h in hyps if set(req.entry_ids) & set(h.entry_ids)]
+    else:
+        out += [hyps[i].hypothesis_id for i in sorted({i for e in req.entry_ids for i in by_entry.get(e, ())})]
     return list(dict.fromkeys(out))
+
+
+def _hyps_by_entry(hyps: list) -> dict[str, list[int]]:
+    """Entry id -> positions of the hypotheses naming it. Built per call site, never kept (no invalidation needed)."""
+    out: dict[str, list[int]] = {}
+    for i, h in enumerate(hyps):
+        for e in dict.fromkeys(h.entry_ids):
+            out.setdefault(e, []).append(i)
+    return out
 
 
 # ---------------------------------------------------------------- run log
@@ -1703,6 +1744,7 @@ def _events(inv, snapshot: dict, log_ctx: dict, existing: list[dict], approvals_
     """The events to append (event dict, ts), derived from the inputs and what the log already holds."""
     keys = _event_keys(existing)
     hyp_index = log_ctx["hyp_index"]
+    hyps_by_entry = _hyps_by_entry(log_ctx["hyps"])  # task 45: for _request_hyps below
     requests: list[_Request] = log_ctx["requests"]
     now = _now()
     out: list[tuple[dict, str]] = []
@@ -1752,7 +1794,7 @@ def _events(inv, snapshot: dict, log_ctx: dict, existing: list[dict], approvals_
             rts = _ts(req.record.get("at")) or now
             units = req.units
             out.append(({"type": "request", "step": step, "request_id": req.request_id, "entry_ids": req.entry_ids,
-                         "hypothesis_ids": _request_hyps(req, hyp_index, log_ctx["hyps"]),
+                         "hypothesis_ids": _request_hyps(req, hyp_index, log_ctx["hyps"], hyps_by_entry),
                          "selection_reason": req.choice_reason, "units": units, "charged": units > 0,
                          "cache_hit": False, "is_control": False, "budget_spent": req.budget_spent}, rts))
             served = []
@@ -1922,7 +1964,8 @@ def export(inv, out_dir: Path, *, force: bool = False, secrets_from=None) -> Exp
     found = problems(snapshot, root)
     if found:
         raise ExportError(f"the snapshot does not resolve ({len(found)} problems), e.g. {found[:3]}")
-    text = json.dumps(dump_snapshot(snapshot), ensure_ascii=False)
+    fresh = dump_snapshot(snapshot)  # task 45: dumped once (was three times); json.dumps and the writer only read it
+    text = json.dumps(fresh, ensure_ascii=False)
     secrets = _secrets(getattr(inv, "settings", None)) + _secrets(secrets_from)
     _scan(text, secrets, "snapshot.json")
 
@@ -1940,10 +1983,9 @@ def export(inv, out_dir: Path, *, force: bool = False, secrets_from=None) -> Exp
         old = json.loads(target.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         old = None
-    fresh = dump_snapshot(snapshot)
     if force or old is None or {k: v for k, v in old.items() if k != "generated_at"} != \
             {k: v for k, v in fresh.items() if k != "generated_at"}:
-        write_snapshot(snapshot, out_dir)
+        write_snapshot(snapshot, out_dir, dumped=fresh)
         written = True
 
     log = RunLog(out_dir, run_id=run_id)

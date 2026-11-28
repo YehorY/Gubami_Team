@@ -960,15 +960,17 @@ def _json_text(data: Any) -> str:
     return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
 
 
-def write_snapshot(snapshot: Snapshot, out_dir: Path = DEFAULT_OUT_DIR) -> Path:
-    """Write `snapshot.json` atomically (temp file in the same directory, then rename)."""
+def write_snapshot(snapshot: Snapshot, out_dir: Path = DEFAULT_OUT_DIR, *,
+                   dumped: dict[str, Any] | None = None) -> Path:
+    """Write `snapshot.json` atomically (temp file in the same directory, then rename). `dumped`: the caller's
+    `dump_snapshot(snapshot)` of this same snapshot, when it has one (task 45: not dumped again)."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / "snapshot.json"
     fd, tmp = tempfile.mkstemp(prefix=".snapshot.", suffix=".tmp", dir=out_dir)
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
-            f.write(_json_text(dump_snapshot(snapshot)))
+            f.write(_json_text(dump_snapshot(snapshot) if dumped is None else dumped))
             f.flush()
             os.fsync(f.fileno())
         os.chmod(tmp, 0o644)
@@ -1022,20 +1024,35 @@ class RunLog:
         with self._lock, open(self.path, "a+b") as f:
             _flock(f, True)
             try:
-                f.seek(0)
-                content = f.read().decode("utf-8", errors="replace")
-                lines = self._parse(content)
-                seq = (max(line["seq"] for line in lines) if lines else 0) + 1
+                # Task 45: the file is re-read under the lock only when it is not exactly as this instance's last
+                # append left it. Invalidation: the cache holds (device, inode, size, mtime_ns) taken by fstat after
+                # our own fsynced write; any write by anyone else (another process or another RunLog) changes the size
+                # or the mtime, and a replaced file changes the inode, so the next append re-reads and re-parses.
+                st = os.fstat(f.fileno())
+                stamp = (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns)
+                cached = getattr(self, "_tail", None)
+                if cached is not None and cached[0] == stamp:
+                    last, torn = cached[1], False
+                else:
+                    f.seek(0)
+                    content = f.read().decode("utf-8", errors="replace")
+                    lines = self._parse(content)
+                    last = max(line["seq"] for line in lines) if lines else 0
+                    torn = bool(content) and not content.endswith("\n")
+                seq = last + 1
                 data["seq"] = seq
                 out = dump_event(EVENT_ADAPTER.validate_python(data))
                 ordered = {k: out[k] for k in ("seq", "ts", "run_id", "type")}
                 ordered.update(out)
                 text = json.dumps(ordered, ensure_ascii=False, separators=(",", ":")) + "\n"
-                if content and not content.endswith("\n"):
+                if torn:
                     text = "\n" + text  # terminate a torn last line
+                self._tail = None  # nothing is trusted while the write is in flight
                 f.write(text.encode("utf-8"))
                 f.flush()
                 os.fsync(f.fileno())
+                st = os.fstat(f.fileno())
+                self._tail = ((st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns), seq)
             finally:
                 _flock(f, False)
         return seq
