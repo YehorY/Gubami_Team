@@ -181,8 +181,9 @@ def test_each_entry_records_why_it_is_included():
 
 def test_documents_trimmed_to_twenty_most_supported():
     case, facts, clerk = ghost_case(extra_docs=21)
-    payload, _ = built(case, facts, clerk)
-    assert len(payload["document_ids"]) == 20
+    payload, reasoning = built(case, facts, clerk)
+    assert 1 <= len(payload["document_ids"]) <= 20
+    assert all(d in reasoning for d in payload["document_ids"])  # each next to the claim it supports
     assert payload["document_ids"][0] in ("doc-ch1", "doc-ps2")  # most decisive first
     assert "doc-ch1" in payload["document_ids"]
 
@@ -253,9 +254,9 @@ def test_llm_rewording_that_adds_a_name_is_rejected():
 
 def test_llm_rewording_that_keeps_every_id_is_used():
     template = built()[1]
-    llm = FakeLlm(lambda t: t.replace("The ledger", "In the ledger, the books"))
+    llm = FakeLlm(lambda t: t.replace("The documents show", "In the documents one sees"))
     reworded = built(llm=llm)[1]
-    assert reworded != template and "In the ledger" in reworded
+    assert reworded != template and "In the documents one sees" in reworded
 
 
 def test_llm_rewording_with_forbidden_words_is_rejected():
@@ -670,3 +671,59 @@ def test_review_and_otp_rows_are_never_approvals(tmp_path):
             row("otp_issued", challenge_id="c-1", mode="vonage", issued_epoch=1, expires_epoch=301,
                 fingerprints={"F-1": fp}, vonage_request_id="v-1")]
     assert accuse.load_approvals(approvals_path=write_rows(tmp_path, rows), run_id=RUN) == []
+
+
+# ------------------------------------------------------------------ reasoning order (fix round 1, group 5)
+
+
+def two_leg_case():
+    case, facts, clerk = ghost_case()
+    extra = fact("doc-ch2", "entry_change_history", "changed_by", [GHOST_PAY2], CULPRIT, counterparty="p-90005",
+                 value="record", date="2025-05-08T10:00", name="Lior S. Benwick",
+                 quote="2025-05-08 10:00 | Lior S. Benwick (p-90001) | p-90005 | people | record | - | created")
+    facts.append(extra)
+    case.components.insert(1, comp("contradiction", "payments owed to p-90005 went to account ACCT-556, held by "
+                                   "Mei R. Oaks, their household contact", [extra.fact_id], ["doc-ch2"], [GHOST_PAY2]))
+    case.received.append("doc-ch2")
+    return case, facts, clerk
+
+
+def test_reasoning_order_did_then_documents_then_not_an_error_then_not_to_blame():
+    case, facts, clerk = two_leg_case()
+    _, text = built(case, facts, clerk)
+    did, shows = text.index("What Lior S. Benwick did"), text.index("The documents show")
+    knew, blame = text.index("This is not an error"), text.index("Odo T. Marrick only keyed")
+    assert did < shows < knew < blame
+    assert "Further documents" not in text
+
+
+def test_every_leg_of_the_scheme_is_shown():
+    case, facts, clerk = two_leg_case()
+    _, text = built(case, facts, clerk)
+    assert "ACCT-555" in text and "ACCT-556" in text and "doc-ch2" in text
+
+
+def test_names_not_internal_ids():
+    case, facts, clerk = two_leg_case()
+    _, text = built(case, facts, clerk)
+    outside_quotes = re.sub(r'"[^"]*"', "", text)
+    known = {p.person_id for p in people().persons()}
+    for rid in set(re.findall(r"p-9000\d", outside_quotes)) & known:
+        assert re.search(r"[A-Z][a-z]+ [A-Z]\. [A-Z][a-z]+ \(" + rid + r"[,)]", outside_quotes), rid
+    assert "Kenji Q. Shade (p-90004)" in outside_quotes
+
+
+def test_compact_mode_keeps_the_act_and_every_leg():
+    case, facts, clerk = two_leg_case()
+    by_id = {f.fact_id: f for f in facts}
+    entries = accuse.select_entries(case, by_id, people())
+    text = accuse._template(case, people(), by_id, entries, [], [clerk], [], None, compact=2)
+    assert "What Lior S. Benwick did" in text and "ACCT-555" in text and "ACCT-556" in text
+    assert "only keyed" not in text
+
+
+def test_a_forbidden_word_in_a_quote_drops_the_sentence_not_letters():
+    case, facts, clerk = ghost_case()
+    facts[0] = facts[0].model_copy(update={"quote": "Confidential: Scoresby approved the record"})
+    _, text = built(case, facts, clerk)
+    assert "tial: sby" not in text and not accuse.FORBIDDEN.search(text)

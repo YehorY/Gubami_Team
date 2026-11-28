@@ -279,97 +279,162 @@ def _sentence(text: str) -> str:
     return text if text.endswith(".") else text + "."
 
 
+STAFF_OR_PARTY_ID = re.compile(r"(?<![(\w-])((?:p|supplier|customer|vendor|landlord|lender)-\d+)\b(?!\))")
+
+
+def _id_names(people: PeopleGraph, cases: list[CaseFile], facts: list[Fact]) -> dict[str, str]:
+    """Internal IDs (staff, suppliers, customers) -> names, from the staff directory and the documents' own
+    "Name (id)" references."""
+    names: dict[str, str] = {}
+    for p in people.persons():
+        names[p.person_id] = p.name
+    for c in cases:
+        if c.hypothesis.subject_id and c.hypothesis.subject_name and c.hypothesis.subject_name != c.hypothesis.subject_id:
+            names.setdefault(c.hypothesis.subject_id, c.hypothesis.subject_name)
+    ref = re.compile(r"([A-Z][^()|;:]{1,80}?)\s*\(((?:p|supplier|customer|vendor|landlord|lender)-\d+)\)")
+    for f in facts:
+        for text in (f.quote, f.value or "", f.counterparty or ""):
+            for name, rid in ref.findall(text or ""):
+                names.setdefault(rid, name.strip())
+    return names
+
+
+def _with_names(text: str, names: dict[str, str]) -> str:
+    """People and companies by name: a bare internal ID becomes "Name (ID)"; "Name (ID)" is left alone."""
+    def put(m: re.Match) -> str:
+        rid = m.group(1)
+        name = names.get(rid)
+        if not name:
+            return rid
+        start = max(0, m.start() - len(name) - 2)
+        if text[start:m.start()].strip().endswith(name):
+            return rid
+        return f"{name} ({rid})"
+    return STAFF_OR_PARTY_ID.sub(put, text)
+
+
+def _quote(text: str, limit: int) -> str:
+    text = re.sub(r"\s+", " ", text.strip())
+    return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0] + " …"
+
+
 def _template(case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact], entries: list[CitedEntry],
               docs: list[str], around: list[CaseFile], also: list[CaseFile], ledger: LedgerLike | None,
-              compact: bool = False) -> str:
+              compact: int = 0) -> str:
+    """The reasoning, in this order: what the person did (their own acts and words, verbatim); what the
+    documents show for every leg of the scheme; why it is not an error; one sentence on who is not to blame.
+    Each document appears next to the claim it supports. `compact` (1, 2) shortens quotes, then drops the
+    not-to-blame sentence and keeps one knowledge sentence; the first two parts are always kept."""
     cases = [case, *also]
     person = people.by_id(case.person_id)
     name = person.name if person else case.person_name or case.person_id
     title = (person.title if person else case.title) or ""
     doc_kind = {f.document_id: f.doc_kind for f in by_id.values()}
     facts = list(by_id.values())
-    limit = 1 if compact else 3
+    quote_len = {0: 220, 1: 120}.get(compact, 80)
     schemes = list(dict.fromkeys(SCHEME_TEXT.get(c.hypothesis.scheme, f"is responsible for the {_words(c.hypothesis.scheme)}")
                                  for c in cases))
-    subjects = list(dict.fromkeys(c.hypothesis.subject_name or c.hypothesis.subject_id for c in cases
-                                  if c.hypothesis.subject_name or c.hypothesis.subject_id))
-    out = [f"{name} ({case.person_id}{', ' + title if title else ''}) {' and '.join(schemes)}"
-           f"{' (' + ', '.join(subjects[:3]) + ')' if subjects else ''}."]
     ids = [e.entry_id for e in entries]
-    shown = ids[:4 if compact else 8]
-    booking = f"The ledger books {len(ids)} entr{'y' if len(ids) == 1 else 'ies'} for this: {', '.join(shown)}"
-    if len(ids) > len(shown):
-        booking += f" and {len(ids) - len(shown)} more"
-    row = (ledger.rows(ids[:1]).get(ids[0]) if ledger is not None and ids else None) or {}
-    if row:
-        booking += (f"; {ids[0]} is booked as {row.get('source', '')} on {str(row.get('posting_date', ''))[:10]}, "
-                    f"\"{row.get('memo', '')}\"")
-        if row.get("amount"):
-            booking += f", {row['amount']}"
-    out.append(_sentence(booking))
-    seen: set[str] = set()
-
-    def components(name_: str) -> list:
-        found = []
-        for c in cases:
-            for comp in c.components:
-                key = _clean(comp.summary)
-                if comp.name == name_ and key not in seen:
-                    for earlier in sorted(seen, key=len, reverse=True):
-                        if len(earlier) > 40 and earlier in key:
-                            key = key.replace(earlier, "the discrepancy described above")
-                    seen.add(_clean(comp.summary))
-                    found.append(comp.model_copy(update={"summary": key}))
-        return found[:limit]
-
-    for comp in components("contradiction"):
-        out.append(_sentence(f"The documents show otherwise: {_clean(comp.summary)} "
-                             f"({_docs_text(comp.document_ids[:4], doc_kind)})"))
-    acts = []
+    out = [f"{name} ({case.person_id}{', ' + title if title else ''}) {' and '.join(schemes)}, on "
+           f"{len(ids)} ledger entr{'y' if len(ids) == 1 else 'ies'}: {', '.join(ids[:6])}"
+           f"{f' and {len(ids) - 6} more' if len(ids) > 6 else ''}."]
+    # 1. what the person did: own acts and own words, verbatim
+    acts, seen_acts = [], set()
     for c in cases:
         for _, f in _component_facts(c, by_id):
-            if f.person_id == case.person_id and f.kind in ACT_KINDS and \
-                    (f.document_id, f.quote.strip()) not in {(a.document_id, a.quote.strip()) for a in acts}:
+            key = re.sub(r"\s+", " ", f.quote.strip())
+            if f.person_id == case.person_id and f.kind in ACT_KINDS and key not in seen_acts:
+                seen_acts.add(key)
                 acts.append(f)
+    acts.sort(key=lambda f: (f.kind not in ("statement", "sent_message"), f.date or "", f.document_id))
     if acts:
-        did = "; ".join(f"{f.doc_kind.replace('_', ' ')} {f.document_id} records \"{f.quote.strip()[:160]}\""
-                        for f in acts[:limit])
-        out.append(_sentence(f"What {name} did: {did}"))
-    for comp in components("own_benefit"):
-        out.append(_sentence(f"How {name} benefits: {_clean(comp.summary)} ({_docs_text(comp.document_ids[:4], doc_kind)})"))
-    for comp in components("knowledge"):
-        out.append(_sentence(f"How we know {name} knew: {_clean(comp.summary)} "
-                             f"({_docs_text(comp.document_ids[:4], doc_kind)})"))
-    for name_ in ("motive", "decision"):
-        for comp in components(name_):
-            out.append(_sentence(f"{name_.capitalize()}: {_clean(comp.summary)} ({_docs_text(comp.document_ids[:3], doc_kind)})"))
-    blameless = _not_to_blame(case, around, people, set(ids))
-    if blameless:
-        out.append(blameless)
+        did = "; ".join(f"\"{_quote(f.quote, quote_len)}\" ({f.doc_kind.replace('_', ' ')} {f.document_id})"
+                        for f in acts[:4 if not compact else 3])
+        out.append(_sentence(f"What {name} did, in the documents' own words: {did}"))
+    # 2. what the documents show, for every leg (every contradiction and benefit, deduplicated)
+    seen: list[str] = []
+    for comp_name, lead_in in (("contradiction", "The documents show"), ("own_benefit", "The money benefits " + name)):
+        for c in cases:
+            for comp in c.components:
+                if comp.name != comp_name:
+                    continue
+                summary = _clean(comp.summary)
+                if summary in seen or re.sub(r"doc-\w+", "", summary) in {re.sub(r"doc-\w+", "", x) for x in seen}:
+                    continue
+                for earlier in sorted(seen, key=len, reverse=True):
+                    if len(earlier) > 40 and earlier in summary:
+                        summary = summary.replace(earlier, "the discrepancy described above")
+                seen.append(_clean(comp.summary))
+                summary = _shorten(summary, {0: 1200, 1: 450}.get(compact, 300))
+                out.append(_sentence(f"{lead_in}: {summary} ({_docs_text(comp.document_ids[:4], doc_kind)})"))
+    # 3. why it is not an error
+    knowing = []
+    for c in cases:
+        for comp in c.components:
+            if comp.name in ("knowledge", "motive", "decision") and _clean(comp.summary) not in seen:
+                seen.append(_clean(comp.summary))
+                knowing.append(comp)
+    for comp in knowing[:1 if compact >= 2 else 3]:
+        out.append(_sentence(f"This is not an error: {_clean(comp.summary)} ({_docs_text(comp.document_ids[:3], doc_kind)})"))
+    # 4. who is not to blame
+    if compact < 2:
+        blameless = _not_to_blame(case, around, people, set(ids))
+        if blameless:
+            out.append(blameless)
     text = " ".join(out)
-    missing = [d for d in docs if d not in text]
-    if missing:
-        text += " " + _sentence(f"Further documents cited: {_docs_text(missing, doc_kind)}")
-    return _restore_ids(text, facts)
+    return _with_names(_restore_ids(text, facts), _id_names(people, cases, facts))
 
 
 def _not_to_blame(case: CaseFile, around: list[CaseFile], people: PeopleGraph, entries: set[str]) -> str:
-    lines = []
+    keyed, approved = [], []
     for other in around:
-        if other.person_id == case.person_id or not other.not_to_blame or other.status not in ("open", "cleared"):
+        if other.person_id == case.person_id or other.status not in ("open", "cleared"):
             continue
         roles = {r.role for r in other.roles}
-        if not roles & {"preparer", "approver"}:
-            continue
         person = people.by_id(other.person_id)
         who = person.name if person else other.person_name or other.person_id
-        line = f"{who} {other.not_to_blame}"
-        if line not in lines:
-            lines.append(line)
-    if not lines:
+        if "preparer" in roles and who not in keyed:
+            keyed.append(who)
+        elif "approver" in roles and who not in approved:
+            approved.append(who)
+    parts = []
+    if keyed:
+        parts.append(f"{', '.join(keyed[:3])} only keyed the entries")
+    if approved:
+        parts.append(f"{', '.join(approved[:3])} only approved {'them' if keyed else 'the entries'}")
+    if not parts:
         return ""
-    return _sentence("The people who keyed or approved these entries are not to blame on these documents: "
-                     + "; ".join(lines[:3]))
+    return _sentence(" and ".join(parts) + "; no document shows them arranging the payments or benefiting")
+
+
+def _sentences(text: str) -> list[str]:
+    """Split into sentences, never inside a quotation."""
+    out, start = [], 0
+    for m in re.finditer(r"(?<=[.!?])\s+(?=[A-Z\"])", text):
+        if text[start:m.start()].count('"') % 2 == 0 and text[:m.start()].count('"') % 2 == 0:
+            out.append(text[start:m.start()])
+            start = m.end()
+    out.append(text[start:])
+    return [s for s in out if s]
+
+
+def _drop_forbidden(text: str) -> str:
+    """Drop any sentence carrying a word that does not belong in the reasoning (never edit inside a quote)."""
+    return " ".join(s for s in _sentences(text) if not FORBIDDEN.search(s))
+
+
+def _shorten(summary: str, limit: int) -> str:
+    """A long summary cut at a clause boundary ("; ") outside quotations, at most `limit` characters."""
+    if len(summary) <= limit:
+        return summary
+    parts, kept = summary.split("; "), []
+    for part in parts:
+        candidate = "; ".join([*kept, part])
+        if len(candidate) > limit and kept and candidate.count('"') % 2 == 0:
+            break
+        kept.append(part)
+    text = "; ".join(kept)
+    return text if text.count('"') % 2 == 0 else summary[:limit].rsplit('"', 1)[0].rstrip("; :")
 
 
 class Reworded(BaseModel):
@@ -415,13 +480,15 @@ def write_reasoning(case: CaseFile, people: PeopleGraph, llm=None, *, facts: Ite
         received |= set(c.received)
     entries = select_entries(case, by_id, people, also=also, ledger=ledger)
     docs = select_documents(case, by_id, received, also=also)
-    text = _template(case, people, by_id, entries, docs, around, also, ledger)
-    if len(text) > MAX_REASONING:
-        text = _template(case, people, by_id, entries, docs, around, also, ledger, compact=True)
-    if len(text) > MAX_REASONING:
-        text = text[:MAX_REASONING - 1].rsplit(" ", 1)[0] + "."
-    if FORBIDDEN.search(text):  # a document quote may carry such a word; drop that wording, keep the facts
-        text = FORBIDDEN.sub("", text)
+    for compact in (0, 1, 2):
+        text = _drop_forbidden(_template(case, people, by_id, entries, docs, around, also, ledger, compact=compact))
+        if len(text) <= MAX_REASONING:
+            break
+    if len(text) > MAX_REASONING:  # still too long: whole sentences go from the end, never mid-quote
+        sentences = _sentences(text)
+        while len(" ".join(sentences)) > MAX_REASONING and len(sentences) > 2:
+            sentences.pop()
+        text = " ".join(sentences)
     if llm is not None:
         try:
             result = llm.extract([REWORD_PROMPT, text], Reworded)
@@ -456,6 +523,8 @@ def build_payload(case: CaseFile, people: PeopleGraph, reasoning: str, *, facts:
     by_id = _facts_by_id(facts)
     entries = [e.entry_id for e in select_entries(case, by_id, people, also=also, ledger=ledger)]
     docs = select_documents(case, by_id, set(received), also=also)
+    mentioned = [d for d in docs if d in reasoning]
+    docs = mentioned or docs  # every cited document sits next to the claim it supports in the reasoning
     if not entries:
         raise ValueError("no entry ties this person to the scheme")
     if not docs:
