@@ -34,11 +34,11 @@ that were not measured say "set after tonight's cold start".
 
 ## 08:45 go / no-go (at most twelve lines; any "no" is fixed or decided before 09:00)
 
-1. Operator laptop only: `git status` clean on `main`, `uv sync` done, other terminals closed.
-2. `.env` has `AUDIT_CLUE_TOKEN`, both Gemini keys, Tavily key, Vonage key/secret/number; `AUDITCLUE_UI_TOKEN` set.
-3. Both Gemini keys answer; Tavily answers; Vonage balance checked; one test SMS arrived on the stage phone.
+1. Operator laptop: `uv run python scripts/preflight.py --dataset final`: all PASS, or a named person accepts each WARN.
+2. Laptop #2: `uv run python scripts/preflight.py --dataset final --offline --standby` the same way (STANDBY.md).
+3. One test SMS arrived on the stage phone (preflight sends none); other terminals closed.
 4. Phone tethering tested on the operator laptop (venue Wi-Fi fallback).
-5. Backup target (second laptop or USB) mounted and the rsync line below run once.
+5. Backup target (laptop #2 or USB) reachable: `scripts/backup_state.sh practice <TARGET> --once` printed "backup ok".
 6. `uv run pytest tests/test_adapter.py` and `tests/test_accuse.py` green (separate processes).
 7. `RUNBOOK.md` commands for pbc-resolve, `--replace` and withdraw read by the operator.
 8. `cases promote` rehearsed once on practice (it sends nothing).
@@ -82,6 +82,7 @@ done
 cd -
 ls data/final/raw        # ingest expects ledger.csv.gz and records.zip; rename if the server named them otherwise
 uv run python -m auditclue.run ingest final       # prints the columns it found by meaning; stops on anything unclear
+scripts/backup_state.sh final <TARGET>            # OWN terminal, until 14:00: state, documents, out/ every 10 min (STANDBY.md)
 uv run python -m auditclue.run opening final      # free, offline, ~2 min at 1M lines: writes data/final/state/opening.md
 uv run python -m auditclue.run coverage final     # free: parse rates per ledger source (while the others read)
 uv run python -m auditclue.run leads final        # free: leads, notes, top of the payee sweep list
