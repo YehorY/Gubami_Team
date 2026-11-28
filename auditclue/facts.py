@@ -9,8 +9,12 @@ Field conventions:
   For non-person kinds (`amount`, `bank_account`, `field`, ...) in a document that is about one
   employee (it carries a `Person ID` row), the subject is that employee; otherwise it is empty.
 - `resolution` says how `person_id` was found: `id` (written next to the name, or the document's
-  own `Person ID` row), `name` (exact match on the staff list after case/whitespace
+  own `Person ID` row, and confirmed by the staff list when one is given), `id_unknown` (the written
+  ID is not on the staff list; kept as written), `id_name_mismatch` (the staff list gives that ID to
+  a different name; kept as written), `name` (exact match on the staff list after case/whitespace
   normalisation), or None (unresolved: the name stays in `subject_name`).
+- A `field` (or any other kind) whose value is written `Name (p-xxxxx)` carries that person, even
+  when its label is not one the reader knows; the label is kept as written.
 - `counterparty` is what the fact is about: the registered entity for `owner_of`/`director`, the
   other party of a message, the record changed for `changed_by`, the first cell of a table row for
   row facts, otherwise the document's own reference (`PO-60186`, `ACCT-...`).
@@ -100,7 +104,7 @@ class Fact(BaseModel):
     label: str | None = None
     subject_name: str | None = None
     person_id: str | None = None
-    resolution: Literal["id", "name"] | None = None
+    resolution: Literal["id", "name", "id_unknown", "id_name_mismatch"] | None = None
     counterparty: str | None = None
     value: str | None = None
     date: str | None = None
@@ -108,6 +112,7 @@ class Fact(BaseModel):
     locator: str
     details: dict[str, str] = Field(default_factory=dict)
     source: Literal["parser", "llm"] = "parser"
+    unverified_quote: bool = False  # an LLM fact from a document with no text to check the quote against
 
     def model_post_init(self, __context) -> None:
         if not self.fact_id:

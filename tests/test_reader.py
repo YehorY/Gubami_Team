@@ -190,7 +190,9 @@ def test_registry_owners_and_directors():
 def test_change_history_csv():
     facts = read_document(fixture_doc("entry_change_history-12322"), PEOPLE, None)
     change = only(facts, "changed_by", value="payroll_status")
-    assert (change.subject_name, change.person_id, change.resolution) == ("Jonas W. Caldfield", "p-00151", "id")
+    # written ID kept; the small fake staff list does not know p-00151, so it is flagged, not accepted
+    assert (change.subject_name, change.person_id, change.resolution) == ("Jonas W. Caldfield", "p-00151",
+                                                                           "id_unknown")
     assert change.counterparty == "p-00317"
     assert change.date == "2025-03-31"
     assert change.details["Old value"] == "leaver" and change.details["New value"] == "active"
@@ -218,7 +220,8 @@ def test_customer_master_single_row_table():
 def test_payslip_primary_person_and_inline_header():
     facts = read_document(fixture_doc("payslip-2034"), PEOPLE, None)
     employee = only(facts, "employee", locator='party "Employee"')
-    assert (employee.subject_name, employee.person_id, employee.resolution) == ("Alex N. Blackton", "p-00023", "id")
+    assert (employee.subject_name, employee.person_id, employee.resolution) == ("Alex N. Blackton", "p-00023",
+                                                                                 "id_unknown")
     paid_to = only(facts, "payee_account")
     assert paid_to.value == "ACCT-381911530995" and paid_to.person_id == "p-00023"
     assert only(facts, "date", label="Pay date").value == "2025-01-27"
@@ -251,7 +254,8 @@ def test_unknown_person_kept_unmatched():
     assert resolve("  freya   b. WINLEY ") == ("Freya B. Winley", "p-00184", "name")
     assert resolve("Freya Winley") == ("Freya Winley", None, None)  # no fuzzy matching
     assert resolve("Winley") == ("Winley", None, None)  # the sloppy by_name is re-checked
-    assert resolve("Someone Else (p-99999)") == ("Someone Else", "p-99999", "id")  # written ID wins
+    assert resolve("Someone Else (p-99999)") == ("Someone Else", "p-99999", "id_unknown")  # kept, flagged
+    assert resolve("Freya B. Winley (p-00294)") == ("Freya B. Winley", "p-00294", "id_name_mismatch")
 
 
 # --- correspondence -------------------------------------------------------------------------
@@ -356,8 +360,12 @@ def test_facts_are_cached(tmp_path, monkeypatch):
     assert not list(cache.glob("*.tmp"))
 
     monkeypatch.setattr(reader, "READER_VERSION", reader.READER_VERSION + 1)
+    assert read_document(doc, PEOPLE, llm, cache_dir=cache) == first  # LLM facts of the same file are reused
+    assert len(llm.calls) == 1
+    assert json.loads((cache / f"{doc.document_id}.json").read_text())["reader_version"] == reader.READER_VERSION
+    doc.path.write_bytes(doc.path.read_bytes() + b"\n%changed")
     read_document(doc, PEOPLE, llm, cache_dir=cache)
-    assert len(llm.calls) == 2  # a new reader version invalidates the cache
+    assert len(llm.calls) == 2  # a changed file is read again
 
     # entry_ids come from the current document, not the cache
     later = doc.model_copy(update={"entry_ids": ["GJ-2025-0000099", "GJ-2025-0000100"]})
@@ -430,3 +438,244 @@ def test_llm_failure_keeps_parsed_facts_and_leaves_document_pending(tmp_path, ca
     assert len([f for f in facts if f.kind == "sent_message"]) == 3
     assert json.loads((tmp_path / f"{doc.document_id}.json").read_text())["llm_pending"] is True
     assert "ValueError" in capsys.readouterr().err
+
+
+# --- fix round 1: reviewer probes as regression tests ---------------------------------------
+
+STAFF = FakePeople(("p-00001", "Ann B. Example"), ("p-00002", "Bob C. Sample"))
+
+
+def make_doc(tmp_path: Path, name: str, text: str, content_type: str = "") -> Document:
+    path = tmp_path / name
+    path.write_text(text)
+    return Document(document_id="doc-" + name.split(".")[0], filename=name, path=path, content_type=content_type,
+                    entry_ids=["E1"])
+
+
+PERSONNEL_PROBE = """<html><head><title>Personnel file 1</title></head><body><table class="kv">
+<tr><th>Employee</th><td>Ann B. Example</td></tr><tr><th>Person ID</th><td>p-00001</td></tr></table>
+<section><h3>Dependants</h3><table class="lines"><tr><th>Name</th><th>Relationship</th></tr>
+<tr><td>John Q. Other</td><td>son</td></tr></table></section>
+<section><h3>Previous employees in role</h3><table class="lines"><tr><th>Employee</th><th>Until</th></tr>
+<tr><td>Bob C. Sample</td><td>2024-01-01</td></tr><tr><td>Carl X. Gone</td><td>2023-01-01</td></tr></table></section>
+</body></html>"""
+
+
+def test_bare_names_in_tables_never_inherit_the_document_person_id(tmp_path):
+    facts = read_document(make_doc(tmp_path, "personnel_file-p-00001.html", PERSONNEL_PROBE), STAFF, None)
+    header = only(facts, "employee", label="Employee", locator='table.kv row "Employee"')
+    assert (header.person_id, header.resolution) == ("p-00001", "id")
+    in_table = {f.subject_name: f for f in facts if f.kind == "employee" and f.locator.startswith("lines")}
+    assert (in_table["Bob C. Sample"].person_id, in_table["Bob C. Sample"].resolution) == ("p-00002", "name")
+    assert (in_table["Carl X. Gone"].person_id, in_table["Carl X. Gone"].resolution) == (None, None)
+    assert not [f for f in facts if f.person_id == "p-00001" and "John Q. Other" in (f.quote or "")
+                and f.kind in ("employee", "field") and f.subject_name == "John Q. Other"]
+    assert all(f.subject_name != "John Q. Other" or f.person_id is None for f in facts)
+
+
+THING_PROBE = """<html><head><title>Thing T-1</title></head><body><table class="kv">
+<tr><th>Requested by</th><td>Ann B. Example (p-00001)</td></tr>
+<tr><th>Reviewed by</th><td>Ann B. Example (p-00001)</td></tr>
+<tr><th>Second approver</th><td>Bob C. Sample (p-00002)</td></tr>
+<tr><th>Approved by</th><td>Ann Example</td></tr>
+<tr><th>Released by</th><td>Zed Q. Nobody (p-77777)</td></tr>
+<tr><th>Prepared by</th><td>Ann B. Example (p-00001); Bob C. Sample (p-00002)</td></tr>
+</table></body></html>"""
+
+
+def test_unlisted_labels_keep_the_person_link_and_multiple_people_split(tmp_path):
+    facts = read_document(make_doc(tmp_path, "thing-1.html", THING_PROBE), STAFF, None)
+    reviewed = only(facts, "field", label="Reviewed by")
+    assert (reviewed.subject_name, reviewed.person_id, reviewed.resolution) == ("Ann B. Example", "p-00001", "id")
+    assert only(facts, "field", label="Second approver").person_id == "p-00002"
+    assert only(facts, "approved_by").person_id is None  # "Ann Example" is not an exact staff name
+    released = only(facts, "released_by")
+    assert (released.person_id, released.resolution) == ("p-77777", "id_unknown")
+    prepared = sorted((f.subject_name, f.person_id) for f in facts if f.kind == "prepared_by")
+    assert prepared == [("Ann B. Example", "p-00001"), ("Bob C. Sample", "p-00002")]
+
+
+def test_csv_unlisted_person_column_gives_a_fact_per_cell(tmp_path):
+    text = """Record,Review log\nSource,Co\nJournal entry,GJ-2025-0000009\n\nStep,Reviewed by,Approved by,On
+1,Ann B. Example (p-00001),Bob C. Sample (p-00002),2025-01-02
+2,Bob C. Sample (p-00002),Ann B. Example (p-00001),2025-01-03
+"""
+    facts = read_document(make_doc(tmp_path, "review_log-9.csv", text), STAFF, None)
+    reviewed = sorted((f.person_id, f.date) for f in facts if f.label == "Reviewed by")
+    assert reviewed == [("p-00001", "2025-01-02"), ("p-00002", "2025-01-03")]
+    assert len([f for f in facts if f.kind == "approved_by"]) == 2
+
+
+def test_change_columns_in_any_order(tmp_path):
+    vendor = """Record,Supplier bank detail change notices\nSource,Co\nSupplier ID,supplier-00001\nSupplier,Acme Ltd
+
+Effective on,New remittance account,Reason given,Changed by
+2025-02-03,ACCT-111,Supplier letter,Ann B. Example (p-00001)\n2025-03-04,ACCT-222,Phone call,Bob C. Sample
+"""
+    facts = read_document(make_doc(tmp_path, "vendor_change_history-supplier-1.csv", vendor), STAFF, None)
+    changes = sorted((f.person_id, f.resolution) for f in facts if f.kind == "changed_by")
+    assert changes == [("p-00001", "id"), ("p-00002", "name")]
+    history = """Record,Change history\nSource,Co\nJournal entry,GJ-2025-0000009
+
+Record,Record type,Field,Old value,New value,Changed by,Changed at
+p-00002,people,leave_date,2025-03-30,2025-04-30,Ann B. Example (p-00001),2025-05-01 10:00
+"""
+    change = only(read_document(make_doc(tmp_path, "entry_change_history-9.csv", history), STAFF, None),
+                  "changed_by")
+    assert (change.date, change.counterparty, change.value) == ("2025-05-01", "p-00002", "leave_date")
+
+
+REGISTRY_PDF_PROBE = """            REGISTRAR
+                                                            Registration number REG-1
+ENTITY                                                         Acme Co
+LEGAL FORM                                               Corporation
+                                                                            SHAREHOLDERS
+  NAME                                                                          HOLDING                     SINCE
+  Laura C. Halby                                                                33 percent                  23 Mar 2021
+  Maria J. Winmore-Castellanos de la                                            33 percent                  23 Mar 2021
+  Fuente
+  Tariq W. Cromworth                                                            34 percent                  23 Mar 2021
+  Ann B. Example                                                                                            23 Mar 2021
+  Bob C. Sample                                                                 10 percent                  23 Mar 2021
+"""
+
+WIRE_PDF_PROBE = """   Bank                                Wire instruction
+   Prepared by          Ann B. Example (p-00001)                Approved by         Bob C. Sample (p-00002)
+   Released by
+   Bob C. Sample (p-00002)
+   Value date 03/04/2025        Beneficiary name     Acme Holdings
+   AMOUNT
+   USD 65,269.74
+   Reviewed by      Ann B. Example (p-00001)
+"""
+
+
+def fake_pdf(tmp_path, monkeypatch, name, text):
+    monkeypatch.setattr(reader, "pdf_pages", lambda path: [text])
+    path = tmp_path / name
+    path.write_bytes(b"%PDF-1.4 probe " + name.encode())
+    return Document(document_id="doc-" + name.split(".")[0], filename=name, path=path,
+                    content_type="application/pdf", entry_ids=["E1"])
+
+
+def test_pdf_table_keeps_every_row_and_joins_wrapped_cells(tmp_path, monkeypatch):
+    doc = fake_pdf(tmp_path, monkeypatch, "registry_extract-REG-1.pdf", REGISTRY_PDF_PROBE)
+    facts = read_document(doc, STAFF, None, cache_dir=tmp_path / "facts")
+    owners = {f.subject_name: f.value for f in facts if f.kind == "owner_of"}
+    assert owners == {"Laura C. Halby": "33 percent", "Maria J. Winmore-Castellanos de la Fuente": "33 percent",
+                      "Tariq W. Cromworth": "34 percent", "Ann B. Example": None, "Bob C. Sample": "10 percent"}
+    assert all(f.counterparty == "Acme Co" for f in facts if f.kind == "owner_of")
+    cached = json.loads((tmp_path / "facts" / f"{doc.document_id}.json").read_text())
+    assert cached["parse_warnings"] and cached["llm_pending"] is True  # a joined cell is checked by the LLM
+
+
+def test_pdf_unlisted_label_lone_label_and_person_link(tmp_path, monkeypatch):
+    doc = fake_pdf(tmp_path, monkeypatch, "wire_instruction-1.pdf", WIRE_PDF_PROBE)
+    facts = read_document(doc, STAFF, None)
+    assert only(facts, "field", label="Reviewed by").person_id == "p-00001"
+    assert only(facts, "released_by").person_id == "p-00002"
+    assert only(facts, "prepared_by").person_id == "p-00001"
+    assert only(facts, "approved_by").person_id == "p-00002"
+    assert only(facts, "date", label="Value date").value == "2025-03-04"
+    assert only(facts, "amount", label="AMOUNT").value == "65269.74"
+
+
+def test_rent_invoice_pdf_issuer_and_date():
+    facts = read_document(fixture_doc("rent_invoice-17"), PEOPLE, ExplodingLlm())
+    issuer = only(facts, "issuer")
+    assert issuer.subject_name == "Braxington Properties LLC" and issuer.value == "REGX-54612258"
+    assert only(facts, "date", label="DATE").value == "2025-01-02"
+    assert only(facts, "field", label="Premises").value == "Vacuum test facility (SITE-04), 664 Station Lane, Dunmore"
+    assert only(facts, "amount", label="Total due").value == "17000.00"
+
+
+def test_contract_file_pdfs_name_the_counterparty():
+    for part, name in (("supplier_contract_file-supplier-00243", "Wexley Consulting Co"),
+                       ("contract_file-customer-000641", "Quorridge Mining Consortium Inc")):
+        facts = read_document(fixture_doc(part), PEOPLE, ExplodingLlm())
+        assert name in {f.subject_name for f in facts if f.kind == "party"}, part
+
+
+def test_payslip_pdf_earnings_lines_are_kept():
+    facts = read_document(fixture_doc("payslip-12322"), PEOPLE, ExplodingLlm())
+    assert only(facts, "amount", label="Severance pay").value == "4374.83"
+    assert only(facts, "amount", label="Tax and contributions withheld").value == "962.46"
+    assert only(facts, "issuer").subject_name == "Anron Manufacturing, Inc."
+
+
+def test_staff_list_change_is_not_hidden_by_the_cache(tmp_path, capsys):
+    text = ('<html><head><title>Account holder ACCT-1</title></head><body><table class="kv">'
+            '<tr><th>Account</th><td>ACCT-1</td></tr><tr><th>Account holder</th><td>Ann B. Example</td></tr>'
+            '<tr><th>Bank</th><td>X Bank</td></tr></table></body></html>')
+    doc = make_doc(tmp_path, "account_holder-ACCT-1.html", text, "text/html")
+    cache = tmp_path / "cache"
+    empty = reader.StaffDirectory.load(tmp_path / "missing.csv")
+    assert "staff" in capsys.readouterr().err.lower()
+    assert only(read_document(doc, empty, None, cache_dir=cache), "account_holder").person_id is None
+    holder = only(read_document(doc, STAFF, None, cache_dir=cache), "account_holder")
+    assert (holder.person_id, holder.resolution) == ("p-00001", "name")
+
+
+def test_logged_by_counterparty_is_the_document_reference():
+    logged = only(read_document(fixture_doc("goods_receipt-328"), PEOPLE, None), "logged_by")
+    assert logged.counterparty == "PO-60252"
+
+
+def test_receipt_counterparty_is_the_receipt_number():
+    facts = read_document(fixture_doc("expense_receipt-12954.2"), PEOPLE, None)
+    assert {f.counterparty for f in facts} == {"R8034601"}
+
+
+def test_claim_lines_give_amounts_per_merchant():
+    facts = read_document(fixture_doc("claim_form-12954"), PEOPLE, None)
+    lines = {f.counterparty: f for f in facts if f.kind == "amount" and f.label == "Claimed"}
+    assert lines["Drivewell Car Rental"].value == "96.58" and lines["Drivewell Car Rental"].date == "2025-04-05"
+    assert set(lines) == {"Paper and Ink", "Drivewell Car Rental", "Skyline Air"}
+    assert all(f.label for f in facts if f.kind == "line")
+
+
+def test_message_statements_are_statements_by_the_sender(tmp_path):
+    llm = FakeLlm([{"kind": "approved_by", "subject_name": "Someone Else", "quote": "Keyed in error on my side.",
+                    "value": "x", "message_index": 2}])
+    facts = read_document(fixture_doc("entry_correspondence-21317"), PEOPLE, llm, cache_dir=tmp_path)
+    statement = only(facts, "statement")
+    assert (statement.subject_name, statement.person_id) == ("Nico D. Garfield", "p-00202")
+
+
+def test_textless_document_llm_facts_are_marked_unverified(tmp_path):
+    llm = FakeLlm([{"kind": "amount", "label": "Total", "quote": "Total 5.00", "value": "5.00"}])
+    facts = read_document(blank_pdf_doc(tmp_path), PEOPLE, llm)
+    assert only(facts, "amount").unverified_quote is True
+
+
+def test_new_reader_version_keeps_llm_facts_without_a_call(tmp_path, monkeypatch):
+    doc = fixture_doc("entry_correspondence-21317")
+    llm = FakeLlm([{"kind": "statement", "subject_name": "Nico D. Garfield", "quote": "Keyed in error on my side.",
+                    "value": "admits a keying error", "message_index": 2}])
+    read_document(doc, PEOPLE, llm, cache_dir=tmp_path)
+    monkeypatch.setattr(reader, "READER_VERSION", reader.READER_VERSION + 1)
+    facts = read_document(doc, PEOPLE, None, cache_dir=tmp_path)
+    assert only(facts, "statement").quote == "Keyed in error on my side."
+    cached = json.loads((tmp_path / f"{doc.document_id}.json").read_text())
+    assert cached["reader_version"] == reader.READER_VERSION and cached["llm_pending"] is False
+    assert len(llm.calls) == 1
+
+
+def test_person_mention_counts_occurrences_not_ids(tmp_path):
+    text = ('<html><head><title>Note N-1</title></head><body><table class="kv"><tr><th>Requested by</th>'
+            '<td>Ann B. Example (p-00001)</td></tr></table><p>Countersigned: Ann B. Example (p-00001) and'
+            ' Bob C. Sample (p-00002)</p></body></html>')
+    facts = read_document(make_doc(tmp_path, "note-1.html", text, "text/html"), STAFF, None)
+    assert sorted(f.person_id for f in facts if f.kind == "person_mention") == ["p-00001", "p-00002"]
+
+
+def test_resolver_never_returns_an_id_for_text_with_several_people():
+    resolve = reader.PersonResolver(STAFF)
+    assert resolve("Ann B. Example (p-00001); Bob C. Sample (p-00002)")[1:] == (None, None)
+    assert resolve("Ann B. Example (p-00001) and Bob C. Sample")[1:] == (None, None)
+
+
+def test_one_row_table_naming_someone_is_not_attributed_to_the_employee(tmp_path):
+    facts = read_document(make_doc(tmp_path, "personnel_file-p-00001.html", PERSONNEL_PROBE), STAFF, None)
+    dependant = [f for f in facts if "Dependants" in f.locator]
+    assert dependant and all(f.person_id is None for f in dependant)

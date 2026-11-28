@@ -53,6 +53,8 @@ class Parsed:
     tables: list[Table] = field(default_factory=list)
     messages: list[Message] = field(default_factory=list)
     text: str = ""
+    warnings: list[str] = field(default_factory=list)  # what the parser was unsure about
+    unsure: bool = False  # True: the facts may be incomplete or wrong; the LLM should check the document
 
 
 # --- normalisation ---------------------------------------------------------------------------
@@ -187,6 +189,16 @@ SECTION_COLUMNS: list[tuple[tuple[str, ...], str, str, str | None]] = [
 
 # For row facts of these kinds, the value comes from this column.
 ROW_VALUE_COLUMN = {"changed_by": "field", "owner_of": "holding", "director": "role"}
+
+# For row facts of these kinds, the date comes from this column (else: first timestamp, then first date).
+ROW_DATE_COLUMN = {"changed_by": "changed at"}
+
+# For row facts of these kinds, the counterparty comes from this column (else: the row key or the document).
+ROW_COUNTERPARTY_COLUMN = {"changed_by": "record"}
+
+# A multi-row table with one of these columns lists amounts per party (claim lines, invoice lines):
+# each amount-like cell becomes an `amount` fact with that party as counterparty.
+LINE_PARTY_COLUMNS = {"merchant", "vendor", "payee", "supplier", "customer"}
 
 AMOUNT_HINTS = ("amount", "total", "price", "pay", "value", "paid", "claimed", "cost", "balance", "limit",
                 "payout", "target", "booked", "debit", "credit", "tax", "variance", "withheld", "due", "net",

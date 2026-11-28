@@ -34,7 +34,16 @@ from auditclue.reader_common import (
     normalise_date,
 )
 from auditclue.reader_csv import parse_csv
-from auditclue.reader_facts import PeopleLike, PersonLike, PersonResolver, _Builder, build_facts, doc_kind
+from auditclue.reader_facts import (
+    PeopleLike,
+    PersonLike,
+    PersonResolver,
+    _Builder,
+    apply_people,
+    build,
+    build_facts,  # noqa: F401 - re-exported
+    doc_kind,
+)
 from auditclue.reader_html import parse_html
 from auditclue.reader_llm import _format, _squash, llm_document, llm_messages
 from auditclue.reader_pdf import parse_pdf_text, pdf_pages
@@ -42,7 +51,7 @@ from auditclue.reader_pdf import parse_pdf_text, pdf_pages
 __all__ = ["READER_VERSION", "Fact", "PeopleLike", "PersonLike", "PersonResolver", "doc_kind", "normalise_amount",
            "normalise_date", "read_all", "read_document"]
 
-READER_VERSION = 1
+READER_VERSION = 2
 USABLE_MIN_PAIRS = 3  # fewer labelled values than this (and no table rows) = the code could not read it
 
 
@@ -67,60 +76,93 @@ def _usable(parsed: Parsed | None) -> bool:
     return len(pairs) >= USABLE_MIN_PAIRS or any(t.rows for t in parsed.tables) or bool(parsed.messages)
 
 
-def _extract(doc: Document, resolve: PersonResolver, llm) -> tuple[list[Fact], bool, bool]:
-    """(facts, llm_pending, llm_used)."""
+class _Result:
+    def __init__(self, facts, pending=False, used=False, warnings=(), parsed=None):
+        self.facts, self.pending, self.used, self.warnings, self.parsed = facts, pending, used, list(warnings), parsed
+
+
+def _extract(doc: Document, llm, reuse_llm: list[Fact] | None = None) -> _Result:
+    """Facts with written-ID resolution only (staff-list checks follow in `apply_people`).
+
+    The LLM is needed when the code cannot read the document, when the parser was unsure (it is then
+    asked to complete the parsed facts), and for message bodies. `reuse_llm`: LLM facts cached for this
+    very file by an older reader version; they are kept (if their quotes still verify) instead of a call.
+    """
     parsed = _parse(doc)
-    builder = _Builder(doc, parsed or Parsed(), resolve)
     usable = _usable(parsed)
-    if parsed is not None and usable:
-        builder.facts = build_facts(doc, parsed, resolve)
+    # whatever the parser found is kept, even when it is too little to call the document read
+    builder = build(doc, parsed) if parsed is not None else _Builder(doc, Parsed())
+    warnings = list(parsed.warnings if parsed else []) + builder.warnings
+    unsure = bool(parsed and parsed.unsure) or builder.unsure
     needs_document = not usable
     needs_messages = parsed is not None and any(m.body for m in parsed.messages)
-    if not (needs_document or needs_messages):
-        return builder.facts, False, False
+    if not (needs_document or needs_messages or unsure):
+        return _Result(builder.facts, warnings=warnings, parsed=parsed)
+    if reuse_llm is not None:
+        text = _squash(parsed.text) if parsed is not None and len(parsed.text.strip()) >= 20 else None
+        kept = [f for f in reuse_llm if text is None or _squash(f.quote) in text]
+        return _Result(builder.facts + kept, used=True, warnings=warnings, parsed=parsed)
     if llm is None:
-        return builder.facts, True, False
+        return _Result(builder.facts, pending=True, warnings=warnings, parsed=parsed)
     try:
-        if needs_document:
-            llm_document(doc, parsed, builder, llm)
-        else:
+        if needs_document or unsure:
+            llm_document(doc, parsed, builder, llm, complement=bool(builder.facts))
+        if needs_messages:
             llm_messages(parsed, builder, llm)
     except LlmUnavailable:
-        return [f for f in builder.facts if f.source == "parser"], True, False
+        return _Result([f for f in builder.facts if f.source == "parser"], pending=True, warnings=warnings)
     except Exception as error:  # noqa: BLE001 - one failing call must not stop a run over thousands of documents
         print(f"LLM failed on {doc.document_id} ({type(error).__name__}: {str(error)[:200]}); left pending",
               file=sys.stderr)
-        return [f for f in builder.facts if f.source == "parser"], True, False
-    return builder.facts, False, True
+        return _Result([f for f in builder.facts if f.source == "parser"], pending=True, warnings=warnings)
+    return _Result(builder.facts, used=True, warnings=warnings, parsed=parsed)
 
 
 def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _write_cache(cache_path: Path, payload: dict) -> None:
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = cache_path.with_name(f"{cache_path.name}.{os.getpid()}.tmp")
+    temporary.write_text(json.dumps(payload, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    os.replace(temporary, cache_path)
+
+
 def read_document(doc: Document, people: PeopleLike | None, llm=None, *, cache_dir: Path | None = None) -> list[Fact]:
-    """Facts stated by one document. With `cache_dir`, reuse/write `<cache_dir>/<document_id>.json`."""
+    """Facts stated by one document. With `cache_dir`, reuse/write `<cache_dir>/<document_id>.json`.
+
+    Staff-list checks (`apply_people`) run on every call, also on cached facts, so a cache never hides
+    a changed staff list. The cache file is rewritten when those checks change a fact.
+    """
     sha256 = _sha256(doc.path)
     cache_path = cache_dir / f"{doc.document_id}.json" if cache_dir is not None else None
+    cached: dict = {}
     if cache_path is not None and cache_path.exists():
         try:
             cached = json.loads(cache_path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             cached = {}
-        if (cached.get("reader_version") == READER_VERSION and cached.get("sha256") == sha256
-                and not (cached.get("llm_pending") and llm is not None)):
-            return [Fact.model_validate({**raw, "entry_ids": list(doc.entry_ids)}) for raw in cached["facts"]]
-    facts, pending, used = _extract(doc, PersonResolver(people), llm)
+    same_file = cached.get("sha256") == sha256
+    if (cached.get("reader_version") == READER_VERSION and same_file
+            and not (cached.get("llm_pending") and llm is not None)):
+        stored = [Fact.model_validate({**raw, "entry_ids": list(doc.entry_ids)}) for raw in cached["facts"]]
+        facts = apply_people(stored, people)
+        if facts != stored and cache_path is not None:
+            _write_cache(cache_path, {**cached, "facts": [f.model_dump(mode="json") for f in facts]})
+        return facts
+    reuse = None
+    if same_file and cached.get("llm_used"):
+        reuse = [Fact.model_validate({**raw, "entry_ids": list(doc.entry_ids)}) for raw in cached.get("facts", [])
+                 if raw.get("source") == "llm"]
+    result = _extract(doc, llm, reuse_llm=reuse)
+    facts = apply_people(result.facts, people)
     if cache_path is not None:
-        cache_path.parent.mkdir(parents=True, exist_ok=True)
-        payload = {
+        _write_cache(cache_path, {
             "reader_version": READER_VERSION, "document_id": doc.document_id, "filename": doc.filename,
-            "sha256": sha256, "llm_pending": pending, "llm_used": used,
-            "facts": [fact.model_dump(mode="json") for fact in facts],
-        }
-        temporary = cache_path.with_name(cache_path.name + ".tmp")
-        temporary.write_text(json.dumps(payload, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-        os.replace(temporary, cache_path)
+            "sha256": sha256, "llm_pending": result.pending, "llm_used": result.used,
+            "parse_warnings": result.warnings, "facts": [fact.model_dump(mode="json") for fact in facts],
+        })
     return facts
 
 
@@ -157,6 +199,9 @@ def held_documents(dataset: str) -> list[Document]:
 def read_all(dataset: str, people: PeopleLike | None, llm=None, *, llm_limit: int | None = None) -> list[Fact]:
     """Facts from every locally held document of `dataset` (cached in state/facts/)."""
     cache_dir = case_dir(dataset) / "state" / "facts"
+    if people is None:
+        print("WARNING: read_all without a staff list: written IDs are not checked, no name resolves",
+              file=sys.stderr)
     if llm is not None and llm_limit is not None:
         llm = _LlmBudget(llm, llm_limit)
     facts: list[Fact] = []
@@ -179,7 +224,9 @@ class StaffDirectory:
 
     @classmethod
     def load(cls, path: Path) -> "StaffDirectory":
+        """The staff list; warns loudly when it is missing or empty (no bare name can then resolve)."""
         if not path.exists():
+            print(f"WARNING: staff list {path} not found: no name will resolve to an employee", file=sys.stderr)
             return cls([])
         parsed = parse_csv(path.read_text(encoding="utf-8-sig"))
         people = []
@@ -187,6 +234,8 @@ class StaffDirectory:
             heads = [norm_label(h) for h in table.headers]
             if "person id" in heads and "name" in heads:
                 people += [(row[heads.index("person id")], row[heads.index("name")]) for row in table.rows]
+        if not people:
+            print(f"WARNING: staff list {path} has no Person ID/Name rows: no name will resolve", file=sys.stderr)
         return cls(people)
 
     def by_id(self, person_id: str):

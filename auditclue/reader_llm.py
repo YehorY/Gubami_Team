@@ -11,7 +11,7 @@ from pydantic import BaseModel
 from auditclue.facts import ACTOR_KINDS, FACT_KINDS
 from auditclue.models import Document
 from auditclue.reader_common import clean, normalise_date, normalise_value
-from auditclue.reader_facts import PERSON_REF, _Builder
+from auditclue.reader_facts import _Builder
 
 
 class LlmFact(BaseModel):
@@ -73,7 +73,9 @@ def _mime(doc: Document) -> str:
     return known.get(doc.path.suffix.lower()) or (doc.content_type or "application/octet-stream")
 
 
-def llm_document(doc, parsed, builder, llm) -> None:
+def llm_document(doc, parsed, builder, llm, *, complement: bool = False) -> None:
+    """Facts from the whole document. `complement=True`: the parser already read it but was unsure;
+    the LLM's facts are added (as `source="llm"`) unless the parser already has the same fact."""
     fmt = _format(doc)
     data = doc.path.read_bytes()
     if fmt in ("pdf", "image"):
@@ -83,10 +85,13 @@ def llm_document(doc, parsed, builder, llm) -> None:
     task = DOCUMENT_TASK.format(kind=builder.kind, filename=doc.filename)
     result = llm.extract([task, content], LlmExtraction)
     haystack = _squash(parsed.text) if parsed is not None and len(clean(parsed.text)) >= 20 else None
+    known = {(f.kind, _squash(f.subject_name or ""), _squash(f.value or "")) for f in builder.facts}
     for item in result.facts:
         if haystack is not None and _squash(item.quote) not in haystack:
             continue  # not found in the document: never keep an unquoted claim
-        _add_llm_fact(builder, item, f"llm {item.label or item.kind}")
+        if complement and (item.kind, _squash(item.subject_name or ""), _squash(item.value or "")) in known:
+            continue
+        _add_llm_fact(builder, item, f"llm {item.label or item.kind}", unverified=haystack is None)
 
 
 def llm_messages(parsed, builder, llm) -> None:
@@ -102,17 +107,14 @@ def llm_messages(parsed, builder, llm) -> None:
         message = next((m for m in bodies if _squash(item.quote) in _squash(m.body)), None)
         if message is None or not item.quote.strip():
             continue
-        item.kind = item.kind if item.kind in FACT_KINDS else "statement"
-        sender_name = PERSON_REF.match(message.sender)
-        if not item.subject_name or (sender_name and _squash(item.subject_name) == _squash(sender_name.group(
-                "name"))) or _squash(item.subject_name) == _squash(message.sender):
-            item.subject_name = message.sender
+        item.kind = "statement"  # a message body holds what its sender says, nothing more
+        item.subject_name = message.sender
         item.counterparty = item.counterparty or message.to
         item.date = item.date or message.at
         _add_llm_fact(builder, item, f"msg {message.index} body")
 
 
-def _add_llm_fact(builder: _Builder, item: LlmFact, locator: str) -> None:
+def _add_llm_fact(builder: _Builder, item: LlmFact, locator: str, unverified: bool = False) -> None:
     kind = item.kind if item.kind in FACT_KINDS else "field"
     date = normalise_date(item.date or "")
     value = item.value
@@ -120,7 +122,7 @@ def _add_llm_fact(builder: _Builder, item: LlmFact, locator: str) -> None:
         value = normalise_value(kind, value) if kind != "field" else normalise_value("field", value)
     if kind in ACTOR_KINDS:
         builder.add(kind, item.label, item.subject_name or "", locator, item.quote, counterparty=item.counterparty,
-                    value=value, date=date[:10] if date else None, source="llm")
+                    value=value, date=date[:10] if date else None, source="llm", unverified=unverified)
     else:
         builder.add(kind, item.label, value or "", locator, item.quote, counterparty=item.counterparty,
-                    value=value, date=date[:10] if date else None, source="llm")
+                    value=value, date=date[:10] if date else None, source="llm", unverified=unverified)
