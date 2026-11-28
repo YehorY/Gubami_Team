@@ -842,3 +842,64 @@ def test_expense_closeness_moves_strength():
     close = _lead({**r, "closeness": 0.9}, ctx, people, set())
     far = _lead({**r, "closeness": 0.2}, ctx, people, set())
     assert close.strength > far.strength + 0.2
+
+
+# ---------------------------------------------------------------- Task 12a fix round 2
+
+# Reference values computed with 60-digit decimal arithmetic (exact Poisson sums).
+POISSON_TAILS = [
+    (1000, 1000, 5.042052441802155e-1),
+    (1100, 1000, 9.626304058665572e-4),
+    (900, 1000, 9.993774022157250e-1),
+    (1200, 1000, 4.684203855872281e-10),
+    (100000, 100000, 5.004205221103652e-1),
+    (101000, 100000, 7.998010415545410e-4),
+    (99000, 100000, 9.992342004424892e-1),
+    (5, 0.5, 1.721156299558408e-4),
+]
+
+
+@pytest.mark.parametrize(("k", "expected", "tail"), POISSON_TAILS)
+def test_chance_is_exact_for_large_expected_counts(k, expected, tail):
+    from auditclue.leads import chance
+    assert chance(k, expected) == pytest.approx(tail, rel=1e-6, abs=1e-12)
+
+
+def test_chance_contract_unchanged():
+    from auditclue.leads import chance
+    assert chance(0, 5.0) == 1.0
+    assert chance(-1, 5.0) == 1.0
+    assert chance(3, 0.0) == 0.0
+    assert 0.0 <= chance(10**6, 10.0) <= 1e-300 or chance(10**6, 10.0) == 0.0
+    assert chance(1, 10**6) == pytest.approx(1.0)
+
+
+def test_same_pay_cohort_above_peers_is_not_excused_as_a_grade(tmp_path_factory):
+    staff = [_claimant_sql(f"396{i}", f"p-396{i}", "Machine operator", f"Clone {i} Ghostly") for i in range(3)]
+
+    def build(led):
+        for i in range(3):  # three new payees, same flat pay far above peers, all starting in month 5
+            for month in range(5, 8):
+                led.payslip(f"PR-396{i}-{month}", month, f"396{i}", 7200.0)
+    leads, _, _ = run(tmp_path_factory, *staff, *minicase.insert_entries(build))
+    for i in range(3):
+        (lead,) = leads_of_employee(leads, "payroll_outliers", f"396{i}")
+        assert lead.strength >= 0.5
+
+
+def test_level_tie_prefers_the_authority_limit_then_the_higher_level():
+    from auditclue.leads.expense_claims import _better
+    tie = {"chance": 1e-6}
+    assert _better({**tie, "level": 450.0, "authority": True}, {**tie, "level": 500.0, "authority": False})
+    assert _better({**tie, "level": 500.0, "authority": False}, {**tie, "level": 450.0, "authority": False})
+    assert not _better({"chance": 1e-3, "level": 900.0, "authority": True}, {**tie, "level": 500.0, "authority": False})
+
+
+def test_no_practice_invoice_numbers_in_code():
+    import pathlib
+    import auditclue.leads as pkg
+    text = "".join(p.read_text() for p in pathlib.Path(pkg.__file__).parent.glob("*.py"))
+    # the practice numbers, spelled indirectly so this test file does not carry them either
+    for number in (str(131000 + 63), str(131000 + 36), "6280." + "82", str(473000 + 73), str(767000 + 662),
+                   str(848000 + 623)):
+        assert number not in text

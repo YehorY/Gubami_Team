@@ -12,7 +12,9 @@ Signals per payee (thresholds from the data):
   otherwise all payees (a note says how many payees were compared company-wide, and why). On log
   net pay, z = (log pay - peer median) / max(1.4826 * peer MAD, MIN_SCALE). An outlier needs
   z >= Z_LEAD and must be isolated: fewer than GRADE_MIN other peers within GRADE_BAND of its pay
-  (a cluster of payees at a higher level is a grade, not a ghost). A note says when pay spreads so
+  (a cluster of payees at a higher level is a grade, not a ghost - unless all of them, the payee
+  included, started after the first payroll month: a grade has tenure, while several new payees
+  sharing an above-peer pay are not excused as one). A note says when pay spreads so
   widely that only payees far above their peers can be flagged;
 - flat pay: the same net amount on every regular payslip (>= 3) in a group where most payees vary;
 - new-starter cohort: first payslip after the first payroll month, with at least one other new
@@ -126,7 +128,7 @@ def _score(rows: list[dict]) -> tuple[list[dict], list[str]]:
         scale = max(1.4826 * median(abs(x - center) for x in logs), MIN_SCALE)
         flats = [m for m in members if int(m["months"]) >= 3]
         flat_share = sum(int(m["distinct_net"]) == 1 for m in flats) / len(flats) if flats else 1.0
-        stats[key] = {"center": center, "scale": scale, "flat_share": flat_share, "logs": logs,
+        stats[key] = {"center": center, "scale": scale, "flat_share": flat_share, "logs": logs, "members": members,
                       "label": f"'{key}'" if key else "all payees"}
     scales = [v["scale"] for k, v in stats.items() if k]
     typical_scale = median(scales) if scales else stats[""]["scale"]
@@ -150,8 +152,10 @@ def _score(rows: list[dict]) -> tuple[list[dict], list[str]]:
         r["peer_median"] = math.exp(st["center"])
         r["ratio"] = math.exp(lm - st["center"])
         r["z"] = (lm - st["center"]) / st["scale"]
-        near = sum(1 for x in st["logs"] if abs(x - lm) <= math.log(1 + GRADE_BAND)) - (1 if months else 0)
-        r["isolated"] = near < GRADE_MIN
+        near = [m for m, x in zip(st["members"], st["logs"])
+                if m is not r and abs(x - lm) <= math.log(1 + GRADE_BAND)]
+        all_new = r["start_month"] > first_month and all(m["start_month"] > first_month for m in near)
+        r["isolated"] = len(near) < GRADE_MIN or all_new
         r["outlier"] = months > 0 and r["z"] >= Z_LEAD and r["isolated"]
         r["flat"] = months >= 3 and int(r["distinct_net"]) == 1 and st["flat_share"] < 0.5
         r["new"] = bool(first_month) and r["start_month"] > first_month

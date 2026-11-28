@@ -16,7 +16,8 @@ the claimant's band count k is their claims in [BAND_LOW * L, L); the expected c
 number of claims times the peers' share of claims in that band (at least one claim's worth, so an
 empty peer band is not infinitely surprising). The claimant's most surprising level is kept; a lead
 needs k >= MIN_BAND and chance(k, expected) x (number of candidate levels) < SIGNIFICANT (a
-Bonferroni correction: every level is a test). A whole team under a per-diem cap is
+Bonferroni correction: every level is a test). When two levels are equally surprising, the
+authority-matrix limit wins, then the higher level. A whole team under a per-diem cap is
 policy, not structuring: their peers show the same share, so none of them leads.
 
 Amounts with cents are tested separately from whole amounts, because whole amounts just under a
@@ -116,6 +117,13 @@ def cluster_tops(amounts: list[float]) -> set[float]:
 
 def _band(amounts_sorted: list[float], level: float) -> int:
     return bisect_left(amounts_sorted, level) - bisect_left(amounts_sorted, BAND_LOW * level)
+
+
+def _better(cand: dict, best: dict) -> bool:
+    """The more surprising level wins; on a tie the authority-matrix limit, then the higher level."""
+    if cand["chance"] != best["chance"]:
+        return cand["chance"] < best["chance"]
+    return (cand["authority"], cand["level"]) > (best["authority"], best["level"])
 
 
 def _peak_chance(pooled: list[float], level: float) -> float:
@@ -235,9 +243,10 @@ def _analyse(rows: list[dict], levels_fixed: list[float]) -> tuple[list[dict], d
                 share = max(_peer_share(peer_lists, level), 1 / max(peer_total, 1))
                 expected = n * share
                 p = min(1.0, chance(k, expected) * len(levels))
-                if best is None or p < best["chance"]:
-                    best = {"kind": kind, "level": level, "k": k, "expected": expected, "chance": p,
-                            "peer_share": _peer_share(peer_lists, level)}
+                cand = {"kind": kind, "level": level, "k": k, "expected": expected, "chance": p,
+                        "authority": level in levels_fixed, "peer_share": _peer_share(peer_lists, level)}
+                if best is None or _better(cand, best):
+                    best = cand
         if best is None or best["chance"] >= SIGNIFICANT:
             repeat = _repeat_profile(c, peers, kinds)
             if repeat is None:

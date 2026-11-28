@@ -624,16 +624,39 @@ def strength(extremity: float, total: float, typical: float, count: int) -> floa
 
 
 def chance(k: int, expected: float) -> float:
-    """P(X >= k) for X ~ Poisson(expected): how likely the observed count is by chance alone."""
+    """P(X >= k) for X ~ Poisson(expected): how likely the observed count is by chance alone.
+
+    Summed in log space (lgamma) so it stays exact for expected counts in the millions: the upper
+    tail is summed directly when k lies above the mean, otherwise 1 - the lower tail.
+    """
     if k <= 0:
         return 1.0
     if expected <= 0:
         return 0.0
-    term = total = math.exp(-expected)
-    for i in range(1, k):
-        term *= expected / i
-        total += term
-    return max(0.0, min(1.0, 1.0 - total))
+    k = int(k)
+    log_lam = math.log(expected)
+
+    def log_term(i: int) -> float:
+        return i * log_lam - expected - math.lgamma(i + 1)
+
+    def log_sum(indices) -> float:
+        peak, total = None, 0.0
+        for i in indices:
+            t = log_term(i)
+            if peak is None:
+                peak = t
+            elif t > peak:
+                total, peak = total * math.exp(peak - t), t
+            if total > 0 and t - peak < -40:  # remaining terms are negligible (terms shrink monotonically)
+                break
+            total += math.exp(t - peak)
+        return peak + math.log(total) if peak is not None else -math.inf
+
+    if k > expected:
+        upper = log_sum(range(k, k + 50 + int(20 * math.sqrt(expected + 1)) + k))
+        return max(0.0, min(1.0, math.exp(upper)))
+    lower = log_sum(range(k - 1, -1, -1))
+    return max(0.0, min(1.0, 1.0 - math.exp(lower)))
 
 
 def candidate_hints(people: PeopleGraph, supplier_id: str, supplier_name: str,

@@ -93,7 +93,7 @@ def same_invoice(a: str, b: str) -> bool:
 
 def near_variant(a: str, b: str) -> str | None:
     """'transposed' when two references are identical except two ADJACENT digits swapped
-    (IN131063 / IN131036), 'digit' when exactly one digit differs and the number it belongs to changes
+    (TX-36184 / TX-36148), 'digit' when exactly one digit differs and the number it belongs to changes
     by at least 10 (so consecutive or nearby numbering - INV-1063 / INV-1064 - never matches),
     otherwise None. Letters and punctuation must be identical. On its own this is not enough: the
     finder also requires the same supplier, the same amount and close dates (`close_days`)."""
