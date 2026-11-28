@@ -11,7 +11,7 @@ import minicase
 import statement_case as sc
 from auditclue.leads import FINDERS
 from auditclue.leads import books
-from auditclue.leads import costs_as_assets, period_shift, writeoffs
+from auditclue.leads import costs_as_assets, period_shift, self_funded_customer, writeoffs
 from auditclue.people import PeopleGraph
 
 
@@ -327,3 +327,69 @@ def test_routine_count_adjustments_are_not_leads(tmp_path_factory, writeoffs_res
     book, *_ = writeoff_book(planted=False)
     clean, _ = run_finder(tmp_path_factory, writeoffs, sc.setup_sql() + book.sql())
     assert [lead for lead in clean if lead.strength > 0.3] == []
+
+
+# ---------------------------------------------------------------- self_funded_customer
+
+
+def funded_book(d0=date(2025, 1, 1), *, planted=True):
+    """Ordinary sales, receipts and supplier payments; optionally three cycles in which a payment to a
+    supplier sharing the customer's bank account comes back days later as that customer's receipt."""
+    book = sc.Book(d0)
+    book.opening()
+    for k in range(90):
+        d = d0 + timedelta(days=4 * k + 1)
+        cust = ("Ulvane Drilling Ltd", "Varrow Mining Inc", "Yelland Ores Co")[k % 3]
+        amount = round(2000 + book.r() * 9000, 2)
+        book.sale(d, cust, "9101", amount)
+        book.multi(d + timedelta(days=25), "Receipts", f"RC-{k}", f"Deposit - {cust}",
+                   [("cash", amount, 0), ("ar", 0, amount)])
+        sup = ("Elsby Facilities LLC", "Dellow Parts Ltd", "Farrow Holdings Inc")[k % 3]
+        pay = round(1000 + book.r() * 9000, 2)
+        book.invoice(d, sup, pay, "upkeep")
+        book.multi(d + timedelta(days=30), "Payments", f"PY-{k}", f"Payment to {sup}",
+                   [("ap", pay, 0), ("cash", 0, pay)], preparer="p-211")
+    ids = []
+    if planted:
+        for k, day in enumerate((60, 150, 240)):
+            amount = 30000.0 + 17 * k
+            p = book.multi(d0 + timedelta(days=day), "Payments", f"PX-{k}", "Payment to Farrow Holdings Inc advance",
+                           [("upkeep", amount, 0), ("cash", 0, amount)], preparer="p-211")
+            s = book.sale(d0 + timedelta(days=day - 10), "Yelland Ores Co", "9103", amount)
+            r = book.multi(d0 + timedelta(days=day + 5), "Receipts", f"RX-{k}", "Deposit - Yelland Ores Co",
+                           [("cash", amount, 0), ("ar", 0, amount)])
+            ids += [p, r]
+    return book, ids
+
+
+BANK = [
+    "ALTER TABLE customers ADD COLUMN bank_account String",
+    "ALTER TABLE suppliers ADD COLUMN bank_account String",
+    minicase.update("customers", "bank_account = concat('BK-C-', customer_id)"),
+    minicase.update("suppliers", "bank_account = concat('BK-S-', supplier_id)"),
+    minicase.update("suppliers", "bank_account = 'BK-C-cust-05'", "supplier_id = 'sup-05'"),
+]
+
+
+def test_customer_funded_by_a_linked_supplier_payment_is_found(tmp_path_factory):
+    book, ids = funded_book()
+    leads, notes = run_finder(tmp_path_factory, self_funded_customer, sc.setup_sql() + book.sql() + BANK)
+    found = [lead for lead in leads if set(ids) <= set(lead.entry_ids)]
+    assert len(found) == 1 and found[0].strength > 0.5
+    assert "bank_account" in found[0].summary
+    assert any("Yelland Ores Co" in c for c in found[0].counterparties)
+    assert found[0].request_entry_id in ids[1::2]  # the customer's receipt
+    assert [lead for lead in leads if lead is not found[0] and lead.strength > 0.3] == []
+
+
+def test_no_link_no_lead_and_a_note(tmp_path_factory):
+    book, ids = funded_book()
+    leads, notes = run_finder(tmp_path_factory, self_funded_customer, sc.setup_sql() + book.sql())
+    assert [lead for lead in leads if lead.strength > 0.3 and not set(ids) <= set(lead.entry_ids)] == []
+    assert any("shared" in n for n in notes)
+
+
+def test_clean_book_has_no_funded_customer(tmp_path_factory):
+    book, _ = funded_book(planted=False)
+    leads, _ = run_finder(tmp_path_factory, self_funded_customer, sc.setup_sql() + book.sql() + BANK)
+    assert [lead for lead in leads if lead.strength > 0.3] == []
