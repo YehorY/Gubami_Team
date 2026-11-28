@@ -271,7 +271,10 @@ def run_case(case_id: str, work: Path) -> dict:
     settings = Settings(token="training", gemini_keys=[], base_url="https://training.invalid")
     inv = Investigation("practice", settings, unit_cap=budget, transport=httpx.MockTransport(pbc.handler), llm=None,
                         batch=5, sweep_budget=max(1, budget // 5), dry_batches=3,
-                        cover_budget=int(os.environ.get("TRAINING_COVER", "0")))  # RUNBOOK default: no cover budget
+                        **({"cover_budget": int(os.environ["TRAINING_COVER"])} if os.environ.get("TRAINING_COVER")
+                           else {}),  # unset: the loop's default (task 39: automatic)
+                        **({"rest_budget": int(os.environ["TRAINING_REST"])} if os.environ.get("TRAINING_REST")
+                           else {}))
     result = {"case": case_id, "budget": budget, **meta}
     try:
         inv.prepare()

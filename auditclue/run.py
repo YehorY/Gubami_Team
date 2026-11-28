@@ -94,8 +94,8 @@ def _investigation(args: argparse.Namespace, *, spend: bool = False):
                          seed=getattr(args, "seed", 0), batch=getattr(args, "batch", 1),
                          export_dir=_export_dir(args) if spend else None,
                          dry_batches=getattr(args, "dry_batches", 3), sweep_budget=getattr(args, "sweep_budget", 0),
-                         cover_budget=getattr(args, "cover_budget", 0), probe=getattr(args, "probe", False),
-                         rest_budget=getattr(args, "rest_budget", 0))
+                         cover_budget=getattr(args, "cover_budget", None), probe=getattr(args, "probe", False),
+                         rest_budget=getattr(args, "rest_budget", None))
 
 
 def _export_dir(args: argparse.Namespace) -> Path | None:
@@ -798,13 +798,15 @@ def _investigation_parsers(commands) -> None:
         sub.add_argument("--batch", type=int, default=5, help="entries requested per step before one rebuild "
                                                                "(each for a different hypothesis; 1 = one at a time)")
         sub.add_argument("--export-dir", type=Path, help="run directory for the API server (default: out/<dataset>)")
-        sub.add_argument("--cover-budget", type=int, default=0, help="coverage requests (tier T_COVER: entries no "
-                                                                     "finder flags, per ledger stratum) allowed over "
-                                                                     "the dataset's life (default 0)")
+        sub.add_argument("--cover-budget", type=int, default=None, help="coverage requests (tier T_COVER: entries no "
+                                                                        "finder flags, per ledger stratum) allowed "
+                                                                        "over the dataset's life (default: automatic, "
+                                                                        "2 per stratum found, at most 12; 0 = off)")
         sub.add_argument("--probe", action="store_true", help="the first batch of the dataset buys one entry per "
                                                               "scheme family (at most 8)")
-        sub.add_argument("--rest-budget", type=int, default=0, help="requests for the single signals T2 does not take "
-                                                                   "(tier T5, last, in rank order; default 0)")
+        sub.add_argument("--rest-budget", type=int, default=None, help="requests for the single signals T2 does not "
+                                                                      "take (tier T5, last, in rank order; default: "
+                                                                      "automatic, 5; 0 = off)")
         sub.add_argument("--unpause", action="append", default=[], metavar="FINDER",
                          help="resume a finder or tier the circuit breaker paused (logged; repeatable)")
         sub.add_argument("--sweep-budget", type=int, default=0, help="payee-sweep requests allowed over the dataset's "
@@ -829,8 +831,10 @@ def _investigation_parsers(commands) -> None:
     plan_parser.add_argument("--batch", type=int, default=5, help="plan in batches of this size (as `run --batch`)")
     plan_parser.add_argument("--sweep-budget", type=int, default=0, help="payee-sweep requests to plan (tier T4)")
     plan_parser.add_argument("--show-skipped", action="store_true", help="list the leads that are not bought, and why")
-    plan_parser.add_argument("--cover-budget", type=int, default=0, help="coverage requests to plan (tier T_COVER)")
-    plan_parser.add_argument("--rest-budget", type=int, default=0, help="remaining single signals to plan (tier T5)")
+    plan_parser.add_argument("--cover-budget", type=int, default=None, help="coverage requests to plan (tier T_COVER; "
+                                                                             "default automatic, 0 = off)")
+    plan_parser.add_argument("--rest-budget", type=int, default=None, help="remaining single signals to plan (tier T5; "
+                                                                            "default automatic, 0 = off)")
     plan_parser.add_argument("--probe", action="store_true", help="plan the first batch as the probe batch (one "
                                                                    "entry per scheme family, at most 8)")
     plan_parser.add_argument("--people", action="store_true", help="list the 15 people with the most distinct weak "

@@ -33,6 +33,11 @@ Task 39 rules over all tiers:
 - solved: once a person has a ready case, no request is made that only that (subject, person) justifies: a T1/T2 entry
   whose every hypothesis names only people ready on its subject, or a T3 gap that examines a person ready on its
   subject (a T3 request examining another person on it stays).
+- T5 remaining single signals (`Signals.rest_budget`), served last: the free leads T2 does not take, each finder's next
+  before any finder's following one.
+- T3 also asks a booking's companion entry in another source (it cites the booking's document number) for a kind the
+  booking's own source did not return - no-cash schemes, once per hypothesis - and, for a case held on a same-name
+  question, the person's own file.
 - probe (`batch(probe=True)`): one entry per scheme family (`FAMILY`, at most PROBE_MAX), preferring ledger sources
   whose documents have not been seen, so the first units test every family and the reader.
 
@@ -57,7 +62,7 @@ from typing import Literal, Protocol
 from pydantic import BaseModel, Field
 
 from auditclue.cases import (
-    STRONG_FLOOR, CaseFile, Hypothesis, _subject, finder_thresholds, group_leads, ledger_finder, strong_leads,
+    NO_CASH, STRONG_FLOOR, CaseFile, Hypothesis, _subject, finder_thresholds, group_leads, ledger_finder, strong_leads,
 )
 from auditclue.models import Lead
 
@@ -82,7 +87,8 @@ SIGNAL_FAMILY = {"unregistered_payee": "person approval", "self_approval": "pers
                  "approval_over_limit": "person approval", "manual_approval_band": "person approval",
                  "split_under_limit": "person approval"}
 TARGET_TIERS = ("T1", "T2", "T4", "T5")  # tiers whose request opens a target's file (T3 asks named gaps)
-DEPENDENT_FLOOR = 0.5  # a coincidence within that family counts when one of its leads is at least this strong
+DEPENDENT_FLOOR = 0.5
+COMPANION_LIMIT = 1  # companion-entry requests per hypothesis  # a coincidence within that family counts when one of its leads is at least this strong
 COVER_KINDS = ["journal_voucher", "entry_correspondence", "approval_record"]
 FAMILY = {  # finder -> scheme family (the probe buys one entry per family)
     "duplicate_payment": "paid twice", "fast_payment": "purchasing", "split_under_limit": "purchasing",
@@ -158,6 +164,7 @@ class Signals:
     entry_date: dict[str, str] = field(default_factory=dict)
     family_kinds: dict[str, list[str]] = field(default_factory=dict)
     learned_families: list[str] = field(default_factory=list)
+    companions: dict[str, list[str]] = field(default_factory=dict)  # entry -> entries citing its document number
     # task 39: `cover` - `auditclue.cover.strata` rows; `cover_budget` - T_COVER requests still allowed; `reversed` -
     # entry -> the entry that cleanly reverses it; `paused` - breaker key -> why it is paused
     cover: list[dict] = field(default_factory=list)
@@ -691,14 +698,21 @@ def _t3(ctx: _Ctx) -> list[_Cand]:
     hyps = {h.hypothesis_id: h for h in ctx.hyps}
     orders: dict[str, list[str]] = {}
     for c in cases:
-        if c.status in CLOSED:
+        identity = _identity_gap(c, ctx)
+        if c.status in CLOSED and not identity:
             continue
         h = hyps.get(c.hypothesis_id, c.hypothesis)
+        if c.status in CLOSED:  # held only on a name the documents cannot tie to the person: their own file decides
+            gaps = identity
+        else:
+            gaps = None
         order = orders.get(h.hypothesis_id)
         if order is None:
             order = orders[h.hypothesis_id] = _ordered_entries(h, ctx.lead_map)
-        for entries, kind, subject, key in _gaps(c, h, order, ctx.held, ctx.held_kinds, ctx.person_entries,
-                                                 ctx.parked, ctx.lead_map):
+        if gaps is None:
+            gaps = _gaps(c, h, order, ctx.held, ctx.held_kinds, ctx.person_entries, ctx.parked, ctx.lead_map)
+            gaps += _companion_gaps(c, h, ctx)
+        for entries, kind, subject, key in gaps:
             if key in by_key:
                 cand = by_key[key]
                 if h.hypothesis_id not in {x.hypothesis_id for x in cand.hyps}:
@@ -706,6 +720,8 @@ def _t3(ctx: _Ctx) -> list[_Cand]:
                 continue
             if kind == "knowledge":
                 wanted, pick = ["entry_correspondence", "entry_change_history"], entries[0]
+            elif subject.startswith("companion:"):
+                wanted, pick = [kind], entries[0]
             elif subject.startswith("party:"):
                 wanted = [kind]
                 pick = _yield_order(entries, wanted, ctx.signals)[0]
@@ -717,7 +733,7 @@ def _t3(ctx: _Ctx) -> list[_Cand]:
             cand.finishing, cand.gap_key = (c, kind, subject, key), key
             cand.hyps = [h]
             cand.lead_ids = [r.lead_id for r in h.leads if pick in r.entry_ids] or h.lead_ids[:1]
-            cand.target = subject if subject.startswith("party:") else f"person:{subject}"
+            cand.target = subject if subject.startswith(("party:", "companion:")) else f"person:{subject}"
             reason = next((str(r.get("reason") or "") for r in c.document_requests if r.get("kind") == kind
                            and r.get("subject_person") == subject), "")
             held_parts = sorted({comp.name for comp in c.components})
@@ -728,6 +744,65 @@ def _t3(ctx: _Ctx) -> list[_Cand]:
             cand.expected = _expected(pick, wanted, ctx.signals)
             by_key[key] = cand
     return list(by_key.values())
+
+
+def _identity_gap(c: CaseFile, ctx: _Ctx) -> list[tuple[list[str], str, str, str]]:
+    """A case held on an unanswered same-name question (a document names the person by name only) is settled by the
+    person's own file (address, account, date of birth): their own pay or claim entry, as a document request would
+    ask (the same gap key, so it parks with it)."""
+    if c.status != "held" or ctx.person_entries is None:
+        return []
+    if not any(getattr(x, "kind", "") == "same_name" and not getattr(x, "answered_by", None)
+               for x in getattr(c, "counter", None) or []):
+        return []
+    kind = "personnel_file"
+    key = f"document|{kind}|{c.person_id}"
+    if kind in ctx.held_kinds.get(f"person:{c.person_id}", set()) or ctx.parked.get(key, 0) >= GAP_LIMIT:
+        return []
+    entries = [e for e in ctx.person_entries(c.person_id) if not ctx.held.held(e)]
+    return [(entries, kind, c.person_id, key)] if entries else []
+
+
+def _companion_gaps(c: CaseFile, h: Hypothesis, ctx: _Ctx) -> list[tuple[list[str], str, str, str]]:
+    """A booking's companion entry in another ledger source (its memo or document number cites the held entry's
+    document number, e.g. the cost-of-sales relief that cites a sale's invoice) for a kind the hypothesis' leads want
+    and the held entry did not return: the companion's source is learned to return that kind, or has never been
+    asked. Only for schemes in which nobody takes money (their evidence sits in such companions; a payment chain is
+    found by the tiers above), once per hypothesis (`parked`)."""
+    if not NO_CASH.search(h.scheme or ""):
+        return []
+    key = f"companion|{h.hypothesis_id}"
+    if ctx.parked.get(key, 0) >= COMPANION_LIMIT:
+        return []
+    sig = ctx.signals
+    wanted = list(dict.fromkeys(k for r in h.leads if r.lead_id in ctx.lead_map
+                                for k in ctx.lead_map[r.lead_id].proving_document_kinds))
+    have = set(ctx.held_kinds.get(subject_key(h, ctx.lead_map), set()))
+    out = []
+    for e in h.entry_ids:
+        if not ctx.held.held(e) or e not in sig.companions:
+            continue
+        family = sig.entry_family.get(e, "")
+        returned = set(sig.family_kinds.get(family, [])) if family in sig.learned_families else set()
+        missing = [k for k in wanted if k not in have and k not in returned]
+        if not missing:
+            continue
+        options = []
+        for comp in sig.companions[e]:
+            fam = sig.entry_family.get(comp, "")
+            if ctx.held.held(comp) or not fam or fam == family:
+                continue
+            if fam in sig.learned_families:
+                kinds = [k for k in missing if k in sig.family_kinds.get(fam, [])]
+                if kinds:
+                    options.append((0, comp, kinds[0]))
+            else:
+                options.append((1, comp, missing[0]))  # a source never asked: what it returns is unknown
+        if options:
+            _, comp, kind = min(options)
+            out.append(([comp], kind, f"companion:{e}", key))
+            break
+    return out
 
 
 def _t4(ctx: _Ctx) -> list[_Cand]:
@@ -778,6 +853,11 @@ def _tcover(ctx: _Ctx) -> list[_Cand]:
             picks.append((0, order, s, first, "largest"))
     for order, s, pool, bought in pools:  # round 2: the largest preferred one, else the next largest
         rest = [r for r in pool if r["entry_id"] not in taken]
+        # of another series than the stratum's first look (another payee or memo form), when there is one: a second
+        # month of the same rent or payroll run tells little the first did not
+        seen_series = {r.get("series") for r in s.get("entries") or []
+                       if r.get("series") and (r["entry_id"] in taken or ctx.held.held(r["entry_id"]))}
+        rest = [r for r in rest if r.get("series") not in seen_series] or rest
         second = next((r for r in rest if r.get("preferred")), rest[0] if rest else None)
         if second is not None:
             taken.add(second["entry_id"])
@@ -868,6 +948,11 @@ def _reason(cand: _Cand, ctx: _Ctx) -> str:
             return (f"Entry {cand.entry_id} of {subject} may show whether {who} was told of the discrepancy and kept "
                     f"it, or whether it repeats: the documents already held point to {who} over {words}, and this is "
                     f"the one point not yet shown.")
+        if person.startswith("companion:"):
+            held = person.removeprefix("companion:")
+            return (f"Entry {cand.entry_id} cites the document of entry {held} of {subject} from another part of the "
+                    f"books; the {kind.replace('_', ' ')} that {held}'s own paperwork lacked should come with it, "
+                    f"which the case against {who} over {words} still needs.")
         if person.startswith("party:"):
             return (f"Entry {cand.entry_id} of {subject} should return the {kind.replace('_', ' ')} of "
                     f"{person.removeprefix('party:')}, which the case against {who} over {words} still needs.")
@@ -912,7 +997,8 @@ def _solved_only(cand: _Cand, ctx: _Ctx) -> str:
     if cand.tier == "T3":
         c, kind, subject, _ = cand.finishing
         h = cand.hyps[0]
-        examined = c.person_id if (kind == "knowledge" or subject.startswith("party:") or not subject) else subject
+        examined = c.person_id if (kind == "knowledge" or subject.startswith(("party:", "companion:")) or not subject) \
+            else subject
         key = subject_key(h, ctx.lead_map)
         if (key, examined) in ctx.solved:
             return f"{examined} already has a ready case on {key}; this gap only examines them again"

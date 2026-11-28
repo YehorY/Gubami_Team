@@ -48,6 +48,13 @@ RANKING_TOP = 10
 DRY_BATCHES = 3  # consecutive batches without progress before run() stops (0 disables)
 ALL_REFUSED_BATCHES = 2  # consecutive batches whose every entry was refused before run() stops
 MISMATCH_PROGRESS = 0.3  # a new mismatch at least this severe is progress
+# automatic budgets of the tiers that spend when the reasons above run out (task 39, training suite: companies with few
+# leads left 70-100% of the units unspent): up to two coverage picks per ledger stratum found (at most AUTO_COVER_MAX)
+# and AUTO_REST of the single signals T2 does not take. Both are bought last; `cover_budget=0` / `rest_budget=0` turn
+# them off.
+AUTO_COVER_PER_STRATUM = 2
+AUTO_COVER_MAX = 12
+AUTO_REST = 5
 
 
 class StepResult(BaseModel):
@@ -90,7 +97,8 @@ class Investigation:
                  llm=None, dry_run: bool = False, allow_final: bool = False, seed: int = 0, db=None,
                  transport=None, extra_leads: list[Lead] | None = None, batch: int = 1,
                  export_dir: Path | None = None, dry_batches: int = DRY_BATCHES, sweep_budget: int = 0,
-                 prune_cases: bool = True, cover_budget: int = 0, probe: bool = False, rest_budget: int = 0,
+                 prune_cases: bool = True, cover_budget: int | None = None, probe: bool = False,
+                 rest_budget: int | None = None,
                  breaker_units: int = BREAKER_UNITS):
         from auditclue.pbc import PbcGateway
 
@@ -136,13 +144,18 @@ class Investigation:
         self.entry_family: dict[str, str] = {}
         self.entry_date: dict[str, str] = {}
         # task 39: coverage tier, reversal netting, circuit breakers, probe
-        self.cover_budget = max(0, int(cover_budget))  # T_COVER requests allowed over the dataset's life
+        # T_COVER and T5 requests allowed over the dataset's life; None = automatic (task 39: AUTO_* below, set once the
+        # strata are known), 0 = off
+        self._cover_auto = cover_budget is None
+        self.cover_budget = 0 if cover_budget is None else max(0, int(cover_budget))
         self.cover_used = self._load_tier_used("T_COVER")
-        self.rest_budget = max(0, int(rest_budget))  # T5 requests (single signals T2 does not take) over the life
+        self._rest_auto = rest_budget is None
+        self.rest_budget = AUTO_REST if rest_budget is None else max(0, int(rest_budget))
         self.rest_used = self._load_tier_used("T5")
         self.cover_strata: list[dict] = []
         self.cover_notes: list[str] = []
         self.reversed: dict[str, str] = {}
+        self.companions: dict[str, list[str]] = {}
         self.probe = probe
         self._probing = False
         self._last_rank: list[dict] = []
@@ -238,6 +251,30 @@ class Investigation:
             self.motives, self.motive_links = [], []
             self.notes.append(f"motives: not loaded ({type(exc).__name__}: {str(exc)[:200]})")
 
+    def _reload_motives(self, new_documents: list[dict]) -> bool:
+        """Task 39: motives arrive as documents too (an incentive or target statement): after a batch that brought a
+        statement-like document, motives are read again and the new ones linked to the leads (the ones linked before
+        are not linked twice), so a person tied to a target is seen in the same run. True when any was added."""
+        try:
+            from auditclue import motives as motives_module
+
+            if not any(motives_module.STATEMENT_FILE.search(str(d.get("filename") or "") + " " + str(d.get("kind")))
+                       for d in new_documents):
+                return False
+            found, notes = motives_module.case_motives(self.db, case_dir(self.dataset))
+            known = {m.motive_id for m in self.motives}
+            fresh = [m for m in found if m.motive_id not in known]
+            if not fresh:
+                return False
+            links, more = motives_module.link_leads(self.leads, fresh, self.db)
+            self.motives += fresh
+            self.motive_links += links
+            self.notes += [f"motives: {n}" for n in [*notes, *more]]
+            return True
+        except Exception as exc:  # noqa: BLE001 - the case files stand without the new motives
+            self.notes.append(f"motives: not reloaded ({type(exc).__name__}: {str(exc)[:200]})")
+            return False
+
     def person_entries(self, person_id: str) -> list[str]:
         """A person's own ledger entries (their pay and claims name their employee number), newest first: what
         returns their personnel file. Free (the ledger)."""
@@ -278,6 +315,10 @@ class Investigation:
 
             found = cover.coverage_inputs(self.db, self.people)
             self.cover_strata, self.reversed = found["strata"], found["reversed"]
+            if self._cover_auto:
+                self.cover_budget = min(AUTO_COVER_MAX, AUTO_COVER_PER_STRATUM * len(self.cover_strata))
+            entries = sorted({e for lead in self.leads for e in lead.entry_ids})
+            self.companions = cover.companions(self.db, entries)
             self.cover_notes = list(found["notes"]) + [
                 f"{len(found['reversed'])} entries cleanly reversed are not requested by T2/T_COVER; "
                 f"{len(found['kept'])} revenue reversal(s) across a period end kept"]
@@ -372,6 +413,7 @@ class Investigation:
         return Signals(entry_flags=self.entry_flags, sweep=self.sweep,
                        sweep_budget=max(0, self.sweep_budget - self.sweep_used), entry_family=self.entry_family,
                        entry_date=self.entry_date, family_kinds=kinds, learned_families=learned,
+                       companions=self.companions,
                        cover=self.cover_strata, cover_budget=max(0, self.cover_budget - self.cover_used),
                        rest_budget=max(0, self.rest_budget - self.rest_used),
                        reversed=self.reversed, paused=self.paused())
@@ -696,6 +738,8 @@ class Investigation:
                  "on_disk": d.path.exists(),
                  "parsed_by": names.get(frozenset(sources.get(d.document_id, set())), "none")}
                 for d in documents]
+        with self._timed(timing, "motives"):
+            self._reload_motives([d for d in docs if d["new"]])
         with self._timed(timing, "crosschecks"):
             self.mismatches = self._crosscheck()
         with self._timed(timing, "cases"):

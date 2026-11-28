@@ -6,7 +6,9 @@ and account types (asset, revenue, ...) and the fiscal calendar come from `audit
 
 `strata(db, people)` - the non-routine (source, account class) buckets of the ledger, each with its entries largest
 first (`STRATA` lists them and the rule that places an entry). A bucket the ledger does not have is skipped with a
-note. Each entry carries `preferred` when a rare preparer (few entries of its source) or a senior title (title words,
+note. `rising_payee`: a supplier's recurring invoices (same day of the month in 6+ months) rising steeply (last third
+1.5x the first, Spearman 0.6+). Each entry carries its `series` (payee, else memo form) so a second pick looks at
+another series. Each entry carries `preferred` when a rare preparer (few entries of its source) or a senior title (title words,
 or the highest authority-matrix limit) prepared or approved it; the selector (`T_COVER`) drops entries a finder
 flags, held and reversed ones, and takes the largest plus the largest preferred.
 
@@ -15,6 +17,8 @@ opposite sides for the same amounts (every account's net flipped) and the same c
 customer when the memo names one, else memos that share their name words or cite the other's document number). A
 profit-raising entry reversed across a fiscal quarter or year end is NOT netted: sales booked before a period end
 and credited after it are the cut-off scheme, not an honest correction.
+
+`companions(db, entries)` - entries whose memo or document number cites one of the given entries' document number.
 
 `people_rollup(db, people, leads, flags)` - per person: the distinct finders whose leads or flags name them, entries
 they prepared in a source their department rarely keys, and journals keyed by a senior title. A list for humans and
@@ -52,6 +56,11 @@ FIXED_ASSET = re.compile(r"fixed asset|property and equipment|\bproperty\b|\bpla
                          r"furniture", re.I)
 NOT_FIXED_ASSET = re.compile(r"accum|depreciat|amortis|amortiz|expense|repair|maint|\btax\b|rent|lease", re.I)
 STOCK = re.compile(r"inventor|\bstock\b|\bstores\b|warehouse", re.I)
+STOCK_MEMO = re.compile(r"\bcount|\badjust|write.?(off|down)|shrink|scrap|obsolete|variance|\blost\b|damaged",
+                        re.I)
+RISING_MIN = 6               # a supplier with at least this many invoices ...
+RISING_RATIO = 1.5           # ... whose last third averages this much more than its first third ...
+RISING_CORR = 0.6            # ... with amounts rising in rank order (Spearman) at least this much
 STOCK_ADJ = re.compile(r"\badj|variance|write|shrink|obsol|scrap|\bcount|\bloss|reserve|provision|damage|"
                        r"impair|spoil|\blost\b", re.I)
 COGS = re.compile(r"cost of (goods|sales|revenue)|\bcogs\b", re.I)
@@ -84,6 +93,7 @@ STRATA = [
     ("financing", "loan, interest, treasury and equity entries"),
     ("ap_adjustments", "payables reduced without cash (accounts-payable adjustments)"),
     ("payroll_off_cycle", "payroll off the regular cycle, severance and bonuses"),
+    ("rising_payee", "a supplier's recurring invoices rising steeply over the year"),
 ]
 
 
@@ -244,8 +254,8 @@ def reversal_pairs(db, people=None, *, days: int = REVERSAL_DAYS, ledger: _Ledge
 
 
 def _period_end(d: date, led: _Ledger) -> bool:
-    for q in led.quarter_ends:
-        if q - timedelta(days=PERIOD_END_DAYS - 1) <= d <= q:
+    for q in led.quarter_ends:  # the last days of a quarter and the first days after it (post-closing adjustments)
+        if q - timedelta(days=PERIOD_END_DAYS - 1) <= d <= q + timedelta(days=PERIOD_END_DAYS):
             return True
     return any(y < d <= y + timedelta(days=AFTER_YEAR_END_DAYS) for y in led.year_ends)
 
@@ -308,7 +318,8 @@ def _classify(led: _Ledger) -> tuple[dict[str, list[dict]], dict[str, str], list
         if not fixed_asset.isdisjoint(debited):
             out["fixed_asset_additions"].append(r)
         if not stock_adj.isdisjoint(every) or (not stock_asset.isdisjoint(credited)
-                                               and not other_expense.isdisjoint(debited)):
+                                               and not other_expense.isdisjoint(debited)) \
+                or (not stock_asset.isdisjoint(every) and STOCK_MEMO.search(r.get("memo") or "")):
             out["stock_adjustments"].append(r)
         if r.get("revenue_net", 0) < 0 and not revenue.isdisjoint(debited) and _after_year_end(d, led):
             out["credit_notes_after_year_end"].append(r)
@@ -321,6 +332,7 @@ def _classify(led: _Ledger) -> tuple[dict[str, list[dict]], dict[str, str], list
         if r["entry_number"] in payroll_ids and (not payroll_special.isdisjoint(every)
                                                  or (median_date and per_date[d] < OFF_CYCLE_SHARE * median_date)):
             out["payroll_off_cycle"].append(r)
+    out["rising_payee"] = _rising_payees(rows, led, payable)
     for s in sorted(by_source, key=lambda x: (x or "")):
         if 0 < len(by_source[s]) < max(RARE_SOURCE_SHARE * total, RARE_SOURCE_MIN):
             key = f"rare_source:{s}"
@@ -333,8 +345,48 @@ def _classify(led: _Ledger) -> tuple[dict[str, list[dict]], dict[str, str], list
     return out, labels, notes
 
 
+def _spearman(values: list[float]) -> float:
+    n = len(values)
+    order = sorted(range(n), key=lambda i: (values[i], i))
+    rank = [0] * n
+    for position, i in enumerate(order):
+        rank[i] = position
+    mean = (n - 1) / 2
+    num = sum((i - mean) * (rank[i] - mean) for i in range(n))
+    den = sum((i - mean) ** 2 for i in range(n))
+    return num / den if den else 0.0
+
+
+def _rising_payees(rows: list[dict], led: _Ledger, payable: frozenset) -> list[dict]:
+    """Recurring invoices (a trade payable credited, the same day of the month in at least RISING_MIN months) of one
+    supplier whose amounts rise steeply over time: prices that drift up for one supplier, without item-level data
+    (field guide). The supplier's other invoices do not dilute the series."""
+    by_party: dict[str, list[dict]] = defaultdict(list)
+    for r in rows:
+        party = led.parties.get(r["entry_number"])
+        if party and not payable.isdisjoint(r["credited"]):
+            by_party[party[0]].append(r)
+    out = []
+    for party in sorted(by_party):
+        by_day: dict[int, list[dict]] = defaultdict(list)
+        for r in by_party[party]:
+            by_day[r["date"].day].append(r)
+        for day in sorted(by_day):
+            items = sorted(by_day[day], key=lambda x: (x["date"], x["entry_number"]))
+            if len({(x["date"].year, x["date"].month) for x in items}) < RISING_MIN:
+                continue
+            third = len(items) // 3
+            first = sum(x["amount"] for x in items[:third]) / third
+            last = sum(x["amount"] for x in items[-third:]) / third
+            if first > 0 and last >= RISING_RATIO * first and _spearman([x["amount"] for x in items]) >= RISING_CORR:
+                out += items
+    return out
+
+
 def _preferred(r, led: _Ledger, keyers: dict[str, Counter]) -> str:
     why = []
+    if r["preparer_id"] and r["preparer_id"] == r["approver_id"]:
+        why.append(f"prepared and approved by the same person ({r['preparer_id']})")
     for role, pid in (("prepared", r["preparer_id"]), ("approved", r["approver_id"])):
         if pid and pid in led.senior:
             person = led.people.by_id(pid) if led.people is not None else None
@@ -373,7 +425,9 @@ def strata(db, people=None, *, ledger: _Ledger | None = None, reversed_pairs: di
             if i >= KEEP and (not pref or pref_kept >= KEEP):
                 continue
             pref_kept += bool(pref)
+            party = led.parties.get(r["entry_number"])
             rows.append({"entry_id": r["entry_number"], "amount": r["amount"], "source": r["source"],
+                         "series": f"party:{party[0]}" if party else f"memo:{r.get('family') or ''}",
                          "date": str(r["date"]), "preparer_id": r["preparer_id"], "approver_id": r["approver_id"],
                          "preferred": pref, "reversed": r["entry_number"] in pairs})
         out.append({"key": key, "label": labels.get(key, key), "size": len(items),
@@ -467,3 +521,32 @@ def people_rollup(db, people, leads, flags: dict[str, dict[str, dict]] | None = 
     rows.sort(key=lambda r: (-r["score"], -r["weak_flags"], -r["outside_department"], -r["senior_journals"],
                              r["person_id"]))
     return rows[:top] if top else rows
+
+
+# ---------------------------------------------------------------- companions
+
+_DOC_TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9/_.-]*[0-9][A-Za-z0-9/_.-]*")
+
+
+def companions(db, entries) -> dict[str, list[str]]:
+    """Entry -> other entries whose memo or document number cites its document number (a cost-of-sales relief that
+    names the sale's invoice, a payment that names the invoice), for the given entries; free (the ledger)."""
+    from auditclue.leads import books
+
+    rows = books.entry_rows(db)
+    wanted = set(entries)
+    doc_of = {r["entry_number"]: r["document_number"].upper() for r in rows
+              if r["entry_number"] in wanted and len(r.get("document_number") or "") >= 4
+              and any(ch.isdigit() for ch in r["document_number"])}
+    by_doc: dict[str, list[str]] = defaultdict(list)
+    for e, doc in doc_of.items():
+        by_doc[doc].append(e)
+    out: dict[str, set[str]] = defaultdict(set)
+    for r in rows:
+        cited = {t.upper().rstrip(".") for t in _DOC_TOKEN.findall(r.get("memo") or "")}
+        cited.add((r.get("document_number") or "").upper())
+        for doc in cited & by_doc.keys():
+            for e in by_doc[doc]:
+                if e != r["entry_number"]:
+                    out[e].add(r["entry_number"])
+    return {e: sorted(v) for e, v in sorted(out.items())}
