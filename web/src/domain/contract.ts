@@ -67,8 +67,21 @@ export interface Edge {
   entry_count: number;
   total_amount: number;
   state: State;
-  /** 0.3: `declared` missing or false means the link is hidden; a declared link speaks for the person. */
-  hidden_links: { type: string; evidence_id?: string; declared?: boolean; declared_on?: string }[];
+  /** Labelled "links" on screen; the field name is frozen. */
+  hidden_links: HiddenLink[];
+}
+
+/**
+ * 0.3, tri-state `declared`: true = on the disclosures register (`declared_on` set, `declared_late`
+ * set when the timing can be told); false = register checked, not on it (hidden); absent = not
+ * checked (never shown as hidden).
+ */
+export interface HiddenLink {
+  type: string;
+  evidence_id?: string;
+  declared?: boolean | null;
+  declared_on?: string | null;
+  declared_late?: boolean | null;
 }
 
 export interface EntryLine {
@@ -132,6 +145,10 @@ export interface Hypothesis {
   policy_refs: string[];
   /** Evidence ids of this hypothesis that cite a disclosure or delegation record. */
   disclosure_refs?: string[];
+  /** Task 25: 1…n, conclusions first (topsis_score is 0 on decided hypotheses). */
+  display_order?: number;
+  /** Task 25: one plain sentence per scheme value. */
+  scheme_description?: string;
   delegation_refs?: string[];
 }
 
@@ -142,7 +159,9 @@ export interface DocumentRecord {
   filename: string | null;
   content_type: string | null;
   status: "served" | "partial" | "unavailable" | "poor_quality" | string;
+  /** "csv" | "html" | "pdf_text" | "gemini" | "none". */
   parsed_by?: string;
+  sha256?: string;
   view_url?: string;
   reason?: string;
   /** Proposed: what the reader extracted from this document, field by field. */
@@ -169,6 +188,69 @@ export interface Finding {
   review: { decision: "approved" | "rejected" | null; reason: string | null; at: string | null };
   external_status: "not_accused" | "accused" | "withdrawn";
   accusation_id: string | null;
+  /** API overlay: the approval hash of the payload above. Echo it with every review. */
+  fingerprint?: string;
+  /** API overlay: authorised for accusation, the pipeline has not sent it yet. */
+  authorization?: FindingAuthorization | null;
+  /** Task 19a: a strong candidate an auditor promoted. The three keys come together or not at all. */
+  promoted?: true | null;
+  missing_elements?: string[] | null;
+  promotion?: { promoted_by: string; reason: string; at: string; case_fingerprint: string } | null;
+  /** Task 25: how serious this one case is. */
+  severity?: CaseSeverity | null;
+}
+
+/** Task 25 (`findings[].severity`, `candidates[].severity`), computed by the adapter; no LLM. */
+export interface CaseSeverity {
+  documented_amount: number;
+  documented_entries: string[];
+  extent_amount?: number;
+  extent_entries?: string[];
+  gain_to_person?: number;
+  gain_basis?: string;
+  exposure?: number;
+  exposure_entry_count?: number;
+  period_first?: string | null;
+  period_last?: string | null;
+  entry_count?: number;
+  band: "low" | "medium" | "high" | "very_high" | string;
+  band_basis?: string;
+  scale_source?: string;
+  median_entry?: number;
+  approval_limit?: number;
+  sentence: string;
+}
+
+export interface FindingAuthorization {
+  status: "authorized";
+  batch_id: string;
+  at: string;
+  twofa_mode: TwofaMode;
+  twofa_verified: boolean;
+}
+
+/** Task 19a: a strong-candidate case and what an auditor promoting it must see and send. */
+export interface Candidate {
+  hypothesis_id: string;
+  person_id: string;
+  employee_no: string;
+  status: "strong_candidate";
+  case_fingerprint: string;
+  missing_elements: string[];
+  checks: string[];
+  refusals: string[];
+  promotable: boolean;
+  promoted: boolean;
+  /** Task 25. */
+  severity?: CaseSeverity | null;
+  /** API overlay: the standing promotion; `current: false` means the evidence changed and it lapsed. */
+  promotion?: {
+    promoted_by: string;
+    reason: string;
+    at: string;
+    case_fingerprint: string;
+    current: boolean;
+  } | null;
 }
 
 export interface PracticeResult {
@@ -188,6 +270,8 @@ export interface Accusation {
   sent_at: string | null;
   twofa_mode: TwofaMode;
   practice_result: PracticeResult | null;
+  /** API overlay: a withdrawal was requested for this sent accusation. */
+  withdrawal_requested_at?: string | null;
 }
 
 export interface Snapshot {
@@ -208,8 +292,12 @@ export interface Snapshot {
     unit: string;
     cap: number;
     spent: number;
-    floor: number;
-    control_reserved: number;
+    /** Optional since task 25: absent when the number of people to find is not known; never 0. */
+    floor?: number | null;
+    /** Optional since task 25: absent when no control sample is reserved. */
+    control_reserved?: number | null;
+    /** Task 25: the organisers' metered total, next to our own `spent`. */
+    metered_units?: number | null;
     control_spent: number;
   };
   stage0: {
@@ -218,6 +306,9 @@ export interface Snapshot {
     parse_rate_by_source: Record<string, number>;
     active_rules: string[];
     disabled_rules: { rule_id: string; missing: string[] }[];
+    /** Task 25: the literal "chDB, embedded ClickHouse". */
+    engine?: string;
+    timings_seconds?: Record<string, number>;
   };
   policies: Policy[];
   nodes: GraphNode[];
@@ -228,6 +319,8 @@ export interface Snapshot {
   findings: Finding[];
   requests?: DocumentRequest[];
   accusations: Accusation[];
+  /** Task 19a: strong candidates (absent in golden data and in every older snapshot). */
+  candidates?: Candidate[] | null;
 }
 
 /** One paid ask for the documents behind one to three entries. */

@@ -1,4 +1,4 @@
-import type { Evidence, Hypothesis, RunEvent, Snapshot, State } from "@/domain/contract";
+import type { Evidence, HiddenLink, Hypothesis, RunEvent, Snapshot, State } from "@/domain/contract";
 
 // Invented data in the shape of contract v0.2, for building and demoing the UI
 // without a backend. None of these names occur in the practice data.
@@ -96,7 +96,7 @@ const edge = (
   roles: [number, number, boolean],
   total_amount: number,
   state: State,
-  hidden_links: { type: string; evidence_id?: string; declared?: boolean; declared_on?: string }[] = [],
+  hidden_links: HiddenLink[] = [],
 ) => ({
   edge_id: `${person_id}|${subject_id}`,
   person_id,
@@ -120,7 +120,7 @@ export function createMockSnapshot(): Snapshot {
     profile: "practice",
     dataset: "mock data",
     step: 7,
-    labels: { company: "Anron Manufacturing, Inc.", currency: "USD", person_level: true },
+    labels: { company: "Mockridge Fabrication, Inc.", currency: "USD", person_level: true },
     budget: { unit: "entries", cap: 300, spent: 12, floor: 6, control_reserved: 30, control_spent: 1 },
     stage0: {
       ledger_lines: 107930,
@@ -153,14 +153,15 @@ export function createMockSnapshot(): Snapshot {
       subject(KESSLER, "Kessler Freight", "supplier", "CLEARED_FOR_HYPOTHESIS"),
     ],
     edges: [
-      edge(DANA, MOCKVALE, [0, 11, true], 107800, "READY_FOR_REVIEW", [{ type: "supplier_bank_matches_employee", evidence_id: "EV-014" }]),
+      edge(DANA, MOCKVALE, [0, 11, true], 107800, "READY_FOR_REVIEW", [{ type: "supplier_bank_matches_employee", evidence_id: "EV-014", declared: false }]),
       edge(ROBIN, MOCKVALE, [11, 0, false], 107800, "UNFLAGGED"),
       edge(ROBIN, BRIGHTWELL, [3, 0, false], 18750, "UNFLAGGED"),
       edge(LEE, BRIGHTWELL, [0, 3, false], 18750, "EVIDENCE_REQUESTED"),
-      edge(LEE, KESSLER, [0, 4, true], 12600, "CLEARED_FOR_HYPOTHESIS", [{ type: "relative_works_at_supplier", declared: true, declared_on: "2024-03-11" }]),
+      edge(LEE, KESSLER, [0, 4, true], 12600, "CLEARED_FOR_HYPOTHESIS", [{ type: "relative_works_at_supplier", declared: true, declared_on: "2024-03-11", declared_late: false }]),
       edge(CASEY, HARLAN, [0, 6, false], 61200, "ACCUSED"),
       edge(ROBIN, HARLAN, [6, 0, false], 61200, "UNFLAGGED"),
-      edge(MORGAN, GHOST, [14, 14, false], 84000, "SUSPICION"),
+      // A link the disclosures register was not checked for: "not checked", never "hidden".
+      edge(MORGAN, GHOST, [14, 14, false], 84000, "SUSPICION", [{ type: "shares_pay_account", evidence_id: "EV-032" }]),
       edge(ROBIN, NORTHGATE, [6, 0, false], 7900, "UNFLAGGED"),
     ],
     entries: [
@@ -258,7 +259,7 @@ export function createMockSnapshot(): Snapshot {
         ] },
       { document_id: null, request_id: "R-007", entry_id: "GJ-2025-0021902", filename: null, content_type: null, status: "unavailable", parsed_by: "none", reason: "Invoice not on file" },
       { document_id: "DOC-87657", request_id: "R-004", entry_id: "GJ-2025-0015544", filename: "invoice-INV-7730-copy.jpg", content_type: "image/jpeg", status: "poor_quality", parsed_by: "none" },
-      { document_id: "DOC-88102", request_id: "R-006", entry_id: "GJ-2025-0018207", filename: "lease-northgate.pdf", content_type: "application/pdf", status: "partial", parsed_by: "pdf_text" },
+      { document_id: "DOC-88102", request_id: "R-006", entry_id: "GJ-2025-0018207", filename: "lease-northgate.pdf", content_type: "application/pdf", status: "partial", parsed_by: "gemini" },
     ],
     findings: [
       {
@@ -281,6 +282,22 @@ export function createMockSnapshot(): Snapshot {
         review: { decision: null, reason: null, at: null },
         external_status: "not_accused",
         accusation_id: null,
+        severity: {
+          documented_amount: 29400,
+          documented_entries: H021_ENTRIES,
+          extent_amount: 0,
+          extent_entries: [],
+          gain_to_person: 29400,
+          gain_basis: "payments into an account the documents tie to the person",
+          period_first: "2025-03-04",
+          period_last: "2025-04-14",
+          entry_count: 3,
+          band: "high",
+          band_basis: "29,400.00 is 12.3 times the company's median Accounts Payable entry (2,390.00)",
+          scale_source: "Accounts Payable",
+          median_entry: 2390,
+          sentence: "Documented 29,400.00 over 3 entries (Mar–Apr 2025); the documents show 29,400.00 gained by the person.",
+        },
       },
       {
         finding_id: "F-006",
@@ -321,6 +338,24 @@ export function createMockSnapshot(): Snapshot {
         review: { decision: "approved", reason: null, at: "2026-11-28T12:40:00Z" },
         external_status: "accused",
         accusation_id: "acc_0001",
+      },
+    ],
+    // Task 19a: a strong candidate the gate will not accuse by itself; an auditor may promote it.
+    candidates: [
+      {
+        hypothesis_id: "H-008",
+        person_id: MORGAN,
+        employee_no: "10655",
+        status: "strong_candidate",
+        case_fingerprint: "5d0c1f6be2a94c3e8f7a1b2c3d4e5f60718293a4b5c6d7e8f90112233445566a",
+        missing_elements: ["that Morgan A. Testwell knew the entries were wrong"],
+        checks: [
+          "open check: confirm p-99917 is not a seasonal worker paid through an agency",
+          "document needed: payslip for GJ-2025-0003318",
+        ],
+        refusals: [],
+        promotable: true,
+        promoted: false,
       },
     ],
     accusations: [
@@ -405,7 +440,7 @@ td{padding:7px 4px;border-top:1px solid #e2e4df;vertical-align:top}td:first-chil
 <div class="top"><div><h1>Mockvale Supply Co</h1><div class="muted">Invoice</div></div>
 <div style="text-align:right;font-family:monospace">INV-1207<br>2025-03-25</div></div>
 <table>
-<tr><td>Bill to</td><td>Anron Manufacturing, Inc.</td></tr>
+<tr><td>Bill to</td><td>Mockridge Fabrication, Inc.</td></tr>
 <tr><td>Description</td><td>Consulting services, March</td></tr>
 <tr><td>Amount due</td><td>$9,800.00</td></tr>
 <tr><td>Terms</td><td>Net 30</td></tr>

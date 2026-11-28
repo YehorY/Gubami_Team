@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import type { Backend } from "@/data/backend";
+import { useEffect, useState } from "react";
+import type { Backend, EngineView } from "@/data/backend";
 import type { Snapshot } from "@/domain/contract";
-import { humanize } from "@/domain/view";
-import { Caps } from "./ui";
+import { humanize, nextBatch } from "@/domain/view";
+import { backendSearch, Caps, useLocationSearch } from "./ui";
 
 export type View = "cases" | "scatter" | "graph";
 const VIEWS: [View, string][] = [
@@ -38,7 +38,7 @@ export function ProfileStrip({ snapshot, mock }: { snapshot: Snapshot; mock?: bo
 
 /** How many culprits the organisers have confirmed so far, as they last reported it. */
 function Culprits({ snapshot }: { snapshot: Snapshot }) {
-  const sent = snapshot.accusations.filter((a) => a.status !== "not_sent").length;
+  const sent = snapshot.accusations.filter((a) => a.status === "sent" || a.status === "withdrawn").length;
   const results = snapshot.accusations.flatMap((a) => (a.practice_result ? [a.practice_result] : []));
   const latest = results.length ? results.reduce((a, b) => (b.found >= a.found ? b : a)) : null;
 
@@ -79,6 +79,16 @@ function Culprits({ snapshot }: { snapshot: Snapshot }) {
   );
 }
 
+/** "Powered by ClickHouse: 107,930 ledger lines · 166 queries · 19.0 s" — only the parts it has. */
+export function engineLine(e: EngineView): string | null {
+  const parts = [
+    e.ledger_lines != null ? `${e.ledger_lines.toLocaleString("en-US")} ledger lines` : null,
+    e.queries.count > 0 ? `${e.queries.count.toLocaleString("en-US")} queries` : null,
+    e.queries.total_ms > 0 ? `${(e.queries.total_ms / 1000).toFixed(1)} s` : null,
+  ].filter(Boolean);
+  return parts.length ? `Powered by ClickHouse: ${parts.join(" · ")}` : null;
+}
+
 interface Props {
   snapshot: Snapshot;
   backend: Backend;
@@ -89,13 +99,37 @@ interface Props {
 
 export function Header({ snapshot, backend, view, onView, onOpenTray }: Props) {
   const [healthOpen, setHealthOpen] = useState(false);
+  const search = useLocationSearch();
+  // GET /engine: cheap but it re-reads the query journal, so once a minute is plenty.
+  const [engine, setEngine] = useState<EngineView | null>(null);
+  useEffect(() => {
+    let alive = true;
+    const pull = () =>
+      backend.engine().then(
+        (e) => alive && setEngine(e),
+        () => undefined, // the pill is decoration; an error leaves the last value
+      );
+    void pull();
+    const timer = window.setInterval(pull, 60_000);
+    return () => {
+      alive = false;
+      window.clearInterval(timer);
+    };
+  }, [backend]);
+  const engineText = engine ? engineLine(engine) : null;
+  useEffect(() => {
+    if (!healthOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setHealthOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [healthOpen]);
   const { budget, stage0, labels } = snapshot;
   const practice = snapshot.profile !== "final";
   const percent = (rate: number) => `${(rate * 100).toFixed(1).replace(/\.0$/, "")}%`;
-  const approved = snapshot.findings.filter(
-    (f) => f.review.decision === "approved" && f.external_status === "not_accused",
-  ).length;
-  const sent = snapshot.accusations.filter((a) => a.status !== "not_sent").length;
+  // Authorised findings wait for the pipeline; they never go into the next batch again.
+  const approved = nextBatch(snapshot).length;
+  const waiting = snapshot.findings.filter((f) => f.authorization && f.external_status === "not_accused").length;
+  const sent = snapshot.accusations.filter((a) => a.status === "sent" || a.status === "withdrawn").length;
   const quiet = "flex-none rounded-md border border-line2 bg-surface px-2.5 py-1.5 text-sm text-ink2";
 
   return (
@@ -117,7 +151,22 @@ export function Header({ snapshot, backend, view, onView, onOpenTray }: Props) {
             </span>
           </div>
           <div className="text-sm text-ink3">
-            {snapshot.dataset} · {stage0.entries.toLocaleString("en-US")} entries · {labels.currency}
+            {snapshot.dataset}
+            {engineText ? (
+              <span
+                className="ml-1.5 rounded-sm border border-line2 px-1.5 py-px text-xs text-ink2"
+                title={`${engine?.engine ?? "ClickHouse"}${engine?.version ? ` ${engine.version}` : ""}: the ledger is loaded and queried before any document is bought.`}
+              >
+                {engineText}
+              </span>
+            ) : (
+              stage0.ledger_lines != null && (
+                <span title="The ledger is loaded and queried in embedded ClickHouse (chDB) before any document is bought.">
+                  {" "}· {stage0.ledger_lines.toLocaleString("en-US")} ledger lines · ClickHouse (chDB)
+                </span>
+              )
+            )}{" "}
+            · {stage0.entries.toLocaleString("en-US")} entries · {labels.currency}
             {labels.person_level ? "" : " · no person-level data"}
           </div>
         </div>
@@ -139,18 +188,42 @@ export function Header({ snapshot, backend, view, onView, onOpenTray }: Props) {
         </nav>
 
         <div className="flex-1" />
+        {/* What the run has paid, always beside what it has found. */}
+        <div
+          className="flex flex-col items-end"
+          title={`Our count ${budget.spent}${budget.metered_units != null ? ` · metered by the organisers ${budget.metered_units}` : ""}${
+            budget.floor != null ? ` · fewest possible ${budget.floor}` : ""
+          } · our ceiling ${budget.cap}`}
+        >
+          <Caps>{budget.metered_units != null ? "Units metered" : "Units spent"}</Caps>
+          <span className="text-base font-semibold">
+            {/* The organisers' metered figure is the one that counts; ours only when they gave none. */}
+            <span className="font-mono">{budget.metered_units ?? budget.spent}</span>
+            <span className="text-sm font-normal text-ink3">
+              {" "}
+              of {budget.cap}
+              {budget.floor != null ? ` · floor ${budget.floor}` : ""}
+            </span>
+          </span>
+        </div>
         <Culprits snapshot={snapshot} />
         <button
           type="button"
-          disabled={!approved && !sent}
+          disabled={!approved && !sent && !waiting}
           onClick={onOpenTray}
           className={`flex-none rounded-md border-[1.5px] px-3.5 py-1.5 text-base font-semibold ${
             approved ? "border-orange bg-orange text-on-orange" : "border-line2 bg-surface text-ink"
           }`}
         >
-          {approved ? `Send ${approved} approved…` : sent ? "Sent accusations" : "Nothing to send"}
+          {approved
+            ? `Authorize ${approved} approved…`
+            : waiting
+              ? `${waiting} authorized · waiting to send`
+              : sent
+                ? "Sent accusations"
+                : "Nothing to send"}
         </button>
-        <Link href="/guide" className={quiet}>
+        <Link href={`/guide${backendSearch(search)}`} className={quiet}>
           Guide
         </Link>
         <button type="button" onClick={() => setHealthOpen(!healthOpen)} aria-expanded={healthOpen} className={quiet}>
@@ -175,15 +248,36 @@ export function Header({ snapshot, backend, view, onView, onOpenTray }: Props) {
               <span className="font-mono font-semibold">{budget.spent}</span>
             </div>
             <div className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-0.5 text-ink2">
-              <span>Fewest possible: one per accusation</span>
-              <span className="font-mono">{budget.floor}</span>
+              {budget.metered_units != null && (
+                <>
+                  <span>Metered by the organisers</span>
+                  <span className="font-mono">{budget.metered_units}</span>
+                </>
+              )}
+              {budget.floor != null && (
+                <>
+                  <span>Fewest possible: one per accusation</span>
+                  <span className="font-mono">{budget.floor}</span>
+                </>
+              )}
               <span>Our own ceiling</span>
               <span className="font-mono">{budget.cap}</span>
-              <span>Control requests on unflagged entries</span>
-              <span className="font-mono">
-                {budget.control_spent} of {budget.control_reserved}
-              </span>
+              {((budget.control_reserved ?? 0) > 0 || budget.control_spent > 0) && (
+                <>
+                  <span>Control requests on unflagged entries</span>
+                  <span className="font-mono">
+                    {budget.control_spent}
+                    {budget.control_reserved != null ? ` of ${budget.control_reserved}` : ""}
+                  </span>
+                </>
+              )}
             </div>
+            {stage0.ledger_lines != null && (
+              <div className="flex justify-between border-t border-line pt-2">
+                <span>Ledger lines, in embedded ClickHouse (chDB)</span>
+                <span className="font-mono font-semibold">{stage0.ledger_lines.toLocaleString("en-US")}</span>
+              </div>
+            )}
             <div className="flex justify-between border-t border-line pt-2">
               <span>Active rules</span>
               <span className="font-mono font-semibold">{stage0.active_rules.length}</span>

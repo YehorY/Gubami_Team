@@ -1,22 +1,32 @@
 "use client";
 
 import { useState } from "react";
-import type { Backend } from "@/data/backend";
-import type { Evidence, Finding, Hypothesis, RunEvent, Snapshot } from "@/domain/contract";
+import { ApiError, type Backend } from "@/data/backend";
+import type { Evidence, Finding, HiddenLink, Hypothesis, RunEvent, Snapshot } from "@/domain/contract";
 import { ACCUSATION_LIMITS, schemeDescription } from "@/domain/schemes";
 import {
   findNode,
   formatRef,
   humanize,
+  linkLabel,
   money,
   pointsChange,
   roleLines,
   stateLine,
 } from "@/domain/view";
-import { Caps, docStatus, HintMark, SectionTitle, StateChip, type ViewerTarget } from "./ui";
+import { CandidateCard } from "./Candidates";
+import { LookupBox, SchemeBriefDrawer } from "./Research";
+import { Caps, docStatus, HintMark, SectionTitle, SeverityLine, StateChip, type ViewerTarget } from "./ui";
 
 export interface PanelActions {
-  review: (findingId: string, decision: "approved" | "rejected", reason?: string) => Promise<void>;
+  review: (
+    findingId: string,
+    decision: "approved" | "rejected",
+    reason?: string,
+    fingerprint?: string,
+  ) => Promise<void>;
+  /** Runs a backend action, then reloads the snapshot (also after a refusal). */
+  run: (action: () => Promise<unknown>) => Promise<void>;
   openSource: (target: ViewerTarget) => void;
 }
 
@@ -61,7 +71,8 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
     ...h.counter_evidence,
     ...h.supporting_evidence.filter((e) => flagged.has(e.evidence_id)),
   ];
-  const description = schemeDescription(h.scheme);
+  // The backend's own sentence (task 25) wins over the local table.
+  const description = h.scheme_description ?? schemeDescription(h.scheme);
 
   return (
     <section aria-label="Case" className="flex min-h-0 min-w-0 flex-1 flex-col bg-bg">
@@ -86,6 +97,7 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
             <strong className="font-semibold text-ink first-letter:uppercase inline-block">{humanize(h.scheme)}</strong>
             {description ? `. ${description}` : ""}
           </p>
+          <SchemeBriefDrawer backend={backend} scheme={h.scheme} />
           <div className="flex flex-wrap items-start gap-x-10 gap-y-2">
             <dl className="contents">
               <Num value={money(h.severity.suspected_exposure, currency)} label="suspected exposure" />
@@ -116,9 +128,15 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
           {findings.map((f) => (
             <Decision key={f.finding_id} snapshot={snapshot} finding={f} backend={backend} review={actions.review} />
           ))}
+          {(snapshot.candidates ?? [])
+            .filter((c) => c.hypothesis_id === h.hypothesis_id)
+            .map((c) => (
+              <CandidateCard key={c.person_id} snapshot={snapshot} candidate={c} backend={backend} run={actions.run} />
+            ))}
         </header>
 
-        <div className="grid grid-cols-[minmax(0,1fr)_420px] items-start gap-8 px-8 pt-6 pb-10">
+        {/* Two columns from 1280px (a projector), one below; nothing fixed wider than the screen. */}
+        <div className="grid grid-cols-1 items-start gap-8 px-6 pt-6 pb-10 xl:grid-cols-[minmax(0,1fr)_380px] xl:px-8 2xl:grid-cols-[minmax(0,1fr)_420px]">
           <div className="flex min-w-0 flex-col gap-7">
           <section className="flex flex-col gap-2">
             <SectionTitle title="In the ledger" hint="What the data shows. A hint, not proof." />
@@ -162,6 +180,8 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
             />
           </section>
 
+          {backend.kind !== "snapshot" && <LookupBox backend={backend} />}
+
           {(h.gaps.length > 0 || policies.length > 0) && (
             <section className="flex flex-col gap-2">
               <button
@@ -177,9 +197,9 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
                 <span className="text-sm text-ink2">{details ? "Hide ▴" : "Show ▾"}</span>
               </button>
               {details &&
-                h.gaps.map((gap) => (
+                h.gaps.map((gap, i) => (
                   <div
-                    key={gap}
+                    key={`${i}-${gap}`}
                     className="flex gap-2 rounded border border-dotted border-ink3 bg-surface px-3 py-2 text-sm"
                   >
                     <span className="text-ink3">∅</span>
@@ -224,7 +244,7 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
 
           </div>
 
-          <div className="sticky top-6 flex flex-col gap-7">
+          <div className="flex flex-col gap-7 xl:sticky xl:top-6">
           <People snapshot={snapshot} hypothesis={h} open={actions.openSource} />
           <section className="flex flex-col gap-2">
             <SectionTitle
@@ -237,7 +257,9 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
               </div>
             ))}
             {findings.map((f) => (
-              <FindingCard key={f.finding_id} finding={f} />
+              <FindingCard key={f.finding_id} finding={f} open={actions.openSource}>
+                <NotToBlame snapshot={snapshot} hypothesis={h} finding={f} open={actions.openSource} />
+              </FindingCard>
             ))}
           </section>
           </div>
@@ -306,9 +328,7 @@ function People({
           const note =
             p.not_responsible_reason ??
             (grey && !hasFinding ? "The trap: named on the ledger lines, no finding against them." : "");
-          const reasons = (p.not_responsible_evidence_ids ?? []).flatMap(
-            (id) => evidence.find((e) => e.evidence_id === id) ?? [],
-          );
+          const reasons = p.not_responsible_evidence_ids ?? [];
           const links = edge?.hidden_links ?? [];
           return (
             <div
@@ -339,37 +359,100 @@ function People({
                   <span key={role}>{role}</span>
                 ))}
               </div>
-              {links.map((link) =>
-                link.declared ? (
-                  <div key={link.type} className="text-sm font-semibold text-green">
-                    Declared link: {humanize(link.type)}
-                    {link.declared_on ? `, ${link.declared_on}` : ""}
-                  </div>
-                ) : (
-                  <div key={link.type} className="text-sm font-semibold text-ink">
-                    ⚑ Hidden link: {humanize(link.type)}
-                  </div>
-                ),
+              {links.map((link) => (
+                <LinkLine key={`${link.type}-${link.evidence_id ?? ""}`} link={link} evidence={evidence} open={open} />
+              ))}
+              {note && (
+                <div className="text-sm text-pretty">
+                  {p.not_responsible_reason && <Caps className="block">Why not this person</Caps>}
+                  {note}
+                </div>
               )}
-              {note && <div className="text-sm text-pretty">{note}</div>}
-              {reasons.map(
-                (e) =>
-                  e.ref && (
-                    <button
-                      key={e.evidence_id}
-                      type="button"
-                      onClick={() => open({ ref: e.ref, summary: e.summary, level: e.level, source: e.source })}
-                      className="self-start text-left font-mono text-xs underline underline-offset-2"
-                    >
-                      {formatRef(e.ref)} · view ↗
-                    </button>
-                  ),
-              )}
+              <EvidenceIds ids={reasons} evidence={evidence} open={open} />
             </div>
           );
         })}
       </div>
     </section>
+  );
+}
+
+/** Evidence IDs as links to the record each one cites. An ID with no source to open stays plain. */
+function EvidenceIds({ ids, evidence, open }: { ids: string[]; evidence: Evidence[]; open: (target: ViewerTarget) => void }) {
+  if (ids.length === 0) return null;
+  return (
+    <div className="flex flex-col items-start gap-0.5">
+      {ids.map((id) => {
+        const e = evidence.find((x) => x.evidence_id === id);
+        if (!e?.ref) {
+          return (
+            <span key={id} className="font-mono text-xs text-ink3">
+              {id}
+            </span>
+          );
+        }
+        return (
+          <button
+            key={id}
+            type="button"
+            title={e.summary}
+            onClick={() => open({ ref: e.ref, summary: e.summary, level: e.level, source: e.source })}
+            className="text-left font-mono text-xs underline underline-offset-2"
+          >
+            {id} · {formatRef(e.ref)} ↗
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/** A person–subject link, read tri-state: declared on a date (late or not), hidden, or not checked. */
+function LinkLine({ link, evidence, open }: { link: HiddenLink; evidence: Evidence[]; open: (target: ViewerTarget) => void }) {
+  const label = linkLabel(link);
+  const tone =
+    label.kind === "declared" ? (label.late ? "text-amber" : "text-green") : label.kind === "hidden" ? "text-ink" : "text-ink3";
+  return (
+    <div className={`flex flex-col gap-0.5 text-sm ${label.kind === "unchecked" ? "" : "font-semibold"} ${tone}`}>
+      <span>{label.text}</span>
+      {label.late && <span className="text-xs font-normal text-ink2">A late declaration clears no one.</span>}
+      {link.evidence_id && <EvidenceIds ids={[link.evidence_id]} evidence={evidence} open={open} />}
+    </div>
+  );
+}
+
+/**
+ * On the finding: everyone else on the hypothesis and why they are not the one accused, with the
+ * records that say so. Same sentences as on the person cards.
+ */
+function NotToBlame({
+  snapshot,
+  hypothesis: h,
+  finding: f,
+  open,
+}: {
+  snapshot: Snapshot;
+  hypothesis: Hypothesis;
+  finding: Finding;
+  open: (target: ViewerTarget) => void;
+}) {
+  const evidence = [...h.supporting_evidence, ...h.counter_evidence];
+  const others = h.persons.filter((p) => p.person_id !== f.person_id && p.not_responsible_reason);
+  if (others.length === 0) return null;
+  return (
+    <div className="flex flex-col gap-2 border-t border-line px-3 py-2.5">
+      <Caps>Not to blame · the others on these entries</Caps>
+      {others.map((p) => (
+        <div key={p.person_id} className="flex flex-col gap-0.5">
+          <span className="text-sm">
+            <span className="font-semibold">{findNode(snapshot, p.person_id)?.label ?? p.person_id}</span>
+            <span className="text-ink3"> · {p.roles.map(humanize).join(", ")}</span>
+          </span>
+          <span className="text-sm text-pretty">{p.not_responsible_reason}</span>
+          <EvidenceIds ids={p.not_responsible_evidence_ids ?? []} evidence={evidence} open={open} />
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -490,7 +573,7 @@ function Entries(props: { snapshot: Snapshot; hypothesis: Hypothesis; open: (tar
                   <button
                     key={d.document_id ?? `${e.entry_id}-${i}`}
                     type="button"
-                    onClick={() => props.open({ entryId: e.entry_id, documentId: d.document_id ?? undefined })}
+                    onClick={() => props.open({ entryId: e.entry_id, documentId: d.document_id ?? undefined, document: d })}
                     className="font-semibold text-ink underline"
                   >
                     {status.mark} {d.document_id ?? "document"} {status.label} ↗
@@ -533,6 +616,9 @@ function noFindingLines(snapshot: Snapshot, h: Hypothesis, findings: Finding[]):
     : lines;
 }
 
+const canReviewLater = (f: Finding, backend: Backend) =>
+  f.verification_status === "passed" && f.external_status === "not_accused" && !backend.readOnly;
+
 /** The auditor's one action on a case, kept at the top where it cannot be missed. */
 function Decision(props: {
   snapshot: Snapshot;
@@ -545,6 +631,8 @@ function Decision(props: {
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // 409 text_changed: the text the auditor read is not the text that would be sent any more.
+  const [changed, setChanged] = useState<Finding["accusation"] | null>(null);
 
   const passed = f.verification_status === "passed";
   const accusation = snapshot.accusations.find((a) => a.finding_id === f.finding_id);
@@ -552,15 +640,23 @@ function Decision(props: {
   const sent = f.external_status === "accused";
   const decision = f.review.decision;
   const done = sent || withdrawn || decision != null;
+  const reconsider = decision === "approved" && !sent && !withdrawn && canReviewLater(f, backend);
   const canReview = passed && !backend.readOnly;
 
   async function submit(kind: "approved" | "rejected") {
     setBusy(true);
     setError(null);
     try {
-      await props.review(f.finding_id, kind, kind === "rejected" ? reason.trim() : undefined);
+      // The fingerprint of the text on screen: a decision is never recorded against other text.
+      await props.review(f.finding_id, kind, kind === "rejected" ? reason.trim() : undefined, f.fingerprint);
       setPending(null);
+      setChanged(null);
     } catch (e) {
+      if (e instanceof ApiError && e.code === "text_changed") {
+        const current = e.details?.accusation as Finding["accusation"] | undefined;
+        setChanged(current ?? f.accusation);
+        setPending(null);
+      }
       setError(e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(false);
@@ -568,18 +664,34 @@ function Decision(props: {
   }
 
   const result = accusation?.practice_result;
+  const auth = f.authorization;
   const doneBox = withdrawn
     ? { text: "Withdrawn · accusation recalled", color: "var(--ink3)", bg: "transparent", strike: true }
     : sent
       ? {
-          text: `■ Accused · sent${result ? ` · ${result.correct ? "correct" : "wrong"} · ${result.entries_matched} of ${result.entries_cited} entries matched` : " · result after the event"}`,
+          text: `■ Accused · sent${
+            accusation?.withdrawal_requested_at
+              ? " · withdrawal requested"
+              : result
+                ? ` · ${result.correct ? "correct" : "wrong"} · ${result.entries_matched} of ${result.entries_cited} entries matched`
+                : " · result after the event"
+          }`,
           color: "var(--red)",
           bg: "var(--red-bg)",
           strike: false,
         }
-      : decision === "approved"
-        ? { text: "▲ Approved for submission · in the tray, not sent", color: "var(--orange)", bg: "var(--orange-bg)", strike: false }
-        : { text: `Rejected · reason: ${f.review.reason ?? "not given"}`, color: "var(--ink2)", bg: "transparent", strike: false };
+      : auth
+        ? {
+            text: `▲ Authorized — waiting to send · ${
+              auth.twofa_verified ? "Vonage Verify checked" : auth.twofa_mode === "offline" ? "2FA bypassed: offline" : "no code checked"
+            }`,
+            color: "var(--orange)",
+            bg: "var(--orange-bg)",
+            strike: false,
+          }
+        : decision === "approved"
+          ? { text: "▲ Approved for submission · in the tray, not authorized", color: "var(--orange)", bg: "var(--orange-bg)", strike: false }
+          : { text: `Rejected · reason: ${f.review.reason ?? "not given"}`, color: "var(--ink2)", bg: "transparent", strike: false };
 
   const primary = "rounded-md border-[1.5px] px-4 py-1.5 text-base font-semibold";
   const plain = "rounded-md border border-line2 bg-surface px-3.5 py-1.5 text-base";
@@ -598,18 +710,38 @@ function Decision(props: {
               {passed ? "✓ " : f.verification_status === "failed" ? "✕ " : ""}verification {humanize(f.verification_status)}
             </span>
           </div>
+          {f.severity && (
+            <div className="mt-1">
+              <SeverityLine severity={f.severity} />
+            </div>
+          )}
         </div>
         {done ? (
-          <div
-            className="rounded border-[1.5px] px-3 py-1.5 text-base font-semibold"
-            style={{
-              color: doneBox.color,
-              borderColor: doneBox.color,
-              background: doneBox.bg,
-              textDecoration: doneBox.strike ? "line-through" : "none",
-            }}
-          >
-            {doneBox.text}
+          <div className="flex items-center gap-2.5">
+            <div
+              className="rounded border-[1.5px] px-3 py-1.5 text-base font-semibold"
+              style={{
+                color: doneBox.color,
+                borderColor: doneBox.color,
+                background: doneBox.bg,
+                textDecoration: doneBox.strike ? "line-through" : "none",
+              }}
+            >
+              {doneBox.text}
+            </div>
+            {/* Approved but not sent: rejecting it still stops it (and revokes a pending authorisation). */}
+            {reconsider && pending !== "reject" && (
+              <button
+                type="button"
+                onClick={() => {
+                  setReason("");
+                  setPending("reject");
+                }}
+                className={`${primary} border-ink bg-surface`}
+              >
+                Reject…
+              </button>
+            )}
           </div>
         ) : (
           !pending && (
@@ -664,7 +796,7 @@ function Decision(props: {
           </div>
         </div>
       )}
-      {!done && pending === "reject" && (
+      {(!done || reconsider) && pending === "reject" && (
         <div className="flex flex-col gap-2 border-t border-line pt-2.5">
           <label htmlFor={`reason-${f.finding_id}`} className="text-base">
             Reject <strong>{f.finding_id}</strong>. A reason is required.
@@ -691,13 +823,62 @@ function Decision(props: {
           </div>
         </div>
       )}
+      {changed && (
+        <div className="flex flex-col gap-1.5 border-t border-line pt-2.5">
+          <span className="text-base font-semibold text-red">
+            The text changed after you read it. Nothing was recorded. This is the text that would be sent now:
+          </span>
+          <dl className="grid max-w-[780px] grid-cols-[96px_1fr] gap-x-2.5 gap-y-1 rounded border border-ink bg-surface px-2.5 py-2 text-sm">
+            <dt className="text-ink3">Name</dt>
+            <dd className="font-semibold">{changed.name}</dd>
+            <dt className="text-ink3">Employee ID</dt>
+            <dd className="font-mono">{changed.employee_id}</dd>
+            <dt className="text-ink3">Entry IDs</dt>
+            <dd className="font-mono">{changed.transaction_ids.join(", ")}</dd>
+            <dt className="text-ink3">Document IDs</dt>
+            <dd className="font-mono">{changed.document_ids.join(", ") || "none"}</dd>
+            <dt className="text-ink3">Reasoning</dt>
+            <dd className="text-pretty">{changed.reasoning}</dd>
+          </dl>
+          <span className="text-sm text-ink2">Read it, then approve or reject again.</span>
+        </div>
+      )}
       {error && <div className="text-sm font-semibold text-red">{error}</div>}
     </div>
   );
 }
 
 /** The prepared accusation, read-only. The decision on it sits in the case header. */
-function FindingCard({ finding: f }: { finding: Finding }) {
+/** IDs as links to their source, comma-separated, so the text reads exactly as it will be sent. */
+export function IdLinks({ ids, title, onOpen }: { ids: string[]; title: string; onOpen: (id: string) => void }) {
+  return (
+    <>
+      {ids.map((id, i) => (
+        <span key={id}>
+          {i > 0 && ", "}
+          <button
+            type="button"
+            title={title}
+            onClick={() => onOpen(id)}
+            className="font-mono underline decoration-line2 underline-offset-2 hover:decoration-ink"
+          >
+            {id}
+          </button>
+        </span>
+      ))}
+    </>
+  );
+}
+
+function FindingCard({
+  finding: f,
+  open,
+  children,
+}: {
+  finding: Finding;
+  open: (target: ViewerTarget) => void;
+  children?: React.ReactNode;
+}) {
   const passed = f.verification_status === "passed";
 
   return (
@@ -721,6 +902,17 @@ function FindingCard({ finding: f }: { finding: Finding }) {
           <Caps>Basis for responsibility</Caps>
           <div className="text-base text-pretty">{f.responsibility_basis.map(humanize).join(", ")}</div>
         </div>
+        {f.promoted && f.promotion && (
+          <div className="flex flex-col gap-1 rounded border-[1.5px] border-dashed px-2.5 py-2" style={{ borderColor: "var(--amber-line)" }}>
+            <span className="text-sm font-semibold">
+              Promoted by {f.promotion.promoted_by} · the gate did not make this ready
+            </span>
+            {f.missing_elements && f.missing_elements.length > 0 && (
+              <span className="text-sm text-pretty">No document shows {f.missing_elements.join("; ")}.</span>
+            )}
+            <span className="text-sm text-pretty text-ink2">Auditor&apos;s reason: {f.promotion.reason}</span>
+          </div>
+        )}
         <div className="flex flex-col gap-0.5 text-sm">
           {passed && <span className="text-ink2">✓ All verification checks passed</span>}
           {f.failed_checks.map((check) => (
@@ -733,19 +925,31 @@ function FindingCard({ finding: f }: { finding: Finding }) {
           <div className="bg-ink px-2.5 py-1 text-2xs font-semibold uppercase tracking-caps text-surface">
             Exactly what will be sent
           </div>
-          <dl className="grid grid-cols-[96px_1fr] gap-x-2.5 gap-y-1 px-2.5 py-2 text-sm">
+          <dl className="grid grid-cols-[96px_minmax(0,1fr)] [&_dd]:break-words gap-x-2.5 gap-y-1 px-2.5 py-2 text-sm">
             <dt className="text-ink3">Name</dt>
             <dd className="font-semibold">{f.accusation.name}</dd>
             <dt className="text-ink3">Employee ID</dt>
             <dd className="font-mono">{f.accusation.employee_id}</dd>
             <dt className="text-ink3">Entry IDs</dt>
             <dd className="font-mono">
-              {f.accusation.transaction_ids.join(", ")}
+              <IdLinks
+                ids={f.accusation.transaction_ids}
+                title="Open the ledger lines"
+                onOpen={(id) => open({ ref: { type: "entries", entry_ids: [id] } })}
+              />
               <Within n={f.accusation.transaction_ids.length} range={ACCUSATION_LIMITS.entries} unit="entries" />
             </dd>
             <dt className="text-ink3">Document IDs</dt>
             <dd className="font-mono">
-              {f.accusation.document_ids.join(", ") || "none"}
+              {f.accusation.document_ids.length === 0 ? (
+                "none"
+              ) : (
+                <IdLinks
+                  ids={f.accusation.document_ids}
+                  title="Open the document"
+                  onOpen={(id) => open({ documentId: id })}
+                />
+              )}
               <Within n={f.accusation.document_ids.length} range={ACCUSATION_LIMITS.documents} unit="documents" />
             </dd>
             <dt className="text-ink3">Reasoning</dt>
@@ -756,6 +960,7 @@ function FindingCard({ finding: f }: { finding: Finding }) {
           </dl>
         </div>
       </div>
+      {children}
     </div>
   );
 }

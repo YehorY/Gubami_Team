@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Caps, StateChip } from "./ui";
+import { backendSearch, Caps, StateChip, useLocationSearch } from "./ui";
 
 // A walkthrough of the board for an auditor. Every figure in the scenes is an
 // invented example; the wording follows CONTEXT.md.
@@ -114,6 +114,7 @@ const STEPS: Step[] = [
 
 export function Guide() {
   const [index, setIndex] = useState(0);
+  const search = useLocationSearch();
   const step = STEPS[index];
   const last = index === STEPS.length - 1;
 
@@ -137,7 +138,7 @@ export function Guide() {
         </div>
         <span className="flex-1" />
         <Link
-          href="/board"
+          href={`/board${backendSearch(search)}`}
           className="rounded-md border-[1.5px] border-accent bg-accent px-4 py-2 text-base font-semibold text-on-accent"
         >
           Open the board →
@@ -237,7 +238,7 @@ export function Guide() {
             <span className="text-sm text-ink3">← → keys also work</span>
             {last ? (
               <Link
-                href="/board"
+                href={`/board${backendSearch(search)}`}
                 className="rounded-md border-[1.5px] border-accent bg-accent px-4 py-2 text-base font-semibold text-on-accent"
               >
                 Open the board →

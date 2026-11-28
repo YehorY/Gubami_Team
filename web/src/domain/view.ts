@@ -1,4 +1,4 @@
-import type { Edge, GraphNode, Hypothesis, Ref, RunEvent, Snapshot, State } from "./contract";
+import type { Edge, GraphNode, HiddenLink, Hypothesis, Ref, RunEvent, Snapshot, State } from "./contract";
 
 // Display helpers. Nothing here computes scores, severity or states: it only
 // arranges what the snapshot and the run log already say.
@@ -40,12 +40,13 @@ export const humanize = (value: string) => value.replaceAll("_", " ");
 
 export function money(amount: number | null | undefined, currency = "USD", cents = false): string {
   if (amount == null) return "—";
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency,
-    minimumFractionDigits: cents ? 2 : 0,
-    maximumFractionDigits: cents ? 2 : 0,
-  }).format(amount);
+  const digits = { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 };
+  try {
+    return new Intl.NumberFormat("en-US", { style: "currency", currency, ...digits }).format(amount);
+  } catch {
+    // Not an ISO 4217 code: show the number and the label as given, rather than crash the board.
+    return `${new Intl.NumberFormat("en-US", digits).format(amount)} ${currency}`;
+  }
 }
 
 const plural = (n: number, word: string, many = `${word}s`) => `${n} ${n === 1 ? word : many}`;
@@ -62,6 +63,43 @@ export function formatRef(ref: Ref | null | undefined): string {
           ? [plural(ref.entry_ids?.length ?? 0, "entry", "entries")]
           : [ref.file, ref.row != null ? `row ${ref.row}` : null, ref.note];
   return parts.filter(Boolean).join(" · ");
+}
+
+/**
+ * What the next accusation batch may contain (API_CONTRACT.md, "For the frontend" 2): approved, not
+ * accused, and not already authorised.
+ */
+export function nextBatch(snapshot: Snapshot) {
+  return snapshot.findings.filter(
+    (f) => f.review.decision === "approved" && f.external_status === "not_accused" && !f.authorization,
+  );
+}
+
+export interface LinkLabel {
+  /** declared: on the register; hidden: register checked, not on it; unchecked: not checked. */
+  kind: "declared" | "hidden" | "unchecked";
+  text: string;
+  /** A declaration filed after the first entry clears no one. */
+  late: boolean;
+}
+
+/**
+ * How a person–subject link reads (API_CONTRACT.md 0.3, tri-state `declared`). Only `declared: false`
+ * is "hidden"; an absent `declared` was never checked and is never called hidden.
+ */
+export function linkLabel(link: HiddenLink): LinkLabel {
+  const type = humanize(link.type);
+  if (link.declared === true) {
+    const timing =
+      link.declared_late === true ? " · late" : link.declared_late == null ? " · timing not determinable" : "";
+    return {
+      kind: "declared",
+      text: `${type}: declared on ${link.declared_on ?? "an unknown date"}${timing}`,
+      late: link.declared_late === true,
+    };
+  }
+  if (link.declared === false) return { kind: "hidden", text: `⚑ Hidden link: ${type}`, late: false };
+  return { kind: "unchecked", text: `${type}: not checked against the disclosures register`, late: false };
 }
 
 export function roleLines(roles: Edge["roles"]): string[] {

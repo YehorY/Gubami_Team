@@ -1,5 +1,24 @@
-import type { Ref } from "@/domain/contract";
+import { useSyncExternalStore } from "react";
+import type { CaseSeverity, DocumentRecord, Ref } from "@/domain/contract";
 import { stateStyle } from "@/domain/view";
+
+const noSubscribe = () => () => {};
+
+/**
+ * The page's query string (`?api=…`, `?golden`, …), so links between /board and /guide keep the
+ * backend they were opened with. Empty during server rendering.
+ */
+export function useLocationSearch(): string {
+  return useSyncExternalStore(noSubscribe, () => window.location.search, () => "");
+}
+
+/** `?case=` and `?view=` belong to one board; the backend parameters travel. */
+export function backendSearch(search: string): string {
+  const params = new URLSearchParams(search);
+  for (const key of ["case", "view", "reason"]) params.delete(key);
+  const out = params.toString();
+  return out ? `?${out}` : "";
+}
 
 export function StateChip({ state, large }: { state: string; large?: boolean }) {
   const s = stateStyle(state);
@@ -18,6 +37,45 @@ export function StateChip({ state, large }: { state: string; large?: boolean }) 
       <span className={large ? "text-2xs" : "text-2xs"}>{s.glyph}</span>
       {s.label}
     </span>
+  );
+}
+
+const BAND: Record<string, { label: string; style: React.CSSProperties }> = {
+  low: { label: "low", style: { color: "var(--ink2)", borderColor: "var(--line2)" } },
+  medium: { label: "medium", style: { color: "var(--amber)", borderColor: "var(--amber)" } },
+  high: { label: "high", style: { color: "var(--orange)", borderColor: "var(--orange)" } },
+  very_high: { label: "very high", style: { color: "var(--on-red)", background: "var(--red)", borderColor: "var(--red)" } },
+};
+
+/** The case's seriousness band (task 25), on this company's own scale. `basis` explains it on hover. */
+export function BandChip({ band, basis }: { band: string; basis?: string }) {
+  const b = BAND[band] ?? { label: band.replaceAll("_", " "), style: { borderColor: "var(--line2)" } };
+  return (
+    <span
+      title={basis}
+      className="inline-flex items-center rounded-sm border px-1.5 py-px text-2xs font-semibold whitespace-nowrap uppercase"
+      style={b.style}
+    >
+      {b.label} seriousness
+    </span>
+  );
+}
+
+/** Band and the backend's one sentence; the basis opens on demand. */
+export function SeverityLine({ severity: s }: { severity: CaseSeverity }) {
+  return (
+    <div className="flex flex-col gap-0.5 text-sm">
+      <span className="flex flex-wrap items-center gap-2">
+        <BandChip band={s.band} basis={s.band_basis} />
+        <span className="text-pretty">{s.sentence}</span>
+      </span>
+      {s.band_basis && (
+        <details className="text-xs text-ink3">
+          <summary className="cursor-pointer">why this band</summary>
+          <span className="text-pretty">{s.band_basis}</span>
+        </details>
+      )}
+    </div>
   );
 }
 
@@ -72,6 +130,8 @@ export interface ViewerTarget {
   ref?: Ref | null;
   entryId?: string;
   documentId?: string;
+  /** The exact document row the auditor clicked (an unavailable one has no id to look it up by). */
+  document?: DocumentRecord;
   summary?: string;
   level?: number;
   source?: string;

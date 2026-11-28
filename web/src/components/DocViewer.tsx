@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Backend } from "@/data/backend";
 import type { Ref, Snapshot } from "@/domain/contract";
-import { locateCsv, parseCsv } from "@/domain/highlight";
-import { formatRef, humanize, money } from "@/domain/view";
+import { locateCsv, locatePassage, parseCsv } from "@/domain/highlight";
+import { findNode, formatRef, humanize, money } from "@/domain/view";
 import { Caps, docStatus, smallButton, type ViewerTarget } from "./ui";
+
+const PARSER: Record<string, string> = { csv: "CSV", html: "HTML", pdf_text: "PDF text" };
 
 interface Props {
   snapshot: Snapshot;
@@ -23,13 +25,15 @@ export function DocViewer({ snapshot, backend, target, onClose }: Props) {
   }, [onClose]);
 
   const ref = target.ref ?? null;
-  const doc = snapshot.documents.find((d) =>
-    ref?.document_id || target.documentId
-      ? d.document_id === (ref?.document_id ?? target.documentId)
+  // The document the auditor clicked wins; otherwise the one the ref or the id names; an entry's
+  // first document only when nothing more precise was given.
+  const doc =
+    target.document ??
+    (ref?.document_id || target.documentId
+      ? snapshot.documents.find((d) => d.document_id === (ref?.document_id ?? target.documentId))
       : target.entryId
-        ? d.entry_id === target.entryId
-        : false,
-  );
+        ? snapshot.documents.find((d) => d.entry_id === target.entryId)
+        : undefined);
   const status = docStatus(doc?.status ?? "served");
   const unavailable = doc?.status === "unavailable";
   // A requested document, or (contract 0.3) a file from the company records by its path.
@@ -40,21 +44,26 @@ export function DocViewer({ snapshot, backend, target, onClose }: Props) {
     if (!viewUrl) return;
     let alive = true;
     let objectUrl: string | null = null;
-    backend.fetchDocument(viewUrl).then(
-      async (blob) => {
-        const type = blob.type || doc?.content_type || "";
+    const contentType = doc?.content_type ?? "";
+    (async () => {
+      try {
+        const blob = await backend.fetchDocument(viewUrl);
+        const type = (blob.type || contentType).toLowerCase();
         let next: LoadedFile;
         if (/csv/.test(type) || /\.csv$/i.test(viewUrl)) next = { viewUrl, kind: "csv", text: await blob.text() };
         else if (/html/.test(type)) next = { viewUrl, kind: "html", text: await blob.text() };
-        else {
-          objectUrl = URL.createObjectURL(blob);
-          next = { viewUrl, kind: "other", url: objectUrl };
-        }
+        else if (/pdf/.test(type) || /^image\/(png|jpeg|gif)$/.test(type)) {
+          // Only a PDF goes into an unsandboxed frame (a sandbox breaks the browser's PDF viewer);
+          // images are <img>; everything else is shown as text, never run.
+          objectUrl = URL.createObjectURL(new Blob([blob], { type: /pdf/.test(type) ? "application/pdf" : type }));
+          next = { viewUrl, kind: /pdf/.test(type) ? "pdf" : "image", url: objectUrl };
+        } else next = { viewUrl, kind: "text", text: await blob.text() };
         if (alive) setFile(next);
         else if (objectUrl) URL.revokeObjectURL(objectUrl);
-      },
-      (e: unknown) => alive && setFile({ viewUrl, kind: "error", text: e instanceof Error ? e.message : String(e) }),
-    );
+      } catch (e) {
+        if (alive) setFile({ viewUrl, kind: "error", text: e instanceof Error ? e.message : String(e) });
+      }
+    })();
     return () => {
       alive = false;
       if (objectUrl) URL.revokeObjectURL(objectUrl);
@@ -64,7 +73,6 @@ export function DocViewer({ snapshot, backend, target, onClose }: Props) {
   const loading = !!viewUrl && !current;
   const id = doc?.document_id ?? ref?.document_id ?? ref?.file ?? target.entryId ?? "reference";
   const entries = ref?.type === "entries" ? (ref.entry_ids ?? []) : [];
-  const currency = snapshot.labels.currency;
   const reference = ref
     ? formatRef(ref)
     : `${target.entryId} · ${doc?.request_id ? `request ${doc.request_id}` : "requested document"}`;
@@ -96,6 +104,14 @@ export function DocViewer({ snapshot, backend, target, onClose }: Props) {
               {status.mark} {status.label}
             </span>
           )}
+          {doc?.parsed_by && doc.parsed_by !== "none" && (
+            <span
+              className="rounded-sm border border-line2 px-2 py-px text-xs"
+              title="Which reader extracted the facts from this file (documents[].parsed_by)"
+            >
+              {doc.parsed_by === "gemini" ? "read by Gemini" : `read by the ${PARSER[doc.parsed_by] ?? doc.parsed_by} parser`}
+            </span>
+          )}
           <span className="flex-1" />
           <button type="button" className={smallButton} onClick={onClose}>
             Close
@@ -109,12 +125,19 @@ export function DocViewer({ snapshot, backend, target, onClose }: Props) {
               <CsvTable text={current.text ?? ""} reference={ref} />
             ) : current?.kind === "html" ? (
               <HtmlPage title={id} html={current.text ?? ""} quote={ref?.quote ?? ref?.passage ?? ref?.document_value} />
-            ) : current?.kind === "other" ? (
+            ) : current?.kind === "pdf" ? (
               <iframe
                 title={id}
                 src={ref?.page != null ? `${current.url}#page=${ref.page}` : current.url}
                 className="h-full w-full border border-line2 bg-white"
               />
+            ) : current?.kind === "image" ? (
+              // eslint-disable-next-line @next/next/no-img-element -- a blob URL fetched with the token
+              <img src={current.url} alt={id} className="max-h-full max-w-full border border-line2 bg-white" />
+            ) : current?.kind === "text" ? (
+              <pre className="w-full overflow-auto bg-paper p-4 font-mono text-xs whitespace-pre-wrap shadow-sheet">
+                {current.text}
+              </pre>
             ) : unavailable ? (
               <div className="flex min-h-[360px] w-[560px] flex-col items-center justify-center gap-2 border-[1.5px] border-dotted border-ink3 bg-surface p-8 text-center">
                 <span className="text-3xl text-ink3">✕</span>
@@ -125,25 +148,10 @@ export function DocViewer({ snapshot, backend, target, onClose }: Props) {
                 </span>
               </div>
             ) : entries.length > 0 ? (
-              <div className="w-full bg-paper font-mono text-xs shadow-sheet">
-                <div className="grid grid-cols-[1.5fr_1fr_1fr_1fr] border-b border-line bg-paper2 font-semibold">
-                  {["entry_id", "date", "invoice_no", "amount"].map((h) => (
-                    <span key={h} className="px-2 py-1.5">
-                      {h}
-                    </span>
-                  ))}
-                </div>
-                {entries.map((entryId) => {
-                  const e = snapshot.entries.find((x) => x.entry_id === entryId);
-                  return (
-                    <div key={entryId} className="grid grid-cols-[1.5fr_1fr_1fr_1fr] border-b border-line">
-                      <span className="px-2 py-1.5">{entryId}</span>
-                      <span className="px-2 py-1.5">{e?.date ?? "—"}</span>
-                      <span className="px-2 py-1.5">{e?.invoice_no ?? "—"}</span>
-                      <span className="px-2 py-1.5">{e ? money(e.amount, currency, true) : "—"}</span>
-                    </div>
-                  );
-                })}
+              <div className="flex w-full flex-col gap-3">
+                {entries.map((entryId) => (
+                  <LedgerEntry key={entryId} snapshot={snapshot} entryId={entryId} />
+                ))}
               </div>
             ) : (
               <div className="flex min-h-[420px] w-[560px] flex-col gap-3.5 bg-paper px-11 py-10 text-base shadow-sheet">
@@ -208,10 +216,10 @@ export function DocViewer({ snapshot, backend, target, onClose }: Props) {
               <div className="flex flex-col gap-1.5">
                 <Caps>What was read from this document</Caps>
                 <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 rounded border border-line2 px-3 py-2 text-sm">
-                  {doc.fields.map((f) => {
+                  {doc.fields.map((f, i) => {
                     const cited = ref?.field === f.field;
                     return (
-                      <div key={f.field} className="contents">
+                      <div key={`${i}-${f.field}`} className="contents">
                         <dt className={cited ? "font-semibold" : "text-ink3"}>{humanize(f.field)}</dt>
                         <dd className={`font-mono ${cited ? "bg-mark px-1 font-semibold" : ""}`}>{f.value}</dd>
                       </div>
@@ -237,9 +245,60 @@ export function DocViewer({ snapshot, backend, target, onClose }: Props) {
   );
 }
 
+/** One ledger entry as the ledger holds it: header, the preparer's memo, and every line. */
+function LedgerEntry({ snapshot, entryId }: { snapshot: Snapshot; entryId: string }) {
+  const e = snapshot.entries.find((x) => x.entry_id === entryId);
+  const currency = snapshot.labels.currency;
+  const name = (id: string | null | undefined) => (id ? (findNode(snapshot, id)?.label ?? id) : "none on record");
+  if (!e) {
+    return (
+      <div className="bg-paper px-3 py-2 font-mono text-xs shadow-sheet">
+        {entryId} · <span className="font-sans text-ink3">not in this snapshot</span>
+      </div>
+    );
+  }
+  return (
+    <div className="bg-paper text-xs shadow-sheet">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 border-b border-line bg-paper2 px-3 py-1.5">
+        <span className="font-mono font-semibold">{e.entry_id}</span>
+        <span className="font-mono">{e.date}</span>
+        {e.source && <span>{e.source}</span>}
+        {e.invoice_no && <span className="font-mono">invoice {e.invoice_no}</span>}
+        <span className="flex-1" />
+        <span className="font-mono font-semibold">{money(e.amount, currency, true)}</span>
+      </div>
+      {e.memo && (
+        <div className="border-b border-line px-3 py-1.5 text-sm">
+          <span className="text-ink3">Memo · </span>“{e.memo}”
+          <span className="ml-1 text-xs text-ink3">(what the preparer typed; context, not evidence)</span>
+        </div>
+      )}
+      <div className="flex flex-wrap gap-x-4 border-b border-line px-3 py-1.5 text-ink2">
+        <span>preparer {name(e.preparer_id)}</span>
+        <span>approver {name(e.approver_id)}</span>
+        {e.subject_id && <span>subject {findNode(snapshot, e.subject_id)?.label ?? e.subject_id}</span>}
+      </div>
+      {e.lines && e.lines.length > 0 && (
+        <table className="w-full border-collapse font-mono">
+          <tbody>
+            {e.lines.map((line) => (
+              <tr key={line.line_id} className="border-b border-line last:border-0">
+                <td className="px-3 py-1 text-ink3">{line.line_id}</td>
+                <td className="px-3 py-1">{line.account}</td>
+                <td className="px-3 py-1 text-right">{line.debit != null ? money(line.debit, currency, true) : ""}</td>
+                <td className="px-3 py-1 text-right">{line.credit != null ? money(line.credit, currency, true) : ""}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  );
+}
+
 interface LoadedFile {
   viewUrl: string;
-  kind: "csv" | "html" | "other" | "error";
+  kind: "csv" | "html" | "pdf" | "image" | "text" | "error";
   text?: string;
   url?: string;
 }
@@ -255,6 +314,11 @@ function CsvTable({ text, reference }: { text: string; reference: Ref | null }) 
 
   return (
     <div className="flex w-full flex-col gap-2">
+      {hit.keyMismatch && (
+        <div className="rounded border border-red bg-surface px-3 py-2 text-sm font-semibold text-red">
+          Row {reference?.row} does not start with “{reference?.row_key}”: the file and the reference disagree.
+        </div>
+      )}
       {hit.row == null && (
         <div className="rounded border border-dashed border-line2 bg-surface px-3 py-2 text-sm">
           {reference?.note
@@ -295,32 +359,40 @@ function CsvTable({ text, reference }: { text: string; reference: Ref | null }) 
   );
 }
 
-/** Wraps the first occurrence of `quote` in the page's text in a mark. Scripts are dropped. */
+/**
+ * Marks the cited text in the page (the contract's passage rule: whitespace-insensitive, across
+ * tags, trailing `…` dropped). Scripts are dropped; the frame cannot run them anyway.
+ */
 function markHtml(html: string, quote: string | null | undefined): { html: string; found: boolean } {
   const parsed = new DOMParser().parseFromString(html, "text/html");
   parsed.querySelectorAll("script").forEach((node) => node.remove());
-  let found = false;
-  if (quote) {
-    const walker = parsed.createTreeWalker(parsed.body, NodeFilter.SHOW_TEXT);
-    for (let node = walker.nextNode(); node && !found; node = walker.nextNode()) {
-      const at = (node.nodeValue ?? "").indexOf(quote);
-      if (at < 0) continue;
-      const range = parsed.createRange();
-      range.setStart(node, at);
-      range.setEnd(node, at + quote.length);
-      const mark = parsed.createElement("mark");
-      mark.id = "cited";
-      mark.setAttribute("style", "background:#ffe9a3;outline:2px solid #15181c;padding:0 2px");
-      range.surroundContents(mark);
-      found = true;
-    }
+  const nodes: Text[] = [];
+  const walker = parsed.createTreeWalker(parsed.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) =>
+      n.parentElement?.closest("style, script, noscript, template") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+  });
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) nodes.push(node as Text);
+  const spans = locatePassage(
+    nodes.map((n) => n.nodeValue ?? ""),
+    quote,
+  );
+  // Wrap from the last span backwards, so earlier offsets stay valid.
+  for (const [i, [n, start, end]] of [...(spans ?? []).entries()].reverse()) {
+    const range = parsed.createRange();
+    range.setStart(nodes[n], start);
+    range.setEnd(nodes[n], end);
+    const mark = parsed.createElement("mark");
+    if (i === 0) mark.id = "cited";
+    mark.setAttribute("style", "background:#ffe9a3;outline:2px solid #15181c;padding:0 2px");
+    range.surroundContents(mark);
   }
-  return { html: `<!doctype html>${parsed.documentElement.outerHTML}`, found };
+  return { html: `<!doctype html>${parsed.documentElement.outerHTML}`, found: !!spans };
 }
 
 /** An HTML document in a frame that cannot run scripts, with the cited text marked. */
 function HtmlPage({ title, html, quote }: { title: string; html: string; quote: string | null | undefined }) {
-  const marked = markHtml(html, quote);
+  // Computed once per file and quote, so a poll does not reload the frame and lose the scroll.
+  const marked = useMemo(() => markHtml(html, quote), [html, quote]);
   return (
     <div className="flex h-full w-full flex-col gap-2">
       {quote && !marked.found && (
