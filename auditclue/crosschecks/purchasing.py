@@ -149,11 +149,19 @@ def _unit(text: str | None) -> str | None:
     return u.rstrip("s") if len(u) > 3 and u.endswith("s") and u not in ("pcs",) else u
 
 
+_KEY_CACHE: dict[tuple, str | None] = {}
+
+
 def _key(details: dict, pattern, exclude=None) -> str | None:
-    for k in details:
-        if pattern.search(k) and not (exclude is not None and exclude.search(k)):
-            return k
-    return None
+    """The first column name matching the pattern (and not the exclusion); memoised per column set, since table
+    rows repeat the same headers."""
+    sig = (tuple(details), pattern.pattern, exclude.pattern if exclude is not None else None)
+    if sig not in _KEY_CACHE:
+        if len(_KEY_CACHE) > 50000:
+            _KEY_CACHE.clear()
+        _KEY_CACHE[sig] = next((k for k in details if pattern.search(k)
+                                and not (exclude is not None and exclude.search(k))), None)
+    return _KEY_CACHE[sig]
 
 
 def _sentences(text: str) -> list[str]:
@@ -251,11 +259,32 @@ class Invoice:
         self.identity: tuple = ()
 
 
+class _Lazy(dict):
+    def __init__(self, read):
+        super().__init__()
+        self._read = read
+
+    def __missing__(self, key):
+        value = self[key] = self._read(key)
+        return value
+
+    def get(self, key, default=None):
+        return self[key]
+
+
 class _Index:
     def __init__(self, ctx: Context):
         self.ctx = ctx
-        self.facts_of = {doc: ctx.doc_facts(doc) for doc in ctx.by_doc}
-        self.entries_of = {doc: list(dict.fromkeys(e for f in fs for e in f.entry_ids)) for doc, fs in ctx.by_doc.items()}
+        self.facts_of = _Lazy(ctx.doc_facts)  # established facts of a document, read when first asked
+        self.entries_of = _Lazy(ctx.doc_entries)
+        # the people's addresses once (Context.address_facts_of scans every address fact per call; same result)
+        addresses = defaultdict(list)
+        for f in ctx.by_kind.get("address", []):
+            if f.person_id and f.value:
+                addresses[f.person_id].append(f)
+        if "purchasing_addresses" not in ctx._cache:
+            ctx._cache["purchasing_addresses"] = addresses
+            ctx.address_facts_of = lambda pid, _a=addresses: list(_a.get(pid, []))
         self.lines_of: dict[str, list[Line]] = {}
         self.orders: dict[str, Order] = {}
         for f in ctx.by_kind.get("requested_by", []):
@@ -307,9 +336,11 @@ class _Index:
         self.invoices: list[Invoice] = []
         order_docs = {d for o in self.orders.values() for d in o.docs + o.receipt_docs}
         claims = {f.document_id for f in ctx.by_kind.get("claimed_by", [])}
-        for doc, facts in self.facts_of.items():
+        quoting = {f.document_id for f in ctx.by_kind.get("field", []) if not f.details and f.value in self.orders}
+        for doc in sorted(quoting):
             if doc in order_docs or doc in claims:
                 continue
+            facts = self.facts_of[doc]
             refs = [g.value for g in facts if g.kind == "field" and not g.details and g.value in self.orders]
             if not refs:
                 continue
@@ -380,14 +411,18 @@ class _Index:
         """(rows, rows by doc, rows by item, items covered per listing, listings with further pages not held)."""
         if self._movements is None:
             rows, by_doc, by_item, covered = [], defaultdict(list), defaultdict(list), defaultdict(set)
+            keys: dict[tuple, tuple] = {}
             for f in self.ctx.by_kind.get("line", []):
                 d, doc = f.details, f.document_id
                 if not d:
                     continue
-                mk, ik = _key(d, MOVE_KEY), _key(d, ITEM_KEY)
+                sig = tuple(d)
+                if sig not in keys:
+                    keys[sig] = (_key(d, MOVE_KEY), _key(d, ITEM_KEY), _key(d, SITE_KEY), _key(d, MOVE_DOC_KEY),
+                                 _key(d, DATE_KEY), _key(d, QTY_KEY))
+                mk, ik, sk, rk, dk, qk = keys[sig]
                 if not mk or not ik or not d.get(ik):
                     continue
-                sk, rk, dk, qk = _key(d, SITE_KEY), _key(d, MOVE_DOC_KEY), _key(d, DATE_KEY), _key(d, QTY_KEY)
                 r = {"doc": doc, "day": to_date(d.get(dk)) if dk else fact_date(f), "kind": d.get(mk) or "",
                      "site": (d.get(sk) or "").strip() if sk else "", "item": d[ik].strip(),
                      "qty": _first_number(d.get(qk)) if qk else None,
@@ -867,11 +902,12 @@ def _receipt_index(ctx: Context, ix: _Index) -> dict:
         from auditclue.crosschecks.amounts import _receipt_total
 
         claims = {f.document_id for f in ctx.by_kind.get("claimed_by", [])}
+        claim_entries = {e for d in claims for e in ix.entries_of[d]}
         by_merchant, identity = defaultdict(list), {}
         for f in ctx.by_kind.get("issuer", []):
             doc = f.document_id
-            if doc in claims or doc in identity or not f.subject_name:
-                continue
+            if doc in claims or doc in identity or not f.subject_name or not claim_entries.intersection(f.entry_ids):
+                continue  # only receipts held for a claim's entry can pair with its lines
             facts = ix.facts_of.get(doc, [])
             if not any(g.kind == "amount" for g in facts):
                 continue
