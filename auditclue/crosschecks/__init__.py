@@ -9,9 +9,11 @@ Checks are generic over fact kinds: each declares the fact kinds it needs and is
 as skipped) when they are absent. Windows and thresholds come from the data, never from constants.
 
 Package layout (split from one module once it passed ~400 lines):
-- base.py      Mismatch, registry, Context (indexes: payments, master accounts, holders, changes), Ledger
+- base.py      Mismatch, registry, value helpers, derived records, Ledger (ledger + access rights)
+- context.py   Context: indexes (payments, master accounts, holders, changes) and person links
 - accounts.py  payee_account_vs_master, payee_account_held_by_other, bank_change_before_payment
-- amounts.py   amount_vs_bank_or_ledger, claim_above_receipt
+- amounts.py   amount_vs_bank_or_ledger, payment_account_vs_bank, claim_above_receipt
+- leavers.py   leaver_paid_or_reactivated
 - parties.py   requester_accepted_no_stores, registry_owner_is_employee,
                registry_owner_household_or_address, possible_relative_or_alias
 
@@ -28,7 +30,7 @@ from auditclue.facts import Fact
 from auditclue.models import Lead
 from auditclue.people import PeopleGraph
 
-from auditclue.crosschecks import accounts, amounts, parties  # noqa: E402,F401  (registers the checks)
+from auditclue.crosschecks import accounts, amounts, leavers, parties  # noqa: E402,F401  (registers the checks)
 
 __all__ = ["REGISTRY", "CrosscheckRun", "Mismatch", "crosscheck", "mismatches_to_leads", "run_crosschecks",
            "run_crosschecks_report"]
@@ -39,6 +41,7 @@ class CrosscheckRun:
     mismatches: list[Mismatch] = field(default_factory=list)
     ran: list[str] = field(default_factory=list)
     skipped: dict[str, str] = field(default_factory=dict)  # check -> why it was skipped
+    notes: dict[str, list[str]] = field(default_factory=dict)  # check -> pairs not compared, and why
 
 
 def _missing(needs: tuple[tuple[str, ...], ...], kinds: set[str], has_ledger: bool) -> list[str]:
@@ -61,6 +64,7 @@ def run_crosschecks_report(facts: list[Fact], db, people: PeopleGraph | None) ->
             continue
         run.ran.append(name)
         run.mismatches.extend(spec.func(ctx))
+    run.notes = {k: v for k, v in ctx.notes.items() if v}
     run.mismatches.sort(key=lambda m: (-m.severity_hint, m.check, m.document_ids))
     return run
 
@@ -104,5 +108,9 @@ def main(argv: list[str] | None = None) -> int:
     for m in run.mismatches:
         print(f"\n[{m.severity_hint:.2f}] {m.check}: {m.description}")
         print(f"  entries {m.entry_ids}  documents {m.document_ids}")
-        print(f"  persons {m.person_roles}  names {m.names}")
+        print(f"  candidates {m.person_roles}  context {m.context_roles}  names {m.names}")
+        print(f"  innocent checks: {m.innocent_checks}")
+    for name, notes in run.notes.items():
+        for note in notes:
+            print(f"  note {name}: {note}")
     return 0

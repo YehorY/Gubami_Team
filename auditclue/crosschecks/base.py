@@ -1,12 +1,11 @@
-"""Shared machinery for the document cross-checks: the Mismatch model, the check registry, and a
-Context that indexes the facts once (payments, master-record accounts, account holders, bank-detail
-changes) so each check stays short.
+"""Shared machinery for the document cross-checks: the Mismatch model, the check registry, value helpers,
+the derived records the Context builds, and a read-only view of the ledger and access-rights tables.
 
-Nothing here is keyed to a document kind name, a label text or a practice value. A document's role is
-read from the fact kinds it carries (a document with a `payee_account` and an `amount` is a payment
-document; a document whose `bank_account` facts name a party it is about is a master record; a
-document whose `bank_account` is its own reference is a document about that account). Table rows are
-recognised by the `details` dict the reader attaches to row facts.
+Nothing here is keyed to a document kind name or a practice value. A document's role is read from the
+fact kinds it carries; table rows are recognised by the `details` dict the reader attaches to row facts.
+A few label words are used where the document system has no fact kind for the idea (which amount is a
+document's total, which date is the payment date, which change-log column is old/new, which HR action
+means leaving); they are listed in the constants below.
 """
 
 import re
@@ -20,19 +19,40 @@ from pydantic import BaseModel, Field
 
 from auditclue.facts import ACTOR_KINDS, Fact
 
-# The decoy explanations a reviewer must rule out (playbook §5), in plain words.
+# --- innocent explanations a reviewer must rule out (playbook §5), worded per situation ----------
 REVERSED = "reversed later: check whether a later entry or adjustment corrected it"
-TYPO = "typo with one real payment: check whether only one payment really left the bank"
+TYPO = "typo in the account: check whether only one payment really went there and was recovered"
 DELEGATION = "valid delegation: check the delegations register for that person and date"
 DECLARED = "declared interest: check the disclosures register"
+DECLARED_LATE = "declared late: the disclosure exists but was filed after the dealings began"
 MISSING = "missing paperwork: an outdated or incomplete record is an evidence gap, not evidence"
+HOUSEHOLD = "household or joint account: payee and holder may share the account openly (same address)"
+NOT_ARRANGED = ("the holder may not have arranged this: establish who put the account on the payee's record "
+                "(bank-detail change history, payee setup 'entered by', HR actions)")
+SAME_NAME = "same name, different person: confirm identity (address, employee number) before relying on it"
+SETTLEMENT = "final settlement: one severance or final pay shortly after leaving, backed by an approved HR action"
+REHIRE = "documented re-hire or extension: check the HR actions and the personnel file"
+CHANGE_REQUEST = "authorised request: check the change request (form, ticket, call-back) behind the change"
+SPLIT = "split or partial payment: check for further bank rows, fees or currency conversion"
 
-# Roles that say a person acts on (or is the subject of) a document; messages, free-text statements,
-# mentions and household contacts are context, not a role in the transaction.
+# People who DID something on a document (the lead candidates); every other role is context.
+ACTING_KINDS = frozenset({
+    "requested_by", "received_by", "approved_by", "approval_recorded_by", "prepared_by", "released_by",
+    "counted_by", "logged_by", "overridden_by", "entered_by", "changed_by", "onboarded_by", "claimed_by",
+})
+# Roles worth listing as context (who appears in the documents, and how).
 ROLE_KINDS = ACTOR_KINDS - {"statement", "person_mention", "issuer", "sent_message", "received_message",
                             "household_contact"}
 ACCOUNT_LIKE = re.compile(r"^(?=\S*\d)(?=\S*[A-Za-z])\S{6,}$")  # one token with letters and digits
-AMOUNT_TEXT = re.compile(r"^-?\d+\.\d{1,2}$")
+PLAIN_DECIMAL = re.compile(r"^-?\d+(\.\d+)?$")  # the reader's normalised amount form
+
+# Label words, where the document system has no fact kind for the idea.
+TOTAL_WORDS = (("net",), ("total",), ("amount", "due", "debited", "credited"))  # by priority
+NOT_TOTAL_WORDS = ("deduction", "sub", "tax")
+PAYMENT_DATE_WORDS = ("value", "payment", "pay date", "paid", "reimburs", "settle")
+LEAVING_WORDS = ("leave", "leaver", "left", "terminat", "exit")
+ACTIVE_WORDS = ("active", "reinstat")
+REHIRE_WORDS = ("hire", "reinstat", "extension")
 
 
 class Mismatch(BaseModel):
@@ -42,10 +62,12 @@ class Mismatch(BaseModel):
     entry_ids: list[str]
     document_ids: list[str]
     document_kinds: list[str] = Field(default_factory=list)  # distinct kinds of those documents
-    fact_ids: list[str]  # the exact facts that disagree
-    persons: list[str] = Field(default_factory=list)  # person IDs named in those documents
-    person_roles: dict[str, list[str]] = Field(default_factory=dict)  # person ID -> roles (fact kinds)
-    names: list[str] = Field(default_factory=list)  # names with no person ID (outside parties)
+    fact_ids: list[str]  # the disagreeing facts and the facts the description cites
+    persons: list[str] = Field(default_factory=list)  # people the documents show DID something here
+    person_roles: dict[str, list[str]] = Field(default_factory=dict)  # candidate -> roles
+    context_persons: list[str] = Field(default_factory=list)  # people who merely appear (payee, holder, manager)
+    context_roles: dict[str, list[str]] = Field(default_factory=dict)
+    names: list[str] = Field(default_factory=list)  # names with no established person ID
     counterparties: list[str] = Field(default_factory=list)  # accounts, entities, references involved
     description: str
     innocent_checks: list[str] = Field(default_factory=list)
@@ -55,7 +77,7 @@ class Mismatch(BaseModel):
 @dataclass
 class CheckSpec:
     name: str
-    func: Callable[["Context"], list[Mismatch]]
+    func: Callable[["Context"], list[Mismatch]]  # noqa: F821
     needs: tuple[tuple[str, ...], ...]  # each tuple: at least one of these fact kinds ("ledger" = a db)
     summary: str
 
@@ -77,9 +99,12 @@ def crosscheck(name: str, *, needs: tuple[tuple[str, ...], ...], summary: str = 
 
 
 def to_amount(text: str | None) -> Decimal | None:
+    """A plain decimal as the reader normalises amounts ('3412.37'); anything else is None."""
+    if text is None or not PLAIN_DECIMAL.match(str(text).strip()):
+        return None
     try:
-        value = Decimal(str(text).replace(",", "").strip())
-    except (InvalidOperation, AttributeError):
+        value = Decimal(str(text).strip())
+    except InvalidOperation:
         return None
     return value if value.is_finite() else None
 
@@ -89,6 +114,14 @@ def to_date(text: str | None) -> date | None:
         return date.fromisoformat(str(text)[:10])
     except (ValueError, TypeError):
         return None
+
+
+def period_start(text: str | None) -> date | None:
+    """A date, or the first day of a `YYYY-MM` period."""
+    day = to_date(text)
+    if day is None and text and re.fullmatch(r"\d{4}-\d{2}", str(text).strip()):
+        day = to_date(str(text).strip() + "-01")
+    return day
 
 
 def money(value: Decimal) -> str:
@@ -102,6 +135,11 @@ def fact_date(fact: Fact) -> date | None:
 def row_key(fact: Fact) -> str:
     """The table row a fact belongs to: its locator without the column part."""
     return fact.locator.split(" col ")[0]
+
+
+def has_word(text: str | None, words) -> bool:
+    low = (text or "").casefold()
+    return any(w in low for w in words)
 
 
 def median_or_none(values: list[float]) -> float | None:
@@ -121,17 +159,24 @@ class Payment:
     payee_key: str | None  # person ID, party ID, or "name:<normalised name>"
     payee_name: str | None
     payee_pid: str | None
-    amounts: list[Decimal]
-    facts: list[Fact]
+    amount: Decimal | None  # the document's labelled total, or the bank row's amount
+    account_fact: Fact | None
+    amount_fact: Fact | None
+    date_fact: Fact | None
+    party_fact: Fact | None
     document_id: str
     source: str  # "document", "bank" or "account_record" (a first-paid date on a record about the account)
+
+    @property
+    def facts(self) -> list[Fact]:
+        return [f for f in (self.account_fact, self.amount_fact, self.date_fact, self.party_fact) if f]
 
 
 @dataclass
 class MasterAccount:
     """An account on file for a party in its master or personnel record."""
 
-    key: str  # person ID or party ID
+    key: str
     account: str
     fact: Fact
 
@@ -144,7 +189,7 @@ class Holder:
     name: str
     pid: str | None
     fact: Fact
-    address: str | None = None
+    address_fact: Fact | None = None
 
 
 @dataclass
@@ -157,22 +202,24 @@ class Change:
     day: date | None
     changer_pid: str | None
     changer_name: str | None
+    field_name: str | None
     facts: list[Fact] = field(default_factory=list)
 
 
 class Ledger:
-    """Read-only view of the ledger tables for a few entries (None-safe: every lookup may miss)."""
+    """Read-only view of the case tables (ledger, access rights); every lookup may come back empty."""
 
     def __init__(self, db):
         self.db = db
         self._entries: dict[str, dict | None] = {}
+        self._rights: dict[str, list[str]] | None = None
 
     def _query(self, sql: str) -> list[dict]:
         import json
 
         try:
             data = self.db.query(sql, "JSONEachRow").data()
-        except Exception:  # missing table or column: the ledger simply has nothing to say
+        except Exception:  # missing table or column: nothing to say
             return []
         return [json.loads(line) for line in data.splitlines() if line.strip()]
 
@@ -203,7 +250,7 @@ class Ledger:
             return []
         pattern = self._q(r"(^|[^0-9A-Za-z])" + re.escape(entry_id) + r"($|[^0-9A-Za-z])")
         same_doc = ""
-        if row.get("document_number"):
+        if row.get("document_number") and row.get("amount") is not None:
             same_doc = (f" OR (document_number = {self._q(row['document_number'])} "
                         f"AND amount = toDecimal64({self._q(str(row['amount']))}, 2))")
         found = self._query(
@@ -211,3 +258,13 @@ class Ledger:
             f"AND posting_date >= toDate({self._q(row['posting_date'])}) AND (match(memo, {pattern}){same_doc}) "
             f"ORDER BY posting_date, entry_number LIMIT 5")
         return [r["entry_number"] for r in found]
+
+    def rights(self) -> dict[str, list[str]]:
+        """Access rights by normalised title (empty when the records have none)."""
+        if self._rights is None:
+            self._rights = {}
+            for row in self._query("SELECT title, `right` FROM access_rights"):
+                title = " ".join(str(row.get("title", "")).split()).casefold()
+                if title:
+                    self._rights.setdefault(title, []).append(str(row.get("right", "")))
+        return self._rights
