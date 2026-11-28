@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import type { Ref } from "@/domain/contract";
+import type { DocumentRecord, Ref } from "@/domain/contract";
 import { stateStyle } from "@/domain/view";
 
 const noSubscribe = () => () => {};
@@ -91,6 +91,8 @@ export interface ViewerTarget {
   ref?: Ref | null;
   entryId?: string;
   documentId?: string;
+  /** The exact document row the auditor clicked (an unavailable one has no id to look it up by). */
+  document?: DocumentRecord;
   summary?: string;
   level?: number;
   source?: string;

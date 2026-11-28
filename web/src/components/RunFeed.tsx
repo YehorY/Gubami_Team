@@ -151,10 +151,10 @@ function Card({ step }: { step: StepCard }) {
         </div>
         <div className={column}>
           <Caps>Documents</Caps>
-          {step.docs.map((d) => {
+          {step.docs.map((d, i) => {
             const status = docStatus(d.status);
             return (
-              <span key={d.id} className="text-sm whitespace-nowrap">
+              <span key={`${i}-${d.id}`} className="text-sm whitespace-nowrap">
                 <span className="font-mono">{d.id}</span>{" "}
                 <span className="font-semibold" style={{ color: status.color }}>
                   {status.mark} {status.label}

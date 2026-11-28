@@ -35,11 +35,46 @@ export function parseCsv(text: string): string[][] {
   return rows;
 }
 
+/** A piece of text in one node: `[node index, start offset, end offset)`. */
+export type TextSpan = [number, number, number];
+
+/**
+ * Where a passage sits in a page's text nodes, by the contract's passage rule: a trailing `…` is
+ * dropped, all whitespace is removed from both sides, and the text may run across tags. Returns the
+ * spans to mark (one per text node it touches), or null.
+ */
+export function locatePassage(texts: string[], passage: string | null | undefined): TextSpan[] | null {
+  const wanted = (passage ?? "").replace(/…\s*$/, "").replace(/\s+/g, "");
+  if (!wanted) return null;
+  // The squashed page text, with the node and offset of every character kept.
+  const where: [number, number][] = [];
+  let squashed = "";
+  texts.forEach((text, n) => {
+    for (let i = 0; i < text.length; i++) {
+      if (/\s/.test(text[i])) continue;
+      squashed += text[i];
+      where.push([n, i]);
+    }
+  });
+  const at = squashed.indexOf(wanted);
+  if (at < 0) return null;
+  const spans: TextSpan[] = [];
+  for (let k = at; k < at + wanted.length; k++) {
+    const [n, i] = where[k];
+    const last = spans[spans.length - 1];
+    if (last && last[0] === n) last[2] = i + 1;
+    else spans.push([n, i, i + 1]);
+  }
+  return spans;
+}
+
 export interface CsvHit {
   /** Index of the header row; rows above it are the file's preamble. */
   header: number;
   row: number | null;
   column: number | null;
+  /** The row `row` points to does not start with `row_key`: the file and the reference disagree. */
+  keyMismatch?: boolean;
 }
 
 const loose = (value: string) => value.trim().toLowerCase().replace(/[\s_-]+/g, " ");
@@ -62,12 +97,17 @@ export function headerRow(rows: string[][], ref?: Ref | null): number {
 
 export function locateCsv(rows: string[][], ref: Ref | null | undefined): CsvHit {
   const header = headerRow(rows, ref);
+  // API_CONTRACT.md 0.3: `row` finds the row; `row_key` (its first cell, which may repeat, e.g. a
+  // date) only checks it. The key is searched for only when there is no usable row number.
   let row: number | null = null;
-  if (ref?.row_key) {
+  let keyMismatch = false;
+  if (ref?.row != null && header + ref.row < rows.length) {
+    row = header + ref.row;
+    keyMismatch = !!ref.row_key && rows[row][0]?.trim() !== ref.row_key.trim();
+  } else if (ref?.row_key) {
     const i = rows.findIndex((r, index) => index > header && r[0]?.trim() === ref.row_key);
     if (i >= 0) row = i;
   }
-  if (row == null && ref?.row != null && header + ref.row < rows.length) row = header + ref.row;
   // A `field` ref into a CSV names its row only in the free-text note ("row 9 (...) vs row 3 (...)").
   const noted = ref?.type === "field" ? /\brow (\d+)\b/.exec(ref.note ?? "") : null;
   if (row == null && noted && header + Number(noted[1]) < rows.length) row = header + Number(noted[1]);
@@ -92,5 +132,5 @@ export function locateCsv(rows: string[][], ref: Ref | null | undefined): CsvHit
       }
     }
   }
-  return { header, row, column };
+  return keyMismatch ? { header, row, column, keyMismatch } : { header, row, column };
 }

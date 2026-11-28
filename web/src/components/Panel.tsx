@@ -192,9 +192,9 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
                 <span className="text-sm text-ink2">{details ? "Hide ▴" : "Show ▾"}</span>
               </button>
               {details &&
-                h.gaps.map((gap) => (
+                h.gaps.map((gap, i) => (
                   <div
-                    key={gap}
+                    key={`${i}-${gap}`}
                     className="flex gap-2 rounded border border-dotted border-ink3 bg-surface px-3 py-2 text-sm"
                   >
                     <span className="text-ink3">∅</span>
@@ -568,7 +568,7 @@ function Entries(props: { snapshot: Snapshot; hypothesis: Hypothesis; open: (tar
                   <button
                     key={d.document_id ?? `${e.entry_id}-${i}`}
                     type="button"
-                    onClick={() => props.open({ entryId: e.entry_id, documentId: d.document_id ?? undefined })}
+                    onClick={() => props.open({ entryId: e.entry_id, documentId: d.document_id ?? undefined, document: d })}
                     className="font-semibold text-ink underline"
                   >
                     {status.mark} {d.document_id ?? "document"} {status.label} ↗

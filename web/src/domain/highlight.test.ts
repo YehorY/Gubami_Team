@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { locateCsv, parseCsv } from "./highlight";
+import { locateCsv, locatePassage, parseCsv } from "./highlight";
 
 const csv = [
   "employee_id,name,department,bank_account",
@@ -17,6 +17,25 @@ describe("parseCsv", () => {
   });
 });
 
+describe("locatePassage", () => {
+  it("matches across tags and whitespace and drops a trailing ellipsis", () => {
+    const texts = ["Limit: ", "500", ".00 per claim (", "see", " POL-EXP)."];
+    expect(locatePassage(texts, "Limit: 500.00 per claim (see POL-EXP).")).toEqual([
+      [0, 0, 6],
+      [1, 0, 3],
+      [2, 0, 15],
+      [3, 0, 3],
+      [4, 1, 10],
+    ]);
+    expect(locatePassage(["A", "B"], "A B")).toEqual([
+      [0, 0, 1],
+      [1, 0, 1],
+    ]);
+    expect(locatePassage(["Supplier invoices are paid"], "Supplier  invoices…")).toEqual([[0, 0, 17]]);
+    expect(locatePassage(["nothing"], "else")).toBeNull();
+  });
+});
+
 describe("locateCsv", () => {
   const rows = parseCsv(csv);
 
@@ -28,8 +47,14 @@ describe("locateCsv", () => {
     });
   });
 
-  it("trusts the row key over a row number that disagrees", () => {
-    expect(locateCsv(rows, { type: "row", row: 1, row_key: "p-99655" }).row).toBe(3);
+  // API_CONTRACT.md 0.3: "row_key ... is a check, not an ID, and may repeat in other files. Use row to find the row."
+  it("finds the row by its number and reports a row key that disagrees", () => {
+    expect(locateCsv(rows, { type: "row", row: 1, row_key: "p-99655" })).toMatchObject({ row: 1, keyMismatch: true });
+    expect(locateCsv(rows, { type: "row", row: 3, row_key: "p-99655" })).toEqual({ header: 0, row: 3, column: null });
+  });
+
+  it("uses the row key only when there is no row number", () => {
+    expect(locateCsv(rows, { type: "row", row_key: "p-99655" }).row).toBe(3);
   });
 
   it("counts the row number from the header, after a preamble", () => {
