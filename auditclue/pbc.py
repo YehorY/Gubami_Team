@@ -119,6 +119,7 @@ class PbcGateway:
         self.allow_final = allow_final
         self.would_send: list[str] = []  # IDs a dry run would have requested
         self.would_replay: list[str] = []  # IDs of open intents a real run would replay first
+        self.would_block: dict[str, str] = {}  # dry run: new ID -> refused pending intent blocking it
         self._ambiguous: set[str] = set()  # keys with an attempt whose outcome is unknown
         self._settings = settings
         self._transport = transport
@@ -141,6 +142,7 @@ class PbcGateway:
 
         intents: dict[str, list[str]] = {}
         resolved: set[str] = set()
+        blocked: dict[str, str] = {}
         torn_lines: dict[int, str] = {}
         for _, record in _read_jsonl(self._pending_path)[0]:  # a torn pending line was never acted on
             op = record.get("op")
@@ -150,7 +152,10 @@ class PbcGateway:
                 resolved.add(record["key"])
             elif op == "torn":
                 torn_lines[record["line"]] = record["key"]
+            elif op == "blocked":
+                blocked[record["key"]] = record.get("reason", "")
         self._open = {k: ids for k, ids in intents.items() if k not in resolved and k not in logged_keys}
+        self._blocked = {k: reason for k, reason in blocked.items() if k in self._open}
         self._ambiguous |= set(self._open)  # an intent found open on disk may have been served
 
         self._problem: str | None = None
@@ -159,7 +164,7 @@ class PbcGateway:
         for number, fragment in bad:
             if number in torn_lines:
                 key = torn_lines[number]
-                if key in logged_keys or key in self._open:
+                if key in logged_keys or key in self._open or key in resolved:
                     continue
             elif torn_tail and number == last_line:
                 key = self._key_for_fragment(fragment)
@@ -216,6 +221,15 @@ class PbcGateway:
     def _resolve(self, key: str, outcome: str) -> None:
         _append_line(self._pending_path, {"op": "resolved", "key": key, "outcome": outcome})
         self._open.pop(key, None)
+
+    def _stuck_hint(self, key: str, entry_ids: list[str]) -> str:
+        return (
+            f"pending intent {key} for {', '.join(entry_ids)} (in {self._pending_path}) stays open and blocks "
+            "new requests for this dataset; it is replayed with the same key on the next run. If the API keeps "
+            "refusing it, check whether it was charged and close it with: "
+            f"uv run python -m auditclue.run pbc-resolve {self.dataset} {key}"
+            + (" --allow-final" if self.dataset == "final" else "")
+        )
 
     def log(self) -> list[dict]:
         return [json.loads(json.dumps(entry)) for entry in self._log]
@@ -279,7 +293,7 @@ class PbcGateway:
             return
         self._check_final()
         pending_ids = {entry_id for ids in self._open.values() for entry_id in ids}
-        planned = set(self.would_send) if self.dry_run else set()
+        planned = set(self.would_send) | set(self.would_block) if self.dry_run else set()
         fresh = [entry_id for entry_id in new if entry_id not in pending_ids and entry_id not in planned]
         committed = self.units_used() + len(pending_ids) + len(planned)
         if committed + len(fresh) > self.unit_cap:
@@ -288,11 +302,15 @@ class PbcGateway:
                 f"(log {self.units_used()}, pending {len(pending_ids)}), over the unit cap of {self.unit_cap}; "
                 "nothing was sent"
             )
-        if self.dry_run:
-            self.would_send.extend(fresh)
-            return
         if self._problem:
             raise PbcError(self._problem)
+        if self.dry_run:
+            if self._blocked:
+                blocker = next(iter(self._blocked))
+                self.would_block.update({entry_id: blocker for entry_id in fresh})
+            else:
+                self.would_send.extend(fresh)
+            return
         self._repair_torn_tail()
         for key, ids in list(self._open.items()):  # replay before sending anything new
             self._send(key, ids)
@@ -324,10 +342,7 @@ class PbcGateway:
             body = self._error(response)
             if not isinstance(body.get("documents"), list) or not isinstance(body.get("unavailable"), list):
                 self._ambiguous.add(key)
-                raise PbcError(
-                    f"malformed 200 from POST /api/{self.dataset}/pbc for {', '.join(entry_ids)}; "
-                    "the intent stays pending and will be replayed with the same key"
-                )
+                raise PbcError(f"malformed 200 from POST /api/{self.dataset}/pbc; " + self._stuck_hint(key, entry_ids))
             units = self._units(body, entry_ids)
             self._append_log(
                 self._log_entry(entry_ids, key, "ready", units, body, body["documents"], body["unavailable"])
@@ -338,8 +353,10 @@ class PbcGateway:
             return
         error = self._error(response)
         if response.status_code == 422 and error.get("code") == "CLARIFICATION_REQUIRED":
-            if error.get("reason") == "too_broad" and len(entry_ids) > 1:
+            if error.get("reason") == "too_broad":  # definitive and free, whatever came before
                 self._resolve(key, "too_broad")
+                if len(entry_ids) == 1:
+                    raise PbcError(f"entry {entry_ids[0]} has more than 50 documents and cannot be requested")
                 middle = len(entry_ids) // 2
                 self._fetch(entry_ids[:middle])
                 self._fetch(entry_ids[middle:])
@@ -355,10 +372,12 @@ class PbcGateway:
             if key not in self._ambiguous:  # first answer for this key: a free, definitive rejection
                 self._resolve(key, f"rejected {response.status_code}")
             else:
+                description = self._describe(response, error)
+                _append_line(self._pending_path, {"op": "blocked", "key": key, "reason": description})
+                self._blocked[key] = description
                 raise PbcError(
-                    f"{self._describe(response, error)}; an earlier attempt with this Idempotency-Key may have "
-                    f"been served, so the intent for {', '.join(entry_ids)} stays pending and will be replayed "
-                    "with the same key"
+                    f"{description}; an earlier attempt with this Idempotency-Key may have been served, so the "
+                    + self._stuck_hint(key, entry_ids)
                 )
         raise PbcError(self._describe(response, error))
 
@@ -370,6 +389,51 @@ class PbcGateway:
         if isinstance(reported, int) and not isinstance(reported, bool) and reported >= len(entry_ids):
             return reported
         return len(entry_ids)
+
+    def server_usage(self) -> dict:
+        """The team's usage for this dataset (GET /api/<dataset>/usage, a free call)."""
+        response = self._http("GET", f"/api/{self.dataset}/usage")
+        body = self._error(response)
+        if response.status_code != 200 or not isinstance(body.get("transaction_units"), int):
+            raise PbcError(self._describe(response, body))
+        return body
+
+    def resolve_intent(self, key: str, *, charged: bool = False) -> dict:
+        """Close a stuck pending intent by hand, after comparing server and local unit totals.
+
+        Without `charged`, refuses when the server reports more units than the log (the intent may have
+        been served). With `charged`, logs its IDs as held with unknown documents and counts their units,
+        so they are never sent again."""
+        self._check_final()
+        if self.dry_run:
+            raise PbcError("dry run: pbc-resolve writes state; run it without --dry-run")
+        with self._locked():
+            if key not in self._open:
+                raise PbcError(f"no open pending intent with key {key} in {self._pending_path}")
+            entry_ids = self._open[key]
+            usage = self.server_usage()
+            report = {
+                "key": key,
+                "entry_ids": list(entry_ids),
+                "server_units": usage["transaction_units"],
+                "local_units": self.units_used(),
+            }
+            if charged:
+                entry = self._log_entry(entry_ids, key, "charged_unknown_documents", len(entry_ids), {}, [], [])
+                entry["server_usage"] = usage
+                self._append_log(entry)
+                self._resolve(key, "manual charged")
+                report["outcome"] = "charged: held with unknown documents"
+            elif report["server_units"] > report["local_units"]:
+                raise PbcError(
+                    f"server units {report['server_units']} > local units {report['local_units']}: intent {key} "
+                    f"for {', '.join(entry_ids)} may have been charged (or another pending intent was). Re-run "
+                    "with --charged to mark its IDs held with unknown documents and count the units"
+                )
+            else:
+                self._resolve(key, "manual")
+                report["outcome"] = "resolved: not charged"
+            return report
 
     def _log_entry(
         self, entry_ids: list[str], key: str, status: str, units: int, body: dict, documents: list, unavailable: list

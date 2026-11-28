@@ -49,6 +49,7 @@ class FakeApi:
         self.docs_per_id = docs_per_id
         self.calls: list[httpx.Request] = []
         self.pbc_responses: list = []  # optional queue of overrides
+        self.server_units = 0  # transaction_units reported by GET /usage
 
     def pbc_calls(self) -> list[list[str]]:
         return [json.loads(r.content)["transaction_ids"] for r in self.calls if r.url.path.endswith("/pbc")]
@@ -60,6 +61,15 @@ class FakeApi:
     def __call__(self, request: httpx.Request) -> httpx.Response:
         self.calls.append(request)
         assert request.headers["Authorization"] == f"Bearer {TOKEN}"
+        if request.url.path.endswith("/usage"):
+            units = self.server_units
+            return httpx.Response(
+                200,
+                json={
+                    "requests": 1, "unique_transaction_ids": units, "source_requests": 0, "bytes_downloaded": 0,
+                    "transaction_units": units, "question_documents": 0, "metered_units": units,
+                },
+            )
         if request.url.path.endswith("/pbc"):
             ids = json.loads(request.content)["transaction_ids"]
             if self.pbc_responses:
@@ -646,6 +656,10 @@ def test_ambiguous_intent_then_401_on_replay_stays_open(data_dir):
         unauthorized(),
         httpx.Response(403, json={"code": "TEAM_DISABLED", "message": "no", "retryable": False}),
         httpx.Response(409, content=b"conflict"),
+        httpx.Response(400, json={"code": "BAD_REQUEST", "message": "bad body", "retryable": False}),
+        httpx.Response(404, json={"code": "NOT_FOUND", "message": "gone", "retryable": False}),
+        httpx.Response(408, content=b"timeout at proxy"),
+        httpx.Response(409, json={"code": "CONFLICT", "message": "payload conflict", "retryable": False}),
     ],
 )
 def test_retry_then_4xx_in_same_call_keeps_intent_open(refusal):
@@ -825,3 +839,175 @@ def test_cli_dry_run_prints_pending(monkeypatch, capsys):
 
     out = capsys.readouterr().out.splitlines()
     assert "GJ-1 would replay (pending)" in out and "GJ-2 would request" in out
+
+
+# --- fix round 3 -------------------------------------------------------------------------------
+
+
+def too_broad() -> httpx.Response:
+    return httpx.Response(
+        422, json={"code": "CLARIFICATION_REQUIRED", "reason": "too_broad", "message": "fewer", "retryable": False}
+    )
+
+
+def bad_body() -> httpx.Response:
+    return httpx.Response(400, json={"code": "BAD_REQUEST", "message": "bad body", "retryable": False})
+
+
+def cli(monkeypatch, api: FakeApi):
+    import functools
+
+    from auditclue import run
+
+    monkeypatch.setattr(run, "load_settings", lambda: SETTINGS)
+    monkeypatch.setattr(run, "PbcGateway", functools.partial(PbcGateway, transport=httpx.MockTransport(api)))
+    return run
+
+
+def get_stuck(api: FakeApi, entry: str = "GJ-BAD") -> str:
+    """A transient 503, then a rejection the server will always repeat: the intent stays open."""
+    api.pbc_responses = [retryable(503), bad_body()]
+    with pytest.raises(PbcError):
+        gateway(api).request([entry])
+    return pbc_keys(api)[0]
+
+
+def test_single_id_too_broad_is_definitive_even_after_ambiguity(data_dir):
+    api = FakeApi()
+    api.pbc_responses = [retryable(503), too_broad()]
+
+    with pytest.raises(PbcError, match="GJ-BIG has more than 50 documents"):
+        gateway(api).request(["GJ-BIG"])
+
+    assert not gateway(api).held("GJ-BIG")
+    api.calls.clear()
+    gateway(api, unit_cap=1).request(["GJ-OK"])  # nothing pending: the cap is free and nothing is replayed
+    assert api.pbc_calls() == [["GJ-OK"]]
+
+
+def test_stuck_intent_error_names_ids_key_file_and_command(data_dir):
+    api = FakeApi()
+    key = get_stuck(api)
+    api.calls.clear()
+    api.pbc_responses = [bad_body()]
+
+    with pytest.raises(PbcError) as excinfo:
+        gateway(api).request(["GJ-GOOD"])
+
+    message = str(excinfo.value)
+    assert "GJ-BAD" in message and key in message
+    assert str(data_dir / "practice" / "state" / "pbc.pending.jsonl") in message
+    assert f"pbc-resolve practice {key}" in message
+    assert api.pbc_calls() == [["GJ-BAD"]]  # replayed, refused, nothing new sent
+
+
+def test_dry_run_reports_blocked_by_pending_intent(data_dir):
+    api = FakeApi()
+    key = get_stuck(api)
+    api.calls.clear()
+
+    dry = gateway(api, dry_run=True)
+    dry.request(["GJ-GOOD"])
+
+    assert dry.would_send == []
+    assert dry.would_block == {"GJ-GOOD": key}
+    assert dry.would_replay == ["GJ-BAD"]
+    assert api.calls == []
+
+
+def test_dry_run_runs_the_problem_check(data_dir):
+    api = FakeApi()
+    gateway(api).request(["GJ-A"])
+    with (data_dir / "practice" / "state" / "pbc.jsonl").open("a") as handle:
+        handle.write('{"entry_ids": ["GJ-X"], "idem')
+
+    with pytest.raises(PbcError, match="pbc.jsonl"):
+        gateway(api, dry_run=True).request(["GJ-B"])
+
+
+def test_cli_dry_run_prints_blocked(monkeypatch, capsys):
+    api = FakeApi()
+    key = get_stuck(api)
+    run = cli(monkeypatch, api)
+
+    run.main(["pbc", "practice", "GJ-GOOD", "--unit-cap", "5", "--dry-run"])
+
+    out = capsys.readouterr().out.splitlines()
+    assert f"GJ-GOOD blocked by pending intent {key}" in out
+    assert "GJ-BAD would replay (pending)" in out
+    assert "GJ-GOOD would request" not in out
+
+
+def test_cli_dry_run_over_cap_still_lists_pending(monkeypatch, capsys):
+    api = FakeApi()
+    get_stuck(api)
+    run = cli(monkeypatch, api)
+
+    with pytest.raises(SystemExit):
+        run.main(["pbc", "practice", "GJ-GOOD", "--unit-cap", "1", "--dry-run"])
+
+    captured = capsys.readouterr()
+    assert "GJ-BAD would replay (pending)" in captured.out
+    assert "UnitCapExceeded" in captured.err
+
+
+def test_pbc_resolve_uncharged_closes_intent(monkeypatch, capsys):
+    api = FakeApi()
+    key = get_stuck(api)
+    run = cli(monkeypatch, api)
+    api.server_units = 0
+
+    run.main(["pbc-resolve", "practice", key])
+
+    out = capsys.readouterr().out
+    assert "server units 0" in out and "local units 0" in out
+    gw = gateway(api, unit_cap=1)
+    assert not gw.held("GJ-BAD")
+    api.calls.clear()
+    gw.request(["GJ-GOOD"])
+    assert api.pbc_calls() == [["GJ-GOOD"]]
+
+
+def test_pbc_resolve_refuses_when_server_charged_more(monkeypatch, capsys, data_dir):
+    api = FakeApi()
+    key = get_stuck(api)
+    run = cli(monkeypatch, api)
+    api.server_units = 1
+
+    with pytest.raises(SystemExit) as excinfo:
+        run.main(["pbc-resolve", "practice", key])
+
+    assert excinfo.value.code not in (0, None)
+    assert "--charged" in capsys.readouterr().err
+    assert "manual" not in state_file(data_dir, "pbc.pending.jsonl")
+
+
+def test_pbc_resolve_charged_marks_held_and_counts_units(monkeypatch, capsys):
+    api = FakeApi()
+    key = get_stuck(api)
+    run = cli(monkeypatch, api)
+    api.server_units = 1
+
+    run.main(["pbc-resolve", "practice", key, "--charged"])
+
+    gw = gateway(api, unit_cap=2)
+    assert gw.held("GJ-BAD") and gw.units_used() == 1
+    assert gw.documents_for("GJ-BAD") == []
+    api.calls.clear()
+    gw.request(["GJ-BAD", "GJ-GOOD"])
+    assert api.pbc_calls() == [["GJ-GOOD"]]
+    assert gateway(api).units_used() == 2
+
+
+def test_pbc_resolve_unknown_key_and_final_guard(monkeypatch, capsys):
+    api = FakeApi()
+    run = cli(monkeypatch, api)
+
+    with pytest.raises(SystemExit):
+        run.main(["pbc-resolve", "practice", "no-such-key"])
+    assert "no-such-key" in capsys.readouterr().err
+
+    with pytest.raises(SystemExit):
+        run.main(["pbc-resolve", "final", "k"])
+    assert "FinalNotAllowed" in capsys.readouterr().err
+    assert api.calls == []
