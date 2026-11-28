@@ -1,17 +1,35 @@
-"""Load a dataset's ledger and records CSVs into its persistent chDB database."""
+"""Load a dataset's ledger and records CSVs into its persistent chDB database.
+
+The ledger's columns are found by the meaning of their headers (`LEDGER_ALIASES`: "Journal No", "Entry Date",
+"Description", "GL Account", ... as well as the practice names), its dates and amounts by the formats its own
+values show (`auditclue.parsing`). A required column that no header means, a date column whose day/month order no
+value shows, or an amount column whose decimal separator no value shows stops the ingest with a message naming it;
+nothing is guessed. A human answers through the environment:
+
+- AUDIT_CLUE_LEDGER_COLUMNS='{"memo": "Buchungstext", "source": ""}' maps a meaning to a header ("" = absent);
+- AUDIT_CLUE_DATE_ORDER=dmy|mdy, AUDIT_CLUE_DECIMAL=.|, settle an order or separator the data does not show.
+
+What was mapped and detected (and the evidence) is printed and written to state/ingest_summary.json. Malformed
+values (a non-date, a non-amount, a line number that is no number) fail loudly with samples.
+"""
 
 import csv
+import gzip
+import io
 import json
+import os
 import re
+import sys
 import zipfile
 from pathlib import Path
 
 from chdb import session as chs
 
+from auditclue import parsing
 from auditclue.config import case_dir
 
-# Ledger header -> (column name, ClickHouse type, expression over the raw String column,
-# regex a non-blank raw value must match, or None).
+# Practice ledger header -> (column name, ClickHouse type, expression over the raw String column,
+# regex a non-blank raw value must match, or None). Dates and amounts are parsed by auditclue.parsing.
 AMOUNT = r"^-?[0-9]{1,16}(\.[0-9]{1,2})?$"
 LEDGER_COLUMNS = [
     ("Entry number", "entry_number", "String", "{c}", None),
@@ -34,6 +52,53 @@ LEDGER_COLUMNS = [
     ("Approver ID", "approver_id", "String", "{c}", None),
 ]
 
+# Meaning -> header aliases (normalised: lower case, punctuation as single spaces), most specific first.
+LEDGER_ALIASES: dict[str, tuple[str, ...]] = {
+    "entry_number": ("entry number", "entry no", "entry nr", "entry id", "journal entry number", "journal entry no",
+                     "journal entry id", "journal number", "journal no", "journal nr", "journal id", "je number",
+                     "je no", "je id", "jnl no", "voucher number", "voucher no", "transaction number",
+                     "transaction no", "transaction id", "gl entry number", "entry"),
+    "line": ("line", "line no", "line number", "line nr", "line num", "line item", "line item no", "posting line",
+             "item no", "seq", "sequence"),
+    "line_id": ("line id", "journal line id", "entry line id", "line item id", "line key"),
+    "parent_line_id": ("parent line id", "parent line", "parent id", "original line id"),
+    "posting_date": ("posting date", "post date", "posted date", "posted on", "date posted", "gl date",
+                     "accounting date", "booking date", "entry date", "journal date", "transaction date",
+                     "effective date", "date"),
+    "source": ("source", "journal source", "source code", "source journal", "journal", "journal type", "journal name",
+               "ledger", "subledger", "sub ledger", "module", "book"),
+    "document_number": ("document number", "document no", "document nr", "doc number", "doc no", "document",
+                        "reference", "reference number", "reference no", "ref", "ref no", "external reference",
+                        "source document", "source document number"),
+    "memo": ("memo", "description", "line description", "journal description", "text", "line text", "posting text",
+             "narrative", "narration", "comment", "comments", "details", "explanation"),
+    "account": ("account", "gl account", "ledger account", "account number", "account no", "account code",
+                "gl account number", "gl code", "nominal", "nominal account"),
+    "account_name": ("account name", "account description", "gl account name", "account title"),
+    "debit": ("debit", "debit amount", "debits", "dr", "dr amount", "debit value", "amount debit", "debit lc"),
+    "credit": ("credit", "credit amount", "credits", "cr", "cr amount", "credit value", "amount credit", "credit lc"),
+    "amount": ("amount", "signed amount", "net amount", "amount lc", "local amount", "amount in local currency",
+               "value", "posting amount"),
+    "side": ("dr cr", "debit credit", "d c", "dc", "debit credit indicator", "dr cr indicator", "side", "sign"),
+    "preparer": ("preparer", "prepared by", "created by", "entered by", "posted by", "preparer name", "creator",
+                 "user", "user name"),
+    "approver": ("approver", "approved by", "authorised by", "authorized by", "approver name", "released by"),
+    "status": ("status", "posting status", "entry status", "journal status", "state"),
+    "company": ("company", "company name", "entity", "entity name", "legal entity"),
+    "company_code": ("company code", "entity code", "company id", "entity id", "company no"),
+    "preparer_id": ("preparer id", "prepared by id", "created by id", "entered by id", "posted by id",
+                    "preparer employee id", "preparer person id", "user id", "creator id"),
+    "approver_id": ("approver id", "approved by id", "authorised by id", "authorized by id", "approver employee id",
+                    "approver person id", "released by id"),
+}
+REQUIRED = ("entry_number", "posting_date", "account", "memo", "source")
+OVERRIDE_COLUMNS = "AUDIT_CLUE_LEDGER_COLUMNS"
+OVERRIDE_DATE_ORDER = "AUDIT_CLUE_DATE_ORDER"
+OVERRIDE_DECIMAL = "AUDIT_CLUE_DECIMAL"
+SUMMARY_FILE = "ingest_summary.json"
+DELIMITERS = (",", ";", "\t", "|")
+LEDGER_FILES = ("ledger.csv.gz", "ledger.csv")
+
 # Tables whose source file is not a folder-level all.csv/list.csv.
 NAMED_RECORD_FILES = {
     "staff": "company/staff-directory.csv",
@@ -42,6 +107,34 @@ NAMED_RECORD_FILES = {
     "records_index": "index.csv",
 }
 FOLDER_RECORD_FILES = ("all.csv", "list.csv")
+# When the named file is missing: a CSV whose file name says what it is (searched under records/company first).
+RECORD_FILE_WORDS = {
+    "staff": re.compile(r"staff|employee|personnel|people|headcount", re.I),
+    "suppliers": re.compile(r"supplier|vendor|creditor", re.I),
+    "customers": re.compile(r"customer|client|debtor", re.I),
+}
+# Record table -> canonical column -> header aliases (snake case), used only when the canonical column is absent.
+RECORD_ALIASES: dict[str, dict[str, tuple[str, ...]]] = {
+    "staff": {
+        "person_id": ("person_id", "person", "staff_id", "user_id", "personnel_id", "id"),
+        "employee_no": ("employee_no", "employee_number", "employee_nr", "employee_id", "personnel_number",
+                        "personnel_no", "payroll_number", "payroll_no", "staff_number", "staff_no"),
+        "name": ("name", "full_name", "employee_name", "staff_name", "person_name", "display_name"),
+        "title": ("title", "job_title", "position", "job", "designation", "role_title"),
+        "department": ("department", "dept", "function", "division"),
+        "manager": ("manager", "manager_id", "reports_to", "line_manager", "supervisor", "manager_person_id"),
+    },
+    "suppliers": {
+        "supplier_id": ("supplier_id", "vendor_id", "supplier_no", "supplier_number", "vendor_no", "vendor_number",
+                        "supplier_code", "vendor_code", "id"),
+        "name": ("name", "supplier_name", "vendor_name", "company_name", "legal_name"),
+    },
+    "customers": {
+        "customer_id": ("customer_id", "client_id", "customer_no", "customer_number", "client_no", "client_number",
+                        "customer_code", "debtor_id", "id"),
+        "name": ("name", "customer_name", "client_name", "company_name", "legal_name"),
+    },
+}
 
 
 def snake_case(name: str) -> str:
@@ -107,49 +200,277 @@ def open_db(dataset: str) -> chs.Session:
     return chs.Session(str(case_dir(dataset) / "db"))
 
 
-def _record_files(records: Path) -> dict[str, Path]:
-    """Map table name -> records CSV for the files present."""
+def _record_files(records: Path) -> tuple[dict[str, Path], dict[str, str]]:
+    """(table name -> records CSV for the files present, table -> why a file other than the named one was used)."""
     found = {table: records / rel for table, rel in NAMED_RECORD_FILES.items()}
+    why: dict[str, str] = {}
+    for table, words in RECORD_FILE_WORDS.items():
+        if found[table].is_file():
+            continue
+        pool = sorted((records / "company").glob("*.csv")) if (records / "company").is_dir() else []
+        pool += sorted(p for p in records.rglob("*.csv") if p not in pool)
+        taken = {p.resolve() for p in found.values() if p.is_file()}
+        match = next((p for p in pool if words.search(p.stem) and p.resolve() not in taken), None)
+        if match is not None:
+            found[table] = match
+            why[table] = f"{NAMED_RECORD_FILES[table]} not found; read {match.relative_to(records)} by its file name"
     for folder in sorted(p for p in records.iterdir() if p.is_dir()):
         source = next((folder / n for n in FOLDER_RECORD_FILES if (folder / n).is_file()), None)
         if source is not None:
             found.setdefault(snake_case(folder.name), source)
-    return {table: path for table, path in found.items() if path.is_file()}
+    return {table: path for table, path in found.items() if path.is_file()}, why
 
 
-def _ledger_source(ledger: Path) -> str:
-    raw_structure = ", ".join(f"{_ident(header)} String" for header, *_ in LEDGER_COLUMNS)
+# ---------------------------------------------------------------- the ledger's layout
+
+
+def _norm_header(text: str) -> str:
+    return " ".join(re.sub(r"[^0-9a-z]+", " ", text.lower().replace("#", " number ")).split())
+
+
+def _ledger_path(case: Path) -> Path:
+    for name in LEDGER_FILES:
+        if (case / "raw" / name).is_file():
+            return case / "raw" / name
+    raise FileNotFoundError(f"ledger file not found: {case / 'raw' / LEDGER_FILES[0]}")
+
+
+def _read_header(ledger: Path) -> tuple[list[str], str]:
+    opener = gzip.open if ledger.suffix == ".gz" else open
+    with opener(ledger, "rt", encoding="utf-8-sig", newline="") as f:
+        first = f.readline()
+    if not first.strip():
+        raise ValueError(f"{ledger}: the ledger has no header line")
+    unquoted = re.sub(r'"[^"]*"', "", first)
+    delimiter = max(DELIMITERS, key=lambda d: (unquoted.count(d), d == ","))
+    header = next(csv.reader(io.StringIO(first), delimiter=delimiter))
+    header = [h.strip() for h in header]
+    if len(set(header)) != len(header):
+        raise ValueError(f"{ledger}: duplicate column names in the ledger header {header}")
+    return header, delimiter
+
+
+def map_ledger_columns(header: list[str], override: dict[str, str] | None = None) -> tuple[dict[str, str], dict]:
+    """(meaning -> header, report) for a ledger header. Raises ValueError naming each required meaning that no
+    header has, or a header that two meanings would claim. `override` maps a meaning to a header ("" = absent)."""
+    override = dict(override or {})
+    unknown = [m for m in override if m not in LEDGER_ALIASES]
+    if unknown:
+        raise ValueError(f"{OVERRIDE_COLUMNS}: unknown meaning(s) {unknown}; known: {sorted(LEDGER_ALIASES)}")
+    by_norm: dict[str, str] = {}
+    for h in header:
+        by_norm.setdefault(_norm_header(h), h)
+    mapping: dict[str, str] = {}
+    also: dict[str, list[str]] = {}
+    for meaning, header_name in override.items():
+        if header_name and header_name not in header:
+            raise ValueError(f"{OVERRIDE_COLUMNS}: header {header_name!r} for {meaning} is not in the ledger header "
+                             f"{header}")
+        if header_name:
+            mapping[meaning] = header_name
+    claimed = set(mapping.values())
+    for meaning, aliases in LEDGER_ALIASES.items():
+        if meaning in override:
+            continue
+        hits = [by_norm[a] for a in aliases if a in by_norm and by_norm[a] not in claimed]
+        if hits:
+            mapping[meaning] = hits[0]
+            claimed.add(hits[0])
+            if len(hits) > 1:
+                also[meaning] = hits[1:]
+    # a side indicator only means something next to a single amount column
+    if "side" in mapping and "amount" not in mapping:
+        mapping.pop("side")
+    if "debit" in mapping and "credit" in mapping:
+        for extra in ("amount", "side"):
+            if extra in mapping and extra not in override:
+                also.setdefault(extra, []).insert(0, mapping.pop(extra))
+    missing = [m for m in REQUIRED if m not in mapping and m not in override]
+    if not ({"debit", "credit"} <= set(mapping) or "amount" in mapping):
+        missing.append("debit and credit (or one signed amount)")
+    if missing:
+        raise ValueError(
+            "ledger: no column found for " + ", ".join(missing) + f". Ledger header: {header}. Name the column with "
+            f"{OVERRIDE_COLUMNS}='{{\"<meaning>\": \"<header>\"}}' (\"\" if the ledger has none); meanings: "
+            + ", ".join(sorted(LEDGER_ALIASES)))
+    ignored = [h for h in header if h not in set(mapping.values())]
+    report = {"columns": {m: mapping[m] for m in LEDGER_ALIASES if m in mapping},
+              "absent": [m for m in LEDGER_ALIASES if m not in mapping
+                         and m not in ("amount", "side", "account_name", "debit", "credit")],
+              "ignored": ignored,
+              "also_matched": {m: hs for m, hs in also.items() if hs}}
+    return mapping, report
+
+
+def _ledger_source(ledger: Path, header: list[str]) -> str:
+    raw_structure = ", ".join(f"{_ident(h)} String" for h in header)
     return f"file({_quote(str(ledger))}, 'CSVWithNames', {_quote(raw_structure)})"
 
 
-def _check_ledger(db: chs.Session, ledger: Path) -> None:
-    """Raise ValueError if a non-blank numeric ledger value would not parse exactly."""
-    if not ledger.is_file():
-        raise FileNotFoundError(f"ledger file not found: {ledger}")
-    checked = [(header, pattern) for header, *_, pattern in LEDGER_COLUMNS if pattern]
+def _csv_settings(delimiter: str) -> str:
+    return f"SETTINGS format_csv_delimiter = {_quote(delimiter)}"
+
+
+def _query_json(db: chs.Session, sql: str) -> dict:
+    return json.loads(db.query(sql, "JSONEachRow").data())
+
+
+def _detect(db: chs.Session, ledger: Path, header: list[str], delimiter: str, mapping: dict[str, str]) -> dict:
+    """Date format of the posting date (evidence from other date columns when it shows none) and the decimal
+    separator of the amount columns. Raises when the data contradict themselves or do not tell."""
+    date_cols = [mapping["posting_date"]] + [h for h in header if "date" in _norm_header(h).split()
+                                             and h not in mapping.values()]
+    amount_cols = [mapping[m] for m in ("debit", "credit", "amount") if m in mapping]
     selects = []
-    for i, (header, pattern) in enumerate(checked):
-        bad = f"({_ident(header)} != '' AND NOT match({_ident(header)}, {_quote(pattern)}))"
-        selects += [
-            f"countIf({bad}) AS bad_{i}",
-            f"groupUniqArrayIf(5)({_ident(header)}, {bad}) AS sample_{i}",
-        ]
-    query = f"SELECT {', '.join(selects)} FROM {_ledger_source(ledger)}"
-    result = json.loads(db.query(query, "JSONEachRow").data())
+    for i, h in enumerate(date_cols):
+        selects += [f"{expr} AS d{i}_{j}" for j, expr in enumerate(parsing.date_stats_sql(_ident(h)))]
+    for i, h in enumerate(amount_cols):
+        selects += [f"{expr} AS a{i}_{j}" for j, expr in enumerate(parsing.amount_stats_sql(_ident(h)))]
+    row = _query_json(db, f"SELECT {', '.join(selects)} FROM {_ledger_source(ledger, header)} "
+                          f"{_csv_settings(delimiter)}")
+    n_date = len(parsing.date_stats_sql("x"))
+    stats = [[row[f"d{i}_{j}"] for j in range(n_date)] for i in range(len(date_cols))]
+    fmt, evidence = parsing.date_format(stats[0], date_cols[0])
+    if fmt is None:
+        order = (os.environ.get(OVERRIDE_DATE_ORDER) or "").strip().lower()
+        for other, other_stats in zip(date_cols[1:], stats[1:]):
+            try:
+                other_fmt, other_evidence = parsing.date_format(other_stats, other)
+            except ValueError:
+                continue
+            if other_fmt in ("dmy", "mdy"):
+                fmt, evidence = other_fmt, f"{evidence}; order taken from column {other!r} ({other_evidence})"
+                break
+        if fmt is None and order in ("dmy", "mdy"):
+            fmt, evidence = order, f"{evidence}; order given by {OVERRIDE_DATE_ORDER}={order}"
+        if fmt is None:
+            raise parsing.FormatUnclear(
+                f"ledger column {date_cols[0]!r}: {evidence}, and no other date column shows it. Ask which it is and "
+                f"set {OVERRIDE_DATE_ORDER}=dmy (day first) or {OVERRIDE_DATE_ORDER}=mdy (month first)")
+    n_amount = len(parsing.amount_stats_sql("x"))
+    amount_stats = [[row[f"a{i}_{j}"] for j in range(n_amount)] for i in range(len(amount_cols))]
+    try:
+        decimal, decimal_evidence = parsing.decimal_separator(amount_stats, amount_cols)
+    except parsing.FormatUnclear as exc:
+        given = (os.environ.get(OVERRIDE_DECIMAL) or "").strip()
+        if given not in (".", ","):
+            raise parsing.FormatUnclear(f"ledger: {exc}. Ask which it is and set {OVERRIDE_DECIMAL}=. or "
+                                        f"{OVERRIDE_DECIMAL}=,") from None
+        decimal, decimal_evidence = given, f"{exc}; separator given by {OVERRIDE_DECIMAL}={given}"
+    return {"date_column": date_cols[0], "date_format": fmt, "date_evidence": evidence,
+            "decimal": decimal, "decimal_evidence": decimal_evidence}
+
+
+class LedgerLayout:
+    """How to read one ledger file: its header, delimiter, column meanings and value formats."""
+
+    def __init__(self, db: chs.Session, ledger: Path):
+        self.path = ledger
+        self.header, self.delimiter = _read_header(ledger)
+        override = os.environ.get(OVERRIDE_COLUMNS)
+        try:
+            override_map = json.loads(override) if override else {}
+        except ValueError as exc:
+            raise ValueError(f"{OVERRIDE_COLUMNS} is not JSON: {exc}") from None
+        self.mapping, self.report = map_ledger_columns(self.header, override_map)
+        self.formats = _detect(db, ledger, self.header, self.delimiter, self.mapping)
+
+    def source(self) -> str:
+        return _ledger_source(self.path, self.header)
+
+    def settings(self) -> str:
+        return _csv_settings(self.delimiter)
+
+    def col(self, meaning: str) -> str | None:
+        return _ident(self.mapping[meaning]) if meaning in self.mapping else None
+
+    def amount(self, meaning: str) -> str:
+        return parsing.amount_sql(self.col(meaning), self.formats["decimal"])
+
+    def date(self) -> str:
+        return parsing.date_sql(self.col("posting_date"), self.formats["date_format"])
+
+    def debit_credit(self) -> tuple[str, str]:
+        """Nullable Decimal expressions for debit and credit."""
+        if "debit" in self.mapping and "credit" in self.mapping:
+            return self.amount("debit"), self.amount("credit")
+        value = self.amount("amount")
+        side = self.col("side")
+        if side:
+            credit_side = f"match(lowerUTF8(trimBoth({side})), '^(c|cr|credit|h|haben|-1|-)$')"
+            absolute = f"if({value} < 0, -{value}, {value})"
+            return (f"if({credit_side}, toDecimal64(0, 2), {absolute})", f"if({credit_side}, {absolute}, "
+                                                                         f"toDecimal64(0, 2))")
+        return (f"if({value} > 0, {value}, toDecimal64(0, 2))", f"if({value} < 0, -{value}, toDecimal64(0, 2))")
+
+    def text(self, meaning: str) -> str:
+        if meaning == "account" and "account_name" in self.mapping:
+            return (f"trimBoth(concat({self.col('account')}, ' ', {self.col('account_name')}))")
+        return self.col(meaning) or "''"
+
+    def summary(self) -> dict:
+        return {"file": self.path.name, "delimiter": self.delimiter, **self.report, **self.formats}
+
+
+def _check_ledger(db: chs.Session, layout: LedgerLayout) -> None:
+    """Raise ValueError if a non-blank ledger value would not parse exactly (line, dates, amounts)."""
+    checks = []  # (header, bad-condition)
+    if "line" in layout.mapping:
+        c = layout.col("line")
+        checks.append((layout.mapping["line"], f"({c} != '' AND NOT match({c}, '^[0-9]{{1,9}}$'))"))
+    c = layout.col("posting_date")
+    checks.append((layout.mapping["posting_date"], f"(trimBoth({c}) != '' AND isNull({layout.date()}))"))
+    checks.append((layout.mapping["posting_date"] + " (blank)", f"(trimBoth({c}) = '')"))
+    for meaning in ("debit", "credit", "amount"):
+        if meaning in layout.mapping and (meaning == "amount") == ("debit" not in layout.mapping):
+            checks.append((layout.mapping[meaning], f"isNull({layout.amount(meaning)})"))
+    if "side" in layout.mapping:
+        s = layout.col("side")
+        checks.append((layout.mapping["side"], f"(NOT match(lowerUTF8(trimBoth({s})), "
+                                               f"'^(d|dr|debit|s|soll|c|cr|credit|h|haben|1|\\\\+1|-1|\\\\+|-)$'))"))
+    c = layout.col("entry_number")
+    checks.append((layout.mapping["entry_number"] + " (blank)", f"(trimBoth({c}) = '')"))
+    selects = []
+    for i, (header, bad) in enumerate(checks):
+        raw = _ident(header.removesuffix(" (blank)"))
+        selects += [f"countIf({bad}) AS bad_{i}", f"groupUniqArrayIf(5)({raw}, {bad}) AS sample_{i}"]
+    result = _query_json(db, f"SELECT {', '.join(selects)} FROM {layout.source()} {layout.settings()}")
     errors = [
         f"column {header!r}: {result[f'bad_{i}']} malformed values, e.g. {sorted(result[f'sample_{i}'])}"
-        for i, (header, _) in enumerate(checked)
+        for i, (header, _) in enumerate(checks)
         if int(result[f"bad_{i}"])
     ]
     if errors:
-        raise ValueError(f"{ledger}: " + "; ".join(errors))
+        raise ValueError(f"{layout.path}: " + "; ".join(errors))
 
 
-def _load_ledger(db: chs.Session, ledger: Path) -> None:
+def _load_ledger(db: chs.Session, layout: LedgerLayout) -> None:
     columns = ", ".join(f"{name} {ch_type}" for _, name, ch_type, _, _ in LEDGER_COLUMNS)
-    selects = ", ".join(expr.format(c=_ident(header)) for header, _, _, expr, _ in LEDGER_COLUMNS)
+    debit, credit = layout.debit_credit()
+    exprs = {
+        "posting_date": f"assumeNotNull({layout.date()})",
+        "debit": f"assumeNotNull({debit})",
+        "credit": f"assumeNotNull({credit})",
+    }
+    for _, name, _, template, _ in LEDGER_COLUMNS:
+        if name in exprs:
+            continue
+        if name == "line" and "line" in layout.mapping:
+            exprs[name] = template.format(c=layout.col("line"))
+        elif name != "line":
+            exprs[name] = layout.text(name)
+    order = [name for _, name, *_ in LEDGER_COLUMNS]
     db.query(f"CREATE TABLE ledger_lines ({columns}) ENGINE = MergeTree ORDER BY (entry_number, line)")
-    db.query(f"INSERT INTO ledger_lines SELECT {selects} FROM {_ledger_source(ledger)}")
+    if "line" in layout.mapping:
+        selects = ", ".join(exprs[name] for name in order)
+        db.query(f"INSERT INTO ledger_lines SELECT {selects} FROM {layout.source()} {layout.settings()}")
+        return
+    # no line numbers: number each entry's lines in file order
+    inner = ", ".join(f"{exprs[name]} AS {name}" for name in order if name != "line")
+    outer = ", ".join("toUInt32(row_number() OVER (PARTITION BY entry_number ORDER BY _row))" if name == "line"
+                      else name for name in order)
+    db.query(f"INSERT INTO ledger_lines SELECT {outer} FROM (SELECT {inner}, rowNumberInAllBlocks() AS _row "
+             f"FROM {layout.source()}) {layout.settings()}, max_threads = 1, input_format_parallel_parsing = 0")
 
 
 def _build_entries(db: chs.Session) -> None:
@@ -167,6 +488,9 @@ def _build_entries(db: chs.Session) -> None:
     )
 
 
+# ---------------------------------------------------------------- records
+
+
 def _column_names(headers: list[str]) -> list[str]:
     names: list[str] = []
     for header in headers:
@@ -178,12 +502,30 @@ def _column_names(headers: list[str]) -> list[str]:
     return names
 
 
-def _load_record_table(db: chs.Session, table: str, header: list[str], data: list[list[str]]) -> None:
-    structure = ", ".join(f"{_ident(name)} String" for name in _column_names(header))
+def record_columns(table: str, headers: list[str]) -> tuple[list[str], dict[str, str]]:
+    """(column names, canonical -> header renamed) for a records table: snake-cased headers, with the columns the
+    code reads by a fixed name (staff.person_id, suppliers.name, ...) found by meaning when absent."""
+    names = _column_names(headers)
+    renamed: dict[str, str] = {}
+    for canonical, aliases in RECORD_ALIASES.get(table, {}).items():
+        if canonical in names:
+            continue
+        hit = next((a for a in aliases if a in names and a not in RECORD_ALIASES[table]), None)
+        if hit is not None:
+            i = names.index(hit)
+            renamed[canonical] = headers[i]
+            names[i] = canonical
+    return names, renamed
+
+
+def _load_record_table(db: chs.Session, table: str, header: list[str], data: list[list[str]]) -> dict[str, str]:
+    names, renamed = record_columns(table, header)
+    structure = ", ".join(f"{_ident(name)} String" for name in names)
     db.query(f"CREATE TABLE {_ident(table)} ({structure}) ENGINE = MergeTree ORDER BY tuple()")
     if data:
         values = ", ".join("(" + ", ".join(_quote(value) for value in row) + ")" for row in data)
         db.query(f"INSERT INTO {_ident(table)} VALUES {values}")
+    return renamed
 
 
 def _unzip_records_if_missing(case: Path) -> None:
@@ -199,26 +541,69 @@ def _drop_all_tables(db: chs.Session) -> None:
         db.query(f"DROP TABLE IF EXISTS {_ident(name[0])}")
 
 
-def ingest(dataset: str) -> dict[str, int]:
+def _record_report(table: str, header: list[str], renamed: dict[str, str]) -> dict:
+    names, _ = record_columns(table, header)
+    missing = [c for c in RECORD_ALIASES.get(table, {}) if c not in names]
+    return {"renamed": renamed, "missing": missing}
+
+
+def _print_summary(summary: dict) -> None:
+    ledger = summary["ledger"]
+    lines = [f"ingest: ledger {ledger['file']} (delimiter {ledger['delimiter']!r})",
+             "  columns: " + ", ".join(f"{m}={h!r}" for m, h in ledger["columns"].items())]
+    if ledger["absent"]:
+        lines.append("  absent (left blank): " + ", ".join(ledger["absent"]))
+    if ledger["ignored"]:
+        lines.append("  ignored headers: " + ", ".join(repr(h) for h in ledger["ignored"]))
+    for meaning, headers in ledger["also_matched"].items():
+        lines.append(f"  also matched {meaning}, not used: " + ", ".join(repr(h) for h in headers))
+    lines.append(f"  dates ({ledger['date_column']!r}): {ledger['date_format']} - {ledger['date_evidence']}")
+    lines.append(f"  amounts: decimal {ledger['decimal']!r} - {ledger['decimal_evidence']}")
+    for table, info in summary["records"].items():
+        parts = [info["file"]]
+        if info.get("found_by"):
+            parts.append(info["found_by"])
+        if info["renamed"]:
+            parts.append("columns by meaning: " + ", ".join(f"{c}={h!r}" for c, h in info["renamed"].items()))
+        if info["missing"]:
+            parts.append("WARNING no column for " + ", ".join(info["missing"]))
+        if len(parts) > 1:
+            lines.append(f"  records {table}: " + "; ".join(parts))
+    print("\n".join(lines), file=sys.stderr)
+
+
+def ingest(dataset: str, *, summary: dict | None = None) -> dict[str, int]:
     """Rebuild the dataset's database from raw/ledger.csv.gz and records/; return row counts.
 
-    Inputs are validated before anything is dropped, so a bad input leaves the old tables intact.
+    Inputs are validated before anything is dropped, so a bad input leaves the old tables intact. What was mapped
+    and detected is printed (stderr), written to state/ingest_summary.json and put into `summary` when given.
     """
     case = case_dir(dataset)
-    ledger = case / "raw" / "ledger.csv.gz"
+    ledger = _ledger_path(case)
     _unzip_records_if_missing(case)
-    records = {table: _parse_record_csv(path) for table, path in _record_files(case / "records").items()}
+    files, found_by = _record_files(case / "records")
+    records = {table: _parse_record_csv(path) for table, path in files.items()}
     db = open_db(dataset)
     try:
-        _check_ledger(db, ledger)
+        layout = LedgerLayout(db, ledger)
+        _check_ledger(db, layout)
         _drop_all_tables(db)
-        _load_ledger(db, ledger)
+        _load_ledger(db, layout)
         _build_entries(db)
+        report = {"ledger": layout.summary(), "records": {}}
         for table, (_, header, data) in records.items():
-            _load_record_table(db, table, header, data)
-        return {
+            renamed = _load_record_table(db, table, header, data)
+            report["records"][table] = {"file": str(files[table].relative_to(case / "records")),
+                                        "found_by": found_by.get(table, ""), **_record_report(table, header, renamed)}
+        counts = {
             table: int(db.query(f"SELECT count() FROM {_ident(table)}", "CSV").data().strip())
             for table in ["ledger_lines", "entries", *records]
         }
+        report["counts"] = counts
+        (case / "state" / SUMMARY_FILE).write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
+        _print_summary(report)
+        if summary is not None:
+            summary.update(report)
+        return counts
     finally:
         db.close()
