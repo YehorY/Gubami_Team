@@ -46,3 +46,4 @@ class Lead(BaseModel):
     summary: str
     request_entry_id: str | None = None  # the single best entry to request first (also entry_ids[0])
     tags: list[str] = Field(default_factory=list)  # machine-readable qualifiers, e.g. "rekey: transposed"
+    subject: str | None = None  # the record the lead is about, as written in the ledger, e.g. "employee 123456"

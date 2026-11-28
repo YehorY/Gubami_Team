@@ -13,6 +13,12 @@ PROVING_KINDS = {
 }
 PAYMENTS = "source = 'Cash Disbursements'"
 ORIGINAL = {"fast_payment", "duplicate_payment", "split_under_limit"}
+OWN = ORIGINAL | {"expense_claims", "payroll_outliers"}
+
+
+def own(notes):
+    """Notes of the finders these tests cover (other finders in the package report their own)."""
+    return [n for n in notes if n.split(":")[0] in OWN]
 
 
 def run(tmp_path_factory, *mutations):
@@ -47,7 +53,7 @@ def test_registry_has_the_three_finders():
 
 
 def test_nothing_skipped_on_complete_data(result):
-    assert result[1] == []
+    assert own(result[1]) == []
 
 
 @pytest.mark.parametrize("pattern", ["fast_payment", "duplicate_payment", "split_under_limit"])
@@ -139,7 +145,7 @@ WORDINGS = {
 def test_differently_worded_ledger_still_finds_planted_leads(tmp_path_factory, wording):
     leads, skipped, _ = run(tmp_path_factory, *WORDINGS[wording])
 
-    assert skipped == []
+    assert own(skipped) == []
     for pattern in ("fast_payment", "duplicate_payment", "split_under_limit"):
         found = [lead for lead in leads if lead.pattern == pattern]
         assert [sorted(lead.entry_ids) for lead in found] == [sorted(minicase.PLANTED[pattern])], pattern
@@ -183,14 +189,14 @@ def test_unmatched_counterparty_stays_out_of_leads(tmp_path_factory):
 def test_missing_column_skips_finder(tmp_path_factory):
     leads, skipped, _ = run(tmp_path_factory, "ALTER TABLE entries DROP COLUMN approver_id")
 
-    assert skipped == ["split_under_limit"]
+    assert own(skipped) == ["split_under_limit"]
     assert {lead.pattern for lead in leads} & ORIGINAL == {"fast_payment", "duplicate_payment"}
 
 
 def test_missing_table_skips_finder(tmp_path_factory):
     leads, skipped, _ = run(tmp_path_factory, "DROP TABLE authority_matrix")
 
-    assert skipped == ["split_under_limit"]
+    assert own(skipped) == ["split_under_limit"]
     assert {lead.pattern for lead in leads} & ORIGINAL == {"fast_payment", "duplicate_payment"}
 
 
@@ -351,7 +357,7 @@ KEYWORDLESS = {
 def test_keywordless_payment_memos_keep_rekeyed_duplicates(tmp_path_factory, wording):
     leads, skipped, _ = run(tmp_path_factory, *both_tables(f"memo = {KEYWORDLESS[wording]}", PAYMENTS),
                             *WORDINGS["renamed_sources"])
-    assert skipped == []
+    assert own(skipped) == []
     for pattern in ("fast_payment", "duplicate_payment"):
         found = [lead for lead in leads if lead.pattern == pattern]
         assert [sorted(lead.entry_ids) for lead in found] == [sorted(minicase.PLANTED[pattern])], pattern
@@ -374,7 +380,7 @@ def test_roles_inferred_in_a_mixed_cash_book(tmp_path_factory):
         "toString(number)), toDate('2025-03-01'), 'Cash Book', 'Customer receipt', 50 FROM numbers(300)")
     assert report["roles"]["payment_sources"] == ["Cash Book"]
     assert report["roles"]["method"] == "inferred"
-    assert skipped == []  # unrelated receipts in the cash book are not "payments without a reference"
+    assert own(skipped) == []  # unrelated receipts in the cash book are not "payments without a reference"
 
 
 def test_split_degraded_without_roles(tmp_path_factory):
@@ -507,7 +513,7 @@ def test_slash_joined_payment_memos_still_link(tmp_path_factory):
     memo = ("if(match(memo, '^AP pymt'), concat('AP pymt - ', extract(memo, ' - (.*) inv '), '/', "
             "extract(memo, ' inv (.*)$')), memo)")
     leads, skipped, _ = run(tmp_path_factory, *both_tables(f"memo = {memo}", PAYMENTS))
-    assert skipped == []
+    assert own(skipped) == []
     for pattern in ("fast_payment", "duplicate_payment"):
         found = [lead for lead in leads if lead.pattern == pattern]
         assert [sorted(lead.entry_ids) for lead in found] == [sorted(minicase.PLANTED[pattern])], pattern
@@ -527,7 +533,7 @@ def test_expense_structuring_profile_ranks_above_round_allowances(result):
     (planted,) = leads_of_employee(result[0], "expense_claims", minicase.EXPENSE_PLANTED)
     assert planted.candidate_person_ids == ["p-113"]
     assert planted.strength >= 0.6
-    assert "non-round" in planted.summary and "not a policy text" in planted.summary
+    assert "with cents" in planted.summary and "not a policy text" in planted.summary
     assert planted.request_entry_id == planted.entry_ids[0]
     allowance = leads_of_employee(result[0], "expense_claims", minicase.EXPENSE_ALLOWANCE)
     assert all(lead.strength <= 0.3 for lead in allowance)
@@ -585,20 +591,20 @@ def test_employee_finders_degrade_without_employee_sources(tmp_path_factory):
 
 
 NEAR_VARIANTS = [
-    ("IN131063", "IN131036", "transposed"),
-    ("A473073", "A473037", "transposed"),
-    ("A767662", "A767626", "transposed"),
-    ("IN848623", "IN846823", "transposed"),
+    ("TX-36184", "TX-36148", "transposed"),
+    ("Q582193", "Q582913", "transposed"),
+    ("Q770415", "Q770451", "transposed"),
+    ("ZN914307", "ZN913407", "transposed"),
     ("INV-2015", "INV-2051", "transposed"),
     ("INV-1063", "INV-1064", None),      # consecutive numbering
     ("INV-1063", "INV-1069", None),      # nearby numbering, last digit only
     ("INV-1063", "INV-1093", "digit"),
     ("2025-0001", "2025-0002", None),
     ("RENT-JAN-2025", "RENT-FEB-2025", None),
-    ("IN131063", "IN136013", None),      # not adjacent
-    ("IN131063", "IN131063", None),      # identical: same_invoice decides
-    ("IN131063", "IN1310636", None),     # different length
-    ("A131063", "B131036", None),        # letters differ
+    ("TX-36184", "TX-31864", None),      # not adjacent
+    ("TX-36184", "TX-36184", None),      # identical: same_invoice decides
+    ("TX-36184", "TX-361844", None),     # different length
+    ("A36184", "B36148", None),          # letters differ
 ]
 
 
@@ -609,12 +615,20 @@ def test_near_variant(a, b, kind):
     assert near_variant(b, a) == kind
 
 
+def _random_numbered(led, supplier, prefix="TX"):
+    """Three ordinary invoices with unrelated numbers: the supplier does not number sequentially."""
+    for i, (n, amount) in enumerate([("58213", "410.00"), ("10477", "1220.00"), ("77250", "860.00")]):
+        led.invoice(f"AP-97{i}{prefix}", 5 + 3 * i, supplier, f"{prefix}-{n}", amount)
+        led.payment(f"CD-97{i}{prefix}", 35 + 3 * i, supplier, f"{prefix}-{n}", amount)
+
+
 def test_transposed_copy_is_a_duplicate(tmp_path_factory):
     def build(led):
-        led.invoice("AP-9901", 10, MOSS[1], "IN131063", "6280.82")
-        led.invoice("AP-9902", 17, MOSS[1], "IN131036", "6280.82")
-        led.payment("CD-9901", 40, MOSS[1], "IN131063", "6280.82")
-        led.payment("CD-9902", 47, MOSS[1], "IN131036", "6280.82")
+        _random_numbered(led, MOSS[1])
+        led.invoice("AP-9901", 20, MOSS[1], "TX-36184", "2450.30")
+        led.invoice("AP-9902", 27, MOSS[1], "TX-36148", "2450.30")
+        led.payment("CD-9901", 50, MOSS[1], "TX-36184", "2450.30")
+        led.payment("CD-9902", 57, MOSS[1], "TX-36148", "2450.30")
     leads, _, _ = run(tmp_path_factory, *scenario(build))
     (lead,) = leads_for(leads, "duplicate_payment", MOSS)
     assert sorted(lead.entry_ids) == ["AP-9901", "AP-9902", "CD-9901", "CD-9902"]
@@ -622,6 +636,21 @@ def test_transposed_copy_is_a_duplicate(tmp_path_factory):
     assert lead.request_entry_id == "AP-9902"
     assert "the payee account on the payment documents decides" in lead.summary
     assert "duplicate pair(s) sit at" in lead.summary
+
+
+def test_near_variants_at_sequentially_numbering_suppliers_are_not_flagged(tmp_path_factory):
+    def build(led):
+        for i, n in enumerate(["INV-1040", "INV-1051", "INV-1063", "INV-1073"]):
+            led.invoice(f"AP-991{i}", 10 + 10 * i, XYLO[1], n, "900.00" if n in ("INV-1063", "INV-1073") else "300.00")
+            led.payment(f"CD-991{i}", 40 + 10 * i, XYLO[1], n, "900.00" if n in ("INV-1063", "INV-1073") else "300.00")
+        for i, n in enumerate(["SI-1001", "SI-1007", "SI-1012", "SI-1021"]):
+            amount = "1450.00" if n in ("SI-1012", "SI-1021") else "500.00"
+            led.invoice(f"AP-992{i}", 12 + 11 * i, YEW[1], n, amount)
+            led.payment(f"CD-992{i}", 42 + 11 * i, YEW[1], n, amount)
+    leads, skipped, _ = run(tmp_path_factory, *scenario(build))
+    assert leads_for(leads, "duplicate_payment", XYLO) == []
+    assert leads_for(leads, "duplicate_payment", YEW) == []
+    assert any("numbers invoices sequentially" in s or "number invoices sequentially" in s for s in skipped)
 
 
 def test_sequential_and_monthly_numbers_are_not_transposed_duplicates(tmp_path_factory):
@@ -638,17 +667,178 @@ def test_sequential_and_monthly_numbers_are_not_transposed_duplicates(tmp_path_f
     assert leads_for(leads, "duplicate_payment", YEW) == []
 
 
-def test_transposed_ranks_above_suffix_rekey_of_same_size(tmp_path_factory):
+def test_rekey_types_share_one_extremity(tmp_path_factory):
     def build(led):
-        led.invoice("AP-9901", 10, MOSS[1], "IN131063", "3000.00")
-        led.invoice("AP-9902", 17, MOSS[1], "IN131036", "3000.00")
-        led.payment("CD-9901", 40, MOSS[1], "IN131063", "3000.00")
-        led.payment("CD-9902", 47, MOSS[1], "IN131036", "3000.00")
-        led.invoice("AP-9911", 10, XYLO[1], "IN555001", "3000.00")
-        led.payment("CD-9911", 40, XYLO[1], "IN555001", "3000.00")
-        led.payment("CD-9912", 47, XYLO[1], "IN555001-1", "3000.00")
+        _random_numbered(led, MOSS[1])
+        led.invoice("AP-9901", 20, MOSS[1], "TX-36184", "3000.00")
+        led.invoice("AP-9902", 27, MOSS[1], "TX-36148", "3000.00")
+        led.payment("CD-9901", 50, MOSS[1], "TX-36184", "3000.00")
+        led.payment("CD-9902", 57, MOSS[1], "TX-36148", "3000.00")
+        _random_numbered(led, XYLO[1], prefix="QX")
+        led.invoice("AP-9911", 20, XYLO[1], "QX-55501", "3000.00")
+        led.payment("CD-9911", 50, XYLO[1], "QX-55501", "3000.00")
+        led.payment("CD-9912", 57, XYLO[1], "QX-55501-1", "3000.00")
     leads, _, _ = run(tmp_path_factory, *scenario(build))
     (transposed,) = leads_for(leads, "duplicate_payment", MOSS)
     (suffix,) = leads_for(leads, "duplicate_payment", XYLO)
-    assert transposed.strength > suffix.strength
+    assert transposed.strength == suffix.strength
     assert suffix.tags == ["rekey: suffix"]
+
+
+def test_reviewed_duplicate_strengths_are_kept():
+    from auditclue.leads import strength
+    from auditclue.leads.duplicate_payment import EXTREMITY
+    assert EXTREMITY == {"exact": 0.8, "suffix": 1.0, "digit": 1.0, "transposed": 1.0}
+    assert strength(EXTREMITY["suffix"], 5000, 1000, 1) > strength(EXTREMITY["exact"], 5000, 1000, 1)
+
+
+def test_fast_paying_company_widens_the_near_variant_window_with_a_note(tmp_path_factory):
+    def build(led):
+        _random_numbered(led, MOSS[1])
+        led.invoice("AP-9901", 20, MOSS[1], "TX-36184", "2450.30")
+        led.invoice("AP-9902", 27, MOSS[1], "TX-36148", "2450.30")
+        led.payment("CD-9901", 22, MOSS[1], "TX-36184", "2450.30")
+        led.payment("CD-9902", 29, MOSS[1], "TX-36148", "2450.30")
+    shift = both_tables("posting_date = posting_date - 26", f"{PAYMENTS} AND entry_number NOT LIKE 'CD-99%' "
+                                                            f"AND entry_number NOT LIKE 'CD-97%'")
+    leads, skipped, _ = run(tmp_path_factory, *scenario(build), *shift)
+    assert leads_for(leads, "duplicate_payment", MOSS)
+    assert any("within 30 days" in s for s in skipped)
+
+
+# ---------------------------------------------------------------- Task 12a fix round 1: probes and mutations
+
+def _claimant_sql(no, pid, title, name):
+    return (f"INSERT INTO staff (person_id, employee_no, name, title) VALUES "
+            f"('{pid}', '{no}', '{name}', '{title}')")
+
+
+def test_expense_peers_decide_a_per_diem_team_is_policy(tmp_path_factory):
+    def build(led):
+        for i in range(5):  # a whole team claims a per diem just under 50, with cents
+            for j in range(12):
+                led.claim(f"PD-{i}-{j}", 5 + 11 * j, f"38{i}0", f"p-38{i}", 43.0 + (j * 0.53 + i * 0.17) % 6.5)
+    staff = [_claimant_sql(f"38{i}0", f"p-38{i}", "Sales rep", f"Rep {i} Diem") for i in range(5)]
+    leads, _, _ = run(tmp_path_factory, *staff, *minicase.insert_entries(build))
+    reps = [lead for lead in leads if lead.pattern == "expense_claims" and "Sales rep" in lead.summary]
+    assert all(lead.strength <= 0.35 for lead in reps)
+    assert leads_of_employee(leads, "expense_claims", minicase.EXPENSE_PLANTED)
+
+
+def test_expense_hugger_found_without_an_allowance_population(tmp_path_factory):
+    drop = both_tables("memo = 'gone'", f"memo LIKE '%employee {minicase.EXPENSE_ALLOWANCE}'")
+    leads, _, _ = run(tmp_path_factory, *drop, "ALTER TABLE entries DELETE WHERE memo = 'gone' SETTINGS mutations_sync = 1",
+                      "ALTER TABLE ledger_lines DELETE WHERE memo = 'gone' SETTINGS mutations_sync = 1")
+    (planted,) = leads_of_employee(leads, "expense_claims", minicase.EXPENSE_PLANTED)
+    assert planted.strength >= 0.6
+
+
+def test_expense_level_need_not_be_a_round_grid_value(tmp_path_factory):
+    def build(led):
+        for j in range(9):  # hugging 75 (not on a 1/2/2.5/5 grid)
+            led.claim(f"LV-{j}", 7 + 13 * j, "2112", "p-112", 70.6 + j * 0.47)
+    leads, _, _ = run(tmp_path_factory, *minicase.insert_entries(build))
+    (lead,) = leads_of_employee(leads, "expense_claims", "2112")
+    assert "75.00" in lead.summary
+
+
+def _twin_claims(led, prefix, no, pid, spread):
+    for j in range(10):
+        led.claim(f"{prefix}-{j}", 6 + 11 * j, no, pid, 499.4 - spread * (j % 10) / 10)
+
+
+def test_expense_bonus_and_closeness_change_strength(tmp_path_factory):
+    staff = [_claimant_sql("3901", "p-391", "Planner", "Tight A. Hugger"),
+             _claimant_sql("3902", "p-392", "Planner", "Loose B. Hugger"),
+             _claimant_sql("3903", "p-393", "Planner", "Tight C. Repaid")]
+
+    def build(led):
+        _twin_claims(led, "TA", "3901", "p-391", 20)
+        _twin_claims(led, "LB", "3902", "p-392", 70)
+        _twin_claims(led, "TC", "3903", "p-393", 20)
+        led.entry("TC-R", 150, "Expense Claims", "TC-R", "Repayment of overclaimed amount TC-R employee 3903",
+                  "40.00", "CASH 001 Cash", "TRAVEL 001 Travel", preparer="p-393", approver="p-004")
+    leads, _, _ = run(tmp_path_factory, *staff, *minicase.insert_entries(build))
+    (tight,) = leads_of_employee(leads, "expense_claims", "3901")
+    (loose,) = leads_of_employee(leads, "expense_claims", "3902")
+    (repaid,) = leads_of_employee(leads, "expense_claims", "3903")
+    assert tight.strength > loose.strength          # closeness counts
+    assert repaid.strength == pytest.approx(min(1.0, tight.strength + 0.05), abs=0.011)  # repayment bonus
+
+
+def test_sales_source_naming_reps_is_not_an_expense_source(tmp_path_factory):
+    def build(led):
+        for j in range(30):
+            led.entry(f"SL-{j}", 3 + 7 * j, "Sales", f"S-{j}", f"Kappa Mining Ltd inv S-{j} rep 210{1 + j % 8}",
+                      f"{900 + 37 * j}.15", "AR 001 Receivables", "REV 001 Revenue")
+    customers = ["CREATE TABLE customers (customer_id String, name String) ENGINE = MergeTree ORDER BY tuple()",
+                 "INSERT INTO customers VALUES ('customer-1', 'Kappa Mining Ltd')"]
+    with minicase.session(tmp_path_factory, *customers, *minicase.insert_entries(build)) as db:
+        from auditclue.leads.employees import employee_roles
+        roles = employee_roles(db)
+    assert "Sales" not in roles.expense_sources
+    assert roles.payroll_sources == ["Payroll"]
+
+
+def test_lone_ghost_with_varying_pay_is_found_by_pay_alone(tmp_path_factory):
+    staff = [_claimant_sql("3950", "p-395", "Machine operator", "Lone V. Ghostly")]
+
+    def build(led):
+        for month in range(5, 8):
+            led.payslip(f"PR-3950-{month}", month, "3950", 6000.0 + 97 * month)
+    leads, _, _ = run(tmp_path_factory, *staff, *minicase.insert_entries(build))
+    (lead,) = leads_of_employee(leads, "payroll_outliers", "3950")
+    assert lead.strength >= 0.4
+    assert "isolated outlier" in lead.summary
+    assert lead.subject == "employee 3950"
+
+
+def test_payroll_leads_carry_their_subject(result):
+    for no in minicase.PAYROLL_PLANTED:
+        (lead,) = leads_of_employee(result[0], "payroll_outliers", no)
+        assert lead.subject == f"employee {no}"
+
+
+def test_semimonthly_payroll_is_still_payroll(tmp_path_factory):
+    copy = []
+    for table in ("entries", "ledger_lines"):
+        copy.append(f"INSERT INTO {table} SELECT * REPLACE (concat(entry_number, '-b') AS entry_number, "
+                    f"posting_date - 14 AS posting_date) FROM {table} WHERE source = 'Payroll'")
+    with minicase.session(tmp_path_factory, *copy) as db:
+        from auditclue.leads.employees import employee_roles
+        roles = employee_roles(db)
+        leads, _ = run_all(db, PeopleGraph.load(db))
+    assert roles.payroll_sources == ["Payroll"]
+    assert "Payroll" not in roles.expense_sources
+    for no in minicase.PAYROLL_PLANTED:
+        assert leads_of_employee(leads, "payroll_outliers", no)
+    assert not [lead for lead in leads if lead.pattern == "expense_claims" and "Payroll" in lead.summary]
+
+
+def test_employee_numbered_like_the_year_does_not_absorb_payslips(tmp_path_factory):
+    leads, skipped, _ = run(tmp_path_factory, _claimant_sql("2025", "p-777", "Machine operator", "Year Y. Twin"))
+    assert not any(s.startswith("payroll_outliers: degraded") for s in skipped)
+    for no in minicase.PAYROLL_PLANTED:
+        assert leads_of_employee(leads, "payroll_outliers", no)
+    assert leads_of_employee(leads, "payroll_outliers", "2025") == []
+
+
+def test_payroll_without_titles_falls_back_with_a_note(tmp_path_factory):
+    leads, skipped, _ = run(tmp_path_factory, "ALTER TABLE staff UPDATE title = '' WHERE 1 SETTINGS mutations_sync = 1")
+    assert any("compared with all payees" in s for s in skipped)
+    assert leads_of_employee(leads, "payroll_outliers", "2120")
+
+
+def test_expense_closeness_moves_strength():
+    from auditclue.leads.expense_claims import _Claimant, _lead
+    c = _Claimant("3999")
+    band = [{"a": 480.0 + j, "posting_date": f"2025-02-{j + 1:02d}", "entry_number": f"E-{j}", "whole": False}
+            for j in range(8)]
+    r = {"claimant": c, "n": 20, "band": band, "peers_label": "peers", "whole_ledger": False, "total": 5000.0,
+         "peer_median_total": 4000.0, "self_share": 0.0, "kind": "cents", "level": 500.0, "k": 8,
+         "expected": 0.5, "chance": 1e-6, "peer_share": 0.01}
+    ctx = {"self_rate": 1.0, "typical": 100.0, "origins": {500.0: "a density peak"}}
+    people = PeopleGraph([], [], [], [])
+    close = _lead({**r, "closeness": 0.9}, ctx, people, set())
+    far = _lead({**r, "closeness": 0.2}, ctx, people, set())
+    assert close.strength > far.strength + 0.2

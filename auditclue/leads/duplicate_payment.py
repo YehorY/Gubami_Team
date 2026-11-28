@@ -33,6 +33,9 @@ from auditclue.people import PeopleGraph
 
 PATTERN = "duplicate_payment"
 CASH_RATIO = 5
+MIN_FALLBACK_DAYS = 30
+SEQ_MIN_INVOICES = 3
+SEQ_SHARE = 0.8
 SUFFIX_DIGITS = 2  # a re-key counter (-1, /2) may be this long even after a short number
 
 PROVING = ["supplier_invoice", "ap_voucher", "payment_instruction", "payment_confirmation", "bank_statement",
@@ -118,6 +121,10 @@ def _related(p: dict, q: dict) -> bool:
     """Same invoice by number, or a near variant (transposed / changed digit) posted close in time."""
     if same_invoice(p["ref"], q["ref"]):
         return True
+    return _near_and_close(p, q) and not p.get("sequential", False)
+
+
+def _near_and_close(p: dict, q: dict) -> bool:
     if near_variant(p["ref"], q["ref"]) is None:
         return False
     return abs(_day(p["posting_date"]) - _day(q["posting_date"])) <= p.get("close_days", 0)
@@ -192,17 +199,19 @@ ORDER BY supplier_id, amount, posting_date, entry_number
 """
 
 
-def close_days(db, roles, supplier_ids: set[str]) -> dict[str, float]:
+def close_days(db, roles, supplier_ids: set[str]) -> tuple[dict[str, float], set[str], float]:
     """How close in time two near-variant references must be to count as one invoice, per supplier.
 
     0.75 x the supplier's median interval between invoices of an identical amount (a recurring fee:
     monthly rent copies are a month apart, a re-posted copy is not), when the supplier has an amount
-    invoiced at least three times; otherwise the company's median invoice-to-payment gap (a copy is
-    posted while the original is still in the payment cycle). The supplier's overall invoice spacing
-    is not used: it measures volume, not the repeat cycle.
+    invoiced at least three times; otherwise max(the company's median invoice-to-payment gap,
+    MIN_FALLBACK_DAYS) (a copy is posted while the original is still in the payment cycle; a company
+    that pays within days must not shrink the window to nothing). Returns (window per supplier,
+    suppliers on the fallback, fallback days). The supplier's overall invoice spacing is not used: it
+    measures volume, not the repeat cycle.
     """
     if not supplier_ids:
-        return {}
+        return {}, set(), float(MIN_FALLBACK_DAYS)
     ids = sql_list(sorted(supplier_ids))
     rows = query_rows(db, f"""
 WITH {counterparty_cte(db)}, {links_cte(roles.invoice_sources, roles.payment_sources, db)},
@@ -220,9 +229,51 @@ UNION ALL
 SELECT '' AS supplier_id, 0 AS recurrence,
        (SELECT toFloat64(medianExact(dateDiff('day', l.invoice_date, c.posting_date)))
         FROM cp_links AS l INNER JOIN cp_entries AS c ON c.entry_number = l.entry_number) AS company_gap""")
-    company = next((float(r["company_gap"]) for r in rows if r["supplier_id"] == ""), 0.0)
+    company = next((float(r["company_gap"] or 0) for r in rows if r["supplier_id"] == ""), 0.0)
+    fallback = max(company, float(MIN_FALLBACK_DAYS))
     recurring = {r["supplier_id"]: 0.75 * float(r["recurrence"]) for r in rows if r["supplier_id"]}
-    return {sid: recurring.get(sid, company) for sid in supplier_ids}
+    return ({sid: recurring.get(sid, fallback) for sid in supplier_ids},
+            {sid for sid in supplier_ids if sid not in recurring}, fallback)
+
+
+def _company_gap_below_floor(db, roles) -> bool:
+    rows = query_rows(db, f"""
+WITH {counterparty_cte(db)}, {links_cte(roles.invoice_sources, roles.payment_sources, db)}
+SELECT toFloat64(medianExact(dateDiff('day', l.invoice_date, c.posting_date))) AS gap
+FROM cp_links AS l INNER JOIN cp_entries AS c ON c.entry_number = l.entry_number""")
+    return bool(rows) and float(rows[0]["gap"] or 0) < MIN_FALLBACK_DAYS
+
+
+def sequential_suppliers(db, roles) -> tuple[set[str], str]:
+    """Suppliers whose invoice numbers rise with the invoice date (their own sequence), where a
+    transposed or one-digit variant is more likely the next real invoice than a copy.
+
+    Tested on suppliers with at least SEQ_MIN_INVOICES invoices: sequential when at least SEQ_SHARE of
+    consecutive invoices (by date) carry a higher main number. Suppliers with fewer invoices follow
+    the majority of tested suppliers (company practice). Returns (sequential ids, explanation)."""
+    rows = query_rows(db, f"""
+WITH {counterparty_cte(db)}
+SELECT supplier_id, arrayMap(x -> tupleElement(x, 2),
+                             arraySort(x -> tupleElement(x, 1), groupArray((posting_date, document_number)))) AS numbers
+FROM cp_entries WHERE source IN {sql_list(roles.invoice_sources)} AND document_number != ''
+GROUP BY supplier_id""")
+    tested, sequential, short = 0, set(), []
+    for r in rows:
+        mains = [int(max(_digit_runs(n), key=len)) for n in r["numbers"] if _digit_runs(n)]
+        if len(mains) < SEQ_MIN_INVOICES:
+            short.append(r["supplier_id"])
+            continue
+        tested += 1
+        rises = sum(b > a for a, b in zip(mains, mains[1:]))
+        if rises >= SEQ_SHARE * (len(mains) - 1):
+            sequential.add(r["supplier_id"])
+    majority = tested and len(sequential) >= 0.5 * tested
+    seq_tested = len(sequential)
+    if majority:
+        sequential |= set(short)
+    why = (f"{seq_tested} of {tested} suppliers with at least {SEQ_MIN_INVOICES} invoices number them "
+           f"sequentially" + ("; suppliers with fewer invoices are assumed to do the same" if majority else ""))
+    return sequential, why
 
 
 def _invoice_numbers(db, roles, supplier_ids: set[str]) -> dict[str, list[str]]:
@@ -324,22 +375,23 @@ def _duplicates(rows: list[dict]) -> list[dict]:
     return found
 
 
-EXTREMITY = {"exact": 0.7, "suffix": 0.85, "digit": 0.95, "transposed": 1.0}
+EXTREMITY = {"exact": 0.8, "suffix": 1.0, "digit": 1.0, "transposed": 1.0}
 PAYEE_NOTE = ("the ledger cannot show whether the second payment went to the supplier's own account; "
               "the payee account on the payment documents decides")
 
 
 def _lead(clusters: list[dict], typical: float, people: PeopleGraph, spread: dict) -> Lead:
     """strength(extremity, total of unreversed duplicates, median payment, unreversed duplicates), where
-    extremity is the strongest re-key kind found: exact number 0.7, added letters or numeric suffix
-    0.85, one changed digit 0.95, adjacent digits transposed 1.0 (a transposed copy passes an exact-match
-    duplicate check without an override, an exact repeat cannot)."""
+    extremity is 0.8 for an exact repeat of the number and 1.0 for any re-keyed number (added letters
+    or suffix, a changed digit, transposed digits). The re-key types are not ranked against each other:
+    the ledger cannot tell an honest keying slip from a scheme; the payment documents can."""
     first = clusters[0]["payments"][0]
     total = sum(c["duplicates"] * c["amount"] for c in clusters)
     count = sum(c["duplicates"] for c in clusters)
     for c in clusters:
         c["kind"] = rekey_kind(c["payments"])
-    kinds = sorted({c["kind"] for c in clusters}, key=lambda k: -EXTREMITY[k])
+    order = ["transposed", "digit", "suffix", "exact"]
+    kinds = sorted({c["kind"] for c in clusters}, key=order.index)
     rekeyed = any(k != "exact" for k in kinds)
     pays = [p for c in clusters for p in c["payments"]]
     ids, hint = candidate_hints(people, first["supplier_id"], first["supplier_name"], {
@@ -362,10 +414,14 @@ def _lead(clusters: list[dict], typical: float, people: PeopleGraph, spread: dic
         f"{f'; in {reposted} case(s) the invoice itself was also posted twice' if reposted else ''}. "
         f"{listed}. Across the ledger {spread['total']} duplicate pair(s) sit at {spread['suppliers']} "
         f"supplier(s); this supplier has {pairs} ({pairs / max(1, spread['total']):.0%}), and the top three "
-        f"suppliers hold {spread['top3']:.0%}. Honest re-keyed duplicates and diverted ones look the same "
+        f"suppliers hold {spread['top3']:.0%}."
+        + (f" {spread['suppressed'][first['supplier_id']]} near-variant pair(s) at this supplier were not "
+           f"flagged because it numbers invoices sequentially." if spread.get("suppressed", {}).get(
+               first["supplier_id"]) else "")
+        + f" Honest re-keyed duplicates and diverted ones look the same "
         f"here: {PAYEE_NOTE}. {hint}"
     )
-    focus = max(clusters, key=lambda c: (EXTREMITY[c["kind"]], c["duplicates"] * c["amount"]))
+    focus = max(clusters, key=lambda c: c["duplicates"] * c["amount"])
     invoice_entries = list(dict.fromkeys(p["invoice_entry"] for p in focus["payments"] if p["invoice_entry"]))
     if len(invoice_entries) > 1:
         request = invoice_entries[-1]  # the re-posted / re-keyed invoice entry
@@ -378,7 +434,7 @@ def _lead(clusters: list[dict], typical: float, people: PeopleGraph, spread: dic
         PATTERN, entry_ids, request_entry_id=request,
         counterparties=[counterparty_label(first["supplier_id"], first["supplier_name"])],
         candidate_person_ids=ids, proving_document_kinds=PROVING,
-        strength=strength(EXTREMITY[kinds[0]], total, typical, count),
+        strength=strength(max(EXTREMITY[k] for k in kinds), total, typical, count),
         innocent_checks=INNOCENT, summary=summary, tags=[f"rekey: {k}" for k in kinds],
     )
 
@@ -396,11 +452,30 @@ def find(db, people: PeopleGraph) -> list[Lead]:
     groups: dict[tuple[str, float], list[dict]] = {}
     rows = query_rows(db, _sql(db, roles, cash))
     numbers = _invoice_numbers(db, roles, {r["supplier_id"] for r in rows if not r["ref"]})
-    close = close_days(db, roles, {r["supplier_id"] for r in rows})
+    close, on_fallback, fallback_days = close_days(db, roles, {r["supplier_id"] for r in rows})
+    sequential, seq_why = sequential_suppliers(db, roles)
     for row in rows:
         row["ref"] = _resolve_ref(row, numbers.get(row["supplier_id"], []))
         row["close_days"] = close.get(row["supplier_id"], 0.0)
+        row["sequential"] = row["supplier_id"] in sequential
         groups.setdefault((row["supplier_id"], row["amount"]), []).append(row)
+    suppressed: dict[str, int] = {}
+    for (supplier_id, _), group in groups.items():
+        pays = [r for r in group if r["is_payment"] and r["ref"]]
+        if supplier_id in sequential:
+            n = sum(1 for i, p in enumerate(pays) for q in pays[i + 1:]
+                    if _near_and_close(p, q) and not same_invoice(p["ref"], q["ref"]))
+            if n:
+                suppressed[supplier_id] = suppressed.get(supplier_id, 0) + n
+    notes = []
+    if suppressed:
+        notes.append(f"{PATTERN}: note — {sum(suppressed.values())} transposed or one-digit near-variant pair(s) "
+                     f"at {len(suppressed)} supplier(s) not flagged because those suppliers number invoices "
+                     f"sequentially ({seq_why})")
+    if on_fallback and fallback_days <= MIN_FALLBACK_DAYS and _company_gap_below_floor(db, roles):
+        notes.append(f"{PATTERN}: note — {len(on_fallback)} supplier(s) have no recurring amount, so near-variant "
+                     f"numbers count as one invoice only within {fallback_days:.0f} days (the larger of the "
+                     f"company's median invoice-to-payment gap and {MIN_FALLBACK_DAYS} days)")
     by_supplier: dict[str, list[dict]] = {}
     typical = 0.0
     for (supplier_id, _), rows in groups.items():
@@ -411,4 +486,5 @@ def find(db, people: PeopleGraph) -> list[Lead]:
     total = sum(pairs.values())
     spread = {"pairs": pairs, "total": total, "suppliers": len(pairs),
               "top3": sum(sorted(pairs.values(), reverse=True)[:3]) / total if total else 0.0}
-    return [_lead(clusters, typical, people, spread) for clusters in by_supplier.values()]
+    spread["suppressed"] = suppressed
+    return [_lead(clusters, typical, people, spread) for clusters in by_supplier.values()], notes

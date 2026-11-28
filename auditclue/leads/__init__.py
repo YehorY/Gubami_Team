@@ -166,6 +166,7 @@ def prepared(db: chs.Session):
         _RUN = None
         _drop(db, created)
         created = []
+    _prepare_employees(db, created)
     try:
         yield error
     finally:
@@ -206,6 +207,23 @@ def _prepare(db: chs.Session, created: list[str]) -> None:
     else:
         run.pop("sides")
     run["links_roles"] = (tuple(roles.invoice_sources), tuple(roles.payment_sources))
+
+
+def _prepare_employees(db: chs.Session, created: list[str]) -> None:
+    """Employee-matched entries as a run temporary table; on failure the finders recompute them."""
+    global _RUN
+    from auditclue.leads.employees import EMPLOYEE_REQUIRES, prepare_employee_table
+    if missing_requirements(EMPLOYEE_REQUIRES, table_columns(db)):
+        return
+    name = f"ac_emp_{uuid.uuid4().hex[:8]}"
+    try:
+        prepare_employee_table(db, name)
+    except Exception:
+        return
+    created.append(name)
+    if _RUN is None:
+        _RUN = {"db": db}
+    _RUN["emp"] = name
 
 
 def _cached(db: chs.Session, key: str):
