@@ -1,6 +1,7 @@
 """Load a dataset's ledger and records CSVs into its persistent chDB database."""
 
 import csv
+import json
 import re
 import zipfile
 from pathlib import Path
@@ -9,28 +10,28 @@ from chdb import session as chs
 
 from auditclue.config import case_dir
 
-PREAMBLE_SCAN_LINES = 12
-
-# Ledger header -> (column name, ClickHouse type, expression over the raw String column).
+# Ledger header -> (column name, ClickHouse type, expression over the raw String column,
+# regex a non-blank raw value must match, or None).
+AMOUNT = r"^-?[0-9]{1,16}(\.[0-9]{1,2})?$"
 LEDGER_COLUMNS = [
-    ("Entry number", "entry_number", "String", "{c}"),
-    ("Line", "line", "UInt32", "toUInt32OrZero({c})"),
-    ("Line ID", "line_id", "String", "{c}"),
-    ("Parent line ID", "parent_line_id", "String", "{c}"),
-    ("Posting date", "posting_date", "Date", "toDate(parseDateTimeBestEffortUS({c}))"),
-    ("Source", "source", "LowCardinality(String)", "{c}"),
-    ("Document number", "document_number", "String", "{c}"),
-    ("Memo", "memo", "String", "{c}"),
-    ("Account", "account", "LowCardinality(String)", "{c}"),
-    ("Debit", "debit", "Decimal(18, 2)", "toDecimal64OrZero({c}, 2)"),
-    ("Credit", "credit", "Decimal(18, 2)", "toDecimal64OrZero({c}, 2)"),
-    ("Preparer", "preparer", "String", "{c}"),
-    ("Approver", "approver", "String", "{c}"),
-    ("Status", "status", "LowCardinality(String)", "{c}"),
-    ("Company", "company", "LowCardinality(String)", "{c}"),
-    ("Company code", "company_code", "LowCardinality(String)", "{c}"),
-    ("Preparer ID", "preparer_id", "String", "{c}"),
-    ("Approver ID", "approver_id", "String", "{c}"),
+    ("Entry number", "entry_number", "String", "{c}", None),
+    ("Line", "line", "UInt32", "toUInt32OrZero({c})", r"^[0-9]{1,9}$"),
+    ("Line ID", "line_id", "String", "{c}", None),
+    ("Parent line ID", "parent_line_id", "String", "{c}", None),
+    ("Posting date", "posting_date", "Date", "toDate(parseDateTimeBestEffortUS({c}))", None),
+    ("Source", "source", "LowCardinality(String)", "{c}", None),
+    ("Document number", "document_number", "String", "{c}", None),
+    ("Memo", "memo", "String", "{c}", None),
+    ("Account", "account", "LowCardinality(String)", "{c}", None),
+    ("Debit", "debit", "Decimal(18, 2)", "toDecimal64OrZero({c}, 2)", AMOUNT),
+    ("Credit", "credit", "Decimal(18, 2)", "toDecimal64OrZero({c}, 2)", AMOUNT),
+    ("Preparer", "preparer", "String", "{c}", None),
+    ("Approver", "approver", "String", "{c}", None),
+    ("Status", "status", "LowCardinality(String)", "{c}", None),
+    ("Company", "company", "LowCardinality(String)", "{c}", None),
+    ("Company code", "company_code", "LowCardinality(String)", "{c}", None),
+    ("Preparer ID", "preparer_id", "String", "{c}", None),
+    ("Approver ID", "approver_id", "String", "{c}", None),
 ]
 
 # Tables whose source file is not a folder-level all.csv/list.csv.
@@ -56,29 +57,49 @@ def _ident(name: str) -> str:
     return "`" + name.replace("`", "``") + "`"
 
 
-def _locate_header(path: Path) -> tuple[dict[str, str], int]:
-    """Return the preamble key/values and the 0-based line number of the header row.
+def _split_header(rows: list[list[str]], path: Path) -> tuple[dict[str, str], int]:
+    """Return the preamble key/values and the index of the header row in rows.
 
-    The header is the first line after a blank line, or line 1 if there is no blank
-    line among the first PREAMBLE_SCAN_LINES lines.
+    A blank row ends a preamble only if every row before it is a key,value pair
+    (at most two fields) and a header follows it; otherwise row 0 is the header.
     """
-    with open(path, newline="", encoding="utf-8-sig") as f:
-        head = [line for _, line in zip(range(PREAMBLE_SCAN_LINES), f)]
-    blank = next((i for i, line in enumerate(head) if not line.strip()), None)
-    if blank is None:
+    blank = next((i for i, row in enumerate(rows) if not row), None)
+    if blank is None or any(len(row) > 2 for row in rows[:blank]):
         return {}, 0
-    preamble = {row[0]: row[1] if len(row) > 1 else "" for row in csv.reader(head[:blank]) if row}
-    return preamble, blank + 1
+    header = next((i for i in range(blank + 1, len(rows)) if rows[i]), None)
+    if header is None:
+        return {}, 0
+    has_data = any(rows[header + 1 :])
+    if not has_data and all(len(row) == len(rows[header]) for row in rows[:blank]):
+        raise ValueError(f"{path}: ambiguous header: rows before the blank line may be a preamble or data")
+    preamble = {row[0]: row[1] if len(row) > 1 else "" for row in rows[:blank]}
+    return preamble, header
+
+
+def _parse_record_csv(path: Path) -> tuple[dict[str, str], list[str], list[list[str]]]:
+    """Parse a records CSV into (preamble, header, data rows padded to the header width)."""
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        rows = list(csv.reader(f))
+    if not any(rows):
+        raise ValueError(f"{path}: records file is empty")
+    preamble, header_index = _split_header(rows, path)
+    header = rows[header_index]
+    if len(set(header)) != len(header):
+        raise ValueError(f"{path}: duplicate column names in header {header}")
+    data = []
+    for line_no, row in enumerate(rows[header_index + 1 :], start=header_index + 2):
+        if not any(row):
+            continue
+        if len(row) > len(header):
+            raise ValueError(f"{path}: line {line_no} has {len(row)} fields, header has {len(header)}")
+        data.append(row + [""] * (len(header) - len(row)))
+    return preamble, header, data
 
 
 def read_record_csv(path: Path) -> tuple[dict[str, str], list[dict[str, str]]]:
     """Read a records CSV: (preamble key/values, data rows keyed by header)."""
-    preamble, header_line = _locate_header(path)
-    with open(path, newline="", encoding="utf-8-sig") as f:
-        for _ in range(header_line):
-            next(f)
-        rows = [row for row in csv.DictReader(f) if any(row.values())]
-    return preamble, rows
+    preamble, header, data = _parse_record_csv(path)
+    return preamble, [dict(zip(header, row)) for row in data]
 
 
 def open_db(dataset: str) -> chs.Session:
@@ -96,15 +117,39 @@ def _record_files(records: Path) -> dict[str, Path]:
     return {table: path for table, path in found.items() if path.is_file()}
 
 
-def _load_ledger(db: chs.Session, ledger: Path) -> None:
+def _ledger_source(ledger: Path) -> str:
     raw_structure = ", ".join(f"{_ident(header)} String" for header, *_ in LEDGER_COLUMNS)
-    columns = ", ".join(f"{name} {ch_type}" for _, name, ch_type, _ in LEDGER_COLUMNS)
-    selects = ", ".join(expr.format(c=_ident(header)) for header, _, _, expr in LEDGER_COLUMNS)
+    return f"file({_quote(str(ledger))}, 'CSVWithNames', {_quote(raw_structure)})"
+
+
+def _check_ledger(db: chs.Session, ledger: Path) -> None:
+    """Raise ValueError if a non-blank numeric ledger value would not parse exactly."""
+    if not ledger.is_file():
+        raise FileNotFoundError(f"ledger file not found: {ledger}")
+    checked = [(header, pattern) for header, *_, pattern in LEDGER_COLUMNS if pattern]
+    selects = []
+    for i, (header, pattern) in enumerate(checked):
+        bad = f"({_ident(header)} != '' AND NOT match({_ident(header)}, {_quote(pattern)}))"
+        selects += [
+            f"countIf({bad}) AS bad_{i}",
+            f"groupUniqArrayIf(5)({_ident(header)}, {bad}) AS sample_{i}",
+        ]
+    query = f"SELECT {', '.join(selects)} FROM {_ledger_source(ledger)}"
+    result = json.loads(db.query(query, "JSONEachRow").data())
+    errors = [
+        f"column {header!r}: {result[f'bad_{i}']} malformed values, e.g. {sorted(result[f'sample_{i}'])}"
+        for i, (header, _) in enumerate(checked)
+        if int(result[f"bad_{i}"])
+    ]
+    if errors:
+        raise ValueError(f"{ledger}: " + "; ".join(errors))
+
+
+def _load_ledger(db: chs.Session, ledger: Path) -> None:
+    columns = ", ".join(f"{name} {ch_type}" for _, name, ch_type, _, _ in LEDGER_COLUMNS)
+    selects = ", ".join(expr.format(c=_ident(header)) for header, _, _, expr, _ in LEDGER_COLUMNS)
     db.query(f"CREATE TABLE ledger_lines ({columns}) ENGINE = MergeTree ORDER BY (entry_number, line)")
-    db.query(
-        f"INSERT INTO ledger_lines SELECT {selects} "
-        f"FROM file({_quote(str(ledger))}, 'CSVWithNames', {_quote(raw_structure)})"
-    )
+    db.query(f"INSERT INTO ledger_lines SELECT {selects} FROM {_ledger_source(ledger)}")
 
 
 def _build_entries(db: chs.Session) -> None:
@@ -122,12 +167,7 @@ def _build_entries(db: chs.Session) -> None:
     )
 
 
-def _load_record_table(db: chs.Session, table: str, path: Path) -> None:
-    _, header_line = _locate_header(path)
-    with open(path, newline="", encoding="utf-8-sig") as f:
-        for _ in range(header_line):
-            next(f)
-        headers = next(csv.reader(f), [])
+def _column_names(headers: list[str]) -> list[str]:
     names: list[str] = []
     for header in headers:
         base = name = snake_case(header)
@@ -135,17 +175,15 @@ def _load_record_table(db: chs.Session, table: str, path: Path) -> None:
         while name in names:
             name, suffix = f"{base}_{suffix}", suffix + 1
         names.append(name)
-    if not names:
-        return
-    structure = ", ".join(f"{_ident(name)} String" for name in names)
-    all_blank = " AND ".join(f"{_ident(name)} = ''" for name in names)
+    return names
+
+
+def _load_record_table(db: chs.Session, table: str, header: list[str], data: list[list[str]]) -> None:
+    structure = ", ".join(f"{_ident(name)} String" for name in _column_names(header))
     db.query(f"CREATE TABLE {_ident(table)} ({structure}) ENGINE = MergeTree ORDER BY tuple()")
-    db.query(
-        f"INSERT INTO {_ident(table)} SELECT * FROM file({_quote(str(path))}, 'CSV', {_quote(structure)}) "
-        f"WHERE NOT ({all_blank}) "
-        f"SETTINGS input_format_csv_skip_first_lines = {header_line + 1}, "
-        "input_format_csv_allow_variable_number_of_columns = 1"
-    )
+    if data:
+        values = ", ".join("(" + ", ".join(_quote(value) for value in row) + ")" for row in data)
+        db.query(f"INSERT INTO {_ident(table)} VALUES {values}")
 
 
 def _unzip_records_if_missing(case: Path) -> None:
@@ -155,24 +193,32 @@ def _unzip_records_if_missing(case: Path) -> None:
             zf.extractall(records)
 
 
+def _drop_all_tables(db: chs.Session) -> None:
+    tables = db.query("SELECT name FROM system.tables WHERE database = currentDatabase()", "CSV")
+    for name in csv.reader(tables.data().splitlines()):
+        db.query(f"DROP TABLE IF EXISTS {_ident(name[0])}")
+
+
 def ingest(dataset: str) -> dict[str, int]:
-    """Rebuild the dataset's tables from raw/ledger.csv.gz and records/; return row counts."""
+    """Rebuild the dataset's database from raw/ledger.csv.gz and records/; return row counts.
+
+    Inputs are validated before anything is dropped, so a bad input leaves the old tables intact.
+    """
     case = case_dir(dataset)
+    ledger = case / "raw" / "ledger.csv.gz"
     _unzip_records_if_missing(case)
-    record_files = _record_files(case / "records")
+    records = {table: _parse_record_csv(path) for table, path in _record_files(case / "records").items()}
     db = open_db(dataset)
     try:
-        for table in ["ledger_lines", "entries", *NAMED_RECORD_FILES, *record_files]:
-            db.query(f"DROP TABLE IF EXISTS {_ident(table)}")
-        _load_ledger(db, case / "raw" / "ledger.csv.gz")
+        _check_ledger(db, ledger)
+        _drop_all_tables(db)
+        _load_ledger(db, ledger)
         _build_entries(db)
-        for table, path in record_files.items():
-            _load_record_table(db, table, path)
-        tables = ["ledger_lines", "entries", *record_files]
+        for table, (_, header, data) in records.items():
+            _load_record_table(db, table, header, data)
         return {
             table: int(db.query(f"SELECT count() FROM {_ident(table)}", "CSV").data().strip())
-            for table in tables
-            if db.query(f"EXISTS TABLE {_ident(table)}", "CSV").data().strip() == "1"
+            for table in ["ledger_lines", "entries", *records]
         }
     finally:
         db.close()

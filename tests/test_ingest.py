@@ -1,4 +1,5 @@
 import gzip
+import re
 import shutil
 from pathlib import Path
 
@@ -91,3 +92,89 @@ def test_ingest_unzips_records_when_missing(practice_case):
 
     assert counts["disclosures"] == 1
     assert (practice_case / "records" / "index.csv").is_file()
+
+
+def write_ledger(case, text):
+    with gzip.open(case / "raw" / "ledger.csv.gz", "wt") as f:
+        f.write(text)
+
+
+MINI_LEDGER = (FIXTURES / "mini_ledger.csv").read_text()
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "column", "sample"),
+    [
+        ("EXP 001 Expenses,100.50,", 'EXP 001 Expenses,"1,234.56",', "Debit", "1,234.56"),
+        ("EXP 001 Expenses,100.50,", "EXP 001 Expenses,100.505,", "Debit", "100.505"),
+        ("Cash,,5.25,", "Cash,,(5.25),", "Credit", "(5.25)"),
+        ("JE-0002,2,L-005", "JE-0002,x,L-005", "Line", "x"),
+    ],
+)
+def test_ingest_rejects_malformed_ledger_values(practice_case, old, new, column, sample):
+    write_ledger(practice_case, MINI_LEDGER.replace(old, new))
+
+    with pytest.raises(ValueError, match=rf"'{column}'.*{re.escape(sample)}"):
+        ingest("practice")
+
+
+def test_ingest_requires_ledger_and_keeps_existing_tables(practice_case):
+    ingest("practice")
+    (practice_case / "raw" / "ledger.csv.gz").unlink()
+
+    with pytest.raises(FileNotFoundError, match="ledger.csv.gz"):
+        ingest("practice")
+    assert query_rows("SELECT count() FROM entries") == [["2"]]
+
+
+def test_ingest_drops_stale_tables(practice_case):
+    db = open_db("practice")
+    try:
+        db.query("CREATE TABLE stale (x String) ENGINE = MergeTree ORDER BY tuple()")
+    finally:
+        db.close()
+
+    ingest("practice")
+
+    assert query_rows("EXISTS TABLE stale") == [["0"]]
+
+
+def write_csv(tmp_path, text):
+    path = tmp_path / "records.csv"
+    path.write_text(text)
+    return path
+
+
+def test_read_record_csv_trailing_blank_line_is_not_a_preamble(tmp_path):
+    assert read_record_csv(write_csv(tmp_path, "a,b\n1,2\n\n")) == ({}, [{"a": "1", "b": "2"}])
+
+
+def test_read_record_csv_blank_line_in_wide_data_keeps_all_rows(tmp_path):
+    _, rows = read_record_csv(write_csv(tmp_path, "a,b,c\n1,2,3\n\n4,5,6\n"))
+
+    assert rows == [{"a": "1", "b": "2", "c": "3"}, {"a": "4", "b": "5", "c": "6"}]
+
+
+def test_read_record_csv_rejects_ambiguous_blank_line(tmp_path):
+    with pytest.raises(ValueError, match="ambiguous"):
+        read_record_csv(write_csv(tmp_path, "a,b\n1,2\n3,4\n\n5,6\n"))
+
+
+def test_read_record_csv_allows_long_preamble(tmp_path):
+    preamble = "".join(f"Key {i},Value {i}\n" for i in range(14))
+    got_preamble, rows = read_record_csv(write_csv(tmp_path, preamble + "\nx,y,z\n1,2,3\n"))
+
+    assert len(got_preamble) == 14
+    assert rows == [{"x": "1", "y": "2", "z": "3"}]
+
+
+def test_read_record_csv_rejects_row_wider_than_header(tmp_path):
+    with pytest.raises(ValueError, match="line 3"):
+        read_record_csv(write_csv(tmp_path, "a,b\n1,2\n3,4,5\n"))
+
+
+def test_ingest_rejects_empty_records_file(practice_case):
+    (practice_case / "records" / "disclosures" / "all.csv").write_text("")
+
+    with pytest.raises(ValueError, match="all.csv"):
+        ingest("practice")
