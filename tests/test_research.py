@@ -115,47 +115,136 @@ def no_merges(parts) -> DedupPlan:
 
 # --- query safety -------------------------------------------------------------------------------
 
+PLACES_TERMS = CaseTerms(persons=["Talia R. Brookfane"], companies=["Quillmont Gaskets LLC", "Vorlund Fabrication, Inc."],
+                         places=["Pellwick Bay", "Tarnham", "Spares depot", "Launch-site integration bay"],
+                         employee_numbers=["739124"])
+
+# The 55 generic descriptions of the round-1 reviewer (fp.py): all must pass.
+GENERIC_DESCRIPTIONS = """expense claim line higher than its receipt
+supplier bank details changed to an account held by an employee's household member
+ghost employee paid above grade
+grace period on a loan
+bill and hold sale at year end
+will call pickup
+rose gold
+mark-up
+may be reversed in January
+two ghost employee records paid into a former employee's own account
+supplier invoice copies re-numbered and paid to a changed bank account
+allowances paid just under an approval threshold
+clerk overrides the duplicate invoice check
+self-approval under a delegation of authority
+requester also accepted the goods and onboarded the supplier
+severance payment sent to a bank account held by a different employee
+wire payment amount on the instruction differs from the bank statement and the ledger
+same receipt claimed twice by one employee
+unit prices drifting up for one supplier approved by the same manager
+year-end sales credited in the first week of January
+stock write-off approved without a count sheet
+scrapped equipment with no disposal paperwork
+repairs and maintenance booked to a fixed asset project account
+customer receipts funded by a company payment to a third party a few days earlier
+manual journal entry posted by the finance director on the last day of the period
+payroll payee with no manager and no timesheet
+overtime hours on payslip exceed the timesheet
+pay rate changed by a payroll clerk without a personnel file note
+bonus paid above the plan statement to a sales rep
+credit note issued against a paid invoice with no return
+receipt posted to a different customer than the payer on the bank statement
+supplier registered at a residential address shared with an employee
+supplier owner has the same surname as the purchasing manager
+purchase orders split just below the approval limit in the same week
+invoice paid within one day of receipt with no goods receipt
+duplicate payment refunded by the supplier into a private account
+reserve released in the fourth quarter to meet the earnings target
+petty cash top-ups in round amounts with no vouchers
+mileage claim for a trip on a public holiday
+hotel bill claimed in full although the receipt shows a shared room
+dispatch record address matches an employee home address
+freight charges billed twice on one delivery note
+bank account change requested by e-mail the day before a large payment
+dormant supplier reactivated and paid in the same week
+intercompany loan to an entity owned by a director's spouse
+the frank explanation is a keying error or a legitimate rush order
+penny rounding differences on foreign currency invoices
+dean of faculty style sign-off: one person signs as preparer and approver
+mark down of slow-moving stock before a sale to a related buyer
+price list changed by the buyer after the bill was received
+early payment discount not taken although paid early
+payment run on a Sunday by a user with admin rights
+vendor master record created and deleted within a day
+cash advance never cleared against expense claims
+sales commission paid on orders later cancelled""".splitlines()
+
 
 @pytest.mark.parametrize("query", [
-    # names, in any spelling (Important 1)
-    "Talia Brookfane severance",
-    "Brookfane severance to other account",
-    "Brookfane, Talia",
-    "Talia R Brookfane",
-    "Talia  R.  Brookfane",
-    "severance for Talia paid elsewhere",
-    "BROOKFANE expense claims",
-    "Quillmont Gaskets paid fast",
-    "Quillmont invoices",
-    "Quillmont-Gaskets-LLC",
-    "quillmont gaskets llc",
-    # IDs, exact and variants (Important 3)
-    "payment approved by p-04242",
-    "p 04242", "p_04242", "p–04242", "_p-04242",
-    "supplier-09216", "supplier 09216", "supplier09216",
-    "customer-007641", "customer 007641",
-    "wire to ACCT-987654321012", "ACCT987654321012", "acct 987654321012",
-    "account 987654321012",
-    "entry GJ-2025-0000874 reversed", "GJ 2025 00123", "gj_2025_00123",
-    "document doc-1a2b3c4d5e6f", "doc 1a2b3c4d5e6f",
-    "employee 739124 claims", "employee 739 124", "739-124",
+    # names, in any spelling
+    "Talia Brookfane severance", "Brookfane severance to other account", "Brookfane, Talia", "Talia R Brookfane",
+    "Talia  R.  Brookfane", "severance for Talia paid elsewhere", "BROOKFANE expense claims",
+    "Quillmont Gaskets paid fast", "Quillmont invoices", "Quillmont-Gaskets-LLC", "quillmont gaskets llc",
+    # fused, plural, split, dotted names (round 2, Minor)
+    "TaliaBrookfane", "Brookfanes", "Brookfane's severance", "Brook-fane severance", "Brook fane severance",
+    "B.r.o.o.k.f.a.n.e", "Brookfane.Talia", "talia_brookfane", "Quillmont's", "QUILLMONT", "Quill mont invoices",
+    # non-ASCII look-alikes and invisible characters
+    "Вrookfane severance", "Brookfаne severance", "Ｂｒｏｏｋｆａｎｅ",
+    "Brook​fane", "Brook­fane", "Bröökfâne severance",
+    # the audited company, cities and sites (round 2, Important 3)
+    "Vorlund Fabrication invoices", "Vorlund", "supplier in Tarnham paid fast", "Pellwick Bay supplier",
+    "supplier in Pellwick paid fast", "severance at the spares depot", "Launch-site integration bay engineer severance",
+    # IDs, every spelling (rounds 1 and 2)
+    "payment approved by p-04242", "p 04242", "p_04242", "p–04242", "_p-04242", "p  04242", "p - 04242",
+    "p.04242", "p/04242", "p#04242", "p:04242", "tier p-1 supplier", "Z1mgate",
+    "supplier-09216", "supplier 09216", "supplier09216", "supplier #09216", "supplier no. 09216",
+    "supplier id 09216", "supplier/09216", "suppliers 09216", "customer-007641", "customer number 007641",
+    "wire to ACCT-987654321012", "ACCT987654321012", "acct 987654321012", "account 987654321012",
+    "8722.2347.0767", "8722,2347,0767", "account 8722 2347 0767",
+    "entry GJ-2025-0000874 reversed", "GJ 2025 00123", "gj_2025_00123", "GJ/2025/00123", "GJ.2025.00123",
+    "PO#39355", "INV-5", "document doc-1a2b3c4d5e6f", "doc 1a2b3c4d5e6f", "doc:1a2b3c4d5e6f",
+    "doc-abcdefabcdef", "0e40ab12cd34ef567890",
+    # bare entry and document numbers of 4 or more digits
+    "invoice 41762", "entry 39355", "voucher 41762", "registry 71407773", "87222347",
+    "payments in 202504", "payment of 100000", "amount 123456.78", "1,000 claims",
+    # employee numbers, alone or next to other numbers (round 2, Important 1)
+    "employee 739124 claims", "employee 739 124", "739-124", "739124 3 claims", "employee 739124 12 claims",
+    "claims 3 739124", "739124-01", "739.124", "739,124", "739/124", "0739124",
+    "７３９１２４", "#739124", "739124th", "73 91 24",
 ])
 def test_check_query_rejects_case_names_and_ids(query):
     with pytest.raises(UnsafeQuery):
-        check_query(query, TERMS)
+        check_query(query, PLACES_TERMS)
 
 
-@pytest.mark.parametrize("query", [
+@pytest.mark.parametrize("query", GENERIC_DESCRIPTIONS + [
     "severance paid to an account held by another employee",
-    "payments in 202504",
-    "payment of 100000",
-    "amount 123456.78",
-    "tier p-1 supplier",
     "gaskets paid fast",  # a generic word from a company name is not identifying
     "invoices from a supplier paid within days",
+    "3 claims in one week", "30-day terms", "claims just below a 500 threshold", "prices 12% above list",
+    "12.5% discount", "4th quarter revenue", "1st payment run", "year-end 2025 sales reversed in 2026",
+    "a supplier in a bay area", "fabrication costs capitalised",
 ])
 def test_check_query_accepts_generic_description(query):
-    check_query(query, TERMS)
+    check_query(query, PLACES_TERMS)
+
+
+def test_catalog_queries_pass_the_structure_rule():
+    for query in research.CATALOG_QUERIES:
+        check_query(query, PLACES_TERMS)
+
+
+def test_fused_match_does_not_run_from_inside_one_word_into_the_next():
+    terms = CaseTerms(persons=["Talia R. Brookfane"], companies=["Lorpoint Gaskets LLC"])
+    check_query("no till or point-of-sale data", terms)  # "til|l or point" is an accident, not a name
+    for query in ("Lorpoint", "Lor point invoices", "XLorpoint", "Lorpoints"):
+        with pytest.raises(UnsafeQuery):
+            check_query(query, terms)
+
+
+def test_name_with_apostrophe_or_initial_prefix_matches_fused():
+    terms = CaseTerms(persons=["Mira O'Dwyer-Kast"], companies=["Quillmont Gaskets LLC"])
+    for query in ("ODwyer severance", "Odwyer payments", "O'Dwyer", "Dwyer", "Kast"):
+        with pytest.raises(UnsafeQuery):
+            check_query(query, terms)
+    check_query("a few odd payments", terms)
 
 
 def test_unsafe_message_does_not_echo_the_query():
@@ -171,29 +260,66 @@ def test_case_terms_from_names_splits_people_and_companies():
         check_query("Quillmont paid", terms)
 
 
+def write_records(root, *, staff=None, suppliers=None, customers=None):
+    company = root / "final" / "records" / "company"
+    company.mkdir(parents=True)
+    staff = staff if staff is not None else (
+        'Record,Staff directory\nSource,"Vorlund Fabrication, Inc."\n\nPerson ID,Employee no,Name,Title,Site\n'
+        "p-04242,739124,Talia R. Brookfane,Clerk,Spares depot\n")
+    suppliers = suppliers if suppliers is not None else (
+        'Record,Supplier list\nSource,"Vorlund Fabrication, Inc."\n\nSupplier ID,Name,City\n'
+        "supplier-09216,Quillmont Gaskets LLC,Tarnham\n")
+    customers = customers if customers is not None else (
+        "Record,Customer list\n\nCustomer ID,Name,City\ncustomer-007641,Varnhollow Ores Inc,Pellwick Bay\n")
+    for name, text in (("staff-directory.csv", staff), ("supplier-list.csv", suppliers),
+                       ("customer-list.csv", customers)):
+        (company / name).write_text(text)
+
+
 def test_load_case_terms_reads_dataset_records(tmp_path, monkeypatch):
     monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
-    company = tmp_path / "final" / "records" / "company"
-    company.mkdir(parents=True)
-    (company / "staff-directory.csv").write_text(
-        "Record,Staff directory\nNumber,Staff directory\n\nPerson ID,Employee no,Name,Title\n"
-        "p-04242,739124,Talia R. Brookfane,Clerk\n")
-    (company / "supplier-list.csv").write_text("Record,Supplier list\n\nSupplier ID,Name,City\n"
-                                               "supplier-09216,Quillmont Gaskets LLC,Nowhere\n")
-    (company / "customer-list.csv").write_text("Record,Customer list\n\nCustomer ID,Name,City\n"
-                                               "customer-007641,Varnhollow Ores Inc,Nowhere\n")
+    write_records(tmp_path)
 
     terms = load_case_terms("final")
 
     assert terms.persons == ["Talia R. Brookfane"]
-    assert terms.companies == ["Quillmont Gaskets LLC", "Varnhollow Ores Inc"]
+    assert terms.companies == ["Vorlund Fabrication, Inc.", "Quillmont Gaskets LLC", "Varnhollow Ores Inc"]
+    assert sorted(terms.places) == ["Pellwick Bay", "Spares depot", "Tarnham"]
     assert terms.employee_numbers == ["739124"]
+    with pytest.raises(UnsafeQuery):
+        check_query("Vorlund invoices paid in Tarnham", terms)
 
 
 def test_load_case_terms_refuses_without_records(tmp_path, monkeypatch):
     monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
     with pytest.raises(RuntimeError):
         load_case_terms("final")
+
+
+@pytest.mark.parametrize("broken", [
+    {"staff": ""},
+    {"staff": "Record,Staff directory\n\nPerson ID,Employee no,Name\n"},  # header only
+    {"staff": "Person ID,Name\np-04242,Talia R. Brookfane\n"},  # no employee numbers
+    {"staff": "id,full_name\n1,Talia R. Brookfane\n"},  # no Name column
+    {"suppliers": "Supplier ID,Name\n"},
+    {"customers": "Customer ID,Name\n"},
+    {"customers": "id,nm\n1,Varnhollow Ores Inc\n"},
+])
+def test_load_case_terms_refuses_incomplete_lists(tmp_path, monkeypatch, broken):
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    write_records(tmp_path, **broken)
+    with pytest.raises(RuntimeError):
+        load_case_terms("final")
+
+
+@pytest.mark.parametrize("terms", [None, "", "Brookfane", [""], ["   "], ["Talia R. Brookfane", " "], [], (),
+                                   CaseTerms(), CaseTerms(employee_numbers=["739124"]), CaseTerms(persons=["R."])])
+def test_research_anomaly_rejects_unusable_terms(tmp_path, terms):
+    llm = FakeLLM()
+    with pytest.raises(ValueError):
+        research_anomaly("severance to another account", SETTINGS, llm, catalog=[], forbidden_terms=terms,
+                         root=tmp_path, transport=httpx.MockTransport(no_network))
+    assert llm.calls == []
 
 
 def test_cli_anomaly_refuses_without_case_names(tmp_path, monkeypatch):
@@ -354,6 +480,14 @@ def test_review_map_is_consistent():
                 (cluster_id, need)
 
 
+def test_every_detectable_cluster_has_a_plain_summary():
+    for cluster_id, cluster in CLUSTERS.items():
+        if cluster.needs and UNDETECTABLE not in cluster.needs:
+            summary = research.CLUSTER_SUMMARY[cluster_id]
+            check_query(summary, PLACES_TERMS)
+            assert len(summary.split()) <= 25, cluster_id
+
+
 def test_review_map_covers_the_committed_catalog_exactly():
     catalog = load_catalog()
     assert {s.scheme_id for s in catalog} == set(REVIEW)
@@ -500,11 +634,18 @@ def test_write_scheme_gaps_is_a_clustered_build_list(tmp_path):
         return apply_review(scheme(scheme_id, signals=["same receipt claimed twice"], sources=sources), {})
 
     catalog = [
-        reviewed("duplicate-expense-reimbursements", ["https://x.example/1", "https://x.example/2"]),
         reviewed("check-tampering-and-forgery", ["https://a.example/1", "https://b.example/1", "https://c.example/1"]),
         reviewed("management-override-via-manual-journal-entries",
                  ["https://a.example/1", "https://b.example/1", "https://c.example/1", "https://d.example/1"]),
+        reviewed("duplicate-expense-reimbursements", ["https://x.example/1", "https://x.example/2"]),
+        reviewed("contract-price-inflation", ["https://p.example/1"]),
+        reviewed("undisclosed-related-party-purchases-and-inflated-vendor-paym", ["https://q.example/1"]),
+        # a fully covered member's sources do not count for its cluster
+        reviewed("vendor-phishing-scheme", ["https://m1.example/1", "https://m2.example/1", "https://m3.example/1"]),
+        reviewed("fraudulent-vendor-onboarding", ["https://n.example/1"]),
         reviewed("duplicate-invoice-scheme", ["https://a.example/1"]),
+        reviewed("overstated-expenses", ["https://e.example/1"]),
+        reviewed("receipt-alteration-and-manipulation", ["https://e.example/2"]),
         reviewed("bid-rigging", ["https://a.example/1"]),
         reviewed("lien-and-fake-lien-claims", ["https://a.example/1"]),
     ]
@@ -515,13 +656,88 @@ def test_write_scheme_gaps_is_a_clustered_build_list(tmp_path):
     text = out.read_text()
     top, rest = text.split("## Build list", 1)
     assert "Reviewed priority list" in top and "duplicate expense reimbursements" in top.lower()
-    build, tail = rest.split("## Fully covered", 1)
-    # organiser-listed first, then partial coverage, then source domains
-    order = [build.index(CLUSTERS[c].title) for c in ("duplicate_expense", "check_tampering", "management_override")]
-    assert order == sorted(order)
-    assert "1 domain" in build  # two URLs on one domain count once
-    assert CLUSTERS["duplicate_or_overpayment"].title not in build
-    assert CLUSTERS["duplicate_or_overpayment"].title in tail
-    assert CLUSTERS["bid_rigging"].title in tail.split("## Not detectable", 1)[1]
-    assert "lien" in tail.split("## Out of scope", 1)[1].lower()
+    assert "What practice has confirmed" in top and "decoy" in top.lower()
     assert "suggested by the model" in top
+    build, tail = rest.split("## Fully covered", 1)
+    table = build.split("### Details", 1)[0]
+    # the table follows the reviewed priority list first (priority 1 first), then the rest
+    order = [table.index(CLUSTERS[c].title) for c in
+             ("duplicate_expense", "price_drift", "management_override", "check_tampering")]
+    assert order == sorted(order)
+    assert "1 domain" in table  # two URLs on one domain count once
+    price_row = next(line for line in table.splitlines() if CLUSTERS["price_drift"].title in line)
+    assert "2 domains" in price_row  # the related-party remainder is folded into price drift
+    assert CLUSTERS["conflict_of_interest"].title not in table
+    redirect_row = next(line for line in table.splitlines() if CLUSTERS["vendor_bank_redirection"].title in line)
+    assert "| 1 domain |" in redirect_row
+    # claim above receipt has nothing left to build: fully covered, with the remaining gap noted
+    covered, rest_tail = tail.split("## Not detectable", 1)
+    assert CLUSTERS["expense_overclaim"].title in covered and "altered" in covered
+    assert CLUSTERS["expense_overclaim"].title not in table
+    assert CLUSTERS["duplicate_or_overpayment"].title in covered
+    assert CLUSTERS["bid_rigging"].title in rest_tail.split("## Out of scope", 1)[0]
+    assert "lien" in rest_tail.split("## Out of scope", 1)[1].lower()
+
+
+# --- schemes reference doc ----------------------------------------------------------------------
+
+
+def _table_rows(text: str) -> list[list[str]]:
+    table = text.split("## All schemes", 1)[1].split("\n## ", 1)[0]
+    return [[c.strip() for c in line.strip("|").split("|")] for line in table.splitlines()
+            if line.startswith("| ") and not line.startswith("| Scheme")]
+
+
+def test_write_schemes_doc_from_a_synthetic_catalog(tmp_path):
+    catalog = [apply_review(scheme(sid, signals=["Employees paid after termination date", "claims of $5,000"],
+                                   sources=[f"https://{sid}.example/1"]), {"https://x/1": ""})
+               for sid in ("ghost-employee-scheme", "contract-price-inflation", "check-tampering-and-forgery",
+                           "bid-rigging", "lien-and-fake-lien-claims")]
+    out = tmp_path / "SCHEMES.md"
+
+    research.write_schemes_doc(catalog, out)
+
+    text = out.read_text()
+    assert "What practice has confirmed" in text and "confirmed culprit" in text
+    assert "innocent look-alike" in text.lower() and "the person knew" in text.lower()
+    rows = _table_rows(text)
+    titles = [r[0] for r in rows]
+    assert titles == [CLUSTERS[c].title for c in ("price_drift", "ghost_employee", "check_tampering")]  # organiser first
+    assert rows[1][1] == research.CLUSTER_SUMMARY["ghost_employee"]
+    ghost = rows[1]
+    assert ghost[5].startswith("partial:") and "confirmed culprit" in ghost[6]
+    assert rows[0][6] == "looked for, not found" and rows[2][6] == "not looked for"
+    assert "$5,000" not in text  # a cell that the safety check would reject is not used
+    tail = text.split("## Out of scope or not detectable", 1)[1]
+    assert CLUSTERS["bid_rigging"].title in tail and "construction" in tail.lower()
+    assert "https://ghost-employee-scheme.example/1" in text.split("## Sources", 1)[1]
+
+
+def test_schemes_doc_for_the_committed_catalog_is_complete_and_safe(tmp_path):
+    catalog = load_catalog()
+    out = tmp_path / "SCHEMES.md"
+    research.write_schemes_doc(catalog, out)
+    text = out.read_text()
+
+    rows = _table_rows(text)
+    titles = [r[0] for r in rows]
+    detectable = {CLUSTERS[s.cluster_id].title for s in catalog
+                  if s.in_scope and UNDETECTABLE not in CLUSTERS[s.cluster_id].needs}
+    assert sorted(titles) == sorted(detectable)  # every in-scope detectable cluster exactly once
+    tail = text.split("## Out of scope or not detectable", 1)[1].split("\n## ", 1)[0]
+    for cluster_id in {s.cluster_id for s in catalog if s.in_scope and UNDETECTABLE in CLUSTERS[s.cluster_id].needs}:
+        assert tail.count(CLUSTERS[cluster_id].title) == 1
+    for row in rows:
+        cluster_id = next(c for c, cl in CLUSTERS.items() if cl.title == row[0])
+        assert row[1] == research.CLUSTER_SUMMARY[cluster_id]  # a plain sentence written for the cluster
+        assert len(row) == 7
+        for cell in row:
+            check_query(cell, PLACES_TERMS)  # no digit sequence or name the safety check would reject
+            assert len(cell.split()) <= 30, cell
+    assert sum("\u2026" in r[2] for r in rows) <= 3  # whole signals, rarely truncated
+    out_lines = tail.splitlines()
+    assert all(line.count("not committed through") <= 1 for line in out_lines)
+    prose = text.split("## Sources", 1)[0]
+    for line in prose.splitlines():
+        if line and not line.startswith("|"):
+            check_query(line.replace("research/cache", "the cache"), PLACES_TERMS)

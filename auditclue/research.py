@@ -19,12 +19,16 @@ unusual findings. Background for the auditor only: research never changes a case
 3. `research_anomaly`: an unusual finding that no detector explains, described generically, is matched against
    the in-scope catalog first; only if nothing matches is there one web search and a short summary with sources.
 
-Query safety: a query must already be generic. `check_query` rejects a query that contains any distinctive
-token of a staff, supplier or customer name from the case (first names and surnames; company name words that
-are not generic company or industry words), in any case, spacing or punctuation, or any case identifier in any
-spelling (p-, supplier-, customer-, ACCT-, GJ-, doc- and document numbers with any or no separator, a digit run
-of 9 or more, an employee number of the dataset even with a separator inside). It never tries to scrub a query.
-`research_anomaly` requires the case's names (`CaseTerms`); the CLI loads them from the dataset's records.
+Query safety: a query must already be generic; `check_query` never scrubs it, it raises UnsafeQuery.
+- Structure: after Unicode normalisation (NFKC, format characters such as zero-width spaces removed, accents
+  folded; any remaining non-Latin letter is rejected) digits may appear only as a standalone integer of at most
+  3 digits, a year 1900-2099, a percentage or an ordinal. Digits joined to letters, number groups joined by
+  separators, longer numbers and hex-like runs are rejected, so no ID spelling needs to be listed.
+- Names: any distinctive token of a staff, supplier or customer name, of the audited company's own name, or of a
+  city or site (sites and cities also as whole phrases), in any case, spacing or punctuation; distinctive tokens
+  of 6 or more letters also match inside fused or inflected words. Employee numbers are checked as well.
+`research_anomaly` requires the case's terms (`CaseTerms`); the CLI loads them from the dataset's records and
+refuses to run without them.
 
 Every Tavily response is cached under research/cache/<sha256 of the normalised query>.json and a cached query
 never hits the network again; uncached searches are capped per catalog run and per process for anomalies. Every
@@ -124,18 +128,19 @@ DOCUMENT_KINDS = [
 
 
 # --- query safety ---------------------------------------------------------------------------------
+#
+# Structural rule instead of a list of ID spellings: a generic description needs almost no numbers, so digits
+# are allowed only as a standalone integer of at most 3 digits, a year 1900-2099, a percentage or an ordinal.
+# Names are matched by distinctive tokens after Unicode normalisation.
 
-_SEP = r"[\s_\-‐-―−]?"  # optional space, underscore or any dash
-_START = r"(?<![a-z0-9])"
-_DOC_PREFIXES = "inv|po|payref|ec|cn|so|reg|bcr|hr|rcpt|dn|cpo|sc|br|ce"
-ID_PATTERNS = [
-    re.compile(rf"{_START}(p|supplier|customer|acct){_SEP}\d{{3,}}", re.IGNORECASE),
-    re.compile(rf"{_START}gj{_SEP}\d{{4}}{_SEP}\d+", re.IGNORECASE),
-    re.compile(rf"{_START}doc{_SEP}(?=[0-9a-f]*\d)[0-9a-f]{{6,}}", re.IGNORECASE),
-    re.compile(rf"{_START}({_DOC_PREFIXES}){_SEP}\d{{4,}}", re.IGNORECASE),
-]
-_DIGIT_RUN = re.compile(r"\d(?:[\s_\-‐-―−]?\d)*")
-MIN_ACCOUNT_DIGITS = 9
+_JOINERS = r"[\s.,/\-#:_]+"
+_NUMBER_GROUP = re.compile(rf"\d+(?:{_JOINERS}\d+)*")
+_LETTER_THEN_DIGIT = re.compile(r"[a-z][\-_#:./]?\d", re.IGNORECASE)
+_DIGIT_THEN_LETTER = re.compile(r"\d[a-z]", re.IGNORECASE)
+_ORDINAL = re.compile(r"(?<![\d.,/\-#:_])\d{1,3}(st|nd|rd|th)(?![a-z0-9])", re.IGNORECASE)
+_HEX_RUN = re.compile(r"(?<![a-z0-9])[0-9a-f]{8,}(?![a-z0-9])", re.IGNORECASE)
+MAX_PLAIN_DIGITS = 3
+SUBSTRING_MIN = 6  # distinctive tokens this long also match inside fused or inflected words
 
 LEGAL_FORMS = {
     "llc", "ltd", "limited", "inc", "incorporated", "co", "corp", "corporation", "company", "plc", "gmbh", "ag",
@@ -153,27 +158,71 @@ GENERIC_COMPANY_WORDS = LEGAL_FORMS | {
     "radiation", "resources", "rigs", "seals", "security", "services", "software", "space", "staffing", "survey",
     "systems", "test", "thermal", "tools", "vacuum", "supply", "supplies", "manufacturing", "industries",
     "solutions", "technologies", "technology", "engineering", "trading", "components", "equipment", "products",
-    "works", "logistics", "hydraulics", "gaskets", "chemicals", "electric", "industrial", "partners", "estates",
+    "works", "logistics", "hydraulics", "gaskets", "chemicals", "electric", "industrial", "estates",
     "properties", "capital", "finance", "bank", "foods", "transport", "construction", "design", "media",
+    "fabrication",
 }
+# Ordinary words in place and site names (cities and sites are matched as whole phrases; only their other words
+# are distinctive on their own).
+GENERIC_PLACE_WORDS = {
+    "bay", "cross", "falls", "heights", "port", "north", "south", "east", "west", "upper", "lower", "new", "old",
+    "saint", "st", "mount", "lake", "river", "hill", "hills", "park", "green", "city", "town", "village", "head",
+    "office", "plant", "depot", "facility", "site", "final", "assembly", "spares", "integration", "hall", "yard",
+    "store", "stores", "warehouse", "centre", "center", "main", "road", "street", "bridge", "field", "water",
+    "wood", "dale", "vale", "beach", "harbor", "harbour", "island", "point", "valley", "springs", "rock",
+    "ridge", "creek", "grove", "bay", "dock", "docks", "quay", "works", "campus", "unit",
+}
+
+
+def _normalise(query: str) -> str:
+    """NFKC, drop format characters (zero-width space, soft hyphen), fold accents; reject other scripts."""
+    text = unicodedata.normalize("NFKC", query)
+    text = "".join(ch for ch in text if unicodedata.category(ch) != "Cf")
+    text = "".join(ch for ch in unicodedata.normalize("NFKD", text) if not unicodedata.combining(ch))
+    if any(ch.isalpha() and not ch.isascii() for ch in text):
+        raise UnsafeQuery("query contains non-Latin letters; describe the finding in plain ASCII")
+    return text
 
 
 def _words(text: str) -> list[str]:
     """Case-, accent- and punctuation-insensitive words."""
-    text = unicodedata.normalize("NFKD", text)
-    text = "".join(ch for ch in text if not unicodedata.combining(ch)).casefold()
-    return re.sub(r"[^a-z0-9]+", " ", text).split()
+    text = unicodedata.normalize("NFKD", unicodedata.normalize("NFKC", text))
+    text = "".join(ch for ch in text if not unicodedata.combining(ch) and unicodedata.category(ch) != "Cf")
+    return re.sub(r"[^a-z0-9]+", " ", text.casefold()).split()
+
+
+def _digits_allowed(text: str) -> bool:
+    """Digits only as a <=3-digit integer, a year 1900-2099, a percentage or an ordinal."""
+    if _HEX_RUN.search(text):
+        return False
+    without_ordinals = _ORDINAL.sub(" ", text)
+    if _LETTER_THEN_DIGIT.search(without_ordinals) or _DIGIT_THEN_LETTER.search(without_ordinals):
+        return False
+    for match in _NUMBER_GROUP.finditer(without_ordinals):
+        groups = re.findall(r"\d+", match.group())
+        digits = "".join(groups)
+        if without_ordinals[match.end():match.end() + 1] == "%":
+            if len(groups) <= 2 and len(digits) <= 5:
+                continue
+            return False
+        if len(groups) != 1:
+            return False
+        if len(digits) <= MAX_PLAIN_DIGITS or (len(digits) == 4 and 1900 <= int(digits) <= 2099):
+            continue
+        return False
+    return True
 
 
 class CaseTerms(BaseModel):
-    """Names and numbers from the case that must never appear in a web query."""
+    """Names, places and numbers from the case that must never appear in a web query."""
 
     persons: list[str] = Field(default_factory=list)
-    companies: list[str] = Field(default_factory=list)
+    companies: list[str] = Field(default_factory=list)  # includes the audited company itself
+    places: list[str] = Field(default_factory=list)  # cities and sites
     employee_numbers: list[str] = Field(default_factory=list)
 
     def is_empty(self) -> bool:
-        return not (self.persons or self.companies or self.employee_numbers)
+        return not (self.persons or self.companies or self.places or self.employee_numbers)
 
     @classmethod
     def from_names(cls, names: Iterable[str]) -> "CaseTerms":
@@ -183,12 +232,15 @@ class CaseTerms(BaseModel):
             (companies if LEGAL_FORMS & set(_words(name)) else persons).append(name)
         return cls(persons=persons, companies=companies)
 
-    def tokens(self) -> tuple[set[str], set[str]]:
-        """(distinctive single words, multi-word phrases for names made only of generic words)."""
+    def tokens(self) -> tuple[set[str], set[str], set[str]]:
+        """(distinctive words, multi-word phrases, long distinctive words also matched as substrings)."""
         words: set[str] = set()
         phrases: set[str] = set()
         for name in self.persons:
-            words |= {w for w in _words(name) if len(w) >= 2 and not w.isdigit()}  # skip initials
+            parts = [w for w in _words(name) if not w.isdigit()]
+            words |= {w for w in parts if len(w) >= 2}  # skip initials
+            # consecutive parts fused, for names like O'Dwyer written "ODwyer" (not a lone initial plus surname)
+            words |= {a + b for a, b in zip(parts, parts[1:]) if len(a) == 1 and len(b) >= 3}
         for name in self.companies:
             parts = _words(name)
             distinctive = {w for w in parts if len(w) >= 3 and w not in GENERIC_COMPANY_WORDS and not w.isdigit()}
@@ -196,59 +248,132 @@ class CaseTerms(BaseModel):
             core = [w for w in parts if w not in LEGAL_FORMS]
             if not distinctive and core:
                 phrases.add(" ".join(core))
-        return words, phrases
+        for place in self.places:
+            parts = _words(place)
+            if parts:
+                phrases.add(" ".join(parts))
+            words |= {w for w in parts if len(w) >= 4 and not w.isdigit()
+                      and w not in GENERIC_PLACE_WORDS and w not in GENERIC_COMPANY_WORDS}
+        generic = GENERIC_COMPANY_WORDS | GENERIC_PLACE_WORDS
+        long_words = {w for w in words if len(w) >= SUBSTRING_MIN and w not in generic}
+        return words, phrases, long_words
 
 
 def check_query(query: str, terms: CaseTerms | None = None) -> None:
-    """Raise UnsafeQuery if the query names a case party or carries a case ID. The query is not echoed."""
-    for pattern in ID_PATTERNS:
-        if pattern.search(query):
-            raise UnsafeQuery("query contains a case identifier; describe the finding generically")
-    employee_numbers = {re.sub(r"\D", "", n) for n in (terms.employee_numbers if terms else [])} - {""}
-    for run in _DIGIT_RUN.findall(query):
-        digits = re.sub(r"\D", "", run)
-        if len(digits) >= MIN_ACCOUNT_DIGITS or digits in employee_numbers:
-            raise UnsafeQuery("query contains a case identifier; describe the finding generically")
+    """Raise UnsafeQuery if the query names a case party or place, or carries anything like an ID.
+
+    The query is never echoed in the error and never scrubbed: the caller must describe the finding generically.
+    """
+    text = _normalise(query)
+    if not _digits_allowed(text):
+        raise UnsafeQuery("query contains a number that could identify something; only small counts, years, "
+                          "percentages and ordinals are allowed")
     if terms is None:
         return
-    words, phrases = terms.tokens()
-    query_words = _words(query)
+    all_digits = re.sub(r"\D", "", text)
+    if any(n and re.sub(r"\D", "", n) in all_digits for n in terms.employee_numbers if re.sub(r"\D", "", n)):
+        raise UnsafeQuery("query contains a case identifier; describe the finding generically")
+    words, phrases, long_words = terms.tokens()
+    query_words = _words(text)
     joined = f" {' '.join(query_words)} "
-    if words & set(query_words) or any(f" {phrase} " in joined for phrase in phrases):
+    if (words & set(query_words) or any(f" {phrase} " in joined for phrase in phrases)
+            or any(_fused_match(token, query_words) for token in long_words)):
         raise UnsafeQuery("query contains a name from the case; describe the finding generically")
 
 
-def _csv_rows(path: Path, key: str) -> list[dict[str, str]]:
-    """Rows of a records CSV whose table header contains `key` (the files start with a few metadata lines)."""
-    rows = list(csv.reader(path.open(newline="", encoding="utf-8")))
+def _fused_match(token: str, query_words: list[str]) -> bool:
+    """`token` inside one word ("TaliaBrookfane", "Brookfanes"), or starting at a word start and running across
+    the following words ("Brook fane", "B.r.o.o.k.f.a.n.e"); not from the middle of one word into the next."""
+    fused = "".join(query_words)
+    starts, ends, pos = [], [], 0
+    for word in query_words:
+        starts.append(pos)
+        pos += len(word)
+        ends.append(pos)
+    begin = fused.find(token)
+    while begin >= 0:
+        end = begin + len(token)
+        if begin in starts:
+            return True
+        if any(s <= begin and end <= e for s, e in zip(starts, ends)):
+            return True
+        begin = fused.find(token, begin + 1)
+    return False
+
+
+def _csv_rows(path: Path, key: str) -> tuple[list[str], list[dict[str, str]], list[str]]:
+    """(header, rows, Source values) of a records CSV; the table header is the first row containing `key`."""
+    try:
+        rows = list(csv.reader(path.open(newline="", encoding="utf-8")))
+    except (OSError, UnicodeDecodeError, csv.Error) as error:
+        raise RuntimeError(f"cannot read {path.name}: {type(error).__name__}") from None
+    sources = [row[1].strip() for row in rows[:10] if len(row) >= 2 and row[0] == "Source" and row[1].strip()]
     start = next((i for i, row in enumerate(rows) if key in row), None)
     if start is None:
-        return []
+        return [], [], sources
     header = rows[start]
-    return [dict(zip(header, row)) for row in rows[start + 1:] if len(row) >= len(header)]
+    return header, [dict(zip(header, row)) for row in rows[start + 1:] if len(row) >= len(header)], sources
+
+
+def _record_sources(records: Path) -> list[str]:
+    """Every `Source` value (the audited company, and others such as its bank) in the records CSVs."""
+    found: list[str] = []
+    for path in sorted(records.rglob("*.csv")):
+        try:
+            with path.open(newline="", encoding="utf-8") as handle:
+                head = [row for _, row in zip(range(10), csv.reader(handle))]
+        except (OSError, UnicodeDecodeError, csv.Error):
+            continue
+        found += [row[1].strip() for row in head if len(row) >= 2 and row[0] == "Source" and row[1].strip()]
+    return list(dict.fromkeys(found))
 
 
 def load_case_terms(dataset: str) -> CaseTerms:
-    """Staff, supplier and customer names and employee numbers from data/<dataset>/records/company/."""
-    folder = case_dir(dataset) / "records" / "company"
+    """Names, places and employee numbers from data/<dataset>/records/ that must never reach a web query.
+
+    Staff names and employee numbers, supplier and customer names (all required), the audited company's name
+    (`Source` lines of the records files), and every city and site value. Raises RuntimeError when a file, a
+    needed column or a list is missing or empty.
+    """
+    records = case_dir(dataset) / "records"
+    folder = records / "company"
     files = {"staff": "staff-directory.csv", "suppliers": "supplier-list.csv", "customers": "customer-list.csv"}
     missing = [name for name in files.values() if not (folder / name).exists()]
     if missing:
         raise RuntimeError(f"cannot load case names for {dataset!r}: missing {', '.join(missing)}")
-    staff = _csv_rows(folder / files["staff"], "Name")
-    companies = [r["Name"] for f in ("suppliers", "customers") for r in _csv_rows(folder / files[f], "Name")]
-    terms = CaseTerms(persons=[r["Name"] for r in staff if r.get("Name")],
-                      companies=[c for c in companies if c],
-                      employee_numbers=[r["Employee no"] for r in staff if r.get("Employee no")])
-    if not terms.persons or not terms.companies:
-        raise RuntimeError(f"cannot load case names for {dataset!r}: empty staff or supplier/customer list")
-    return terms
+    tables = {key: _csv_rows(folder / name, "Name") for key, name in files.items()}
+    for key, (header, rows, _) in tables.items():
+        if "Name" not in header or not [r for r in rows if r.get("Name", "").strip()]:
+            raise RuntimeError(f"cannot load case names for {dataset!r}: no names in {files[key]}")
+    staff_header, staff, _ = tables["staff"]
+    if "Employee no" not in staff_header:
+        raise RuntimeError(f"cannot load case names for {dataset!r}: no 'Employee no' column in staff directory")
+    sources = list(dict.fromkeys([s for _, _, srcs in tables.values() for s in srcs] + _record_sources(records)))
+    companies = sources + [r["Name"].strip() for key in ("suppliers", "customers") for r in tables[key][1]
+                           if r.get("Name", "").strip()]
+    places = {r.get(col, "").strip() for _, rows, _ in tables.values() for r in rows for col in ("City", "Site")}
+    return CaseTerms(persons=[r["Name"].strip() for r in staff if r.get("Name", "").strip()],
+                     companies=list(dict.fromkeys(companies)),
+                     places=sorted(p for p in places if p),
+                     employee_numbers=[r["Employee no"].strip() for r in staff if r.get("Employee no", "").strip()])
 
 
 def _as_terms(forbidden_terms: "CaseTerms | Iterable[str]") -> CaseTerms:
-    terms = forbidden_terms if isinstance(forbidden_terms, CaseTerms) else CaseTerms.from_names(forbidden_terms)
-    if terms.is_empty():
-        raise ValueError("forbidden_terms is empty: pass the case's staff, supplier and customer names")
+    """Usable case terms or ValueError: no bare string, no blank names, at least one name token."""
+    if forbidden_terms is None or isinstance(forbidden_terms, (str, bytes)):
+        raise ValueError("forbidden_terms must be CaseTerms or a list of names, not a single string or None")
+    if isinstance(forbidden_terms, CaseTerms):
+        terms = forbidden_terms
+    else:
+        names = list(forbidden_terms)
+        if any(not isinstance(n, str) or not n.strip() for n in names):
+            raise ValueError("forbidden_terms contains a blank name")
+        terms = CaseTerms.from_names(names)
+    if any(not n.strip() for n in terms.persons + terms.companies + terms.places):
+        raise ValueError("forbidden_terms contains a blank name")
+    words, phrases, _ = terms.tokens()
+    if not (words or phrases):
+        raise ValueError("forbidden_terms has no usable names: pass the case's staff, supplier and customer names")
     return terms
 
 
@@ -639,7 +764,7 @@ CLUSTERS: dict[str, Cluster] = {
         ("claim_form", "expense_receipt", "purchase_order", "goods_receipt", "personnel_file")),
     "expense_overclaim": Cluster(
         "Claim higher than the receipt", "cross-check",
-        "Already checked line by line; altered receipts that match the claim remain.",
+        "Already checked line by line by claim_above_receipt.",
         ("claim_form", "expense_receipt")),
     "duplicate_expense": Cluster(
         "Same expense claimed twice", "ledger finder + cross-check",
@@ -736,7 +861,7 @@ CLUSTERS: dict[str, Cluster] = {
         ("ledger", "supplier_invoice", "ap_voucher", "journal_voucher")),
     "conflict_of_interest": Cluster(
         "Undisclosed interest in a supplier", "cross-check",
-        "Ownership, household and address links are checked; above-market prices to such suppliers remain.",
+        "Ownership, household and address links are checked; above-market prices are part of price drift.",
         ("registry_extract", "personnel_file", "purchase_order", "free records: disclosures register")),
     "related_party_loans": Cluster(
         "Related-party loans and advances", "cross-check",
@@ -826,8 +951,8 @@ REVIEW: dict[str, ReviewEntry] = {
     "post-employment-card-misuse": ReviewEntry("corporate_card"),
     "overstated-expenses": ReviewEntry("expense_overclaim", "expense_overclaim", "full", ("claim_above_receipt",)),
     "receipt-alteration-and-manipulation": ReviewEntry(
-        "expense_overclaim", "expense_overclaim", "partial", ("claim_above_receipt",),
-        "a receipt altered to match the claim is not detected"),
+        "expense_overclaim", "expense_overclaim", "full", ("claim_above_receipt",),
+        "remaining gap: a receipt altered to match the claim cannot be seen in the documents; nothing to build"),
     "duplicate-expense-reimbursements": ReviewEntry("duplicate_expense", "expense_overclaim"),
     "fictitious-expense-documentation": ReviewEntry("fictitious_expense"),
     "colluding-with-vendors": ReviewEntry("fictitious_expense"),
@@ -898,8 +1023,8 @@ REVIEW: dict[str, ReviewEntry] = {
     "conflict-of-interest-and-related-party-transactions": ReviewEntry(
         "conflict_of_interest", "employee_owned_supplier", "full", _OWNER_DETECTORS + ("fast_payment",)),
     "undisclosed-related-party-purchases-and-inflated-vendor-paym": ReviewEntry(
-        "conflict_of_interest", "employee_owned_supplier", "partial", _OWNER_DETECTORS,
-        "above-market prices paid to the related supplier are not checked"),
+        "price_drift", "employee_owned_supplier", "partial", _OWNER_DETECTORS,
+        "the ownership link is checked; above-market prices paid to the related supplier are the price-drift gap"),
     "undisclosed-or-uncommercial-related-party-loans-and-advances": ReviewEntry("related_party_loans"),
     "fraudulent-vendor-debit-memos": ReviewEntry("vendor_debit_memos"),
     "management-override-via-manual-journal-entries": ReviewEntry("management_override"),
@@ -1067,6 +1192,19 @@ PRIORITY = [
 ]
 RUNNER_UP = ("management_override", "Manual journal entries near period end")
 
+# What the practice dataset confirmed (generic wording: no names), and the build order it suggests.
+PRACTICE_FINDINGS = (
+    "**What practice has confirmed.** Three confirmed culprits each arranged something in the records that routes "
+    "money to themselves or their household: an own expense claim above its receipt; supplier bank details changed "
+    "to a household account, with re-numbered invoice copies; ghost employee records paid into the creator's or "
+    "his household's account. Five confirmed decoys looked suspicious but were innocent: a passive household "
+    "account holder; a requester who also accepted the goods and onboarded the supplier, with an outside owner; "
+    "duplicate-check overrides on duplicates paid to the supplier itself; self-approval under a valid delegation; "
+    "allowances just under a threshold with no contradicting document. Given that pattern, the reviewer suggests "
+    "building next: same expense claimed twice; payroll payee outliers; hours or rate inflated; refund of an "
+    "overpayment diverted; customer receipts diverted; goods shipped to an employee."
+)
+
 
 def _domain(url: str) -> str:
     return urlparse(url).netloc.casefold().removeprefix("www.")
@@ -1106,8 +1244,18 @@ class _Row:
         return bool(self.cluster.needs) and UNDETECTABLE not in self.cluster.needs
 
     @property
+    def counted(self) -> list[Scheme]:
+        """Members whose sources count for the row: in scope and not fully covered (all members as a fallback)."""
+        open_members = [s for s in self.in_scope if s.coverage != "full"]
+        return open_members or self.in_scope or self.members
+
+    @property
+    def domain_names(self) -> list[str]:
+        return sorted({_domain(u) for s in self.counted for u in s.sources})
+
+    @property
     def domains(self) -> int:
-        return len({_domain(u) for s in self.members for u in s.sources})
+        return len(self.domain_names)
 
 
 def _rows(catalog: list[Scheme]) -> list[_Row]:
@@ -1126,8 +1274,10 @@ def write_scheme_gaps(catalog: list[Scheme], path: Path) -> None:
     unreviewed = [r for r in rows if r not in reviewed]
     in_scope = [r for r in reviewed if r.in_scope]
     out_of_scope = [r for r in reviewed if not r.in_scope]
+    priority = [cid for cid, _ in PRIORITY] + [RUNNER_UP[0]]
     build = sorted((r for r in in_scope if r.detectable and r.coverage != "full"),
-                   key=lambda r: (not r.organiser, r.coverage != "partial", -r.domains, r.title))
+                   key=lambda r: (priority.index(r.cluster_id) if r.cluster_id in priority else len(priority),
+                                  not r.organiser, r.coverage != "partial", -r.domains, r.title))
     covered = [r for r in in_scope if r.coverage == "full"]
     undetectable = [r for r in in_scope if not r.detectable and r.coverage != "full"]
     inferred = sum(1 for s in catalog if s.signals_basis == "inferred")
@@ -1149,6 +1299,8 @@ def write_scheme_gaps(catalog: list[Scheme], path: Path) -> None:
         "tool's document kinds, not by the sources. Clusters, scope, coverage, the organiser flag and *what to "
         "build* are a hand review (`REVIEW` and `CLUSTERS` in auditclue/research.py).",
         "",
+        PRACTICE_FINDINGS,
+        "",
         f"{len(catalog)} schemes in {len(rows)} clusters. In scope: {len(in_scope)} clusters "
         f"({sum(len(r.members) for r in in_scope)} schemes): {len(build)} to build, {len(covered)} fully covered, "
         f"{len(undetectable)} not detectable with available data. Out of scope: {len(out_of_scope)} clusters "
@@ -1167,7 +1319,8 @@ def write_scheme_gaps(catalog: list[Scheme], path: Path) -> None:
         "## Build list",
         "",
         "In scope, detectable with the ledger, free records or requestable documents, and not fully covered. "
-        "Order: organiser-listed first, then partly covered, then distinct source domains.",
+        "Order: the reviewed priority list first, then organiser-listed, then partly covered, then distinct source "
+        "domains (of members not fully covered).",
         "",
         "| # | Cluster | Build | Organiser | Covered now | Sources | What to build |",
         "|---|---------|-------|-----------|-------------|---------|---------------|",
@@ -1194,12 +1347,17 @@ def write_scheme_gaps(catalog: list[Scheme], path: Path) -> None:
             f"- Documents (suggested by the model): {', '.join(_union(s.proving_documents for s in members)[:10])}",
             f"- Existing detectors that partly help: {', '.join(helpers) or 'none'}"
             + (f" ({'; '.join(notes)})" if notes else ""),
-            f"- Source domains: {', '.join(sorted({_domain(u) for s in members for u in s.sources}))}",
+            f"- Source domains: {', '.join(row.domain_names)}",
             "",
         ]
 
     lines += ["## Fully covered", ""]
-    lines += [f"- {r.title}: {', '.join(_union(s.covered_by for s in r.in_scope))}" for r in covered] or ["- none"]
+    for r in covered:
+        notes = _union([s.coverage_note] for s in r.in_scope if s.coverage_note)
+        lines.append(f"- {r.title}: {', '.join(_union(s.covered_by for s in r.in_scope))}"
+                     + (f" ({'; '.join(notes)})" if notes else ""))
+    if not covered:
+        lines.append("- none")
     lines += ["", "## Not detectable with available data", ""]
     lines += [f"- {r.title}: {r.cluster.reason or UNDETECTABLE}" for r in undetectable] or ["- none"]
     lines += ["", "## Out of scope", ""]
@@ -1207,6 +1365,224 @@ def write_scheme_gaps(catalog: list[Scheme], path: Path) -> None:
     if unreviewed:
         lines += ["", "## Not reviewed yet", ""]
         lines += [f"- {s.name} (`{s.scheme_id}`)" for r in unreviewed for s in r.members]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n")
+
+
+# --- schemes reference (research/SCHEMES.md) ------------------------------------------------------
+
+SCHEMES_PATH = REPO_ROOT / "research" / "SCHEMES.md"
+
+# What the organisers' answers on the practice case showed, per cluster (anything else: "not looked for").
+PRACTICE_STATUS = {
+    "expense_overclaim": "confirmed culprit",
+    "vendor_bank_redirection": "confirmed culprit",
+    "ghost_employee": "confirmed culprit; pay after leaving was looked for and explained by approved HR actions",
+    "duplicate_or_overpayment": "confirmed look-alike",
+    "conflict_of_interest": "looked for, cleared by timely disclosures",
+    "shell_vendor": "looked for, not found",
+    "split_purchases": "looked for, not found",
+    "price_drift": "looked for, not found",
+    "revenue_timing": "looked for, not found",
+    "capitalisation": "looked for, not found",
+    "round_tripping": "looked for, not found",
+    "stock_count": "looked for, not found",
+    "inventory_writeoff": "looked for, not found",
+}
+
+SCHEMES_INTRO = [
+    "# Fraud schemes: what the tool looks for",
+    "",
+    "Every kind of fraud scheme we know of, how it shows in a company's books, and whether the tool detects it. "
+    "Scheme descriptions, ledger signals and sources come from web research (39 Tavily searches, cached under "
+    "research/cache); the documents that settle a case are suggestions by the model, picked from the documents the "
+    "tool can request. Practice results come from the organisers' answers on the practice case. Generated by "
+    "`auditclue.research`; the detector build order is in research/scheme_gaps.md.",
+    "",
+]
+
+SCHEMES_PRACTICE = [
+    "## What practice has confirmed",
+    "",
+    "Three confirmed culprits. Each one arranged something in the records that routes money to themselves or their "
+    "household, while a document contradicts the booking:",
+    "",
+    "- an expense claim above its receipt, kept after being told about the difference;",
+    "- supplier bank details changed to a household partner's account, with re-numbered copies of invoices paid "
+    "there;",
+    "- two employee records created and paid into the creator's own former account and his partner's account.",
+    "",
+    "Six confirmed innocent look-alikes:",
+    "",
+    "- the passive holder of a household account that received a colleague's approved severance;",
+    "- a buyer who requested, accepted and onboarded on a services order, with an outside owner;",
+    "- a clerk overriding the duplicate check on duplicates that were paid to the supplier itself;",
+    "- a manager approving his own wires under a valid delegation;",
+    "- many round allowances just under an approval threshold, with no contradicting document;",
+    "- a sales rep passing a bonus target narrowly, with no document contradicting the sales.",
+    "",
+    "The rule the tool applies before accusing anyone: a document contradicts the booking, the person benefits "
+    "through something they arranged, and the person knew (was told and kept it, instructed it, or repeated it).",
+    "",
+]
+
+# One plain sentence per detectable cluster, for research/SCHEMES.md (hand-written; no numbers, no names).
+CLUSTER_SUMMARY = {
+    "shell_vendor": "A supplier that does not really exist, or is secretly controlled by an employee, bills for goods "
+                    "or services never delivered.",
+    "duplicate_or_overpayment": "The same invoice is paid twice, or a supplier is overpaid, and the refund goes to "
+                                "someone other than the company.",
+    "inflated_invoice": "A supplier bills more than was ordered or delivered: padded quantities, hours or prices, or "
+                        "charges for things never received.",
+    "price_drift": "Prices from one supplier creep up over time, approved by the same person, often because that "
+                   "person gets a kickback.",
+    "personal_spend": "An employee gets the company to pay for personal purchases, through supplier invoices, expense "
+                      "claims or a company card.",
+    "expense_overclaim": "An expense claim states more than the receipt shows, or the receipt itself was altered to "
+                         "show more.",
+    "duplicate_expense": "The same expense is claimed more than once, in different claims or periods, so it is "
+                         "reimbursed twice.",
+    "fictitious_expense": "An employee claims expenses that never happened, backed by made-up receipts.",
+    "below_threshold_expense": "Claims are kept just under the amount that would trigger a receipt check or a higher "
+                               "approval.",
+    "split_purchases": "One purchase is split into several smaller orders so each stays under an approval limit.",
+    "vendor_bank_redirection": "A supplier's bank details are changed, by an insider or an impostor, so payments go "
+                               "to someone else's account.",
+    "payroll_diversion": "An employee's pay is redirected to another account by changing their bank details.",
+    "ghost_employee": "Pay goes to someone who does not work there: a made-up person or a leaver still on the payroll.",
+    "payroll_inflation": "An employee is paid for hours not worked, or at a higher rate than agreed.",
+    "revenue_timing": "Sales are booked in the wrong period, usually just before year-end, and reversed or credited "
+                      "just after.",
+    "fictitious_revenue": "Sales are recorded that never happened, or customer invoices are inflated above what was "
+                          "ordered.",
+    "round_tripping": "Company money goes out through a third party and comes back as a customer payment, so fake "
+                      "sales look paid.",
+    "receipts_diverted": "Customer payments are stolen and the gap is hidden by shifting later payments, issuing "
+                         "credit notes or under-recording sales.",
+    "cash_larceny": "Cash or cheques are taken after they were recorded in the books, leaving a shortfall at the bank.",
+    "check_tampering": "A payment instruction or cheque is altered or forged so money goes to a different payee or "
+                       "in a different amount.",
+    "inventory_writeoff": "Stock or equipment is taken and hidden by writing it off as scrapped, damaged or lost, "
+                          "with thin paperwork.",
+    "falsified_shipments": "Company goods are shipped to an address controlled by an employee instead of a real "
+                           "customer.",
+    "stock_count": "Stock counts are falsified, so the books show stock that the movement records do not support.",
+    "capitalisation": "Everyday running costs are booked as equipment or projects, so profit looks higher than it is.",
+    "reserves": "Provisions and accruals are built up in good years and released in weak years to smooth profit.",
+    "concealed_liabilities": "Bills and obligations are left out of the books, or booked late, so costs and debts "
+                             "look smaller.",
+    "conflict_of_interest": "An employee steers business to a supplier they or their family own, without declaring "
+                            "the interest.",
+    "related_party_loans": "Company money is lent or advanced to entities linked to staff or management, without a "
+                           "business reason or on soft terms.",
+    "vendor_debit_memos": "Debit notes are raised against suppliers for rebates or allowances that were never agreed, "
+                          "to boost income.",
+    "management_override": "Senior staff post manual journal entries near period end that bypass normal controls to "
+                           "change the results.",
+}
+
+MAX_CELL_WORDS = 25
+
+
+def _safe(text: str) -> bool:
+    try:
+        check_query(text)
+    except UnsafeQuery:
+        return False
+    return True
+
+
+def _short(text: str, limit: int = MAX_CELL_WORDS) -> str:
+    """First sentence, at most `limit` words, without table-breaking characters."""
+    text = " ".join(text.replace("|", "/").split())
+    sentence = re.split(r"(?<![ie]\.[eg]\.)(?<=[.!?])\s(?=[A-Z])", text, maxsplit=1)[0]
+    words = sentence.split()
+    return " ".join(words[:limit]).rstrip(",;:") + ("…" if len(words) > limit else "")
+
+
+def _pick_signals(members: list[Scheme], budget: int = MAX_CELL_WORDS) -> str:
+    """Two or three whole signals of 3 to 14 words, sourced ones first, from the best-sourced members first."""
+    ordered = sorted(members, key=lambda s: -len({_domain(u) for u in s.sources}))
+    sourced = [(x, s) for s in ordered for x in s.ledger_signals if x not in s.inferred_signals]
+    inferred = [(x, s) for s in ordered for x in s.ledger_signals if x in s.inferred_signals]
+    picked: list[str] = []
+    seen: set[str] = set()
+
+    def take(candidates, whole_only: bool) -> None:
+        for signal, _ in candidates:
+            text = " ".join(signal.replace("|", "/").split()).rstrip(".")
+            if re.search(r"\b(i\.e|e\.g)\.?$", text) or (whole_only and not 3 <= len(text.split()) <= 14):
+                continue
+            text = text if whole_only else _short(text, 12)
+            key = text.casefold()
+            if key in seen or not _safe(text) or len(" ".join(picked + [text]).split()) > budget:
+                continue
+            picked.append(text[:1].upper() + text[1:])
+            seen.add(key)
+            if len(picked) == 3:
+                return
+
+    for candidates in (sourced, inferred):
+        if len(picked) < 2:
+            take(candidates, whole_only=True)
+    if len(picked) < 2:
+        take(sourced + inferred, whole_only=False)
+    return "; ".join(picked) or "none given"
+
+
+def _first_safe(texts: Iterable[str], limit: int, fallback: str) -> str:
+    for text in texts:
+        short = _short(text, limit)
+        if short and _safe(short):
+            return short
+    return fallback
+
+
+def _detector_cell(row: "_Row") -> str:
+    detectors = _union(s.covered_by for s in row.in_scope)
+    if not detectors:
+        return "none yet"
+    return ", ".join(detectors) if row.coverage == "full" else "partial: " + ", ".join(detectors)
+
+
+def write_schemes_doc(catalog: list[Scheme], path: Path) -> None:
+    """Write research/SCHEMES.md: one plain-English table of every in-scope, detectable cluster."""
+    rows = [r for r in _rows(catalog) if all(s.reviewed for s in r.members)]
+    priority = [cid for cid, _ in PRIORITY] + [RUNNER_UP[0]]
+    table = sorted((r for r in rows if r.in_scope and r.detectable),
+                   key=lambda r: (not r.organiser,
+                                  priority.index(r.cluster_id) if r.cluster_id in priority else len(priority),
+                                  -r.domains, r.title))
+    kinds = set(DOCUMENT_KINDS)
+    lines = SCHEMES_INTRO + SCHEMES_PRACTICE + [
+        "## All schemes",
+        "",
+        "Organiser-listed patterns first. \"Our detector\" names the lead finders and document cross-checks that "
+        "exist today.",
+        "",
+        "| Scheme | What it is | How it shows in the ledger | Documents that settle it | Typical innocent look-alike "
+        "| Our detector | Practice |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for row in table:
+        members = sorted(row.counted, key=lambda s: -len({_domain(u) for u in s.sources}))
+        what = CLUSTER_SUMMARY.get(row.cluster_id) or _first_safe((s.description for s in members), MAX_CELL_WORDS,
+                                                                  row.title)
+        documents = ", ".join([k for k in row.cluster.needs if k in kinds][:5]) or "none"
+        lookalikes = [x for s in members for x in s.innocent_lookalikes]
+        lookalike = _first_safe([x for x in lookalikes if 3 <= len(x.split()) <= 20] + lookalikes, 20, "none given")
+        lines.append(f"| {row.title} | {what} | {_pick_signals(members)} | {documents} | {lookalike} | "
+                     f"{_detector_cell(row)} | {PRACTICE_STATUS.get(row.cluster_id, 'not looked for')} |")
+    lines += ["", "## Out of scope or not detectable with the data we have", ""]
+    for row in (r for r in rows if r.in_scope and not r.detectable):
+        lines.append(f"- {row.title}: not detectable, {row.cluster.reason or UNDETECTABLE}.")
+    for row in (r for r in rows if not r.in_scope):
+        reasons = _union([re.sub(r"\s*\(.*?\)", "", s.scope_note)] for s in row.members if s.scope_note)
+        lines.append(f"- {row.title}: out of scope, {'; '.join(reasons)}.")
+    lines += ["", "## Sources", ""]
+    for row in table:
+        urls = _union(s.sources for s in sorted(row.counted, key=lambda s: -len(s.sources)))[:3]
+        lines.append(f"- {row.title}: {' '.join(urls)}")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n")
 
@@ -1229,6 +1605,7 @@ def main(argv: list[str]) -> int:
         settings = load_settings()
         catalog = build_catalog(settings, live_llm(settings))
         write_scheme_gaps(catalog, GAPS_PATH)
+        write_schemes_doc(catalog, SCHEMES_PATH)
         print(f"{len(catalog)} schemes; build list written to {GAPS_PATH.relative_to(REPO_ROOT)}")
         return 0
     if argv[:1] == ["anomaly"] and len(argv) == 3:
