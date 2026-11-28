@@ -717,3 +717,117 @@ def receipt_claimed_twice(ctx: Context) -> list[Mismatch]:
                                   counterparties=[merchant, number or first[2]], scheme_entries=scheme,
                                   person_components=personal))
     return found
+
+
+# --- B4: orders split to stay under an approval limit ------------------------------------------------
+
+B4 = "split_orders_under_limit"
+GENERIC_SHARE = 0.2  # an item on more than this share of all held orders ...
+GENERIC_SUPPLIERS = 3  # ... and from at least this many suppliers (freight, handling) is not "the goods"
+
+
+def _order_approvers(ctx: Context, ix: _Index) -> dict[str, set[str]]:
+    """Order ref -> approvers: approved_by on the order; else the approver the ledger records for its entries."""
+    def build():
+        out = {}
+        ledger_approver = {}
+        entries = sorted({e for o in ix.orders.values() for d in o.docs for e in ctx.doc_entries(d)})
+        if ctx.ledger is not None and entries:
+            listed = ", ".join(ctx.ledger._q(e) for e in entries)
+            for r in ctx.ledger._query(f"SELECT entry_number, approver_id FROM entries WHERE entry_number IN ({listed})"):
+                if (r.get("approver_id") or "").strip():
+                    ledger_approver[r["entry_number"]] = r["approver_id"].strip()
+        for ref, o in ix.orders.items():
+            own = {p for d in o.docs for f in ctx.actors(d) if f.kind == "approved_by" and (p := ctx.resolve(f))}
+            out[ref] = own or {ledger_approver[e] for d in o.docs for e in ctx.doc_entries(d) if e in ledger_approver}
+        return out
+    return ctx._cached("purchasing_order_approvers", build)
+
+
+def _limit(ctx: Context, pid: str) -> Decimal | None:
+    person = ctx.person(pid)
+    return ctx.people.approval_limit(person.title) if person is not None and ctx.people is not None else None
+
+
+def _order_total(o: Order) -> Decimal | None:
+    if o.total is not None:
+        return o.total
+    parts = [ln.price * ln.qty for ln in o.lines if ln.price is not None and ln.qty is not None]
+    return sum(parts, Decimal(0)) if parts and len(parts) == len(o.lines) else None
+
+
+@crosscheck(B4, needs=(("requested_by",),),
+            summary="Orders of one requester to one supplier within a week, same goods, each under the approver's "
+                    "limit and together over it.")
+def split_orders_under_limit(ctx: Context) -> list[Mismatch]:
+    """Held orders of one requester to one supplier within SPLIT_WINDOW_DAYS, for the same goods, each below the
+    approval limit of the person who approved it and together above it; an approver whose limit covers the total, or
+    a delegation to the approver, clears it."""
+    if ctx.people is None:
+        return []
+    ix = _index(ctx)
+    approvers = _order_approvers(ctx, ix)
+    counts, sellers = defaultdict(int), defaultdict(set)
+    for o in ix.orders.values():
+        for g in {ln.goods for ln in o.lines}:
+            counts[g] += 1
+            sellers[g] |= o.suppliers
+    generic = {g for g, n in counts.items() if n > GENERIC_SHARE * len(ix.orders)
+               and len(sellers[g]) >= GENERIC_SUPPLIERS}
+    groups = defaultdict(list)
+    for o in ix.orders.values():
+        if o.day is None or _order_total(o) is None:
+            continue
+        for pid in o.requesters(ctx):
+            groups[(pid, tuple(sorted(o.suppliers)) or (o.ref,))].append(o)
+    found, used = [], set()
+    for (pid, _), orders in sorted(groups.items()):
+        orders.sort(key=lambda o: (o.day, o.ref))
+        for i, start in enumerate(orders):
+            if start.ref in used:
+                continue
+            goods = {ln.goods for ln in start.lines} - generic
+            cluster = [start] + [o for o in orders[i + 1:] if (o.day - start.day).days <= SPLIT_WINDOW_DAYS
+                                 and o.ref not in used and goods & ({ln.goods for ln in o.lines} - generic)]
+            if len(cluster) < 2:
+                continue
+            signers = set().union(*(approvers.get(o.ref, set()) for o in cluster))
+            limits = {a: _limit(ctx, a) for a in signers}
+            if not signers or any(v is None for v in limits.values()):
+                continue  # who approved, or their limit, is not shown: nothing to compare
+            total = sum((_order_total(o) for o in cluster), Decimal(0))
+            lim = min(limits.values())
+            if not lim.is_finite() or any(_order_total(o) >= lim for o in cluster) or total <= lim:
+                continue
+            if any(v >= total for v in limits.values()):
+                continue  # someone whose limit covers the combined total approved part of it
+            delegated = any(ctx.people.delegations_to(a, o.day) for a in signers for o in cluster)
+            used |= {o.ref for o in cluster}
+            listed = "; ".join(f"{o.ref} {o.day} {money(_order_total(o))}" for o in cluster)
+            shared = ", ".join(sorted(goods & set().union(*({ln.goods for ln in o.lines} for o in cluster[1:]))))
+            text = (f"{ctx.describe(pid)} raised {len(cluster)} orders to {cluster[0].supplier_label or 'one supplier'} "
+                    f"within {(cluster[-1].day - cluster[0].day).days} days for the same goods ({shared}): {listed}; "
+                    f"each is below the {money(lim)} approval limit of "
+                    + ", ".join(ctx.describe(a) for a in sorted(signers))
+                    + f", together {money(total)}, which needs a higher authority")
+            severity = Severity(conduct=0.4, explained=delegated)
+            if delegated:
+                text += "; a delegation to the approver was valid then (check its limit)"
+            names = set().union(*(o.suppliers for o in cluster))
+            ids = set().union(*(o.supplier_ids for o in cluster))
+            ties = _ties(ctx, pid, names, ids)
+            if ties:
+                text += "; tie to the supplier: " + "; ".join(t for _, t in ties)
+            else:
+                text += "; no held document ties the requester to the supplier (no personal gain shown)"
+            facts = [f for o in cluster for f in o.requested if ctx.resolve(f) == pid]
+            facts += [o.total_fact for o in cluster if o.total_fact is not None]
+            facts += [f for fs, _ in ties for f in fs if f is not None]
+            found.append(ctx.mismatch(B4, facts, text + ".", severity, INNOCENT_SPLIT,
+                                      persons=[(pid, "split_orders")],
+                                      context=[(a, "approved_under_limit") for a in sorted(signers) if a != pid],
+                                      auto_persons=False, doc_context=False,
+                                      counterparties=[cluster[0].supplier_label or "", *[o.ref for o in cluster]],
+                                      scheme_entries=[e for o in cluster for d in o.docs for e in ctx.doc_entries(d)],
+                                      person_components={pid: {"benefit": bool(ties) and not delegated}}))
+    return found

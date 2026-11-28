@@ -399,3 +399,57 @@ def test_two_identical_lines_of_one_claim_with_one_receipt_is_unresolved():
     assert m.severity_components["unresolved"]
     assert m.severity_components["conduct_only"] is True
     assert m.severity_hint <= 0.3
+
+
+# --- B4: split orders ---------------------------------------------------------------------------
+
+B4 = "split_orders_under_limit"
+
+
+def split(goods=("KB-3", "KB-3", "KB-3"), days=("2025-06-02", "2025-06-04", "2025-06-06"), price="300.00",
+          approver="p-23"):
+    facts = []
+    for k, (item, day) in enumerate(zip(goods, days)):
+        line = ((item, "Bracket" if item == "KB-3" else "Seal kit", "6 each", price), ("FRT", "Freight", "1 lot", "5.00"))
+        facts += order(f"PO-5{k}", f"E5{k}", requester="p-25", acceptor=None, lines=line, supplier="Harrow Gaskets Ltd",
+                       day=day, approver=approver)
+    for k in range(4):  # unrelated orders that also carry freight
+        facts += order(f"PO-6{k}", f"E6{k}", requester="p-21", acceptor=None, supplier=f"Other Co {k}",
+                       lines=(("QS-12", "Seal kit", "1 each", "80.00"), ("FRT", "Freight", "1 lot", "5.00")),
+                       day=f"2025-0{k + 1}-10")
+    return facts
+
+
+def test_three_orders_each_under_the_buyer_limit_together_over_it():
+    found, _ = run(split(), B4)
+    assert len(found) == 1
+    m = found[0]
+    assert m.persons == ["p-25"]
+    assert "p-23" in m.context_persons
+    assert m.severity_components["conduct_only"] is True
+    assert m.severity_hint <= 0.45
+    assert m.person_components["p-25"]["benefit"] is False
+    assert set(m.entry_ids) == {"E50", "E51", "E52"}
+
+
+def test_orders_for_different_goods_are_quiet():
+    assert run(split(goods=("KB-3", "QS-12", "QS-11")), B4)[0] == []
+
+
+def test_orders_further_apart_than_the_window_are_quiet():
+    assert run(split(days=("2025-06-02", "2025-06-12", "2025-06-22")), B4)[0] == []
+
+
+def test_approver_whose_limit_covers_the_total_is_quiet():
+    assert run(split(approver="p-24"), B4)[0] == []
+
+
+def test_orders_that_stay_under_the_limit_together_are_quiet():
+    assert run(split(price="200.00"), B4)[0] == []
+
+
+def test_delegation_to_the_approver_explains_it():
+    delegations = [{"from": "Ilse M. Brand (p-24)", "to": "Wanda E. Crisp (p-23)", "valid_from": "2025-06-01",
+                    "valid_to": "2025-06-30", "scope": "purchasing"}]
+    m = run(split(), B4, people=graph(delegations=delegations))[0][0]
+    assert m.severity_hint <= 0.35
