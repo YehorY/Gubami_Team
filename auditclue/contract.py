@@ -42,6 +42,14 @@ gate keys by `contract_version`, so a "0.2" snapshot carrying 0.3 keys also vali
 - `hypotheses[].persons[].not_responsible_reason` (non-blank) / `not_responsible_evidence_ids`
   (needs a reason): never on the person of a finding on that hypothesis, never on a hypothesis
   where nothing has been read.
+
+API server overlay (optional keys `auditclue.api` adds to `GET /snapshot`; never in a written
+snapshot, so the golden files do not carry them):
+- `findings[].fingerprint`: the approval hash of the finding (definition in `auditclue.api.fingerprint`
+  and API_CONTRACT.md); the UI echoes it when it reviews.
+- `findings[].authorization`: present while the auditor's authorisation of the finding is pending
+  (recorded, not yet sent): `{status: "authorized", batch_id, at, twofa_mode, twofa_verified}`.
+- `accusations[].withdrawal_requested_at`: when the auditor asked to withdraw it (not yet sent).
 """
 
 from __future__ import annotations
@@ -422,6 +430,16 @@ class Review(_Model):
     at: Timestamp | None
 
 
+class FindingAuthorization(_Model):
+    """API overlay: the auditor authorised this finding for accusation; the pipeline has not sent it."""
+
+    status: Literal["authorized"]
+    batch_id: str
+    at: Timestamp
+    twofa_mode: TwofaMode
+    twofa_verified: bool
+
+
 class Finding(_Model):
     finding_id: str
     hypothesis_id: str
@@ -436,6 +454,8 @@ class Finding(_Model):
     review: Review
     external_status: ExternalStatus
     accusation_id: str | None
+    fingerprint: Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")] | None = None  # API overlay
+    authorization: FindingAuthorization | None = None  # API overlay
 
 
 class Request(_Model):
@@ -468,6 +488,7 @@ class Accusation(_Model):
     sent_at: Timestamp | None
     twofa_mode: TwofaMode
     practice_result: PracticeResult | None
+    withdrawal_requested_at: Timestamp | None = None  # API overlay
 
 
 class Snapshot(_Model):

@@ -1,31 +1,27 @@
 """HTTP API over one run directory (frontend contract §5 plus 0.3's `GET /records/{path}`).
 
-The server only reads what a run wrote and records the auditor's decisions. It never calls Audit
-Clue, Gemini or Tavily, never computes findings, and never sends or withdraws an accusation:
+The server only reads what a run wrote and records the auditor's decisions in an approvals file.
+It never calls Audit Clue, Gemini or Tavily, never computes findings, and never sends or withdraws
+an accusation:
 
 | Route | What it does |
 |---|---|
-| `GET /snapshot` | `snapshot.json`, re-read when it changes; the last good version if the file is torn or invalid. Review decisions recorded here are overlaid on `findings[].review`. |
+| `GET /snapshot` | `snapshot.json`, re-read when it changes; the last good version if the file is torn or invalid. The approvals file is overlaid (review, `fingerprint`, `authorization`, `withdrawal_requested_at`). |
 | `GET /runlog?after_seq=N` | `run.jsonl` lines with `seq > N` (JSONL); torn or invalid lines are skipped. |
-| `GET /documents/{document_id}` | A document the snapshot lists, from the documents directory, with its `content_type`. |
+| `GET /documents/{document_id}` | A document the snapshot lists, from the documents directory. |
 | `GET /records/{path}` | A records file listed in the records `index.csv` (or `index.csv` itself), matched exactly. |
-| `POST /findings/{id}/review` | Records the auditor's decision in `approvals.jsonl`; returns the finding with it. |
-| `POST /accusations/otp` | Starts the second factor for a batch (offline code or Vonage Verify SMS). |
-| `POST /accusations` | Checks the code and records the batch as **authorized** (202). Nothing is sent. |
+| `POST /findings/{id}/review` | Records the auditor's decision; a rejection also revokes a pending authorisation. |
+| `POST /accusations/otp` | Starts the second factor for a batch (offline code or Vonage Verify SMS), bound to it. |
+| `POST /accusations` | Checks the code (Final + vonage) and records the batch as **authorized** (202). Nothing is sent. |
 | `DELETE /accusations/{id}` | Final only: records a withdrawal **request** (202). Nothing is sent. |
 
-Sending authorized batches and withdrawals is the pipeline's job: it reads `approvals.jsonl`
-(`accusation_authorized` / `withdrawal_requested` rows, each finding with the `fingerprint` of
-the accusation text the auditor approved) and reflects the outcome in the next snapshot.
+The pipeline's sender reads the approvals file (record format and the `fingerprint` definition are
+in API_CONTRACT.md) and reflects what it sent in the next snapshot. The file fails closed: one
+damaged line and every state-changing route answers `503 approvals_corrupt` until it is repaired.
 
 Errors are `{"error": {"code": "...", "message": "..."}}`, never a stack trace or file path.
-
-Second factor: `offline` (default) writes the code to the server log and returns it in the OTP
-response, clearly marked; it is not a second factor. `vonage` uses Vonage Verify v2 (one real SMS
-per code) and must be chosen explicitly. Codes expire, attempts are limited, resends have a
-cooldown, a code is single-use and may be bound to a batch; offline codes are compared
-constant-time against a salted scrypt hash, and all OTP state is in `approvals.jsonl`, so a restart
-neither forgets a code nor resets its attempts.
+State-changing routes need `Content-Type: application/json`; every route needs an allowed `Host`
+(DNS rebinding) and, if an `Origin` is sent on a state-changing route, an allowed origin.
 
 Run: `uv run python -m auditclue.api --run-dir tests/golden`.
 """
@@ -33,6 +29,7 @@ Run: `uv run python -m auditclue.api --run-dir tests/golden`.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import hmac
 import json
@@ -44,7 +41,7 @@ import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Callable, Literal, Protocol
+from typing import Annotated, Any, Callable, Iterator, Literal, Protocol, Union
 from urllib.parse import quote
 
 import httpx
@@ -52,7 +49,7 @@ from fastapi import FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, TypeAdapter, field_validator, model_validator
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from auditclue.config import REPO_ROOT, Settings, case_dir, load_settings
@@ -60,8 +57,10 @@ from auditclue.contract import (
     DEFAULT_OUT_DIR,
     EVENT_ADAPTER,
     Finding,
+    FindingAuthorization,
     Review,
     Snapshot,
+    Timestamp,
     check_record_path,
     dump_event,
     dump_snapshot,
@@ -71,19 +70,23 @@ from auditclue.contract import (
 log = logging.getLogger("auditclue.api")
 
 DEFAULT_CORS_ORIGINS = ("http://localhost:3000", "http://127.0.0.1:3000")  # `next dev` in web/
+DEFAULT_ALLOWED_HOSTS = ("localhost", "127.0.0.1", "::1")
 VONAGE_BASE_URL = "https://api.nexmo.com"
+VONAGE_BRAND_MAX = 16
 OTP_TTL_S = 300
-OTP_MAX_ATTEMPTS = 5
+OTP_MAX_ATTEMPTS = 3  # Vonage ends a request after 3 wrong codes; match it
 OTP_COOLDOWN_S = 30
 OTP_CODE_LENGTH = 6
+TESTS_DIR = REPO_ROOT / "tests"
 
-RECORD_TYPES = {".csv": "text/csv; charset=utf-8", ".html": "text/html; charset=utf-8",
-                ".htm": "text/html; charset=utf-8", ".pdf": "application/pdf"}
-DOCUMENT_TYPES = {**RECORD_TYPES, ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
-                  ".json": "application/json", ".txt": "text/plain; charset=utf-8"}
-# Documents and records come from outside (the organisers' API, the records zip): HTML is served
-# sandboxed so it cannot run script on our origin.
-HTML_CSP = "sandbox; default-src 'none'; img-src data:; style-src 'unsafe-inline'"
+# Served types. Anything else goes out as application/octet-stream. Every type but PDF also gets
+# a sandbox CSP: documents come from outside and must never run script on the API origin.
+SERVED_TYPES = {"application/pdf", "image/jpeg", "image/png", "image/gif", "text/csv", "text/plain",
+                "text/html", "application/json"}
+EXT_TYPES = {".csv": "text/csv", ".html": "text/html", ".htm": "text/html", ".pdf": "application/pdf",
+             ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".gif": "image/gif",
+             ".json": "application/json", ".txt": "text/plain"}
+SANDBOX_CSP = "sandbox; default-src 'none'; img-src data:; style-src 'unsafe-inline'"
 
 
 def _iso(epoch: float) -> str:
@@ -96,17 +99,37 @@ def mask_phone(number: str) -> str:
     return "•••" + (digits[-2:] if len(digits) > 4 else "")
 
 
+def fingerprint(finding: Finding) -> str:
+    """The approval hash: what the auditor approves and what the sender verifies before sending.
+
+    SHA-256 (lowercase hex) of the UTF-8 bytes of
+    `json.dumps({"hypothesis_id": ..., "person_id": ..., "accusation": {"name", "employee_id",
+    "transaction_ids", "document_ids", "reasoning"}}, sort_keys=True, ensure_ascii=False)`
+    (Python's default separators `", "` and `": "`; lists in snapshot order). Same definition as
+    `auditclue.accuse.approval_fingerprint`."""
+    a = finding.accusation
+    data = {"hypothesis_id": finding.hypothesis_id, "person_id": finding.person_id,
+            "accusation": {"name": a.name, "employee_id": a.employee_id,
+                           "transaction_ids": list(a.transaction_ids), "document_ids": list(a.document_ids),
+                           "reasoning": a.reasoning}}
+    return hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
 # --- errors -----------------------------------------------------------------------------------
 
 
 class ApiError(Exception):
-    def __init__(self, status: int, code: str, message: str, headers: dict[str, str] | None = None) -> None:
+    def __init__(self, status: int, code: str, message: str, headers: dict[str, str] | None = None,
+                 details: dict[str, Any] | None = None) -> None:
         super().__init__(message)
-        self.status, self.code, self.message, self.headers = status, code, message, headers
+        self.status, self.code, self.message, self.headers, self.details = status, code, message, headers, details
 
 
-def _error(status: int, code: str, message: str, headers: dict[str, str] | None = None) -> JSONResponse:
-    return JSONResponse({"error": {"code": code, "message": message}}, status_code=status, headers=headers)
+def _error_body(code: str, message: str, details: dict[str, Any] | None = None) -> dict[str, Any]:
+    err: dict[str, Any] = {"code": code, "message": message}
+    if details is not None:
+        err["details"] = details
+    return {"error": err}
 
 
 _HTTP_CODES = {404: ("not_found", "Not found."), 405: ("method_not_allowed", "Method not allowed.")}
@@ -115,12 +138,14 @@ _HTTP_CODES = {404: ("not_found", "Not found."), 405: ("method_not_allowed", "Me
 def _install_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(ApiError)
     async def _api_error(request: Request, exc: ApiError) -> JSONResponse:
-        return _error(exc.status, exc.code, exc.message, exc.headers)
+        return JSONResponse(_error_body(exc.code, exc.message, exc.details), status_code=exc.status,
+                            headers=exc.headers)
 
     @app.exception_handler(StarletteHTTPException)
     async def _http_error(request: Request, exc: StarletteHTTPException) -> JSONResponse:
         code, message = _HTTP_CODES.get(exc.status_code, ("http_error", "Request failed."))
-        return _error(exc.status_code, code, message, getattr(exc, "headers", None))
+        return JSONResponse(_error_body(code, message), status_code=exc.status_code,
+                            headers=getattr(exc, "headers", None))
 
     @app.exception_handler(RequestValidationError)
     async def _invalid(request: Request, exc: RequestValidationError) -> JSONResponse:
@@ -129,20 +154,71 @@ def _install_error_handlers(app: FastAPI) -> None:
         for e in exc.errors():
             loc = ".".join(str(x) for x in e.get("loc", ()) if x not in ("body", "query", "path"))
             parts.append(f"{loc}: {e.get('msg', 'invalid')}" if loc else str(e.get("msg", "invalid")))
-        return _error(422, "invalid_request", "; ".join(parts) or "Invalid request.")
+        return JSONResponse(_error_body("invalid_request", "; ".join(parts) or "Invalid request."), status_code=422)
 
-    @app.exception_handler(Exception)
-    async def _internal(request: Request, exc: Exception) -> JSONResponse:
-        log.exception("internal error on %s %s", request.method, request.url.path)
-        return _error(500, "internal_error", "Internal server error.")
+
+def _host_name(host: str) -> str:
+    host = host.strip().lower()
+    if host.startswith("["):
+        return host[1:host.find("]")] if "]" in host else ""
+    return host.rsplit(":", 1)[0] if host.count(":") == 1 else host
+
+
+class _Guard:
+    """Outermost middleware: Host allowlist (DNS rebinding), Origin and JSON content type on
+    state-changing routes, and a last-resort 500 that logs no traceback or file path."""
+
+    STATE_CHANGING = ("POST", "PUT", "PATCH", "DELETE")
+
+    def __init__(self, app: Any, hosts: set[str], origins: set[str]) -> None:
+        self.app, self.hosts, self.origins = app, hosts, origins
+
+    async def __call__(self, scope: dict, receive: Callable, send: Callable) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+        headers = {k.decode("latin-1").lower(): v.decode("latin-1") for k, v in scope.get("headers", [])}
+        origin = headers.get("origin")
+        method = scope.get("method", "GET")
+        cors = {"Access-Control-Allow-Origin": origin, "Vary": "Origin"} if origin in self.origins else {}
+
+        async def reject(status: int, code: str, message: str) -> None:
+            await JSONResponse(_error_body(code, message), status_code=status, headers=cors)(scope, receive, send)
+
+        if _host_name(headers.get("host", "")) not in self.hosts:
+            await reject(403, "host_not_allowed", "This Host is not allowed.")
+            return
+        if origin is not None and origin not in self.origins and (method in self.STATE_CHANGING or method == "OPTIONS"):
+            await reject(403, "origin_not_allowed", "This Origin is not allowed.")
+            return
+        if method in self.STATE_CHANGING:
+            ctype = headers.get("content-type", "").split(";")[0].strip().lower()
+            if ctype != "application/json":
+                await reject(403, "json_required", "State-changing requests need Content-Type: application/json.")
+                return
+
+        started = False
+
+        async def tracked_send(message: dict) -> None:
+            nonlocal started
+            if message["type"] == "http.response.start":
+                started = True
+            await send(message)
+
+        try:
+            await self.app(scope, receive, tracked_send)
+        except Exception as exc:  # noqa: BLE001 - last resort, no traceback (it carries absolute paths)
+            log.error("internal error on %s %s: %s", method, scope.get("path", "?"), type(exc).__name__)
+            if not started:
+                await reject(500, "internal_error", "Internal server error.")
 
 
 # --- watched files ----------------------------------------------------------------------------
 
 
 class _Watched:
-    """A file parsed again whenever its (mtime, size, inode) changes. A parse that fails with
-    ValueError (torn write, invalid JSON, contract violation) keeps the last good value and is
+    """A file parsed again whenever its (mtime, size, inode) changes. A parse that fails (torn
+    write, invalid JSON, contract violation, absurd nesting) keeps the last good value and is
     retried on the next call. A missing file also keeps the last good value (or `empty`)."""
 
     def __init__(self, path: Path, parse: Callable[[bytes], Any], what: str, empty: Any = None) -> None:
@@ -162,7 +238,7 @@ class _Watched:
                 return self._value
             try:
                 value = self._parse(self.path.read_bytes())
-            except (ValueError, OSError) as exc:
+            except (ValueError, OSError, RecursionError) as exc:
                 log.warning("%s is not readable yet (%s); serving the last good version",
                             self._what, type(exc).__name__)
                 return self._value
@@ -176,16 +252,22 @@ def _parse_snapshot(raw: bytes) -> Snapshot:
 
 def _parse_runlog(raw: bytes) -> list[dict[str, Any]]:
     events: dict[int, dict[str, Any]] = {}
-    for line in raw.decode("utf-8", errors="replace").split("\n"):
+    skipped: list[int] = []
+    lines = raw.decode("utf-8", errors="replace").split("\n")
+    for number, line in enumerate(lines, 1):
         if not line.strip():
             continue
         try:
             event = dump_event(EVENT_ADAPTER.validate_python(json.loads(line)))
-        except ValueError:
-            continue  # torn last line, or a line that breaks the contract
+        except (ValueError, RecursionError):
+            if number < len(lines):  # a torn last line is normal while the run writes
+                skipped.append(number)
+            continue
         ordered = {k: event[k] for k in ("seq", "ts", "run_id", "type")}
         ordered.update(event)
         events.setdefault(ordered["seq"], ordered)
+    if skipped:
+        log.warning("run.jsonl: skipped %d invalid line(s), first at line %d", len(skipped), skipped[0])
     return [events[s] for s in sorted(events)]
 
 
@@ -207,49 +289,177 @@ def _safe_file(base: Path, relative: str) -> Path | None:
     return target
 
 
-def _file_response(path: Path, content_type: str, filename: str) -> Response:
+def _served_type(declared: str | None, path: Path) -> str:
+    main = (declared or "").split(";")[0].strip().lower() or EXT_TYPES.get(path.suffix.lower(), "")
+    return main if main in SERVED_TYPES else "application/octet-stream"
+
+
+def _file_response(path: Path, declared_type: str | None, inline: bool) -> Response:
+    main = _served_type(declared_type, path)
+    if inline and main == "text/csv":
+        main = "text/plain"  # browsers download text/csv; ?inline=1 lets an iframe show it
+    media = f"{main}; charset=utf-8" if main.startswith("text/") or main == "application/json" else main
     headers = {
         "X-Content-Type-Options": "nosniff",
         "Cache-Control": "no-cache",
         "Referrer-Policy": "no-referrer",
-        "Content-Disposition": f"inline; filename=\"{re.sub(r'[^A-Za-z0-9._-]', '_', filename)}\"",
+        "Content-Disposition": f"inline; filename=\"{re.sub(r'[^A-Za-z0-9._-]', '_', path.name)}\"",
     }
-    if content_type.split(";")[0].strip() in ("text/html", "image/svg+xml"):
-        headers["Content-Security-Policy"] = HTML_CSP
-    return Response(content=path.read_bytes(), media_type=content_type, headers=headers)
+    if main != "application/pdf":
+        headers["Content-Security-Policy"] = SANDBOX_CSP
+    return Response(content=path.read_bytes(), media_type=media, headers=headers)
 
 
 # --- approvals file ---------------------------------------------------------------------------
 
+Sha256 = Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
+
+
+class _Row(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    v: Literal[1]
+    run_id: str
+    at: Timestamp
+
+
+class ReviewRow(_Row):
+    type: Literal["review"]
+    finding_id: str
+    hypothesis_id: str
+    person_id: str
+    decision: Literal["approved", "rejected"]
+    reason: str | None
+    fingerprint: Sha256
+
+
+class OtpIssuedRow(_Row):
+    type: Literal["otp_issued"]
+    challenge_id: str
+    mode: Literal["offline", "vonage"]
+    issued_epoch: float
+    expires_epoch: float
+    fingerprints: dict[str, Sha256] = Field(min_length=1)  # the batch the code is bound to
+    salt: str | None = None
+    code_hash: str | None = None
+    vonage_request_id: str | None = None
+
+    @model_validator(mode="after")
+    def _mode_keys(self) -> OtpIssuedRow:
+        if self.mode == "offline" and not (self.salt and self.code_hash):
+            raise ValueError("offline otp_issued needs salt and code_hash")
+        if self.mode == "vonage" and not self.vonage_request_id:
+            raise ValueError("vonage otp_issued needs vonage_request_id")
+        return self
+
+
+class OtpAttemptRow(_Row):
+    type: Literal["otp_attempt"]
+    challenge_id: str
+
+
+class OtpConsumedRow(_Row):
+    type: Literal["otp_consumed"]
+    challenge_id: str
+    reason: Literal["verified", "expired", "replaced"]
+
+
+class AccusationAuthorizedRow(_Row):
+    type: Literal["accusation_authorized"]
+    batch_id: str
+    profile: Literal["practice", "final"]
+    twofa_mode: Literal["offline", "vonage"]
+    twofa_verified: bool
+    challenge_id: str | None
+    finding_ids: list[str] = Field(min_length=1)
+    fingerprints: dict[str, Sha256]
+
+    @model_validator(mode="after")
+    def _consistent(self) -> AccusationAuthorizedRow:
+        if set(self.fingerprints) != set(self.finding_ids) or len(set(self.finding_ids)) != len(self.finding_ids):
+            raise ValueError("fingerprints must have exactly the finding_ids as keys")
+        if self.twofa_verified and (self.twofa_mode != "vonage" or self.challenge_id is None):
+            raise ValueError("twofa_verified is true only for a code checked by Vonage")
+        return self
+
+
+class AuthorizationRevokedRow(_Row):
+    type: Literal["authorization_revoked"]
+    finding_id: str
+    fingerprint: Sha256
+    batch_id: str
+    reason: str
+
+
+class WithdrawalRequestedRow(_Row):
+    type: Literal["withdrawal_requested"]
+    accusation_id: str
+    finding_id: str
+
+
+ApprovalRow = Annotated[
+    Union[ReviewRow, OtpIssuedRow, OtpAttemptRow, OtpConsumedRow, AccusationAuthorizedRow,
+          AuthorizationRevokedRow, WithdrawalRequestedRow],
+    Field(discriminator="type"),
+]
+ROW_ADAPTER: TypeAdapter[Any] = TypeAdapter(ApprovalRow)
+
+
+def parse_approvals(raw: bytes) -> tuple[list[Any], int | None]:
+    """(rows, number of the first damaged line or None). Every line must be one complete JSON
+    record of a known type, newline-terminated; anything else is damage and stops the parse."""
+    if not raw:
+        return [], None
+    lines = raw.split(b"\n")
+    rows = []
+    for number, line in enumerate(lines[:-1], 1):
+        try:
+            rows.append(ROW_ADAPTER.validate_json(line.decode("utf-8")))
+        except (ValueError, RecursionError):
+            return rows, number
+    if lines[-1] != b"":
+        return rows, len(lines)  # torn: the last record has no newline
+    return rows, None
+
+
+class _Session:
+    def __init__(self, store: ApprovalStore, f: Any, rows: list[Any], bad_line: int | None) -> None:
+        self._store, self._f, self.rows, self.bad_line = store, f, rows, bad_line
+
+    def require_intact(self) -> None:
+        if self.bad_line is not None:
+            raise ApiError(503, "approvals_corrupt",
+                           f"The approvals file is damaged at line {self.bad_line}; no decision can be recorded "
+                           "until it is repaired.")
+
+    def append(self, row: _Row) -> None:
+        self.require_intact()
+        data = row.model_dump(mode="json")
+        ROW_ADAPTER.validate_python(data)
+        text = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
+        self._f.seek(0, os.SEEK_END)
+        self._f.write(text.encode("utf-8"))  # one write, then flush + fsync
+        self._f.flush()
+        os.fsync(self._f.fileno())
+        self.rows.append(row)
+
 
 class ApprovalStore:
-    """Append-only `approvals.jsonl`: one JSON object per line, flushed and fsynced. A torn last line
-    is skipped when read and terminated before the next append."""
+    """Append-only approvals JSONL. `session()` holds a thread lock and an exclusive `flock` for
+    the whole read-check-append sequence, so two servers on one file cannot interleave."""
 
     def __init__(self, path: Path) -> None:
         self.path = path
-        self._lock = threading.Lock()
+        self._lock = threading.RLock()
 
-    def read(self) -> list[dict[str, Any]]:
+    def read(self) -> tuple[list[Any], int | None]:
         try:
-            text = self.path.read_text(encoding="utf-8", errors="replace")
+            return parse_approvals(self.path.read_bytes())
         except FileNotFoundError:
-            return []
-        out = []
-        for line in text.split("\n"):
-            if not line.strip():
-                continue
-            try:
-                row = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            if isinstance(row, dict) and isinstance(row.get("type"), str):
-                out.append(row)
-        return out
+            return [], None
 
-    def append(self, row: dict[str, Any]) -> None:
+    @contextlib.contextmanager
+    def session(self) -> Iterator[_Session]:
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        text = json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n"
         with self._lock, open(self.path, "a+b") as f:
             try:
                 import fcntl
@@ -257,49 +467,46 @@ class ApprovalStore:
                 fcntl.flock(f.fileno(), fcntl.LOCK_EX)
             except ImportError:  # pragma: no cover - non-POSIX
                 pass
-            f.seek(0, os.SEEK_END)
-            if f.tell() > 0:
-                f.seek(-1, os.SEEK_END)
-                if f.read(1) != b"\n":
-                    text = "\n" + text
-            f.write(text.encode("utf-8"))
-            f.flush()
-            os.fsync(f.fileno())
+            f.seek(0)
+            rows, bad = parse_approvals(f.read())
+            if bad is not None:
+                log.error("approvals file damaged at line %d; state-changing routes refuse until repaired", bad)
+            yield _Session(self, f, rows, bad)
 
 
 class _State:
-    """What `approvals.jsonl` says, replayed in order."""
+    """What the approvals file says for one run (rows of other runs are ignored), replayed in order."""
 
-    def __init__(self, rows: list[dict[str, Any]]) -> None:
-        self.reviews: dict[str, dict[str, Any]] = {}
-        self.authorized: dict[str, str] = {}  # finding_id -> fingerprint authorized
-        self.withdrawals: set[str] = set()
-        self.challenge: dict[str, Any] | None = None
+    def __init__(self, rows: list[Any], run_id: str) -> None:
+        self.reviews: dict[str, ReviewRow] = {}
+        self.auth: dict[str, AccusationAuthorizedRow] = {}
+        self.withdrawals: dict[str, WithdrawalRequestedRow] = {}
+        self.challenge: OtpIssuedRow | None = None
         self.attempts = 0
         self.consumed = False
         for row in rows:
-            kind = row.get("type")
-            if kind == "review":
-                self.reviews[row["finding_id"]] = row
-            elif kind == "accusation_authorized":
-                self.authorized.update(row.get("fingerprints", {}))
-            elif kind == "withdrawal_requested":
-                self.withdrawals.add(row["accusation_id"])
-            elif kind == "otp_issued":
+            if row.run_id != run_id:
+                continue
+            if isinstance(row, ReviewRow):
+                self.reviews[row.finding_id] = row
+            elif isinstance(row, AccusationAuthorizedRow):
+                for fid in row.finding_ids:
+                    self.auth[fid] = row
+            elif isinstance(row, AuthorizationRevokedRow):
+                self.auth.pop(row.finding_id, None)
+            elif isinstance(row, WithdrawalRequestedRow):
+                self.withdrawals[row.accusation_id] = row
+            elif isinstance(row, OtpIssuedRow):
                 self.challenge, self.attempts, self.consumed = row, 0, False
-            elif self.challenge and row.get("challenge_id") == self.challenge.get("challenge_id"):
-                if kind == "otp_attempt":
+            elif self.challenge is not None and row.challenge_id == self.challenge.challenge_id:
+                if isinstance(row, OtpAttemptRow):
                     self.attempts += 1
-                elif kind == "otp_consumed":
+                elif isinstance(row, OtpConsumedRow):
                     self.consumed = True
 
-
-def fingerprint(finding: Finding) -> str:
-    """Hash of what the auditor approves: the hypothesis, the person and the accusation text. A
-    decision recorded against another fingerprint no longer applies."""
-    data = {"hypothesis_id": finding.hypothesis_id, "person_id": finding.person_id,
-            "accusation": finding.accusation.model_dump(mode="json")}
-    return hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    def authorization(self, f: Finding) -> AccusationAuthorizedRow | None:
+        row = self.auth.get(f.finding_id)
+        return row if row is not None and row.fingerprints.get(f.finding_id) == fingerprint(f) else None
 
 
 # --- second factor providers ------------------------------------------------------------------
@@ -307,6 +514,10 @@ def fingerprint(finding: Finding) -> str:
 
 class OtpProviderError(Exception):
     """The 2FA provider failed. The message is safe to show: no secret, no phone number."""
+
+    def __init__(self, message: str, status: int = 502, code: str = "twofa_provider_error") -> None:
+        super().__init__(message)
+        self.status, self.code = status, code
 
 
 CheckResult = Literal["ok", "wrong", "expired"]
@@ -321,6 +532,9 @@ class OtpProvider(Protocol):
     def check(self, state: dict[str, Any], code: str) -> CheckResult:
         """Check a well-formed code against a started challenge."""
 
+    def cancel(self, state: dict[str, Any]) -> None:
+        """Best effort: end a challenge that a new one replaces."""
+
 
 def _scrypt(code: str, salt: bytes) -> bytes:
     return hashlib.scrypt(code.encode(), salt=salt, n=2**14, r=8, p=1, dklen=32)
@@ -328,12 +542,16 @@ def _scrypt(code: str, salt: bytes) -> bytes:
 
 class OfflineProvider:
     """No SMS: the code is logged and returned to the caller, so it proves nothing about who is at
-    the keyboard. Only a salted scrypt hash is persisted; comparison is constant-time."""
+    the keyboard (authorisations made with it always record `twofa_verified: false`). Only a salted
+    scrypt hash is persisted; comparison is constant-time."""
 
     mode = "offline"
 
+    def __init__(self, make_code: Callable[[int], str] | None = None) -> None:
+        self._make_code = make_code or (lambda n: "".join(str(secrets.randbelow(10)) for _ in range(n)))
+
     def start(self, ttl_s: int, code_length: int) -> tuple[dict[str, Any], dict[str, Any]]:
-        code = "".join(str(secrets.randbelow(10)) for _ in range(code_length))
+        code = self._make_code(code_length)
         salt = secrets.token_bytes(16)
         return {"salt": salt.hex(), "code_hash": _scrypt(code, salt).hex()}, {"offline_code": code}
 
@@ -341,17 +559,20 @@ class OfflineProvider:
         expected = bytes.fromhex(state["code_hash"])
         return "ok" if hmac.compare_digest(_scrypt(code, bytes.fromhex(state["salt"])), expected) else "wrong"
 
+    def cancel(self, state: dict[str, Any]) -> None:
+        return None
+
 
 class VonageProvider:
     """Vonage Verify v2 (SMS workflow), Basic auth with the API key and secret. Vonage generates and
-    checks the code; this side adds expiry, an attempt limit and a resend cooldown."""
+    checks the code; this side adds expiry, an attempt limit, a resend cooldown and batch binding,
+    and cancels a pending request before starting a new one."""
 
     mode = "vonage"
     _START_HINTS = {
         401: "check VONAGE_API_KEY / VONAGE_API_SECRET",
         402: "the Vonage account has no credit",
-        409: "a code is already pending for this number; use it or wait for it to expire",
-        422: "Vonage rejected the parameters; check VONAGE_VERIFY_TO",
+        422: "Vonage rejected the parameters; check VONAGE_VERIFY_TO and VONAGE_BRAND",
         429: "rate limited by Vonage; wait and retry",
     }
 
@@ -359,6 +580,8 @@ class VonageProvider:
                  client: httpx.Client | None = None, base_url: str = VONAGE_BASE_URL) -> None:
         if not (api_key and api_secret and to):
             raise ValueError("Vonage needs VONAGE_API_KEY, VONAGE_API_SECRET and VONAGE_VERIFY_TO")
+        if not 1 <= len(brand) <= VONAGE_BRAND_MAX:
+            raise ValueError(f"VONAGE_BRAND must be 1 to {VONAGE_BRAND_MAX} characters")
         self._auth = (api_key, api_secret)
         self._to = re.sub(r"\D", "", to).removeprefix("00")
         self._brand = brand
@@ -368,16 +591,19 @@ class VonageProvider:
     def __repr__(self) -> str:
         return f"VonageProvider(to={mask_phone(self._to)!r})"
 
-    def _post(self, path: str, body: dict[str, Any]) -> httpx.Response:
+    def _send(self, method: str, path: str, body: dict[str, Any] | None = None) -> httpx.Response:
         try:
-            return self._client.post(self._base + path, json=body, auth=self._auth)
+            return self._client.request(method, self._base + path, json=body, auth=self._auth)
         except httpx.HTTPError as exc:
             raise OtpProviderError(f"Vonage Verify is unreachable ({type(exc).__name__})") from None
 
     def start(self, ttl_s: int, code_length: int) -> tuple[dict[str, Any], dict[str, Any]]:
         body = {"brand": self._brand, "workflow": [{"channel": "sms", "to": self._to}],
                 "code_length": code_length, "channel_timeout": max(60, min(900, ttl_s))}
-        r = self._post("/v2/verify", body)
+        r = self._send("POST", "/v2/verify", body)
+        if r.status_code == 409:
+            raise OtpProviderError("Vonage still has a code pending for this number; use the last code or wait "
+                                   "until it expires.", status=409, code="otp_pending")
         if r.status_code != 202:
             hint = self._START_HINTS.get(r.status_code, "Vonage error")
             raise OtpProviderError(f"Vonage Verify refused to send the code (HTTP {r.status_code}: {hint})")
@@ -390,7 +616,7 @@ class VonageProvider:
         return {"vonage_request_id": request_id}, {"sent_to": mask_phone(self._to)}
 
     def check(self, state: dict[str, Any], code: str) -> CheckResult:
-        r = self._post(f"/v2/verify/{quote(str(state['vonage_request_id']), safe='')}", {"code": code})
+        r = self._send("POST", f"/v2/verify/{quote(str(state['vonage_request_id']), safe='')}", {"code": code})
         if r.status_code == 200:
             try:
                 status = r.json().get("status")
@@ -402,6 +628,15 @@ class VonageProvider:
         if r.status_code in (404, 410):
             return "expired"
         raise OtpProviderError(f"Vonage Verify could not check the code (HTTP {r.status_code})")
+
+    def cancel(self, state: dict[str, Any]) -> None:
+        try:
+            r = self._send("DELETE", f"/v2/verify/{quote(str(state['vonage_request_id']), safe='')}")
+        except OtpProviderError as exc:
+            log.warning("could not cancel the pending Vonage request: %s", exc)
+            return
+        if r.status_code not in (200, 204, 404, 409, 410):
+            log.warning("could not cancel the pending Vonage request (HTTP %d)", r.status_code)
 
 
 # --- request bodies ---------------------------------------------------------------------------
@@ -420,6 +655,10 @@ def _unique(ids: list[str]) -> list[str]:
 class ReviewBody(_Body):
     decision: Literal["approved", "rejected"]
     reason: str | None = None
+    # The fingerprint of the finding as the auditor saw it (`findings[].fingerprint` in GET /snapshot).
+    # `text_sha256` is accepted as another name for the same value.
+    fingerprint: Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")] | None = Field(
+        default=None, validation_alias=AliasChoices("fingerprint", "text_sha256"))
 
 
 class OtpBody(_Body):
@@ -444,6 +683,15 @@ class AccuseBody(_Body):
 # --- app --------------------------------------------------------------------------------------
 
 
+def default_approvals_path(run_dir: Path) -> Path:
+    """`run_dir/approvals.jsonl`, except for a run directory inside the repo's `tests/` (the golden
+    mocks): then `out/approvals-<run-dir-name>.jsonl`, which git ignores."""
+    resolved = run_dir.resolve()
+    if resolved.is_relative_to(TESTS_DIR.resolve()):
+        return DEFAULT_OUT_DIR / f"approvals-{resolved.name}.jsonl"
+    return run_dir / "approvals.jsonl"
+
+
 def create_app(
     run_dir: Path | str,
     records_dir: Path | str | None = None,
@@ -454,19 +702,23 @@ def create_app(
     otp_provider: OtpProvider | None = None,
     approvals_path: Path | str | None = None,
     cors_origins: tuple[str, ...] | list[str] = DEFAULT_CORS_ORIGINS,
+    allowed_hosts: tuple[str, ...] | list[str] = DEFAULT_ALLOWED_HOSTS,
     clock: Callable[[], float] = time.time,
     otp_ttl_s: int = OTP_TTL_S,
     otp_max_attempts: int = OTP_MAX_ATTEMPTS,
     otp_cooldown_s: int = OTP_COOLDOWN_S,
     otp_code_length: int = OTP_CODE_LENGTH,
 ) -> FastAPI:
-    """The API over `run_dir` (snapshot.json, run.jsonl, approvals.jsonl). `records_dir` and
-    `documents_dir` default to `run_dir/records` and `run_dir/documents`. The 2FA mode is
-    `twofa_mode`, else `settings.twofa_mode` (default offline); vonage without credentials fails
-    here, at startup, rather than falling back to offline."""
+    """The API over `run_dir` (snapshot.json, run.jsonl). `records_dir` / `documents_dir` default to
+    `run_dir/records` / `run_dir/documents`; the approvals file to `default_approvals_path`, and it
+    may never be inside the repo's `tests/`. The 2FA mode is `twofa_mode`, else
+    `settings.twofa_mode` (default offline); vonage without credentials fails here, at startup."""
     run_dir = Path(run_dir)
     records_dir = Path(records_dir) if records_dir is not None else run_dir / "records"
     documents_dir = Path(documents_dir) if documents_dir is not None else run_dir / "documents"
+    approvals = Path(approvals_path) if approvals_path is not None else default_approvals_path(run_dir)
+    if approvals.resolve().is_relative_to(TESTS_DIR.resolve()):
+        raise ValueError("the approvals file must not be inside the repository's tests/ directory")
     settings = settings if settings is not None else load_settings()
     mode = twofa_mode or settings.twofa_mode
     if mode not in ("offline", "vonage"):
@@ -485,12 +737,13 @@ def create_app(
     snapshot_file = _Watched(run_dir / "snapshot.json", _parse_snapshot, "snapshot.json")
     runlog_file = _Watched(run_dir / "run.jsonl", _parse_runlog, "run.jsonl", empty=[])
     index_file = _Watched(records_dir / "index.csv", _parse_index, "records index.csv", empty=frozenset())
-    store = ApprovalStore(Path(approvals_path) if approvals_path is not None else run_dir / "approvals.jsonl")
-    lock = threading.RLock()
+    store = ApprovalStore(approvals)
 
-    app = FastAPI(title="Audit Clue API", docs_url=None, redoc_url=None, openapi_url=None)
+    app = FastAPI(title="Audit Clue API", docs_url=None, redoc_url=None, openapi_url=None, redirect_slashes=False)
+    app.state.approvals_path = approvals
     app.add_middleware(CORSMiddleware, allow_origins=list(cors_origins), allow_credentials=False,
                        allow_methods=["GET", "POST", "DELETE"], allow_headers=["content-type"])
+    app.add_middleware(_Guard, hosts={h.lower() for h in allowed_hosts}, origins=set(cors_origins))
     _install_error_handlers(app)
     log.info("serving run dir %s, 2FA mode %s", run_dir.name, mode)
 
@@ -500,16 +753,23 @@ def create_app(
             raise ApiError(503, "snapshot_unavailable", "No valid snapshot has been written yet.")
         return snap
 
-    def effective_review(f: Finding, state: _State) -> Review:
-        if f.review.decision is not None or f.verification_status != "passed" or f.external_status != "not_accused":
+    def effective_review(f: Finding, state: _State | None) -> Review:
+        if state is None or f.review.decision is not None or f.verification_status != "passed" \
+                or f.external_status != "not_accused":
             return f.review
         row = state.reviews.get(f.finding_id)
-        if row is None or row.get("fingerprint") != fingerprint(f):
+        if row is None or row.fingerprint != fingerprint(f):
             return f.review
-        return Review(decision=row["decision"], reason=row["reason"], at=row["at"])
+        return Review(decision=row.decision, reason=row.reason, at=row.at)
 
-    def is_authorized(f: Finding, state: _State) -> bool:
-        return state.authorized.get(f.finding_id) == fingerprint(f)
+    def finding_view(f: Finding, state: _State | None, review: Review | None = None) -> dict[str, Any]:
+        auth = state.authorization(f) if state is not None and f.external_status == "not_accused" else None
+        update: dict[str, Any] = {"review": review or effective_review(f, state), "fingerprint": fingerprint(f)}
+        if auth is not None:
+            update["authorization"] = FindingAuthorization(status="authorized", batch_id=auth.batch_id, at=auth.at,
+                                                           twofa_mode=auth.twofa_mode,
+                                                           twofa_verified=auth.twofa_verified)
+        return f.model_copy(update=update).model_dump(mode="json")
 
     def find(snap: Snapshot, finding_id: str) -> Finding:
         for f in snap.findings:
@@ -517,25 +777,38 @@ def create_app(
                 return f
         raise ApiError(404, "not_found", f"No finding {finding_id}.")
 
-    def check_eligible(snap: Snapshot, state: _State, finding_id: str) -> Finding:
-        f = find(snap, finding_id)
+    def check_approved(f: Finding, state: _State) -> None:
         if f.external_status != "not_accused":
-            raise ApiError(409, "already_accused", f"Finding {finding_id} has already been accused.")
-        if is_authorized(f, state):
-            raise ApiError(409, "already_authorized", f"Finding {finding_id} is already authorized for accusation.")
+            raise ApiError(409, "already_accused", f"Finding {f.finding_id} has already been accused.")
+        if f.verification_status != "passed":
+            raise ApiError(409, "not_verified", f"Finding {f.finding_id} has not passed verification.")
         if effective_review(f, state).decision != "approved":
-            raise ApiError(409, "not_approved", f"Finding {finding_id} is not approved.")
-        return f
+            raise ApiError(409, "not_approved", f"Finding {f.finding_id} is not approved.")
+
+    def needs_authorization(f: Finding, state: _State, real_code: bool) -> bool:
+        """Not authorised yet, or authorised without a real second factor while one is being given."""
+        auth = state.authorization(f)
+        return auth is None or (real_code and not auth.twofa_verified)
+
+    def row_base() -> dict[str, Any]:
+        return {"v": 1, "at": _iso(clock())}
 
     # -- read routes --
 
     @app.get("/snapshot")
     def get_snapshot() -> JSONResponse:
         snap = snapshot()
+        rows, bad = store.read()
+        if bad is not None:
+            log.warning("approvals file damaged at line %d; snapshot served without the auditor's decisions", bad)
+        state = _State(rows, snap.run_id) if bad is None else None
         data = dump_snapshot(snap)
-        state = _State(store.read())
-        for f, out in zip(snap.findings, data["findings"]):
-            out["review"] = effective_review(f, state).model_dump(mode="json")
+        data["findings"] = [finding_view(f, state) for f in snap.findings]
+        if state is not None:
+            for acc, out in zip(snap.accusations, data["accusations"]):
+                row = state.withdrawals.get(acc.accusation_id or "")
+                if row is not None and acc.status == "sent":
+                    out["withdrawal_requested_at"] = row.at
         return JSONResponse(data)
 
     @app.get("/runlog")
@@ -546,85 +819,113 @@ def create_app(
                         headers={"Cache-Control": "no-store"})
 
     @app.get("/documents/{document_id}")
-    def get_document(document_id: str) -> Response:
+    def get_document(document_id: str, inline: bool = False) -> Response:
         doc = next((d for d in snapshot().documents if d.document_id == document_id), None)
-        path = _safe_file(documents_dir, doc.filename) if doc is not None and doc.filename else None
-        if doc is None or path is None or "/" in (doc.filename or ""):
+        name = doc.filename if doc is not None else None
+        path = _safe_file(documents_dir, name) if name and "/" not in name else None
+        if path is None:
             raise ApiError(404, "not_found", "No such document.")
         if doc.sha256 is not None and hashlib.sha256(path.read_bytes()).hexdigest() != doc.sha256:
             log.error("document %s does not match its sha256 in the snapshot", document_id)
             raise ApiError(409, "document_changed", "The cached document does not match the snapshot's sha256.")
-        content_type = doc.content_type or DOCUMENT_TYPES.get(path.suffix.lower(), "application/octet-stream")
-        return _file_response(path, content_type, path.name)
+        return _file_response(path, doc.content_type, inline)
 
     @app.get("/records/{path:path}")
-    def get_record(path: str) -> Response:
+    def get_record(path: str, inline: bool = False) -> Response:
         listed = index_file.get()
         target = _safe_file(records_dir, path) if path == "index.csv" or path in listed else None
         if target is None:
             raise ApiError(404, "not_found", "No such record.")
-        return _file_response(target, RECORD_TYPES.get(target.suffix.lower(), "application/octet-stream"),
-                              target.name)
+        return _file_response(target, None, inline)
 
     # -- review --
 
     @app.post("/findings/{finding_id}/review")
     def post_review(finding_id: str, body: ReviewBody) -> JSONResponse:
-        with lock:
+        with store.session() as s:
+            s.require_intact()
             snap = snapshot()
-            state = _State(store.read())
+            state = _State(s.rows, snap.run_id)
             f = find(snap, finding_id)
             if f.verification_status != "passed":
                 raise ApiError(409, "not_verified", f"Finding {finding_id} has not passed verification.")
             if f.review.decision is not None or f.external_status != "not_accused":
                 raise ApiError(409, "already_decided", f"Finding {finding_id} was already decided in this run.")
-            if is_authorized(f, state):
-                raise ApiError(409, "already_authorized", f"Finding {finding_id} is already authorized for accusation.")
+            current = fingerprint(f)
+            if body.fingerprint is not None and body.fingerprint != current:
+                raise ApiError(409, "text_changed", "The accusation changed since you read it; review the current text.",
+                               details={"fingerprint": current, "accusation": f.accusation.model_dump(mode="json")})
             reason = (body.reason or "").strip() or None
             if body.decision == "rejected" and reason is None:
                 raise ApiError(400, "reason_required", "A reason is required to reject a finding.")
-            review = Review(decision=body.decision, reason=reason, at=_iso(clock()))
-            store.append({"type": "review", "finding_id": finding_id, "decision": review.decision,
-                          "reason": review.reason, "at": review.at, "fingerprint": fingerprint(f)})
-            log.info("review recorded: %s %s", finding_id, review.decision)
-            return JSONResponse(f.model_copy(update={"review": review}).model_dump(mode="json"))
+            auth = state.authorization(f)
+            if auth is not None:
+                if body.decision == "approved":
+                    raise ApiError(409, "already_authorized",
+                                   f"Finding {finding_id} is already authorized for accusation.")
+                s.append(AuthorizationRevokedRow(**row_base(), run_id=snap.run_id, type="authorization_revoked",
+                                                 finding_id=finding_id, fingerprint=current,
+                                                 batch_id=auth.batch_id, reason=reason or ""))
+                log.info("authorization of %s revoked (batch %s)", finding_id, auth.batch_id)
+            row = ReviewRow(**row_base(), run_id=snap.run_id, type="review", finding_id=finding_id,
+                            hypothesis_id=f.hypothesis_id, person_id=f.person_id, decision=body.decision,
+                            reason=reason, fingerprint=current)
+            s.append(row)
+            log.info("review recorded: %s %s", finding_id, row.decision)
+            state = _State(s.rows, snap.run_id)
+            return JSONResponse(finding_view(f, state))
 
     # -- second factor and accusation authorization --
 
     @app.post("/accusations/otp")
     def post_otp(body: OtpBody | None = None) -> JSONResponse:
-        with lock:
+        with store.session() as s:
+            s.require_intact()
             snap = snapshot()
-            state = _State(store.read())
-            bound = body.finding_ids if body is not None else None
-            if bound is not None:
-                for fid in bound:
-                    check_eligible(snap, state, fid)
+            state = _State(s.rows, snap.run_id)
+            real = mode == "vonage"
+            if body is not None and body.finding_ids is not None:
+                targets = []
+                for fid in body.finding_ids:
+                    f = find(snap, fid)
+                    check_approved(f, state)
+                    if not needs_authorization(f, state, real):
+                        raise ApiError(409, "already_authorized", f"Finding {fid} is already authorized for accusation.")
+                    targets.append(f)
             else:
-                eligible = []
+                targets = []
                 for f in snap.findings:
                     try:
-                        eligible.append(check_eligible(snap, state, f.finding_id))
+                        check_approved(f, state)
                     except ApiError:
-                        pass
-                if not eligible:
+                        continue
+                    if needs_authorization(f, state, real):
+                        targets.append(f)
+                if not targets:
                     raise ApiError(409, "nothing_to_accuse", "No approved finding is waiting for accusation.")
             now = clock()
             if state.challenge is not None:
-                wait = state.challenge.get("issued_epoch", 0) + otp_cooldown_s - now
+                wait = state.challenge.issued_epoch + otp_cooldown_s - now
                 if wait > 0:
                     raise ApiError(429, "otp_cooldown", f"A code was just issued; wait {int(wait) + 1} s.",
                                    {"Retry-After": str(int(wait) + 1)})
+            old = state.challenge if state.challenge is not None and not state.consumed else None
+            if old is not None and old.mode == mode:
+                otp_provider.cancel(old.model_dump())
             try:
                 persisted, public = otp_provider.start(otp_ttl_s, otp_code_length)
             except OtpProviderError as exc:
                 log.error("2FA provider failed: %s", exc)
-                raise ApiError(502, "twofa_provider_error", str(exc)) from None
-            challenge_id = secrets.token_hex(8)
-            store.append({"type": "otp_issued", "challenge_id": challenge_id, "mode": mode,
-                          "issued_at": _iso(now), "issued_epoch": now, "expires_epoch": now + otp_ttl_s,
-                          "finding_ids": bound, **persisted})
-            out: dict[str, Any] = {"twofa_mode": mode, "expires_at": _iso(now + otp_ttl_s), **public}
+                raise ApiError(exc.status, exc.code, str(exc)) from None
+            if old is not None:
+                s.append(OtpConsumedRow(**row_base(), run_id=snap.run_id, type="otp_consumed",
+                                        challenge_id=old.challenge_id, reason="replaced"))
+            s.append(OtpIssuedRow(**row_base(), run_id=snap.run_id, type="otp_issued",
+                                  challenge_id=secrets.token_hex(8), mode=mode, issued_epoch=now,
+                                  expires_epoch=now + otp_ttl_s,
+                                  fingerprints={f.finding_id: fingerprint(f) for f in targets}, **persisted))
+            out: dict[str, Any] = {"twofa_mode": mode, "expires_at": _iso(now + otp_ttl_s),
+                                   "finding_ids": [f.finding_id for f in targets], **public}
             if mode == "offline":
                 out["notice"] = ("OFFLINE MODE: no SMS was sent and this code is not a second factor. "
                                  "It is shown here and in the server log only for development.")
@@ -634,31 +935,33 @@ def create_app(
                 log.info("2FA code sent via %s to %s", mode, public.get("sent_to", "the auditor"))
             return JSONResponse(out)
 
-    def verify_code(state: _State, code: str, finding_ids: list[str]) -> None:
+    def verify_code(s: _Session, state: _State, run_id: str, code: str, targets: list[Finding]) -> None:
         ch = state.challenge
-        if ch is None or state.consumed or ch.get("mode") != mode:
+        if ch is None or state.consumed or ch.mode != mode:
             raise ApiError(403, "otp_missing", "No active code; request a new one.")
-        if clock() >= ch["expires_epoch"]:
+        if clock() >= ch.expires_epoch:
             raise ApiError(403, "otp_expired", "The code has expired; request a new one.")
         if state.attempts >= otp_max_attempts:
             raise ApiError(403, "otp_attempts_exhausted", "Too many wrong codes; request a new one.")
-        if ch.get("finding_ids") is not None and sorted(ch["finding_ids"]) != sorted(finding_ids):
-            raise ApiError(403, "otp_batch_mismatch", "This code was issued for a different batch of findings.")
-        cid = ch["challenge_id"]
-        store.append({"type": "otp_attempt", "challenge_id": cid, "at": _iso(clock())})
+        if ch.fingerprints != {f.finding_id: fingerprint(f) for f in targets}:
+            raise ApiError(403, "otp_batch_mismatch",
+                           "This code was issued for a different batch of findings (or their text changed).")
+        s.append(OtpAttemptRow(**row_base(), run_id=run_id, type="otp_attempt", challenge_id=ch.challenge_id))
         if re.fullmatch(rf"\d{{{otp_code_length}}}", code):
             try:
-                result = otp_provider.check(ch, code)
+                result = otp_provider.check(ch.model_dump(), code)
             except OtpProviderError as exc:
                 log.error("2FA provider failed: %s", exc)
-                raise ApiError(502, "twofa_provider_error", str(exc)) from None
+                raise ApiError(exc.status, exc.code, str(exc)) from None
         else:
             result = "wrong"
         if result == "ok":
-            store.append({"type": "otp_consumed", "challenge_id": cid, "at": _iso(clock())})
+            s.append(OtpConsumedRow(**row_base(), run_id=run_id, type="otp_consumed",
+                                    challenge_id=ch.challenge_id, reason="verified"))
             return
         if result == "expired":
-            store.append({"type": "otp_consumed", "challenge_id": cid, "at": _iso(clock())})
+            s.append(OtpConsumedRow(**row_base(), run_id=run_id, type="otp_consumed",
+                                    challenge_id=ch.challenge_id, reason="expired"))
             raise ApiError(403, "otp_expired", "The code has expired; request a new one.")
         left = otp_max_attempts - state.attempts - 1
         raise ApiError(403, "otp_wrong", f"Wrong code; {left} attempt{'s' if left != 1 else ''} left."
@@ -666,34 +969,44 @@ def create_app(
 
     @app.post("/accusations", status_code=202)
     def post_accusations(body: AccuseBody) -> JSONResponse:
-        with lock:
+        with store.session() as s:
+            s.require_intact()
             snap = snapshot()
-            state = _State(store.read())
-            batch = [check_eligible(snap, state, fid) for fid in body.finding_ids]
-            if body.otp_code is None:
-                if mode != "offline":
-                    raise ApiError(403, "otp_required", "A one-time code is required.")
-                verified = False
-            else:
-                verify_code(state, body.otp_code, body.finding_ids)
-                verified = True
-            batch_id = "B-" + secrets.token_hex(6)
-            store.append({"type": "accusation_authorized", "batch_id": batch_id,
-                          "finding_ids": body.finding_ids,
-                          "fingerprints": {f.finding_id: fingerprint(f) for f in batch},
-                          "profile": snap.profile, "twofa_mode": mode, "twofa_verified": verified,
-                          "challenge_id": state.challenge["challenge_id"] if verified and state.challenge else None,
-                          "at": _iso(clock())})
-            log.info("batch %s authorized (not sent): %s", batch_id, ", ".join(body.finding_ids))
+            state = _State(s.rows, snap.run_id)
+            batch = [find(snap, fid) for fid in body.finding_ids]
+            for f in batch:
+                check_approved(f, state)
+            real = mode == "vonage" and body.otp_code is not None
+            targets = [f for f in batch if needs_authorization(f, state, real)]
+            results = {f.finding_id: "authorized" if f in targets else "already_authorized" for f in batch}
+            batch_id = None
+            verified = False
+            if targets:
+                if body.otp_code is None:
+                    if snap.profile == "final" and mode == "vonage":
+                        raise ApiError(403, "otp_required", "A one-time code is required on the Final.")
+                else:
+                    verify_code(s, state, snap.run_id, body.otp_code, targets)
+                    verified = mode == "vonage"  # an offline code is not a second factor
+                batch_id = "B-" + secrets.token_hex(6)
+                s.append(AccusationAuthorizedRow(
+                    **row_base(), run_id=snap.run_id, type="accusation_authorized", batch_id=batch_id,
+                    profile=snap.profile, twofa_mode=mode, twofa_verified=verified,
+                    challenge_id=state.challenge.challenge_id if verified and state.challenge else None,
+                    finding_ids=[f.finding_id for f in targets],
+                    fingerprints={f.finding_id: fingerprint(f) for f in targets}))
+                log.info("batch %s authorized (not sent): %s", batch_id, ", ".join(f.finding_id for f in targets))
             return JSONResponse({
-                "batch_id": batch_id, "status": "authorized", "twofa_mode": mode, "twofa_verified": verified,
-                "accusations": [{"finding_id": f.finding_id, "status": "authorized", "accusation_id": None,
+                "batch_id": batch_id, "status": "authorized" if targets else "already_authorized",
+                "twofa_mode": mode, "twofa_verified": verified,
+                "accusations": [{"finding_id": f.finding_id, "status": results[f.finding_id], "accusation_id": None,
                                  "http_status": None, "practice_result": None} for f in batch],
             }, status_code=202)
 
     @app.delete("/accusations/{accusation_id}", status_code=202)
     def delete_accusation(accusation_id: str) -> JSONResponse:
-        with lock:
+        with store.session() as s:
+            s.require_intact()
             snap = snapshot()
             if snap.profile != "final":
                 raise ApiError(409, "practice_no_withdrawal", "Practice accusations cannot be withdrawn.")
@@ -702,10 +1015,10 @@ def create_app(
                 raise ApiError(404, "not_found", f"No accusation {accusation_id}.")
             if acc.status != "sent":
                 raise ApiError(409, "not_sent", f"Accusation {accusation_id} is {acc.status}, not sent.")
-            if accusation_id in _State(store.read()).withdrawals:
+            if accusation_id in _State(s.rows, snap.run_id).withdrawals:
                 raise ApiError(409, "already_requested", f"Withdrawal of {accusation_id} was already requested.")
-            store.append({"type": "withdrawal_requested", "accusation_id": accusation_id,
-                          "finding_id": acc.finding_id, "at": _iso(clock())})
+            s.append(WithdrawalRequestedRow(**row_base(), run_id=snap.run_id, type="withdrawal_requested",
+                                            accusation_id=accusation_id, finding_id=acc.finding_id))
             log.info("withdrawal requested (not sent): %s", accusation_id)
             return JSONResponse({"accusation_id": accusation_id, "finding_id": acc.finding_id,
                                  "status": "withdrawal_requested"}, status_code=202)
@@ -721,16 +1034,20 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--documents-dir", type=Path, help="cached documents (default: RUN_DIR/documents)")
     parser.add_argument("--dataset", choices=("practice", "final"),
                         help="take records and documents from data/<dataset>/ unless given explicitly")
-    parser.add_argument("--approvals-file", type=Path, help="default: RUN_DIR/approvals.jsonl")
+    parser.add_argument("--approvals-file", type=Path,
+                        help="default: RUN_DIR/approvals.jsonl, or out/approvals-<name>.jsonl for a run dir in tests/")
     parser.add_argument("--twofa", choices=("offline", "vonage"),
                         help="2FA mode (default: AUDIT_CLUE_TWOFA, else offline); vonage sends real SMS")
     parser.add_argument("--cors-origin", action="append", help="allowed frontend origin (repeatable; "
                         f"default: {', '.join(DEFAULT_CORS_ORIGINS)})")
+    parser.add_argument("--allow-host", action="append", default=[],
+                        help=f"extra allowed Host name (repeatable; always: {', '.join(DEFAULT_ALLOWED_HOSTS)})")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    logging.getLogger("httpx").setLevel(logging.WARNING)  # it logs Vonage request URLs at INFO
     records, documents = args.records_dir, args.documents_dir
     if args.dataset:
         base = case_dir(args.dataset)
@@ -739,7 +1056,9 @@ def main(argv: list[str] | None = None) -> None:
     run_dir = args.run_dir if args.run_dir.is_absolute() else Path.cwd() / args.run_dir
     app = create_app(run_dir, records, documents, load_settings(REPO_ROOT / ".env"), twofa_mode=args.twofa,
                      approvals_path=args.approvals_file,
-                     cors_origins=tuple(args.cors_origin) if args.cors_origin else DEFAULT_CORS_ORIGINS)
+                     cors_origins=tuple(args.cors_origin) if args.cors_origin else DEFAULT_CORS_ORIGINS,
+                     allowed_hosts=(*DEFAULT_ALLOWED_HOSTS, *args.allow_host))
+    log.info("approvals file: %s", app.state.approvals_path.name)
 
     import uvicorn
 
