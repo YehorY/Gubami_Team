@@ -1,4 +1,4 @@
-"""The investigation loop: every stage chained, one metered request per step.
+"""The investigation loop: every stage chained; each step requests a batch of entries and rebuilds once.
 
 `prepare()` computes everything that costs nothing: the database (ingested only if missing), the people
 graph, ledger leads, facts from documents already held, cross-checks and case files. `step()` then asks the
@@ -6,6 +6,12 @@ selector for one entry, requests it through the PBC gateway (the only metered ca
 documents, re-runs the cross-checks, rebuilds the case files and logs what changed to
 `data/<dataset>/state/steps.jsonl`. `run()` repeats until the selector stops, the unit cap is reached or
 `max_steps` is done. Nothing here ever calls the accuse endpoint.
+
+Paid work is never lost: listed documents missing on disk are downloaded (free) before every step and in
+`prepare()`, and an entry counts as held only when its documents are on disk; an intent line goes to
+steps.jsonl before any request and a completion line after, and an intent without completion is finished on
+restart without a new request; an entry the API refuses (unknown, too broad, no evidence) is recorded in
+state/refused.jsonl and never chosen again.
 
 Caching: ledger leads are computed once in `prepare()`; the reader keeps one cache file per document, so a
 step reads only new documents; ledger preparers/approvers are queried once per entry. Cross-check findings
@@ -29,12 +35,19 @@ from auditclue.people import PeopleGraph
 from auditclue.selector import Choice, Strategy, next_request, ranking, subject_key, why_stopped
 
 STEPS_LOG = "steps.jsonl"
+REFUSED_LOG = "refused.jsonl"
 RANKING_TOP = 10
 
 
 class StepResult(BaseModel):
     step: int
     choice: dict
+    choices: list[dict] = Field(default_factory=list)
+    requested: list[str] = Field(default_factory=list)
+    problems: dict[str, str] = Field(default_factory=dict)
+    download_errors: dict[str, str] = Field(default_factory=dict)
+    units_before: int = 0
+    meta: dict = Field(default_factory=dict)
     documents: list[dict] = Field(default_factory=list)
     new_facts: int = 0
     mismatches_added: list[dict] = Field(default_factory=list)
@@ -61,13 +74,13 @@ class Investigation:
 
     def __init__(self, dataset: str, settings: Settings, *, unit_cap: int, strategy: Strategy = "utility",
                  llm=None, dry_run: bool = False, allow_final: bool = False, seed: int = 0, db=None,
-                 transport=None, extra_leads: list[Lead] | None = None):
+                 transport=None, extra_leads: list[Lead] | None = None, batch: int = 1):
         from auditclue.pbc import PbcGateway
 
         if dataset == "final" and not allow_final and not dry_run:
             raise PermissionError("dataset final needs allow_final (a dry run may prepare it without)")
         self.dataset, self.settings, self.strategy, self.seed = dataset, settings, strategy, seed
-        self.llm, self.dry_run = llm, dry_run
+        self.llm, self.dry_run, self.batch = llm, dry_run, max(1, batch)
         self.gateway = PbcGateway(dataset, settings, unit_cap=unit_cap, dry_run=dry_run, allow_final=allow_final,
                                   transport=transport)
         self.db = db
@@ -85,8 +98,11 @@ class Investigation:
         self.timing: dict[str, float] = {}
         self.stop_reason = ""
         self._dry_held: set[str] = set()
+        self._missing: dict[str, list[str]] = {}  # held entry -> documents listed but not on disk
         self.state_dir = case_dir(dataset) / "state"
         self.steps_path = self.state_dir / STEPS_LOG
+        self.refused_path = self.state_dir / REFUSED_LOG
+        self.refused: dict[str, str] = self._load_refused()
 
     # ------------------------------------------------------------ helpers
 
@@ -165,13 +181,108 @@ class Investigation:
         return out
 
     def _held(self):
+        """What the selector treats as held: logged with every document on disk, refused by the API, or
+        planned in this dry run. A charged entry whose documents are missing is offered again (re-asking it
+        is answered from the log, uncharged, and retries the free download)."""
         inv = self
 
         class Held:
             def held(self, entry_id: str) -> bool:
-                return entry_id in inv._dry_held or inv.gateway.held(entry_id)
+                if entry_id in inv._dry_held or entry_id in inv.refused:
+                    return True
+                return inv.gateway.held(entry_id) and entry_id not in inv._missing
 
         return Held()
+
+    # ------------------------------------------------------------ paid work is never lost
+
+    def missing_documents(self) -> dict[str, list[str]]:
+        """Held entry -> documents a charged request listed that are not on disk."""
+        from auditclue.pbc import PbcGateway
+
+        probe = PbcGateway(self.dataset, Settings(token="", gemini_keys=[]), unit_cap=0, dry_run=True)
+        missing: dict[str, list[str]] = {}
+        for entry in dict.fromkeys(e for record in probe.log() for e in record.get("entry_ids") or []):
+            gone = [d.document_id for d in probe.documents_for(entry) if not d.path.exists()]
+            if gone:
+                missing[entry] = gone
+        return missing
+
+    def fetch_missing(self) -> dict[str, str]:
+        """Download (free) every listed document that is not on disk; entry -> error for those still missing."""
+        from auditclue.pbc import PbcError
+
+        self._missing = self.missing_documents()
+        errors = {}
+        if self.dry_run:
+            return {e: "dry run: not downloaded" for e in self._missing}
+        for entry in list(self._missing):
+            try:
+                self.gateway.documents_for(entry)
+            except PbcError as exc:
+                errors[entry] = str(exc)[:200]
+        self._missing = self.missing_documents()
+        return errors
+
+    def _load_refused(self) -> dict[str, str]:
+        out = {}
+        if self.refused_path.exists():
+            for line in self.refused_path.read_text(encoding="utf-8").splitlines():
+                try:
+                    row = json.loads(line)
+                    out[row["entry_id"]] = row.get("reason", "refused")
+                except (ValueError, KeyError, TypeError):
+                    continue
+        return out
+
+    def _refuse(self, entry_id: str, reason: str) -> None:
+        self.refused[entry_id] = reason
+        self.refused_path.parent.mkdir(parents=True, exist_ok=True)
+        with self.refused_path.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps({"entry_id": entry_id, "reason": reason, "at": _now()}) + "\n")
+
+    def _meta(self) -> dict:
+        return {"dataset": self.dataset, "strategy": self.strategy, "seed": self.seed, "unit_cap": self.gateway.unit_cap,
+                "llm": self.llm is not None}
+
+    def _log_lines(self) -> list[dict]:
+        if not self.steps_path.exists():
+            return []
+        out = []
+        for line in self.steps_path.read_text(encoding="utf-8").splitlines():
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(row, dict):
+                out.append(row)
+        return out
+
+    def finish_open_steps(self) -> list[int]:
+        """Steps with an intent line but no completion (a crash or interrupt after choosing): finish them from
+        the logs without a new request. Their documents were read by `prepare()`."""
+        lines = self._log_lines()
+        done = {r.get("step") for r in lines if r.get("type", "step") == "step"}
+        finished = []
+        for intent in (r for r in lines if r.get("type") == "intent" and r.get("step") not in done):
+            entries = [c["entry_id"] for c in intent.get("choices") or [intent.get("choice", {})] if c]
+            held = [e for e in entries if self.gateway.held(e)]
+            self._append_line({"type": "step", "step": intent["step"], "at": _now(), **self._meta(),
+                               "choice": intent.get("choice", {}), "choices": intent.get("choices", []),
+                               "requested": held, "not_requested": [e for e in entries if e not in held],
+                               "finished_on_restart": True, "units_before": intent.get("units_before"),
+                               "units_used": self.gateway.units_used(), "documents": [], "new_facts": 0,
+                               "mismatches_added": [], "status_changes": [],
+                               "ranking_before": intent.get("ranking_before", []), "ranking_after": [],
+                               "timing": {}, "note": "completed after a restart: its documents were read by prepare(), "
+                                                     "so its status changes are merged into the prepared state"})
+            finished.append(intent["step"])
+        return finished
+
+    def _append_line(self, row: dict) -> None:
+        self.steps_path.parent.mkdir(parents=True, exist_ok=True)
+        with self.steps_path.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(row, ensure_ascii=False) + "\n")
 
     def _rank(self) -> list[dict]:
         return ranking(self.leads, self.cases, self._held(), top=RANKING_TOP, held_kinds=self.held_kinds())
@@ -194,12 +305,16 @@ class Investigation:
         with self._timed(timing, "leads"):
             self.leads, self.lead_notes = run_all(self.db, self.people)
             self.leads += self.extra_leads
+        with self._timed(timing, "download"):
+            self.download_errors = self.fetch_missing()
         with self._timed(timing, "read"):
             self.facts = self._read()
         with self._timed(timing, "crosschecks"):
             self.mismatches = self._crosscheck()
         with self._timed(timing, "cases"):
             self.cases = self._build()
+        if not self.dry_run:
+            self.finish_open_steps()
         self.prepared = True
         self.timing = timing
         return timing
@@ -207,44 +322,115 @@ class Investigation:
     def next_choice(self) -> Choice | None:
         if not self.prepared:
             self.prepare()
-        choice = next_request(self.leads, self.cases, self._held(), strategy=self.strategy, seed=self.seed,
-                              held_kinds=self.held_kinds())
-        if choice is None:
-            self.stop_reason = why_stopped(self.leads, self.cases, self._held(), held_kinds=self.held_kinds())
-        return choice
+        found = self._choose(1)
+        return found[0] if found else None
 
-    def step(self) -> StepResult | None:
-        """One selector choice -> request -> read -> cross-checks -> cases -> diff. None when stopped."""
+    def _choose(self, n: int) -> list[Choice]:
+        """Up to n choices, each for a different hypothesis, as if the earlier ones were already held."""
+        held = self._held()
+        planned: set[str] = set()
+
+        class Planned:
+            def held(self, entry_id: str) -> bool:
+                return entry_id in planned or held.held(entry_id)
+
+        out: list[Choice] = []
+        kinds = self.held_kinds()
+        while len(out) < n:
+            choice = next_request(self.leads, self.cases, Planned(), strategy=self.strategy, seed=self.seed,
+                                  held_kinds=kinds)
+            if choice is None:
+                break
+            planned.add(choice.entry_id)
+            if set(choice.hypothesis_ids or [choice.hypothesis_id]) & {h for c in out for h in c.hypothesis_ids or
+                                                                       [c.hypothesis_id]}:
+                continue  # one entry per hypothesis in a batch
+            out.append(choice)
+        if not out:
+            self.stop_reason = why_stopped(self.leads, self.cases, held, held_kinds=kinds)
+        return out
+
+    def _request(self, entries: list[str]) -> tuple[list, list[str], dict[str, str]]:
+        """Request each entry (one ID per call, so documents keep their entry). Returns (documents, requested,
+        problems): refusals are recorded and skipped; a charged entry whose download failed stays pending."""
+        from auditclue.pbc import PbcError, UnitCapExceeded, UnknownTransaction
+
+        documents, requested, problems = [], [], {}
+        for entry in entries:
+            try:
+                documents += self.gateway.request([entry])
+                requested.append(entry)
+            except UnitCapExceeded:
+                raise
+            except UnknownTransaction as exc:
+                self._refuse(entry, f"unknown transaction: {str(exc)[:160]}")
+                problems[entry] = "refused: unknown transaction"
+            except PbcError as exc:
+                if self.gateway.held(entry):  # charged, but a download failed: retried before the next step
+                    requested.append(entry)
+                    problems[entry] = f"download pending: {str(exc)[:160]}"
+                elif "more than 50 documents" in str(exc):
+                    self._refuse(entry, "too broad: more than 50 documents")
+                    problems[entry] = "refused: too broad"
+                else:
+                    raise
+            record = next((r for r in reversed(self.gateway.log()) if entry in r.get("entry_ids", [])), None)
+            if record is not None and record.get("status") == "no_evidence" and entry not in self.refused:
+                self._refuse(entry, "no evidence for this entry")
+                problems[entry] = "no evidence"
+        return documents, requested, problems
+
+    def step(self, batch: int | None = None) -> StepResult | None:
+        """Up to `batch` choices -> request -> read -> cross-checks -> cases -> diff. None when stopped.
+
+        An intent line (choices, units before) is written before anything is requested and a completion line
+        after; a step found with an intent and no completion is finished on restart without a new request."""
         from auditclue.pbc import UnitCapExceeded
 
         if not self.prepared:
             self.prepare()
         timing: dict[str, float] = {}
+        if not self.dry_run:
+            with self._timed(timing, "download"):
+                download_errors = self.fetch_missing()
+        else:
+            download_errors = {}
         with self._timed(timing, "select"):
-            choice = self.next_choice()
-            before_rank = self._rank() if choice is not None else []
-        if choice is None:
+            choices = self._choose(max(1, batch or self.batch))
+            before_rank = self._rank() if choices else []
+        if not choices:
             return None
         number = self._next_step_number()
+        choice_rows = [self._choice_dict(c) for c in choices]
         if self.dry_run:
-            self._dry_held.add(choice.entry_id)
+            self._dry_held.update(c.entry_id for c in choices)
             try:
-                self.gateway.request([choice.entry_id])
+                self.gateway.request([c.entry_id for c in choices])
             except UnitCapExceeded as exc:
                 self.stop_reason = f"unit cap: {exc}"
                 return None
-            return StepResult(step=number, choice=self._choice_dict(choice), ranking_before=before_rank,
-                              units_used=self.gateway.units_used(), timing=timing, dry_run=True, at=_now())
+            return StepResult(step=number, choice=choice_rows[0], choices=choice_rows, ranking_before=before_rank,
+                              units_used=self.gateway.units_used(), timing=timing, dry_run=True, at=_now(),
+                              meta=self._meta())
+        units_before = self.gateway.units_used()
+        self._append_line({"type": "intent", "step": number, "at": _now(), **self._meta(), "choice": choice_rows[0],
+                           "choices": choice_rows, "units_before": units_before, "ranking_before": before_rank})
         before = self._statuses()
         known_docs = {f.document_id for f in self.facts}
         known_facts = {f.fact_id for f in self.facts}
         known_mismatches = {(m.check, m.description) for m in self.mismatches}
         with self._timed(timing, "request"):
             try:
-                documents = self.gateway.request([choice.entry_id])
+                documents, requested, problems = self._request([c.entry_id for c in choices])
             except UnitCapExceeded as exc:
                 self.stop_reason = f"unit cap: {exc}"
+                self._append_line({"type": "step", "step": number, "at": _now(), **self._meta(),
+                                   "choice": choice_rows[0], "choices": choice_rows, "requested": [],
+                                   "not_requested": [c.entry_id for c in choices], "stopped": self.stop_reason,
+                                   "units_before": units_before, "units_used": self.gateway.units_used()})
                 return None
+        if not self.dry_run:
+            self._missing = self.missing_documents()
         with self._timed(timing, "read"):
             self.facts = self._read()
         sources: dict[str, set[str]] = {}
@@ -253,7 +439,8 @@ class Investigation:
         names = {frozenset({"parser"}): "parser", frozenset({"llm"}): "llm", frozenset({"parser", "llm"}): "parser+llm"}
         kind_of = {f.document_id: f.doc_kind for f in self.facts}
         docs = [{"document_id": d.document_id, "kind": kind_of.get(d.document_id) or _doc_kind(d.filename),
-                 "filename": d.filename, "new": d.document_id not in known_docs,
+                 "filename": d.filename, "entry_ids": list(d.entry_ids), "new": d.document_id not in known_docs,
+                 "on_disk": d.path.exists(),
                  "parsed_by": names.get(frozenset(sources.get(d.document_id, set())), "none")}
                 for d in documents]
         with self._timed(timing, "crosschecks"):
@@ -279,10 +466,12 @@ class Investigation:
         added = [{"check": m.check, "description": m.description, "entry_ids": list(m.entry_ids),
                   "persons": list(getattr(m, "persons", []))}
                  for m in self.mismatches if (m.check, m.description) not in known_mismatches]
-        result = StepResult(step=number, choice=self._choice_dict(choice), documents=docs,
+        result = StepResult(step=number, choice=choice_rows[0], choices=choice_rows, requested=requested,
+                            problems=problems, download_errors=download_errors, documents=docs,
                             new_facts=len({f.fact_id for f in self.facts} - known_facts), mismatches_added=added,
                             ranking_before=before_rank, ranking_after=after_rank, status_changes=changes,
-                            units_used=self.gateway.units_used(), timing=timing, at=_now())
+                            units_before=units_before, units_used=self.gateway.units_used(), timing=timing, at=_now(),
+                            meta=self._meta())
         self._log_step(result)
         return result
 
@@ -290,7 +479,7 @@ class Investigation:
         """Steps until the selector stops, the unit cap is reached or `max_steps` are done."""
         results = []
         while max_steps is None or len(results) < max_steps:
-            result = self.step()
+            result = self.step(self.batch)
             if result is None:
                 break
             results.append(result)
@@ -308,6 +497,7 @@ class Investigation:
                 "ready": [{"person_id": c.person_id, "person": c.person_name, "hypothesis_id": c.hypothesis_id,
                            "scheme": c.hypothesis.scheme} for c in self.cases if c.status == "ready"],
                 "steps_logged": self._next_step_number() - 1, "stop_reason": self.stop_reason,
+                "documents_missing": {e: len(d) for e, d in self._missing.items()}, "refused": dict(self.refused),
                 "timing": self.timing}
 
     # ------------------------------------------------------------ log
@@ -322,7 +512,8 @@ class Investigation:
 
     @staticmethod
     def _choice_dict(choice: Choice) -> dict:
-        return {"entry_id": choice.entry_id, "hypothesis_id": choice.hypothesis_id, "lead_ids": choice.lead_ids,
+        return {"entry_id": choice.entry_id, "hypothesis_id": choice.hypothesis_id,
+                "hypothesis_ids": list(choice.hypothesis_ids or [choice.hypothesis_id]), "lead_ids": choice.lead_ids,
                 "reason": choice.reason, "score": choice.score,
                 "expected_document_kinds": choice.expected_document_kinds, "finishing": choice.finishing}
 
@@ -338,6 +529,6 @@ class Investigation:
         return count + 1
 
     def _log_step(self, result: StepResult) -> None:
-        self.steps_path.parent.mkdir(parents=True, exist_ok=True)
-        with self.steps_path.open("a", encoding="utf-8") as handle:
-            handle.write(json.dumps(result.model_dump(mode="json"), ensure_ascii=False) + "\n")
+        row = result.model_dump(mode="json")
+        meta = row.pop("meta", {})
+        self._append_line({"type": "step", **row, **meta})

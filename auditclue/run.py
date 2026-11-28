@@ -91,7 +91,7 @@ def _investigation(args: argparse.Namespace, *, spend: bool = False):
     llm = _llm(args, settings) if spend else None
     return Investigation(args.dataset, settings, unit_cap=unit_cap, strategy=getattr(args, "strategy", "utility"),
                          llm=llm, dry_run=dry_run, allow_final=getattr(args, "allow_final", False),
-                         seed=getattr(args, "seed", 0))
+                         seed=getattr(args, "seed", 0), batch=getattr(args, "batch", 1))
 
 
 def _print_timing(timing: dict) -> None:
@@ -136,6 +136,10 @@ def _print_state(inv) -> None:
           f"mismatches {state['mismatches']}; cases {state['cases']} {state['statuses']}")
     for row in state["ready"]:
         print(f"  ready: {row['person']} ({row['person_id']}) {row['scheme']} {row['hypothesis_id']}")
+    if state["documents_missing"]:
+        print(f"documents listed but not on disk (retried before every step): {state['documents_missing']}")
+    if state["refused"]:
+        print(f"entries the API refused: {state['refused']}")
     if state["stop_reason"]:
         print("stopped:", state["stop_reason"])
 
@@ -150,8 +154,11 @@ def cmd_prepare(args: argparse.Namespace) -> None:
 
 
 def _print_step(result) -> None:
-    choice = result.choice
-    print(f"step {result.step}: {choice['entry_id']} (score {choice['score']}) {choice['reason']}")
+    print(f"step {result.step}: {len(result.choices or [result.choice])} entr{'y' if len(result.choices) <= 1 else 'ies'}")
+    for choice in result.choices or [result.choice]:
+        print(f"  {choice['entry_id']} (score {choice['score']}) {choice['reason']}")
+    for entry, problem in result.problems.items():
+        print(f"  {entry}: {problem}")
     if result.dry_run:
         print("  dry run: nothing requested")
         return
@@ -344,8 +351,22 @@ def cmd_accuse(args: argparse.Namespace) -> None:
     if args.replace and not (args.dataset == "final" and args.allow_final and args.confirm):
         print("refusing: --replace is final only and needs --allow-final and --confirm", file=sys.stderr)
         sys.exit(2)
-    approvals = accuse.load_approvals(approvals_path=args.approvals, approved_file=args.approved) \
-        if (args.approved or args.approvals) else []
+    run_id = args.run_id
+    if args.approvals and not run_id:
+        snapshot = Path(args.approvals).with_name("snapshot.json")
+        try:
+            run_id = __import__("json").loads(snapshot.read_text(encoding="utf-8")).get("run_id")
+        except (OSError, ValueError):
+            run_id = None
+        if not run_id:
+            print("refusing: --approvals needs --run-id (or a snapshot.json next to it)", file=sys.stderr)
+            sys.exit(2)
+    try:
+        approvals = accuse.load_approvals(approvals_path=args.approvals, approved_file=args.approved, run_id=run_id) \
+            if (args.approved or args.approvals) else []
+    except accuse.ApprovalsDamaged as exc:
+        print(f"refusing everything: the approvals file is damaged ({exc})", file=sys.stderr)
+        sys.exit(2)
     inv = _investigation(args)
     try:
         inv.prepare()
@@ -402,6 +423,8 @@ def _investigation_parsers(commands) -> None:
         sub.add_argument("--allow-final", action="store_true", help="permit requests to dataset final")
         sub.add_argument("--strategy", choices=("utility", "static", "random"), default="utility")
         sub.add_argument("--seed", type=int, default=0)
+        sub.add_argument("--batch", type=int, default=5, help="entries requested per step before one rebuild "
+                                                               "(each for a different hypothesis; 1 = one at a time)")
         if name == "run":
             sub.add_argument("--max-steps", type=int, default=None)
         sub.set_defaults(func=func)
@@ -425,6 +448,8 @@ def _investigation_parsers(commands) -> None:
     accuse_parser.add_argument("--out", type=Path, help="with --preview: write the payloads to approve to this file")
     accuse_parser.add_argument("--approved", type=Path, help="a preview file the auditor approved")
     accuse_parser.add_argument("--approvals", type=Path, help="the API server's approvals.jsonl")
+    accuse_parser.add_argument("--run-id", help="the snapshot run_id whose approvals count (default: snapshot.json "
+                                                "next to the approvals file)")
     accuse_parser.add_argument("--accept-offline-approval", action="store_true",
                                help="final: accept server approvals recorded without a real second factor")
     accuse_parser.add_argument("--person", help="only this person ID")

@@ -64,7 +64,7 @@ CORRESPONDENCE = _html("Correspondence about a ledger entry EX-0001", (
     + _msg(f"Cara S. Super ({TELLER})", f"Yuki Y. Blackford ({CULPRIT})", "2025-06-02 09:15", "Your travel claim",
            "The receipt you attached shows a lower total than the amount on your claim. Which figure should we pay?")
     + _msg(f"Yuki Y. Blackford ({CULPRIT})", f"Cara S. Super ({TELLER})", "2025-06-02 16:40",
-           "Re: Your travel claim", "Please pay the claim as I entered it.")))
+           "Re: Your travel claim", "I stand by the claim; no change is needed.")))
 
 
 def _invoice(entry: str) -> str:
@@ -168,8 +168,12 @@ def test_run_end_to_end_offline(mini):
     assert inv.gateway.units_used() == len(set(pbc.requested)) == len(pbc.requested)
     assert pbc.accuse_calls == 0
 
-    lines = [json.loads(line) for line in (root / "practice" / "state" / "steps.jsonl").read_text().splitlines()]
-    assert len(lines) == len(results) and [line["step"] for line in lines] == list(range(1, len(results) + 1))
+    rows = [json.loads(line) for line in (root / "practice" / "state" / "steps.jsonl").read_text().splitlines()]
+    lines = [r for r in rows if r["type"] == "step"]
+    intents = [r for r in rows if r["type"] == "intent"]
+    assert len(intents) == len(lines) == len(results)
+    assert all({"strategy", "seed", "unit_cap", "llm", "units_before"} <= set(r) for r in rows)
+    assert all("hypothesis_ids" in r["choice"] for r in rows) and [line["step"] for line in lines] == list(range(1, len(results) + 1))
     for line in lines:
         assert STEP_KEYS <= set(line)
         assert {"entry_id", "hypothesis_id", "reason", "score"} <= set(line["choice"])
@@ -283,3 +287,119 @@ def test_accuse_sends_only_the_approved_preview(mini, tmp_path):
     # sending again: one standing accusation per person
     assert cli.accuse_ready(inv, send=True, approvals=approvals, transport=httpx.MockTransport(handler)) == []
     assert len([r for r in sent if r.method == "POST"]) == 1
+
+
+class FlakyPbc(FakePbc):
+    """Download of the claim form fails `fail_downloads` times; `unknown` entries are refused as unknown."""
+
+    def __init__(self, fail_downloads=0, unknown=()):
+        super().__init__()
+        self.fail_downloads, self.unknown, self.downloads = fail_downloads, set(unknown), []
+
+    def handler(self, request):
+        path = request.url.path
+        if path == "/api/practice/pbc":
+            ids = json.loads(request.content)["transaction_ids"]
+            if set(ids) & self.unknown:
+                return httpx.Response(422, json={"code": "UNKNOWN_TRANSACTION", "message": "no such entry"})
+        if path.startswith("/api/practice/documents/"):
+            doc_id = path.rsplit("/", 1)[1]
+            self.downloads.append(doc_id)
+            if self.files[doc_id] == CLAIM_FORM.encode() and self.fail_downloads > 0:
+                self.fail_downloads -= 1
+                return httpx.Response(404, json={"error": "temporarily missing"})
+        return super().handler(request)
+
+
+def test_a_failed_download_is_retried_and_the_unit_is_not_lost(mini):
+    db, root = mini
+    pbc = FlakyPbc(fail_downloads=1)
+    inv = investigation(db, pbc)
+    first = inv.step()
+    assert first.requested == [CLAIM_ENTRY] and "download pending" in first.problems[CLAIM_ENTRY]
+    assert CLAIM_ENTRY in inv.missing_documents()
+    inv.run()
+    assert not inv.missing_documents()
+    assert any(c.person_id == CULPRIT and c.status == "ready" for c in inv.cases)
+    assert pbc.requested.count(CLAIM_ENTRY) == 1 and inv.gateway.units_used() == len(set(pbc.requested))
+
+
+def test_a_restart_fetches_documents_a_crash_left_behind(mini):
+    db, root = mini
+    pbc = FlakyPbc(fail_downloads=1)
+    inv = investigation(db, pbc)
+    inv.step()
+    again = investigation(db, pbc)  # a new process: prepare() downloads what is missing before reading
+    again.prepare()
+    assert not again.missing_documents()
+    assert any(c.person_id == CULPRIT and c.status == "ready" for c in again.cases)
+
+
+def test_a_crash_after_the_request_is_finished_on_restart(mini, monkeypatch):
+    db, root = mini
+    pbc = FakePbc()
+    inv = investigation(db, pbc)
+    inv.prepare()
+    monkeypatch.setattr(inv, "_crosscheck", lambda: (_ for _ in ()).throw(RuntimeError("boom")))
+    with pytest.raises(RuntimeError):
+        inv.step()
+    rows = [json.loads(line) for line in (root / "practice" / "state" / "steps.jsonl").read_text().splitlines()]
+    assert [r["type"] for r in rows] == ["intent"] and rows[0]["choice"]["entry_id"] == CLAIM_ENTRY
+    again = investigation(db, pbc)
+    again.prepare()
+    rows = [json.loads(line) for line in (root / "practice" / "state" / "steps.jsonl").read_text().splitlines()]
+    done = [r for r in rows if r["type"] == "step"]
+    assert done[0]["step"] == 1 and done[0]["finished_on_restart"] and done[0]["requested"] == [CLAIM_ENTRY]
+    assert pbc.requested == [CLAIM_ENTRY]
+    nxt = again.step()
+    assert nxt.step == 2 and CLAIM_ENTRY not in nxt.requested
+
+
+def test_a_refused_entry_is_recorded_and_the_run_continues(mini):
+    db, root = mini
+    pbc = FlakyPbc(unknown={CLAIM_ENTRY})
+    inv = investigation(db, pbc)
+    results = inv.run()
+    assert results and "refused" in results[0].problems[CLAIM_ENTRY]
+    assert len(results) > 1 and CLAIM_ENTRY not in pbc.requested
+    assert CLAIM_ENTRY in (root / "practice" / "state" / "refused.jsonl").read_text()
+    again = investigation(db, pbc)
+    again.prepare()
+    assert again.next_choice() is None or again.next_choice().entry_id != CLAIM_ENTRY
+
+
+def test_cli_refuses_everything_on_a_damaged_approvals_file(offline_cli):
+    bad = offline_cli / "approvals.jsonl"
+    bad.write_text('{"v": 1, "type": "review"')  # torn last line
+    with pytest.raises(SystemExit) as stop:
+        cli.main(["accuse", "practice", "--send", "--approvals", str(bad), "--run-id", "r-1"])
+    assert stop.value.code == 2
+    with pytest.raises(SystemExit) as stop:  # no run id and no snapshot next to the file
+        cli.main(["accuse", "practice", "--send", "--approvals", str(bad)])
+    assert stop.value.code == 2
+
+
+def test_a_batch_requests_several_hypotheses_and_rebuilds_once(mini, monkeypatch):
+    db, root = mini
+    pbc = FakePbc()
+    inv = investigation(db, pbc, batch=3)
+    inv.prepare()
+    builds = []
+    original = inv._build
+    monkeypatch.setattr(inv, "_build", lambda: builds.append(1) or original())
+    result = inv.step()
+    assert len(result.choices) == len(result.requested) == 3 and builds == [1]
+    assert len({c["hypothesis_id"] for c in result.choices}) == 3
+    assert result.choices[0]["entry_id"] == CLAIM_ENTRY
+    by_doc = {d["document_id"]: d["entry_ids"] for d in result.documents}
+    assert all(len(entries) == 1 for entries in by_doc.values())  # each document keeps its own entry
+    assert inv.gateway.units_used() == len(set(pbc.requested)) == 3
+    assert any(c.person_id == CULPRIT and c.status == "ready" for c in inv.cases)
+
+
+def test_batch_one_is_one_entry_per_step(mini):
+    db, root = mini
+    pbc = FakePbc()
+    inv = investigation(db, pbc, batch=1)
+    result = inv.step()
+    assert len(result.choices) == 1 and pbc.requested == [CLAIM_ENTRY]
