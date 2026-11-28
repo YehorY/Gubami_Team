@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { backendFromLocation, type Backend } from "@/data/backend";
 import type { RunEvent, Snapshot } from "@/domain/contract";
@@ -76,6 +77,9 @@ export function App() {
           <>
             <p className="font-semibold text-red">Could not load the investigation</p>
             <p className="font-mono text-xs">{error}</p>
+          <Link href="/" className="text-sm underline underline-offset-2">
+              Back to the start screen
+            </Link>
           </>
         ) : (
           <p>Loading investigation…</p>

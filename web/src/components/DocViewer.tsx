@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import type { Backend } from "@/data/backend";
 import type { Snapshot } from "@/domain/contract";
 import { formatRef, humanize, money } from "@/domain/view";
@@ -32,8 +32,28 @@ export function DocViewer({ snapshot, backend, target, onClose }: Props) {
   const status = docStatus(doc?.status ?? "served");
   const unavailable = doc?.status === "unavailable";
   // A requested document, or (contract 0.3) a file from the company records by its path.
-  const url =
-    doc && !unavailable ? backend.documentUrl(doc.view_url) : ref?.view_url ? backend.documentUrl(ref.view_url) : null;
+  const viewUrl = doc && !unavailable ? doc.view_url : ref?.view_url;
+  const url = viewUrl ? backend.documentUrl(viewUrl) : null;
+  // With an access token the file is fetched with the header and shown from memory.
+  const [loaded, setLoaded] = useState<{ viewUrl: string; url: string } | null>(null);
+  useEffect(() => {
+    if (!viewUrl || !backend.loadDocument) return;
+    let alive = true;
+    let made: string | null = null;
+    backend.loadDocument(viewUrl).then(
+      (objectUrl) => {
+        made = objectUrl;
+        if (alive) setLoaded({ viewUrl, url: objectUrl });
+        else URL.revokeObjectURL(objectUrl);
+      },
+      () => {},
+    );
+    return () => {
+      alive = false;
+      if (made) URL.revokeObjectURL(made);
+    };
+  }, [viewUrl, backend]);
+  const src = backend.loadDocument ? (loaded && loaded.viewUrl === viewUrl ? loaded.url : null) : url;
   const id = doc?.document_id ?? ref?.document_id ?? ref?.file ?? target.entryId ?? "reference";
   const entries = ref?.type === "entries" ? (ref.entry_ids ?? []) : [];
   const currency = snapshot.labels.currency;
@@ -75,10 +95,12 @@ export function DocViewer({ snapshot, backend, target, onClose }: Props) {
         </div>
         <div className="grid min-h-0 flex-1 grid-cols-[1fr_360px]">
           <div className="flex items-start justify-center overflow-auto bg-bg p-6">
-            {url ? (
+            {url && !src ? (
+              <p className="self-center text-sm text-ink3">Loading the document…</p>
+            ) : src ? (
               <iframe
                 title={id}
-                src={ref?.page != null ? `${url}#page=${ref.page}` : url}
+                src={ref?.page != null ? `${src}#page=${ref.page}` : src}
                 className="h-full w-full border border-line2 bg-white"
               />
             ) : unavailable ? (

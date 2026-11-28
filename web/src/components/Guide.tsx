@@ -137,7 +137,7 @@ export function Guide() {
         </div>
         <span className="flex-1" />
         <Link
-          href="/"
+          href="/board"
           className="rounded-md border-[1.5px] border-accent bg-accent px-4 py-2 text-base font-semibold text-on-accent"
         >
           Open the board →
@@ -237,7 +237,7 @@ export function Guide() {
             <span className="text-sm text-ink3">← → keys also work</span>
             {last ? (
               <Link
-                href="/"
+                href="/board"
                 className="rounded-md border-[1.5px] border-accent bg-accent px-4 py-2 text-base font-semibold text-on-accent"
               >
                 Open the board →
