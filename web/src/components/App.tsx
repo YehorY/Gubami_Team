@@ -107,7 +107,7 @@ export function App() {
   const live = backend.kind === "live" && !end;
 
   return (
-    <div className="relative flex h-screen min-w-[1360px] flex-col overflow-hidden bg-bg text-ink">
+    <div className="relative flex h-screen min-w-[1024px] flex-col overflow-hidden bg-bg text-ink">
       <Header
         snapshot={snapshot}
         backend={backend}

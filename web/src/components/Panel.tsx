@@ -126,7 +126,8 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
           ))}
         </header>
 
-        <div className="grid grid-cols-[minmax(0,1fr)_420px] items-start gap-8 px-8 pt-6 pb-10">
+        {/* Two columns from 1280px (a projector), one below; nothing fixed wider than the screen. */}
+        <div className="grid grid-cols-1 items-start gap-8 px-6 pt-6 pb-10 xl:grid-cols-[minmax(0,1fr)_380px] xl:px-8 2xl:grid-cols-[minmax(0,1fr)_420px]">
           <div className="flex min-w-0 flex-col gap-7">
           <section className="flex flex-col gap-2">
             <SectionTitle title="In the ledger" hint="What the data shows. A hint, not proof." />
@@ -232,7 +233,7 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
 
           </div>
 
-          <div className="sticky top-6 flex flex-col gap-7">
+          <div className="flex flex-col gap-7 xl:sticky xl:top-6">
           <People snapshot={snapshot} hypothesis={h} open={actions.openSource} />
           <section className="flex flex-col gap-2">
             <SectionTitle

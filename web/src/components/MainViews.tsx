@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import type { Hypothesis, RunEvent, Snapshot } from "@/domain/contract";
 import { findNode, humanize, linkLabel, money, scatterZones, stateLine, stateStyle } from "@/domain/view";
 
@@ -180,21 +181,53 @@ const NODE_SPACING = 172;
 
 function Graph({ snapshot, hypotheses, selectedId, onSelect }: Props) {
   const currency = snapshot.labels.currency;
-  const linked = new Set(snapshot.edges.flatMap((e) => [e.person_id, e.subject_id]));
-  const subjects = snapshot.nodes.filter(
-    (n) => n.kind === "subject" && (linked.has(n.node_id) || hypotheses.some((h) => h.subject_id === n.node_id)),
+  // At Final scale the whole network is unreadable: show the selected hypothesis by default.
+  const [whole, setWhole] = useState(false);
+  const selected = hypotheses.find((h) => h.hypothesis_id === selectedId);
+  const scope = !whole && selected ? selected : null;
+  const inScope = scope
+    ? new Set([scope.subject_id, ...scope.persons.map((p) => p.person_id)])
+    : null;
+  const scopedEdges = snapshot.edges.filter(
+    (e) => !inScope || (e.subject_id === scope!.subject_id && inScope.has(e.person_id)),
   );
-  const people = snapshot.nodes.filter((n) => n.kind === "person" && linked.has(n.node_id));
+  const linked = new Set(scopedEdges.flatMap((e) => [e.person_id, e.subject_id]));
+  const subjects = snapshot.nodes.filter(
+    (n) =>
+      n.kind === "subject" &&
+      (inScope
+        ? n.node_id === scope!.subject_id
+        : linked.has(n.node_id) || hypotheses.some((h) => h.subject_id === n.node_id)),
+  );
+  const people = snapshot.nodes.filter(
+    (n) => n.kind === "person" && (inScope ? inScope.has(n.node_id) || linked.has(n.node_id) : linked.has(n.node_id)),
+  );
   // Wide enough that neighbouring nodes never overlap; the view scrolls sideways if needed.
   const GW = Math.max(880, Math.max(people.length, subjects.length) * NODE_SPACING);
   const position = new Map<string, [number, number]>();
   people.forEach((n, i) => position.set(n.node_id, [((i + 0.5) / people.length) * GW, 0.13 * GH]));
   subjects.forEach((n, i) => position.set(n.node_id, [((i + 0.5) / subjects.length) * GW, 0.86 * GH]));
   const hypothesisOf = (subjectId: string) => hypotheses.find((h) => h.subject_id === subjectId);
-  const edges = snapshot.edges.filter((e) => position.has(e.person_id) && position.has(e.subject_id));
+  const edges = scopedEdges.filter((e) => position.has(e.person_id) && position.has(e.subject_id));
 
   return (
     <div className="flex min-h-0 flex-1 flex-col items-start gap-2 overflow-auto px-5 py-3.5">
+      <div className="flex items-center gap-3 text-sm">
+        <span className="font-semibold">
+          {scope
+            ? `${scope.hypothesis_id} · ${findNode(snapshot, scope.subject_id)?.label ?? "(no title)"} · ${humanize(scope.scheme)}`
+            : `Whole network · ${people.length} people · ${subjects.length} subjects`}
+        </span>
+        {selected && (
+          <button
+            type="button"
+            onClick={() => setWhole(!whole)}
+            className="rounded border border-line2 bg-surface px-2.5 py-1 text-sm text-ink"
+          >
+            {whole ? `Only ${selected.hypothesis_id}` : "Whole network"}
+          </button>
+        )}
+      </div>
       <div className="relative flex-none" style={{ width: GW, height: GH }}>
         <svg width={GW} height={GH} className="absolute inset-0">
           {edges.map((e) => {
