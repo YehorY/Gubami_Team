@@ -280,7 +280,28 @@ def _registry_values(people, name: str, row: int | None) -> list[str] | None:
     return [str(v) for v in rows[row - 1].values()]
 
 
-def _contract_ref(raw: Any, ctx: _Ctx) -> dict | None:
+def _cited_fact(raw: dict, ctx: _Ctx, held: list[str], summary: str | None):
+    """The fact a document ref points at: among its facts on a served document, the first whose text the summary
+    quotes (its value, or its quote with or without the "Label:" prefix), else the first; None without facts."""
+    facts = [ctx.facts[i] for i in raw.get("fact_ids") or [] if i in ctx.facts and ctx.facts[i].document_id in held]
+    said = " ".join((summary or "").split()).casefold()
+
+    def quoted(f) -> int:
+        """The length of the longest text of the fact the summary quotes (0: none); the longest quote wins."""
+        quote, label = " ".join((f.quote or "").split()), (f.label or "").strip()
+        texts = [quote, quote[len(label) + 1:].strip() if label and quote.startswith(label + ":") else "",
+                 str(f.value or "").strip(), (f.subject_name or "").strip() if f.kind in PERSON_VALUED else ""]
+        hits = [len(t) for t in (t.casefold().rstrip(".") for t in texts if t)
+                if len(t) >= 4 and re.search(rf"(?<!\w){re.escape(t)}(?!\w)", said)]
+        return max(hits, default=0)
+
+    if not facts:
+        return None
+    best = max(quoted(f) for f in facts)
+    return next(f for f in facts if quoted(f) == best)
+
+
+def _contract_ref(raw: Any, ctx: _Ctx, summary: str | None = None) -> dict | None:
     """A pipeline ref dict -> a contract ref that resolves, or None (the item is then left out)."""
     if not isinstance(raw, dict):
         ctx.dropped_refs["not a ref"] += 1
@@ -300,9 +321,13 @@ def _contract_ref(raw: Any, ctx: _Ctx) -> dict | None:
                 return {"type": "entries", "entry_ids": list(dict.fromkeys(entry_ids))}
             ctx.dropped_refs["document ref without a served document"] += 1
             return None
-        doc = held[0]
+        # task 40: the document, locator and quote all come from ONE fact (the one the step's summary quotes, else
+        # the first): a component lists several documents, and its locator is its first fact's, not the first doc's
+        own = _cited_fact(raw, ctx, held, summary)
+        doc = own.document_id if own is not None else held[0]
+        held = [doc, *(d for d in held if d != doc)]
         quote, first, verbatim = None, None, None
-        for fid in raw.get("fact_ids") or []:
+        for fid in [own.fact_id] if own is not None else raw.get("fact_ids") or []:
             fact = ctx.facts.get(fid)
             if fact is not None and fact.document_id == doc and fact.quote:
                 if quote is None:
@@ -311,17 +336,20 @@ def _contract_ref(raw: Any, ctx: _Ctx) -> dict | None:
                     verbatim = verbatim_quote(fact, ctx.texts.text(doc))
                 if verbatim or ctx.texts is None:
                     break
-        locator = raw.get("locator") or ""
+        locator = own.locator if own is not None else raw.get("locator") or ""
         name = locator or "document"
         column = CSV_COLUMN.search(locator)
+        key = CSV_KEY.match(locator)
         if ctx.docs[doc]["filename"].lower().endswith(".csv"):  # the CSV column header itself
-            name = column.group(1) if column else ((first.label if first is not None and first.label else None)
-                                                   or name)
+            name = column.group(1) if column else key.group(1) if key else (
+                (first.label if first is not None and first.label else None) or name)
         page = PAGE.match(locator)
         ref = {"type": "field", "document_id": doc, "page": int(page.group(1)) if page else None, "field": name,
                "document_value": quote, "registry_value": None}
         if verbatim:
             ref["quote"] = verbatim
+        if ctx.docs[doc]["filename"].lower().endswith(".csv") and ctx.texts is not None:
+            ref |= csv_cell(ctx.texts.files.get(doc), locator, first)  # task 40: the row and cell, read from the file
         if len(held) > 1:
             ref["note"] = "Also in " + ", ".join(held[1:])
         return ref
@@ -532,7 +560,7 @@ def _evidence_for_hypothesis(h, cases, ctx: _Ctx) -> tuple[list[dict], list[dict
     by_doc: dict[tuple[str, str], str] = {}
 
     def add(kind: str, source: str, level: int, summary: str, raw: Any) -> str | None:
-        ref = _contract_ref(raw, ctx)
+        ref = _contract_ref(raw, ctx, summary)
         if ref is None or not summary:
             return None
         eid = "EV-" + _digest(h.hypothesis_id, kind, summary, ref)
@@ -752,6 +780,9 @@ CLAIM_EXCESS = re.compile(r"exceeds its receipt by (-?[0-9][0-9,]*(?:\.[0-9]+)?)
 PAGE = re.compile(r"^page (\d+)\b")
 CSV_COLUMN = re.compile(r'\bcol "([^"]+)"')
 FIELD_KINDS_LEFT_OUT = {"line", "person_mention"}
+# task 40: facts whose label names a person's column (Changed by, Name, From, To, Contact): the value shown is the
+# person (subject_name); the fact's `value` holds another column (the changed field, the share, the subject line)
+PERSON_VALUED = {"changed_by", "owner_of", "director", "household_contact", "sent_message", "received_message"}
 MAX_DOCUMENT_FIELDS = 60
 # One plain sentence per scheme value (wording from research/SCHEMES.md where the scheme is listed there).
 SCHEME_DESCRIPTIONS = {
@@ -964,6 +995,105 @@ def header_line(path: Path) -> int | None:
     return None
 
 
+NOT_TO_BLAME = "Not to blame: "
+NAMED_ID = re.compile(r"\((p-\d+)\)")
+SOURCES = re.compile(r"\[([^\]\n]+)\]")
+RECORD_SOURCE = re.compile(r"^(?P<file>[\w./-]+\.\w+)(?: row (?P<row>\d+))?$")
+
+
+def not_to_blame(reasoning: str, accused: str, people, ctx: _Ctx) -> list[dict]:
+    """Task 40: who the accusation text itself clears, one row per sentence of its "Not to blame:" line, as the text
+    says it: {"text" (the sentence, verbatim), "person_ids" (staff it names: "Name (p-id)" or a staff name, never the
+    accused), "refs" (its bracketed sources as contract refs: a document, or a records file and row)}. Read from the
+    finished reasoning, so the board and the text sent cannot disagree; accuse.py decides who is named and why."""
+    from auditclue.accuse import _sentences
+
+    line = next((ln for ln in reasoning.splitlines() if ln.startswith(NOT_TO_BLAME)), "")
+    staff = {p.name: p.person_id for p in people.persons() if p.name} if people is not None else {}
+    out = []
+    for sentence in _sentences(line[len(NOT_TO_BLAME):].strip()):
+        ids = NAMED_ID.findall(sentence)
+        ids += [pid for name, pid in staff.items() if re.search(rf"(?<!\w){re.escape(name)}(?!\w)", sentence)]
+        ids = [i for i in dict.fromkeys(ids) if i != accused and i in ctx.persons]  # a person node of the snapshot
+        if not ids:
+            continue
+        refs = []
+        for group in SOURCES.findall(sentence):
+            for source in (x.strip() for x in group.split(",")):
+                m = RECORD_SOURCE.match(source)
+                raw = {"type": "document", "document_id": source} if re.fullmatch(r"doc-[A-Za-z0-9]+", source) \
+                    else {"type": "row", "file": m.group("file"), "row": int(m.group("row")) if m.group("row")
+                          else None} if m else None
+                ref = _contract_ref(raw, ctx) if raw else None
+                if ref is not None and ref not in refs:
+                    refs.append(ref)
+        out.append({"text": sentence.strip(), "person_ids": ids, "refs": refs})
+    return out
+
+
+CSV_KEY = re.compile(r'^header "([^"]+)"$')  # a key of a CSV document's key/value preamble
+CSV_TABLE = re.compile(r'^table (?:(?P<n>\d+)|"(?P<title>[^"]*)") row (?P<row>\d+)(?: col "(?P<col>[^"]*)")?$')
+
+
+def csv_cell(path: Path | None, locator: str, fact=None) -> dict:
+    """Task 40: where a CSV document's reader locator (`table N row R col "X"`, `table "Title" row R ...`) stands in
+    the file, as viewer keys: {"header_line" (0-based physical line of that table's header), "row" (1-based data row
+    after it), "row_key" (the row's first cell), "quote" (the cell, else the person the fact names)}; for a preamble
+    key (`header "K"`) only {"quote": its value}. The blocks are
+    split as auditclue.reader_csv splits them: blank lines end a block, a first block of key/value pairs is the
+    preamble, a one-cell first line is a table's title. {} when the locator or the file does not resolve."""
+    import csv
+    import io
+
+    m, key = CSV_TABLE.match(locator or ""), CSV_KEY.match(locator or "")
+    if (m is None and key is None) or path is None:
+        return {}
+    try:
+        text = path.read_bytes().decode("utf-8").removeprefix("\ufeff")
+    except (OSError, UnicodeDecodeError):
+        return {}
+    reader = csv.reader(io.StringIO(text, newline=""))
+    blocks: list[list[tuple[int, list[str]]]] = [[]]
+    start = 0
+    for record in reader:
+        cells = [" ".join(c.split()) for c in record]
+        if not any(cells):
+            if blocks[-1]:
+                blocks.append([])
+        else:
+            blocks[-1].append((start, cells))
+        start = reader.line_num
+    blocks = [b for b in blocks if b]
+    if key is not None:  # the preamble's value for that key; no row (rows count from a table's header)
+        preamble = blocks[0] if blocks and all(len(cells) <= 2 for _, cells in blocks[0]) else []
+        value = next((cells[1] for _, cells in preamble if len(cells) > 1 and cells[0] == key.group(1)), "")
+        return {"quote": value} if value else {}
+    tables = []
+    for number, block in enumerate(blocks):
+        if number == 0 and all(len(cells) <= 2 for _, cells in block):
+            continue
+        title = None
+        if len(block) > 1 and len([c for c in block[0][1] if c]) == 1 and len(block[1][1]) > 1:
+            title, block = block[0][1][0], block[1:]
+        tables.append((title, block))
+    if m.group("title") is not None:
+        table = next((b for t, b in tables if t == m.group("title")), None)
+    else:
+        table = tables[int(m.group("n")) - 1][1] if 0 < int(m.group("n")) <= len(tables) else None
+    row = int(m.group("row"))
+    if table is None or not 0 < row < len(table):
+        return {}
+    (line, header), (_, cells) = table[0], table[row]
+    out: dict = {"header_line": line, "row": row, "row_key": cells[0] if cells else ""}
+    col = m.group("col")
+    if col is not None and col in header and header.index(col) < len(cells) and cells[header.index(col)]:
+        out["quote"] = cells[header.index(col)]
+    elif fact is not None and fact.kind in PERSON_VALUED and fact.subject_name \
+            and fact.subject_name in " ".join(cells):
+        out["quote"] = fact.subject_name
+    return out
+
+
 class _Texts:
     """The searchable text of served documents (contract.record_text), read once each."""
 
@@ -994,7 +1124,9 @@ def verbatim_quote(fact, text: str | None) -> str | None:
     label = (fact.label or "").strip()
     if label and quote.startswith(label + ":"):
         candidates.append(quote[len(label) + 1:].strip())
-    if fact.value:
+    if fact.kind in PERSON_VALUED and fact.subject_name:  # task 40: the person, not the other column's value
+        candidates.append(fact.subject_name.strip())
+    elif fact.value:
         candidates.append(str(fact.value).strip())
     for c in candidates:
         if c and passage_found(c, text):
@@ -1008,7 +1140,7 @@ def document_fields(facts: list) -> list[dict]:
     for f in facts:
         if f.needs_review or f.unverified_quote or f.kind in FIELD_KINDS_LEFT_OUT:
             continue
-        value = (f.value or f.subject_name or "").strip()
+        value = (((f.subject_name or f.value) if f.kind in PERSON_VALUED else (f.value or f.subject_name)) or "").strip()
         name = (f.label or f.kind).strip()
         if not value or not name:
             continue
@@ -1154,6 +1286,7 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
 
     findings, accusation_rows, finding_state, finding_of_hyp = [], [], {}, {}
     finding_cases: dict[str, list] = {}
+    findings_of_hyp: dict[str, list[str]] = {}
     promoted_keys: set[tuple[str, str]] = set()
     ready_people = {c.person_id for c in inv.cases if c.status == "ready"}
     for cases, payload in built:
@@ -1183,6 +1316,7 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
         finding_cases[fid] = cases
         for c in cases:
             finding_of_hyp.setdefault(c.hypothesis_id, []).append(state)
+            findings_of_hyp.setdefault(c.hypothesis_id, []).append(fid)  # task 40: merged cases point to it
         finding = {
             "finding_id": fid, "hypothesis_id": primary.hypothesis_id, "person_id": pid,
             "responsibility_basis": _contract_roles(cases), "verification_status": "passed", "failed_checks": [],
@@ -1192,9 +1326,13 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
             "accusation_id": response.get("accusation_id") if sent is not None or gone is not None else None,
             "severity": severities[pid],
         }
-        notes = list(dict.fromkeys(q for c in cases for q in c.open_checks if q.startswith("instruction from ")))
-        if notes:  # task 37: acted on a superior's written instruction; review who is responsible
-            finding["review_notes"] = notes
+        cleared = not_to_blame(payload["reasoning"], pid, people, ctx)
+        if cleared:  # task 40: the people the text clears, with its sources, for the board
+            finding["not_to_blame"] = cleared
+        # (task 40: not `notes`, which is build()'s export-notes list and is appended to after this loop)
+        instructed = list(dict.fromkeys(q for c in cases for q in c.open_checks if q.startswith("instruction from ")))
+        if instructed:  # task 37: acted on a superior's written instruction; review who is responsible
+            finding["review_notes"] = instructed
         if primary.status != "ready":  # a strong candidate an auditor promoted (ready_payloads checked it holds)
             holds = promotions[(primary.hypothesis_id, pid)]
             promoted_keys.add((primary.hypothesis_id, pid))
@@ -1213,6 +1351,10 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
             if sent is not None and dataset == "practice" else None,
             "_record": sent or gone,
         })
+        if sent is not None or gone is not None:  # task 40: was the payload sent the one on screen now?
+            was = (sent or gone).get("payload") or {}
+            accusation_rows[-1]["sent_payload_current"] = all(
+                was.get(k) == preview[k] for k in ("name", "employee_id", "transaction_ids", "document_ids", "reasoning"))
     unbuilt = ready_people - set(finding_state)
     for pid in sorted(unbuilt):
         notes.append(f"{pid} has a ready case but no accusation could be built for it; shown as a candidate")
@@ -1325,6 +1467,7 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
             "gaps": list(dict.fromkeys(g for g in gaps if g)), "policy_refs": [],
             "disclosure_refs": disclosure, "delegation_refs": delegation,
             **({"scheme_description": SCHEME_DESCRIPTIONS[h.scheme]} if h.scheme in SCHEME_DESCRIPTIONS else {}),
+            **({"finding_ids": findings_of_hyp[h.hypothesis_id]} if h.hypothesis_id in findings_of_hyp else {}),
             "_statuses": statuses,
         })
     hyp_rows.sort(key=lambda r: (-r["topsis_score"], r["hypothesis_id"]))

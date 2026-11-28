@@ -1021,7 +1021,10 @@
       "disclosure_refs": [],
       "delegation_refs": [],
       "scheme_description": "A supplier that does not really exist, or is secretly controlled by an employee, bills for goods or services never delivered.",
-      "display_order": 3
+      "display_order": 3,
+      "finding_ids": [
+        "F-004"
+      ]
     },
     {
       "hypothesis_id": "H-022",
@@ -1101,7 +1104,10 @@
       "disclosure_refs": [],
       "delegation_refs": [],
       "scheme_description": "One purchase is split into several smaller orders so each stays under an approval limit.",
-      "display_order": 4
+      "display_order": 4,
+      "finding_ids": [
+        "F-005"
+      ]
     },
     {
       "hypothesis_id": "H-009",
@@ -1202,7 +1208,10 @@
       "disclosure_refs": [],
       "delegation_refs": [],
       "scheme_description": "Pay goes to someone who does not work there: a made-up person or a leaver still on the payroll.",
-      "display_order": 1
+      "display_order": 1,
+      "finding_ids": [
+        "F-002"
+      ]
     },
     {
       "hypothesis_id": "H-070",
@@ -1298,7 +1307,10 @@
         "EV-072"
       ],
       "scheme_description": "An expense claim states more than the receipt shows, or claims cluster just under a limit.",
-      "display_order": 2
+      "display_order": 2,
+      "finding_ids": [
+        "F-007"
+      ]
     },
     {
       "hypothesis_id": "H-060",
@@ -1370,7 +1382,10 @@
       "disclosure_refs": [],
       "delegation_refs": [],
       "scheme_description": "The same invoice is paid twice, sometimes into a different account.",
-      "display_order": 5
+      "display_order": 5,
+      "finding_ids": [
+        "F-006"
+      ]
     },
     {
       "hypothesis_id": "H-040",
@@ -1916,7 +1931,8 @@
         "entries_matched": 3,
         "entries_cited": 3,
         "message": "Correct: 1 of 6 culprits found, 3 of 3 cited entries match."
-      }
+      },
+      "sent_payload_current": true
     },
     {
       "accusation_id": null,

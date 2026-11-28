@@ -734,7 +734,9 @@ def test_frontend_keys_quote_header_line_fields_budget_and_stage0(run):
     facts = [f for f in inv.facts if not f.needs_review and not f.unverified_quote]
     for d in with_fields:
         assert len(d["fields"]) <= adapter.MAX_DOCUMENT_FIELDS
-        own = {((f.label or f.kind), (f.value or f.subject_name or "").strip()) for f in facts
+        # task 40: a person's column (Changed by, From, ...) shows the person, not the other column's value
+        own = {((f.label or f.kind), (((f.subject_name or f.value) if f.kind in adapter.PERSON_VALUED
+                                        else (f.value or f.subject_name)) or "").strip()) for f in facts
                if f.document_id == d["document_id"]}
         assert all((x["field"], x["value"]) in own for x in d["fields"])
     budget = data["budget"]
@@ -775,3 +777,118 @@ def test_display_order_rule():
     assert order == ["H-accused", "H-approved", "H-ready-big", "H-ready-small", "H-strong", "H-held", "H-open-high",
                      "H-open-low", "H-cleared"]
     assert all("_statuses" not in r for r in rows)
+
+
+# ---- task 40: viewer keys from the file itself, the cited fact, who the text clears (invented names only)
+
+HISTORY_CSV = (
+    "Record,Change history about a ledger entry\n"
+    'Source,"Mockridge Fabrication, Inc."\n'
+    "Supplier onboarded by,Morgan E. Phantomly (p-99001)\n"
+    "\n"
+    "Changed at,Changed by,Record,Record type,Field,Old value,New value\n"
+    "2025-05-07 17:07,Casey L. Placeholder (p-99002),p-99003,people,record,-,created\n"
+    "\n"
+    "HR actions on the employee record\n"
+    "HR action,Effective on,Amount,Approved by,Reference\n"
+    "None recorded,-,-,-,-\n"
+)
+
+
+def _fact(**kw):
+    from auditclue.facts import Fact
+
+    return Fact(**{"document_id": "doc-99990000000000000c01", "doc_kind": "entry_change_history", **kw})
+
+
+def test_csv_cell_reads_row_header_line_and_cell_from_the_file(tmp_path):
+    path = tmp_path / "h.csv"
+    path.write_text(HISTORY_CSV)
+    changed_by = _fact(kind="changed_by", label="Changed by", subject_name="Casey L. Placeholder", value="record",
+                       quote="2025-05-07 17:07 | Casey L. Placeholder (p-99002) | p-99003 | people | record | - |",
+                       locator='table 1 row 1 col "Changed by"')
+    assert adapter.csv_cell(path, changed_by.locator, changed_by) == {
+        "header_line": 4, "row": 1, "row_key": "2025-05-07 17:07", "quote": "Casey L. Placeholder (p-99002)"}
+    assert adapter.csv_cell(path, 'table "HR actions on the employee record" row 1 col "HR action"') == {
+        "header_line": 8, "row": 1, "row_key": "None recorded", "quote": "None recorded"}
+    assert adapter.csv_cell(path, 'header "Supplier onboarded by"') == {"quote": "Morgan E. Phantomly (p-99001)"}
+    assert adapter.csv_cell(path, 'table 1 row 9 col "Changed by"') == {}
+    assert adapter.csv_cell(path, "page 1 line 3") == {}
+
+
+def test_a_person_column_shows_the_person_not_the_other_columns_value():
+    changed_by = _fact(kind="changed_by", label="Changed by", subject_name="Casey L. Placeholder", value="record",
+                       quote="x | Casey L. Placeholder (p-99002) | record", locator='table 1 row 1 col "Changed by"')
+    amount = _fact(kind="amount", label="Gross pay", subject_name="Casey L. Placeholder", value="10.00",
+                   quote="Gross pay: 10.00", locator='table.kv row "Gross pay"')
+    assert adapter.document_fields([changed_by, amount]) == [
+        {"field": "Changed by", "value": "Casey L. Placeholder", "page": None},
+        {"field": "Gross pay", "value": "10.00", "page": None}]
+    text = "Changed by Casey L. Placeholder (p-99002) field record"
+    assert adapter.verbatim_quote(changed_by, text) == "Casey L. Placeholder"
+
+
+def test_a_document_ref_takes_document_locator_and_quote_from_the_fact_its_summary_quotes():
+    told = _fact(document_id="doc-99990000000000000c02", doc_kind="entry_correspondence", kind="statement",
+                 subject_name="Morgan E. Phantomly", value="asks", quote="Please confirm which amount is right.",
+                 locator="msg 1 body")
+    reply = _fact(document_id="doc-99990000000000000c02", doc_kind="entry_correspondence", kind="statement",
+                  subject_name="Casey L. Placeholder", value="confirms", quote="The amounts are as submitted.",
+                  locator="msg 2 body")
+    account = _fact(document_id="doc-99990000000000000c03", doc_kind="payment_instruction", kind="payee_account",
+                    label="Beneficiary account", value="ACCT-999900001111",
+                    quote="Beneficiary account: ACCT-999900001111", locator='cell "Beneficiary account"')
+    home = _fact(document_id="doc-99990000000000000c04", doc_kind="personnel_file", kind="address",
+                 label="Home address", value="1 Mock Lane", quote="Home address: 1 Mock Lane",
+                 locator='table.kv row "Home address"')
+    facts = {f.fact_id: f for f in (told, reply, account, home)}
+    docs = {d: {"filename": f"{d}__x.html"} for d in ("doc-99990000000000000c02", "doc-99990000000000000c03",
+                                                      "doc-99990000000000000c04")}
+    ctx = adapter._Ctx(inv=None, records=None, facts=facts, docs=docs, entries=set(), persons=set(), notes=[])
+    raw = {"type": "document", "document_id": told.document_id, "fact_ids": [told.fact_id, reply.fact_id],
+           "locator": told.locator}
+    ref = adapter._contract_ref(raw, ctx, 'Casey L. Placeholder was told and asserted: "The amounts are as submitted.".')
+    assert (ref["field"], ref["document_value"]) == ("msg 2 body", "The amounts are as submitted.")
+    # several documents: the locator, the document and the quote are one fact's, never mixed
+    raw = {"type": "document", "document_id": home.document_id,
+           "document_ids": [home.document_id, account.document_id], "fact_ids": [account.fact_id, home.fact_id],
+           "locator": account.locator}
+    ref = adapter._contract_ref(raw, ctx, "payments went to account acct-999900001111")
+    assert (ref["document_id"], ref["field"], ref["document_value"]) == (
+        account.document_id, 'cell "Beneficiary account"', "Beneficiary account: ACCT-999900001111")
+    assert ref["note"] == f"Also in {home.document_id}"
+
+
+def test_not_to_blame_rows_are_the_sentences_of_the_text_with_their_sources():
+    class People:
+        def persons(self):
+            from types import SimpleNamespace
+
+            return [SimpleNamespace(name="Robin Q. Mockwell", person_id="p-99011"),
+                    SimpleNamespace(name="Casey L. Placeholder", person_id="p-99002")]
+
+    docs = {"doc-99990000000000000c05": {"filename": "doc-99990000000000000c05__memo.html"}}
+    ctx = adapter._Ctx(inv=None, records=None, facts={}, docs=docs, entries=set(),
+                       persons={"p-99010", "p-99011", "p-99002"}, notes=[])
+    reasoning = ("Casey L. Placeholder (p-99002) did it.\nWhat the records show:\n1. A fact [doc-99990000000000000c05].\n"
+                 "Not to blame: Dana T. Mockford (p-99010): acted on Casey L. Placeholder's written request "
+                 "[doc-99990000000000000c05]. Robin Q. Mockwell approved the entries in the ordinary chain; no document "
+                 "shows them arranging the payments.")
+    rows = adapter.not_to_blame(reasoning, "p-99002", People(), ctx)
+    assert [r["person_ids"] for r in rows] == [["p-99010"], ["p-99011"]]
+    assert rows[0]["text"].startswith("Dana T. Mockford (p-99010): acted on")
+    assert rows[0]["refs"] == [{"type": "field", "document_id": "doc-99990000000000000c05", "page": None,
+                                "field": "document", "document_value": None, "registry_value": None}]
+    assert rows[1]["refs"] == []
+    assert adapter.not_to_blame("No such line.", "p-99002", People(), ctx) == []
+
+
+def test_every_case_a_finding_covers_points_to_it(run):
+    """Task 40: a person's ready cases are merged into one finding; each covered hypothesis names it."""
+    snap = json.loads((run[1] / "snapshot.json").read_text())
+    covered = {h["hypothesis_id"]: h.get("finding_ids") for h in snap["hypotheses"]}
+    for f in snap["findings"]:
+        assert f["finding_id"] in covered[f["hypothesis_id"]]
+    for h in snap["hypotheses"]:
+        if h["state"] in ("READY_FOR_REVIEW", "APPROVED_FOR_SUBMISSION", "ACCUSED"):
+            assert h.get("finding_ids"), h["hypothesis_id"]

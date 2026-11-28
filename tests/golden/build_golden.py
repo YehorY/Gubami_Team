@@ -722,10 +722,16 @@ def _served(doc_id, request_id, entry_id, filename, content_type, parsed_by, sha
 DISPLAY_ORDER = ["H-009", "H-070", "H-021", "H-022", "H-060", "H-040", "H-031"]
 
 
+# Additions (task 40): the findings that cover each hypothesis (here each finding covers only its own case).
+FINDING_IDS = {"H-009": ["F-002"], "H-021": ["F-004"], "H-022": ["F-005"], "H-060": ["F-006"], "H-070": ["F-007"]}
+
+
 def _with_order(hyps: list[dict]) -> list[dict]:
     assert sorted(DISPLAY_ORDER) == sorted(h["hypothesis_id"] for h in hyps)
     return [{**h, "scheme_description": SCHEME_DESCRIPTIONS[h["scheme"]],
-             "display_order": DISPLAY_ORDER.index(h["hypothesis_id"]) + 1} for h in hyps]
+             "display_order": DISPLAY_ORDER.index(h["hypothesis_id"]) + 1,
+             **({"finding_ids": FINDING_IDS[h["hypothesis_id"]]} if h["hypothesis_id"] in FINDING_IDS else {})}
+            for h in hyps]
 
 
 def build_snapshot(sha: dict[str, str]) -> dict:
@@ -828,7 +834,8 @@ def build_snapshot(sha: dict[str, str]) -> dict:
         "requests": REQUESTS,
         "accusations": [
             {"accusation_id": "acc_9999a002", "finding_id": "F-002", "status": "sent",
-             "sent_at": "2026-11-28T09:18:44Z", "twofa_mode": "vonage", "practice_result": PRACTICE_RESULT},
+             "sent_at": "2026-11-28T09:18:44Z", "twofa_mode": "vonage", "practice_result": PRACTICE_RESULT,
+             "sent_payload_current": True},
             {"accusation_id": None, "finding_id": "F-004", "status": "not_sent", "sent_at": None,
              "twofa_mode": "vonage", "practice_result": None},
             {"accusation_id": None, "finding_id": "F-007", "status": "not_sent", "sent_at": None,

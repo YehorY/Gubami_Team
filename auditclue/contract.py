@@ -207,6 +207,10 @@ class FieldRef(_Model):
     registry_value: str | None
     note: str | None = None
     quote: str | None = None  # 2026-11-28: text found verbatim in the document's text (whitespace collapsed)
+    # task 40: a CSV document's cell, as on row refs: data row after the header, its first cell, the header's line
+    row: RecordRow | None = None
+    row_key: str | None = None
+    header_line: int | None = Field(default=None, ge=0)
 
 
 class PassageRef(_Model):
@@ -431,6 +435,9 @@ class Hypothesis(_Model):
     delegation_refs: list[str]
     scheme_description: str | None = None  # 2026-11-28: one plain sentence about the scheme
     display_order: int | None = Field(default=None, ge=1)  # 2026-11-28: conclusions first (rule in API_CONTRACT.md)
+    # task 40: the findings whose accusation covers a ready case of this hypothesis (a person's ready cases are merged
+    # into one finding, whose hypothesis_id is the primary case)
+    finding_ids: Annotated[list[str], Field(min_length=1)] | None = None
 
 
 class Document(_Model):
@@ -492,6 +499,14 @@ class FindingPromotion(_Model):
     case_fingerprint: Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
 
 
+class NotToBlame(_Model):
+    """Task 40: one sentence of the accusation's "Not to blame:" line, the staff it names and its cited sources."""
+
+    text: NonBlank
+    person_ids: Annotated[list[str], Field(min_length=1)]
+    refs: list[Ref]
+
+
 class Finding(_Model):
     finding_id: str
     hypothesis_id: str
@@ -515,6 +530,7 @@ class Finding(_Model):
     severity: CaseSeverity | None = None  # 2026-11-28
     # task 37: the person acted on a superior's written instruction for this act: review who is responsible
     review_notes: list[NonBlank] | None = None
+    not_to_blame: Annotated[list[NotToBlame], Field(min_length=1)] | None = None  # task 40
 
     @model_validator(mode="after")
     def _promotion_keys(self) -> Finding:
@@ -603,6 +619,8 @@ class Accusation(_Model):
     twofa_mode: TwofaMode
     practice_result: PracticeResult | None
     withdrawal_requested_at: Timestamp | None = None  # API overlay
+    # task 40: on a sent or withdrawn accusation: the payload sent equals the finding's current accusation
+    sent_payload_current: bool | None = None
 
 
 class Snapshot(_Model):
@@ -1226,6 +1244,8 @@ def check_references(snapshot: Snapshot, records_root: Path | None = None) -> li
             need(w, "policy_id", x, policies)
         for x in h.disclosure_refs + h.delegation_refs:
             need(w, "evidence_id (own)", x, evidence_by_hyp[h.hypothesis_id])
+        for x in h.finding_ids or []:  # task 40
+            need(w, "finding_id", x, {f.finding_id for f in snapshot.findings})
     for d in snapshot.documents:
         w = f"document {d.document_id or '(unavailable) ' + d.entry_id}"
         need(w, "request_id", d.request_id, requests)
@@ -1245,6 +1265,11 @@ def check_references(snapshot: Snapshot, records_root: Path | None = None) -> li
             need(w, "document_id", x, documents)
         for x in f.policy_refs:
             need(w, "policy_id", x, policies)
+        for row in f.not_to_blame or []:  # task 40
+            for x in row.person_ids:
+                need(f"{w} not_to_blame", "person_id", x, persons)
+            for ref in row.refs:
+                need_ref(f"{w} not_to_blame", ref)
         need(w, "accusation_id", f.accusation_id, accusation_ids)
     for r in snapshot.requests:
         w = f"request {r.request_id}"

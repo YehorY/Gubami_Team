@@ -54,9 +54,11 @@ def _positive(text: str | None, default: int) -> int:
 
 
 def load_settings(env_path: Path | None = None) -> Settings:
-    """Read settings from a .env file (default: repo root), falling back to the process environment."""
+    """Read settings from the process environment, falling back to a .env file (default: repo root). The process
+    environment wins (task 40), as usual: an operator can override a value from the shell, e.g. point
+    AUDIT_CLUE_BASE_URL at a local stub, without editing the repo's .env."""
     path = env_path if env_path is not None else REPO_ROOT / ".env"
-    values = {**os.environ, **{k: v for k, v in dotenv_values(path).items() if v is not None}}
+    values = {**{k: v for k, v in dotenv_values(path).items() if v is not None}, **os.environ}
     keys = [values.get(name, "") for name in ("GEMINI_API_KEY", "GEMINI_API_KEY_FALLBACK")]
     return Settings(
         token=values.get("AUDIT_CLUE_TOKEN", ""),

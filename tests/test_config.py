@@ -47,3 +47,16 @@ def test_settings_repr_hides_secrets():
         assert "tok-secret" not in text and "gem-secret" not in text and "tv-secret" not in text
     assert settings.token == "tok-secret" and settings.gemini_keys == ["gem-secret"]
     assert settings.tavily_key == "tv-secret"
+
+
+def test_process_environment_wins_over_env_file(tmp_path, monkeypatch):
+    """Task 40: an operator overrides a value from the shell (e.g. a local stub) without editing the repo .env."""
+    env = tmp_path / ".env"
+    env.write_text("AUDIT_CLUE_BASE_URL=https://from-the-file.example\nAUDIT_CLUE_TOKEN=file-token\n")
+    monkeypatch.setenv("AUDIT_CLUE_BASE_URL", "http://127.0.0.1:8799")
+    monkeypatch.delenv("AUDIT_CLUE_TOKEN", raising=False)
+
+    settings = load_settings(env)
+
+    assert settings.base_url == "http://127.0.0.1:8799"
+    assert settings.token == "file-token"  # the file still fills what the environment does not set
