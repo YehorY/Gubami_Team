@@ -5,7 +5,7 @@ import time
 from collections import Counter
 
 from auditclue.ingest import open_db
-from auditclue.leads import FINDERS, coverage, run_all
+from auditclue.leads import FINDERS, coverage, prepared, run_all
 from auditclue.people import PeopleGraph
 
 
@@ -17,11 +17,12 @@ def print_coverage(report: dict) -> None:
     roles = report["roles"]
     print(f"Coverage ({roles['method']} roles: invoices {roles['invoice_sources']}, "
           f"payments {roles['payment_sources']}; approvers with a limit {_pct(report['approver_with_limit'])})")
-    print(f"  {'source':<24}{'entries':>9}{'supplier':>10}{'customer':>10}{'emp no':>8}{'inv no':>8}{'linked':>8}")
+    print(f"  {'source':<24}{'entries':>9}{'supplier':>10}{'customer':>10}{'emp no':>8}{'inv no':>8}{'linked':>8}{'refd':>8}")
     for source, row in report["sources"].items():
         print(f"  {source:<24}{row['entries']:>9}{_pct(row['supplier_matched']):>10}"
               f"{_pct(row['customer_matched']):>10}{_pct(row['employee_no_matched']):>8}"
-              f"{_pct(row['invoice_number']):>8}{_pct(row['payments_linked']):>8}")
+              f"{_pct(row['invoice_number']):>8}{_pct(row['payments_linked']):>8}"
+              f"{_pct(row['payments_referenced']):>8}")
 
 
 def main(argv: list[str]) -> int:
@@ -32,14 +33,21 @@ def main(argv: list[str]) -> int:
     started = time.perf_counter()
     db = open_db(argv[0])
     try:
-        report = coverage(db)
         people = PeopleGraph.load(db)
-        leads, skipped = run_all(db, people)
+        with prepared(db):  # build the shared tables once for coverage and the finders
+            try:
+                report = coverage(db)
+            except Exception as exc:  # the report is a diagnostic; never let it stop the run
+                report, report_error = None, f"{type(exc).__name__}: {exc}"
+            leads, skipped = run_all(db, people, coverage_report=report)
     finally:
         db.close()
     elapsed = time.perf_counter() - started
     counts = Counter(lead.pattern for lead in leads)
-    print_coverage(report)
+    if report is None:
+        print(f"Coverage: failed — {report_error}")
+    else:
+        print_coverage(report)
     print(f"{len(leads)} leads in {elapsed:.1f}s; skipped: {', '.join(skipped) or 'none'}")
     for name in FINDERS:
         if name in skipped:

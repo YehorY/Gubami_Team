@@ -257,6 +257,42 @@ def session(tmp_path_factory, *mutations: str):
             db.close()
 
 
+def _q(value: str) -> str:
+    return "'" + str(value).replace("\\", "\\\\").replace("'", "\\'") + "'"
+
+
+def insert_entries(build) -> list[str]:
+    """SQL inserting the entries a `build(ledger)` function posts into ledger_lines and entries
+    (entries derived the way ingest derives them), for scenario tests on a scratch database."""
+    led = Ledger()
+    led.line_no = 90000
+    build(led)
+    lines, entries = [], {}
+    for r in led.rows:
+        lines.append("(" + ", ".join(_q(v) for v in (
+            r["Entry number"], r["Line"], r["Line ID"], r["Parent line ID"], r["Posting date"], r["Source"],
+            r["Document number"], r["Memo"], r["Account"], r["Debit"], r["Credit"], "posted",
+            r["Preparer ID"], r["Approver ID"])) + ")")
+        e = entries.setdefault(r["Entry number"], {**r, "amount": 0.0, "accounts": []})
+        e["amount"] += float(r["Debit"])
+        e["accounts"].append(r["Account"])
+    rows = ["(" + ", ".join([_q(e["Entry number"]), _q(e["Posting date"]), _q(e["Source"]),
+                             _q(e["Document number"]), _q(e["Memo"]), _q(f"{e['amount']:.2f}"),
+                             _q(e["Preparer ID"]), _q(e["Approver ID"]),
+                             "[" + ", ".join(_q(a) for a in e["accounts"]) + "]"]) + ")"
+            for e in entries.values()]
+    return [
+        "INSERT INTO ledger_lines (entry_number, line, line_id, parent_line_id, posting_date, source, "
+        "document_number, memo, account, debit, credit, status, preparer_id, approver_id) VALUES " + ", ".join(lines),
+        "INSERT INTO entries (entry_number, posting_date, source, document_number, memo, amount, preparer_id, "
+        "approver_id, accounts) VALUES " + ", ".join(rows),
+    ]
+
+
+def insert_suppliers(*rows: tuple[str, str]) -> str:
+    return "INSERT INTO suppliers (supplier_id, name) VALUES " + ", ".join(f"({_q(i)}, {_q(n)})" for i, n in rows)
+
+
 def update(table: str, assignment: str, where: str = "1") -> str:
     """An ALTER TABLE ... UPDATE that completes before returning."""
     return f"ALTER TABLE {table} UPDATE {assignment} WHERE {where} SETTINGS mutations_sync = 1"

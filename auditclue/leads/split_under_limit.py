@@ -9,8 +9,11 @@ supplier and approver whose posting dates fall within WINDOW_DAYS of the first f
 cluster of two or more is a lead (two entries of at least 85% of L always exceed L together).
 
 An even series - SERIES_MIN or more banded entries for the supplier and approver whose gaps vary by
-less than SERIES_CV (coefficient of variation), such as weekly deliveries - is a schedule, not a
-split, and is left out. Payments are left out because they mirror the invoices they settle.
+less than SERIES_CV (coefficient of variation), whose mean gap is at least the window and which
+span at least SERIES_SPAN_WINDOWS windows, such as weekly deliveries - is a schedule, not a split,
+and is left out. Evenly spaced entries inside one window (four invoices on four days) are a cluster
+and stay candidates. With no identifiable payment source the finder reports degraded and returns
+nothing, since payments could not be told apart from invoices. Payments are left out because they mirror the invoices they settle.
 """
 
 from auditclue.leads import (
@@ -26,6 +29,7 @@ BAND_LOW = 0.85
 WINDOW_DAYS = 7
 SERIES_MIN = 4
 SERIES_CV = 0.25
+SERIES_SPAN_WINDOWS = 3
 
 PROVING = ["purchase_order", "supplier_invoice", "goods_receipt", "ap_voucher", "supplier_contract_file",
            "entry_correspondence", "entry_change_history"]
@@ -66,7 +70,8 @@ banded AS (
 series AS (
     SELECT supplier_id, approver_id, count() AS banded_count,
            arrayPopFront(arrayDifference(arraySort(groupArray(toInt64(toUInt32(posting_date)))))) AS gaps,
-           length(gaps) >= {SERIES_MIN - 1} AND arrayAvg(gaps) > 0
+           length(gaps) >= {SERIES_MIN - 1} AND arrayAvg(gaps) >= {WINDOW_DAYS}
+             AND arraySum(gaps) >= {SERIES_SPAN_WINDOWS * WINDOW_DAYS}
              AND sqrt(arrayAvg(arrayMap(g -> pow(g - arrayAvg(gaps), 2), gaps))) < {SERIES_CV} * arrayAvg(gaps)
              AS is_series
     FROM banded GROUP BY supplier_id, approver_id
@@ -124,6 +129,8 @@ def _lead(row: dict, people: PeopleGraph) -> Lead:
 
 
 def _health(report: dict) -> str | None:
+    if report["roles"]["method"] == "none":
+        return "no payment source identified, so payments cannot be told apart from invoices"
     share = report.get("approver_with_limit")
     if share is not None and share < DEGRADED_BELOW:
         return f"only {share:.0%} of supplier entries have an approver with a known approval limit"
@@ -140,6 +147,8 @@ def find(db, people: PeopleGraph) -> list[Lead]:
     if not ids:
         return []
     roles = source_roles(db)
+    if roles.method == "none":
+        return []
     leads, used = [], set()
     for row in query_rows(db, _sql(db, roles, ids, limits)):
         members = {m[0] for m in row["members"]}

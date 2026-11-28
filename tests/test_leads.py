@@ -202,3 +202,248 @@ def test_failing_finder_is_isolated(tmp_path_factory, monkeypatch):
 
     assert "boom: failed — RuntimeError: kaboom" in skipped
     assert {lead.pattern for lead in leads} == {"fast_payment", "duplicate_payment", "split_under_limit"}
+
+
+# ---------------------------------------------------------------- round 2: same_invoice
+
+SAME_INVOICE = [
+    # (a, b, same?)
+    ("INV-1001", "INV-1001", True),
+    ("INV-1001", "INV-1001-1", True),
+    ("INV-1001", "INV-1001/2", True),
+    ("INV-1001", "R-INV-1001", True),
+    ("INV-1001", "INV-1001R", True),
+    ("INV-5001", "RINV-5001", True),
+    ("A704715", "RA704715", True),
+    ("IN459301", "AIN459301", True),
+    ("IN915557", "IN915557R", True),
+    ("INV-4001", "INV-4001-001", True),
+    ("A697258", "CR-A697258", True),
+    ("2025-680250", "A-2025-680250", True),
+    ("2025-351741", "2025-351741/2", True),
+    ("INV-926068", "INV-926068-A", True),
+    ("inv-1001", "INV-1001", True),
+    ("RENT-JAN", "rent jan", True),
+    ("2025-0001", "2025-0002", False),
+    ("2025-0003", "2025-0004", False),
+    ("2025-0001", "2025", False),
+    ("RET-1001/1", "RET-1001/2", False),
+    ("RET-1001/3", "RET-1001/4", False),
+    ("INV-1", "INV-2", False),
+    ("INV-1", "INV-10", False),
+    ("INV-10", "INV-11", False),
+    ("INV-11", "INV-12", False),
+    ("INV-1001", "INV-10012", False),
+    ("RENT-JAN", "RENT-FEB", False),
+    ("", "INV-1", False),
+]
+
+
+@pytest.mark.parametrize(("a", "b", "same"), SAME_INVOICE)
+def test_same_invoice(a, b, same):
+    from auditclue.leads.duplicate_payment import same_invoice
+    assert same_invoice(a, b) is same
+    assert same_invoice(b, a) is same
+
+
+# ---------------------------------------------------------------- round 2: scenarios
+
+MOSS = ("supplier-101", "Moss Works Ltd")
+XYLO = ("supplier-102", "Xylo Parts Co")
+YEW = ("supplier-103", "Yew & Sons, Inc.")
+
+
+def scenario(build):
+    return [minicase.insert_suppliers(MOSS, XYLO, YEW), *minicase.insert_entries(build)]
+
+
+def leads_for(leads, pattern, supplier):
+    return [lead for lead in leads if lead.pattern == pattern and supplier[0] in lead.counterparties[0]]
+
+
+def test_split_four_consecutive_days_is_a_lead(tmp_path_factory):
+    def build(led):
+        for i in range(4):
+            led.invoice(f"AP-995{i}", 200 + i, MOSS[1], f"Z-{i}", f"9{i}50.00", approver="p-003")
+    leads, _, _ = run(tmp_path_factory, *scenario(build))
+    (lead,) = leads_for(leads, "split_under_limit", MOSS)
+    assert sorted(lead.entry_ids) == ["AP-9950", "AP-9951", "AP-9952", "AP-9953"]
+
+
+def test_split_five_every_other_day_is_a_lead(tmp_path_factory):
+    def build(led):
+        for i in range(5):
+            led.invoice(f"AP-995{i}", 200 + 2 * i, MOSS[1], f"Z-{i}", f"9{i}50.00", approver="p-003")
+    leads, _, _ = run(tmp_path_factory, *scenario(build))
+    found = leads_for(leads, "split_under_limit", MOSS)
+    assert found and len(found[0].entry_ids) >= 4
+
+
+def test_rekeyed_and_exact_duplicates_are_found(tmp_path_factory):
+    def build(led):
+        led.invoice("AP-9901", 10, MOSS[1], "INV-3001", "3000.00")
+        led.payment("CD-9901", 40, MOSS[1], "INV-3001", "3000.00")
+        led.payment("CD-9902", 47, MOSS[1], "INV-3001", "3000.00")
+        led.invoice("AP-9911", 10, XYLO[1], "INV-4001", "3100.00")
+        led.payment("CD-9911", 40, XYLO[1], "INV-4001", "3100.00")
+        led.payment("CD-9912", 47, XYLO[1], "INV-4001-001", "3100.00")
+        led.invoice("AP-9921", 10, YEW[1], "INV-5001", "3200.00")
+        led.payment("CD-9921", 40, YEW[1], "INV-5001", "3200.00")
+        led.payment("CD-9922", 47, YEW[1], "RINV-5001", "3200.00")
+    leads, _, _ = run(tmp_path_factory, *scenario(build))
+    for supplier, entries in ((MOSS, ["AP-9901", "CD-9901", "CD-9902"]), (XYLO, ["AP-9911", "CD-9911", "CD-9912"]),
+                              (YEW, ["AP-9921", "CD-9921", "CD-9922"])):
+        (lead,) = leads_for(leads, "duplicate_payment", supplier)
+        assert sorted(lead.entry_ids) == entries
+
+
+def test_distinct_numbered_series_are_not_duplicates(tmp_path_factory):
+    def build(led):
+        for i in range(1, 5):
+            led.invoice(f"AP-98{i:02d}", 10 + 30 * i, MOSS[1], f"RET-1001/{i}", "2500.00")
+            led.payment(f"CD-98{i:02d}", 40 + 30 * i, MOSS[1], f"RET-1001/{i}", "2500.00")
+        for i in (1, 2, 10, 11, 12):
+            led.invoice(f"AP-97{i:02d}", 10 + 20 * i, XYLO[1], f"INV-{i}", "800.00")
+            led.payment(f"CD-97{i:02d}", 40 + 20 * i, XYLO[1], f"INV-{i}", "800.00")
+        for i, n in enumerate(["C-7001", "C-7001-2", "C-7001-3", "C-7001-4"]):
+            led.invoice(f"AP-96{i:02d}", 10 + 30 * i, YEW[1], n, "2700.00")
+            led.payment(f"CD-96{i:02d}", 40 + 30 * i, YEW[1], n, "2700.00")
+    leads, _, _ = run(tmp_path_factory, *scenario(build))
+    assert [lead for lead in leads if lead.pattern == "duplicate_payment"
+            and any(s[0] in lead.counterparties[0] for s in (MOSS, XYLO, YEW))] == []
+
+
+def test_void_and_reissue_beside_true_duplicate(tmp_path_factory):
+    def build(led):
+        led.invoice("AP-9901", 10, MOSS[1], "INV-3001", "3000.00")
+        led.payment("CD-9901", 40, MOSS[1], "INV-3001", "3000.00")
+        led.entry("CD-9902", 42, "Cash Disbursements", "VOID-1", f"AP pymt void - {MOSS[1]}", "3000.00",
+                  "CASH 001 Cash", "AP 001 Accounts payable")
+        led.payment("CD-9903", 45, MOSS[1], "INV-3001", "3000.00")
+        led.invoice("AP-9911", 100, MOSS[1], "INV-3050", "3000.00")
+        led.payment("CD-9911", 130, MOSS[1], "INV-3050", "3000.00")
+        led.payment("CD-9912", 137, MOSS[1], "INV-3050", "3000.00")
+    leads, _, _ = run(tmp_path_factory, *scenario(build))
+    (lead,) = leads_for(leads, "duplicate_payment", MOSS)
+    assert sorted(lead.entry_ids) == ["AP-9911", "CD-9911", "CD-9912"]
+
+
+KEYWORDLESS = {
+    "bare_token": "if(match(memo, '^AP pymt'), concat('PMT ', upper(extract(memo, ' - (.*) inv ')), ' / ', "
+                  "extract(memo, ' inv (.*)$')), memo)",
+    "ref_colon": "if(match(memo, '^AP pymt'), concat('Supplier payment; ', extract(memo, ' - (.*) inv '), "
+                 "'.; ref: ', extract(memo, ' inv (.*)$')), memo)",
+}
+
+
+@pytest.mark.parametrize("wording", sorted(KEYWORDLESS))
+def test_keywordless_payment_memos_keep_rekeyed_duplicates(tmp_path_factory, wording):
+    leads, skipped, _ = run(tmp_path_factory, *both_tables(f"memo = {KEYWORDLESS[wording]}", PAYMENTS),
+                            *WORDINGS["renamed_sources"])
+    assert skipped == []
+    for pattern in ("fast_payment", "duplicate_payment"):
+        found = [lead for lead in leads if lead.pattern == pattern]
+        assert [sorted(lead.entry_ids) for lead in found] == [sorted(minicase.PLANTED[pattern])], pattern
+
+
+def test_few_referenced_payments_are_reported_degraded(tmp_path_factory):
+    keep = "memo LIKE '%Alder Freight%' OR memo LIKE '%Cedar Tools%'"
+    leads, skipped, report = run(tmp_path_factory, *both_tables(
+        "memo = replaceRegexpOne(memo, ' inv .*$', '')", f"{PAYMENTS} AND NOT ({keep})"))
+    assert any(s.startswith("duplicate_payment: degraded") and "reference" in s for s in skipped)
+    assert report["sources"]["Cash Disbursements"]["payments_referenced"] < 0.5
+    assert [sorted(lead.entry_ids) for lead in leads if lead.pattern == "duplicate_payment"] == [
+        sorted(minicase.PLANTED["duplicate_payment"])]
+
+
+def test_roles_inferred_in_a_mixed_cash_book(tmp_path_factory):
+    _, _, report = run(
+        tmp_path_factory, *both_tables("source = 'Cash Book'", PAYMENTS),
+        "INSERT INTO entries (entry_number, posting_date, source, memo, amount) SELECT concat('CB-', "
+        "toString(number)), toDate('2025-03-01'), 'Cash Book', 'Customer receipt', 50 FROM numbers(300)")
+    assert report["roles"]["payment_sources"] == ["Cash Book"]
+    assert report["roles"]["method"] == "inferred"
+
+
+def test_split_degraded_without_roles(tmp_path_factory):
+    leads, skipped, _ = run(
+        tmp_path_factory, *both_tables("memo = replaceRegexpOne(memo, ' inv .*$', '')", PAYMENTS),
+        *both_tables("source = 'Book A'", "source = 'Accounts Payable'"),
+        *both_tables("source = 'Book B'", PAYMENTS))
+    assert any(s.startswith("split_under_limit: degraded") for s in skipped)
+    assert [lead for lead in leads if lead.pattern == "split_under_limit"] == []
+
+
+def test_missing_cash_account_is_noted(tmp_path_factory):
+    leads, skipped, _ = run(tmp_path_factory, update(
+        "ledger_lines", "account = 'CASH 001 Cash'", "entry_number LIKE 'CD-%'"))
+    assert any(s.startswith("duplicate_payment: degraded") and "cash" in s for s in skipped)
+
+
+def test_coverage_survives_missing_supplier_names(tmp_path_factory):
+    leads, skipped, report = run(tmp_path_factory, "ALTER TABLE suppliers DROP COLUMN name")
+    assert {"fast_payment", "duplicate_payment", "split_under_limit"} <= set(skipped)
+    assert report["roles"]["method"] == "none"
+    assert report["sources"]["Accounts Payable"]["supplier_matched"] is None
+
+
+def test_preparation_failure_is_isolated(tmp_path_factory, monkeypatch):
+    import auditclue.leads as leads_module
+
+    def broken(db):
+        raise RuntimeError("roles exploded")
+
+    def independent(db, people):
+        return [leads_module.make_lead("independent", ["X-1"], counterparties=[], candidate_person_ids=[],
+                                       proving_document_kinds=[], strength=0.1, innocent_checks=["x"],
+                                       summary="x")]
+
+    monkeypatch.setattr(leads_module, "source_roles", broken)
+    monkeypatch.setitem(FINDERS, "independent", Finder("independent", [], independent, needs_prepared=False))
+    leads, skipped, _ = run_safely(tmp_path_factory)
+    assert [lead.pattern for lead in leads] == ["independent"]
+    for name in ("fast_payment", "duplicate_payment", "split_under_limit"):
+        assert f"{name}: failed — preparation: RuntimeError: roles exploded" in skipped
+
+
+def run_safely(tmp_path_factory):
+    with minicase.session(tmp_path_factory) as db:
+        leads, skipped = run_all(db, PeopleGraph.load(db))
+        return leads, skipped, None
+
+
+def test_fast_chance_term_multiplies_strength():
+    from auditclue.leads.fast_payment import _lead
+    people = PeopleGraph([], [], [], [])
+    row = {"supplier_id": "s", "supplier_name": "S", "threshold": 7.5, "supplier_median": 30,
+           "company_median": 30, "typical_amount": 1000, "new_supplier": False,
+           "hits": [["I1", "P1", 1, 5000, "2025-01-02"], ["I2", "P2", 1, 5000, "2025-02-02"]],
+           "invoice_preparers": [], "invoice_approvers": [], "payment_preparers": [], "payment_approvers": []}
+    rare = _lead({**row, "supplier_payments": 4}, people, 0.1)
+    common = _lead({**row, "supplier_payments": 40}, people, 0.1)
+    assert rare.strength > 0.4
+    assert common.strength < 0.15
+
+
+def test_cli_prints_coverage_first(tmp_path_factory, monkeypatch, capsys):
+    from auditclue.leads.__main__ import main
+    with minicase.session(tmp_path_factory):
+        pass
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(minicase._ROOT))
+    assert main(["practice"]) == 0
+    out = capsys.readouterr().out
+    assert out.startswith("Coverage")
+    assert "== duplicate_payment: 1 leads" in out
+
+
+def test_invoice_reposted_under_rekeyed_number_and_paid_twice_is_a_duplicate(tmp_path_factory):
+    def build(led):
+        led.invoice("AP-9901", 10, MOSS[1], "A720787", "3000.00")
+        led.invoice("AP-9902", 18, MOSS[1], "A720787R", "3000.00")
+        led.payment("CD-9901", 40, MOSS[1], "A720787", "3000.00")
+        led.payment("CD-9902", 54, MOSS[1], "A720787R", "3000.00")
+    leads, _, _ = run(tmp_path_factory, *scenario(build))
+    (lead,) = leads_for(leads, "duplicate_payment", MOSS)
+    assert sorted(lead.entry_ids) == ["AP-9901", "AP-9902", "CD-9901", "CD-9902"]
+    assert lead.request_entry_id == "AP-9902"
+    assert "posted twice" in lead.summary

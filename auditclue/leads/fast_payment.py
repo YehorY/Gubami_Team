@@ -6,11 +6,12 @@ invoice date) is flagged when it is below FAST_RATIO times both the supplier's m
 company's median gap. A supplier that is always paid quickly therefore never trips the finder; one
 payment rushed through for a normally slow-paid supplier does. One lead per supplier.
 
-Scoring discounts suppliers with many payments: with the company-wide fast rate r, a supplier
-with n payments is expected to have r * n fast ones by chance; the Poisson chance of seeing at
-least the observed number lowers the extremity. A single fast payment is weak evidence on its
-own: unless there is an independent free signal (a disclosure naming the supplier, or a supplier
-first seen in the last 5/6 of the ledger period) its strength is capped at SINGLE_CAP.
+Scoring: strength = strength(1 - fastest gap / threshold, total, typical, k) * (1 - by_chance),
+where by_chance = chance(k, r * n) is the Poisson chance that a supplier with n payments has at
+least k fast ones at the company-wide fast rate r - so a pattern likely to occur anyway cannot
+score high. A single fast payment is weak evidence on its own: unless there is an independent free
+signal (a disclosure naming the supplier, or a supplier first seen after the first sixth of the
+ledger period) its strength is capped at SINGLE_CAP.
 """
 
 from auditclue.leads import (
@@ -83,22 +84,20 @@ GROUP BY p.supplier_id
 
 
 def _lead(row: dict, people: PeopleGraph, fast_rate: float) -> Lead:
-    """extremity = 0.5 * (1 - fastest gap / threshold)
-                 + 0.5 * (1 - chance(fast count, fast_rate * supplier payments));
-    money = total fast-paid; count = fast payments; capped at SINGLE_CAP for a single fast payment
-    without a disclosure on the supplier or a newly seen supplier."""
+    """strength(1 - fastest gap / threshold, total fast-paid, typical, fast count) * (1 - by_chance),
+    capped at SINGLE_CAP for a single fast payment without a disclosure or a newly seen supplier."""
     hits = row["hits"]
     threshold = float(row["threshold"])
     total = sum(float(h[3]) for h in hits)
     by_chance = chance(len(hits), fast_rate * int(row["supplier_payments"]))
-    extremity = 0.5 * (1 - min(float(h[2]) for h in hits) / threshold) + 0.5 * (1 - by_chance)
+    extremity = 1 - min(float(h[2]) for h in hits) / threshold
     ids, hint = candidate_hints(people, row["supplier_id"], row["supplier_name"], {
         "prepared the invoice": row["invoice_preparers"], "approved the invoice": row["invoice_approvers"],
         "prepared the payment": row["payment_preparers"], "approved the payment": row["payment_approvers"],
     })
     disclosed = bool(people.disclosures_on_supplier(row["supplier_id"], row["supplier_name"]))
     corroborated = len(hits) >= 2 or disclosed or bool(row["new_supplier"])
-    score = strength(extremity, total, float(row["typical_amount"]), len(hits))
+    score = strength(extremity, total, float(row["typical_amount"]), len(hits)) * (1 - by_chance)
     if not corroborated:
         score = min(score, SINGLE_CAP)
     signals = [s for s, on in (("an employee disclosed an interest in this supplier", disclosed),
@@ -119,7 +118,7 @@ def _lead(row: dict, people: PeopleGraph, fast_rate: float) -> Lead:
         PATTERN, entry_ids,
         counterparties=[counterparty_label(row["supplier_id"], row["supplier_name"])],
         candidate_person_ids=ids, proving_document_kinds=PROVING,
-        request_entry_id=hits[0][0], strength=score,
+        request_entry_id=hits[0][0], strength=round(score, 4),
         innocent_checks=INNOCENT, summary=summary,
     )
 

@@ -1,18 +1,23 @@
 """Lead finders: free SQL over the ledger that decides which documents are worth paying for.
 
-A finder is a function `(db, people) -> list[Lead]` registered with
-`@finder(name, requires=[...], health=...)`. `requires` lists the `table.column`s it cannot work
-without. `run_all` skips (and reports) any finder whose requirements are missing, reports a finder as
-degraded when its `health(coverage)` check finds too little parsable input, and reports one that
-raises as failed, without losing the other finders' leads. Finders compute with SELECTs only and
-never create tables (ingest drops every table in the dataset database).
+A finder is a function `(db, people) -> list[Lead]` (or `(leads, notes)`) registered with
+`@finder(name, requires=[...], health=..., needs_prepared=...)`. `requires` lists the
+`table.column`s it cannot work without. `run_all` skips (and reports) any finder whose
+requirements are missing, reports a finder as degraded when its `health(coverage)` check finds too
+little parsable input, and reports one that raises as failed, without losing the other finders'
+leads. A failure of the shared preparation step fails only the finders that need it.
+
+Finders never create persistent tables (ingest drops every table in the dataset database). While
+`run_all` runs, the shared building blocks are computed once into session TEMPORARY tables, which
+are dropped at the end of the run.
 
 Nothing here assumes the practice company's wording:
 - counterparties are found by supplier name anywhere in the memo, on word boundaries;
 - invoice numbers are read from `inv`, `inv.`, `invoice`, `invoice no`, `#` ..., with a fallback
-  to any memo token equal to an invoice document number of the same supplier;
-- invoice and payment source roles are inferred from which source's entries reference another
-  source's document numbers (the practice source names are only a fallback).
+  to any memo token equal to an invoice document number of the same supplier (and, for
+  duplicates, to a token that `same_invoice` matches to one);
+- invoice and payment source roles are inferred from which source's supplier entries reference
+  another source's document numbers (the practice source names are only a fallback).
 `coverage(db)` reports parse rates per source so a run on an unseen ledger can say how much it saw.
 A lead never accuses anyone.
 """
@@ -33,8 +38,9 @@ from auditclue.people import PeopleGraph, ref_id, table_columns
 # Fallback ledger source names, used only when roles cannot be inferred from the data.
 FALLBACK_INVOICE_SOURCES = ("Accounts Payable",)
 FALLBACK_PAYMENT_SOURCES = ("Cash Disbursements",)
-# A source is a payment source when at least this share of its entries (and at least
-# MIN_LINKS entries) reference an earlier document number of the same supplier in another source.
+# A source is a payment source when at least this share of its supplier-matched entries (and at
+# least ROLE_MIN_LINKS entries) reference an earlier document number of the same supplier in
+# another source.
 ROLE_MIN_SHARE = 0.2
 ROLE_MIN_LINKS = 5
 # Below this share of parsable input a finder is reported as degraded.
@@ -54,19 +60,21 @@ LEDGER_SIDES_REQUIRES = [
 class Finder:
     name: str
     requires: list[str]
-    run: Callable[[chs.Session, PeopleGraph], list[Lead]]
+    run: Callable[[chs.Session, PeopleGraph], list[Lead] | tuple[list[Lead], list[str]]]
     health: Callable[[dict], str | None] | None = None
+    needs_prepared: bool = True  # uses the shared prepared tables (supplier matches, links, sides)
 
 
 FINDERS: dict[str, Finder] = {}
 
 
-def finder(name: str, requires: Iterable[str] = (), health: Callable[[dict], str | None] | None = None):
+def finder(name: str, requires: Iterable[str] = (), health: Callable[[dict], str | None] | None = None,
+           needs_prepared: bool = True):
     """Register a finder under `name`; `requires` are `table.column` names; `health(coverage)`
     returns a reason string when the finder's input is too thin to trust an empty result."""
 
     def register(fn):
-        FINDERS[name] = Finder(name, list(requires), fn, health)
+        FINDERS[name] = Finder(name, list(requires), fn, health, needs_prepared)
         return fn
 
     return register
@@ -81,38 +89,56 @@ def missing_requirements(requires: Iterable[str], columns: dict[str, set[str]]) 
     return missing
 
 
-def run_all(db: chs.Session, people: PeopleGraph) -> tuple[list[Lead], list[str]]:
+def _error(exc: Exception) -> str:
+    return f"{type(exc).__name__}: {exc}"
+
+
+def run_all(db: chs.Session, people: PeopleGraph,
+            coverage_report: dict | None = None) -> tuple[list[Lead], list[str]]:
     """Run every registered finder. Returns (leads by strength desc, notes).
 
     Notes hold the bare name of a finder skipped for missing inputs, `"<name>: degraded — <reason>"`
-    for one whose input is too thin (its leads, if any, are kept), and
-    `"<name>: failed — <ErrorClass>: <message>"` for one that raised.
+    for one whose input is too thin (its leads, if any, are kept), `"<name>: failed — <Error>: <msg>"`
+    for one that raised, and `"<name>: failed — preparation: <Error>: <msg>"` when the shared
+    preparation failed and the finder needs it. `coverage_report` avoids recomputing coverage.
     """
     columns = table_columns(db)
     leads: list[Lead] = []
     notes: list[str] = []
-    with prepared(db):
-        _run_finders(db, people, columns, leads, notes)
+    with prepared(db) as prep_error:
+        state = {"report": coverage_report, "error": None}
+        for name, spec in FINDERS.items():
+            if missing_requirements(spec.requires, columns):
+                notes.append(name)
+                continue
+            if prep_error is not None and spec.needs_prepared:
+                notes.append(f"{name}: failed — preparation: {_error(prep_error)}")
+                continue
+            try:
+                if spec.health is not None:
+                    reason = spec.health(_report(db, state))
+                    if reason:
+                        notes.append(f"{name}: degraded — {reason}")
+                result = spec.run(db, people)
+                found, extra = result if isinstance(result, tuple) else (result, [])
+                leads.extend(found)
+                notes.extend(extra)
+            except Exception as exc:  # one broken finder must not cost the others' leads
+                notes.append(f"{name}: failed — {_error(exc)}")
     leads.sort(key=lambda lead: (-lead.strength, lead.pattern, lead.lead_id))
     return leads, notes
 
 
-def _run_finders(db, people, columns, leads: list[Lead], notes: list[str]) -> None:
-    report: dict | None = None
-    for name, spec in FINDERS.items():
-        if missing_requirements(spec.requires, columns):
-            notes.append(name)
-            continue
+def _report(db: chs.Session, state: dict) -> dict:
+    if state["report"] is None:
+        if state["error"] is not None:
+            raise state["error"]
         try:
-            if spec.health is not None:
-                if report is None:
-                    report = coverage(db)
-                reason = spec.health(report)
-                if reason:
-                    notes.append(f"{name}: degraded — {reason}")
-            leads.extend(spec.run(db, people))
-        except Exception as exc:  # one broken finder must not cost the others' leads
-            notes.append(f"{name}: failed — {type(exc).__name__}: {exc}")
+            state["report"] = coverage(db)
+        except Exception as exc:
+            state["error"] = exc
+            raise
+    return state["report"]
 
 
 # ---------------------------------------------------------------- per-run cache
@@ -125,39 +151,61 @@ _RUN: dict | None = None
 
 @contextmanager
 def prepared(db: chs.Session):
+    """Build the per-run temporary tables; yields None, or the exception if preparation failed
+    (the caller then runs only finders that do not need them)."""
     global _RUN
     if _RUN is not None:
-        yield
+        yield None
         return
-    columns = table_columns(db)
-    suffix = uuid.uuid4().hex[:8]
     created: list[str] = []
+    error: Exception | None = None
     try:
-        if not missing_requirements(COUNTERPARTY_REQUIRES, columns):
-            roles = source_roles(db)
-            tables = {"cp": f"ac_cp_{suffix}", "links": f"ac_links_{suffix}", "sides": f"ac_sides_{suffix}"}
-            db.query(f"CREATE TEMPORARY TABLE {tables['cp']} ENGINE = Memory AS "
-                     f"WITH {counterparty_cte(db)} SELECT * FROM cp_entries")
-            created.append(tables["cp"])
-            run = {"db": db, "roles": roles, **tables}
-            _RUN = run
-            db.query(f"CREATE TEMPORARY TABLE {tables['links']} ENGINE = Memory AS "
-                     f"WITH {counterparty_cte(db)}, {links_cte(roles.invoice_sources, roles.payment_sources)} "
-                     f"SELECT * FROM cp_links")
-            created.append(tables["links"])
-            if not missing_requirements(LEDGER_SIDES_REQUIRES, columns):
-                cp_table = tables["cp"]
-                db.query(f"CREATE TEMPORARY TABLE {tables['sides']} ENGINE = Memory AS "
-                         f"WITH {sides_cte(f'SELECT entry_number FROM {cp_table}')} SELECT * FROM sides")
-                created.append(tables["sides"])
-            else:
-                run.pop("sides")
-            run["links_roles"] = (tuple(roles.invoice_sources), tuple(roles.payment_sources))
-        yield
+        _prepare(db, created)
+    except Exception as exc:
+        error = exc
+        _RUN = None
+        _drop(db, created)
+        created = []
+    try:
+        yield error
     finally:
         _RUN = None
-        for name in created:
+        _drop(db, created)
+
+
+def _drop(db: chs.Session, tables: list[str]) -> None:
+    for name in tables:
+        try:
             db.query(f"DROP TEMPORARY TABLE IF EXISTS {name}")
+        except Exception:
+            pass
+
+
+def _prepare(db: chs.Session, created: list[str]) -> None:
+    global _RUN
+    columns = table_columns(db)
+    if missing_requirements(COUNTERPARTY_REQUIRES, columns):
+        return
+    suffix = uuid.uuid4().hex[:8]
+    roles = source_roles(db)
+    tables = {"cp": f"ac_cp_{suffix}", "links": f"ac_links_{suffix}", "sides": f"ac_sides_{suffix}"}
+    db.query(f"CREATE TEMPORARY TABLE {tables['cp']} ENGINE = Memory AS "
+             f"WITH {counterparty_cte(db)} SELECT * FROM cp_entries")
+    created.append(tables["cp"])
+    run = {"db": db, "roles": roles, **tables}
+    _RUN = run
+    db.query(f"CREATE TEMPORARY TABLE {tables['links']} ENGINE = Memory AS "
+             f"WITH {counterparty_cte(db)}, {links_cte(roles.invoice_sources, roles.payment_sources)} "
+             f"SELECT * FROM cp_links")
+    created.append(tables["links"])
+    if not missing_requirements(LEDGER_SIDES_REQUIRES, columns):
+        cp_table = tables["cp"]
+        db.query(f"CREATE TEMPORARY TABLE {tables['sides']} ENGINE = Memory AS "
+                 f"WITH {sides_cte(f'SELECT entry_number FROM {cp_table}')} SELECT * FROM sides")
+        created.append(tables["sides"])
+    else:
+        run.pop("sides")
+    run["links_roles"] = (tuple(roles.invoice_sources), tuple(roles.payment_sources))
 
 
 def _cached(db: chs.Session, key: str):
@@ -331,7 +379,7 @@ class Roles:
 def source_roles(db: chs.Session) -> Roles:
     """Infer which ledger sources hold supplier invoices and which hold the payments settling them.
 
-    A payment source is one where at least ROLE_MIN_SHARE of all its entries (and at least
+    A payment source is one where at least ROLE_MIN_SHARE of its supplier-matched entries (and at least
     ROLE_MIN_LINKS) reference, by a memo token or invoice number, the document number of an earlier
     entry of the same supplier in another source; the sources referenced are invoice sources. A
     source that is both (an invoice referencing a purchase order) counts as an invoice source.
@@ -356,7 +404,7 @@ links AS (
     WHERE d.source != r.source AND d.doc_date <= r.posting_date
     GROUP BY r.source, d.source
 ),
-totals AS (SELECT toString(source) AS source, count() AS total FROM entries GROUP BY source)
+totals AS (SELECT source, count() AS total FROM cp_entries GROUP BY source)
 SELECT l.source AS source, l.target AS target, l.links AS links, t.total AS total
 FROM links AS l INNER JOIN totals AS t ON t.source = l.source
 ORDER BY links DESC
@@ -384,25 +432,55 @@ def _share(part, whole) -> float | None:
     return round(int(part) / int(whole), 4) if whole else None
 
 
+CORE = "arraySort(r -> -length(r), extractAll({x}, '[0-9]+'))[1]"
+
+
 def coverage(db: chs.Session) -> dict:
-    """Stage-0 parse rates for an unseen ledger.
+    """Stage-0 parse rates for an unseen ledger. Never raises for missing tables or columns.
 
     {"roles": {"invoice_sources", "payment_sources", "method"},
      "sources": {source: {"entries", "supplier_matched", "customer_matched", "employee_no_matched",
-                          "invoice_number", "payments_linked"}},   # shares 0..1, None if not applicable
+                          "invoice_number", "documents_numbered", "payments_linked",
+                          "payments_referenced"}},   # shares 0..1, None if not applicable
      "approver_with_limit": share of non-payment supplier entries whose approver has a finite
                             positive approval limit (None without staff/authority data)}
+
+    payments_linked: payment entries linked to an invoice entry; payments_referenced: payment
+    entries that carry any invoice reference (explicit number, exact link, or a token sharing its
+    main digit run with one of the supplier's invoice numbers).
     """
     columns = table_columns(db)
     entry_columns = columns.get("entries", set())
-    roles = source_roles(db)
+    if missing_requirements(["entries.entry_number", "entries.source", "entries.memo"], columns):
+        return {"roles": {"invoice_sources": [], "payment_sources": [], "method": "none"}, "sources": {},
+                "approver_with_limit": None}
+    cp_ok = not missing_requirements(COUNTERPARTY_REQUIRES, columns)
+    roles = source_roles(db) if cp_ok else Roles([], [], "none")
     has_customers = {"customer_id", "name"} <= columns.get("customers", set())
     has_staff_no = "employee_no" in columns.get("staff", set())
-    ctes = [counterparty_cte(db), links_cte(roles.invoice_sources, roles.payment_sources, db)]
+    has_docs = "document_number" in entry_columns
+    ctes, joins, selects = [], [], []
+    if cp_ok:
+        pay, inv = sql_list(roles.payment_sources), sql_list(roles.invoice_sources)
+        ctes += [counterparty_cte(db), links_cte(roles.invoice_sources, roles.payment_sources, db), f"""
+pay_refs AS (
+    SELECT DISTINCT entry_number FROM cp_entries ARRAY JOIN arrayConcat([inv], tokens) AS tok
+    WHERE source IN {pay}
+      AND (inv != '' OR (supplier_id, {CORE.format(x="tok")}) IN (
+          SELECT supplier_id, {CORE.format(x="document_number")} AS core FROM cp_entries
+          WHERE source IN {inv} AND length(core) >= 3))
+)"""]
+        joins += ["LEFT JOIN cp_entries AS cp ON cp.entry_number = e.entry_number",
+                  "LEFT JOIN cp_links AS l ON l.entry_number = e.entry_number",
+                  "LEFT JOIN pay_refs AS pr ON pr.entry_number = e.entry_number"]
+        selects += ["uniqExactIf(e.entry_number, cp.entry_number != '') AS supplier_matched",
+                    "uniqExactIf(e.entry_number, cp.inv != '') AS invoice_number",
+                    "uniqExactIf(e.entry_number, l.entry_number != '') AS payments_linked",
+                    "uniqExactIf(e.entry_number, l.entry_number != '' OR pr.entry_number != '') AS payments_referenced"]
     if has_customers:
         ctes.append(party_cte("cu", "customers", "customer_id", entry_columns))
-    customer = "uniqExactIf(e.entry_number, cu.entry_number != '')" if has_customers else "0"
-    customer_join = "LEFT JOIN cu_entries AS cu ON cu.entry_number = e.entry_number" if has_customers else ""
+        joins.append("LEFT JOIN cu_entries AS cu ON cu.entry_number = e.entry_number")
+        selects.append("uniqExactIf(e.entry_number, cu.entry_number != '') AS customer_matched")
     if has_staff_no:
         ctes.append("""
 staff_refs AS (
@@ -410,38 +488,41 @@ staff_refs AS (
     WHERE replaceRegexpAll(tok, '^[^A-Za-z0-9]+|[^A-Za-z0-9]+$', '') IN
           (SELECT trimBoth(employee_no) FROM staff WHERE trimBoth(employee_no) != '')
 )""")
-    staff = "uniqExactIf(e.entry_number, sr.entry_number != '')" if has_staff_no else "0"
-    staff_join = "LEFT JOIN staff_refs AS sr ON sr.entry_number = e.entry_number" if has_staff_no else ""
+        joins.append("LEFT JOIN staff_refs AS sr ON sr.entry_number = e.entry_number")
+        selects.append("uniqExactIf(e.entry_number, sr.entry_number != '') AS employee_no_matched")
+    if has_docs:
+        selects.append("uniqExactIf(e.entry_number, trimBoth(e.document_number) != '') AS documents_numbered")
     sql = f"""
-WITH {", ".join(ctes)}
-SELECT toString(e.source) AS source, uniqExact(e.entry_number) AS entries,
-       uniqExactIf(e.entry_number, cp.entry_number != '') AS supplier_matched,
-       uniqExactIf(e.entry_number, cp.inv != '') AS invoice_number,
-       uniqExactIf(e.entry_number, l.entry_number != '') AS payments_linked,
-       {customer} AS customer_matched, {staff} AS employee_no_matched
+{"WITH " + ", ".join(ctes) if ctes else ""}
+SELECT toString(e.source) AS source, uniqExact(e.entry_number) AS entries
+       {"".join(", " + x for x in selects)}
 FROM entries AS e
-LEFT JOIN cp_entries AS cp ON cp.entry_number = e.entry_number
-LEFT JOIN cp_links AS l ON l.entry_number = e.entry_number
-{customer_join}
-{staff_join}
+{chr(10).join(joins)}
 GROUP BY source ORDER BY entries DESC
 """
     sources = {}
     for row in query_rows(db, sql):
         n = int(row["entries"])
+        is_pay = row["source"] in roles.payment_sources
+
+        def share(key, applies=True):
+            return _share(row[key], n) if applies and key in row else None
+
         sources[row["source"]] = {
             "entries": n,
-            "supplier_matched": _share(row["supplier_matched"], n),
-            "customer_matched": _share(row["customer_matched"], n) if has_customers else None,
-            "employee_no_matched": _share(row["employee_no_matched"], n) if has_staff_no else None,
-            "invoice_number": _share(row["invoice_number"], n),
-            "payments_linked": _share(row["payments_linked"], n) if row["source"] in roles.payment_sources else None,
+            "supplier_matched": share("supplier_matched"),
+            "customer_matched": share("customer_matched"),
+            "employee_no_matched": share("employee_no_matched"),
+            "invoice_number": share("invoice_number"),
+            "documents_numbered": share("documents_numbered"),
+            "payments_linked": share("payments_linked", is_pay),
+            "payments_referenced": share("payments_referenced", is_pay),
         }
     return {
         "roles": {"invoice_sources": roles.invoice_sources, "payment_sources": roles.payment_sources,
                   "method": roles.method},
         "sources": sources,
-        "approver_with_limit": _approver_coverage(db, roles, columns),
+        "approver_with_limit": _approver_coverage(db, roles, columns) if cp_ok else None,
     }
 
 
@@ -471,18 +552,29 @@ def ids_literal(ids: list[str]) -> str:
     return "CAST([" + ", ".join(sql_str(i) for i in ids) + "] AS Array(String))"
 
 
+def _weighted(report: dict, sources: list[str], key: str) -> tuple[float, int]:
+    rows = [report["sources"][s] for s in sources if s in report["sources"]]
+    total = sum(r["entries"] for r in rows)
+    part = sum(r["entries"] * (r.get(key) or 0) for r in rows)
+    return (part / total if total else 0.0), total
+
+
 def payments_health(report: dict) -> str | None:
-    """Degraded when no invoice/payment roles were found or payments rarely link to invoices."""
+    """Degraded when no invoice/payment roles were found, when payments rarely link to invoices
+    (< DEGRADED_BELOW), or when payments carry an invoice reference far less often than invoices
+    carry a document number (< half that share): re-keyed numbers then go unseen."""
     roles = report["roles"]
     if not roles["payment_sources"] or not roles["invoice_sources"]:
         return "no invoice or payment ledger source could be identified"
-    total = sum(report["sources"][s]["entries"] for s in roles["payment_sources"] if s in report["sources"])
-    linked = sum(report["sources"][s]["entries"] * (report["sources"][s]["payments_linked"] or 0)
-                 for s in roles["payment_sources"] if s in report["sources"])
-    share = linked / total if total else 0.0
-    if share < DEGRADED_BELOW:
-        return (f"only {share:.0%} of {total} entries in payment sources {roles['payment_sources']} "
+    linked, total = _weighted(report, roles["payment_sources"], "payments_linked")
+    if linked < DEGRADED_BELOW:
+        return (f"only {linked:.0%} of {total} entries in payment sources {roles['payment_sources']} "
                 f"could be linked to an invoice entry")
+    referenced, _ = _weighted(report, roles["payment_sources"], "payments_referenced")
+    numbered, _ = _weighted(report, roles["invoice_sources"], "documents_numbered")
+    if referenced < 0.5 * numbered:
+        return (f"only {referenced:.0%} of payment entries carry an invoice reference, while {numbered:.0%} "
+                f"of invoice entries carry a document number")
     return None
 
 

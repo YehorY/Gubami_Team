@@ -6,19 +6,26 @@ supplier-matched entry:
 - a reversal is any entry that debits a cash account (a payment void, a refund received) - it is
   never counted as a payment, whatever source it is posted in;
 - a payment is a payment-source entry that credits a cash account and is not a reversal.
-SQL keeps only (supplier, amount) groups with two or more payments. In Python the payments of a
-group are clustered into "same invoice" sets by `same_invoice` (exact number, or the same number
-re-keyed with an added letter, prefix, `/n` or `-n`; different digit sequences are different
-invoices, and a payment without an invoice reference is never called a duplicate). A cluster with
+SQL keeps only (supplier, amount) groups with two or more payments. A payment's invoice reference
+is its linked invoice number, else its explicit invoice number, else a memo token that
+`same_invoice` matches to one of the supplier's invoice numbers. In Python the payments of a group
+are clustered into "same invoice" sets (see `_clusters`): payments whose references are related by
+`same_invoice` form a family; a family linked to three or more distinct invoice entries is an
+instalment series (C-7001, C-7001-2, C-7001-3 ...) and each invoice entry stays its own invoice,
+while a family with one or two invoice entries is one invoice - the second invoice entry being the
+invoice itself re-posted under a re-keyed number, which is how the duplicate is usually made. A
+payment without any reference is never called a duplicate. A cluster with
 k payments has k - 1 duplicates, less the reversals for that supplier and amount posted after its
-first payment (any date). One lead per supplier.
+first payment (any date). One lead per supplier. When no cash account can be identified the
+finder adds a degraded note.
 """
 
 import re
 
 from auditclue.leads import (
     COUNTERPARTY_REQUIRES, LEDGER_SIDES_REQUIRES, candidate_hints, counterparty_cte, counterparty_label,
-    finder, links_cte, make_lead, money, payments_health, query_rows, sides_cte, source_roles, sql_list,
+    finder, ids_literal, links_cte, make_lead, money, payments_health, query_rows, sides_cte, source_roles,
+    sql_list,
     strength,
 )
 from auditclue.models import Lead
@@ -26,7 +33,6 @@ from auditclue.people import PeopleGraph
 
 PATTERN = "duplicate_payment"
 CASH_RATIO = 5
-REKEY_DIGITS = 2  # an added digit run of at most this length ("/2", "-1") is a re-key, not a new number
 
 PROVING = ["supplier_invoice", "ap_voucher", "payment_instruction", "payment_confirmation", "bank_statement",
            "vendor_master", "payee_setup", "account_holder", "entry_change_history"]
@@ -38,83 +44,144 @@ INNOCENT = [
 ]
 
 
-def _runs(number: str) -> list[str]:
-    return re.findall(r"[A-Z]+|[0-9]+", number.upper())
+def _digit_runs(number: str) -> list[str]:
+    return re.findall(r"[0-9]+", number)
 
 
 def same_invoice(a: str, b: str) -> bool:
     """True when two invoice references name the same invoice.
 
-    Equal after dropping punctuation, or the shorter's letter/digit runs appear contiguously in the
-    longer's, sharing its longest digit run, with only letter runs or short digit runs
-    (<= REKEY_DIGITS digits) added around them: INV-1001 ~ INV-1001-1 ~ INV-1001/2 ~ R-INV-1001 ~
-    INV-1001R, but 2025-0001 !~ 2025-0002 and INV-1001 !~ INV-10012.
+    Letters are ignored, fused or separated, before or after (INV-5001 ~ RINV-5001,
+    IN915557 ~ IN915557R, A697258 ~ CR-A697258). The digit runs must be equal, or the shorter list
+    must be a prefix of the longer one with every added run shorter than the main (longest) shared
+    run - a numeric suffix after a separator (INV-1001-1, INV-1001/2, INV-4001-001). Different digit
+    sequences are different invoices: 2025-0001 !~ 2025-0002, RET-1001/1 !~ RET-1001/2,
+    INV-1 !~ INV-10, INV-1001 !~ INV-10012, 2025-0001 !~ 2025. References without digits must be
+    equal after dropping punctuation and case (RENT-JAN ~ rent jan).
     """
-    ra, rb = _runs(a), _runs(b)
-    if not ra or not rb:
-        return False
-    if ra == rb:
+    a, b = (a or "").upper(), (b or "").upper()
+    da, db = _digit_runs(a), _digit_runs(b)
+    if not da or not db:
+        alnum_a, alnum_b = re.sub(r"[^A-Z0-9]", "", a), re.sub(r"[^A-Z0-9]", "", b)
+        return bool(alnum_a) and not da and not db and alnum_a == alnum_b
+    if da == db:
         return True
-    short, long_ = (ra, rb) if len(ra) < len(rb) else (rb, ra)
-    if len(short) == len(long_) or not any(r.isdigit() for r in short):
+    short, long_ = (da, db) if len(da) < len(db) else (db, da)
+    if len(short) == len(long_) or long_[:len(short)] != short:
         return False
-    for start in range(len(long_) - len(short) + 1):
-        if long_[start:start + len(short)] == short:
-            extra = long_[:start] + long_[start + len(short):]
-            if all(r.isalpha() or len(r) <= REKEY_DIGITS for r in extra):
-                return True
-    return False
+    main = max(len(run) for run in short)
+    return all(len(run) < main for run in long_[len(short):])
 
 
-def _sql(db, roles) -> str:
+def _compatible(p: dict, q: dict) -> bool:
+    if p["invoice_entry"] and q["invoice_entry"] and p["invoice_entry"] != q["invoice_entry"]:
+        return False
+    return same_invoice(p["ref"], q["ref"])
+
+
+def _cash_accounts(db, roles) -> list[str]:
+    rows = query_rows(db, f"""
+WITH {counterparty_cte(db)}
+SELECT toString(account) AS account, countIf(credit > 0) AS c, countIf(debit > 0) AS d
+FROM ledger_lines
+WHERE entry_number IN (SELECT entry_number FROM cp_entries WHERE source IN {sql_list(roles.payment_sources)})
+GROUP BY account
+HAVING c > 0 AND c >= {CASH_RATIO} * d""")
+    return [row["account"] for row in rows]
+
+
+def _sql(db, roles, cash: list[str]) -> str:
     pay = sql_list(roles.payment_sources)
+    cash_literal = ids_literal(cash)
     return f"""
 WITH {counterparty_cte(db)}, {links_cte(roles.invoice_sources, roles.payment_sources, db)},
 {sides_cte("SELECT entry_number FROM cp_entries", db)},
-cash AS (
-    SELECT groupArray(account) AS accounts
-    FROM (
-        SELECT toString(account) AS account, countIf(credit > 0) AS c, countIf(debit > 0) AS d
-        FROM ledger_lines
-        WHERE entry_number IN (SELECT entry_number FROM cp_entries WHERE source IN {pay})
-        GROUP BY account
-        HAVING c > 0 AND c >= {CASH_RATIO} * d
-    )
-),
 flows AS (
     SELECT c.entry_number AS entry_number, c.posting_date AS posting_date, c.amount AS amount,
            c.supplier_id AS supplier_id, c.supplier_name AS supplier_name,
-           c.preparer_id AS preparer_id, c.approver_id AS approver_id,
+           c.preparer_id AS preparer_id, c.approver_id AS approver_id, c.tokens AS tokens,
            if(l.invoice_no != '', l.invoice_no, c.inv) AS ref, l.invoice_entry AS invoice_entry,
            l.invoice_preparer AS invoice_preparer, l.invoice_approver AS invoice_approver,
-           hasAny(s.debited, (SELECT accounts FROM cash)) AS is_reversal,
-           c.source IN {pay} AND hasAny(s.credited, (SELECT accounts FROM cash)) AND NOT is_reversal AS is_payment
+           hasAny(s.debited, {cash_literal}) AS is_reversal,
+           c.source IN {pay} AND hasAny(s.credited, {cash_literal}) AND NOT is_reversal AS is_payment
     FROM cp_entries AS c
     INNER JOIN sides AS s ON s.entry_number = c.entry_number
     LEFT JOIN cp_links AS l ON l.entry_number = c.entry_number
 ),
 groups AS (
     SELECT supplier_id, amount FROM flows WHERE is_payment GROUP BY supplier_id, amount HAVING count() >= 2
+),
+picked AS (
+    SELECT * FROM flows
+    WHERE (is_payment OR is_reversal) AND (supplier_id, amount) IN (SELECT supplier_id, amount FROM groups)
 )
 SELECT entry_number, toString(posting_date) AS posting_date, toFloat64(amount) AS amount,
-       supplier_id, supplier_name, preparer_id, approver_id, ref, invoice_entry,
+       supplier_id, supplier_name, preparer_id, approver_id, ref, tokens, invoice_entry,
        invoice_preparer, invoice_approver, is_reversal, is_payment,
-       (SELECT medianExact(toFloat64(amount)) FROM flows WHERE is_payment) AS typical_amount
-FROM flows
-WHERE (is_payment OR is_reversal) AND (supplier_id, amount) IN (SELECT supplier_id, amount FROM groups)
+       (SELECT medianExact(toFloat64(amount)) FROM cp_entries WHERE source IN {pay}) AS typical_amount
+FROM picked
 ORDER BY supplier_id, amount, posting_date, entry_number
 """
 
 
-def _clusters(payments: list[dict]) -> list[list[dict]]:
-    """Group payments with a reference into same-invoice clusters (transitively)."""
-    clusters: list[list[dict]] = []
+def _invoice_numbers(db, roles, supplier_ids: set[str]) -> dict[str, list[str]]:
+    """Invoice document numbers of the given suppliers (only those whose payments lack a reference)."""
+    if not supplier_ids:
+        return {}
+    rows = query_rows(db, f"""
+WITH {counterparty_cte(db)}
+SELECT supplier_id, groupUniqArray(document_number) AS numbers
+FROM cp_entries
+WHERE source IN {sql_list(roles.invoice_sources)} AND document_number != ''
+  AND supplier_id IN {sql_list(sorted(supplier_ids))}
+GROUP BY supplier_id""")
+    return {row["supplier_id"]: row["numbers"] for row in rows}
+
+
+def _resolve_ref(row: dict, numbers: list[str]) -> str:
+    """The payment's reference, falling back to a memo token resembling one of the supplier's invoices."""
+    if row["ref"]:
+        return row["ref"]
+    for token in row["tokens"]:
+        if any(same_invoice(token, number) for number in numbers):
+            return token
+    return ""
+
+
+def _families(payments: list[dict]) -> list[list[dict]]:
+    """Connected components of payments with a reference under `same_invoice` (transitive)."""
+    families: list[list[dict]] = []
     for p in payments:
         if not p["ref"]:
             continue
-        joined = [c for c in clusters if any(same_invoice(p["ref"], q["ref"]) for q in c)]
-        merged = [p] + [q for c in joined for q in c]
-        clusters = [c for c in clusters if c not in joined] + [sorted(merged, key=lambda q: q["posting_date"])]
+        joined = [f for f in families if any(same_invoice(p["ref"], q["ref"]) for q in f)]
+        families = [f for f in families if not any(f is j for j in joined)] + [[p] + [q for f in joined for q in f]]
+    return families
+
+
+def _clusters(payments: list[dict]) -> list[list[dict]]:
+    """Same-invoice clusters of one (supplier, amount) group.
+
+    A family of related numbers linked to three or more distinct invoice entries is a series
+    (contract instalments C-7001, C-7001-2, C-7001-3 ...): each invoice entry is its own invoice,
+    and a payment without an invoice entry joins the first cluster it is compatible with. A family
+    with at most two invoice entries is one invoice - possibly itself posted twice under a re-keyed
+    number, which is the duplicate scheme, not an instalment plan.
+    """
+    clusters: list[list[dict]] = []
+    for family in _families(sorted(payments, key=lambda q: q["posting_date"])):
+        family.sort(key=lambda q: q["posting_date"])
+        if len({p["invoice_entry"] for p in family if p["invoice_entry"]}) <= 2:
+            clusters.append(family)
+            continue
+        parts: list[list[dict]] = []
+        for p in family:
+            home = next((c for c in parts if all(_compatible(p, q) for q in c)), None)
+            if home is None:
+                parts.append([p])
+            else:
+                home.append(p)
+        clusters.extend(parts)
     return clusters
 
 
@@ -158,13 +225,17 @@ def _lead(clusters: list[dict], typical: float, people: PeopleGraph) -> Lead:
         + (f", {c['reversed']} reversed" if c["reversed"] else "")
         for c in clusters
     )
+    reposted = sum(1 for c in clusters if len({p["invoice_entry"] for p in c["payments"] if p["invoice_entry"]}) > 1)
     summary = (
         f"{first['supplier_name']} ({first['supplier_id']}): {count} unreversed duplicate payment(s) "
         f"across {len(clusters)} invoice(s), total {money(total)}"
-        f"{' (invoice numbers re-keyed between payments)' if rekeyed else ''}. {listed}. {hint}"
+        f"{' (invoice numbers re-keyed between payments)' if rekeyed else ''}"
+        f"{f'; in {reposted} case(s) the invoice itself was also posted twice' if reposted else ''}. "
+        f"{listed}. {hint}"
     )
     biggest = max(clusters, key=lambda c: c["duplicates"] * c["amount"])
-    invoice_entry = next((p["invoice_entry"] for p in biggest["payments"] if p["invoice_entry"]), None)
+    invoice_entries = list(dict.fromkeys(p["invoice_entry"] for p in biggest["payments"] if p["invoice_entry"]))
+    invoice_entry = invoice_entries[-1] if invoice_entries else None  # the re-posted invoice if any
     request = invoice_entry or biggest["payments"][1]["entry_number"]
     entry_ids = []
     for c in clusters:
@@ -184,8 +255,15 @@ def find(db, people: PeopleGraph) -> list[Lead]:
     roles = source_roles(db)
     if not roles.payment_sources:
         return []
+    cash = _cash_accounts(db, roles)
+    if not cash:
+        return [], [f"{PATTERN}: degraded — no cash account found (none is credited by payment entries "
+                    f"at least {CASH_RATIO}x as often as debited), so payments and reversals cannot be told apart"]
     groups: dict[tuple[str, float], list[dict]] = {}
-    for row in query_rows(db, _sql(db, roles)):
+    rows = query_rows(db, _sql(db, roles, cash))
+    numbers = _invoice_numbers(db, roles, {r["supplier_id"] for r in rows if not r["ref"]})
+    for row in rows:
+        row["ref"] = _resolve_ref(row, numbers.get(row["supplier_id"], []))
         groups.setdefault((row["supplier_id"], row["amount"]), []).append(row)
     by_supplier: dict[str, list[dict]] = {}
     typical = 0.0
