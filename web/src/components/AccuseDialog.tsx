@@ -83,20 +83,20 @@ export function AccuseDialog({ snapshot, backend, run, onClose }: Props) {
       aria-modal="true"
       aria-label={title}
       onClick={onClose}
-      className="absolute inset-0 z-[25] flex items-center justify-center bg-[rgba(10,12,14,.5)]"
+      className="absolute inset-0 z-[25] flex items-center justify-center bg-scrim"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[92%] w-[640px] max-w-[94%] flex-col overflow-hidden rounded-md bg-surface shadow-[0_20px_60px_rgba(0,0,0,.35)]"
+        className="flex max-h-[92%] w-[640px] max-w-[94%] flex-col overflow-hidden rounded-md bg-surface shadow-dialog"
       >
         <ProfileStrip snapshot={snapshot} mock={backend.kind === "mock"} />
-        <div className="flex items-center justify-between px-[18px] pt-3.5 pb-1.5">
+        <div className="flex items-center justify-between px-5 pt-3.5 pb-1.5">
           <span className="text-lg font-semibold">{title}</span>
           <button type="button" className={smallButton} onClick={onClose}>
             Close
           </button>
         </div>
-        <div className="flex flex-col gap-3 overflow-auto px-[18px] pt-1.5 pb-[18px]">
+        <div className="flex flex-col gap-3 overflow-auto px-5 pt-1.5 pb-5">
           {findings.map((f) => (
             <Item
               key={f.finding_id}
@@ -116,12 +116,12 @@ export function AccuseDialog({ snapshot, backend, run, onClose }: Props) {
 
           {stage === "batch" && (
             <>
-              <label className="flex cursor-pointer items-center gap-[9px] text-[13.5px]">
+              <label className="flex cursor-pointer items-center gap-2 text-base">
                 <input
                   type="checkbox"
                   checked={ack}
                   onChange={(e) => setAck(e.target.checked)}
-                  className="m-0 size-[17px] accent-ink"
+                  className="m-0 size-4.5 accent-ink"
                 />
                 <span>
                   I have read the accusation text above. {s(findings.length, "accusation")} in this batch.
@@ -132,11 +132,11 @@ export function AccuseDialog({ snapshot, backend, run, onClose }: Props) {
                   type="button"
                   disabled={!ack || busy}
                   onClick={primary}
-                  className="flex-none rounded-[5px] bg-red px-[18px] py-[11px] text-[15px] font-semibold text-on-red"
+                  className="flex-none rounded-md bg-red px-5 py-2.5 text-md font-semibold text-on-red"
                 >
                   {practice ? "Accuse (practice, instant result)" : "Send one-time code by SMS…"}
                 </button>
-                <span className="text-[12.5px] text-ink3">
+                <span className="text-sm text-ink3">
                   {practice
                     ? "Practice profile: no code. The organisers answer at once."
                     : "Final profile: one code per batch."}
@@ -148,7 +148,7 @@ export function AccuseDialog({ snapshot, backend, run, onClose }: Props) {
           {stage === "code" && (
             <>
               {twofa === "vonage" ? (
-                <label className="flex flex-col gap-1.5 text-[13.5px]">
+                <label className="flex flex-col gap-1.5 text-base">
                   <span>One-time code for this batch, sent by SMS. One code per batch.</span>
                   <input
                     value={code}
@@ -156,11 +156,11 @@ export function AccuseDialog({ snapshot, backend, run, onClose }: Props) {
                     inputMode="numeric"
                     autoComplete="one-time-code"
                     placeholder="······"
-                    className="w-60 rounded-[5px] border-[1.5px] border-ink bg-surface px-3 py-2 font-mono text-[28px] tracking-[.4em]"
+                    className="w-60 rounded-md border-[1.5px] border-ink bg-surface px-3 py-2 font-mono text-3xl tracking-[.4em]"
                   />
                 </label>
               ) : (
-                <div className="rounded border-[1.5px] border-ink px-3 py-2.5 text-[15px] font-semibold">
+                <div className="rounded border-[1.5px] border-ink px-3 py-2.5 text-md font-semibold">
                   2FA bypassed: offline
                 </div>
               )}
@@ -169,11 +169,11 @@ export function AccuseDialog({ snapshot, backend, run, onClose }: Props) {
                   type="button"
                   disabled={!codeOk || busy}
                   onClick={() => send(twofa === "offline" ? null : code)}
-                  className="flex-none rounded-[5px] bg-red px-[18px] py-[11px] text-[15px] font-semibold whitespace-nowrap text-on-red"
+                  className="flex-none rounded-md bg-red px-5 py-2.5 text-md font-semibold whitespace-nowrap text-on-red"
                 >
                   Send {s(findings.length, "accusation")}
                 </button>
-                <span className="text-[12.5px] text-ink3">
+                <span className="text-sm text-ink3">
                   Final profile. The result arrives after the event. A sent accusation can be withdrawn.
                 </span>
               </div>
@@ -181,13 +181,13 @@ export function AccuseDialog({ snapshot, backend, run, onClose }: Props) {
           )}
 
           {stage === "result" && (
-            <div className="text-[13px] text-ink2">
+            <div className="text-sm text-ink2">
               {practice
                 ? "Practice result is instant and does not count on the final."
                 : "Final accusations are real. Results arrive after the event."}
             </div>
           )}
-          {error && <div className="text-[13px] font-semibold text-red">{error}</div>}
+          {error && <div className="text-sm font-semibold text-red">{error}</div>}
         </div>
       </div>
     </div>
@@ -217,11 +217,11 @@ function Item(props: {
       <div className="flex items-center gap-2.5 border-b border-line px-3 py-2">
         <span className="font-mono font-semibold">{f.finding_id}</span>
         <span className={`font-semibold ${withdrawn ? "line-through" : ""}`}>{f.accusation.name}</span>
-        <span className="font-mono text-[12.5px] text-ink3">{f.accusation.employee_id}</span>
+        <span className="font-mono text-sm text-ink3">{f.accusation.employee_id}</span>
         <span className="flex-1" />
         <StateChip state={withdrawn ? "WITHDRAWN" : sent ? "ACCUSED" : "APPROVED_FOR_SUBMISSION"} />
       </div>
-      <dl className="grid grid-cols-[96px_1fr] gap-x-2.5 gap-y-1 px-3 py-[9px] text-[12.5px]">
+      <dl className="grid grid-cols-[96px_1fr] gap-x-2.5 gap-y-1 px-3 py-2 text-sm">
         <dt className="text-ink3">Hypothesis</dt>
         <dd>
           <span className="font-mono">{f.hypothesis_id}</span>
@@ -244,7 +244,7 @@ function Item(props: {
         >
           <div className="flex flex-1 flex-col gap-px">
             <span
-              className="text-base font-semibold"
+              className="text-md font-semibold"
               style={{ color: withdrawn ? "var(--ink3)" : result ? (good ? "var(--green)" : "var(--red)") : "var(--ink)" }}
             >
               {withdrawn
@@ -257,7 +257,7 @@ function Item(props: {
                     ? "Sent · result after the event"
                     : "Not sent"}
             </span>
-            <span className="text-[13px] text-ink2">
+            <span className="text-sm text-ink2">
               {withdrawn
                 ? "The accusation was recalled."
                 : result
@@ -272,7 +272,7 @@ function Item(props: {
               type="button"
               disabled={props.busy}
               onClick={props.onWithdraw}
-              className="rounded-[5px] border-[1.5px] border-ink bg-surface px-3.5 py-[7px] text-[13.5px] font-semibold whitespace-nowrap"
+              className="rounded-md border-[1.5px] border-ink bg-surface px-3.5 py-1.5 text-base font-semibold whitespace-nowrap"
             >
               {props.confirming ? "Confirm withdraw" : "Withdraw…"}
             </button>

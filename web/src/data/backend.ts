@@ -1,5 +1,5 @@
 import type { Accusation, Finding, Profile, RunEvent, Snapshot, State, TwofaMode } from "@/domain/contract";
-import { createMockRunlog, createMockSnapshot } from "./mock";
+import { createMockRunlog, createMockSnapshot, MOCK_FILES } from "./mock";
 
 /** Everything the UI needs from the investigation backend (contract §5). */
 export interface Backend {
@@ -13,6 +13,22 @@ export interface Backend {
   withdraw(accusationId: string): Promise<void>;
   /** Where the browser can open a cached document, or null if it cannot. */
   documentUrl(viewUrl: string | undefined): string | null;
+  /**
+   * The file behind a `view_url`: a requested document or a company-records file. Fetched with the
+   * access token when there is one, so the token never appears in a link.
+   */
+  fetchDocument(viewUrl: string): Promise<Blob>;
+}
+
+/** Where the start screen keeps the access token: this browser tab only. */
+export const TOKEN_KEY = "auditclue.token";
+
+function storedToken(): string | null {
+  try {
+    return window.sessionStorage.getItem(TOKEN_KEY);
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -24,7 +40,7 @@ export interface Backend {
 export function backendFromLocation(search: string): Backend {
   const params = new URLSearchParams(search);
   const api = params.get("api");
-  if (api) return createHttpBackend(api);
+  if (api) return createHttpBackend(api, storedToken());
   if (params.has("golden")) return createSnapshotBackend("/golden/snapshot.json", "/golden/run.jsonl", "/golden");
   const snapshot = params.get("snapshot");
   if (snapshot) return createSnapshotBackend(snapshot, params.get("runlog"));
@@ -34,7 +50,7 @@ export function backendFromLocation(search: string): Backend {
   });
 }
 
-async function request(url: string, init?: RequestInit): Promise<Response> {
+async function send(url: string, init?: RequestInit): Promise<Response> {
   const response = await fetch(url, { cache: "no-store", ...init });
   if (!response.ok) {
     const detail = await response.text().catch(() => "");
@@ -50,8 +66,23 @@ function parseRunlog(body: string): RunEvent[] {
   return trimmed.split("\n").filter(Boolean).map((line) => JSON.parse(line) as RunEvent);
 }
 
-export function createHttpBackend(base: string): Backend {
+export function createHttpBackend(base: string, token: string | null = null): Backend {
   const root = base.replace(/\/+$/, "");
+  const auth: Record<string, string> = token ? { authorization: `Bearer ${token}` } : {};
+  const request = async (url: string, init?: RequestInit) => {
+    try {
+      return await send(url, { ...init, headers: { ...init?.headers, ...auth } });
+    } catch (e) {
+      if (e instanceof Error && /^40[13]\b/.test(e.message)) {
+        throw new Error(
+          e.message.startsWith("401")
+            ? "401: the access token is missing or wrong. Enter it on the start screen."
+            : "403: this access token may look but not review or send.",
+        );
+      }
+      throw e;
+    }
+  };
   const post = (path: string, body?: unknown) =>
     request(root + path, {
       method: "POST",
@@ -82,6 +113,7 @@ export function createHttpBackend(base: string): Backend {
       await request(`${root}/accusations/${encodeURIComponent(accusationId)}`, { method: "DELETE" });
     },
     documentUrl: (viewUrl) => (viewUrl ? root + viewUrl : null),
+    fetchDocument: async (viewUrl) => (await request(root + viewUrl)).blob(),
   };
 }
 
@@ -98,8 +130,8 @@ export function createSnapshotBackend(
     kind: "snapshot",
     readOnly: true,
     async load() {
-      const snapshot = (await (await request(snapshotUrl)).json()) as Snapshot;
-      const runlog = runlogUrl ? parseRunlog(await (await request(runlogUrl)).text()) : [];
+      const snapshot = (await (await send(snapshotUrl)).json()) as Snapshot;
+      const runlog = runlogUrl ? parseRunlog(await (await send(runlogUrl)).text()) : [];
       return { snapshot, runlog };
     },
     review: readOnly,
@@ -107,6 +139,10 @@ export function createSnapshotBackend(
     accuse: readOnly,
     withdraw: readOnly,
     documentUrl: (viewUrl) => (documentsBase && viewUrl ? documentsBase + viewUrl : null),
+    async fetchDocument(viewUrl) {
+      if (!documentsBase) throw new Error("This snapshot comes without its files.");
+      return (await send(documentsBase + viewUrl)).blob();
+    },
   };
 }
 
@@ -196,5 +232,10 @@ export function createMockBackend(
       setState(f, "WITHDRAWN");
     },
     documentUrl: () => null,
+    async fetchDocument(viewUrl) {
+      const file = MOCK_FILES[viewUrl];
+      if (!file) throw new Error("This file is not part of the sample data.");
+      return new Blob([file.body], { type: file.type });
+    },
   };
 }

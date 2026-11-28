@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Backend } from "@/data/backend";
 import type { Evidence, Finding, Hypothesis, RunEvent, Snapshot } from "@/domain/contract";
+import { ACCUSATION_LIMITS, schemeDescription } from "@/domain/schemes";
 import {
   findNode,
   formatRef,
@@ -12,12 +13,11 @@ import {
   roleLines,
   stateLine,
 } from "@/domain/view";
-import { Caps, docStatus, SectionTitle, StateChip, type ViewerTarget } from "./ui";
+import { Caps, docStatus, HintMark, SectionTitle, StateChip, type ViewerTarget } from "./ui";
 
 export interface PanelActions {
   review: (findingId: string, decision: "approved" | "rejected", reason?: string) => Promise<void>;
   openSource: (target: ViewerTarget) => void;
-  openTray: () => void;
 }
 
 interface Props {
@@ -29,14 +29,14 @@ interface Props {
 }
 
 export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Props) {
-  // Variant 3 ("calm"): evidence, gaps, policies and entries open on demand.
+  // Gaps and policies open on demand; the case itself is always on screen.
   const [details, setDetails] = useState(false);
 
   if (!h) {
     return (
-      <aside className="flex w-[520px] flex-none items-center justify-center border-l border-line bg-bg p-10 text-center text-[13.5px] text-ink3">
+      <section className="flex min-w-0 flex-1 items-center justify-center bg-bg p-10 text-center text-base text-ink3">
         No hypothesis to show. The panel fills in when the investigation forms its first hypothesis.
-      </aside>
+      </section>
     );
   }
 
@@ -48,222 +48,272 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
   const policies = h.policy_refs.map(
     (id) => snapshot.policies.find((p) => p.policy_id === id) ?? { policy_id: id, value: null, source: "unknown", ref: null },
   );
-  const entries = snapshot.entries.filter((e) => h.entry_ids.includes(e.entry_id));
-  const served = entries.filter((e) =>
-    snapshot.documents.some((d) => d.entry_id === e.entry_id && d.status === "served"),
-  ).length;
-  const top = (items: Evidence[]) =>
-    items.length ? `· highest level ${Math.max(...items.map((e) => e.level))}` : "";
-  const unknownPolicies = policies.filter((p) => p.value == null).length;
+  const flagged = new Set([...(h.disclosure_refs ?? []), ...(h.delegation_refs ?? [])]);
+  const tag = (e: Evidence) =>
+    h.disclosure_refs?.includes(e.evidence_id)
+      ? "declared interest"
+      : h.delegation_refs?.includes(e.evidence_id)
+        ? "delegation on record"
+        : undefined;
+  const fromData = h.supporting_evidence.filter((e) => e.source !== "document" && !flagged.has(e.evidence_id));
+  const fromDocuments = h.supporting_evidence.filter((e) => e.source === "document" && !flagged.has(e.evidence_id));
+  const against = [
+    ...h.counter_evidence,
+    ...h.supporting_evidence.filter((e) => flagged.has(e.evidence_id)),
+  ];
+  const description = schemeDescription(h.scheme);
 
   return (
-    <aside className="flex min-h-0 w-[520px] flex-none flex-col border-l border-line bg-bg">
+    <section aria-label="Case" className="flex min-h-0 min-w-0 flex-1 flex-col bg-bg">
       <div className="flex-1 overflow-auto">
-        <div className="flex flex-col gap-3.5 border-b border-line bg-surface px-5 py-4">
-          <div className="flex items-start justify-between gap-3">
+        <header className="flex flex-col gap-3.5 border-b border-line bg-surface px-8 py-5">
+          <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
               <div className="text-xs text-ink3">
-                <span className="font-mono">{h.hypothesis_id}</span> · hypothesis · rank {h.rank ?? "—"}
+                <span className="font-mono">{h.hypothesis_id}</span> · {humanize(subject?.subject_kind ?? "unknown")}
+                {subject?.in_registry === false ? ", not in the registry" : ""}
+                {h.rank ? ` · rank ${h.rank}` : ""}
               </div>
-              <div className={`text-[21px] leading-[1.2] font-semibold ${subject?.label ? "" : "italic"}`}>
+              <h2 className={`text-2xl leading-tight font-semibold ${subject?.label ? "" : "italic"}`}>
                 {subject?.label ?? "(no title in ledger)"}
-              </div>
-              <div className="text-[13px] text-ink2">
-                {humanize(subject?.subject_kind ?? "unknown")}
-                {subject?.in_registry === false ? ", not in the registry" : ""} · scheme:{" "}
-                <strong className="font-semibold text-ink">{humanize(h.scheme)}</strong>
-              </div>
+              </h2>
             </div>
             <span className="flex-none">
               <StateChip state={h.state} large />
             </span>
           </div>
-          <div className="grid grid-cols-[150px_1px_1fr] gap-4">
-            <div className="flex flex-col gap-1">
-              <Caps>Evidence points</Caps>
-              <span className="font-mono text-[34px] leading-none font-semibold">{h.evidence_points}</span>
-              <span className="text-xs text-ink3">
-                {change ? `${change.before} → ${change.after} at step ${change.step}` : "from the data only"}
-              </span>
-            </div>
-            <div className="bg-line" />
-            <div className="flex flex-col gap-1.5">
-              <Caps>Severity · four numbers</Caps>
-              <div className="grid grid-cols-2 gap-x-3.5 gap-y-1.5">
-                <Num value={money(h.severity.suspected_exposure, currency)} label="suspected exposure" />
-                <Num value={loss == null ? "not verified" : money(loss, currency)} label="verified loss" muted={loss == null} />
-                <Num value={h.severity.duration_days ?? "—"} label="duration, days" />
-                <Num value={h.severity.flagged_entry_count} label="flagged entries" />
-              </div>
-            </div>
+          <p className="max-w-[780px] text-md text-pretty text-ink2">
+            <strong className="font-semibold text-ink first-letter:uppercase inline-block">{humanize(h.scheme)}</strong>
+            {description ? `. ${description}` : ""}
+          </p>
+          <div className="flex flex-wrap items-start gap-x-10 gap-y-2">
+            <dl className="contents">
+              <Num value={money(h.severity.suspected_exposure, currency)} label="suspected exposure" />
+              <Num
+                value={h.evidence_points}
+                label={change ? `evidence points · ${change.before} → ${change.after} at step ${change.step}` : "evidence points"}
+                hint="How well supported, not a probability. Each supporting item adds 1, 3, 9 or 27 points by level; levels 1 and 2 are capped. Counter evidence adds nothing."
+              />
+            </dl>
+            <p className="self-end pb-0.5 text-sm text-ink2">
+              {loss == null ? (
+                <span className="text-ink3">loss not verified</span>
+              ) : (
+                <>
+                  verified loss <span className="font-mono text-ink">{money(loss, currency)}</span>
+                </>
+              )}
+              {h.severity.duration_days != null && (
+                <>
+                  {" · "}over <span className="font-mono text-ink">{h.severity.duration_days}</span> days
+                </>
+              )}
+              {" · "}
+              <span className="font-mono text-ink">{h.severity.flagged_entry_count}</span> flagged{" "}
+              {h.severity.flagged_entry_count === 1 ? "entry" : "entries"}
+            </p>
           </div>
-        </div>
+          {findings.map((f) => (
+            <Decision key={f.finding_id} snapshot={snapshot} finding={f} backend={backend} review={actions.review} />
+          ))}
+        </header>
 
-        <div className="flex flex-col gap-[22px] px-5 pt-4 pb-7">
-          <People snapshot={snapshot} hypothesis={h} />
-
-          {details ? (
-            <>
-              <EvidenceSection
-                title="Supporting evidence"
-                sub="Grouped by source. Dashed: from the data. Solid: from a requested document."
-                items={h.supporting_evidence}
-                accent="var(--ink)"
-                open={actions.openSource}
-              />
-              <EvidenceSection
-                title="Counter evidence"
-                sub="Speaks against the hypothesis. Same format, same weight on screen."
-                items={h.counter_evidence}
-                accent="var(--green)"
-                open={actions.openSource}
-              />
-              {h.gaps.length > 0 && (
-                <section className="flex flex-col gap-2">
-                  <SectionTitle title="Gaps" sub="What could not be checked." />
-                  {h.gaps.map((gap) => (
-                    <div
-                      key={gap}
-                      className="flex gap-2 rounded border border-dotted border-ink3 bg-surface px-3 py-2 text-[13px]"
-                    >
-                      <span className="text-ink3">∅</span>
-                      <span>{gap}</span>
-                    </div>
-                  ))}
-                </section>
-              )}
-              {policies.length > 0 && (
-                <section className="flex flex-col gap-2">
-                  <SectionTitle title="Policies referenced" />
-                  {policies.map((p) => (
-                    <div
-                      key={p.policy_id}
-                      className="flex flex-col gap-[3px] rounded border border-line2 bg-surface px-3 py-[9px]"
-                    >
-                      <div className="flex justify-between gap-2.5 text-[13.5px]">
-                        <span className="font-semibold">{humanize(p.policy_id.replace(":", ", "))}</span>
-                        <span className={`font-mono font-semibold ${p.value == null ? "text-ink3" : ""}`}>
-                          {p.value ?? "unknown"}
-                        </span>
-                      </div>
-                      <div className={`text-[12.5px] text-ink2 ${p.ref?.passage ? "italic" : ""}`}>
-                        {p.ref?.passage
-                          ? `“${p.ref.passage}”`
-                          : p.value == null
-                            ? "No value found. Every check that needs it is off."
-                            : ""}
-                      </div>
-                      <div className="text-xs text-ink3">
-                        source: {p.source}
-                        {p.ref && (
-                          <button
-                            type="button"
-                            onClick={() => actions.openSource({ ref: p.ref })}
-                            className="ml-1.5 font-mono underline underline-offset-2"
-                          >
-                            {formatRef({ ...p.ref, passage: undefined })} ↗
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </section>
-              )}
-              <Entries snapshot={snapshot} hypothesis={h} open={actions.openSource} />
-              <button
-                type="button"
-                onClick={() => setDetails(false)}
-                className="self-start rounded border border-line2 bg-surface px-3 py-1.5 text-[13px] text-ink2"
-              >
-                Hide details ▴
-              </button>
-            </>
-          ) : (
-            <section className="flex flex-col rounded border border-line2 bg-surface">
-              {[
-                ["Supporting evidence", h.supporting_evidence.length, top(h.supporting_evidence)],
-                ["Counter evidence", h.counter_evidence.length, top(h.counter_evidence)],
-                ["Gaps", h.gaps.length, ""],
-                ["Policies referenced", policies.length, unknownPolicies ? `· ${unknownPolicies} unknown value` : ""],
-                ["Entries", h.severity.flagged_entry_count, served ? `· ${served} document served` : ""],
-              ].map(([label, n, note]) => (
-                <div key={label} className="flex justify-between gap-3 border-b border-line px-3 py-[9px] text-[13.5px]">
-                  <span>{label}</span>
-                  <span className="whitespace-nowrap text-ink2">
-                    <span className="font-mono font-semibold text-ink">{n}</span> {note}
-                  </span>
-                </div>
-              ))}
-              <button
-                type="button"
-                onClick={() => setDetails(true)}
-                className="px-3 py-[9px] text-left text-[13.5px] font-semibold"
-              >
-                Show evidence, gaps, policies and entries ▾
-              </button>
-            </section>
-          )}
+        <div className="grid grid-cols-[minmax(0,1fr)_420px] items-start gap-8 px-8 pt-6 pb-10">
+          <div className="flex min-w-0 flex-col gap-7">
+          <section className="flex flex-col gap-2">
+            <SectionTitle title="In the ledger" hint="What the data shows. A hint, not proof." />
+            <EvidenceList items={fromData} open={actions.openSource} empty="No evidence from the data." />
+            <details className="group">
+              <summary className="cursor-pointer text-sm text-ink2 underline underline-offset-2">
+                {h.severity.flagged_entry_count} flagged entries
+              </summary>
+              <div className="mt-2">
+                <Entries snapshot={snapshot} hypothesis={h} open={actions.openSource} />
+              </div>
+            </details>
+          </section>
 
           <section className="flex flex-col gap-2">
             <SectionTitle
+              title="What proves it"
+              hint="From requested documents, in order. Only these can carry an accusation."
+            />
+            <EvidenceList
+              items={fromDocuments}
+              open={actions.openSource}
+              numbered
+              solid
+              empty="No document evidence yet. Nothing here can carry an accusation."
+            />
+          </section>
+
+          <section className="flex flex-col gap-2">
+            <SectionTitle
+              title="The innocent reading"
+              hint="Counter evidence, declared interests and delegations on record. Same weight on screen."
+            />
+            <EvidenceList
+              items={against}
+              open={actions.openSource}
+              accent="var(--green)"
+              tag={tag}
+              solid
+              empty="Nothing found that speaks against this hypothesis."
+            />
+          </section>
+
+          {(h.gaps.length > 0 || policies.length > 0) && (
+            <section className="flex flex-col gap-2">
+              <button
+                type="button"
+                aria-expanded={details}
+                onClick={() => setDetails(!details)}
+                className="flex items-baseline justify-between text-left"
+              >
+                <SectionTitle
+                  title="Gaps and policies"
+                  sub={`${h.gaps.length} could not be checked · ${policies.length} policies referenced`}
+                />
+                <span className="text-sm text-ink2">{details ? "Hide ▴" : "Show ▾"}</span>
+              </button>
+              {details &&
+                h.gaps.map((gap) => (
+                  <div
+                    key={gap}
+                    className="flex gap-2 rounded border border-dotted border-ink3 bg-surface px-3 py-2 text-sm"
+                  >
+                    <span className="text-ink3">∅</span>
+                    <span>{gap}</span>
+                  </div>
+                ))}
+              {details &&
+                policies.map((p) => (
+                  <div
+                    key={p.policy_id}
+                    className="flex flex-col gap-0.5 rounded border border-line2 bg-surface px-3 py-2"
+                  >
+                    <div className="flex justify-between gap-2.5 text-base">
+                      <span className="font-semibold">{humanize(p.policy_id.replace(":", ", "))}</span>
+                      <span className={`font-mono font-semibold ${p.value == null ? "text-ink3" : ""}`}>
+                        {p.value ?? "unknown"}
+                      </span>
+                    </div>
+                    <div className={`text-sm text-ink2 ${p.ref?.passage ? "italic" : ""}`}>
+                      {p.ref?.passage
+                        ? `“${p.ref.passage}”`
+                        : p.value == null
+                          ? "No value found. Every check that needs it is off."
+                          : ""}
+                    </div>
+                    <div className="text-xs text-ink3">
+                      source: {p.source}
+                      {p.ref && (
+                        <button
+                          type="button"
+                          onClick={() => actions.openSource({ ref: p.ref })}
+                          className="ml-1.5 font-mono underline underline-offset-2"
+                        >
+                          {formatRef({ ...p.ref, passage: undefined })} ↗
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                ))}
+            </section>
+          )}
+
+          </div>
+
+          <div className="sticky top-6 flex flex-col gap-7">
+          <People snapshot={snapshot} hypothesis={h} open={actions.openSource} />
+          <section className="flex flex-col gap-2">
+            <SectionTitle
               title="Finding"
-              sub="One person held responsible under this hypothesis. Displayed as prepared; nothing here can be edited."
+              hint="One person held responsible under this hypothesis. Displayed as prepared; nothing here can be edited."
             />
             {noFindingLines(snapshot, h, findings).map((line) => (
-              <div key={line} className="rounded border border-line bg-surface2 px-3 py-2 text-[13px] text-ink3">
+              <div key={line} className="rounded border border-line bg-surface2 px-3 py-2 text-sm text-ink3">
                 {line}
               </div>
             ))}
             {findings.map((f) => (
-              <FindingCard key={f.finding_id} snapshot={snapshot} finding={f} backend={backend} review={actions.review} />
+              <FindingCard key={f.finding_id} finding={f} />
             ))}
           </section>
+          </div>
         </div>
       </div>
-      <Tray snapshot={snapshot} open={actions.openTray} />
-    </aside>
+    </section>
   );
 }
 
-function Num({ value, label, muted }: { value: React.ReactNode; label: string; muted?: boolean }) {
+function Num({ value, label, hint }: { value: React.ReactNode; label: string; hint?: string }) {
   return (
     <div>
-      <div className={`font-mono text-base font-semibold ${muted ? "text-ink3" : ""}`}>{value}</div>
-      <div className="text-[11.5px] text-ink3">{label}</div>
+      <dd className="font-mono text-2xl font-semibold">{value}</dd>
+      <dt className="text-xs text-ink3">
+        {hint ? (
+          <details>
+            <summary className="flex cursor-pointer list-none items-center gap-1.5 [&::-webkit-details-marker]:hidden">
+              {label}
+              <HintMark />
+            </summary>
+            <p className="mt-1 max-w-[300px] text-pretty">{hint}</p>
+          </details>
+        ) : (
+          label
+        )}
+      </dt>
     </div>
   );
 }
 
-function People({ snapshot, hypothesis: h }: { snapshot: Snapshot; hypothesis: Hypothesis }) {
+function People({
+  snapshot,
+  hypothesis: h,
+  open,
+}: {
+  snapshot: Snapshot;
+  hypothesis: Hypothesis;
+  open: (target: ViewerTarget) => void;
+}) {
+  const evidence = [...h.supporting_evidence, ...h.counter_evidence];
   return (
     <section className="flex flex-col gap-2">
       <SectionTitle
-        title="People on this hypothesis"
-        sub="Role and state per person. Preparing an entry is not responsibility."
+        title="Who is tied to it, and the trap"
+        hint="Role and state per person. A name on the ledger lines is not responsibility."
       />
       {h.persons.length === 0 && (
-        <div className="rounded border border-dashed border-line2 bg-surface px-3.5 py-3 text-[13px] text-ink2">
+        <div className="rounded border border-dashed border-line2 bg-surface px-3.5 py-3 text-sm text-ink2">
           {snapshot.labels.person_level
             ? "No person is tied to these entries."
             : "This dataset has no person-level data. Hypotheses only: no person can be flagged and no finding can be prepared."}
         </div>
       )}
-      <div className="grid grid-cols-2 gap-2.5">
+      <div className="grid grid-cols-2 items-start gap-2.5">
         {h.persons.map((p) => {
           const node = findNode(snapshot, p.person_id);
           const edge = snapshot.edges.find((e) => e.person_id === p.person_id && e.subject_id === h.subject_id);
           const state = edge?.state ?? node?.state ?? "UNFLAGGED";
           const grey = state === "UNFLAGGED";
           const roles = edge ? roleLines(edge.roles) : p.roles.map(humanize);
-          const note = edge?.hidden_links.length
-            ? `Hidden link: ${edge.hidden_links.map((l) => humanize(l.type)).join(", ")}.`
-            : p.roles.length === 1 && p.roles[0] === "preparer"
-              ? "Preparer only."
-              : "";
+          const hasFinding = snapshot.findings.some(
+            (f) => f.hypothesis_id === h.hypothesis_id && f.person_id === p.person_id,
+          );
+          // The evidence itself is in the lists on the left; a card says who, in what role, and how far.
+          // The backend's own sentence wins; the generic line is only a fallback.
+          const note =
+            p.not_responsible_reason ??
+            (grey && !hasFinding ? "The trap: named on the ledger lines, no finding against them." : "");
+          const reasons = (p.not_responsible_evidence_ids ?? []).flatMap(
+            (id) => evidence.find((e) => e.evidence_id === id) ?? [],
+          );
+          const links = edge?.hidden_links ?? [];
           return (
             <div
               key={p.person_id}
-              className={`flex flex-col gap-[7px] rounded px-3 py-[11px] ${
+              className={`flex flex-col gap-2 rounded px-3 py-2.5 ${
                 grey ? "bg-surface2 text-ink3" : "bg-surface"
               }`}
               style={{
@@ -273,22 +323,47 @@ function People({ snapshot, hypothesis: h }: { snapshot: Snapshot; hypothesis: H
               }}
             >
               <div>
-                <div className="text-[14.5px] font-semibold">{node?.label ?? p.person_id}</div>
+                <div className="text-base font-semibold">{node?.label ?? p.person_id}</div>
                 <div className="text-xs text-ink3">
                   {node?.title ?? "no title on record"} ·{" "}
                   <span className="font-mono whitespace-nowrap">{p.person_id}</span>
                 </div>
               </div>
-              <span className="self-start">
-                <StateChip state={state} />
-              </span>
-              <div className="flex flex-col gap-0.5 text-[13px]">
+              {state !== h.state && (
+                <span className="self-start">
+                  <StateChip state={state} />
+                </span>
+              )}
+              <div className="flex flex-col gap-0.5 text-sm">
                 {roles.map((role) => (
                   <span key={role}>{role}</span>
                 ))}
               </div>
-              {note && (
-                <div className={`text-[12.5px] text-pretty ${grey ? "" : "font-semibold text-ink"}`}>{note}</div>
+              {links.map((link) =>
+                link.declared ? (
+                  <div key={link.type} className="text-sm font-semibold text-green">
+                    Declared link: {humanize(link.type)}
+                    {link.declared_on ? `, ${link.declared_on}` : ""}
+                  </div>
+                ) : (
+                  <div key={link.type} className="text-sm font-semibold text-ink">
+                    ⚑ Hidden link: {humanize(link.type)}
+                  </div>
+                ),
+              )}
+              {note && <div className="text-sm text-pretty">{note}</div>}
+              {reasons.map(
+                (e) =>
+                  e.ref && (
+                    <button
+                      key={e.evidence_id}
+                      type="button"
+                      onClick={() => open({ ref: e.ref, summary: e.summary, level: e.level, source: e.source })}
+                      className="self-start text-left font-mono text-xs underline underline-offset-2"
+                    >
+                      {formatRef(e.ref)} · view ↗
+                    </button>
+                  ),
               )}
             </div>
           );
@@ -298,86 +373,70 @@ function People({ snapshot, hypothesis: h }: { snapshot: Snapshot; hypothesis: H
   );
 }
 
-const SOURCES: [string, string, string][] = [
-  ["registry", "Registry", "from the data"],
-  ["history", "History", "from the data"],
-  ["document", "Document", "requested document · can carry an accusation"],
-];
-
-function EvidenceSection(props: {
-  title: string;
-  sub: string;
+function EvidenceList(props: {
   items: Evidence[];
-  accent: string;
   open: (target: ViewerTarget) => void;
+  empty: string;
+  accent?: string;
+  /** Solid border: this evidence can decide something. Dashed: a hint from the data. */
+  solid?: boolean;
+  numbered?: boolean;
+  tag?: (e: Evidence) => string | undefined;
 }) {
-  if (props.items.length === 0) return null;
-  const known = new Set(SOURCES.map((s) => s[0]));
-  const groups: [string, string, string][] = [
-    ...SOURCES,
-    ...[...new Set(props.items.map((e) => e.source))]
-      .filter((s) => !known.has(s))
-      .map((s): [string, string, string] => [s, humanize(s), ""]),
-  ];
+  const accent = props.accent ?? "var(--ink)";
+  if (props.items.length === 0) {
+    return (
+      <div className="rounded border border-dashed border-line2 bg-surface px-3 py-2 text-sm text-ink3">
+        {props.empty}
+      </div>
+    );
+  }
   return (
-    <section className="flex flex-col gap-2">
-      <SectionTitle title={props.title} sub={props.sub} />
-      {groups.map(([source, label, note]) => {
-        const items = props.items.filter((e) => e.source === source);
-        if (items.length === 0) return null;
-        const isDocument = source === "document";
+    <ol
+      className="rounded bg-surface"
+      style={{ border: props.solid ? `1.5px solid ${accent}` : "1px dashed var(--line2)" }}
+    >
+      {props.items.map((e, i) => {
+        const label = props.tag?.(e);
         return (
-          <div
-            key={source}
-            className="rounded bg-surface"
-            style={{ border: isDocument ? `1.5px solid ${props.accent}` : "1px dashed var(--line2)" }}
-          >
-            <div
-              className="flex items-center gap-2 px-3 py-1 text-[11.5px] font-semibold uppercase tracking-wider"
-              style={
-                isDocument
-                  ? { background: props.accent, color: "var(--surface)" }
-                  : { background: "var(--surface2)", color: "var(--ink2)" }
-              }
-            >
-              <span>{label}</span>
-              <span className="font-normal tracking-normal normal-case">{note}</span>
+          <li key={e.evidence_id} className="grid grid-cols-[58px_1fr] gap-2.5 border-line px-3 py-2 not-first:border-t">
+            <div className="flex flex-col gap-0.5">
+              {props.numbered && <span className="font-mono text-xs font-semibold">Step {i + 1}</span>}
+              <span className="flex gap-0.5">
+                {[1, 2, 3, 4].map((n) => (
+                  <span
+                    key={n}
+                    className="size-2.5"
+                    style={{ border: `1px solid ${accent}`, background: n <= e.level ? accent : "transparent" }}
+                  />
+                ))}
+              </span>
+              <span className="text-xs text-ink2">Level {e.level}</span>
             </div>
-            {items.map((e) => (
-              <div key={e.evidence_id} className="grid grid-cols-[58px_1fr] gap-2.5 border-t border-line px-3 py-[9px]">
-                <div className="flex flex-col gap-[3px]">
-                  <span className="flex gap-0.5">
-                    {[1, 2, 3, 4].map((i) => (
-                      <span
-                        key={i}
-                        className="size-[9px]"
-                        style={{
-                          border: `1px solid ${props.accent}`,
-                          background: i <= e.level ? props.accent : "transparent",
-                        }}
-                      />
-                    ))}
+            <div className="flex min-w-0 flex-col gap-0.5">
+              <span className="text-base text-pretty">{e.summary}</span>
+              <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
+                <span className="text-ink3">{humanize(e.source)}</span>
+                {label && (
+                  <span className="rounded-sm border px-1.5 font-semibold" style={{ color: accent, borderColor: accent }}>
+                    {label}
                   </span>
-                  <span className="text-[11.5px] text-ink2">Level {e.level}</span>
-                </div>
-                <div className="flex min-w-0 flex-col gap-[3px]">
-                  <span className="text-[13.5px] text-pretty">{e.summary}</span>
-                  {e.ref && (
-                    <button
-                      type="button"
-                      onClick={() => props.open({ ref: e.ref, summary: e.summary, level: e.level, source: e.source })}
-                      className="self-start text-left font-mono text-[11.5px] underline underline-offset-2"
-                    >
-                      {formatRef(e.ref)} ↗
-                    </button>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
+                )}
+                {e.ref && (
+                  <button
+                    type="button"
+                    onClick={() => props.open({ ref: e.ref, summary: e.summary, level: e.level, source: e.source })}
+                    className="text-left font-mono underline underline-offset-2"
+                  >
+                    {formatRef(e.ref)} · view ↗
+                  </button>
+                )}
+              </span>
+            </div>
+          </li>
         );
       })}
-    </section>
+    </ol>
   );
 }
 
@@ -388,69 +447,72 @@ function Entries(props: { snapshot: Snapshot; hypothesis: Hypothesis; open: (tar
   const entries = snapshot.entries.filter((e) => h.entry_ids.includes(e.entry_id));
   const name = (id: string | null | undefined) => (id ? (findNode(snapshot, id)?.label ?? id) : "missing");
 
+  if (entries.length === 0) {
+    return (
+      <div className="text-sm text-ink3">
+        {h.severity.flagged_entry_count} flagged entries. Their detail is not in this snapshot.
+      </div>
+    );
+  }
   return (
-    <section className="flex flex-col gap-2">
-      <SectionTitle
-        title="Entries"
-        sub={
-          entries.length
-            ? "Click a row for its debit and credit lines."
-            : `${h.severity.flagged_entry_count} flagged entries. Their detail is not in this snapshot.`
-        }
-      />
-      {entries.length > 0 && (
-        <div className="rounded border border-line2 bg-surface">
-          {entries.map((e) => {
-            const open = expanded === e.entry_id;
-            const doc = snapshot.documents.find((d) => d.entry_id === e.entry_id);
-            const status = doc ? docStatus(doc.status) : null;
-            return (
-              <div key={e.entry_id} className="flex flex-col gap-[3px] border-b border-line px-3 py-2">
-                <button
-                  type="button"
-                  aria-expanded={open}
-                  onClick={() => setExpanded(open ? null : e.entry_id)}
-                  className="flex items-baseline gap-2.5 text-left"
-                >
-                  <span className="text-[10px] text-ink3">{open ? "▾" : "▸"}</span>
-                  <span className="font-mono text-[13px] font-semibold">{e.entry_id}</span>
-                  <span className="text-[12.5px] text-ink2">{e.date}</span>
-                  <span className="flex-1" />
-                  <span className="font-mono text-[13px] font-semibold">{money(e.amount, currency, true)}</span>
-                </button>
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 pl-5 text-xs whitespace-nowrap text-ink2">
-                  {e.invoice_no && <span className="font-mono">{e.invoice_no}</span>}
-                  <span>preparer {name(e.preparer_id)}</span>
-                  <span>approver {name(e.approver_id)}</span>
-                  {status ? (
-                    <button
-                      type="button"
-                      onClick={() => props.open({ entryId: e.entry_id })}
-                      className="font-semibold text-ink underline"
-                    >
-                      {status.mark} document {status.label} ↗
-                    </button>
-                  ) : (
-                    <span className="text-ink3">no document requested</span>
-                  )}
-                </div>
-                {open && e.lines && (
-                  <div className="mt-[5px] mb-0.5 ml-5 grid grid-cols-[34px_1fr_auto] gap-x-2.5 gap-y-0.5 border border-line bg-surface2 px-2.5 py-[7px] font-mono text-xs">
-                    {e.lines.map((line) => (
-                      <div key={line.line_id} className="contents">
-                        <span className="text-ink3">{line.debit != null ? "Dr" : "Cr"}</span>
-                        <span>{line.account}</span>
-                        <span>{money(line.debit ?? line.credit, currency, true)}</span>
-                      </div>
-                    ))}
+    <div className="rounded border border-line2 bg-surface">
+      {entries.map((e) => {
+        const open = expanded === e.entry_id;
+        const docs = snapshot.documents.filter((d) => d.entry_id === e.entry_id);
+        return (
+          <div key={e.entry_id} className="flex flex-col gap-0.5 border-line px-3 py-2 not-first:border-t">
+            <button
+              type="button"
+              aria-expanded={open}
+              onClick={() => setExpanded(open ? null : e.entry_id)}
+              className="flex items-baseline gap-2.5 text-left"
+            >
+              <span className="text-2xs text-ink3">{open ? "▾" : "▸"}</span>
+              <span className="font-mono text-sm font-semibold">{e.entry_id}</span>
+              <span className="text-sm text-ink2">{e.date}</span>
+              <span className="flex-1" />
+              <span className="font-mono text-sm font-semibold">{money(e.amount, currency, true)}</span>
+            </button>
+            {e.memo && <div className="pl-5 text-sm text-pretty text-ink">“{e.memo}”</div>}
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 pl-5 text-xs text-ink2">
+              {e.invoice_no && <span className="font-mono">{e.invoice_no}</span>}
+              <span>preparer {name(e.preparer_id)}</span>
+              <span>approver {name(e.approver_id)}</span>
+              {e.rule_ids && e.rule_ids.length > 0 && (
+                <span className="text-ink3">flagged by: {e.rule_ids.map(humanize).join(", ")}</span>
+              )}
+            </div>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 pl-5 text-xs">
+              {docs.length === 0 && <span className="text-ink3">no document requested</span>}
+              {docs.map((d, i) => {
+                const status = docStatus(d.status);
+                return (
+                  <button
+                    key={d.document_id ?? `${e.entry_id}-${i}`}
+                    type="button"
+                    onClick={() => props.open({ entryId: e.entry_id, documentId: d.document_id ?? undefined })}
+                    className="font-semibold text-ink underline"
+                  >
+                    {status.mark} {d.document_id ?? "document"} {status.label} ↗
+                  </button>
+                );
+              })}
+            </div>
+            {open && e.lines && (
+              <div className="mt-1 mb-0.5 ml-5 grid grid-cols-[34px_1fr_auto] gap-x-2.5 gap-y-0.5 border border-line bg-surface2 px-2.5 py-1.5 font-mono text-xs">
+                {e.lines.map((line) => (
+                  <div key={line.line_id} className="contents">
+                    <span className="text-ink3">{line.debit != null ? "Dr" : "Cr"}</span>
+                    <span>{line.account}</span>
+                    <span>{money(line.debit ?? line.credit, currency, true)}</span>
                   </div>
-                )}
+                ))}
               </div>
-            );
-          })}
-        </div>
-      )}
-    </section>
+            )}
+          </div>
+        );
+      })}
+    </div>
   );
 }
 
@@ -471,7 +533,8 @@ function noFindingLines(snapshot: Snapshot, h: Hypothesis, findings: Finding[]):
     : lines;
 }
 
-function FindingCard(props: {
+/** The auditor's one action on a case, kept at the top where it cannot be missed. */
+function Decision(props: {
   snapshot: Snapshot;
   finding: Finding;
   backend: Backend;
@@ -518,14 +581,133 @@ function FindingCard(props: {
         ? { text: "▲ Approved for submission · in the tray, not sent", color: "var(--orange)", bg: "var(--orange-bg)", strike: false }
         : { text: `Rejected · reason: ${f.review.reason ?? "not given"}`, color: "var(--ink2)", bg: "transparent", strike: false };
 
+  const primary = "rounded-md border-[1.5px] px-4 py-1.5 text-base font-semibold";
+  const plain = "rounded-md border border-line2 bg-surface px-3.5 py-1.5 text-base";
+
+  return (
+    <div className="flex flex-col gap-2.5 rounded-md border border-line2 bg-surface2 px-4 py-3">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div className="min-w-0 flex-1">
+          <Caps>Your decision</Caps>
+          <div className="text-base">
+            <span className="font-semibold">
+              <span className="font-mono">{f.finding_id}</span> · against {f.accusation.name}
+            </span>
+            <span className={passed ? "text-green" : f.verification_status === "failed" ? "text-red" : "text-ink3"}>
+              {" · "}
+              {passed ? "✓ " : f.verification_status === "failed" ? "✕ " : ""}verification {humanize(f.verification_status)}
+            </span>
+          </div>
+        </div>
+        {done ? (
+          <div
+            className="rounded border-[1.5px] px-3 py-1.5 text-base font-semibold"
+            style={{
+              color: doneBox.color,
+              borderColor: doneBox.color,
+              background: doneBox.bg,
+              textDecoration: doneBox.strike ? "line-through" : "none",
+            }}
+          >
+            {doneBox.text}
+          </div>
+        ) : (
+          !pending && (
+            <div className="flex items-center gap-2.5">
+              <span className="text-sm text-ink3">
+                {!passed
+                  ? `Disabled: verification ${humanize(f.verification_status)}.`
+                  : backend.readOnly
+                    ? "Disabled: read-only snapshot."
+                    : "Each asks for confirmation."}
+              </span>
+              <button
+                type="button"
+                disabled={!canReview}
+                onClick={() => {
+                  setReason("");
+                  setPending("reject");
+                }}
+                className={`${primary} border-ink bg-surface`}
+              >
+                Reject…
+              </button>
+              <button
+                type="button"
+                disabled={!canReview}
+                onClick={() => setPending("approve")}
+                className={`${primary} border-accent bg-accent text-on-accent`}
+              >
+                Approve…
+              </button>
+            </div>
+          )
+        )}
+      </div>
+      {!done && pending === "approve" && (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-2.5">
+          <span className="min-w-0 flex-1 text-base">
+            Approve <strong>{f.finding_id}</strong> for submission? It moves to the tray. Nothing is sent yet.
+          </span>
+          <div className="flex gap-2.5">
+            <button type="button" onClick={() => setPending(null)} className={plain}>
+              Cancel
+            </button>
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => submit("approved")}
+              className={`${primary} border-orange bg-orange text-on-orange`}
+            >
+              Confirm approve
+            </button>
+          </div>
+        </div>
+      )}
+      {!done && pending === "reject" && (
+        <div className="flex flex-col gap-2 border-t border-line pt-2.5">
+          <label htmlFor={`reason-${f.finding_id}`} className="text-base">
+            Reject <strong>{f.finding_id}</strong>. A reason is required.
+          </label>
+          <textarea
+            id={`reason-${f.finding_id}`}
+            value={reason}
+            onChange={(e) => setReason(e.target.value)}
+            placeholder="Reason for rejection"
+            className="min-h-14 max-w-[720px] resize-y rounded border border-line2 bg-surface px-2 py-1.5 text-base"
+          />
+          <div className="flex gap-2.5">
+            <button
+              type="button"
+              disabled={busy || !reason.trim()}
+              onClick={() => submit("rejected")}
+              className={`${primary} border-accent bg-accent text-on-accent`}
+            >
+              Confirm reject
+            </button>
+            <button type="button" onClick={() => setPending(null)} className={plain}>
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
+      {error && <div className="text-sm font-semibold text-red">{error}</div>}
+    </div>
+  );
+}
+
+/** The prepared accusation, read-only. The decision on it sits in the case header. */
+function FindingCard({ finding: f }: { finding: Finding }) {
+  const passed = f.verification_status === "passed";
+
   return (
     <div className="rounded border-[1.5px] border-ink bg-surface">
       <div className="flex items-center justify-between gap-2.5 border-b border-line px-3 py-2">
-        <span className="text-sm font-semibold">
+        <span className="text-base font-semibold">
           <span className="font-mono">{f.finding_id}</span> · against {f.accusation.name}
         </span>
         <span
-          className="rounded-[3px] border px-2 py-px text-xs font-semibold whitespace-nowrap"
+          className="rounded-sm border px-2 py-px text-xs font-semibold whitespace-nowrap"
           style={{
             color: passed ? "var(--green)" : f.verification_status === "failed" ? "var(--red)" : "var(--ink3)",
             borderColor: "currentColor",
@@ -537,9 +719,9 @@ function FindingCard(props: {
       <div className="flex flex-col gap-2.5 px-3 py-2.5">
         <div>
           <Caps>Basis for responsibility</Caps>
-          <div className="text-[13.5px] text-pretty">{f.responsibility_basis.map(humanize).join(", ")}</div>
+          <div className="text-base text-pretty">{f.responsibility_basis.map(humanize).join(", ")}</div>
         </div>
-        <div className="flex flex-col gap-0.5 text-[12.5px]">
+        <div className="flex flex-col gap-0.5 text-sm">
           {passed && <span className="text-ink2">✓ All verification checks passed</span>}
           {f.failed_checks.map((check) => (
             <span key={check} className="font-semibold text-red">
@@ -548,148 +730,43 @@ function FindingCard(props: {
           ))}
         </div>
         <div className="border border-ink bg-surface2">
-          <div className="bg-ink px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[.07em] text-surface">
+          <div className="bg-ink px-2.5 py-1 text-2xs font-semibold uppercase tracking-caps text-surface">
             Exactly what will be sent
           </div>
-          <dl className="grid grid-cols-[96px_1fr] gap-x-2.5 gap-y-[5px] px-2.5 py-[9px] text-[12.5px]">
+          <dl className="grid grid-cols-[96px_1fr] gap-x-2.5 gap-y-1 px-2.5 py-2 text-sm">
             <dt className="text-ink3">Name</dt>
             <dd className="font-semibold">{f.accusation.name}</dd>
             <dt className="text-ink3">Employee ID</dt>
             <dd className="font-mono">{f.accusation.employee_id}</dd>
             <dt className="text-ink3">Entry IDs</dt>
-            <dd className="font-mono">{f.accusation.transaction_ids.join(", ")}</dd>
+            <dd className="font-mono">
+              {f.accusation.transaction_ids.join(", ")}
+              <Within n={f.accusation.transaction_ids.length} range={ACCUSATION_LIMITS.entries} unit="entries" />
+            </dd>
             <dt className="text-ink3">Document IDs</dt>
-            <dd className="font-mono">{f.accusation.document_ids.join(", ") || "none"}</dd>
+            <dd className="font-mono">
+              {f.accusation.document_ids.join(", ") || "none"}
+              <Within n={f.accusation.document_ids.length} range={ACCUSATION_LIMITS.documents} unit="documents" />
+            </dd>
             <dt className="text-ink3">Reasoning</dt>
-            <dd className="text-pretty">{f.accusation.reasoning}</dd>
+            <dd className="text-pretty">
+              {f.accusation.reasoning}
+              <Within n={f.accusation.reasoning.length} range={ACCUSATION_LIMITS.reasoning} unit="characters" />
+            </dd>
           </dl>
-        </div>
-        <div className="flex flex-col gap-2 border-t border-dashed border-line2 pt-2.5">
-          <Caps>Review · your decision</Caps>
-          {done ? (
-            <div
-              className="rounded border-[1.5px] px-3 py-[9px] text-[13.5px] font-semibold"
-              style={{
-                color: doneBox.color,
-                borderColor: doneBox.color,
-                background: doneBox.bg,
-                textDecoration: doneBox.strike ? "line-through" : "none",
-              }}
-            >
-              {doneBox.text}
-            </div>
-          ) : pending === "approve" ? (
-            <div className="flex flex-col gap-2 rounded border-[1.5px] border-orange bg-orange-bg px-3 py-2.5">
-              <span className="text-[13.5px]">
-                Approve <strong>{f.finding_id}</strong> for submission? It moves to the tray. Nothing is sent yet.
-              </span>
-              <div className="flex gap-2.5">
-                <button
-                  type="button"
-                  disabled={busy}
-                  onClick={() => submit("approved")}
-                  className="rounded-[5px] bg-orange px-3.5 py-2 text-sm font-semibold text-white"
-                >
-                  Confirm approve
-                </button>
-                <button type="button" onClick={() => setPending(null)} className="rounded-[5px] border border-line2 bg-surface px-3.5 py-2 text-sm">
-                  Cancel
-                </button>
-              </div>
-            </div>
-          ) : pending === "reject" ? (
-            <div className="flex flex-col gap-2 rounded border-[1.5px] border-ink px-3 py-2.5">
-              <label htmlFor={`reason-${f.finding_id}`} className="text-[13.5px]">
-                Reject <strong>{f.finding_id}</strong>. A reason is required.
-              </label>
-              <textarea
-                id={`reason-${f.finding_id}`}
-                value={reason}
-                onChange={(e) => setReason(e.target.value)}
-                placeholder="Reason for rejection"
-                className="min-h-[54px] resize-y rounded border border-line2 bg-surface px-[9px] py-[7px] text-[13.5px]"
-              />
-              <div className="flex gap-2.5">
-                <button
-                  type="button"
-                  disabled={busy || !reason.trim()}
-                  onClick={() => submit("rejected")}
-                  className="rounded-[5px] border-[1.5px] border-ink bg-ink px-3.5 py-2 text-sm font-semibold text-surface"
-                >
-                  Confirm reject
-                </button>
-                <button type="button" onClick={() => setPending(null)} className="rounded-[5px] border border-line2 bg-surface px-3.5 py-2 text-sm">
-                  Cancel
-                </button>
-              </div>
-            </div>
-          ) : (
-            <div className="flex items-center gap-2.5">
-              <button
-                type="button"
-                disabled={!canReview}
-                onClick={() => setPending("approve")}
-                className="rounded-[5px] border-[1.5px] border-ink bg-ink px-4 py-[9px] text-sm font-semibold text-surface"
-              >
-                Approve…
-              </button>
-              <button
-                type="button"
-                disabled={!canReview}
-                onClick={() => {
-                  setReason("");
-                  setPending("reject");
-                }}
-                className="rounded-[5px] border-[1.5px] border-ink bg-surface px-4 py-[9px] text-sm font-semibold"
-              >
-                Reject…
-              </button>
-              <span className="text-[12.5px] text-ink3">
-                {!passed
-                  ? `Disabled: verification ${humanize(f.verification_status)}.`
-                  : backend.readOnly
-                    ? "Disabled: read-only snapshot."
-                    : "Not reviewed. Each asks for confirmation."}
-              </span>
-            </div>
-          )}
-          {error && <div className="text-[12.5px] font-semibold text-red">{error}</div>}
         </div>
       </div>
     </div>
   );
 }
 
-function Tray({ snapshot, open }: { snapshot: Snapshot; open: () => void }) {
-  const approved = snapshot.findings.filter(
-    (f) => f.review.decision === "approved" && f.external_status === "not_accused",
-  ).length;
-  const sent = snapshot.accusations.filter((a) => a.status !== "not_sent").length;
-  const s = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+/** Shows a count against the range the organisers accept; red when it would be rejected. */
+function Within({ n, range, unit }: { n: number; range: readonly [number, number]; unit: string }) {
+  const ok = n >= range[0] && n <= range[1];
   return (
-    <div
-      className="flex flex-none items-center gap-3 border-t-[1.5px] bg-surface px-5 py-2.5"
-      style={{ borderColor: approved ? "var(--orange)" : "var(--line2)" }}
-    >
-      <Caps>Tray</Caps>
-      <span className={`text-[13.5px] font-semibold ${approved ? "text-orange" : "text-ink3"}`}>
-        {approved
-          ? `${s(approved, "finding")} approved for submission`
-          : sent
-            ? `${s(sent, "accusation")} sent`
-            : "0 findings approved"}
-      </span>
-      <span className="flex-1" />
-      <button
-        type="button"
-        disabled={!approved && !sent}
-        onClick={open}
-        className={`rounded-[5px] border-[1.5px] bg-surface px-3.5 py-[7px] text-[13.5px] font-semibold ${
-          approved ? "border-orange text-orange" : "border-ink text-ink"
-        }`}
-      >
-        {approved ? "Review batch…" : "View results"}
-      </button>
-    </div>
+    <span className={`mt-0.5 block font-sans text-xs ${ok ? "text-ink3" : "font-semibold text-red"}`}>
+      {n} {n === 1 ? unit.replace(/(ie)?s$/, (m) => (m === "ies" ? "y" : "")) : unit} · allowed {range[0]}–{range[1]}
+      {ok ? "" : " · would be rejected"}
+    </span>
   );
 }

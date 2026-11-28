@@ -18,7 +18,7 @@ const STATES: Record<State, StateStyle> = {
   SUSPICION: { label: "Suspicion", glyph: "◇", bg: "transparent", fg: "var(--amber)", borderStyle: "dashed", border: "var(--amber-line)", strike: false },
   EVIDENCE_REQUESTED: { label: "Evidence requested", glyph: "◐", bg: "var(--amber-bg)", fg: "var(--amber)", borderStyle: "solid", border: "var(--amber-line)", strike: false },
   READY_FOR_REVIEW: { label: "Ready for review", glyph: "◆", bg: "var(--amber-fill)", fg: "var(--on-amber)", borderStyle: "solid", border: "var(--amber-fill)", strike: false },
-  APPROVED_FOR_SUBMISSION: { label: "Approved for submission", glyph: "▲", bg: "var(--orange)", fg: "#fff", borderStyle: "solid", border: "var(--orange)", strike: false },
+  APPROVED_FOR_SUBMISSION: { label: "Approved for submission", glyph: "▲", bg: "var(--orange)", fg: "var(--on-orange)", borderStyle: "solid", border: "var(--orange)", strike: false },
   ACCUSED: { label: "Accused", glyph: "■", bg: "var(--red)", fg: "var(--on-red)", borderStyle: "solid", border: "var(--red)", strike: false },
   CLEARED_FOR_HYPOTHESIS: { label: "Cleared for hypothesis", glyph: "✓", bg: "transparent", fg: "var(--green)", borderStyle: "solid", border: "var(--green)", strike: false },
   WITHDRAWN: { label: "Withdrawn", glyph: "⊘", bg: "transparent", fg: "var(--ink3)", borderStyle: "solid", border: "var(--line2)", strike: true },

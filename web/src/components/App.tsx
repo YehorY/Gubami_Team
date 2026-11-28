@@ -1,12 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { backendFromLocation, type Backend } from "@/data/backend";
 import type { RunEvent, Snapshot } from "@/domain/contract";
 import { buildSteps } from "@/domain/view";
 import { AccuseDialog } from "./AccuseDialog";
 import { DocViewer } from "./DocViewer";
-import { Header } from "./Header";
+import { CaseList } from "./CaseList";
+import { Header, type View } from "./Header";
 import { MainViews } from "./MainViews";
 import { Panel, type PanelActions } from "./Panel";
 import { RunFeed } from "./RunFeed";
@@ -24,6 +26,7 @@ export function App() {
   const [stepIndex, setStepIndex] = useState<number | null>(null);
   const [source, setSource] = useState<ViewerTarget | null>(null);
   const [trayOpen, setTrayOpen] = useState(false);
+  const [view, setView] = useState<View>("cases");
 
   const reload = useCallback(async () => {
     if (!backend) return;
@@ -69,11 +72,14 @@ export function App() {
 
   if (!backend || !data) {
     return (
-      <div className="flex h-screen flex-col items-center justify-center gap-2 text-[13.5px] text-ink2">
+      <div className="flex h-screen flex-col items-center justify-center gap-2 text-base text-ink2">
         {error ? (
           <>
             <p className="font-semibold text-red">Could not load the investigation</p>
             <p className="font-mono text-xs">{error}</p>
+          <Link href="/" className="text-sm underline underline-offset-2">
+              Back to the start screen
+            </Link>
           </>
         ) : (
           <p>Loading investigation…</p>
@@ -91,33 +97,62 @@ export function App() {
   const actions: PanelActions = {
     review: (id, decision, reason) => run(() => backend.review(id, decision, reason)),
     openSource: setSource,
-    openTray: () => setTrayOpen(true),
   };
   const end = runlog.find((e) => e.type === "run_end");
   const live = backend.kind === "live" && !end;
 
   return (
     <div className="relative flex h-screen min-w-[1360px] flex-col overflow-hidden bg-bg text-ink">
-      <Header snapshot={snapshot} backend={backend} />
+      <Header
+        snapshot={snapshot}
+        backend={backend}
+        view={view}
+        onView={setView}
+        onOpenTray={() => setTrayOpen(true)}
+      />
       {error && (
-        <div className="flex-none bg-red px-6 py-1 text-[12.5px] font-semibold text-on-red">
+        <div className="flex-none bg-red px-6 py-1 text-sm font-semibold text-on-red">
           Showing the last snapshot that loaded. Reload failed: {error}
         </div>
       )}
       <div className="flex min-h-0 flex-1">
-        <MainViews
-          snapshot={snapshot}
-          runlog={runlog}
-          hypotheses={hypotheses}
-          selectedId={selected?.hypothesis_id ?? null}
-          onSelect={setSelectedId}
-        />
-        <Panel snapshot={snapshot} runlog={runlog} hypothesis={selected} backend={backend} actions={actions} />
+        {view === "cases" && hypotheses.length > 0 ? (
+          <>
+            <CaseList
+              snapshot={snapshot}
+              hypotheses={hypotheses}
+              selectedId={selected?.hypothesis_id ?? null}
+              onSelect={setSelectedId}
+            />
+            <Panel
+              key={selected?.hypothesis_id}
+              snapshot={snapshot}
+              runlog={runlog}
+              hypothesis={selected}
+              backend={backend}
+              actions={actions}
+            />
+          </>
+        ) : (
+          <MainViews
+            view={view === "graph" ? "graph" : "scatter"}
+            snapshot={snapshot}
+            runlog={runlog}
+            hypotheses={hypotheses}
+            selectedId={selected?.hypothesis_id ?? null}
+            onSelect={(id) => {
+              // Picking a point or a node opens its case.
+              setSelectedId(id);
+              setView("cases");
+            }}
+          />
+        )}
       </div>
       <RunFeed
         steps={steps}
         live={live}
         stopReason={typeof end?.stop_reason === "string" ? end.stop_reason : null}
+        spent={snapshot.budget.spent}
         current={Math.min(stepIndex ?? steps.length - 1, steps.length - 1)}
         onStep={setStepIndex}
       />

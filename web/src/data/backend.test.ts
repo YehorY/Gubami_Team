@@ -71,3 +71,27 @@ describe("mock backend", () => {
     expect((await state(backend)).accusation.status).toBe("sent");
   });
 });
+
+describe("mock data", () => {
+  it("gives every hypothesis the evidence points the backend's formula would", async () => {
+    const { evidencePoints } = await import("./mock");
+    const { snapshot, runlog } = await createMockBackend().load();
+    expect(Object.fromEntries(snapshot.hypotheses.map((h) => [h.hypothesis_id, h.evidence_points]))).toEqual({
+      "H-021": 39,
+      "H-017": 30,
+      "H-008": 12,
+      "H-012": 3,
+      "H-026": 1,
+      "H-030": 30,
+      "H-019": 3,
+    });
+    for (const h of snapshot.hypotheses) {
+      expect(h.evidence_points).toBe(evidencePoints(h.supporting_evidence));
+      // The last change the run log records must land on the snapshot's value.
+      const last = runlog.findLast(
+        (e) => e.type === "state_change" && e.hypothesis_id === h.hypothesis_id && e.evidence_points_after != null,
+      );
+      if (last) expect(last.evidence_points_after).toBe(h.evidence_points);
+    }
+  });
+});

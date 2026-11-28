@@ -14,15 +14,30 @@ const ev = (
 
 const ledger = (entry_ids: string[]) => ({ type: "entries", entry_ids });
 
+// The backend's formula (auditclue/cases.py): 1/3/9/27 points per supporting item by
+// level, with level 1 capped at 2 points and level 2 at 6. Counter evidence adds nothing.
+const LEVEL_POINTS: Record<number, number> = { 1: 1, 2: 3, 3: 9, 4: 27 };
+const LEVEL_CAPS: Record<number, number> = { 1: 2, 2: 6 };
+
+export function evidencePoints(evidence: Evidence[]): number {
+  const totals: Record<number, number> = {};
+  for (const e of evidence) {
+    if (e.kind === "supporting") totals[e.level] = (totals[e.level] ?? 0) + (LEVEL_POINTS[e.level] ?? 0);
+  }
+  return Object.entries(totals).reduce(
+    (sum, [level, points]) => sum + Math.min(points, LEVEL_CAPS[Number(level)] ?? points),
+    0,
+  );
+}
+
 function hypothesis(
   id: string,
   subject_id: string,
   scheme: string,
   state: State,
   rank: number | null,
-  points: number,
   severity: [number, number | null, number, number],
-  persons: [string, string[]][],
+  persons: [id: string, roles: string[], notResponsibleReason?: string, evidenceIds?: string[]][],
   evidence: Evidence[],
   gaps: string[] = [],
   entry_ids: string[] = [],
@@ -36,14 +51,18 @@ function hypothesis(
     state,
     rank,
     topsis_score: rank ? Math.round((0.9 - rank * 0.09) * 100) / 100 : null,
-    evidence_points: points,
+    evidence_points: evidencePoints(evidence),
     severity: {
       suspected_exposure: severity[0],
       verified_loss: severity[1],
       duration_days: severity[2],
       flagged_entry_count: severity[3],
     },
-    persons: persons.map(([person_id, roles]) => ({ person_id, roles })),
+    persons: persons.map(([person_id, roles, reason, ids]) => ({
+      person_id,
+      roles,
+      ...(reason ? { not_responsible_reason: reason, not_responsible_evidence_ids: ids ?? [] } : {}),
+    })),
     supporting_evidence: evidence.filter((e) => e.kind === "supporting"),
     counter_evidence: evidence.filter((e) => e.kind === "counter"),
     gaps,
@@ -77,7 +96,7 @@ const edge = (
   roles: [number, number, boolean],
   total_amount: number,
   state: State,
-  hidden_links: { type: string; evidence_id?: string }[] = [],
+  hidden_links: { type: string; evidence_id?: string; declared?: boolean; declared_on?: string }[] = [],
 ) => ({
   edge_id: `${person_id}|${subject_id}`,
   person_id,
@@ -138,7 +157,7 @@ export function createMockSnapshot(): Snapshot {
       edge(ROBIN, MOCKVALE, [11, 0, false], 107800, "UNFLAGGED"),
       edge(ROBIN, BRIGHTWELL, [3, 0, false], 18750, "UNFLAGGED"),
       edge(LEE, BRIGHTWELL, [0, 3, false], 18750, "EVIDENCE_REQUESTED"),
-      edge(LEE, KESSLER, [0, 4, false], 12600, "CLEARED_FOR_HYPOTHESIS"),
+      edge(LEE, KESSLER, [0, 4, true], 12600, "CLEARED_FOR_HYPOTHESIS", [{ type: "relative_works_at_supplier", declared: true, declared_on: "2024-03-11" }]),
       edge(CASEY, HARLAN, [0, 6, false], 61200, "ACCUSED"),
       edge(ROBIN, HARLAN, [6, 0, false], 61200, "UNFLAGGED"),
       edge(MORGAN, GHOST, [14, 14, false], 84000, "SUSPICION"),
@@ -154,6 +173,7 @@ export function createMockSnapshot(): Snapshot {
       source: "Accounts Payable",
       subject_id: MOCKVALE,
       invoice_no: invoice_no as string,
+      memo: `AP pymt - Mockvale Supply Co inv ${invoice_no as string}`,
       amount: 9800,
       preparer_id: ROBIN,
       approver_id: DANA,
@@ -164,12 +184,12 @@ export function createMockSnapshot(): Snapshot {
     })),
     hypotheses: [
       hypothesis(
-        "H-021", MOCKVALE, "phantom_supplier", "READY_FOR_REVIEW", 1, 39, [29400, 29400, 41, 3],
-        [[DANA, ["approver", "interested_party"]], [ROBIN, ["preparer"]]],
+        "H-021", MOCKVALE, "phantom_supplier", "READY_FOR_REVIEW", 1, [29400, 29400, 41, 3],
+        [[DANA, ["approver", "interested_party"]], [ROBIN, ["preparer"], "Keyed the invoices as part of the job: accounts payable enters what purchasing approves. No link to the supplier found."]],
         [
-          ev("EV-002", "supporting", "registry", 3, "Supplier paid 11 times in 2025 but absent from the supplier list", { type: "row", file: "company/supplier-list.csv", row: null, note: "no matching row" }),
+          ev("EV-002", "supporting", "registry", 3, "Supplier paid 11 times in 2025 but absent from the supplier list", { type: "row", file: "company/supplier-list.csv", row: null, note: "no matching row", view_url: "/records/company/supplier-list.csv" }),
           ev("EV-005", "supporting", "history", 2, "Paid 3 days after invoice against 30-day terms", ledger(H021_ENTRIES)),
-          ev("EV-014", "supporting", "document", 4, "Supplier bank account equals the payroll account of p-99901", { type: "field", document_id: "DOC-88213", page: 1, field: "bank_account", document_value: "•••• 4471", registry_value: "•••• 4471" }),
+          ev("EV-014", "supporting", "document", 4, "Supplier bank account equals the payroll account of p-99901", { type: "field", document_id: "DOC-88213", page: 1, field: "bank_account", document_value: "•••• 4471", registry_value: "•••• 4471", quote: "0098 2231 4471" }),
           ev("EV-016", "counter", "history", 1, "A goods receipt was posted for 1 of the 3 entries", ledger(["GJ-2025-0021840"])),
         ],
         ["GJ-2025-0021902: invoice unavailable"],
@@ -177,25 +197,25 @@ export function createMockSnapshot(): Snapshot {
         ["payment_terms_days", "approval_limit:purchasing_manager"],
       ),
       hypothesis(
-        "H-017", BRIGHTWELL, "duplicate_payments", "EVIDENCE_REQUESTED", 2, 24, [18750, null, 12, 3],
+        "H-017", BRIGHTWELL, "duplicate_payments", "EVIDENCE_REQUESTED", 2, [18750, null, 12, 3],
         [[LEE, ["approver"]], [ROBIN, ["preparer"]]],
         [
           ev("EV-021", "supporting", "history", 2, "Invoice number INV-7730 paid twice, 9 days apart", ledger(["GJ-2025-0015530", "GJ-2025-0015531"])),
-          ev("EV-022", "supporting", "document", 2, "DOC-87655 shows INV-7730 issued once; the second copy is unreadable", { type: "field", document_id: "DOC-87655", page: 1, field: "invoice_no", document_value: "INV-7730" }),
+          ev("EV-022", "supporting", "document", 4, "DOC-87655 shows INV-7730 issued once; the second copy is unreadable", { type: "field", document_id: "DOC-87655", page: 1, field: "invoice_no", document_value: "INV-7730" }),
         ],
         ["GJ-2025-0015544: document unreadable (poor quality)"],
       ),
       hypothesis(
-        "H-008", GHOST, "ghost_payroll", "SUSPICION", 3, 17, [84000, null, 210, 14],
+        "H-008", GHOST, "ghost_payroll", "SUSPICION", 3, [84000, null, 210, 14],
         [[MORGAN, ["preparer", "approver"]]],
         [
-          ev("EV-031", "supporting", "registry", 2, "p-99917 has no badge, benefits or tax record", { type: "row", file: "company/employee-registry.csv", row: 1204 }),
+          ev("EV-031", "supporting", "registry", 3, "p-99917 has no badge, benefits or tax record", { type: "row", file: "company/employee-registry.csv", row: 4, row_key: "p-99917", field: "badge_issued", view_url: "/records/company/employee-registry.csv" }),
           ev("EV-032", "supporting", "history", 2, "Salary paid for 7 months to an account shared with p-99655", ledger(Array.from({ length: 14 }, (_, i) => `GJ-2025-00033${10 + i}`))),
         ],
         ["Request rejected by the organisers: payroll entries are outside the document pool"],
       ),
       hypothesis(
-        "H-012", NORTHGATE, "price_drift", "SUSPICION", 4, 9, [7900, null, 180, 6],
+        "H-012", NORTHGATE, "price_drift", "SUSPICION", 4, [7900, null, 180, 6],
         [[ROBIN, ["preparer"]]],
         [
           ev("EV-041", "supporting", "history", 2, "Rent rose 4 times in 6 months without a recorded amendment", ledger(["GJ-2025-0018207"])),
@@ -204,13 +224,13 @@ export function createMockSnapshot(): Snapshot {
         ["GJ-2025-0018207: lease page 2 of 3 missing", "Approver field is empty on all 6 entries"],
       ),
       hypothesis(
-        "H-026", UNKNOWN, "round_trip_transfers", "SUSPICION", 5, 6, [3300, null, 9, 2],
+        "H-026", UNKNOWN, "round_trip_transfers", "SUSPICION", 5, [3300, null, 9, 2],
         [],
         [ev("EV-051", "supporting", "history", 1, "Two transfers out and back within 9 days, same amount", ledger(["GJ-2025-0040110", "GJ-2025-0040188"]))],
         ["Subject kind unknown: no match in the supplier, customer or employee lists"],
       ),
       hypothesis(
-        "H-030", HARLAN, "split_purchases", "ACCUSED", null, 44, [61200, 61200, 96, 6],
+        "H-030", HARLAN, "split_purchases", "ACCUSED", null, [61200, 61200, 96, 6],
         [[CASEY, ["approver"]], [ROBIN, ["preparer"]]],
         [
           ev("EV-061", "supporting", "history", 2, "3 purchase orders one day apart, each under the $25,000 limit", ledger(["GJ-2025-0007711", "GJ-2025-0007719", "GJ-2025-0007732"])),
@@ -218,7 +238,7 @@ export function createMockSnapshot(): Snapshot {
         ],
       ),
       hypothesis(
-        "H-019", KESSLER, "fast_payment", "CLEARED_FOR_HYPOTHESIS", null, 4, [12600, 0, 30, 4],
+        "H-019", KESSLER, "fast_payment", "CLEARED_FOR_HYPOTHESIS", null, [12600, 0, 30, 4],
         [[LEE, ["approver"]]],
         [
           ev("EV-071", "supporting", "history", 2, "Paid in 2 days against 30-day terms", ledger(["GJ-2025-0011203", "GJ-2025-0011240"])),
@@ -227,7 +247,15 @@ export function createMockSnapshot(): Snapshot {
       ),
     ],
     documents: [
-      { document_id: "DOC-88213", request_id: "R-007", entry_id: "GJ-2025-0021877", filename: "invoice-INV-1207.pdf", content_type: "application/pdf", status: "served", parsed_by: "pdf_text", view_url: "/documents/DOC-88213" },
+      { document_id: "DOC-88213", request_id: "R-007", entry_id: "GJ-2025-0021877", filename: "invoice-INV-1207.html", content_type: "text/html", status: "served", parsed_by: "html", view_url: "/documents/DOC-88213",
+        fields: [
+          { field: "supplier", value: "Mockvale Supply Co", page: 1 },
+          { field: "invoice_no", value: "INV-1207", page: 1 },
+          { field: "invoice_date", value: "2025-03-25", page: 1 },
+          { field: "amount", value: "9800.00", page: 1 },
+          { field: "terms", value: "Net 30", page: 1 },
+          { field: "bank_account", value: "0098 2231 4471", page: 1 },
+        ] },
       { document_id: null, request_id: "R-007", entry_id: "GJ-2025-0021902", filename: null, content_type: null, status: "unavailable", parsed_by: "none", reason: "Invoice not on file" },
       { document_id: "DOC-87657", request_id: "R-004", entry_id: "GJ-2025-0015544", filename: "invoice-INV-7730-copy.jpg", content_type: "image/jpeg", status: "poor_quality", parsed_by: "none" },
       { document_id: "DOC-88102", request_id: "R-006", entry_id: "GJ-2025-0018207", filename: "lease-northgate.pdf", content_type: "application/pdf", status: "partial", parsed_by: "pdf_text" },
@@ -324,12 +352,12 @@ interface MockStep {
 }
 
 const STEPS: MockStep[] = [
-  { hyp: "H-030", entries: ["GJ-2025-0007711", "GJ-2025-0007719", "GJ-2025-0007732"], why: "Highest exposure with a single approver; three purchase orders one day apart.", units: 3, docs: [["DOC-87001", "served"], ["DOC-87002", "served"], ["DOC-87003", "served"]], cmp: ["purchase_order_total", "3 × $20,400.00", "1 quotation, $61,200.00", "Differs: one purchase, split", "EV-062"], pts: [15, 44], st: ["SUSPICION", "READY_FOR_REVIEW"], before: ["H-030", "H-021", "H-008", "H-019"], after: ["H-021", "H-008", "H-019", "H-017"] },
-  { hyp: "H-019", entries: ["GJ-2025-0011203", "GJ-2025-0011240", "GJ-2025-0011262"], why: "Paid in 2 days against 30-day terms; a contract would explain it or confirm it.", units: 3, docs: [["DOC-87210", "served"], ["DOC-87211", "served"], ["DOC-87212", "served"]], cmp: ["payment_terms", "30 days (policy)", "2 days, 2% discount contract", "Explained: counter evidence", "EV-072"], pts: [14, 4], st: ["SUSPICION", "CLEARED_FOR_HYPOTHESIS"], before: ["H-021", "H-008", "H-019", "H-017"], after: ["H-021", "H-008", "H-017", "H-012"] },
+  { hyp: "H-030", entries: ["GJ-2025-0007711", "GJ-2025-0007719", "GJ-2025-0007732"], why: "Highest exposure with a single approver; three purchase orders one day apart.", units: 3, docs: [["DOC-87001", "served"], ["DOC-87002", "served"], ["DOC-87003", "served"]], cmp: ["purchase_order_total", "3 × $20,400.00", "1 quotation, $61,200.00", "Differs: one purchase, split", "EV-062"], pts: [3, 30], st: ["SUSPICION", "READY_FOR_REVIEW"], before: ["H-030", "H-021", "H-008", "H-019"], after: ["H-021", "H-008", "H-019", "H-017"] },
+  { hyp: "H-019", entries: ["GJ-2025-0011203", "GJ-2025-0011240", "GJ-2025-0011262"], why: "Paid in 2 days against 30-day terms; a contract would explain it or confirm it.", units: 3, docs: [["DOC-87210", "served"], ["DOC-87211", "served"], ["DOC-87212", "served"]], cmp: ["payment_terms", "30 days (policy)", "2 days, 2% discount contract", "Explained: counter evidence", "EV-072"], pts: [3, 3], st: ["SUSPICION", "CLEARED_FOR_HYPOTHESIS"], before: ["H-021", "H-008", "H-019", "H-017"], after: ["H-021", "H-008", "H-017", "H-012"] },
   { hyp: null, kind: "control", entries: ["GJ-2025-0030012"], why: "Control request on an entry with no open hypothesis, to check what the rules might be missing.", units: 0, docs: [["DOC-87410", "served"]], cmp: ["amount", "$1,240.00", "$1,240.00", "Match, as expected"], before: ["H-021", "H-008", "H-017", "H-012"], after: ["H-021", "H-008", "H-017", "H-012"] },
-  { hyp: "H-017", kind: "unreadable", entries: ["GJ-2025-0015530", "GJ-2025-0015531", "GJ-2025-0015544"], why: "Same invoice number on two payments; the invoices show whether one or two were issued.", units: 3, docs: [["DOC-87655", "served"], ["DOC-87656", "served"], ["DOC-87657", "served"]], cmp: ["invoice_number", "INV-7730 on 2 entries", "INV-7730, issued once", "Differs: paid twice", "EV-022"], pts: [11, 24], st: ["SUSPICION", "EVIDENCE_REQUESTED"], before: ["H-021", "H-008", "H-017", "H-012"], after: ["H-021", "H-017", "H-008", "H-012"] },
-  { hyp: "H-008", kind: "rejected", entries: ["GJ-2025-0003318", "GJ-2025-0004410", "GJ-2025-0005502"], why: "Ghost payroll has the largest exposure left; three payslips would confirm the account.", units: 0, before: ["H-021", "H-017", "H-008", "H-012"], after: ["H-021", "H-017", "H-008", "H-012"] },
-  { hyp: "H-012", kind: "limited", entries: ["GJ-2025-0018207"], why: "One lease invoice separates price drift from an indexed rent clause.", units: 1, docs: [["DOC-88102", "served"]], cmp: ["monthly_rent", "$3,950.00", "$3,950.00", "Match; rate page missing", "EV-042"], pts: [5, 9], st: ["SUSPICION", "SUSPICION"], before: ["H-021", "H-017", "H-008", "H-012"], after: ["H-021", "H-017", "H-008", "H-012"] },
+  { hyp: "H-017", kind: "unreadable", entries: ["GJ-2025-0015530", "GJ-2025-0015531", "GJ-2025-0015544"], why: "Same invoice number on two payments; the invoices show whether one or two were issued.", units: 3, docs: [["DOC-87655", "served"], ["DOC-87656", "served"], ["DOC-87657", "served"]], cmp: ["invoice_number", "INV-7730 on 2 entries", "INV-7730, issued once", "Differs: paid twice", "EV-022"], pts: [3, 30], st: ["SUSPICION", "EVIDENCE_REQUESTED"], before: ["H-021", "H-008", "H-017", "H-012"], after: ["H-021", "H-017", "H-008", "H-012"] },
+  { hyp: "H-008", kind: "rejected", entries: ["GJ-2025-0003318", "GJ-2025-0004410", "GJ-2025-0005502"], why: "Ghost payroll has the largest exposure left; three payslips would confirm the account.", units: 0, pts: [12, 12], st: ["SUSPICION", "SUSPICION"], before: ["H-021", "H-017", "H-008", "H-012"], after: ["H-021", "H-017", "H-008", "H-012"] },
+  { hyp: "H-012", kind: "limited", entries: ["GJ-2025-0018207"], why: "One lease invoice separates price drift from an indexed rent clause.", units: 1, docs: [["DOC-88102", "served"]], cmp: ["monthly_rent", "$3,950.00", "$3,950.00", "Match; rate page missing", "EV-042"], pts: [3, 3], st: ["SUSPICION", "SUSPICION"], before: ["H-021", "H-017", "H-008", "H-012"], after: ["H-021", "H-017", "H-008", "H-012"] },
   { hyp: "H-021", entries: ["GJ-2025-0021877", "GJ-2025-0021902"], why: "Top hypothesis H-021; entry serves 2 open hypotheses on the same supplier", units: 2, docs: [["DOC-88213", "served"], ["GJ-2025-0021902", "unavailable"]], cmp: ["supplier_bank_account", "payroll account of p-99901: •••• 4471", "•••• 4471", "Equal: supplier is paid into an employee account", "EV-014"], pts: [12, 39], st: ["EVIDENCE_REQUESTED", "READY_FOR_REVIEW"], before: ["H-021", "H-017", "H-008", "H-012"], after: ["H-021", "H-017", "H-008", "H-012"] },
 ];
 
@@ -367,3 +395,45 @@ export function createMockRunlog(): RunEvent[] {
   });
   return events;
 }
+
+// Sample files behind the mock's `view_url`s, so the viewer can be shown without a backend.
+const INVOICE_HTML = `<!doctype html><html><head><meta charset="utf-8"><title>Invoice INV-1207</title>
+<style>body{font:14px/1.5 Georgia,serif;color:#15181c;margin:40px auto;max-width:620px}
+h1{font-size:22px;margin:0}table{border-collapse:collapse;width:100%;margin-top:18px}
+td{padding:7px 4px;border-top:1px solid #e2e4df;vertical-align:top}td:first-child{color:#69707a;width:170px}
+.top{display:flex;justify-content:space-between}.muted{color:#69707a}</style></head><body>
+<div class="top"><div><h1>Mockvale Supply Co</h1><div class="muted">Invoice</div></div>
+<div style="text-align:right;font-family:monospace">INV-1207<br>2025-03-25</div></div>
+<table>
+<tr><td>Bill to</td><td>Anron Manufacturing, Inc.</td></tr>
+<tr><td>Description</td><td>Consulting services, March</td></tr>
+<tr><td>Amount due</td><td>$9,800.00</td></tr>
+<tr><td>Terms</td><td>Net 30</td></tr>
+<tr><td>Bank account</td><td>First Harbor Bank · 0098 2231 4471</td></tr>
+<tr><td>Contact</td><td>accounts@mockvale.example</td></tr>
+</table>
+<p class="muted" style="margin-top:28px">Sample document. Invented data.</p></body></html>`;
+
+const SUPPLIER_LIST_CSV = [
+  "supplier_id,supplier_name,tax_id,payment_terms_days,bank_account",
+  "supplier-00211,Mitford Packaging,47-1180223,30,…9012",
+  "supplier-00212,Moberly Chemical,47-2291044,30,…3378",
+  "supplier-00213,Mondrian Logistics,47-0917730,45,…6641",
+  "supplier-00214,Morrow Electric,47-3320915,30,…1207",
+  "supplier-00215,Mosswood Tooling,47-5540012,30,…7720",
+].join("\n");
+
+const EMPLOYEE_REGISTRY_CSV = [
+  "employee_id,name,department,manager_id,badge_issued,tax_record",
+  "p-99412,Robin X. Sampleton,Finance,p-99230,yes,yes",
+  "p-99655,Morgan A. Testwell,Payroll,p-99230,yes,yes",
+  "p-99901,Dana Q. Mockford,Purchasing,p-99230,yes,yes",
+  "p-99917,Jamie L. Nowhere,Operations,,no,no",
+  "p-99108,Casey R. Placeholder,Plant,p-99230,yes,yes",
+].join("\n");
+
+export const MOCK_FILES: Record<string, { type: string; body: string }> = {
+  "/documents/DOC-88213": { type: "text/html", body: INVOICE_HTML },
+  "/records/company/supplier-list.csv": { type: "text/csv", body: SUPPLIER_LIST_CSV },
+  "/records/company/employee-registry.csv": { type: "text/csv", body: EMPLOYEE_REGISTRY_CSV },
+};
