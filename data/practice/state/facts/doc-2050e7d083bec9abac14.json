@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-2050e7d083bec9abac14",
  "filename": "goods_receipt-5271.html",
  "sha256": "081970038e537a934777e18c0727ccb1e2d5aecd8aed71486214d42f7b75e804",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -118,5 +119,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

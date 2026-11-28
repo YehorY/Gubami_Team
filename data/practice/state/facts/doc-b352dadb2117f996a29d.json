@@ -1,5 +1,5 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-b352dadb2117f996a29d",
  "filename": "entry_correspondence-2034.html",
  "sha256": "140efd7257ffa4d8e6ba75f99b0832c91392dc067c774e5bb21c961e407ea13d",
@@ -8,6 +8,7 @@
  "llm_steps": [
   "messages"
  ],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -152,5 +153,26 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": null,
+   "read_at": null,
+   "sha256": "140efd7257ffa4d8e6ba75f99b0832c91392dc067c774e5bb21c961e407ea13d",
+   "sent": "message bodies",
+   "reconstructed": true,
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Alex N. Blackton",
+     "label": null,
+     "value": "States that their bank details have changed and a signed form is attached.",
+     "counterparty": "Peter G. Elmson (p-00160)",
+     "date": "2025-07-31",
+     "quote": "My bank details have changed. The signed form is attached.",
+     "message_index": 1
+    }
+   ]
+  }
+ }
 }

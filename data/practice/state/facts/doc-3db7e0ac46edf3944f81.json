@@ -1,0 +1,349 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-3db7e0ac46edf3944f81",
+ "filename": "entry_correspondence-21790.html",
+ "sha256": "e86cf167a44818cc9f8e6719d7b5942ff31c5677b52b8daed83b07e584dfcd08",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-cd582912a54446be",
+   "document_id": "doc-3db7e0ac46edf3944f81",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0021790",
+   "value": "GJ-2025-0021790, EC-6180, p-00179",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0021790, EC-6180, p-00179",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-43542a47438a91d8",
+   "document_id": "doc-3db7e0ac46edf3944f81",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0021790",
+   "value": "3",
+   "date": null,
+   "quote": "Messages found: 3",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f9edd28ac3dcfb3d",
+   "document_id": "doc-3db7e0ac46edf3944f81",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0021790",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5b1dbedd587bdc00",
+   "document_id": "doc-3db7e0ac46edf3944f81",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Diego C. Blackley (p-00179)",
+   "value": "Claim EC-5203",
+   "date": "2025-01-06",
+   "quote": "Claim EC-5203 is approved and will be reimbursed in the next run.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Claim EC-5203",
+    "At": "2025-01-06T11:56",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Diego C. Blackley (p-00179)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-81820a60eba0d2c4",
+   "document_id": "doc-3db7e0ac46edf3944f81",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Claim EC-5203",
+   "date": "2025-01-06",
+   "quote": "Claim EC-5203 is approved and will be reimbursed in the next run.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Claim EC-5203",
+    "At": "2025-01-06T11:56",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Diego C. Blackley (p-00179)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-72797be82ddbddbb",
+   "document_id": "doc-3db7e0ac46edf3944f81",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Diego C. Blackley (p-00179)",
+   "value": "Claim EC-6078",
+   "date": "2025-06-26",
+   "quote": "Claim EC-6078 is approved and will be reimbursed in the next run.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Claim EC-6078",
+    "At": "2025-06-26T12:04",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Diego C. Blackley (p-00179)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aeda3b4d70e85aeb",
+   "document_id": "doc-3db7e0ac46edf3944f81",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Claim EC-6078",
+   "date": "2025-06-26",
+   "quote": "Claim EC-6078 is approved and will be reimbursed in the next run.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Claim EC-6078",
+    "At": "2025-06-26T12:04",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Diego C. Blackley (p-00179)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3ee4e2a832157af9",
+   "document_id": "doc-3db7e0ac46edf3944f81",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Diego C. Blackley (p-00179)",
+   "value": "Claim EC-6402",
+   "date": "2025-08-21",
+   "quote": "Claim EC-6402 is approved and will be reimbursed in the next run.",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Claim EC-6402",
+    "At": "2025-08-21T12:44",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Diego C. Blackley (p-00179)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b74524631528556a",
+   "document_id": "doc-3db7e0ac46edf3944f81",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Claim EC-6402",
+   "date": "2025-08-21",
+   "quote": "Claim EC-6402 is approved and will be reimbursed in the next run.",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Claim EC-6402",
+    "At": "2025-08-21T12:44",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Diego C. Blackley (p-00179)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4635eaada4de8e16",
+   "document_id": "doc-3db7e0ac46edf3944f81",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Diego C. Blackley (p-00179)",
+   "value": "States that claim EC-5203 is approved and will be reimbursed in the next run.",
+   "date": "2025-01-06",
+   "quote": "Claim EC-5203 is approved and will be reimbursed in the next run.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c97b230ed313a857",
+   "document_id": "doc-3db7e0ac46edf3944f81",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Diego C. Blackley (p-00179)",
+   "value": "States that claim EC-6078 is approved and will be reimbursed in the next run.",
+   "date": "2025-06-26",
+   "quote": "Claim EC-6078 is approved and will be reimbursed in the next run.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f607088d739e42c1",
+   "document_id": "doc-3db7e0ac46edf3944f81",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Diego C. Blackley (p-00179)",
+   "value": "States that claim EC-6402 is approved and will be reimbursed in the next run.",
+   "date": "2025-08-21",
+   "quote": "Claim EC-6402 is approved and will be reimbursed in the next run.",
+   "locator": "msg 3 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:14:34Z",
+   "sha256": "e86cf167a44818cc9f8e6719d7b5942ff31c5677b52b8daed83b07e584dfcd08",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Mei P. Hartson (p-00169)",
+     "label": null,
+     "value": "States that claim EC-5203 is approved and will be reimbursed in the next run.",
+     "counterparty": null,
+     "date": "2025-01-06",
+     "quote": "Claim EC-5203 is approved and will be reimbursed in the next run.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick (p-00159)",
+     "label": null,
+     "value": "States that claim EC-6078 is approved and will be reimbursed in the next run.",
+     "counterparty": null,
+     "date": "2025-06-26",
+     "quote": "Claim EC-6078 is approved and will be reimbursed in the next run.",
+     "message_index": 2
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick (p-00159)",
+     "label": null,
+     "value": "States that claim EC-6402 is approved and will be reimbursed in the next run.",
+     "counterparty": null,
+     "date": "2025-08-21",
+     "quote": "Claim EC-6402 is approved and will be reimbursed in the next run.",
+     "message_index": 3
+    }
+   ]
+  }
+ }
+}

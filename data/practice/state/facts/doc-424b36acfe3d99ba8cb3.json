@@ -1,5 +1,5 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-424b36acfe3d99ba8cb3",
  "filename": "supplier_contract_file-supplier-00216.pdf",
  "sha256": "aae95ba24abc4f33f64ad723d223530c3fa6b66b90dc07df6e83233785fb0b35",
@@ -8,6 +8,7 @@
  "llm_steps": [
   "document"
  ],
+ "llm_error": null,
  "parse_warnings": [
   "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 8 party 1; Gemini did not confirm it",
   "review: the parser read party 'Holwood Fasteners Inc' at page 1 line 8 party 2; Gemini did not confirm it",
@@ -19,7 +20,8 @@
    "document_id": "doc-424b36acfe3d99ba8cb3",
    "doc_kind": "supplier_contract_file",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "issuer",
    "label": "Issuer",
@@ -41,7 +43,8 @@
    "document_id": "doc-424b36acfe3d99ba8cb3",
    "doc_kind": "supplier_contract_file",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "field",
    "label": "Party ID",
@@ -63,7 +66,8 @@
    "document_id": "doc-424b36acfe3d99ba8cb3",
    "doc_kind": "supplier_contract_file",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "party",
    "label": "Party",
@@ -85,7 +89,8 @@
    "document_id": "doc-424b36acfe3d99ba8cb3",
    "doc_kind": "supplier_contract_file",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "party",
    "label": "Party",
@@ -107,7 +112,8 @@
    "document_id": "doc-424b36acfe3d99ba8cb3",
    "doc_kind": "supplier_contract_file",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "address",
    "label": null,
@@ -129,7 +135,8 @@
    "document_id": "doc-424b36acfe3d99ba8cb3",
    "doc_kind": "supplier_contract_file",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "field",
    "label": "REG",
@@ -151,7 +158,8 @@
    "document_id": "doc-424b36acfe3d99ba8cb3",
    "doc_kind": "supplier_contract_file",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "field",
    "label": "REFERENCE",
@@ -173,7 +181,8 @@
    "document_id": "doc-424b36acfe3d99ba8cb3",
    "doc_kind": "supplier_contract_file",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "field",
    "label": "CONTRACT TYPE",
@@ -195,7 +204,8 @@
    "document_id": "doc-424b36acfe3d99ba8cb3",
    "doc_kind": "supplier_contract_file",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "field",
    "label": "SIGNED ON",
@@ -217,7 +227,8 @@
    "document_id": "doc-424b36acfe3d99ba8cb3",
    "doc_kind": "supplier_contract_file",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "field",
    "label": "TERM START",
@@ -239,7 +250,8 @@
    "document_id": "doc-424b36acfe3d99ba8cb3",
    "doc_kind": "supplier_contract_file",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "field",
    "label": "TERM END",
@@ -261,7 +273,8 @@
    "document_id": "doc-424b36acfe3d99ba8cb3",
    "doc_kind": "supplier_contract_file",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "field",
    "label": "CONTRACT VALUE",
@@ -278,5 +291,105 @@
    "unverified_quote": false,
    "needs_review": true
   }
- ]
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:13:08Z",
+   "sha256": "aae95ba24abc4f33f64ad723d223530c3fa6b66b90dc07df6e83233785fb0b35",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Party ID",
+     "value": "supplier-00216",
+     "counterparty": null,
+     "date": null,
+     "quote": "Party ID supplier-00216",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "7751 Birch Road\nWexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "7751 Birch Road\nWexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "REG",
+     "value": "13394393",
+     "counterparty": null,
+     "date": null,
+     "quote": "REG-13394393",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "REFERENCE",
+     "value": "None recorded",
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nNone recorded - - - - -",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "CONTRACT TYPE",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nNone recorded - - - - -",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "SIGNED ON",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nNone recorded - - - - -",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "TERM START",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nNone recorded - - - - -",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "TERM END",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nNone recorded - - - - -",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "CONTRACT VALUE",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nNone recorded - - - - -",
+     "message_index": null
+    }
+   ]
+  }
+ }
 }

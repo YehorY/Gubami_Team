@@ -1,0 +1,168 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-c586469d8761e14122f3",
+ "filename": "payee_setup-ACCT-559404894994.html",
+ "sha256": "3b3b46b3b5547b205866369a41640df7e26e59ebee9c1e48af9d5d4eb60d108c",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-1077a6bef89d6a05",
+   "document_id": "doc-c586469d8761e14122f3",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-559404894994",
+   "value": "ACCT-559404894994",
+   "date": null,
+   "quote": "Account: ACCT-559404894994",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d2226364e3f07883",
+   "document_id": "doc-c586469d8761e14122f3",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Kelvard Leasing",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-559404894994",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Kelvard Leasing",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-62b8279b6cf058a1",
+   "document_id": "doc-c586469d8761e14122f3",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-559404894994",
+   "value": "8765 Rowan Lane; Eastmere",
+   "date": null,
+   "quote": "Address as keyed: 8765 Rowan Lane; Eastmere",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f448639ac04dae47",
+   "document_id": "doc-c586469d8761e14122f3",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-559404894994",
+   "value": "payee setup form",
+   "date": null,
+   "quote": "Set up from: payee setup form",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d05dbd92d672ba18",
+   "document_id": "doc-c586469d8761e14122f3",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-559404894994",
+   "value": "2025-05-12",
+   "date": "2025-05-12",
+   "quote": "First paid on: 2025-05-12",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d82e0499f10d643a",
+   "document_id": "doc-c586469d8761e14122f3",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-559404894994",
+   "value": "GJ-2025-0014214",
+   "date": null,
+   "quote": "First payment: GJ-2025-0014214",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ce9ece5c14148aef",
+   "document_id": "doc-c586469d8761e14122f3",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "entered_by",
+   "label": "Account entered on that payment by",
+   "subject_name": "Cyrus C. Halworth",
+   "person_id": "p-00326",
+   "resolution": "id",
+   "counterparty": "ACCT-559404894994",
+   "value": null,
+   "date": null,
+   "quote": "Account entered on that payment by: Cyrus C. Halworth (p-00326)",
+   "locator": "cell \"Account entered on that payment by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,489 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-1bd843d4de138104e181",
+ "filename": "customer_invoice-40369.pdf",
+ "sha256": "97957ce8b6ea2396fa85aa0a3a08addc9fa48fb99cc350818d327dea1a333315",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: Gemini read party 'Anron Manufacturing, Inc.'; the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-74e8054391e8b908",
+   "document_id": "doc-1bd843d4de138104e181",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0040369"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40453",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc. (REG-13394393)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bb61873a4a12651e",
+   "document_id": "doc-1bd843d4de138104e181",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0040369"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40453",
+   "value": "INV-40453",
+   "date": null,
+   "quote": "No.: INV-40453",
+   "locator": "page 1 line 4",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dde2f4e78fb0555a",
+   "document_id": "doc-1bd843d4de138104e181",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0040369"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40453",
+   "value": "2025-12-19",
+   "date": "2025-12-19",
+   "quote": "Date: 2025-12-19",
+   "locator": "page 1 line 5",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-665852a6755c1e89",
+   "document_id": "doc-1bd843d4de138104e181",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0040369"
+   ],
+   "kind": "field",
+   "label": "Customer ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40453",
+   "value": "customer-000432",
+   "date": null,
+   "quote": "Customer ID: customer-000432",
+   "locator": "page 1 line 12",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-46398e58f0b9fa46",
+   "document_id": "doc-1bd843d4de138104e181",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0040369"
+   ],
+   "kind": "party",
+   "label": "BILL TO",
+   "subject_name": "Ravmark Resources Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40453",
+   "value": null,
+   "date": null,
+   "quote": "BILL TO: Ravmark Resources Ltd",
+   "locator": "page 1 line 12-13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5d55274652b68933",
+   "document_id": "doc-1bd843d4de138104e181",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0040369"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40453",
+   "value": "SO-636379",
+   "date": null,
+   "quote": "Sales order: SO-636379",
+   "locator": "page 1 line 13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-abce90e94ccd8214",
+   "document_id": "doc-1bd843d4de138104e181",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0040369"
+   ],
+   "kind": "field",
+   "label": "Customer order reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40453",
+   "value": "CPO-879133",
+   "date": null,
+   "quote": "Customer order reference: CPO-879133",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f34669dc9fc300da",
+   "document_id": "doc-1bd843d4de138104e181",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0040369"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40453",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e8d25399133f67be",
+   "document_id": "doc-1bd843d4de138104e181",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0040369"
+   ],
+   "kind": "field",
+   "label": "Delivery terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40453",
+   "value": "CPT buyer site",
+   "date": null,
+   "quote": "Delivery terms: CPT buyer site",
+   "locator": "page 1 line 17",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4c8ec632dbaa1cf3",
+   "document_id": "doc-1bd843d4de138104e181",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0040369"
+   ],
+   "kind": "amount",
+   "label": "Net",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40453",
+   "value": "13297.95",
+   "date": null,
+   "quote": "Net: 13,297.95",
+   "locator": "page 1 line 28",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f3f855f393fb9d79",
+   "document_id": "doc-1bd843d4de138104e181",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0040369"
+   ],
+   "kind": "amount",
+   "label": "Sales tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40453",
+   "value": "864.36",
+   "date": null,
+   "quote": "Sales tax: 864.36",
+   "locator": "page 1 line 30",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-782ac5f1b39e80d1",
+   "document_id": "doc-1bd843d4de138104e181",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0040369"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40453",
+   "value": "14162.31",
+   "date": null,
+   "quote": "Total: USD 14,162.31",
+   "locator": "page 1 line 32",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b07e649df6b1219c",
+   "document_id": "doc-1bd843d4de138104e181",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0040369"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40453",
+   "value": "P-10",
+   "date": null,
+   "quote": "P-10 | Survey sensor package Mk I | 77 each | 170.08 | 13,096.16",
+   "locator": "page 1 table 21 row 1",
+   "details": {
+    "ITEM": "P-10",
+    "DESCRIPTION": "Survey sensor package Mk I",
+    "QUANTITY": "77 each",
+    "UNIT PRICE": "170.08",
+    "AMOUNT": "13096.16"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5a1d4c41c11a3ab9",
+   "document_id": "doc-1bd843d4de138104e181",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0040369"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40453",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 201.79 | 201.79",
+   "locator": "page 1 table 21 row 2",
+   "details": {
+    "ITEM": "FRT",
+    "DESCRIPTION": "Freight and handling",
+    "QUANTITY": "1 lot",
+    "UNIT PRICE": "201.79",
+    "AMOUNT": "201.79"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0207a0c0524878da",
+   "document_id": "doc-1bd843d4de138104e181",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0040369"
+   ],
+   "kind": "party",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40453",
+   "value": null,
+   "date": null,
+   "quote": "Anron Manufacturing, Inc.",
+   "locator": "llm Issuer",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:15:05Z",
+   "sha256": "97957ce8b6ea2396fa85aa0a3a08addc9fa48fb99cc350818d327dea1a333315",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "party",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": "Issuer",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Anron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "No.",
+     "value": "INV-40453",
+     "counterparty": null,
+     "date": null,
+     "quote": "No. INV-40453",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Date",
+     "value": "2025-12-19",
+     "counterparty": null,
+     "date": null,
+     "quote": "Date 2025-12-19",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Ravmark Resources Ltd",
+     "label": "BILL TO",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Ravmark Resources Ltd",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Customer ID",
+     "value": "customer-000432",
+     "counterparty": null,
+     "date": null,
+     "quote": "Customer ID customer-000432",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Sales order",
+     "value": "SO-636379",
+     "counterparty": null,
+     "date": null,
+     "quote": "Sales order SO-636379",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Customer order reference",
+     "value": "CPO-879133",
+     "counterparty": null,
+     "date": null,
+     "quote": "Customer order reference CPO-879133",
+     "message_index": null
+    },
+    {
+     "kind": "payment_terms",
+     "subject_name": null,
+     "label": "Payment terms",
+     "value": "30 days",
+     "counterparty": null,
+     "date": null,
+     "quote": "Payment terms 30 days",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Delivery terms",
+     "value": "CPT buyer site",
+     "counterparty": null,
+     "date": null,
+     "quote": "Delivery terms CPT buyer site",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Net",
+     "value": "13,297.95",
+     "counterparty": null,
+     "date": null,
+     "quote": "Net 13,297.95",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Sales tax",
+     "value": "864.36",
+     "counterparty": null,
+     "date": null,
+     "quote": "Sales tax 864.36",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total",
+     "value": "USD 14,162.31",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total USD 14,162.31",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

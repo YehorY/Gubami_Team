@@ -1,11 +1,14 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-bb113422c9b6ae022f1e",
  "filename": "entry_correspondence-33396.html",
  "sha256": "12fc15b27912f5dbc6d3656651c767930205a3f0b9ad8a7b2d7afb93500f7e55",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -181,6 +184,80 @@
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
+  },
+  {
+   "fact_id": "fact-0d44bc4d772b4756",
+   "document_id": "doc-bb113422c9b6ae022f1e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Lena T. Winley (p-00349)",
+   "value": "Requests to prioritize PO-61344 in the next run.",
+   "date": "2025-03-11",
+   "quote": "Please prioritise PO-61344 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c97e31e16e3dd1af",
+   "document_id": "doc-bb113422c9b6ae022f1e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "the supplier",
+   "value": "States that the supplier is asking when INV-370451 will be paid.",
+   "date": "2025-09-03",
+   "quote": "The supplier is asking when INV-370451 will be paid.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:13:49Z",
+   "sha256": "12fc15b27912f5dbc6d3656651c767930205a3f0b9ad8a7b2d7afb93500f7e55",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Mei P. Hartson (p-00169)",
+     "label": null,
+     "value": "Requests to prioritize PO-61344 in the next run.",
+     "counterparty": "Lena T. Winley (p-00349)",
+     "date": "2025-03-11 13:19",
+     "quote": "Please prioritise PO-61344 in the next run; the supplier is holding the following delivery.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Lena T. Winley (p-00349)",
+     "label": null,
+     "value": "States that the supplier is asking when INV-370451 will be paid.",
+     "counterparty": "the supplier",
+     "date": "2025-09-03 15:41",
+     "quote": "The supplier is asking when INV-370451 will be paid.",
+     "message_index": 2
+    }
+   ]
+  }
+ }
 }

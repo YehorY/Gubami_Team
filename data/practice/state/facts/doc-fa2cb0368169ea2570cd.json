@@ -1,13 +1,20 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-fa2cb0368169ea2570cd",
  "filename": "purchase_order-25393.pdf",
  "sha256": "450b0ebe0207d589043aaa90a0dba6d1ce77d126aa457168c721358fc63b0026",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
  "parse_warnings": [
-  "page 1 line 12: no value found for 'SUPPLIER'"
+  "page 1 line 12: no value found for 'SUPPLIER'",
+  "review: the parser read party 'Spares depot' at page 1 line 12-13; Gemini did not confirm it",
+  "review: the parser read requested_by 'Omar S. Stockwick' at page 1 line 14; Gemini did not confirm it",
+  "review: the parser read person_mention 'Omar S. Stockwick Tolland Wexcombe REG-20263466' at text p-00012 #1; Gemini did not confirm it",
+  "review: Gemini read 1 other fact(s) the parser did not"
  ],
  "facts": [
   {
@@ -335,6 +342,178 @@
    "source": "parser",
    "unverified_quote": false,
    "needs_review": true
+  },
+  {
+   "fact_id": "fact-87e33f8b45abc2d6",
+   "document_id": "doc-fa2cb0368169ea2570cd",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "party",
+   "label": "company",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63923",
+   "value": "Anron Manufacturing, Inc.",
+   "date": null,
+   "quote": "Anron Manufacturing, Inc.",
+   "locator": "llm company",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
   }
- ]
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:14:28Z",
+   "sha256": "450b0ebe0207d589043aaa90a0dba6d1ce77d126aa457168c721358fc63b0026",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "company",
+     "value": "Anron Manufacturing, Inc.",
+     "counterparty": null,
+     "date": null,
+     "quote": "Anron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "company",
+     "value": "7751 Birch Road Wexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "7751 Birch Road Wexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "No.",
+     "value": "PO-63923",
+     "counterparty": null,
+     "date": null,
+     "quote": "No. PO-63923",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Order date",
+     "value": "2025-05-05",
+     "counterparty": null,
+     "date": null,
+     "quote": "Order date 2025-05-05",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "SUPPLIER",
+     "value": "Estmont Castings Co",
+     "counterparty": null,
+     "date": null,
+     "quote": "SUPPLIER Estmont Castings Co",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "SUPPLIER",
+     "value": "5951 Orchard Lane Tolland",
+     "counterparty": null,
+     "date": null,
+     "quote": "5951 Orchard Lane Tolland",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "SHIP TO",
+     "value": "Spares depot",
+     "counterparty": null,
+     "date": null,
+     "quote": "SHIP TO Spares depot",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "SHIP TO",
+     "value": "2933 Granary Avenue Wexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "2933 Granary Avenue Wexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Supplier ID",
+     "value": "supplier-00108",
+     "counterparty": null,
+     "date": null,
+     "quote": "Supplier ID supplier-00108",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Category",
+     "value": "goods",
+     "counterparty": null,
+     "date": null,
+     "quote": "Category goods",
+     "message_index": null
+    },
+    {
+     "kind": "requested_by",
+     "subject_name": "Omar S. Stockwick (p-00012)",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Requested by Omar S. Stockwick (p-00012)",
+     "message_index": null
+    },
+    {
+     "kind": "payment_terms",
+     "subject_name": null,
+     "label": "Payment terms",
+     "value": "30 days",
+     "counterparty": null,
+     "date": null,
+     "quote": "Payment terms 30 days",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Delivery terms",
+     "value": "CPT buyer site",
+     "counterparty": null,
+     "date": null,
+     "quote": "Delivery terms CPT buyer site",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Order total",
+     "value": "USD 1,445.50",
+     "counterparty": null,
+     "date": null,
+     "quote": "Order total USD 1,445.50",
+     "message_index": null
+    }
+   ]
+  }
+ }
 }

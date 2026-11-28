@@ -1,12 +1,19 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-016c17770f4d58f88269",
  "filename": "supplier_invoice-28564.pdf",
  "sha256": "378dad548d066a3121893f3cb9d95eb991029a3371a56119916f2ae87aaf47cc",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
- "parse_warnings": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 5-6; Gemini did not confirm it",
+  "review: Gemini read party 'Vexford Security LLC'; the parser did not",
+  "review: Gemini read 3 other fact(s) the parser did not"
+ ],
  "facts": [
   {
    "fact_id": "fact-2e59501f8cc80166",
@@ -354,6 +361,214 @@
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
+  },
+  {
+   "fact_id": "fact-99243dd32bbff246",
+   "document_id": "doc-016c17770f4d58f88269",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Vexford Security LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R-IN363730",
+   "value": null,
+   "date": null,
+   "quote": "Vexford Security LLC",
+   "locator": "llm Supplier",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-2f2e435667ee5060",
+   "document_id": "doc-016c17770f4d58f88269",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "address",
+   "label": "BILL TO",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R-IN363730",
+   "value": "7751 Birch Road, Wexcombe",
+   "date": null,
+   "quote": "7751 Birch Road\nWexcombe",
+   "locator": "llm BILL TO",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-f8429ad055a3cc46",
+   "document_id": "doc-016c17770f4d58f88269",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "field",
+   "label": "REG",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R-IN363730",
+   "value": "13394393",
+   "date": null,
+   "quote": "REG-13394393",
+   "locator": "llm REG",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-8175e8c8eaef03e8",
+   "document_id": "doc-016c17770f4d58f88269",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "field",
+   "label": "REG",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R-IN363730",
+   "value": "59153479",
+   "date": null,
+   "quote": "REG-59153479",
+   "locator": "llm REG",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
   }
- ]
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:14:21Z",
+   "sha256": "378dad548d066a3121893f3cb9d95eb991029a3371a56119916f2ae87aaf47cc",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "No.",
+     "value": "R-IN363730",
+     "counterparty": null,
+     "date": null,
+     "quote": "No. R-IN363730",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Date",
+     "value": "August 24, 2025",
+     "counterparty": null,
+     "date": null,
+     "quote": "Date August 24, 2025",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": "BILL TO",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "BILL TO\nAnron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "BILL TO",
+     "value": "7751 Birch Road, Wexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "7751 Birch Road\nWexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "REG",
+     "value": "13394393",
+     "counterparty": null,
+     "date": null,
+     "quote": "REG-13394393",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total due",
+     "value": "USD 1,695.40",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total due USD 1,695.40",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Vexford Security LLC",
+     "label": "Supplier",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Vexford Security LLC",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "Supplier",
+     "value": "8780 Linden Lane, Tolland",
+     "counterparty": null,
+     "date": null,
+     "quote": "8780 Linden Lane\nTolland",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "REG",
+     "value": "59153479",
+     "counterparty": null,
+     "date": null,
+     "quote": "REG-59153479",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "PURCHASE ORDER",
+     "value": "PO-64412",
+     "counterparty": null,
+     "date": null,
+     "quote": "PURCHASE ORDER\nPO-64412",
+     "message_index": null
+    },
+    {
+     "kind": "payment_terms",
+     "subject_name": null,
+     "label": "PAYMENT TERMS",
+     "value": "15 days",
+     "counterparty": null,
+     "date": null,
+     "quote": "PAYMENT TERMS\n15 days",
+     "message_index": null
+    }
+   ]
+  }
+ }
 }

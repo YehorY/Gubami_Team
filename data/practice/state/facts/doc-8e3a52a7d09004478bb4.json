@@ -1,0 +1,312 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-8e3a52a7d09004478bb4",
+ "filename": "journal_voucher-892.csv",
+ "sha256": "f69d61ac276ba9fe67812ffd6cf231b99eff9deadaa37a894f1fd4a6477bbfb2",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-646098a991c09c70",
+   "document_id": "doc-8e3a52a7d09004478bb4",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000170",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c29be912adcafa9a",
+   "document_id": "doc-8e3a52a7d09004478bb4",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "field",
+   "label": "Voucher",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000170",
+   "value": "JV-000170",
+   "date": null,
+   "quote": "Voucher: JV-000170",
+   "locator": "header \"Voucher\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3fee42af2a7d3b73",
+   "document_id": "doc-8e3a52a7d09004478bb4",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "date",
+   "label": "Posting date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000170",
+   "value": "2025-01-14",
+   "date": "2025-01-14",
+   "quote": "Posting date: 2025-01-14",
+   "locator": "header \"Posting date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b4ae52af47e96b8d",
+   "document_id": "doc-8e3a52a7d09004478bb4",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000170",
+   "value": "GJ-2025-0000892",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0000892",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3f7064eaded0812f",
+   "document_id": "doc-8e3a52a7d09004478bb4",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "field",
+   "label": "Journal type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000170",
+   "value": "payment",
+   "date": null,
+   "quote": "Journal type: payment",
+   "locator": "header \"Journal type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4bdb53108754607f",
+   "document_id": "doc-8e3a52a7d09004478bb4",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "field",
+   "label": "Purpose",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000170",
+   "value": "Wire payment - Elkstone Advisors rent",
+   "date": null,
+   "quote": "Purpose: Wire payment - Elkstone Advisors rent",
+   "locator": "header \"Purpose\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ff991895aaaab03f",
+   "document_id": "doc-8e3a52a7d09004478bb4",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "field",
+   "label": "Reason",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000170",
+   "value": "rent - Elkstone Advisors",
+   "date": null,
+   "quote": "Reason: rent - Elkstone Advisors",
+   "locator": "header \"Reason\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a30fff49d49cc23f",
+   "document_id": "doc-8e3a52a7d09004478bb4",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "prepared_by",
+   "label": "Prepared by",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "JV-000170",
+   "value": null,
+   "date": null,
+   "quote": "Prepared by: Kofi D. Mercombe (p-00197)",
+   "locator": "header \"Prepared by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9192b2c9800cca57",
+   "document_id": "doc-8e3a52a7d09004478bb4",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Jordan G. Thornbrook",
+   "person_id": "p-00209",
+   "resolution": "id",
+   "counterparty": "JV-000170",
+   "value": null,
+   "date": null,
+   "quote": "Approved by: Jordan G. Thornbrook (p-00209)",
+   "locator": "header \"Approved by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5a0f963b40cf21e6",
+   "document_id": "doc-8e3a52a7d09004478bb4",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "field",
+   "label": "Approval route",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000170",
+   "value": "workflow",
+   "date": null,
+   "quote": "Approval route: workflow",
+   "locator": "header \"Approval route\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ddc03d2d6223e90f",
+   "document_id": "doc-8e3a52a7d09004478bb4",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000170",
+   "value": "PROF FEES 001 Professional fees",
+   "date": null,
+   "quote": "PROF FEES 001 Professional fees | 6487.72 | ",
+   "locator": "table 1 row 1",
+   "details": {
+    "Account": "PROF FEES 001 Professional fees",
+    "Debit": "6487.72",
+    "Credit": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0818f2724a718157",
+   "document_id": "doc-8e3a52a7d09004478bb4",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000170",
+   "value": "CASH 001 Cash",
+   "date": null,
+   "quote": "CASH 001 Cash |  | 6487.72",
+   "locator": "table 1 row 2",
+   "details": {
+    "Account": "CASH 001 Cash",
+    "Debit": "",
+    "Credit": "6487.72"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-74931c9635889088",
+   "document_id": "doc-8e3a52a7d09004478bb4",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000170",
+   "value": "Total",
+   "date": null,
+   "quote": "Total | 6487.72 | 6487.72",
+   "locator": "table 1 row 3",
+   "details": {
+    "Account": "Total",
+    "Debit": "6487.72",
+    "Credit": "6487.72"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

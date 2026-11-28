@@ -1,0 +1,230 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-730c6bad5449671d32fc",
+ "filename": "sales_order-41383.html",
+ "sha256": "3c4f4c1c51b7945bf7947914efe498d102593c1bbe4d0ea626a5118e950927df",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-504d08365805652a",
+   "document_id": "doc-730c6bad5449671d32fc",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636508",
+   "value": "SO-636508",
+   "date": null,
+   "quote": "Sales order: SO-636508",
+   "locator": "ref \"Sales order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1a2c15b547d19d7d",
+   "document_id": "doc-730c6bad5449671d32fc",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "party",
+   "label": "Customer",
+   "subject_name": "Paxford Deep Space Mining Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636508",
+   "value": "customer-000508",
+   "date": null,
+   "quote": "Customer: Paxford Deep Space Mining Co (customer-000508)",
+   "locator": "cell \"Customer\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-395086adf09d35c5",
+   "document_id": "doc-730c6bad5449671d32fc",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "field",
+   "label": "Customer order reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636508",
+   "value": "CPO-733736",
+   "date": null,
+   "quote": "Customer order reference: CPO-733736",
+   "locator": "cell \"Customer order reference\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-addaa61a998588c8",
+   "document_id": "doc-730c6bad5449671d32fc",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "field",
+   "label": "Order type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636508",
+   "value": "goods",
+   "date": null,
+   "quote": "Order type: goods",
+   "locator": "cell \"Order type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-18be9ed2aaaebbbb",
+   "document_id": "doc-730c6bad5449671d32fc",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "sales_rep",
+   "label": "Sales representative",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "SO-636508",
+   "value": null,
+   "date": null,
+   "quote": "Sales representative: Omar F. Carrman (p-00053)",
+   "locator": "cell \"Sales representative\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6be2e103b59cc8aa",
+   "document_id": "doc-730c6bad5449671d32fc",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "amount",
+   "label": "Net order value",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636508",
+   "value": "21024.86",
+   "date": null,
+   "quote": "Net order value: USD 21,024.86",
+   "locator": "table.totals row \"Net order value\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-82e2701a72d19dc9",
+   "document_id": "doc-730c6bad5449671d32fc",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636508",
+   "value": "P-01",
+   "date": null,
+   "quote": "P-01 | Vacuum-rated housing Mk I | 25 each | 364.40 | 9,110.00",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "P-01",
+    "Description": "Vacuum-rated housing Mk I",
+    "Quantity": "25 each",
+    "Unit price": "364.40",
+    "Amount": "9110.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-60729e6d83c10c60",
+   "document_id": "doc-730c6bad5449671d32fc",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636508",
+   "value": "P-02",
+   "date": null,
+   "quote": "P-02 | Anchoring system Mk IV | 76 each | 156.05 | 11,859.80",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "P-02",
+    "Description": "Anchoring system Mk IV",
+    "Quantity": "76 each",
+    "Unit price": "156.05",
+    "Amount": "11859.80"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1ffd7b123067ace5",
+   "document_id": "doc-730c6bad5449671d32fc",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636508",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 55.06 | 55.06",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "55.06",
+    "Amount": "55.06"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

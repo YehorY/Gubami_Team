@@ -1,11 +1,14 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-e52c54e12d74b0525c9b",
  "filename": "entry_correspondence-25393.html",
  "sha256": "f1733e20b8db527eef0322808763a867200d141317a6614f5d133dc9368e00f9",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -181,6 +184,80 @@
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
+  },
+  {
+   "fact_id": "fact-99cfc34114d9ac5a",
+   "document_id": "doc-e52c54e12d74b0525c9b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Requests confirmation that the goods or services for PO-65513 were received.",
+   "date": "2025-10-20",
+   "quote": "Please confirm the goods or services for PO-65513 were received so the invoice can be released.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6e12449265f1d6d3",
+   "document_id": "doc-e52c54e12d74b0525c9b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "The supplier",
+   "value": "States that the supplier is asking when 2025-804457 will be paid.",
+   "date": "2025-10-23",
+   "quote": "The supplier is asking when 2025-804457 will be paid.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:14:07Z",
+   "sha256": "f1733e20b8db527eef0322808763a867200d141317a6614f5d133dc9368e00f9",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Mei P. Hartson (p-00169)",
+     "label": null,
+     "value": "Requests confirmation that the goods or services for PO-65513 were received.",
+     "counterparty": null,
+     "date": "2025-10-20 17:33",
+     "quote": "Please confirm the goods or services for PO-65513 were received so the invoice can be released.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar S. Stockwick (p-00012)",
+     "label": null,
+     "value": "States that the supplier is asking when 2025-804457 will be paid.",
+     "counterparty": "The supplier",
+     "date": "2025-10-23 10:00",
+     "quote": "The supplier is asking when 2025-804457 will be paid.",
+     "message_index": 2
+    }
+   ]
+  }
+ }
 }

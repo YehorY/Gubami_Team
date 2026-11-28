@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-0e77e9449810cc3e014e",
  "filename": "payee_setup-ACCT-872223470767.html",
  "sha256": "6c1c77000e370a0346b1996bb74b05652ca453283820abc2b2130e6ecbacb231",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -13,7 +14,8 @@
    "document_id": "doc-0e77e9449810cc3e014e",
    "doc_kind": "payee_setup",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "bank_account",
    "label": "Account",
@@ -35,7 +37,8 @@
    "document_id": "doc-0e77e9449810cc3e014e",
    "doc_kind": "payee_setup",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "payee_name",
    "label": "Payee name as keyed",
@@ -57,7 +60,8 @@
    "document_id": "doc-0e77e9449810cc3e014e",
    "doc_kind": "payee_setup",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "address",
    "label": "Address as keyed",
@@ -79,7 +83,8 @@
    "document_id": "doc-0e77e9449810cc3e014e",
    "doc_kind": "payee_setup",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "field",
    "label": "Set up from",
@@ -101,7 +106,8 @@
    "document_id": "doc-0e77e9449810cc3e014e",
    "doc_kind": "payee_setup",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "date",
    "label": "First paid on",
@@ -123,7 +129,8 @@
    "document_id": "doc-0e77e9449810cc3e014e",
    "doc_kind": "payee_setup",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "field",
    "label": "First payment",
@@ -140,5 +147,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

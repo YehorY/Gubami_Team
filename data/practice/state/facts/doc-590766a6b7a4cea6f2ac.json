@@ -1,0 +1,129 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-590766a6b7a4cea6f2ac",
+ "filename": "contract_file-customer-000508.html",
+ "sha256": "607b6d7f45034a8687392487382b415d3ff929acf4cc091da6556f66581bebfa",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-8ac7fa926e4d2293",
+   "document_id": "doc-590766a6b7a4cea6f2ac",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0041383",
+    "GJ-2026-0043509"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000508",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5befd9d3cf451ef7",
+   "document_id": "doc-590766a6b7a4cea6f2ac",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0041383",
+    "GJ-2026-0043509"
+   ],
+   "kind": "field",
+   "label": "Party ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000508",
+   "value": "customer-000508",
+   "date": null,
+   "quote": "Party ID: customer-000508",
+   "locator": "inline \"Party ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-44d9923d607bc2e2",
+   "document_id": "doc-590766a6b7a4cea6f2ac",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0041383",
+    "GJ-2026-0043509"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000508",
+   "value": null,
+   "date": null,
+   "quote": "Party: Anron Manufacturing, Inc.",
+   "locator": "addr \"Anron Manufacturing, Inc.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2fc540d204a29532",
+   "document_id": "doc-590766a6b7a4cea6f2ac",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0041383",
+    "GJ-2026-0043509"
+   ],
+   "kind": "address",
+   "label": "Party address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000508",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Party address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "addr \"Anron Manufacturing, Inc.\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f4f4c46906a96c10",
+   "document_id": "doc-590766a6b7a4cea6f2ac",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0041383",
+    "GJ-2026-0043509"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Paxford Deep Space Mining Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000508",
+   "value": null,
+   "date": null,
+   "quote": "Party: Paxford Deep Space Mining Co",
+   "locator": "addr \"Paxford Deep Space Mining Co\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

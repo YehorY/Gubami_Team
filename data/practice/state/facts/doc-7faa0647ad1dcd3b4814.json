@@ -1,12 +1,17 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-7faa0647ad1dcd3b4814",
  "filename": "payment_confirmation-28997.pdf",
  "sha256": "c149c1d8ac674a58a7711645244dd9f072db14f62141fef057014564d0853dae",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
- "parse_warnings": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: Gemini read 2 other fact(s) the parser did not"
+ ],
  "facts": [
   {
    "fact_id": "fact-c7ea313dcec97b05",
@@ -94,7 +99,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-86f8b3e2f237f3c8",
@@ -138,7 +143,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-c1bb223aac026bc9",
@@ -183,6 +188,150 @@
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
+  },
+  {
+   "fact_id": "fact-95df72d7fe7a549c",
+   "document_id": "doc-7faa0647ad1dcd3b4814",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "amount",
+   "label": "Amount debited",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0391-00037",
+   "value": "1445.50",
+   "date": null,
+   "quote": "USD 1,445.50 Amount debited",
+   "locator": "llm Amount debited",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-5537703bdd0d4a9a",
+   "document_id": "doc-7faa0647ad1dcd3b4814",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0391-00037",
+   "value": "7751 Birch Road Wexcombe",
+   "date": null,
+   "quote": "7751 Birch Road Wexcombe",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
   }
- ]
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:14:25Z",
+   "sha256": "c149c1d8ac674a58a7711645244dd9f072db14f62141fef057014564d0853dae",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Amount debited",
+     "value": "USD 1,445.50",
+     "counterparty": null,
+     "date": null,
+     "quote": "USD 1,445.50 Amount debited",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Reference",
+     "value": "PAYREF-0391-00037",
+     "counterparty": null,
+     "date": null,
+     "quote": "Reference PAYREF-0391-00037",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Value date",
+     "value": "September 18, 2025",
+     "counterparty": null,
+     "date": null,
+     "quote": "Value date September 18, 2025",
+     "message_index": null
+    },
+    {
+     "kind": "account_holder",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Account holder Anron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "7751 Birch Road Wexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "7751 Birch Road Wexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "bank_account",
+     "subject_name": null,
+     "label": "Debited account",
+     "value": "ACCT-124220711502",
+     "counterparty": null,
+     "date": null,
+     "quote": "Debited account ACCT-124220711502",
+     "message_index": null
+    },
+    {
+     "kind": "beneficiary",
+     "subject_name": "Estmont Castings Co",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Beneficiary name Estmont Castings Co",
+     "message_index": null
+    },
+    {
+     "kind": "payee_account",
+     "subject_name": null,
+     "label": "Beneficiary account",
+     "value": "ACCT-419110512976",
+     "counterparty": null,
+     "date": null,
+     "quote": "Beneficiary account ACCT-419110512976",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Beneficiary bank",
+     "value": "Vexington Bank",
+     "counterparty": null,
+     "date": null,
+     "quote": "Beneficiary bank Vexington Bank",
+     "message_index": null
+    }
+   ]
+  }
+ }
 }

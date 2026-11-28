@@ -1,0 +1,430 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-e2f4ca7da28da0de7b3b",
+ "filename": "claim_form-27838.html",
+ "sha256": "82fdccc265cefe4491ca00067e009117ce7de0c07cc56d73aca9dcd0ff6da5b1",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-6ec6457a5aad9fa5",
+   "document_id": "doc-e2f4ca7da28da0de7b3b",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "EC-6497",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7bf3011b42b1b8f5",
+   "document_id": "doc-e2f4ca7da28da0de7b3b",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "field",
+   "label": "Claim",
+   "subject_name": "Aisha A. Langwell",
+   "person_id": "p-00117",
+   "resolution": "id",
+   "counterparty": "EC-6497",
+   "value": "EC-6497",
+   "date": null,
+   "quote": "Claim: EC-6497",
+   "locator": "table.kv row \"Claim\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2350e7879582cc3d",
+   "document_id": "doc-e2f4ca7da28da0de7b3b",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "date",
+   "label": "Submitted on",
+   "subject_name": "Aisha A. Langwell",
+   "person_id": "p-00117",
+   "resolution": "id",
+   "counterparty": "EC-6497",
+   "value": "2025-09-05",
+   "date": "2025-09-05",
+   "quote": "Submitted on: 2025-09-05",
+   "locator": "table.kv row \"Submitted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3490d7cd044f4ad3",
+   "document_id": "doc-e2f4ca7da28da0de7b3b",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "claimed_by",
+   "label": "Claimant",
+   "subject_name": "Aisha A. Langwell",
+   "person_id": "p-00117",
+   "resolution": "id",
+   "counterparty": "EC-6497",
+   "value": null,
+   "date": null,
+   "quote": "Claimant: Aisha A. Langwell",
+   "locator": "table.kv row \"Claimant\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8599393f6e9b66cb",
+   "document_id": "doc-e2f4ca7da28da0de7b3b",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Aisha A. Langwell",
+   "person_id": "p-00117",
+   "resolution": "id",
+   "counterparty": "EC-6497",
+   "value": "168719",
+   "date": null,
+   "quote": "Employee number: 168719",
+   "locator": "table.kv row \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f0d5eec14dc6a1a0",
+   "document_id": "doc-e2f4ca7da28da0de7b3b",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Aisha A. Langwell",
+   "person_id": "p-00117",
+   "resolution": "id",
+   "counterparty": "EC-6497",
+   "value": "p-00117",
+   "date": null,
+   "quote": "Person ID: p-00117",
+   "locator": "table.kv row \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-17b012b5ea5fbf06",
+   "document_id": "doc-e2f4ca7da28da0de7b3b",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "field",
+   "label": "Department",
+   "subject_name": "Aisha A. Langwell",
+   "person_id": "p-00117",
+   "resolution": "id",
+   "counterparty": "EC-6497",
+   "value": "Maintenance",
+   "date": null,
+   "quote": "Department: Maintenance",
+   "locator": "table.kv row \"Department\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-46518fe12ec16f99",
+   "document_id": "doc-e2f4ca7da28da0de7b3b",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Robert E. Langman",
+   "person_id": "p-00066",
+   "resolution": "id",
+   "counterparty": "EC-6497",
+   "value": null,
+   "date": null,
+   "quote": "Approved by: Robert E. Langman (p-00066)",
+   "locator": "table.kv row \"Approved by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cbb33daf39452da2",
+   "document_id": "doc-e2f4ca7da28da0de7b3b",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "date",
+   "label": "Reimbursed on",
+   "subject_name": "Aisha A. Langwell",
+   "person_id": "p-00117",
+   "resolution": "id",
+   "counterparty": "EC-6497",
+   "value": "2025-09-08",
+   "date": "2025-09-08",
+   "quote": "Reimbursed on: 2025-09-08",
+   "locator": "table.kv row \"Reimbursed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1b9424603cb263ee",
+   "document_id": "doc-e2f4ca7da28da0de7b3b",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "payee_account",
+   "label": "Reimbursed to account",
+   "subject_name": "Aisha A. Langwell",
+   "person_id": "p-00117",
+   "resolution": "id",
+   "counterparty": "EC-6497",
+   "value": "ACCT-624294861230",
+   "date": null,
+   "quote": "Reimbursed to account: ACCT-624294861230",
+   "locator": "table.kv row \"Reimbursed to account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0caf673edebb121f",
+   "document_id": "doc-e2f4ca7da28da0de7b3b",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "amount",
+   "label": "Total claimed",
+   "subject_name": "Aisha A. Langwell",
+   "person_id": "p-00117",
+   "resolution": "id",
+   "counterparty": "EC-6497",
+   "value": "1718.00",
+   "date": null,
+   "quote": "Total claimed: USD 1,718.00",
+   "locator": "table.totals row \"Total claimed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c431305be5708be0",
+   "document_id": "doc-e2f4ca7da28da0de7b3b",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "amount",
+   "label": "Claimed",
+   "subject_name": "Aisha A. Langwell",
+   "person_id": "p-00117",
+   "resolution": "id",
+   "counterparty": "Conference Registration Desk",
+   "value": "1145.00",
+   "date": "2025-08-15",
+   "quote": "1 | Office and supplies | Conference Registration Desk | 2025-08-15 | 1,145.00 | -",
+   "locator": "lines 1 row 1 col \"Claimed\"",
+   "details": {
+    "Line": "1",
+    "Category": "Office and supplies",
+    "Merchant": "Conference Registration Desk",
+    "Expense date": "2025-08-15",
+    "Claimed": "1145.00",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-33868fd2a9ae16b3",
+   "document_id": "doc-e2f4ca7da28da0de7b3b",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "line",
+   "label": "Line",
+   "subject_name": "Aisha A. Langwell",
+   "person_id": "p-00117",
+   "resolution": "id",
+   "counterparty": "EC-6497",
+   "value": "1",
+   "date": "2025-08-15",
+   "quote": "1 | Office and supplies | Conference Registration Desk | 2025-08-15 | 1,145.00 | -",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Line": "1",
+    "Category": "Office and supplies",
+    "Merchant": "Conference Registration Desk",
+    "Expense date": "2025-08-15",
+    "Claimed": "1145.00",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e2ffab6bd8f5492f",
+   "document_id": "doc-e2f4ca7da28da0de7b3b",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "amount",
+   "label": "Claimed",
+   "subject_name": "Aisha A. Langwell",
+   "person_id": "p-00117",
+   "resolution": "id",
+   "counterparty": "Station Cafe",
+   "value": "49.15",
+   "date": "2025-08-27",
+   "quote": "2 | Meals and entertainment | Station Cafe | 2025-08-27 | 49.15 | -",
+   "locator": "lines 1 row 2 col \"Claimed\"",
+   "details": {
+    "Line": "2",
+    "Category": "Meals and entertainment",
+    "Merchant": "Station Cafe",
+    "Expense date": "2025-08-27",
+    "Claimed": "49.15",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5165d1ed91266560",
+   "document_id": "doc-e2f4ca7da28da0de7b3b",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "line",
+   "label": "Line",
+   "subject_name": "Aisha A. Langwell",
+   "person_id": "p-00117",
+   "resolution": "id",
+   "counterparty": "EC-6497",
+   "value": "2",
+   "date": "2025-08-27",
+   "quote": "2 | Meals and entertainment | Station Cafe | 2025-08-27 | 49.15 | -",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Line": "2",
+    "Category": "Meals and entertainment",
+    "Merchant": "Station Cafe",
+    "Expense date": "2025-08-27",
+    "Claimed": "49.15",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8289ad537b05b093",
+   "document_id": "doc-e2f4ca7da28da0de7b3b",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "amount",
+   "label": "Claimed",
+   "subject_name": "Aisha A. Langwell",
+   "person_id": "p-00117",
+   "resolution": "id",
+   "counterparty": "Skyline Air",
+   "value": "523.85",
+   "date": "2025-08-14",
+   "quote": "3 | Travel | Skyline Air | 2025-08-14 | 523.85 | -",
+   "locator": "lines 1 row 3 col \"Claimed\"",
+   "details": {
+    "Line": "3",
+    "Category": "Travel",
+    "Merchant": "Skyline Air",
+    "Expense date": "2025-08-14",
+    "Claimed": "523.85",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aed6587f842e802d",
+   "document_id": "doc-e2f4ca7da28da0de7b3b",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "line",
+   "label": "Line",
+   "subject_name": "Aisha A. Langwell",
+   "person_id": "p-00117",
+   "resolution": "id",
+   "counterparty": "EC-6497",
+   "value": "3",
+   "date": "2025-08-14",
+   "quote": "3 | Travel | Skyline Air | 2025-08-14 | 523.85 | -",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Line": "3",
+    "Category": "Travel",
+    "Merchant": "Skyline Air",
+    "Expense date": "2025-08-14",
+    "Claimed": "523.85",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

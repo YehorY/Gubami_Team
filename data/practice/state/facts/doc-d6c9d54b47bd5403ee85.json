@@ -1,0 +1,224 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-d6c9d54b47bd5403ee85",
+ "filename": "sales_order-35690.html",
+ "sha256": "9be4d32fc2514e598c676f75c73937242e8127074bc262b188dc6ef0b0e43fdf",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-f6f3a1283592428d",
+   "document_id": "doc-d6c9d54b47bd5403ee85",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0035690"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635590",
+   "value": "SO-635590",
+   "date": null,
+   "quote": "Sales order: SO-635590",
+   "locator": "ref \"Sales order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-90da1e028a72bb56",
+   "document_id": "doc-d6c9d54b47bd5403ee85",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0035690"
+   ],
+   "kind": "party",
+   "label": "Customer",
+   "subject_name": "Wexstone Extraction Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635590",
+   "value": "customer-000099",
+   "date": null,
+   "quote": "Customer: Wexstone Extraction Corp (customer-000099)",
+   "locator": "cell \"Customer\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2cadee54c9cc5e36",
+   "document_id": "doc-d6c9d54b47bd5403ee85",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0035690"
+   ],
+   "kind": "field",
+   "label": "Customer order reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635590",
+   "value": "CPO-401750",
+   "date": null,
+   "quote": "Customer order reference: CPO-401750",
+   "locator": "cell \"Customer order reference\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5b14b79c9f00d220",
+   "document_id": "doc-d6c9d54b47bd5403ee85",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0035690"
+   ],
+   "kind": "field",
+   "label": "Order type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635590",
+   "value": "goods",
+   "date": null,
+   "quote": "Order type: goods",
+   "locator": "cell \"Order type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4a7a5528270bc46d",
+   "document_id": "doc-d6c9d54b47bd5403ee85",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0035690"
+   ],
+   "kind": "sales_rep",
+   "label": "Sales representative",
+   "subject_name": "Rafael N. Blackmore",
+   "person_id": "p-00010",
+   "resolution": "id",
+   "counterparty": "SO-635590",
+   "value": null,
+   "date": null,
+   "quote": "Sales representative: Rafael N. Blackmore (p-00010)",
+   "locator": "cell \"Sales representative\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ee319b178620512b",
+   "document_id": "doc-d6c9d54b47bd5403ee85",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0035690"
+   ],
+   "kind": "overridden_by",
+   "label": "Billing release overridden by",
+   "subject_name": "Dev K. Mercombe",
+   "person_id": "p-00278",
+   "resolution": "id",
+   "counterparty": "SO-635590",
+   "value": null,
+   "date": null,
+   "quote": "Billing release overridden by: Dev K. Mercombe (p-00278)",
+   "locator": "cell \"Billing release overridden by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-204bb3a596d2817c",
+   "document_id": "doc-d6c9d54b47bd5403ee85",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0035690"
+   ],
+   "kind": "amount",
+   "label": "Net order value",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635590",
+   "value": "12823.29",
+   "date": null,
+   "quote": "Net order value: USD 12,823.29",
+   "locator": "table.totals row \"Net order value\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cefbf37051a5bfc7",
+   "document_id": "doc-d6c9d54b47bd5403ee85",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0035690"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635590",
+   "value": "P-02",
+   "date": null,
+   "quote": "P-02 | Anchoring system Mk IV | 79 each | 156.05 | 12,327.95",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "P-02",
+    "Description": "Anchoring system Mk IV",
+    "Quantity": "79 each",
+    "Unit price": "156.05",
+    "Amount": "12327.95"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ea09e3947873ca2f",
+   "document_id": "doc-d6c9d54b47bd5403ee85",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0035690"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635590",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 495.34 | 495.34",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "495.34",
+    "Amount": "495.34"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

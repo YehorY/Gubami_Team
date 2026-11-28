@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-799e6b40ea77bdaaed35",
  "filename": "registry_extract-REG-27306903.html",
  "sha256": "e3830c757fabf57834b5102532ba8d808679258a40825ca0263843801ffcb903",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -13,7 +14,8 @@
    "document_id": "doc-799e6b40ea77bdaaed35",
    "doc_kind": "registry_extract",
    "entry_ids": [
-    "GJ-2025-0035892"
+    "GJ-2025-0035892",
+    "GJ-2025-0033396"
    ],
    "kind": "issuer",
    "label": "Issuer",
@@ -35,7 +37,8 @@
    "document_id": "doc-799e6b40ea77bdaaed35",
    "doc_kind": "registry_extract",
    "entry_ids": [
-    "GJ-2025-0035892"
+    "GJ-2025-0035892",
+    "GJ-2025-0033396"
    ],
    "kind": "field",
    "label": "Registration number",
@@ -57,7 +60,8 @@
    "document_id": "doc-799e6b40ea77bdaaed35",
    "doc_kind": "registry_extract",
    "entry_ids": [
-    "GJ-2025-0035892"
+    "GJ-2025-0035892",
+    "GJ-2025-0033396"
    ],
    "kind": "party",
    "label": "Entity",
@@ -79,7 +83,8 @@
    "document_id": "doc-799e6b40ea77bdaaed35",
    "doc_kind": "registry_extract",
    "entry_ids": [
-    "GJ-2025-0035892"
+    "GJ-2025-0035892",
+    "GJ-2025-0033396"
    ],
    "kind": "field",
    "label": "Legal form",
@@ -101,7 +106,8 @@
    "document_id": "doc-799e6b40ea77bdaaed35",
    "doc_kind": "registry_extract",
    "entry_ids": [
-    "GJ-2025-0035892"
+    "GJ-2025-0035892",
+    "GJ-2025-0033396"
    ],
    "kind": "field",
    "label": "Jurisdiction",
@@ -123,7 +129,8 @@
    "document_id": "doc-799e6b40ea77bdaaed35",
    "doc_kind": "registry_extract",
    "entry_ids": [
-    "GJ-2025-0035892"
+    "GJ-2025-0035892",
+    "GJ-2025-0033396"
    ],
    "kind": "date",
    "label": "Incorporated on",
@@ -145,7 +152,8 @@
    "document_id": "doc-799e6b40ea77bdaaed35",
    "doc_kind": "registry_extract",
    "entry_ids": [
-    "GJ-2025-0035892"
+    "GJ-2025-0035892",
+    "GJ-2025-0033396"
    ],
    "kind": "field",
    "label": "Status",
@@ -167,7 +175,8 @@
    "document_id": "doc-799e6b40ea77bdaaed35",
    "doc_kind": "registry_extract",
    "entry_ids": [
-    "GJ-2025-0035892"
+    "GJ-2025-0035892",
+    "GJ-2025-0033396"
    ],
    "kind": "address",
    "label": "Registered address",
@@ -189,7 +198,8 @@
    "document_id": "doc-799e6b40ea77bdaaed35",
    "doc_kind": "registry_extract",
    "entry_ids": [
-    "GJ-2025-0035892"
+    "GJ-2025-0035892",
+    "GJ-2025-0033396"
    ],
    "kind": "owner_of",
    "label": "Name",
@@ -215,7 +225,8 @@
    "document_id": "doc-799e6b40ea77bdaaed35",
    "doc_kind": "registry_extract",
    "entry_ids": [
-    "GJ-2025-0035892"
+    "GJ-2025-0035892",
+    "GJ-2025-0033396"
    ],
    "kind": "field",
    "label": "Holding",
@@ -237,7 +248,8 @@
    "document_id": "doc-799e6b40ea77bdaaed35",
    "doc_kind": "registry_extract",
    "entry_ids": [
-    "GJ-2025-0035892"
+    "GJ-2025-0035892",
+    "GJ-2025-0033396"
    ],
    "kind": "date",
    "label": "Since",
@@ -259,7 +271,8 @@
    "document_id": "doc-799e6b40ea77bdaaed35",
    "doc_kind": "registry_extract",
    "entry_ids": [
-    "GJ-2025-0035892"
+    "GJ-2025-0035892",
+    "GJ-2025-0033396"
    ],
    "kind": "director",
    "label": "Name",
@@ -285,7 +298,8 @@
    "document_id": "doc-799e6b40ea77bdaaed35",
    "doc_kind": "registry_extract",
    "entry_ids": [
-    "GJ-2025-0035892"
+    "GJ-2025-0035892",
+    "GJ-2025-0033396"
    ],
    "kind": "director",
    "label": "Name",
@@ -306,5 +320,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

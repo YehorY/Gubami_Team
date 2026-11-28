@@ -1,11 +1,14 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-78d06a9cd0e9854f5b43",
  "filename": "entry_correspondence-167.html",
  "sha256": "d2259103e5d723449b49a9f6c9a3d7d27b5438e9baf4ba723af6951a7b8b7f1a",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -127,6 +130,48 @@
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
+  },
+  {
+   "fact_id": "fact-1d8348954b212d9e",
+   "document_id": "doc-78d06a9cd0e9854f5b43",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Callum E. Northwood (p-00019)",
+   "value": "States that Claim EC-5845 is approved and will be reimbursed in the next run.",
+   "date": "2025-05-20",
+   "quote": "Claim EC-5845 is approved and will be reimbursed in the next run.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:14:12Z",
+   "sha256": "d2259103e5d723449b49a9f6c9a3d7d27b5438e9baf4ba723af6951a7b8b7f1a",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Mei P. Hartson (p-00169)",
+     "label": null,
+     "value": "States that Claim EC-5845 is approved and will be reimbursed in the next run.",
+     "counterparty": null,
+     "date": null,
+     "quote": "Claim EC-5845 is approved and will be reimbursed in the next run.",
+     "message_index": 1
+    }
+   ]
+  }
+ }
 }

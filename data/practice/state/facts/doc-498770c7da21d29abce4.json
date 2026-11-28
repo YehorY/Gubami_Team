@@ -1,0 +1,650 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-498770c7da21d29abce4",
+ "filename": "customer_invoice-38145.pdf",
+ "sha256": "a416b2fc3ccfc5e6cbcbc1194a2b120853d85d65efd2e46d4b87f686315aec7f",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: Gemini read party 'Anron Manufacturing, Inc.'; the parser did not",
+  "review: Gemini read 5 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-2f0dbad9aa8ed69b",
+   "document_id": "doc-498770c7da21d29abce4",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40073",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc. (REG-13394393)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7e61b1aee64e8160",
+   "document_id": "doc-498770c7da21d29abce4",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40073",
+   "value": "INV-40073",
+   "date": null,
+   "quote": "No.: INV-40073",
+   "locator": "page 1 line 4",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c7fad840d0c38440",
+   "document_id": "doc-498770c7da21d29abce4",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40073",
+   "value": "2025-11-28",
+   "date": "2025-11-28",
+   "quote": "Date: 2025-11-28",
+   "locator": "page 1 line 5",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-14380b71685089ff",
+   "document_id": "doc-498770c7da21d29abce4",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "field",
+   "label": "Customer ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40073",
+   "value": "customer-000345",
+   "date": null,
+   "quote": "Customer ID: customer-000345",
+   "locator": "page 1 line 12",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-63125c587389e515",
+   "document_id": "doc-498770c7da21d29abce4",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "party",
+   "label": "BILL TO",
+   "subject_name": "Braxway Resources Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40073",
+   "value": null,
+   "date": null,
+   "quote": "BILL TO: Braxway Resources Co",
+   "locator": "page 1 line 12-13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e879f56ea7fb2505",
+   "document_id": "doc-498770c7da21d29abce4",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40073",
+   "value": "SO-636007",
+   "date": null,
+   "quote": "Sales order: SO-636007",
+   "locator": "page 1 line 13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5338cdb31ad404d4",
+   "document_id": "doc-498770c7da21d29abce4",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "field",
+   "label": "Customer order reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40073",
+   "value": "CPO-185948",
+   "date": null,
+   "quote": "Customer order reference: CPO-185948",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-27da88d991ecf939",
+   "document_id": "doc-498770c7da21d29abce4",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40073",
+   "value": "15 days",
+   "date": null,
+   "quote": "Payment terms: 15 days",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9970ef0d1f0addb5",
+   "document_id": "doc-498770c7da21d29abce4",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "field",
+   "label": "Delivery terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40073",
+   "value": "CPT buyer site",
+   "date": null,
+   "quote": "Delivery terms: CPT buyer site",
+   "locator": "page 1 line 17",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2a392ec3331a2f90",
+   "document_id": "doc-498770c7da21d29abce4",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "amount",
+   "label": "Net",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40073",
+   "value": "1355172.42",
+   "date": null,
+   "quote": "Net: 1,355,172.42",
+   "locator": "page 1 line 28",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e7b8166bba87fc3d",
+   "document_id": "doc-498770c7da21d29abce4",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "amount",
+   "label": "Sales tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40073",
+   "value": "88086.20",
+   "date": null,
+   "quote": "Sales tax: 88,086.20",
+   "locator": "page 1 line 30",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ffd4bacb1f63f6c9",
+   "document_id": "doc-498770c7da21d29abce4",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40073",
+   "value": "1443258.62",
+   "date": null,
+   "quote": "Total: USD 1,443,258.62",
+   "locator": "page 1 line 32",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-19ae0982b756571a",
+   "document_id": "doc-498770c7da21d29abce4",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40073",
+   "value": "P-07",
+   "date": null,
+   "quote": "P-07 | Ore sorter Mk IV | 3310 each | 409.31 | 1,354,816.10",
+   "locator": "page 1 table 21 row 1",
+   "details": {
+    "ITEM": "P-07",
+    "DESCRIPTION": "Ore sorter Mk IV",
+    "QUANTITY": "3310 each",
+    "UNIT PRICE": "409.31",
+    "AMOUNT": "1354816.10"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a5c5674cc71975e3",
+   "document_id": "doc-498770c7da21d29abce4",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40073",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 356.32 | 356.32",
+   "locator": "page 1 table 21 row 2",
+   "details": {
+    "ITEM": "FRT",
+    "DESCRIPTION": "Freight and handling",
+    "QUANTITY": "1 lot",
+    "UNIT PRICE": "356.32",
+    "AMOUNT": "356.32"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1c9bf8bc25d45777",
+   "document_id": "doc-498770c7da21d29abce4",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "party",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40073",
+   "value": null,
+   "date": null,
+   "quote": "Anron Manufacturing, Inc.",
+   "locator": "llm Issuer",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-fccf1a75aa5c266f",
+   "document_id": "doc-498770c7da21d29abce4",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40073",
+   "value": "7751 Birch Road",
+   "date": null,
+   "quote": "7751 Birch Road",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-ad9f2374ee9e9734",
+   "document_id": "doc-498770c7da21d29abce4",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40073",
+   "value": "Wexcombe",
+   "date": null,
+   "quote": "Wexcombe",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-e3c5660c18fcbdcb",
+   "document_id": "doc-498770c7da21d29abce4",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "field",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40073",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "REG-13394393",
+   "locator": "llm field",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-6659197d2bf9dbbb",
+   "document_id": "doc-498770c7da21d29abce4",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40073",
+   "value": "6515 Harbor Road",
+   "date": null,
+   "quote": "6515 Harbor Road",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-e06c082fc8b973c6",
+   "document_id": "doc-498770c7da21d29abce4",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40073",
+   "value": "Harlow Bay",
+   "date": null,
+   "quote": "Harlow Bay",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:15:25Z",
+   "sha256": "a416b2fc3ccfc5e6cbcbc1194a2b120853d85d65efd2e46d4b87f686315aec7f",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "party",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": "Issuer",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Anron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "7751 Birch Road",
+     "counterparty": null,
+     "date": null,
+     "quote": "7751 Birch Road",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "Wexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "Wexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": null,
+     "value": "REG-13394393",
+     "counterparty": null,
+     "date": null,
+     "quote": "REG-13394393",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": null,
+     "value": "INV-40073",
+     "counterparty": null,
+     "date": null,
+     "quote": "No. INV-40073",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": null,
+     "value": "2025-11-28",
+     "counterparty": null,
+     "date": null,
+     "quote": "Date 2025-11-28",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Braxway Resources Co",
+     "label": "BILL TO",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Braxway Resources Co",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "6515 Harbor Road",
+     "counterparty": null,
+     "date": null,
+     "quote": "6515 Harbor Road",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "Harlow Bay",
+     "counterparty": null,
+     "date": null,
+     "quote": "Harlow Bay",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": null,
+     "value": "customer-000345",
+     "counterparty": null,
+     "date": null,
+     "quote": "Customer ID customer-000345",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": null,
+     "value": "SO-636007",
+     "counterparty": null,
+     "date": null,
+     "quote": "Sales order SO-636007",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": null,
+     "value": "CPO-185948",
+     "counterparty": null,
+     "date": null,
+     "quote": "Customer order reference CPO-185948",
+     "message_index": null
+    },
+    {
+     "kind": "payment_terms",
+     "subject_name": null,
+     "label": null,
+     "value": "15 days",
+     "counterparty": null,
+     "date": null,
+     "quote": "Payment terms 15 days",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": null,
+     "value": "CPT buyer site",
+     "counterparty": null,
+     "date": null,
+     "quote": "Delivery terms CPT buyer site",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": null,
+     "value": "1,355,172.42",
+     "counterparty": null,
+     "date": null,
+     "quote": "Net 1,355,172.42",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": null,
+     "value": "88,086.20",
+     "counterparty": null,
+     "date": null,
+     "quote": "Sales tax 88,086.20",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": null,
+     "value": "USD 1,443,258.62",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total USD 1,443,258.62",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

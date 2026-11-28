@@ -1,0 +1,312 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-8bcbc7685f6da9b36ec0",
+ "filename": "registry_extract-REG-95237653.html",
+ "sha256": "35f99bec9d268bc3edaa3b6ac79f47519cacf5a21c8a68c229d5cfb903350eaf",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-88a4e306d905f0f7",
+   "document_id": "doc-8bcbc7685f6da9b36ec0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041526"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Ardoch",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-95237653",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Ardoch",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b3754784f49e22d0",
+   "document_id": "doc-8bcbc7685f6da9b36ec0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041526"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-95237653",
+   "value": "REG-95237653",
+   "date": null,
+   "quote": "Registration number: REG-95237653",
+   "locator": "inline \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-362874a305bb4d18",
+   "document_id": "doc-8bcbc7685f6da9b36ec0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041526"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Orlpoint Deep Space Mining Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-95237653",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Orlpoint Deep Space Mining Ltd",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b07d4277e90d7572",
+   "document_id": "doc-8bcbc7685f6da9b36ec0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041526"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-95237653",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5d51cac2a7fc6c4e",
+   "document_id": "doc-8bcbc7685f6da9b36ec0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041526"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-95237653",
+   "value": "State of Ardoch",
+   "date": null,
+   "quote": "Jurisdiction: State of Ardoch",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dbf3097e8bcde96d",
+   "document_id": "doc-8bcbc7685f6da9b36ec0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041526"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-95237653",
+   "value": "2015-01-13",
+   "date": "2015-01-13",
+   "quote": "Incorporated on: January 13, 2015",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d66cf6778dc139f1",
+   "document_id": "doc-8bcbc7685f6da9b36ec0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041526"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-95237653",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1e463fb83d7d1c3f",
+   "document_id": "doc-8bcbc7685f6da9b36ec0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041526"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-95237653",
+   "value": "6493 Weaver Road; Kettering Falls",
+   "date": null,
+   "quote": "Registered address: 6493 Weaver Road; Kettering Falls",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-08b0b513d5ba03c6",
+   "document_id": "doc-8bcbc7685f6da9b36ec0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041526"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Robin J. Wesson",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Orlpoint Deep Space Mining Ltd",
+   "value": "100 percent",
+   "date": "2015-01-13",
+   "quote": "Robin J. Wesson | 100 percent | January 13, 2015",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Robin J. Wesson",
+    "Holding": "100 percent",
+    "Since": "2015-01-13"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-635384c701f69724",
+   "document_id": "doc-8bcbc7685f6da9b36ec0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041526"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-95237653",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Shareholders\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-57e5a99639a0efde",
+   "document_id": "doc-8bcbc7685f6da9b36ec0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041526"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-95237653",
+   "value": "2015-01-13",
+   "date": "2015-01-13",
+   "quote": "Since: January 13, 2015",
+   "locator": "lines \"Shareholders\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f43de9ed8325dbee",
+   "document_id": "doc-8bcbc7685f6da9b36ec0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041526"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Robin J. Wesson",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Orlpoint Deep Space Mining Ltd",
+   "value": "director",
+   "date": "2015-01-13",
+   "quote": "Robin J. Wesson | director | January 13, 2015",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Robin J. Wesson",
+    "Role": "director",
+    "Appointed on": "2015-01-13"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fef731edd99d9fa7",
+   "document_id": "doc-8bcbc7685f6da9b36ec0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041526"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Freya G. Dunwood",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Orlpoint Deep Space Mining Ltd",
+   "value": "secretary",
+   "date": "2015-01-13",
+   "quote": "Freya G. Dunwood | secretary | January 13, 2015",
+   "locator": "lines \"Directors and officers\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Freya G. Dunwood",
+    "Role": "secretary",
+    "Appointed on": "2015-01-13"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

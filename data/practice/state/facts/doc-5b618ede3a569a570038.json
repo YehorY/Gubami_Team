@@ -1,0 +1,258 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-5b618ede3a569a570038",
+ "filename": "sales_order-37650.html",
+ "sha256": "b4230d1ea1761b4381d77adc2a81a82baad61eb4c8b3647f18841512181fe4d6",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-bf2b0e9b3fda0b39",
+   "document_id": "doc-5b618ede3a569a570038",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635905",
+   "value": "SO-635905",
+   "date": null,
+   "quote": "Sales order: SO-635905",
+   "locator": "ref \"Sales order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d1d8e900dcbe5860",
+   "document_id": "doc-5b618ede3a569a570038",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "party",
+   "label": "Customer",
+   "subject_name": "Braxbridge Survey Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635905",
+   "value": "customer-000521",
+   "date": null,
+   "quote": "Customer: Braxbridge Survey Corp (customer-000521)",
+   "locator": "cell \"Customer\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e4882756a7f28c05",
+   "document_id": "doc-5b618ede3a569a570038",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "field",
+   "label": "Customer order reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635905",
+   "value": "CPO-908526",
+   "date": null,
+   "quote": "Customer order reference: CPO-908526",
+   "locator": "cell \"Customer order reference\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2b982d7f7bd99be1",
+   "document_id": "doc-5b618ede3a569a570038",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "field",
+   "label": "Order type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635905",
+   "value": "goods",
+   "date": null,
+   "quote": "Order type: goods",
+   "locator": "cell \"Order type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-452accd447381f07",
+   "document_id": "doc-5b618ede3a569a570038",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "sales_rep",
+   "label": "Sales representative",
+   "subject_name": "Leslie K. Dunman",
+   "person_id": "p-00115",
+   "resolution": "id",
+   "counterparty": "SO-635905",
+   "value": null,
+   "date": null,
+   "quote": "Sales representative: Leslie K. Dunman (p-00115)",
+   "locator": "cell \"Sales representative\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cd57a498ed2749f1",
+   "document_id": "doc-5b618ede3a569a570038",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "amount",
+   "label": "Net order value",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635905",
+   "value": "177597.77",
+   "date": null,
+   "quote": "Net order value: USD 177,597.77",
+   "locator": "table.totals row \"Net order value\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2195ff30fbdee1f1",
+   "document_id": "doc-5b618ede3a569a570038",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635905",
+   "value": "P-01",
+   "date": null,
+   "quote": "P-01 | Vacuum-rated housing Mk I | 195 each | 364.40 | 71,058.00",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "P-01",
+    "Description": "Vacuum-rated housing Mk I",
+    "Quantity": "195 each",
+    "Unit price": "364.40",
+    "Amount": "71058.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d627348289b26bfb",
+   "document_id": "doc-5b618ede3a569a570038",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635905",
+   "value": "P-12",
+   "date": null,
+   "quote": "P-12 | Spare parts kit Mk II | 245 each | 186.82 | 45,770.90",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "P-12",
+    "Description": "Spare parts kit Mk II",
+    "Quantity": "245 each",
+    "Unit price": "186.82",
+    "Amount": "45770.90"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1a5214cde61aa2dc",
+   "document_id": "doc-5b618ede3a569a570038",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635905",
+   "value": "P-11",
+   "date": null,
+   "quote": "P-11 | Vacuum-rated housing Mk IV | 587 each | 103.40 | 60,695.80",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "P-11",
+    "Description": "Vacuum-rated housing Mk IV",
+    "Quantity": "587 each",
+    "Unit price": "103.40",
+    "Amount": "60695.80"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d633bebf05ad04ec",
+   "document_id": "doc-5b618ede3a569a570038",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635905",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 73.07 | 73.07",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "73.07",
+    "Amount": "73.07"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

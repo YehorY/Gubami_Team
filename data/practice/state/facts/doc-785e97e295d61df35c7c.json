@@ -1,0 +1,312 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-785e97e295d61df35c7c",
+ "filename": "journal_voucher-3054.csv",
+ "sha256": "f027be3e3c9dd9856c1b542ff84e834c14485d1782d0aebf2e0c3fc80680e00b",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-b7b16cec581d6dae",
+   "document_id": "doc-785e97e295d61df35c7c",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000277",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-31263b709fe60c9f",
+   "document_id": "doc-785e97e295d61df35c7c",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "field",
+   "label": "Voucher",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000277",
+   "value": "JV-000277",
+   "date": null,
+   "quote": "Voucher: JV-000277",
+   "locator": "header \"Voucher\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f4b9c430be2408a8",
+   "document_id": "doc-785e97e295d61df35c7c",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "date",
+   "label": "Posting date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000277",
+   "value": "2025-02-03",
+   "date": "2025-02-03",
+   "quote": "Posting date: 2025-02-03",
+   "locator": "header \"Posting date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a9fe01274e554c57",
+   "document_id": "doc-785e97e295d61df35c7c",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000277",
+   "value": "GJ-2025-0003054",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0003054",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-01aa12d3e5e13a3a",
+   "document_id": "doc-785e97e295d61df35c7c",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "field",
+   "label": "Journal type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000277",
+   "value": "payment",
+   "date": null,
+   "quote": "Journal type: payment",
+   "locator": "header \"Journal type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6bebdf420d67f7c2",
+   "document_id": "doc-785e97e295d61df35c7c",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "field",
+   "label": "Purpose",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000277",
+   "value": "Wire payment - Torham Capital membership dues",
+   "date": null,
+   "quote": "Purpose: Wire payment - Torham Capital membership dues",
+   "locator": "header \"Purpose\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-638690033e2ed452",
+   "document_id": "doc-785e97e295d61df35c7c",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "field",
+   "label": "Reason",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000277",
+   "value": "membership dues - Torham Capital",
+   "date": null,
+   "quote": "Reason: membership dues - Torham Capital",
+   "locator": "header \"Reason\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d148ca046475ae37",
+   "document_id": "doc-785e97e295d61df35c7c",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "prepared_by",
+   "label": "Prepared by",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "JV-000277",
+   "value": null,
+   "date": null,
+   "quote": "Prepared by: Kofi D. Mercombe (p-00197)",
+   "locator": "header \"Prepared by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-03257bc50d61511e",
+   "document_id": "doc-785e97e295d61df35c7c",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Jordan G. Thornbrook",
+   "person_id": "p-00209",
+   "resolution": "id",
+   "counterparty": "JV-000277",
+   "value": null,
+   "date": null,
+   "quote": "Approved by: Jordan G. Thornbrook (p-00209)",
+   "locator": "header \"Approved by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4c03043331aade46",
+   "document_id": "doc-785e97e295d61df35c7c",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "field",
+   "label": "Approval route",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000277",
+   "value": "workflow",
+   "date": null,
+   "quote": "Approval route: workflow",
+   "locator": "header \"Approval route\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9d81acf6439c40a2",
+   "document_id": "doc-785e97e295d61df35c7c",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000277",
+   "value": "REPAIRS 001 Repairs and maintenance",
+   "date": null,
+   "quote": "REPAIRS 001 Repairs and maintenance | 5651.11 | ",
+   "locator": "table 1 row 1",
+   "details": {
+    "Account": "REPAIRS 001 Repairs and maintenance",
+    "Debit": "5651.11",
+    "Credit": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5fb987d473fa2b61",
+   "document_id": "doc-785e97e295d61df35c7c",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000277",
+   "value": "CASH 001 Cash",
+   "date": null,
+   "quote": "CASH 001 Cash |  | 5651.11",
+   "locator": "table 1 row 2",
+   "details": {
+    "Account": "CASH 001 Cash",
+    "Debit": "",
+    "Credit": "5651.11"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c2b4794b12954cea",
+   "document_id": "doc-785e97e295d61df35c7c",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000277",
+   "value": "Total",
+   "date": null,
+   "quote": "Total | 5651.11 | 5651.11",
+   "locator": "table 1 row 3",
+   "details": {
+    "Account": "Total",
+    "Debit": "5651.11",
+    "Credit": "5651.11"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

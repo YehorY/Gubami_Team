@@ -1,0 +1,146 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-91e5b82f5d91e47d3d7c",
+ "filename": "payee_setup-ACCT-624294861230.html",
+ "sha256": "7485962910d44e46f2fc5dc99039a893e4ff3665616091ddef5a45a878dd71b4",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-23bb61e24984349b",
+   "document_id": "doc-91e5b82f5d91e47d3d7c",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-624294861230",
+   "value": "ACCT-624294861230",
+   "date": null,
+   "quote": "Account: ACCT-624294861230",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6d7ec809f19a9f60",
+   "document_id": "doc-91e5b82f5d91e47d3d7c",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Aisha A. Langwell",
+   "person_id": "p-00117",
+   "resolution": "name",
+   "counterparty": "ACCT-624294861230",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Aisha A. Langwell",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ddb2a97b10992224",
+   "document_id": "doc-91e5b82f5d91e47d3d7c",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-624294861230",
+   "value": "9593 Mill Road; Marlow Heights",
+   "date": null,
+   "quote": "Address as keyed: 9593 Mill Road; Marlow Heights",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-df47dfb6e1369cab",
+   "document_id": "doc-91e5b82f5d91e47d3d7c",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-624294861230",
+   "value": "payroll bank form",
+   "date": null,
+   "quote": "Set up from: payroll bank form",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1408392c60e3abf2",
+   "document_id": "doc-91e5b82f5d91e47d3d7c",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-624294861230",
+   "value": "2025-01-16",
+   "date": "2025-01-16",
+   "quote": "First paid on: 2025-01-16",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-84ab9f18c6b40298",
+   "document_id": "doc-91e5b82f5d91e47d3d7c",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-624294861230",
+   "value": "GJ-2025-0001139",
+   "date": null,
+   "quote": "First payment: GJ-2025-0001139",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

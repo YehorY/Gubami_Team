@@ -1,5 +1,5 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-13ba0a62866e25591e7b",
  "filename": "supplier_contract_file-supplier-00243.pdf",
  "sha256": "d7586f0988d13551e5d2682bf39ad72e5d91c81794c3a8401c76a734c4336d3f",
@@ -8,6 +8,7 @@
  "llm_steps": [
   "document"
  ],
+ "llm_error": null,
  "parse_warnings": [
   "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 8 party 1; Gemini did not confirm it",
   "review: the parser read party 'Wexley Consulting Co' at page 1 line 8 party 2; Gemini did not confirm it",
@@ -146,5 +147,55 @@
    "unverified_quote": false,
    "needs_review": true
   }
- ]
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:12:42Z",
+   "sha256": "d7586f0988d13551e5d2682bf39ad72e5d91c81794c3a8401c76a734c4336d3f",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Party ID",
+     "value": "supplier-00243",
+     "counterparty": null,
+     "date": null,
+     "quote": "Party ID supplier-00243",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": "7751 Birch Road\nWexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "Anron Manufacturing, Inc.\n7751 Birch Road\nWexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "REG",
+     "value": "13394393",
+     "counterparty": null,
+     "date": null,
+     "quote": "REG-13394393",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "REFERENCE",
+     "value": "None recorded",
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nNone recorded",
+     "message_index": null
+    }
+   ]
+  }
+ }
 }

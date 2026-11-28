@@ -1,0 +1,494 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-48ccc112bac788113e6b",
+ "filename": "stock_count_sheet-SC-2025-Q4-SITE-05.html",
+ "sha256": "ac5fadfa9f6c5c9cedfa713242aaaac0cce7367edb362c9a7ea0c5a6130774c1",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-0c16e57d0845ab23",
+   "document_id": "doc-48ccc112bac788113e6b",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041714"
+   ],
+   "kind": "field",
+   "label": "Count",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-05",
+   "value": "SC-2025-Q4-SITE-05",
+   "date": null,
+   "quote": "Count: SC-2025-Q4-SITE-05",
+   "locator": "ref \"Count\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b264dcb201c77497",
+   "document_id": "doc-48ccc112bac788113e6b",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041714"
+   ],
+   "kind": "date",
+   "label": "Counted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-05",
+   "value": "2025-12-31",
+   "date": "2025-12-31",
+   "quote": "Counted on: 2025-12-31",
+   "locator": "cell \"Counted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-04cf0f44567d7451",
+   "document_id": "doc-48ccc112bac788113e6b",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041714"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-05",
+   "value": "Launch-site integration bay (SITE-05), 8180 Larch Street, Dunmore",
+   "date": null,
+   "quote": "Site: Launch-site integration bay (SITE-05), 8180 Larch Street, Dunmore",
+   "locator": "cell \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9b305e37c2381ed6",
+   "document_id": "doc-48ccc112bac788113e6b",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041714"
+   ],
+   "kind": "counted_by",
+   "label": "Counted by",
+   "subject_name": "Dana H. Radton",
+   "person_id": "p-00192",
+   "resolution": "id",
+   "counterparty": "SC-2025-Q4-SITE-05",
+   "value": null,
+   "date": null,
+   "quote": "Counted by: Dana H. Radton (p-00192)",
+   "locator": "cell \"Counted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2fdda186e5b10998",
+   "document_id": "doc-48ccc112bac788113e6b",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041714"
+   ],
+   "kind": "field",
+   "label": "Adjustment journal",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-05",
+   "value": "GJ-2025-0041714",
+   "date": null,
+   "quote": "Adjustment journal: GJ-2025-0041714",
+   "locator": "cell \"Adjustment journal\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-889ba65ea9b507f5",
+   "document_id": "doc-48ccc112bac788113e6b",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041714"
+   ],
+   "kind": "amount",
+   "label": "Net variance",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-05",
+   "value": "-6189.44",
+   "date": null,
+   "quote": "Net variance: USD -6,189.44",
+   "locator": "table.totals row \"Net variance\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0a4f1c35c262126d",
+   "document_id": "doc-48ccc112bac788113e6b",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041714"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-05",
+   "value": "P-03",
+   "date": null,
+   "quote": "P-03 | Thruster assembly Mk IV | 772 | 772 | 138.09 | 0.00",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "P-03",
+    "Description": "Thruster assembly Mk IV",
+    "Book quantity": "772",
+    "Counted quantity": "772",
+    "Unit cost": "138.09",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d72dddd345cd9b2a",
+   "document_id": "doc-48ccc112bac788113e6b",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041714"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-05",
+   "value": "S00057-05",
+   "date": null,
+   "quote": "S00057-05 | Honeycomb core Grade 2 | 2098 | 2098 | 43.26 | 0.00",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00057-05",
+    "Description": "Honeycomb core Grade 2",
+    "Book quantity": "2098",
+    "Counted quantity": "2098",
+    "Unit cost": "43.26",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-546d3595297162c2",
+   "document_id": "doc-48ccc112bac788113e6b",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041714"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-05",
+   "value": "S00065-01",
+   "date": null,
+   "quote": "S00065-01 | Sensor interface board Series 4 | 1572 | 1572 | 12.95 | 0.00",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00065-01",
+    "Description": "Sensor interface board Series 4",
+    "Book quantity": "1572",
+    "Counted quantity": "1572",
+    "Unit cost": "12.95",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4e19eb14fb34566c",
+   "document_id": "doc-48ccc112bac788113e6b",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041714"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-05",
+   "value": "S00082-01",
+   "date": null,
+   "quote": "S00082-01 | Machined housing blank Series 2 | 3964 | 3882 | 12.24 | -1,003.68",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "S00082-01",
+    "Description": "Machined housing blank Series 2",
+    "Book quantity": "3964",
+    "Counted quantity": "3882",
+    "Unit cost": "12.24",
+    "Variance": "-1003.68"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b76529d938cbf030",
+   "document_id": "doc-48ccc112bac788113e6b",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041714"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-05",
+   "value": "S00092-04",
+   "date": null,
+   "quote": "S00092-04 | Pressure regulator Series 4 | 3462 | 3462 | 65.18 | 0.00",
+   "locator": "lines 1 row 5",
+   "details": {
+    "Item": "S00092-04",
+    "Description": "Pressure regulator Series 4",
+    "Book quantity": "3462",
+    "Counted quantity": "3462",
+    "Unit cost": "65.18",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-44a665ab016c7938",
+   "document_id": "doc-48ccc112bac788113e6b",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041714"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-05",
+   "value": "S00098-04",
+   "date": null,
+   "quote": "S00098-04 | Power converter module Heavy duty | 2073 | 2073 | 64.75 | 0.00",
+   "locator": "lines 1 row 6",
+   "details": {
+    "Item": "S00098-04",
+    "Description": "Power converter module Heavy duty",
+    "Book quantity": "2073",
+    "Counted quantity": "2073",
+    "Unit cost": "64.75",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bc31019d4f83735c",
+   "document_id": "doc-48ccc112bac788113e6b",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041714"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-05",
+   "value": "S00119-02",
+   "date": null,
+   "quote": "S00119-02 | Wiring harness Standard | 1160 | 1143 | 13.53 | -230.01",
+   "locator": "lines 1 row 7",
+   "details": {
+    "Item": "S00119-02",
+    "Description": "Wiring harness Standard",
+    "Book quantity": "1160",
+    "Counted quantity": "1143",
+    "Unit cost": "13.53",
+    "Variance": "-230.01"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-97775ea96936bce0",
+   "document_id": "doc-48ccc112bac788113e6b",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041714"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-05",
+   "value": "S00121-03",
+   "date": null,
+   "quote": "S00121-03 | Bearing housing Heavy duty | 563 | 563 | 240.64 | 0.00",
+   "locator": "lines 1 row 8",
+   "details": {
+    "Item": "S00121-03",
+    "Description": "Bearing housing Heavy duty",
+    "Book quantity": "563",
+    "Counted quantity": "563",
+    "Unit cost": "240.64",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bba8dc8ce4e1b4c3",
+   "document_id": "doc-48ccc112bac788113e6b",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041714"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-05",
+   "value": "S00127-06",
+   "date": null,
+   "quote": "S00127-06 | Crusher jaw casting Series 4 | 1948 | 1906 | 40.73 | -1,710.66",
+   "locator": "lines 1 row 9",
+   "details": {
+    "Item": "S00127-06",
+    "Description": "Crusher jaw casting Series 4",
+    "Book quantity": "1948",
+    "Counted quantity": "1906",
+    "Unit cost": "40.73",
+    "Variance": "-1710.66"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-044b0a8eb1273f6e",
+   "document_id": "doc-48ccc112bac788113e6b",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041714"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-05",
+   "value": "S00128-01",
+   "date": null,
+   "quote": "S00128-01 | Stepper motor Heavy duty | 3300 | 3313 | 102.86 | 1,337.18",
+   "locator": "lines 1 row 10",
+   "details": {
+    "Item": "S00128-01",
+    "Description": "Stepper motor Heavy duty",
+    "Book quantity": "3300",
+    "Counted quantity": "3313",
+    "Unit cost": "102.86",
+    "Variance": "1337.18"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-16d46d106176e6c7",
+   "document_id": "doc-48ccc112bac788113e6b",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041714"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-05",
+   "value": "S00134-02",
+   "date": null,
+   "quote": "S00134-02 | Bearing housing Heavy duty | 3736 | 3659 | 66.23 | -5,099.71",
+   "locator": "lines 1 row 11",
+   "details": {
+    "Item": "S00134-02",
+    "Description": "Bearing housing Heavy duty",
+    "Book quantity": "3736",
+    "Counted quantity": "3659",
+    "Unit cost": "66.23",
+    "Variance": "-5099.71"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5d4236c0e8291b64",
+   "document_id": "doc-48ccc112bac788113e6b",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041714"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-05",
+   "value": "S00137-01",
+   "date": null,
+   "quote": "S00137-01 | Vacuum-rated ball bearing Type B | 2053 | 2086 | 15.68 | 517.44",
+   "locator": "lines 1 row 12",
+   "details": {
+    "Item": "S00137-01",
+    "Description": "Vacuum-rated ball bearing Type B",
+    "Book quantity": "2053",
+    "Counted quantity": "2086",
+    "Unit cost": "15.68",
+    "Variance": "517.44"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

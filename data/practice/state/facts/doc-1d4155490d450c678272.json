@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-1d4155490d450c678272",
  "filename": "ap_voucher-4828.html",
  "sha256": "d8891a8e3dbe041c26c57d1a82fa221221e012b390178b3b3a4c76f93114fd40",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -184,5 +185,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

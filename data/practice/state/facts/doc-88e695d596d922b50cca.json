@@ -1,0 +1,494 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-88e695d596d922b50cca",
+ "filename": "stock_count_sheet-SC-2025-Q2-SITE-05.html",
+ "sha256": "3519e67becfd7fc8a6b26fca197dee8544e9883b16dc34a2541ce7ad3ba73480",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-faad13007eb49726",
+   "document_id": "doc-88e695d596d922b50cca",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "field",
+   "label": "Count",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-05",
+   "value": "SC-2025-Q2-SITE-05",
+   "date": null,
+   "quote": "Count: SC-2025-Q2-SITE-05",
+   "locator": "ref \"Count\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-45effa8dc6be23ef",
+   "document_id": "doc-88e695d596d922b50cca",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "date",
+   "label": "Counted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-05",
+   "value": "2025-06-30",
+   "date": "2025-06-30",
+   "quote": "Counted on: 2025-06-30",
+   "locator": "cell \"Counted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-29dd46ec39de51c2",
+   "document_id": "doc-88e695d596d922b50cca",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-05",
+   "value": "Launch-site integration bay (SITE-05), 8180 Larch Street, Dunmore",
+   "date": null,
+   "quote": "Site: Launch-site integration bay (SITE-05), 8180 Larch Street, Dunmore",
+   "locator": "cell \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4478b117f7359696",
+   "document_id": "doc-88e695d596d922b50cca",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "counted_by",
+   "label": "Counted by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "SC-2025-Q2-SITE-05",
+   "value": null,
+   "date": null,
+   "quote": "Counted by: Tara C. Hartwood (p-00155)",
+   "locator": "cell \"Counted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4681ba989fe40392",
+   "document_id": "doc-88e695d596d922b50cca",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "field",
+   "label": "Adjustment journal",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-05",
+   "value": "GJ-2025-0020055",
+   "date": null,
+   "quote": "Adjustment journal: GJ-2025-0020055",
+   "locator": "cell \"Adjustment journal\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eeef6d779ac1683c",
+   "document_id": "doc-88e695d596d922b50cca",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "amount",
+   "label": "Net variance",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-05",
+   "value": "1929.67",
+   "date": null,
+   "quote": "Net variance: USD 1,929.67",
+   "locator": "table.totals row \"Net variance\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1b829da3972baaeb",
+   "document_id": "doc-88e695d596d922b50cca",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-05",
+   "value": "S00008-05",
+   "date": null,
+   "quote": "S00008-05 | Survey camera lens Type B | 870 | 883 | 16.27 | 211.51",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00008-05",
+    "Description": "Survey camera lens Type B",
+    "Book quantity": "870",
+    "Counted quantity": "883",
+    "Unit cost": "16.27",
+    "Variance": "211.51"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d41aab1b6ddbcd9b",
+   "document_id": "doc-88e695d596d922b50cca",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-05",
+   "value": "S00019-01",
+   "date": null,
+   "quote": "S00019-01 | Vacuum-rated ball bearing Type A | 1158 | 1158 | 54.82 | 0.00",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00019-01",
+    "Description": "Vacuum-rated ball bearing Type A",
+    "Book quantity": "1158",
+    "Counted quantity": "1158",
+    "Unit cost": "54.82",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4ed04d5bbf96aa2f",
+   "document_id": "doc-88e695d596d922b50cca",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-05",
+   "value": "S00020-03",
+   "date": null,
+   "quote": "S00020-03 | Radiator panel Standard | 3253 | 3253 | 14.54 | 0.00",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00020-03",
+    "Description": "Radiator panel Standard",
+    "Book quantity": "3253",
+    "Counted quantity": "3253",
+    "Unit cost": "14.54",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ff4fb494f3d11ead",
+   "document_id": "doc-88e695d596d922b50cca",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-05",
+   "value": "S00031-01",
+   "date": null,
+   "quote": "S00031-01 | Elastomer O-ring set Series 2 | 3529 | 3529 | 42.40 | 0.00",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "S00031-01",
+    "Description": "Elastomer O-ring set Series 2",
+    "Book quantity": "3529",
+    "Counted quantity": "3529",
+    "Unit cost": "42.40",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cdb8e2b61e6bf454",
+   "document_id": "doc-88e695d596d922b50cca",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-05",
+   "value": "S00067-01",
+   "date": null,
+   "quote": "S00067-01 | Metal C-seal Type A | 910 | 910 | 7.41 | 0.00",
+   "locator": "lines 1 row 5",
+   "details": {
+    "Item": "S00067-01",
+    "Description": "Metal C-seal Type A",
+    "Book quantity": "910",
+    "Counted quantity": "910",
+    "Unit cost": "7.41",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fec2f734a93a7706",
+   "document_id": "doc-88e695d596d922b50cca",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-05",
+   "value": "S00090-01",
+   "date": null,
+   "quote": "S00090-01 | Flange gasket Type B | 2649 | 2676 | 16.71 | 451.17",
+   "locator": "lines 1 row 6",
+   "details": {
+    "Item": "S00090-01",
+    "Description": "Flange gasket Type B",
+    "Book quantity": "2649",
+    "Counted quantity": "2676",
+    "Unit cost": "16.71",
+    "Variance": "451.17"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-51bc8344b1504340",
+   "document_id": "doc-88e695d596d922b50cca",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-05",
+   "value": "S00092-02",
+   "date": null,
+   "quote": "S00092-02 | Thruster nozzle blank Heavy duty | 313 | 313 | 56.43 | 0.00",
+   "locator": "lines 1 row 7",
+   "details": {
+    "Item": "S00092-02",
+    "Description": "Thruster nozzle blank Heavy duty",
+    "Book quantity": "313",
+    "Counted quantity": "313",
+    "Unit cost": "56.43",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-66ea2b9347cb9fdb",
+   "document_id": "doc-88e695d596d922b50cca",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-05",
+   "value": "S00111-02",
+   "date": null,
+   "quote": "S00111-02 | Star tracker baffle Heavy duty | 3001 | 3001 | 31.48 | 0.00",
+   "locator": "lines 1 row 8",
+   "details": {
+    "Item": "S00111-02",
+    "Description": "Star tracker baffle Heavy duty",
+    "Book quantity": "3001",
+    "Counted quantity": "3001",
+    "Unit cost": "31.48",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9aea78bb80e5b3bf",
+   "document_id": "doc-88e695d596d922b50cca",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-05",
+   "value": "S00125-01",
+   "date": null,
+   "quote": "S00125-01 | Survey camera lens Type B | 3332 | 3369 | 11.79 | 436.23",
+   "locator": "lines 1 row 9",
+   "details": {
+    "Item": "S00125-01",
+    "Description": "Survey camera lens Type B",
+    "Book quantity": "3332",
+    "Counted quantity": "3369",
+    "Unit cost": "11.79",
+    "Variance": "436.23"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1235dbb93f146422",
+   "document_id": "doc-88e695d596d922b50cca",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-05",
+   "value": "S00139-06",
+   "date": null,
+   "quote": "S00139-06 | Star tracker baffle Series 2 | 2386 | 2426 | 28.14 | 1,125.60",
+   "locator": "lines 1 row 10",
+   "details": {
+    "Item": "S00139-06",
+    "Description": "Star tracker baffle Series 2",
+    "Book quantity": "2386",
+    "Counted quantity": "2426",
+    "Unit cost": "28.14",
+    "Variance": "1125.60"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-247adaccfc74228b",
+   "document_id": "doc-88e695d596d922b50cca",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-05",
+   "value": "S00141-03",
+   "date": null,
+   "quote": "S00141-03 | Thermal strap Type A | 681 | 681 | 17.03 | 0.00",
+   "locator": "lines 1 row 11",
+   "details": {
+    "Item": "S00141-03",
+    "Description": "Thermal strap Type A",
+    "Book quantity": "681",
+    "Counted quantity": "681",
+    "Unit cost": "17.03",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e34395deab33f9f8",
+   "document_id": "doc-88e695d596d922b50cca",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-05",
+   "value": "S00142-01",
+   "date": null,
+   "quote": "S00142-01 | Metal C-seal Type A | 2756 | 2735 | 14.04 | -294.84",
+   "locator": "lines 1 row 12",
+   "details": {
+    "Item": "S00142-01",
+    "Description": "Metal C-seal Type A",
+    "Book quantity": "2756",
+    "Counted quantity": "2735",
+    "Unit cost": "14.04",
+    "Variance": "-294.84"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

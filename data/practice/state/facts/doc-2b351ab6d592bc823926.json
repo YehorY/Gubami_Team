@@ -1,0 +1,440 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-2b351ab6d592bc823926",
+ "filename": "customer_invoice-41330.html",
+ "sha256": "3927f3a5b0b0858eb49354220fc69f61cf15d82715d1e372cabbd58b8400b1ad",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-f9c9ff452c97d6b0",
+   "document_id": "doc-2b351ab6d592bc823926",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40572",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-edd59c47ef73f54e",
+   "document_id": "doc-2b351ab6d592bc823926",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40572",
+   "value": "INV-40572",
+   "date": null,
+   "quote": "No.: INV-40572",
+   "locator": "table.kv row \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-348055c764efeb53",
+   "document_id": "doc-2b351ab6d592bc823926",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40572",
+   "value": "2025-12-29",
+   "date": "2025-12-29",
+   "quote": "Date: 2025-12-29",
+   "locator": "table.kv row \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-547647e8562380e7",
+   "document_id": "doc-2b351ab6d592bc823926",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Corcrest Metals Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40572",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Corcrest Metals Ltd",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-720475241a1bea1c",
+   "document_id": "doc-2b351ab6d592bc823926",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40572",
+   "value": "4582 Orchard Road; Eastmere",
+   "date": null,
+   "quote": "Bill to address: 4582 Orchard Road; Eastmere",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-84417ee267096bff",
+   "document_id": "doc-2b351ab6d592bc823926",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "field",
+   "label": "Customer ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40572",
+   "value": "customer-000594",
+   "date": null,
+   "quote": "Customer ID: customer-000594",
+   "locator": "table.kv row \"Customer ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-458aa3b56e284772",
+   "document_id": "doc-2b351ab6d592bc823926",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40572",
+   "value": "SO-636495",
+   "date": null,
+   "quote": "Sales order: SO-636495",
+   "locator": "table.kv row \"Sales order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-70590889567f66aa",
+   "document_id": "doc-2b351ab6d592bc823926",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "field",
+   "label": "Customer order reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40572",
+   "value": "CPO-155751",
+   "date": null,
+   "quote": "Customer order reference: CPO-155751",
+   "locator": "table.kv row \"Customer order reference\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-09bbf74f36b9400c",
+   "document_id": "doc-2b351ab6d592bc823926",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40572",
+   "value": "45 days",
+   "date": null,
+   "quote": "Payment terms: 45 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-613b31945015901b",
+   "document_id": "doc-2b351ab6d592bc823926",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "field",
+   "label": "Delivery terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40572",
+   "value": "CPT buyer site",
+   "date": null,
+   "quote": "Delivery terms: CPT buyer site",
+   "locator": "table.kv row \"Delivery terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d81e97d0235f0275",
+   "document_id": "doc-2b351ab6d592bc823926",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "amount",
+   "label": "Net",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40572",
+   "value": "23044.70",
+   "date": null,
+   "quote": "Net: 23,044.70",
+   "locator": "table.totals row \"Net\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9a5fb912522776bb",
+   "document_id": "doc-2b351ab6d592bc823926",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "amount",
+   "label": "Sales tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40572",
+   "value": "1497.90",
+   "date": null,
+   "quote": "Sales tax: 1,497.90",
+   "locator": "table.totals row \"Sales tax\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6579a284b42c9a08",
+   "document_id": "doc-2b351ab6d592bc823926",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40572",
+   "value": "24542.60",
+   "date": null,
+   "quote": "Total: USD 24,542.60",
+   "locator": "table.totals row \"Total\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-de5fd4fdbd65bb85",
+   "document_id": "doc-2b351ab6d592bc823926",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40572",
+   "value": "P-01",
+   "date": null,
+   "quote": "P-01 | Vacuum-rated housing Mk I | 37 each | 364.40 | 13,482.80",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "P-01",
+    "Description": "Vacuum-rated housing Mk I",
+    "Quantity": "37 each",
+    "Unit price": "364.40",
+    "Amount": "13482.80"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8930243cbca2c81a",
+   "document_id": "doc-2b351ab6d592bc823926",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40572",
+   "value": "P-12",
+   "date": null,
+   "quote": "P-12 | Spare parts kit Mk II | 34 each | 186.82 | 6,351.88",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "P-12",
+    "Description": "Spare parts kit Mk II",
+    "Quantity": "34 each",
+    "Unit price": "186.82",
+    "Amount": "6351.88"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1158e10909ac7bd9",
+   "document_id": "doc-2b351ab6d592bc823926",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40572",
+   "value": "P-10",
+   "date": null,
+   "quote": "P-10 | Survey sensor package Mk I | 6 each | 170.08 | 1,020.48",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "P-10",
+    "Description": "Survey sensor package Mk I",
+    "Quantity": "6 each",
+    "Unit price": "170.08",
+    "Amount": "1020.48"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b4a2d69de07a8b2e",
+   "document_id": "doc-2b351ab6d592bc823926",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40572",
+   "value": "P-11",
+   "date": null,
+   "quote": "P-11 | Vacuum-rated housing Mk IV | 21 each | 103.40 | 2,171.40",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "P-11",
+    "Description": "Vacuum-rated housing Mk IV",
+    "Quantity": "21 each",
+    "Unit price": "103.40",
+    "Amount": "2171.40"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e9447b49d92049ac",
+   "document_id": "doc-2b351ab6d592bc823926",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40572",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 18.14 | 18.14",
+   "locator": "lines 1 row 5",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "18.14",
+    "Amount": "18.14"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

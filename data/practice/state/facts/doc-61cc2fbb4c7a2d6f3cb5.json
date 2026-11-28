@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-61cc2fbb4c7a2d6f3cb5",
  "filename": "bank_statement-2025-01-01..2026-01-31_entry_5.csv",
  "sha256": "c3a514ec3ff01236e21438247e4fed98fc0e82468e100cd16b295d53415599ea",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -281,5 +282,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

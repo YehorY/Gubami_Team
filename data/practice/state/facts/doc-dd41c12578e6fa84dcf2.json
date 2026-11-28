@@ -1,0 +1,258 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-dd41c12578e6fa84dcf2",
+ "filename": "sales_order-38963.html",
+ "sha256": "f7338bbda865a608d9d8ec5997f7d6e0b5840fc560c6aa0e401f05cbe8c2bc09",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-feb696dae72c44d0",
+   "document_id": "doc-dd41c12578e6fa84dcf2",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636132",
+   "value": "SO-636132",
+   "date": null,
+   "quote": "Sales order: SO-636132",
+   "locator": "ref \"Sales order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-41c4d6832dc4d3b8",
+   "document_id": "doc-dd41c12578e6fa84dcf2",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "party",
+   "label": "Customer",
+   "subject_name": "Ternwood Deep Space Mining LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636132",
+   "value": "customer-000082",
+   "date": null,
+   "quote": "Customer: Ternwood Deep Space Mining LLC (customer-000082)",
+   "locator": "cell \"Customer\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9dbe2dfa13364f2c",
+   "document_id": "doc-dd41c12578e6fa84dcf2",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "field",
+   "label": "Customer order reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636132",
+   "value": "CPO-979015",
+   "date": null,
+   "quote": "Customer order reference: CPO-979015",
+   "locator": "cell \"Customer order reference\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2dcd6bda04517990",
+   "document_id": "doc-dd41c12578e6fa84dcf2",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "field",
+   "label": "Order type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636132",
+   "value": "goods",
+   "date": null,
+   "quote": "Order type: goods",
+   "locator": "cell \"Order type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c43fc739d5a6b112",
+   "document_id": "doc-dd41c12578e6fa84dcf2",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "sales_rep",
+   "label": "Sales representative",
+   "subject_name": "Grace M. Drayford",
+   "person_id": "p-00161",
+   "resolution": "id",
+   "counterparty": "SO-636132",
+   "value": null,
+   "date": null,
+   "quote": "Sales representative: Grace M. Drayford (p-00161)",
+   "locator": "cell \"Sales representative\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a2742ed8e83e2a22",
+   "document_id": "doc-dd41c12578e6fa84dcf2",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "amount",
+   "label": "Net order value",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636132",
+   "value": "296969.97",
+   "date": null,
+   "quote": "Net order value: USD 296,969.97",
+   "locator": "table.totals row \"Net order value\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1e586edc444a631d",
+   "document_id": "doc-dd41c12578e6fa84dcf2",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636132",
+   "value": "P-03",
+   "date": null,
+   "quote": "P-03 | Thruster assembly Mk IV | 396 each | 287.70 | 113,929.20",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "P-03",
+    "Description": "Thruster assembly Mk IV",
+    "Quantity": "396 each",
+    "Unit price": "287.70",
+    "Amount": "113929.20"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e7c493e0e3ad554a",
+   "document_id": "doc-dd41c12578e6fa84dcf2",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636132",
+   "value": "P-04",
+   "date": null,
+   "quote": "P-04 | Spare parts kit Mk III | 506 each | 194.15 | 98,239.90",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "P-04",
+    "Description": "Spare parts kit Mk III",
+    "Quantity": "506 each",
+    "Unit price": "194.15",
+    "Amount": "98239.90"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aab260f8fc9c5a1a",
+   "document_id": "doc-dd41c12578e6fa84dcf2",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636132",
+   "value": "P-02",
+   "date": null,
+   "quote": "P-02 | Anchoring system Mk IV | 460 each | 156.05 | 71,783.00",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "P-02",
+    "Description": "Anchoring system Mk IV",
+    "Quantity": "460 each",
+    "Unit price": "156.05",
+    "Amount": "71783.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8af5af06058312b0",
+   "document_id": "doc-dd41c12578e6fa84dcf2",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636132",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 13,017.87 | 13,017.87",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "13017.87",
+    "Amount": "13017.87"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-42e50eb696f9dd9aa956",
  "filename": "journal_voucher-24.csv",
  "sha256": "7c74557cd7feefac1b4b9a39041adbd31f559753dbe9d19e1752d5620afb4825",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -306,5 +307,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

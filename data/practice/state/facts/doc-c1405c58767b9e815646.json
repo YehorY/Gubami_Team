@@ -1,0 +1,102 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-c1405c58767b9e815646",
+ "filename": "account_holder-ACCT-952754772559.html",
+ "sha256": "3240382b801cb57100051d5ad626a028598775dae8df878fab5384bc5a56bcea",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-85f86415ba4f9cfd",
+   "document_id": "doc-c1405c58767b9e815646",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-952754772559",
+   "value": "ACCT-952754772559",
+   "date": null,
+   "quote": "Account: ACCT-952754772559",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-18548261ed121b36",
+   "document_id": "doc-c1405c58767b9e815646",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Mei V. Elmson",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-952754772559",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Mei V. Elmson",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-64bc3f4c4d754888",
+   "document_id": "doc-c1405c58767b9e815646",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-952754772559",
+   "value": "4258 Quarry Avenue; Brightwater",
+   "date": null,
+   "quote": "Holder address: 4258 Quarry Avenue; Brightwater",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8789ca04c6c61d50",
+   "document_id": "doc-c1405c58767b9e815646",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-952754772559",
+   "value": "Marlow National Bank",
+   "date": null,
+   "quote": "Bank: Marlow National Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

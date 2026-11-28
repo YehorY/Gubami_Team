@@ -1,0 +1,330 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-b259d7088935238019fd",
+ "filename": "registry_extract-REG-86170567.html",
+ "sha256": "66f706c405f83d7002d7b09d51ceed38c9244ad2a05cdc37af7da2e404874207",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-d316da8bdf742326",
+   "document_id": "doc-b259d7088935238019fd",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040889"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Brannock",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-86170567",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Brannock",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2f45aa49bc79417c",
+   "document_id": "doc-b259d7088935238019fd",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040889"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-86170567",
+   "value": "REG-86170567",
+   "date": null,
+   "quote": "Registration number: REG-86170567",
+   "locator": "div \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-180b259fb56787f9",
+   "document_id": "doc-b259d7088935238019fd",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040889"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Selburn Metals Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-86170567",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Selburn Metals Corp",
+   "locator": "cell \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ac21e3eb479f04c6",
+   "document_id": "doc-b259d7088935238019fd",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040889"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-86170567",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "cell \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7f865fb1b1f6758a",
+   "document_id": "doc-b259d7088935238019fd",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040889"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-86170567",
+   "value": "State of Brannock",
+   "date": null,
+   "quote": "Jurisdiction: State of Brannock",
+   "locator": "cell \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a2a90260f5992b4e",
+   "document_id": "doc-b259d7088935238019fd",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040889"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-86170567",
+   "value": "1998-01-11",
+   "date": "1998-01-11",
+   "quote": "Incorporated on: 11 Jan 1998",
+   "locator": "cell \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0bc963055c7a54d4",
+   "document_id": "doc-b259d7088935238019fd",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040889"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-86170567",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "cell \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-686c8c555468bcd4",
+   "document_id": "doc-b259d7088935238019fd",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040889"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-86170567",
+   "value": "2545 Harbor Lane; Tolland",
+   "date": null,
+   "quote": "Registered address: 2545 Harbor Lane; Tolland",
+   "locator": "cell \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-87888b72cec190be",
+   "document_id": "doc-b259d7088935238019fd",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040889"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Chloe P. Merstead",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Selburn Metals Corp",
+   "value": "100 percent",
+   "date": "1998-01-11",
+   "quote": "Chloe P. Merstead | 100 percent | 11 Jan 1998",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Chloe P. Merstead",
+    "Holding": "100 percent",
+    "Since": "1998-01-11"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8fcdf8e3c1672988",
+   "document_id": "doc-b259d7088935238019fd",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040889"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-86170567",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Shareholders\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-362ede5fb90ae570",
+   "document_id": "doc-b259d7088935238019fd",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040889"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-86170567",
+   "value": "1998-01-11",
+   "date": "1998-01-11",
+   "quote": "Since: 11 Jan 1998",
+   "locator": "lines \"Shareholders\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8cf0cf7879426ecd",
+   "document_id": "doc-b259d7088935238019fd",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040889"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Chloe P. Merstead",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Selburn Metals Corp",
+   "value": "director",
+   "date": "1998-01-11",
+   "quote": "Chloe P. Merstead | director | 11 Jan 1998",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Chloe P. Merstead",
+    "Role": "director",
+    "Appointed on": "1998-01-11"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-25fff8fbf1632f0c",
+   "document_id": "doc-b259d7088935238019fd",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040889"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-86170567",
+   "value": "director",
+   "date": null,
+   "quote": "Role: director",
+   "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6e50dc243ca4f96a",
+   "document_id": "doc-b259d7088935238019fd",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040889"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-86170567",
+   "value": "1998-01-11",
+   "date": "1998-01-11",
+   "quote": "Appointed on: 11 Jan 1998",
+   "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

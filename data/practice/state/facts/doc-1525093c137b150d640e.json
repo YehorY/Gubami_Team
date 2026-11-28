@@ -1,0 +1,294 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-1525093c137b150d640e",
+ "filename": "registry_extract-REG-42638346.html",
+ "sha256": "e563f5595fce6b3df291ea35633b5c81c0461edb334b32f6dc4eb3036fb55e44",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-b3cabf0c46378b7d",
+   "document_id": "doc-1525093c137b150d640e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035690"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Tessaly",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-42638346",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Tessaly",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8beb479c50472a24",
+   "document_id": "doc-1525093c137b150d640e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035690"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-42638346",
+   "value": "REG-42638346",
+   "date": null,
+   "quote": "Registration number: REG-42638346",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-70fb2b80109b3c6f",
+   "document_id": "doc-1525093c137b150d640e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035690"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Wexstone Extraction Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-42638346",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Wexstone Extraction Corp",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-76df5e0d1924a46e",
+   "document_id": "doc-1525093c137b150d640e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035690"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-42638346",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3d61fa5d3c780f31",
+   "document_id": "doc-1525093c137b150d640e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035690"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-42638346",
+   "value": "State of Tessaly",
+   "date": null,
+   "quote": "Jurisdiction: State of Tessaly",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e86e352cfd712665",
+   "document_id": "doc-1525093c137b150d640e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035690"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-42638346",
+   "value": "1999-12-28",
+   "date": "1999-12-28",
+   "quote": "Incorporated on: 28 Dec 1999",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1472556f8640899e",
+   "document_id": "doc-1525093c137b150d640e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035690"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-42638346",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5ef17ae59101ece4",
+   "document_id": "doc-1525093c137b150d640e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035690"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-42638346",
+   "value": "7259 Linden Lane; Ashby Cross",
+   "date": null,
+   "quote": "Registered address: 7259 Linden Lane; Ashby Cross",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7d1517558e7e9c97",
+   "document_id": "doc-1525093c137b150d640e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035690"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Ingrid Y. Drayford",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Wexstone Extraction Corp",
+   "value": "50 percent",
+   "date": "1999-12-28",
+   "quote": "Ingrid Y. Drayford | 50 percent | 28 Dec 1999",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Ingrid Y. Drayford",
+    "Holding": "50 percent",
+    "Since": "1999-12-28"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7ba2b82b9c22e0e9",
+   "document_id": "doc-1525093c137b150d640e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035690"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Kofi A. Merbrook",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Wexstone Extraction Corp",
+   "value": "50 percent",
+   "date": "1999-12-28",
+   "quote": "Kofi A. Merbrook | 50 percent | 28 Dec 1999",
+   "locator": "lines \"Shareholders\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Kofi A. Merbrook",
+    "Holding": "50 percent",
+    "Since": "1999-12-28"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-db1c8ffa36cad53b",
+   "document_id": "doc-1525093c137b150d640e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035690"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Ingrid Y. Drayford",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Wexstone Extraction Corp",
+   "value": "director",
+   "date": "1999-12-28",
+   "quote": "Ingrid Y. Drayford | director | 28 Dec 1999",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Ingrid Y. Drayford",
+    "Role": "director",
+    "Appointed on": "1999-12-28"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f8e2cda7c2e6fa1c",
+   "document_id": "doc-1525093c137b150d640e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035690"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Andre N. Stockstead",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Wexstone Extraction Corp",
+   "value": "secretary",
+   "date": "1999-12-28",
+   "quote": "Andre N. Stockstead | secretary | 28 Dec 1999",
+   "locator": "lines \"Directors and officers\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Andre N. Stockstead",
+    "Role": "secretary",
+    "Appointed on": "1999-12-28"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

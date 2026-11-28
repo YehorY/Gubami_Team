@@ -1,5 +1,5 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-66b4981d99e55cbcc36b",
  "filename": "registry_extract-REG-76630653.pdf",
  "sha256": "a74908538041f3216a3c8da89ecf96df5adb1d2059ae7e9a72e190a1aa8b4480",
@@ -8,6 +8,7 @@
  "llm_steps": [
   "document"
  ],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -348,5 +349,105 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:13:28Z",
+   "sha256": "a74908538041f3216a3c8da89ecf96df5adb1d2059ae7e9a72e190a1aa8b4480",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Registration number",
+     "value": "REG-76630653",
+     "counterparty": null,
+     "date": null,
+     "quote": "Registration number REG-76630653",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Rinmill Seals Corp",
+     "label": "ENTITY",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "ENTITY Rinmill Seals Corp",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "LEGAL FORM",
+     "value": "Corporation",
+     "counterparty": null,
+     "date": null,
+     "quote": "LEGAL FORM Corporation",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "JURISDICTION",
+     "value": "State of Ardoch",
+     "counterparty": null,
+     "date": null,
+     "quote": "JURISDICTION State of Ardoch",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "INCORPORATED ON",
+     "value": "March 9, 2003",
+     "counterparty": null,
+     "date": null,
+     "quote": "INCORPORATED ON March 9, 2003",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "STATUS",
+     "value": "active",
+     "counterparty": null,
+     "date": null,
+     "quote": "STATUS active",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "REGISTERED ADDRESS",
+     "value": "135 Larch Avenue; Wexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "REGISTERED ADDRESS 135 Larch Avenue; Wexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "owner_of",
+     "subject_name": "Lucas P. Cromstead",
+     "label": null,
+     "value": "100 percent",
+     "counterparty": null,
+     "date": "March 9, 2003",
+     "quote": "Lucas P. Cromstead 100 percent March 9, 2003",
+     "message_index": null
+    },
+    {
+     "kind": "director",
+     "subject_name": "Lucas P. Cromstead",
+     "label": null,
+     "value": "director",
+     "counterparty": null,
+     "date": "March 9, 2003",
+     "quote": "Lucas P. Cromstead director March 9, 2003",
+     "message_index": null
+    }
+   ]
+  }
+ }
 }

@@ -1,0 +1,168 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-c1dc70af89e658167dda",
+ "filename": "expense_receipt-21790.3.html",
+ "sha256": "55dc706ea13847ceb6e93d44e579e5d0e1a9a2ff18cafd3376c96a2a6fd0d2a8",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-419c4812f31d9de5",
+   "document_id": "doc-c1dc70af89e658167dda",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Harbor View Hotel",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R8684752",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Harbor View Hotel",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-57c5ea94dd31e7cb",
+   "document_id": "doc-c1dc70af89e658167dda",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "field",
+   "label": "Receipt No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R8684752",
+   "value": "R8684752",
+   "date": null,
+   "quote": "Receipt No.: R8684752",
+   "locator": "table row \"Receipt No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-da46788497034667",
+   "document_id": "doc-c1dc70af89e658167dda",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R8684752",
+   "value": "2025-06-30",
+   "date": "2025-06-30",
+   "quote": "Date: 30 Jun 2025",
+   "locator": "table row \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-12c2a4326645e295",
+   "document_id": "doc-c1dc70af89e658167dda",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "field",
+   "label": "Paid by",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R8684752",
+   "value": "cash",
+   "date": null,
+   "quote": "Paid by: cash",
+   "locator": "table row \"Paid by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c9746884ec8aa7b1",
+   "document_id": "doc-c1dc70af89e658167dda",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "amount",
+   "label": "Travel",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R8684752",
+   "value": "137.52",
+   "date": null,
+   "quote": "Travel: 137.52",
+   "locator": "table row \"Travel\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7cc33e967052dafe",
+   "document_id": "doc-c1dc70af89e658167dda",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "amount",
+   "label": "Tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R8684752",
+   "value": "8.25",
+   "date": null,
+   "quote": "Tax: 8.25",
+   "locator": "table row \"Tax\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c19f6a43f1211392",
+   "document_id": "doc-c1dc70af89e658167dda",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R8684752",
+   "value": "145.77",
+   "date": null,
+   "quote": "Total: USD 145.77",
+   "locator": "table row \"Total\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

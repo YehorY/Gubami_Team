@@ -1,0 +1,1811 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-1685be797badee72dae7",
+ "filename": "entry_correspondence-41383.html",
+ "sha256": "b9e2a19da5e180bd2c3e45eb7bb347ac7db22c7703903737f85cf5b045cfa963",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-565a96fb7b21f113",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0041383",
+   "value": "GJ-2025-0041383, INV-40585, SO-636508, customer-000508",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0041383, INV-40585, SO-636508, customer-000508",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e6c0258ca0506bb6",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0041383",
+   "value": "20",
+   "date": null,
+   "quote": "Messages found: 20",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4fce3704b45fe96d",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0041383",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a5dc55f297168d71",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Laura E. Winwood (p-00167)",
+   "value": "Invoice date INV-33845",
+   "date": "2025-01-06",
+   "quote": "The customer asks for INV-33845 to be dated this month. Please release it when you can.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Invoice date INV-33845",
+    "At": "2025-01-06T10:18",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-652b388bf126712d",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Laura E. Winwood",
+   "person_id": "p-00167",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "Invoice date INV-33845",
+   "date": "2025-01-06",
+   "quote": "The customer asks for INV-33845 to be dated this month. Please release it when you can.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Invoice date INV-33845",
+    "At": "2025-01-06T10:18",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f13872237ec93bf8",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Laura E. Winwood (p-00167)",
+   "value": "Invoice date INV-34090",
+   "date": "2025-01-22",
+   "quote": "The customer asks for INV-34090 to be dated this month. Please release it when you can.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Invoice date INV-34090",
+    "At": "2025-01-22T11:31",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3446f9bc63d74c68",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Laura E. Winwood",
+   "person_id": "p-00167",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "Invoice date INV-34090",
+   "date": "2025-01-22",
+   "quote": "The customer asks for INV-34090 to be dated this month. Please release it when you can.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Invoice date INV-34090",
+    "At": "2025-01-22T11:31",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-41ed51d497bb6d5e",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Laura E. Winwood (p-00167)",
+   "value": "Invoice date INV-34977",
+   "date": "2025-03-12",
+   "quote": "The customer asks for INV-34977 to be dated this month. Please release it when you can.",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Invoice date INV-34977",
+    "At": "2025-03-12T17:32",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b219fb1d4dc83afd",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Laura E. Winwood",
+   "person_id": "p-00167",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "Invoice date INV-34977",
+   "date": "2025-03-12",
+   "quote": "The customer asks for INV-34977 to be dated this month. Please release it when you can.",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Invoice date INV-34977",
+    "At": "2025-03-12T17:32",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2100b47b3f34f47b",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Laura E. Winwood (p-00167)",
+   "value": "Invoice copy INV-36731",
+   "date": "2025-06-11",
+   "quote": "The customer has asked for another copy of INV-36731. Please send it to their payables contact.",
+   "locator": "msg 4",
+   "details": {
+    "Subject": "Invoice copy INV-36731",
+    "At": "2025-06-11T12:43",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eff3cb3a12b69ea2",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Laura E. Winwood",
+   "person_id": "p-00167",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "Invoice copy INV-36731",
+   "date": "2025-06-11",
+   "quote": "The customer has asked for another copy of INV-36731. Please send it to their payables contact.",
+   "locator": "msg 4",
+   "details": {
+    "Subject": "Invoice copy INV-36731",
+    "At": "2025-06-11T12:43",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d4939afc7a8b7218",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Laura E. Winwood (p-00167)",
+   "value": "Invoice copy INV-36738",
+   "date": "2025-06-12",
+   "quote": "The customer has asked for another copy of INV-36738. Please send it to their payables contact.",
+   "locator": "msg 5",
+   "details": {
+    "Subject": "Invoice copy INV-36738",
+    "At": "2025-06-12T17:37",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-559dbae21141e6d3",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Laura E. Winwood",
+   "person_id": "p-00167",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "Invoice copy INV-36738",
+   "date": "2025-06-12",
+   "quote": "The customer has asked for another copy of INV-36738. Please send it to their payables contact.",
+   "locator": "msg 5",
+   "details": {
+    "Subject": "Invoice copy INV-36738",
+    "At": "2025-06-12T17:37",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dda188e147a24e69",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Laura E. Winwood (p-00167)",
+   "value": "Invoice copy INV-36916",
+   "date": "2025-06-20",
+   "quote": "The customer has asked for another copy of INV-36916. Please send it to their payables contact.",
+   "locator": "msg 6",
+   "details": {
+    "Subject": "Invoice copy INV-36916",
+    "At": "2025-06-20T09:36",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f0b280a6008d6dee",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Laura E. Winwood",
+   "person_id": "p-00167",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "Invoice copy INV-36916",
+   "date": "2025-06-20",
+   "quote": "The customer has asked for another copy of INV-36916. Please send it to their payables contact.",
+   "locator": "msg 6",
+   "details": {
+    "Subject": "Invoice copy INV-36916",
+    "At": "2025-06-20T09:36",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-19d55b47a426ea24",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Laura E. Winwood (p-00167)",
+   "value": "Invoice copy INV-36990",
+   "date": "2025-06-25",
+   "quote": "The customer has asked for another copy of INV-36990. Please send it to their payables contact.",
+   "locator": "msg 7",
+   "details": {
+    "Subject": "Invoice copy INV-36990",
+    "At": "2025-06-25T15:45",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8a1e73d368ccd3cc",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Laura E. Winwood",
+   "person_id": "p-00167",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "Invoice copy INV-36990",
+   "date": "2025-06-25",
+   "quote": "The customer has asked for another copy of INV-36990. Please send it to their payables contact.",
+   "locator": "msg 7",
+   "details": {
+    "Subject": "Invoice copy INV-36990",
+    "At": "2025-06-25T15:45",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-51e97c4225b59aad",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Laura E. Winwood (p-00167)",
+   "value": "Invoice copy INV-37218",
+   "date": "2025-07-08",
+   "quote": "The customer has asked for another copy of INV-37218. Please send it to their payables contact.",
+   "locator": "msg 8",
+   "details": {
+    "Subject": "Invoice copy INV-37218",
+    "At": "2025-07-08T16:18",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-50f885e4f1ce8bcf",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Laura E. Winwood",
+   "person_id": "p-00167",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "Invoice copy INV-37218",
+   "date": "2025-07-08",
+   "quote": "The customer has asked for another copy of INV-37218. Please send it to their payables contact.",
+   "locator": "msg 8",
+   "details": {
+    "Subject": "Invoice copy INV-37218",
+    "At": "2025-07-08T16:18",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-305e5ed21bb41468",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Laura E. Winwood (p-00167)",
+   "value": "Invoice date INV-37861",
+   "date": "2025-08-13",
+   "quote": "The customer asks for INV-37861 to be dated this month. Please release it when you can.",
+   "locator": "msg 9",
+   "details": {
+    "Subject": "Invoice date INV-37861",
+    "At": "2025-08-13T13:30",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9bcb2cf10e0b60cc",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Laura E. Winwood",
+   "person_id": "p-00167",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "Invoice date INV-37861",
+   "date": "2025-08-13",
+   "quote": "The customer asks for INV-37861 to be dated this month. Please release it when you can.",
+   "locator": "msg 9",
+   "details": {
+    "Subject": "Invoice date INV-37861",
+    "At": "2025-08-13T13:30",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-feed274db3314f91",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Laura E. Winwood (p-00167)",
+   "value": "Invoice date INV-38128",
+   "date": "2025-08-27",
+   "quote": "The customer asks for INV-38128 to be dated this month. Please release it when you can.",
+   "locator": "msg 10",
+   "details": {
+    "Subject": "Invoice date INV-38128",
+    "At": "2025-08-27T09:52",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0bea55aafa10fb31",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Laura E. Winwood",
+   "person_id": "p-00167",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "Invoice date INV-38128",
+   "date": "2025-08-27",
+   "quote": "The customer asks for INV-38128 to be dated this month. Please release it when you can.",
+   "locator": "msg 10",
+   "details": {
+    "Subject": "Invoice date INV-38128",
+    "At": "2025-08-27T09:52",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4583482d69bd6871",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Laura E. Winwood (p-00167)",
+   "value": "Invoice date INV-38383",
+   "date": "2025-09-11",
+   "quote": "The customer asks for INV-38383 to be dated this month. Please release it when you can.",
+   "locator": "msg 11",
+   "details": {
+    "Subject": "Invoice date INV-38383",
+    "At": "2025-09-11T16:12",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-50caa8a1e702b59f",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Laura E. Winwood",
+   "person_id": "p-00167",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "Invoice date INV-38383",
+   "date": "2025-09-11",
+   "quote": "The customer asks for INV-38383 to be dated this month. Please release it when you can.",
+   "locator": "msg 11",
+   "details": {
+    "Subject": "Invoice date INV-38383",
+    "At": "2025-09-11T16:12",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-99de8da5db772fb1",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Laura E. Winwood (p-00167)",
+   "value": "Invoice date INV-38455",
+   "date": "2025-09-15",
+   "quote": "The customer asks for INV-38455 to be dated this month. Please release it when you can.",
+   "locator": "msg 12",
+   "details": {
+    "Subject": "Invoice date INV-38455",
+    "At": "2025-09-15T17:13",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8e331a42581bc8bb",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Laura E. Winwood",
+   "person_id": "p-00167",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "Invoice date INV-38455",
+   "date": "2025-09-15",
+   "quote": "The customer asks for INV-38455 to be dated this month. Please release it when you can.",
+   "locator": "msg 12",
+   "details": {
+    "Subject": "Invoice date INV-38455",
+    "At": "2025-09-15T17:13",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d8a5a5199eca51f1",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Laura E. Winwood (p-00167)",
+   "value": "Invoice copy INV-38501",
+   "date": "2025-09-17",
+   "quote": "The customer has asked for another copy of INV-38501. Please send it to their payables contact.",
+   "locator": "msg 13",
+   "details": {
+    "Subject": "Invoice copy INV-38501",
+    "At": "2025-09-17T14:07",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8a4421b4b7f93ca3",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Laura E. Winwood",
+   "person_id": "p-00167",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "Invoice copy INV-38501",
+   "date": "2025-09-17",
+   "quote": "The customer has asked for another copy of INV-38501. Please send it to their payables contact.",
+   "locator": "msg 13",
+   "details": {
+    "Subject": "Invoice copy INV-38501",
+    "At": "2025-09-17T14:07",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f6ca43bec473a049",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Laura E. Winwood (p-00167)",
+   "value": "Invoice copy INV-38830",
+   "date": "2025-10-02",
+   "quote": "The customer has asked for another copy of INV-38830. Please send it to their payables contact.",
+   "locator": "msg 14",
+   "details": {
+    "Subject": "Invoice copy INV-38830",
+    "At": "2025-10-02T16:02",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5f25f5e4eb7653be",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Laura E. Winwood",
+   "person_id": "p-00167",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "Invoice copy INV-38830",
+   "date": "2025-10-02",
+   "quote": "The customer has asked for another copy of INV-38830. Please send it to their payables contact.",
+   "locator": "msg 14",
+   "details": {
+    "Subject": "Invoice copy INV-38830",
+    "At": "2025-10-02T16:02",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-97c82a859f697a2e",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Laura E. Winwood (p-00167)",
+   "value": "Invoice copy INV-39361",
+   "date": "2025-10-29",
+   "quote": "The customer has asked for another copy of INV-39361. Please send it to their payables contact.",
+   "locator": "msg 15",
+   "details": {
+    "Subject": "Invoice copy INV-39361",
+    "At": "2025-10-29T13:30",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5077221db14f316f",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Laura E. Winwood",
+   "person_id": "p-00167",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "Invoice copy INV-39361",
+   "date": "2025-10-29",
+   "quote": "The customer has asked for another copy of INV-39361. Please send it to their payables contact.",
+   "locator": "msg 15",
+   "details": {
+    "Subject": "Invoice copy INV-39361",
+    "At": "2025-10-29T13:30",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-857c7076390c904d",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Laura E. Winwood (p-00167)",
+   "value": "Invoice copy INV-39703",
+   "date": "2025-11-12",
+   "quote": "The customer has asked for another copy of INV-39703. Please send it to their payables contact.",
+   "locator": "msg 16",
+   "details": {
+    "Subject": "Invoice copy INV-39703",
+    "At": "2025-11-12T13:15",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2a4d7163dcafebc4",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Laura E. Winwood",
+   "person_id": "p-00167",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "Invoice copy INV-39703",
+   "date": "2025-11-12",
+   "quote": "The customer has asked for another copy of INV-39703. Please send it to their payables contact.",
+   "locator": "msg 16",
+   "details": {
+    "Subject": "Invoice copy INV-39703",
+    "At": "2025-11-12T13:15",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c8b90395b16265c1",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Laura E. Winwood (p-00167)",
+   "value": "Invoice copy INV-39969",
+   "date": "2025-11-25",
+   "quote": "The customer has asked for another copy of INV-39969. Please send it to their payables contact.",
+   "locator": "msg 17",
+   "details": {
+    "Subject": "Invoice copy INV-39969",
+    "At": "2025-11-25T11:51",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eefc18bd02131e33",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Laura E. Winwood",
+   "person_id": "p-00167",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "Invoice copy INV-39969",
+   "date": "2025-11-25",
+   "quote": "The customer has asked for another copy of INV-39969. Please send it to their payables contact.",
+   "locator": "msg 17",
+   "details": {
+    "Subject": "Invoice copy INV-39969",
+    "At": "2025-11-25T11:51",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5703775a81cfd032",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Laura E. Winwood (p-00167)",
+   "value": "Invoice copy INV-40319",
+   "date": "2025-12-12",
+   "quote": "The customer has asked for another copy of INV-40319. Please send it to their payables contact.",
+   "locator": "msg 18",
+   "details": {
+    "Subject": "Invoice copy INV-40319",
+    "At": "2025-12-12T12:28",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4a04fccb5d327872",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Laura E. Winwood",
+   "person_id": "p-00167",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "Invoice copy INV-40319",
+   "date": "2025-12-12",
+   "quote": "The customer has asked for another copy of INV-40319. Please send it to their payables contact.",
+   "locator": "msg 18",
+   "details": {
+    "Subject": "Invoice copy INV-40319",
+    "At": "2025-12-12T12:28",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6a617ae4cf8ca103",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Laura E. Winwood (p-00167)",
+   "value": "Invoice copy INV-40457",
+   "date": "2025-12-19",
+   "quote": "The customer has asked for another copy of INV-40457. Please send it to their payables contact.",
+   "locator": "msg 19",
+   "details": {
+    "Subject": "Invoice copy INV-40457",
+    "At": "2025-12-19T11:22",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d76ef94e74ff3abe",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Laura E. Winwood",
+   "person_id": "p-00167",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "Invoice copy INV-40457",
+   "date": "2025-12-19",
+   "quote": "The customer has asked for another copy of INV-40457. Please send it to their payables contact.",
+   "locator": "msg 19",
+   "details": {
+    "Subject": "Invoice copy INV-40457",
+    "At": "2025-12-19T11:22",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-189d563c99b4fe1c",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Laura E. Winwood (p-00167)",
+   "value": "Invoice copy INV-40513",
+   "date": "2025-12-23",
+   "quote": "The customer has asked for another copy of INV-40513. Please send it to their payables contact.",
+   "locator": "msg 20",
+   "details": {
+    "Subject": "Invoice copy INV-40513",
+    "At": "2025-12-23T10:18",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-67e83df4ea592948",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Laura E. Winwood",
+   "person_id": "p-00167",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "Invoice copy INV-40513",
+   "date": "2025-12-23",
+   "quote": "The customer has asked for another copy of INV-40513. Please send it to their payables contact.",
+   "locator": "msg 20",
+   "details": {
+    "Subject": "Invoice copy INV-40513",
+    "At": "2025-12-23T10:18",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e9543ee0aa10ea64",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "The customer",
+   "value": "States that the customer requested invoice INV-33845 to be dated this month.",
+   "date": "2025-01-06",
+   "quote": "The customer asks for INV-33845 to be dated this month. Please release it when you can.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-41ae7c0ee1a7871f",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "The customer",
+   "value": "States that the customer requested invoice INV-34090 to be dated this month.",
+   "date": "2025-01-22",
+   "quote": "The customer asks for INV-34090 to be dated this month. Please release it when you can.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2c67215e49f89e76",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "The customer",
+   "value": "States that the customer requested invoice INV-34977 to be dated this month.",
+   "date": "2025-03-12",
+   "quote": "The customer asks for INV-34977 to be dated this month. Please release it when you can.",
+   "locator": "msg 3 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c48aa3447cb071f0",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "The customer",
+   "value": "States that the customer asked for another copy of invoice INV-36731.",
+   "date": "2025-06-11",
+   "quote": "The customer has asked for another copy of INV-36731. Please send it to their payables contact.",
+   "locator": "msg 4 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2c7706370274a81a",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "The customer",
+   "value": "States that the customer asked for another copy of invoice INV-36738.",
+   "date": "2025-06-12",
+   "quote": "The customer has asked for another copy of INV-36738. Please send it to their payables contact.",
+   "locator": "msg 5 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7cc742b5e8a071ca",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "The customer",
+   "value": "States that the customer asked for another copy of invoice INV-36916.",
+   "date": "2025-06-20",
+   "quote": "The customer has asked for another copy of INV-36916. Please send it to their payables contact.",
+   "locator": "msg 6 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8bfab72ce4ec0732",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "The customer",
+   "value": "States that the customer asked for another copy of invoice INV-36990.",
+   "date": "2025-06-25",
+   "quote": "The customer has asked for another copy of INV-36990. Please send it to their payables contact.",
+   "locator": "msg 7 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-670497d6a83afb28",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "The customer",
+   "value": "States that the customer asked for another copy of invoice INV-37218.",
+   "date": "2025-07-08",
+   "quote": "The customer has asked for another copy of INV-37218. Please send it to their payables contact.",
+   "locator": "msg 8 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e52f49463e2101ff",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "The customer",
+   "value": "States that the customer requested invoice INV-37861 to be dated this month.",
+   "date": "2025-08-13",
+   "quote": "The customer asks for INV-37861 to be dated this month. Please release it when you can.",
+   "locator": "msg 9 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b75e36da4934dab1",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "The customer",
+   "value": "States that the customer requested invoice INV-38128 to be dated this month.",
+   "date": "2025-08-27",
+   "quote": "The customer asks for INV-38128 to be dated this month. Please release it when you can.",
+   "locator": "msg 10 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eb28c0178d912049",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "The customer",
+   "value": "States that the customer requested invoice INV-38383 to be dated this month.",
+   "date": "2025-09-11",
+   "quote": "The customer asks for INV-38383 to be dated this month. Please release it when you can.",
+   "locator": "msg 11 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b3e1abd53ab3d1c1",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "The customer",
+   "value": "States that the customer requested invoice INV-38455 to be dated this month.",
+   "date": "2025-09-15",
+   "quote": "The customer asks for INV-38455 to be dated this month. Please release it when you can.",
+   "locator": "msg 12 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-86d2e9c520f1e5cc",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "The customer",
+   "value": "States that the customer asked for another copy of invoice INV-38501.",
+   "date": "2025-09-17",
+   "quote": "The customer has asked for another copy of INV-38501. Please send it to their payables contact.",
+   "locator": "msg 13 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f46970e58f1b0c2c",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "The customer",
+   "value": "States that the customer asked for another copy of invoice INV-38830.",
+   "date": "2025-10-02",
+   "quote": "The customer has asked for another copy of INV-38830. Please send it to their payables contact.",
+   "locator": "msg 14 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-61ddc9b16bb42ae5",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "The customer",
+   "value": "States that the customer asked for another copy of invoice INV-39361.",
+   "date": "2025-10-29",
+   "quote": "The customer has asked for another copy of INV-39361. Please send it to their payables contact.",
+   "locator": "msg 15 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8d42f88255c04aff",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "The customer",
+   "value": "States that the customer asked for another copy of invoice INV-39703.",
+   "date": "2025-11-12",
+   "quote": "The customer has asked for another copy of INV-39703. Please send it to their payables contact.",
+   "locator": "msg 16 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-27dd27936b392ffd",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "The customer",
+   "value": "States that the customer asked for another copy of invoice INV-39969.",
+   "date": "2025-11-25",
+   "quote": "The customer has asked for another copy of INV-39969. Please send it to their payables contact.",
+   "locator": "msg 17 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-378a2b0af912d719",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "The customer",
+   "value": "States that the customer asked for another copy of invoice INV-40319.",
+   "date": "2025-12-12",
+   "quote": "The customer has asked for another copy of INV-40319. Please send it to their payables contact.",
+   "locator": "msg 18 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-45c212a154a519d2",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "The customer",
+   "value": "States that the customer asked for another copy of invoice INV-40457.",
+   "date": "2025-12-19",
+   "quote": "The customer has asked for another copy of INV-40457. Please send it to their payables contact.",
+   "locator": "msg 19 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0a720184a27a0655",
+   "document_id": "doc-1685be797badee72dae7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0041383"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "The customer",
+   "value": "States that the customer asked for another copy of invoice INV-40513.",
+   "date": "2025-12-23",
+   "quote": "The customer has asked for another copy of INV-40513. Please send it to their payables contact.",
+   "locator": "msg 20 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:15:46Z",
+   "sha256": "b9e2a19da5e180bd2c3e45eb7bb347ac7db22c7703903737f85cf5b045cfa963",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Omar F. Carrman (p-00053)",
+     "label": null,
+     "value": "States that the customer requested invoice INV-33845 to be dated this month.",
+     "counterparty": "The customer",
+     "date": "2025-01-06",
+     "quote": "The customer asks for INV-33845 to be dated this month. Please release it when you can.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar F. Carrman (p-00053)",
+     "label": null,
+     "value": "States that the customer requested invoice INV-34090 to be dated this month.",
+     "counterparty": "The customer",
+     "date": "2025-01-22",
+     "quote": "The customer asks for INV-34090 to be dated this month. Please release it when you can.",
+     "message_index": 2
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar F. Carrman (p-00053)",
+     "label": null,
+     "value": "States that the customer requested invoice INV-34977 to be dated this month.",
+     "counterparty": "The customer",
+     "date": "2025-03-12",
+     "quote": "The customer asks for INV-34977 to be dated this month. Please release it when you can.",
+     "message_index": 3
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar F. Carrman (p-00053)",
+     "label": null,
+     "value": "States that the customer asked for another copy of invoice INV-36731.",
+     "counterparty": "The customer",
+     "date": "2025-06-11",
+     "quote": "The customer has asked for another copy of INV-36731. Please send it to their payables contact.",
+     "message_index": 4
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar F. Carrman (p-00053)",
+     "label": null,
+     "value": "States that the customer asked for another copy of invoice INV-36738.",
+     "counterparty": "The customer",
+     "date": "2025-06-12",
+     "quote": "The customer has asked for another copy of INV-36738. Please send it to their payables contact.",
+     "message_index": 5
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar F. Carrman (p-00053)",
+     "label": null,
+     "value": "States that the customer asked for another copy of invoice INV-36916.",
+     "counterparty": "The customer",
+     "date": "2025-06-20",
+     "quote": "The customer has asked for another copy of INV-36916. Please send it to their payables contact.",
+     "message_index": 6
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar F. Carrman (p-00053)",
+     "label": null,
+     "value": "States that the customer asked for another copy of invoice INV-36990.",
+     "counterparty": "The customer",
+     "date": "2025-06-25",
+     "quote": "The customer has asked for another copy of INV-36990. Please send it to their payables contact.",
+     "message_index": 7
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar F. Carrman (p-00053)",
+     "label": null,
+     "value": "States that the customer asked for another copy of invoice INV-37218.",
+     "counterparty": "The customer",
+     "date": "2025-07-08",
+     "quote": "The customer has asked for another copy of INV-37218. Please send it to their payables contact.",
+     "message_index": 8
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar F. Carrman (p-00053)",
+     "label": null,
+     "value": "States that the customer requested invoice INV-37861 to be dated this month.",
+     "counterparty": "The customer",
+     "date": "2025-08-13",
+     "quote": "The customer asks for INV-37861 to be dated this month. Please release it when you can.",
+     "message_index": 9
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar F. Carrman (p-00053)",
+     "label": null,
+     "value": "States that the customer requested invoice INV-38128 to be dated this month.",
+     "counterparty": "The customer",
+     "date": "2025-08-27",
+     "quote": "The customer asks for INV-38128 to be dated this month. Please release it when you can.",
+     "message_index": 10
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar F. Carrman (p-00053)",
+     "label": null,
+     "value": "States that the customer requested invoice INV-38383 to be dated this month.",
+     "counterparty": "The customer",
+     "date": "2025-09-11",
+     "quote": "The customer asks for INV-38383 to be dated this month. Please release it when you can.",
+     "message_index": 11
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar F. Carrman (p-00053)",
+     "label": null,
+     "value": "States that the customer requested invoice INV-38455 to be dated this month.",
+     "counterparty": "The customer",
+     "date": "2025-09-15",
+     "quote": "The customer asks for INV-38455 to be dated this month. Please release it when you can.",
+     "message_index": 12
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar F. Carrman (p-00053)",
+     "label": null,
+     "value": "States that the customer asked for another copy of invoice INV-38501.",
+     "counterparty": "The customer",
+     "date": "2025-09-17",
+     "quote": "The customer has asked for another copy of INV-38501. Please send it to their payables contact.",
+     "message_index": 13
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar F. Carrman (p-00053)",
+     "label": null,
+     "value": "States that the customer asked for another copy of invoice INV-38830.",
+     "counterparty": "The customer",
+     "date": "2025-10-02",
+     "quote": "The customer has asked for another copy of INV-38830. Please send it to their payables contact.",
+     "message_index": 14
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar F. Carrman (p-00053)",
+     "label": null,
+     "value": "States that the customer asked for another copy of invoice INV-39361.",
+     "counterparty": "The customer",
+     "date": "2025-10-29",
+     "quote": "The customer has asked for another copy of INV-39361. Please send it to their payables contact.",
+     "message_index": 15
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar F. Carrman (p-00053)",
+     "label": null,
+     "value": "States that the customer asked for another copy of invoice INV-39703.",
+     "counterparty": "The customer",
+     "date": "2025-11-12",
+     "quote": "The customer has asked for another copy of INV-39703. Please send it to their payables contact.",
+     "message_index": 16
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar F. Carrman (p-00053)",
+     "label": null,
+     "value": "States that the customer asked for another copy of invoice INV-39969.",
+     "counterparty": "The customer",
+     "date": "2025-11-25",
+     "quote": "The customer has asked for another copy of INV-39969. Please send it to their payables contact.",
+     "message_index": 17
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar F. Carrman (p-00053)",
+     "label": null,
+     "value": "States that the customer asked for another copy of invoice INV-40319.",
+     "counterparty": "The customer",
+     "date": "2025-12-12",
+     "quote": "The customer has asked for another copy of INV-40319. Please send it to their payables contact.",
+     "message_index": 18
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar F. Carrman (p-00053)",
+     "label": null,
+     "value": "States that the customer asked for another copy of invoice INV-40457.",
+     "counterparty": "The customer",
+     "date": "2025-12-19",
+     "quote": "The customer has asked for another copy of INV-40457. Please send it to their payables contact.",
+     "message_index": 19
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar F. Carrman (p-00053)",
+     "label": null,
+     "value": "States that the customer asked for another copy of invoice INV-40513.",
+     "counterparty": "The customer",
+     "date": "2025-12-23",
+     "quote": "The customer has asked for another copy of INV-40513. Please send it to their payables contact.",
+     "message_index": 20
+    }
+   ]
+  }
+ }
+}

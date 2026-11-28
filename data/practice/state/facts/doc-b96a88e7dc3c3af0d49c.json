@@ -1,12 +1,17 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-b96a88e7dc3c3af0d49c",
  "filename": "payment_confirmation-38444.pdf",
  "sha256": "da45fd8cc6e39162535eeb69253803fa64634f588272e9018ab74b7789213bbf",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
- "parse_warnings": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: Gemini read 2 other fact(s) the parser did not"
+ ],
  "facts": [
   {
    "fact_id": "fact-ec29ef7a780f9a01",
@@ -94,7 +99,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-c1adba069649fa7c",
@@ -138,7 +143,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-68b067534fc08c2b",
@@ -183,6 +188,150 @@
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
+  },
+  {
+   "fact_id": "fact-fb7ca6ea3f0d8e2a",
+   "document_id": "doc-b96a88e7dc3c3af0d49c",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "amount",
+   "label": "Amount debited",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0411-00071",
+   "value": "674.41",
+   "date": null,
+   "quote": "USD 674.41\nAmount debited",
+   "locator": "llm Amount debited",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-376cbae0a971b533",
+   "document_id": "doc-b96a88e7dc3c3af0d49c",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "address",
+   "label": "Account holder",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0411-00071",
+   "value": "7751 Birch Road Wexcombe",
+   "date": null,
+   "quote": "Account holder Anron Manufacturing, Inc.\n7751 Birch Road\nWexcombe",
+   "locator": "llm Account holder",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
   }
- ]
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:13:54Z",
+   "sha256": "da45fd8cc6e39162535eeb69253803fa64634f588272e9018ab74b7789213bbf",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Amount debited",
+     "value": "USD 674.41",
+     "counterparty": null,
+     "date": null,
+     "quote": "USD 674.41\nAmount debited",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Reference",
+     "value": "PAYREF-0411-00071",
+     "counterparty": null,
+     "date": null,
+     "quote": "Reference PAYREF-0411-00071",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Value date",
+     "value": "December 2, 2025",
+     "counterparty": null,
+     "date": null,
+     "quote": "Value date December 2, 2025",
+     "message_index": null
+    },
+    {
+     "kind": "account_holder",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Account holder Anron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "Account holder",
+     "value": "7751 Birch Road\nWexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "Account holder Anron Manufacturing, Inc.\n7751 Birch Road\nWexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "bank_account",
+     "subject_name": null,
+     "label": "Debited account",
+     "value": "ACCT-124220711502",
+     "counterparty": null,
+     "date": null,
+     "quote": "Debited account ACCT-124220711502",
+     "message_index": null
+    },
+    {
+     "kind": "beneficiary",
+     "subject_name": "Torwick Power Systems Inc",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Beneficiary name Torwick Power Systems Inc",
+     "message_index": null
+    },
+    {
+     "kind": "payee_account",
+     "subject_name": null,
+     "label": "Beneficiary account",
+     "value": "ACCT-846910958294",
+     "counterparty": null,
+     "date": null,
+     "quote": "Beneficiary account ACCT-846910958294",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Beneficiary bank",
+     "value": "Dunmore Credit Bank",
+     "counterparty": null,
+     "date": null,
+     "quote": "Beneficiary bank Dunmore Credit Bank",
+     "message_index": null
+    }
+   ]
+  }
+ }
 }

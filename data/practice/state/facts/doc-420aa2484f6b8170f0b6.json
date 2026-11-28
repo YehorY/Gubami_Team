@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-420aa2484f6b8170f0b6",
  "filename": "bank_statement-2025-01-01..2026-01-31_ledger_CASH_002_entry_12322.csv",
  "sha256": "3aa056f1d54b65cc5d57617d09ec01a2d2d47f3a33d532aef6c97b1dcda55f17",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -312,5 +313,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

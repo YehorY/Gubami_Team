@@ -1,0 +1,202 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-c1829fe0db889a945865",
+ "filename": "sales_order-41526.html",
+ "sha256": "e01f157b211a809a011f7a1e6aa6bdfdaa155372671ece60e2f5728c782ea3ed",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-44ea4d8629f616af",
+   "document_id": "doc-c1829fe0db889a945865",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041526"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636539",
+   "value": "SO-636539",
+   "date": null,
+   "quote": "Sales order: SO-636539",
+   "locator": "ref \"Sales order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5401c29479ee2e82",
+   "document_id": "doc-c1829fe0db889a945865",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041526"
+   ],
+   "kind": "party",
+   "label": "Customer",
+   "subject_name": "Orlpoint Deep Space Mining Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636539",
+   "value": "customer-000418",
+   "date": null,
+   "quote": "Customer: Orlpoint Deep Space Mining Ltd (customer-000418)",
+   "locator": "cell \"Customer\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-32143b805018a0f5",
+   "document_id": "doc-c1829fe0db889a945865",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041526"
+   ],
+   "kind": "field",
+   "label": "Customer order reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636539",
+   "value": "CPO-742285",
+   "date": null,
+   "quote": "Customer order reference: CPO-742285",
+   "locator": "cell \"Customer order reference\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1bdf3ef1e7f051b9",
+   "document_id": "doc-c1829fe0db889a945865",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041526"
+   ],
+   "kind": "field",
+   "label": "Order type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636539",
+   "value": "goods",
+   "date": null,
+   "quote": "Order type: goods",
+   "locator": "cell \"Order type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bd6b09536e8f0682",
+   "document_id": "doc-c1829fe0db889a945865",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041526"
+   ],
+   "kind": "sales_rep",
+   "label": "Sales representative",
+   "subject_name": "Leslie K. Dunman",
+   "person_id": "p-00115",
+   "resolution": "id",
+   "counterparty": "SO-636539",
+   "value": null,
+   "date": null,
+   "quote": "Sales representative: Leslie K. Dunman (p-00115)",
+   "locator": "cell \"Sales representative\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3a98fc12651c6532",
+   "document_id": "doc-c1829fe0db889a945865",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041526"
+   ],
+   "kind": "amount",
+   "label": "Net order value",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636539",
+   "value": "9169.59",
+   "date": null,
+   "quote": "Net order value: USD 9,169.59",
+   "locator": "table.totals row \"Net order value\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-45e40c922810c60d",
+   "document_id": "doc-c1829fe0db889a945865",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041526"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636539",
+   "value": "P-11",
+   "date": null,
+   "quote": "P-11 | Vacuum-rated housing Mk IV | 88 each | 103.40 | 9,099.20",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "P-11",
+    "Description": "Vacuum-rated housing Mk IV",
+    "Quantity": "88 each",
+    "Unit price": "103.40",
+    "Amount": "9099.20"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2afdc8a829c47939",
+   "document_id": "doc-c1829fe0db889a945865",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041526"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636539",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 70.39 | 70.39",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "70.39",
+    "Amount": "70.39"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

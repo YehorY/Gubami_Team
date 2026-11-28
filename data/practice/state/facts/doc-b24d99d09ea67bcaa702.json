@@ -1,0 +1,622 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-b24d99d09ea67bcaa702",
+ "filename": "contract_file-customer-000314.pdf",
+ "sha256": "fe8fd1648389557fec0765a37146e5dc50778927302fb82ac3f625b88b340464",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: Gemini read 2 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-8abd8bc01715a40a",
+   "document_id": "doc-b24d99d09ea67bcaa702",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000314",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc. (REG-13394393)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4f2d722127ae0b10",
+   "document_id": "doc-b24d99d09ea67bcaa702",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "field",
+   "label": "Party ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000314",
+   "value": "customer-000314",
+   "date": null,
+   "quote": "Party ID: customer-000314",
+   "locator": "page 1 line 1",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a88031f763ab1f5e",
+   "document_id": "doc-b24d99d09ea67bcaa702",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000314",
+   "value": null,
+   "date": null,
+   "quote": "Party: Anron Manufacturing, Inc.",
+   "locator": "page 1 line 8 party 1",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c54e44f38cb77563",
+   "document_id": "doc-b24d99d09ea67bcaa702",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Merrmere Deep Space Mining LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000314",
+   "value": null,
+   "date": null,
+   "quote": "Party: Merrmere Deep Space Mining LLC",
+   "locator": "page 1 line 8 party 2",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4c488386f5f8ca59",
+   "document_id": "doc-b24d99d09ea67bcaa702",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "field",
+   "label": "Billing",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000314",
+   "value": "in advance of delivery",
+   "date": null,
+   "quote": "Billing: in advance of delivery",
+   "locator": "page 1 line 24",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8d44b4c82ad53901",
+   "document_id": "doc-b24d99d09ea67bcaa702",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "field",
+   "label": "Delivery",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000314",
+   "value": "within 30 days of invoice",
+   "date": null,
+   "quote": "Delivery: within 30 days of invoice",
+   "locator": "page 1 line 25",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dc4d069b1df78785",
+   "document_id": "doc-b24d99d09ea67bcaa702",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "field",
+   "label": "Title",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000314",
+   "value": "passes on delivery",
+   "date": null,
+   "quote": "Title: passes on delivery",
+   "locator": "page 1 line 26",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-74d0f54a47bbc037",
+   "document_id": "doc-b24d99d09ea67bcaa702",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "field",
+   "label": "Cancellation",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000314",
+   "value": "before dispatch with full credit",
+   "date": null,
+   "quote": "Cancellation: before dispatch with full credit",
+   "locator": "page 1 line 27",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-344ea825f9e29e6d",
+   "document_id": "doc-b24d99d09ea67bcaa702",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "party",
+   "label": "Signed for Anron Manufacturing, Inc.",
+   "subject_name": "Mateo Y. Thornley",
+   "person_id": "p-00262",
+   "resolution": "name",
+   "counterparty": "customer-000314",
+   "value": null,
+   "date": null,
+   "quote": "Signed for Anron Manufacturing, Inc.: Mateo Y. Thornley",
+   "locator": "page 1 line 28",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ddeec6fc8f1bcedd",
+   "document_id": "doc-b24d99d09ea67bcaa702",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "party",
+   "label": "Signed for Merrmere Deep Space Mining LLC",
+   "subject_name": "Rahul S. Draycombe",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000314",
+   "value": null,
+   "date": null,
+   "quote": "Signed for Merrmere Deep Space Mining LLC: Rahul S. Draycombe",
+   "locator": "page 1 line 29",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-42612474309ff6c4",
+   "document_id": "doc-b24d99d09ea67bcaa702",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "field",
+   "label": "REFERENCE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000314",
+   "value": "CT-2061",
+   "date": null,
+   "quote": "REFERENCE: CT-2061",
+   "locator": "page 1 table 17 row 1 col \"REFERENCE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e7b67472fbbda894",
+   "document_id": "doc-b24d99d09ea67bcaa702",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "field",
+   "label": "CONTRACT TYPE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000314",
+   "value": "advance_billing",
+   "date": null,
+   "quote": "CONTRACT TYPE: advance_billing",
+   "locator": "page 1 table 17 row 1 col \"CONTRACT TYPE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1c369e31e14594a1",
+   "document_id": "doc-b24d99d09ea67bcaa702",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "date",
+   "label": "SIGNED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000314",
+   "value": "2024-01-03",
+   "date": "2024-01-03",
+   "quote": "SIGNED ON: 2024-01-03",
+   "locator": "page 1 table 17 row 1 col \"SIGNED ON\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6407f9c52ba0efc2",
+   "document_id": "doc-b24d99d09ea67bcaa702",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "date",
+   "label": "TERM START",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000314",
+   "value": "2024-01-03",
+   "date": "2024-01-03",
+   "quote": "TERM START: 2024-01-03",
+   "locator": "page 1 table 17 row 1 col \"TERM START\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1c1de3a7c5982868",
+   "document_id": "doc-b24d99d09ea67bcaa702",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "date",
+   "label": "TERM END",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000314",
+   "value": "2025-01-02",
+   "date": "2025-01-02",
+   "quote": "TERM END: 2025-01-02",
+   "locator": "page 1 table 17 row 1 col \"TERM END\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ff9817b575c1a724",
+   "document_id": "doc-b24d99d09ea67bcaa702",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "amount",
+   "label": "CONTRACT VALUE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000314",
+   "value": "216000.00",
+   "date": null,
+   "quote": "CONTRACT VALUE: 216,000.00",
+   "locator": "page 1 table 17 row 1 col \"CONTRACT VALUE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bd3ad68d9d2402f4",
+   "document_id": "doc-b24d99d09ea67bcaa702",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "line",
+   "label": "REFERENCE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000314",
+   "value": "CT-2061",
+   "date": "2024-01-03",
+   "quote": "CT-2061 | advance_billing | 2024-01-03 | 2024-01-03 | 2025-01-02 | 216,000.00",
+   "locator": "page 1 table 17 row 1",
+   "details": {
+    "REFERENCE": "CT-2061",
+    "CONTRACT TYPE": "advance_billing",
+    "SIGNED ON": "2024-01-03",
+    "TERM START": "2024-01-03",
+    "TERM END": "2025-01-02",
+    "CONTRACT VALUE": "216000.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-49b789f00b301255",
+   "document_id": "doc-b24d99d09ea67bcaa702",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000314",
+   "value": "7751 Birch Road Wexcombe",
+   "date": null,
+   "quote": "7751 Birch Road Wexcombe",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-3e0f118c09275858",
+   "document_id": "doc-b24d99d09ea67bcaa702",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "field",
+   "label": "REG",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000314",
+   "value": "13394393",
+   "date": null,
+   "quote": "REG-13394393",
+   "locator": "llm REG",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:15:52Z",
+   "sha256": "fe8fd1648389557fec0765a37146e5dc50778927302fb82ac3f625b88b340464",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Party ID",
+     "value": "customer-000314",
+     "counterparty": null,
+     "date": null,
+     "quote": "Anron Manufacturing, Inc. Party ID customer-000314",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Anron Manufacturing, Inc. Party ID customer-000314",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "7751 Birch Road Wexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "7751 Birch Road Wexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "REG",
+     "value": "13394393",
+     "counterparty": null,
+     "date": null,
+     "quote": "REG-13394393",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Merrmere Deep Space Mining LLC",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Merrmere Deep Space Mining LLC",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "REFERENCE",
+     "value": "CT-2061",
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE CT-2061 advance_billing 2024-01-03 2024-01-03 2025-01-02 216,000.00",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "CONTRACT TYPE",
+     "value": "advance_billing",
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE CT-2061 advance_billing 2024-01-03 2024-01-03 2025-01-02 216,000.00",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "SIGNED ON",
+     "value": "2024-01-03",
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE CT-2061 advance_billing 2024-01-03 2024-01-03 2025-01-02 216,000.00",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "TERM START",
+     "value": "2024-01-03",
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE CT-2061 advance_billing 2024-01-03 2024-01-03 2025-01-02 216,000.00",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "TERM END",
+     "value": "2025-01-02",
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE CT-2061 advance_billing 2024-01-03 2024-01-03 2025-01-02 216,000.00",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "CONTRACT VALUE",
+     "value": "216,000.00",
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE CT-2061 advance_billing 2024-01-03 2024-01-03 2025-01-02 216,000.00",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Billing",
+     "value": "in advance of delivery",
+     "counterparty": null,
+     "date": null,
+     "quote": "Billing in advance of delivery",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Delivery",
+     "value": "within 30 days of invoice",
+     "counterparty": null,
+     "date": null,
+     "quote": "Delivery within 30 days of invoice",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Title",
+     "value": "passes on delivery",
+     "counterparty": null,
+     "date": null,
+     "quote": "Title passes on delivery",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Cancellation",
+     "value": "before dispatch with full credit",
+     "counterparty": null,
+     "date": null,
+     "quote": "Cancellation before dispatch with full credit",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Mateo Y. Thornley",
+     "label": "Signed for Anron Manufacturing, Inc.",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Signed for Anron Manufacturing, Inc. Mateo Y. Thornley",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Rahul S. Draycombe",
+     "label": "Signed for Merrmere Deep Space Mining LLC",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Signed for Merrmere Deep Space Mining LLC Rahul S. Draycombe",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

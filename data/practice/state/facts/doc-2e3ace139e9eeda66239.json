@@ -1,0 +1,129 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-2e3ace139e9eeda66239",
+ "filename": "payee_setup-ACCT-779773792037.html",
+ "sha256": "88b7b28447919b1f950255292e3b7da95a32881bed063045493dbdbe8d37edec",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-27e9a99228a46835",
+   "document_id": "doc-2e3ace139e9eeda66239",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0040943",
+    "GJ-2025-0002062"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-779773792037",
+   "value": "ACCT-779773792037",
+   "date": null,
+   "quote": "Account: ACCT-779773792037",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eb064d7a60de1a28",
+   "document_id": "doc-2e3ace139e9eeda66239",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0040943",
+    "GJ-2025-0002062"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "name as keyed on the payment",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-779773792037",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: name as keyed on the payment",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4308cf62f1a6805b",
+   "document_id": "doc-2e3ace139e9eeda66239",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0040943",
+    "GJ-2025-0002062"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-779773792037",
+   "value": "payee setup form",
+   "date": null,
+   "quote": "Set up from: payee setup form",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6d68ee70aa6270e9",
+   "document_id": "doc-2e3ace139e9eeda66239",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0040943",
+    "GJ-2025-0002062"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-779773792037",
+   "value": "2025-01-27",
+   "date": "2025-01-27",
+   "quote": "First paid on: 2025-01-27",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7d56e2368dfc8a69",
+   "document_id": "doc-2e3ace139e9eeda66239",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0040943",
+    "GJ-2025-0002062"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-779773792037",
+   "value": "GJ-2025-0002062",
+   "date": null,
+   "quote": "First payment: GJ-2025-0002062",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

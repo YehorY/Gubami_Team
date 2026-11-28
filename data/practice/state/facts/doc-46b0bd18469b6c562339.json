@@ -1,5 +1,5 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-46b0bd18469b6c562339",
  "filename": "entry_correspondence-21317.html",
  "sha256": "76b8edd068cf0fdc1d914707bb56afa31464d24fc94607b31bc9423f187511c4",
@@ -8,6 +8,7 @@
  "llm_steps": [
   "messages"
  ],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -304,5 +305,46 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": null,
+   "read_at": null,
+   "sha256": "76b8edd068cf0fdc1d914707bb56afa31464d24fc94607b31bc9423f187511c4",
+   "sent": "message bodies",
+   "reconstructed": true,
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Mei P. Hartson",
+     "label": null,
+     "value": "Requests confirmation of which amount is correct regarding a receipt discrepancy.",
+     "counterparty": "Nico D. Garfield (p-00202)",
+     "date": "2025-06-19",
+     "quote": "One receipt total differs from the amount claimed on your latest claim. Please confirm which is right.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Nico D. Garfield",
+     "label": null,
+     "value": "Admits to a keying error and promises to repay the difference.",
+     "counterparty": "Mei P. Hartson (p-00169)",
+     "date": "2025-06-20",
+     "quote": "Keyed in error on my side. I will repay the difference.",
+     "message_index": 2
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick",
+     "label": null,
+     "value": "Confirms that claim EC-6042 is approved and will be reimbursed.",
+     "counterparty": "Nico D. Garfield (p-00202)",
+     "date": "2025-06-24",
+     "quote": "Claim EC-6042 is approved and will be reimbursed in the next run.",
+     "message_index": 3
+    }
+   ]
+  }
+ }
 }

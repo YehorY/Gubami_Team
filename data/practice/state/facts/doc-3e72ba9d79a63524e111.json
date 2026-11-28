@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-3e72ba9d79a63524e111",
  "filename": "payment_instruction-10442.html",
  "sha256": "fd06359e395c840400ef2746a79a3cef2039a0e401ec03fa124f508151c4eccc",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -206,5 +207,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

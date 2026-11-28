@@ -1,11 +1,14 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-06d7b822b04eb72e86d5",
  "filename": "entry_correspondence-5271.html",
  "sha256": "f3384113b01f203dfe88a805ab545e08e99deffed04736a6979b8bb288360976",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -127,6 +130,48 @@
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
+  },
+  {
+   "fact_id": "fact-450a7ff0a4153118",
+   "document_id": "doc-06d7b822b04eb72e86d5",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Nora L. Oakford",
+   "person_id": "p-00245",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Requests to process the invoices against the same order.",
+   "date": "2025-02-05",
+   "quote": "Both stages are complete; please process the invoices against the same order.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:13:48Z",
+   "sha256": "f3384113b01f203dfe88a805ab545e08e99deffed04736a6979b8bb288360976",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Nora L. Oakford (p-00245)",
+     "label": null,
+     "value": "Requests to process the invoices against the same order.",
+     "counterparty": null,
+     "date": "2025-02-05",
+     "quote": "Both stages are complete; please process the invoices against the same order.",
+     "message_index": 1
+    }
+   ]
+  }
+ }
 }

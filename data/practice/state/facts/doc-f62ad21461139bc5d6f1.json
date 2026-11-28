@@ -1,0 +1,330 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-f62ad21461139bc5d6f1",
+ "filename": "registry_extract-REG-60115349.html",
+ "sha256": "1032bca9c5ab02439e8d81a2b13a535a9ce18d8a659244085f42527d8b6b2359",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-1e037c8c3c7c2976",
+   "document_id": "doc-f62ad21461139bc5d6f1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Brannock",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-60115349",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Brannock",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e6b02b37d0604c98",
+   "document_id": "doc-f62ad21461139bc5d6f1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-60115349",
+   "value": "REG-60115349",
+   "date": null,
+   "quote": "Registration number: REG-60115349",
+   "locator": "div \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dbbc8028504f9060",
+   "document_id": "doc-f62ad21461139bc5d6f1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Elkstone Advisors",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-60115349",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Elkstone Advisors",
+   "locator": "cell \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2305d04eae0b29bb",
+   "document_id": "doc-f62ad21461139bc5d6f1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-60115349",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "cell \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-248f194cd9e90083",
+   "document_id": "doc-f62ad21461139bc5d6f1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-60115349",
+   "value": "State of Brannock",
+   "date": null,
+   "quote": "Jurisdiction: State of Brannock",
+   "locator": "cell \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6ad0f9c7b0da1c56",
+   "document_id": "doc-f62ad21461139bc5d6f1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-60115349",
+   "value": "2015-07-26",
+   "date": "2015-07-26",
+   "quote": "Incorporated on: 26 Jul 2015",
+   "locator": "cell \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1ee12a75ed97bc44",
+   "document_id": "doc-f62ad21461139bc5d6f1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-60115349",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "cell \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6a932cdf3597bb73",
+   "document_id": "doc-f62ad21461139bc5d6f1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-60115349",
+   "value": "3279 Harbor Road; Harlow Bay",
+   "date": null,
+   "quote": "Registered address: 3279 Harbor Road; Harlow Bay",
+   "locator": "cell \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cb550f22ded0c28f",
+   "document_id": "doc-f62ad21461139bc5d6f1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Pavel R. Wesley",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Elkstone Advisors",
+   "value": "100 percent",
+   "date": "2015-07-26",
+   "quote": "Pavel R. Wesley | 100 percent | 26 Jul 2015",
+   "locator": "lines \"Members\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Pavel R. Wesley",
+    "Holding": "100 percent",
+    "Since": "2015-07-26"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8259c66861186ee8",
+   "document_id": "doc-f62ad21461139bc5d6f1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-60115349",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Members\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a8c3b85c72c47fc6",
+   "document_id": "doc-f62ad21461139bc5d6f1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-60115349",
+   "value": "2015-07-26",
+   "date": "2015-07-26",
+   "quote": "Since: 26 Jul 2015",
+   "locator": "lines \"Members\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-79e1d6a8f0cb29ba",
+   "document_id": "doc-f62ad21461139bc5d6f1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Pavel R. Wesley",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Elkstone Advisors",
+   "value": "manager",
+   "date": "2015-07-26",
+   "quote": "Pavel R. Wesley | manager | 26 Jul 2015",
+   "locator": "lines \"Managers and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Pavel R. Wesley",
+    "Role": "manager",
+    "Appointed on": "2015-07-26"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b851ed256bda1fbe",
+   "document_id": "doc-f62ad21461139bc5d6f1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-60115349",
+   "value": "manager",
+   "date": null,
+   "quote": "Role: manager",
+   "locator": "lines \"Managers and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5465e442d6b2714f",
+   "document_id": "doc-f62ad21461139bc5d6f1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-60115349",
+   "value": "2015-07-26",
+   "date": "2015-07-26",
+   "quote": "Appointed on: 26 Jul 2015",
+   "locator": "lines \"Managers and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

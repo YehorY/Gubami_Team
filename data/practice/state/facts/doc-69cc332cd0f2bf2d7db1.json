@@ -1,0 +1,354 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-69cc332cd0f2bf2d7db1",
+ "filename": "timesheet-p-00064.csv",
+ "sha256": "700d1794fbbfce6b2b1427a40fa90ff957f58259eab0a970d5cb20d13199eb8f",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-5e7f2e3c6c1f6d86",
+   "document_id": "doc-69cc332cd0f2bf2d7db1",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0040943"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00064",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4574b7748999ca3d",
+   "document_id": "doc-69cc332cd0f2bf2d7db1",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0040943"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Kenji W. Everford",
+   "person_id": "p-00064",
+   "resolution": "id",
+   "counterparty": "p-00064",
+   "value": "145397",
+   "date": null,
+   "quote": "Employee number: 145397",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-274799a201bd6d2c",
+   "document_id": "doc-69cc332cd0f2bf2d7db1",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0040943"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Kenji W. Everford",
+   "person_id": "p-00064",
+   "resolution": "id",
+   "counterparty": "p-00064",
+   "value": null,
+   "date": null,
+   "quote": "Name: Kenji W. Everford",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-357a7769aeccb6a2",
+   "document_id": "doc-69cc332cd0f2bf2d7db1",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0040943"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Kenji W. Everford",
+   "person_id": "p-00064",
+   "resolution": "id",
+   "counterparty": "p-00064",
+   "value": "p-00064",
+   "date": null,
+   "quote": "Person ID: p-00064",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dc2b60dcc83f3b66",
+   "document_id": "doc-69cc332cd0f2bf2d7db1",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0040943"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Kenji W. Everford",
+   "person_id": "p-00064",
+   "resolution": "id",
+   "counterparty": "p-00064",
+   "value": "2025-05",
+   "date": null,
+   "quote": "2025-05 | 160 | 8 | 1 | GJ-2025-0015702",
+   "locator": "table 1 row 1",
+   "details": {
+    "Period": "2025-05",
+    "Regular hours": "160",
+    "Overtime hours": "8",
+    "Days absent": "1",
+    "Payslip journal": "GJ-2025-0015702"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f9798988c873e6b0",
+   "document_id": "doc-69cc332cd0f2bf2d7db1",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0040943"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Kenji W. Everford",
+   "person_id": "p-00064",
+   "resolution": "id",
+   "counterparty": "p-00064",
+   "value": "2025-06",
+   "date": null,
+   "quote": "2025-06 | 160 | 8 | 0 | GJ-2025-0019325",
+   "locator": "table 1 row 2",
+   "details": {
+    "Period": "2025-06",
+    "Regular hours": "160",
+    "Overtime hours": "8",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0019325"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7c5d31a12d195a11",
+   "document_id": "doc-69cc332cd0f2bf2d7db1",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0040943"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Kenji W. Everford",
+   "person_id": "p-00064",
+   "resolution": "id",
+   "counterparty": "p-00064",
+   "value": "2025-07",
+   "date": null,
+   "quote": "2025-07 | 160 | 8 | 1 | GJ-2025-0022735",
+   "locator": "table 1 row 3",
+   "details": {
+    "Period": "2025-07",
+    "Regular hours": "160",
+    "Overtime hours": "8",
+    "Days absent": "1",
+    "Payslip journal": "GJ-2025-0022735"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-af1c0bf124f51897",
+   "document_id": "doc-69cc332cd0f2bf2d7db1",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0040943"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Kenji W. Everford",
+   "person_id": "p-00064",
+   "resolution": "id",
+   "counterparty": "p-00064",
+   "value": "2025-08",
+   "date": null,
+   "quote": "2025-08 | 160 | 8 | 0 | GJ-2025-0026091",
+   "locator": "table 1 row 4",
+   "details": {
+    "Period": "2025-08",
+    "Regular hours": "160",
+    "Overtime hours": "8",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0026091"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-de41ca97d71f6f20",
+   "document_id": "doc-69cc332cd0f2bf2d7db1",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0040943"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Kenji W. Everford",
+   "person_id": "p-00064",
+   "resolution": "id",
+   "counterparty": "p-00064",
+   "value": "2025-09",
+   "date": null,
+   "quote": "2025-09 | 160 | 8 | 1 | GJ-2025-0029711",
+   "locator": "table 1 row 5",
+   "details": {
+    "Period": "2025-09",
+    "Regular hours": "160",
+    "Overtime hours": "8",
+    "Days absent": "1",
+    "Payslip journal": "GJ-2025-0029711"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1748d192ba7a6c26",
+   "document_id": "doc-69cc332cd0f2bf2d7db1",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0040943"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Kenji W. Everford",
+   "person_id": "p-00064",
+   "resolution": "id",
+   "counterparty": "p-00064",
+   "value": "2025-10",
+   "date": null,
+   "quote": "2025-10 | 160 | 8 | 0 | GJ-2025-0033527",
+   "locator": "table 1 row 6",
+   "details": {
+    "Period": "2025-10",
+    "Regular hours": "160",
+    "Overtime hours": "8",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0033527"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-25e83998eca3c2e6",
+   "document_id": "doc-69cc332cd0f2bf2d7db1",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0040943"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Kenji W. Everford",
+   "person_id": "p-00064",
+   "resolution": "id",
+   "counterparty": "p-00064",
+   "value": "2025-11",
+   "date": null,
+   "quote": "2025-11 | 160 | 8 | 0 | GJ-2025-0037332",
+   "locator": "table 1 row 7",
+   "details": {
+    "Period": "2025-11",
+    "Regular hours": "160",
+    "Overtime hours": "8",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0037332"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1723f454b99bda4b",
+   "document_id": "doc-69cc332cd0f2bf2d7db1",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0040943"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Kenji W. Everford",
+   "person_id": "p-00064",
+   "resolution": "id",
+   "counterparty": "p-00064",
+   "value": "2025-12",
+   "date": null,
+   "quote": "2025-12 | 160 | 8 | 0 | GJ-2025-0040943",
+   "locator": "table 1 row 8",
+   "details": {
+    "Period": "2025-12",
+    "Regular hours": "160",
+    "Overtime hours": "8",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0040943"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3fb38fecef015147",
+   "document_id": "doc-69cc332cd0f2bf2d7db1",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0040943"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Kenji W. Everford",
+   "person_id": "p-00064",
+   "resolution": "id",
+   "counterparty": "p-00064",
+   "value": "2026-01",
+   "date": null,
+   "quote": "2026-01 | 160 | 8 | 0 | GJ-2026-0044192",
+   "locator": "table 1 row 9",
+   "details": {
+    "Period": "2026-01",
+    "Regular hours": "160",
+    "Overtime hours": "8",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2026-0044192"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

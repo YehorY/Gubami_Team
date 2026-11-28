@@ -1,0 +1,224 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-66871b51e96b3c520fa5",
+ "filename": "sales_order-35944.html",
+ "sha256": "ec29d7e8125ce19d5f03ec7e3b3c670a7933f250f860a48947bccfaa20fe5463",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-b71bd3676fe9fc2c",
+   "document_id": "doc-66871b51e96b3c520fa5",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635629",
+   "value": "SO-635629",
+   "date": null,
+   "quote": "Sales order: SO-635629",
+   "locator": "ref \"Sales order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ff54554b9b1296ce",
+   "document_id": "doc-66871b51e96b3c520fa5",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "party",
+   "label": "Customer",
+   "subject_name": "Merrmere Deep Space Mining LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635629",
+   "value": "customer-000314",
+   "date": null,
+   "quote": "Customer: Merrmere Deep Space Mining LLC (customer-000314)",
+   "locator": "cell \"Customer\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-63fcbf7c5b445bd4",
+   "document_id": "doc-66871b51e96b3c520fa5",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "field",
+   "label": "Customer order reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635629",
+   "value": "CPO-473037",
+   "date": null,
+   "quote": "Customer order reference: CPO-473037",
+   "locator": "cell \"Customer order reference\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fb2f44f46840b487",
+   "document_id": "doc-66871b51e96b3c520fa5",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "field",
+   "label": "Order type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635629",
+   "value": "goods",
+   "date": null,
+   "quote": "Order type: goods",
+   "locator": "cell \"Order type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b96eb2e2849a0d16",
+   "document_id": "doc-66871b51e96b3c520fa5",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "sales_rep",
+   "label": "Sales representative",
+   "subject_name": "Anton L. Thornwick",
+   "person_id": "p-00243",
+   "resolution": "id",
+   "counterparty": "SO-635629",
+   "value": null,
+   "date": null,
+   "quote": "Sales representative: Anton L. Thornwick (p-00243)",
+   "locator": "cell \"Sales representative\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-28710bf127baa51a",
+   "document_id": "doc-66871b51e96b3c520fa5",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "overridden_by",
+   "label": "Billing release overridden by",
+   "subject_name": "Laura E. Winwood",
+   "person_id": "p-00167",
+   "resolution": "id",
+   "counterparty": "SO-635629",
+   "value": null,
+   "date": null,
+   "quote": "Billing release overridden by: Laura E. Winwood (p-00167)",
+   "locator": "cell \"Billing release overridden by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-468b9fc0c235da18",
+   "document_id": "doc-66871b51e96b3c520fa5",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "amount",
+   "label": "Net order value",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635629",
+   "value": "2864.12",
+   "date": null,
+   "quote": "Net order value: USD 2,864.12",
+   "locator": "table.totals row \"Net order value\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e4c2f073b14a49da",
+   "document_id": "doc-66871b51e96b3c520fa5",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635629",
+   "value": "P-04",
+   "date": null,
+   "quote": "P-04 | Spare parts kit Mk III | 14 each | 194.15 | 2,718.10",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "P-04",
+    "Description": "Spare parts kit Mk III",
+    "Quantity": "14 each",
+    "Unit price": "194.15",
+    "Amount": "2718.10"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-69d9ff74e14f7e0c",
+   "document_id": "doc-66871b51e96b3c520fa5",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635629",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 146.02 | 146.02",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "146.02",
+    "Amount": "146.02"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

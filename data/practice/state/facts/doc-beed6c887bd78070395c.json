@@ -1,5 +1,5 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-beed6c887bd78070395c",
  "filename": "entry_correspondence-14650.html",
  "sha256": "34463a96bd1a6b07c143127e7492d83b146df00a2d3d1b54d0ee758cbffe473e",
@@ -8,6 +8,7 @@
  "llm_steps": [
   "messages"
  ],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -228,5 +229,36 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": null,
+   "read_at": null,
+   "sha256": "34463a96bd1a6b07c143127e7492d83b146df00a2d3d1b54d0ee758cbffe473e",
+   "sent": "message bodies",
+   "reconstructed": true,
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Emil K. Merwood",
+     "label": null,
+     "value": "Requests confirmation that the goods or services for 697613 were received.",
+     "counterparty": "Mei P. Hartson (p-00169)",
+     "date": "2025-05-14",
+     "quote": "Please confirm the goods or services for 697613 were received so the invoice can be released.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Emil K. Merwood",
+     "label": null,
+     "value": "Requests confirmation that the goods or services for 893201 were received.",
+     "counterparty": "Mei P. Hartson (p-00169)",
+     "date": "2025-08-20",
+     "quote": "Please confirm the goods or services for 893201 were received so the invoice can be released.",
+     "message_index": 2
+    }
+   ]
+  }
+ }
 }

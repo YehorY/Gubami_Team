@@ -1,5 +1,5 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-543c9e0caee555b81f04",
  "filename": "entry_correspondence-28949.html",
  "sha256": "b12215d32a46543db3845439ad206fbfbe7effa5f016507965181d7df9beb2fe",
@@ -8,6 +8,7 @@
  "llm_steps": [
   "messages"
  ],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -304,5 +305,46 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": null,
+   "read_at": null,
+   "sha256": "b12215d32a46543db3845439ad206fbfbe7effa5f016507965181d7df9beb2fe",
+   "sent": "message bodies",
+   "reconstructed": true,
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Lena T. Winley",
+     "label": null,
+     "value": "Requests to process the invoices against the same order.",
+     "counterparty": "Aisha V. Blackwick (p-00159)",
+     "date": "2025-02-06",
+     "quote": "Both stages are complete; please process the invoices against the same order.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick",
+     "label": null,
+     "value": "Requests to prioritise PO-64218 in the next run.",
+     "counterparty": "Lena T. Winley (p-00349)",
+     "date": "2025-08-13",
+     "quote": "Please prioritise PO-64218 in the next run; the supplier is holding the following delivery.",
+     "message_index": 2
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick",
+     "label": null,
+     "value": "Requests to prioritise PO-65370 in the next run.",
+     "counterparty": "Lena T. Winley (p-00349)",
+     "date": "2025-10-28",
+     "quote": "Please prioritise PO-65370 in the next run; the supplier is holding the following delivery.",
+     "message_index": 3
+    }
+   ]
+  }
+ }
 }

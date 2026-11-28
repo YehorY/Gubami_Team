@@ -1,0 +1,146 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-05023a32b8b53e5d17bf",
+ "filename": "payee_setup-ACCT-695005515252.html",
+ "sha256": "e4f11c975558061ff9be2f5fded8b89f2ef929b2bb5e8946aa926d7e0390c36e",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-e78f6e271d98c170",
+   "document_id": "doc-05023a32b8b53e5d17bf",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0041247"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-695005515252",
+   "value": "ACCT-695005515252",
+   "date": null,
+   "quote": "Account: ACCT-695005515252",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-64167079abc4ddb6",
+   "document_id": "doc-05023a32b8b53e5d17bf",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0041247"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Peter G. Elmson",
+   "person_id": "p-00160",
+   "resolution": "name",
+   "counterparty": "ACCT-695005515252",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Peter G. Elmson",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-642379422cfb733b",
+   "document_id": "doc-05023a32b8b53e5d17bf",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0041247"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-695005515252",
+   "value": "9782 Mill Road; Harlow Bay",
+   "date": null,
+   "quote": "Address as keyed: 9782 Mill Road; Harlow Bay",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-22b98ac0af0cbcfa",
+   "document_id": "doc-05023a32b8b53e5d17bf",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0041247"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-695005515252",
+   "value": "payroll bank form",
+   "date": null,
+   "quote": "Set up from: payroll bank form",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a1067a49c4725706",
+   "document_id": "doc-05023a32b8b53e5d17bf",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0041247"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-695005515252",
+   "value": "2025-01-14",
+   "date": "2025-01-14",
+   "quote": "First paid on: 2025-01-14",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a038382c0b82fe6a",
+   "document_id": "doc-05023a32b8b53e5d17bf",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0041247"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-695005515252",
+   "value": "GJ-2025-0000891",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000891",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

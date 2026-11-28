@@ -1,5 +1,5 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-2946b3fc453433686d01",
  "filename": "wire_instruction-28490.pdf",
  "sha256": "4f711140a6d377649eb80b9cfa00800001fcddbcb5cea1477b236047939ccfd3",
@@ -8,6 +8,7 @@
  "llm_steps": [
   "document"
  ],
+ "llm_error": null,
  "parse_warnings": [
   "review: the parser read party 'Dunmore Credit Bank' at page 1 line 23-24; Gemini did not confirm it",
   "review: Gemini read party 'Brightwater Mutual'; the parser did not"
@@ -343,5 +344,145 @@
    "unverified_quote": false,
    "needs_review": true
   }
- ]
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:13:40Z",
+   "sha256": "4f711140a6d377649eb80b9cfa00800001fcddbcb5cea1477b236047939ccfd3",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Wire reference",
+     "value": "WIRE-4046",
+     "counterparty": null,
+     "date": null,
+     "quote": "Wire reference WIRE-4046",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Value date",
+     "value": "2025-09-15",
+     "counterparty": null,
+     "date": null,
+     "quote": "Value date 2025-09-15",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "AMOUNT",
+     "value": "USD 29,605.07",
+     "counterparty": null,
+     "date": null,
+     "quote": "AMOUNT USD 29,605.07",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "TO",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "TO Dunmore Credit Bank",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Journal entry",
+     "value": "GJ-2025-0028490",
+     "counterparty": null,
+     "date": null,
+     "quote": "Journal entry GJ-2025-0028490",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Voucher",
+     "value": "JV-002144",
+     "counterparty": null,
+     "date": null,
+     "quote": "Voucher JV-002144",
+     "message_index": null
+    },
+    {
+     "kind": "bank_account",
+     "subject_name": null,
+     "label": "Debit account",
+     "value": "ACCT-124220711502",
+     "counterparty": null,
+     "date": null,
+     "quote": "Debit account ACCT-124220711502",
+     "message_index": null
+    },
+    {
+     "kind": "beneficiary",
+     "subject_name": "Ostside Realty",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Beneficiary name Ostside Realty",
+     "message_index": null
+    },
+    {
+     "kind": "payee_account",
+     "subject_name": null,
+     "label": "Beneficiary account",
+     "value": "ACCT-679902464252",
+     "counterparty": null,
+     "date": null,
+     "quote": "Beneficiary account ACCT-679902464252",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Brightwater Mutual",
+     "label": "Beneficiary bank",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Beneficiary bank Brightwater Mutual",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Purpose",
+     "value": "per agreement - Ostside Realty",
+     "counterparty": null,
+     "date": null,
+     "quote": "Purpose per agreement - Ostside Realty",
+     "message_index": null
+    },
+    {
+     "kind": "prepared_by",
+     "subject_name": "Kofi D. Mercombe (p-00197)",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Prepared by Kofi D. Mercombe (p-00197)",
+     "message_index": null
+    },
+    {
+     "kind": "approved_by",
+     "subject_name": "Kofi D. Mercombe (p-00197)",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Approved by Kofi D. Mercombe (p-00197)",
+     "message_index": null
+    }
+   ]
+  }
+ }
 }

@@ -1,5 +1,5 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-823f5bfa016a74857bdc",
  "filename": "customer_invoice-41419.pdf",
  "sha256": "edebd8107360d64650833239fab67269e792df6e06692dd2f93535ce2e73d844",
@@ -8,6 +8,7 @@
  "llm_steps": [
   "document"
  ],
+ "llm_error": null,
  "parse_warnings": [
   "review: the parser read party 'Monstone Deep Space Mining Corp' at page 1 line 12-13; Gemini did not confirm it",
   "review: Gemini read party 'Anron Manufacturing, Inc.'; the parser did not",
@@ -466,5 +467,175 @@
    "unverified_quote": false,
    "needs_review": true
   }
- ]
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:13:42Z",
+   "sha256": "edebd8107360d64650833239fab67269e792df6e06692dd2f93535ce2e73d844",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "party",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Anron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "7751 Birch Road",
+     "counterparty": null,
+     "date": null,
+     "quote": "7751 Birch Road",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "Wexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "Wexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "No.",
+     "value": "INV-40595",
+     "counterparty": null,
+     "date": null,
+     "quote": "No. INV-40595",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Date",
+     "value": "2025-12-29",
+     "counterparty": null,
+     "date": null,
+     "quote": "Date 2025-12-29",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "BILL TO",
+     "value": "Monstone Deep Space Mining Corp",
+     "counterparty": null,
+     "date": null,
+     "quote": "Monstone Deep Space Mining Corp",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "8985 Quarry Road",
+     "counterparty": null,
+     "date": null,
+     "quote": "8985 Quarry Road",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "Brightwater",
+     "counterparty": null,
+     "date": null,
+     "quote": "Brightwater",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Customer ID",
+     "value": "customer-000389",
+     "counterparty": null,
+     "date": null,
+     "quote": "Customer ID customer-000389",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Sales order",
+     "value": "SO-636515",
+     "counterparty": null,
+     "date": null,
+     "quote": "Sales order SO-636515",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Customer order reference",
+     "value": "CPO-413209",
+     "counterparty": null,
+     "date": null,
+     "quote": "Customer order reference CPO-413209",
+     "message_index": null
+    },
+    {
+     "kind": "payment_terms",
+     "subject_name": null,
+     "label": "Payment terms",
+     "value": "45 days",
+     "counterparty": null,
+     "date": null,
+     "quote": "Payment terms 45 days",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Delivery terms",
+     "value": "DDP buyer site",
+     "counterparty": null,
+     "date": null,
+     "quote": "Delivery terms DDP buyer site",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Net",
+     "value": "14,296.05",
+     "counterparty": null,
+     "date": null,
+     "quote": "Net 14,296.05",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Sales tax",
+     "value": "929.24",
+     "counterparty": null,
+     "date": null,
+     "quote": "Sales tax 929.24",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total",
+     "value": "USD 15,225.29",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total USD 15,225.29",
+     "message_index": null
+    }
+   ]
+  }
+ }
 }

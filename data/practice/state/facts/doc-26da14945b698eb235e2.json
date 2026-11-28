@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-26da14945b698eb235e2",
  "filename": "customer_invoice-37940.html",
  "sha256": "c400b012d9c846d12d0494b07a54db07667b08c9c3b454ca620f27a90aafe5bd",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -378,5 +379,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

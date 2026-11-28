@@ -1,0 +1,102 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-37c809515aae799d3c74",
+ "filename": "account_holder-ACCT-695005515252.html",
+ "sha256": "7297c3c546892e7e4bf884210d25235f4f2eeb17a37fdc59889832d404674880",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-e5facd2355932a35",
+   "document_id": "doc-37c809515aae799d3c74",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0041247"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-695005515252",
+   "value": "ACCT-695005515252",
+   "date": null,
+   "quote": "Account: ACCT-695005515252",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9930974ca50236d1",
+   "document_id": "doc-37c809515aae799d3c74",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0041247"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Peter G. Elmson",
+   "person_id": "p-00160",
+   "resolution": "name",
+   "counterparty": "ACCT-695005515252",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Peter G. Elmson",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-82aada790fd2363f",
+   "document_id": "doc-37c809515aae799d3c74",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0041247"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-695005515252",
+   "value": "9782 Mill Road; Harlow Bay",
+   "date": null,
+   "quote": "Holder address: 9782 Mill Road; Harlow Bay",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c1c8d99f094178ab",
+   "document_id": "doc-37c809515aae799d3c74",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0041247"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-695005515252",
+   "value": "Brightwater Mutual",
+   "date": null,
+   "quote": "Bank: Brightwater Mutual",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

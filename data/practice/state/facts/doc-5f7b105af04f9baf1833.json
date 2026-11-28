@@ -1,0 +1,312 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-5f7b105af04f9baf1833",
+ "filename": "registry_extract-REG-15050141.html",
+ "sha256": "3e6660fb4068f0c7a60da7ce69c3c57fc3f557f47b847f0ed1b8e60b210e2ffc",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-c7f5a0ea20674a83",
+   "document_id": "doc-5f7b105af04f9baf1833",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041477"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Wenlow",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-15050141",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Wenlow",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c77041f75473d908",
+   "document_id": "doc-5f7b105af04f9baf1833",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041477"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-15050141",
+   "value": "REG-15050141",
+   "date": null,
+   "quote": "Registration number: REG-15050141",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f0b58bed860e8d57",
+   "document_id": "doc-5f7b105af04f9baf1833",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041477"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Iskcrest Prospecting LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-15050141",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Iskcrest Prospecting LLC",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3d0cd5d6baca0829",
+   "document_id": "doc-5f7b105af04f9baf1833",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041477"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-15050141",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bacd80097249e674",
+   "document_id": "doc-5f7b105af04f9baf1833",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041477"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-15050141",
+   "value": "State of Wenlow",
+   "date": null,
+   "quote": "Jurisdiction: State of Wenlow",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-de22501b84ca757f",
+   "document_id": "doc-5f7b105af04f9baf1833",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041477"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-15050141",
+   "value": "2014-09-27",
+   "date": "2014-09-27",
+   "quote": "Incorporated on: 2014-09-27",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9a6f7ebc8219c8b1",
+   "document_id": "doc-5f7b105af04f9baf1833",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041477"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-15050141",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-034d1869dd1990b3",
+   "document_id": "doc-5f7b105af04f9baf1833",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041477"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-15050141",
+   "value": "9732 Rowan Lane; Tolland",
+   "date": null,
+   "quote": "Registered address: 9732 Rowan Lane; Tolland",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f41f2b62f9522276",
+   "document_id": "doc-5f7b105af04f9baf1833",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041477"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Odile Y. Carrworth",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Iskcrest Prospecting LLC",
+   "value": "50 percent",
+   "date": "2014-09-27",
+   "quote": "Odile Y. Carrworth | 50 percent | 2014-09-27",
+   "locator": "lines \"Members\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Odile Y. Carrworth",
+    "Holding": "50 percent",
+    "Since": "2014-09-27"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-01fc3dd6f6d94950",
+   "document_id": "doc-5f7b105af04f9baf1833",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041477"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Susan D. Fenford",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Iskcrest Prospecting LLC",
+   "value": "50 percent",
+   "date": "2014-09-27",
+   "quote": "Susan D. Fenford | 50 percent | 2014-09-27",
+   "locator": "lines \"Members\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Susan D. Fenford",
+    "Holding": "50 percent",
+    "Since": "2014-09-27"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-120582f8e13cb4b6",
+   "document_id": "doc-5f7b105af04f9baf1833",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041477"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Susan D. Fenford",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Iskcrest Prospecting LLC",
+   "value": "manager",
+   "date": "2014-09-27",
+   "quote": "Susan D. Fenford | manager | 2014-09-27",
+   "locator": "lines \"Managers and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Susan D. Fenford",
+    "Role": "manager",
+    "Appointed on": "2014-09-27"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-87d6fd9713d5fb6f",
+   "document_id": "doc-5f7b105af04f9baf1833",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041477"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-15050141",
+   "value": "manager",
+   "date": null,
+   "quote": "Role: manager",
+   "locator": "lines \"Managers and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3f6eacf2eef1bac0",
+   "document_id": "doc-5f7b105af04f9baf1833",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041477"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-15050141",
+   "value": "2014-09-27",
+   "date": "2014-09-27",
+   "quote": "Appointed on: 2014-09-27",
+   "locator": "lines \"Managers and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

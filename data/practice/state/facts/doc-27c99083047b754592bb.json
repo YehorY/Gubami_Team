@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-27c99083047b754592bb",
  "filename": "account_holder-ACCT-872223470767.html",
  "sha256": "80dd1c6bf6720d1fb9e7109cd7b4cb08ed19dd3fb557b37da89d567c55a4d83e",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -13,7 +14,8 @@
    "document_id": "doc-27c99083047b754592bb",
    "doc_kind": "account_holder",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "bank_account",
    "label": "Account",
@@ -35,7 +37,8 @@
    "document_id": "doc-27c99083047b754592bb",
    "doc_kind": "account_holder",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "account_holder",
    "label": "Account holder",
@@ -57,7 +60,8 @@
    "document_id": "doc-27c99083047b754592bb",
    "doc_kind": "account_holder",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "address",
    "label": "Holder address",
@@ -79,7 +83,8 @@
    "document_id": "doc-27c99083047b754592bb",
    "doc_kind": "account_holder",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "field",
    "label": "Bank",
@@ -96,5 +101,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

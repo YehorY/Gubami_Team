@@ -1,5 +1,5 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-4a116a36193e68b97747",
  "filename": "entry_correspondence-19843.html",
  "sha256": "4bb43b8adc666f5c763f8bee1db91d6a26ffd44354d610201e2448df15620210",
@@ -8,6 +8,7 @@
  "llm_steps": [
   "messages"
  ],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -152,5 +153,26 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": null,
+   "read_at": null,
+   "sha256": "4bb43b8adc666f5c763f8bee1db91d6a26ffd44354d610201e2448df15620210",
+   "sent": "message bodies",
+   "reconstructed": true,
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Mei P. Hartson",
+     "label": null,
+     "value": "Requests confirmation that goods or services for PO-60489 were received.",
+     "counterparty": "Nora L. Oakford (p-00245)",
+     "date": "2025-01-22",
+     "quote": "Please confirm the goods or services for PO-60489 were received so the invoice can be released.",
+     "message_index": 1
+    }
+   ]
+  }
+ }
 }

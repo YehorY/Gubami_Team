@@ -1,11 +1,14 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-068bc8960ae568b293b2",
  "filename": "entry_correspondence-26068.html",
  "sha256": "ec7140a153236389aec3d85a36387e4df33a67573e381677fe8aa978a7892915",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -181,6 +184,80 @@
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
+  },
+  {
+   "fact_id": "fact-89b01c7653be5bb0",
+   "document_id": "doc-068bc8960ae568b293b2",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0026068"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "The supplier",
+   "value": "States that the supplier has changed their bank and requests the new details be used for reissued invoices.",
+   "date": "2025-02-09",
+   "quote": "The supplier has changed bank. The notice is on the supplier record; please use it for the reissued invoices.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3c64b78d67bd2653",
+   "document_id": "doc-068bc8960ae568b293b2",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0026068"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "The supplier",
+   "value": "States that the supplier has reissued an invoice under a new number and requests it be processed against the same order.",
+   "date": "2025-10-30",
+   "quote": "The supplier has reissued an invoice under a new number for the second part of the order. Please process it against the same order.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:14:16Z",
+   "sha256": "ec7140a153236389aec3d85a36387e4df33a67573e381677fe8aa978a7892915",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Callum E. Northwood (p-00019)",
+     "label": null,
+     "value": "States that the supplier has changed their bank and requests the new details be used for reissued invoices.",
+     "counterparty": "The supplier",
+     "date": "2025-02-09",
+     "quote": "The supplier has changed bank. The notice is on the supplier record; please use it for the reissued invoices.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Callum E. Northwood (p-00019)",
+     "label": null,
+     "value": "States that the supplier has reissued an invoice under a new number and requests it be processed against the same order.",
+     "counterparty": "The supplier",
+     "date": "2025-10-30",
+     "quote": "The supplier has reissued an invoice under a new number for the second part of the order. Please process it against the same order.",
+     "message_index": 2
+    }
+   ]
+  }
+ }
 }

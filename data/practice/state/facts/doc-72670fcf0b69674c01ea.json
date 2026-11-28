@@ -1,0 +1,242 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-72670fcf0b69674c01ea",
+ "filename": "entry_change_history-41030.csv",
+ "sha256": "66644a4e17795c4796e369a2afb0c34a0f3666cabcc9739765a4ac6dc23743c9",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-5262f8b3cb971d67",
+   "document_id": "doc-72670fcf0b69674c01ea",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0041030",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9398ebf05586e3e5",
+   "document_id": "doc-72670fcf0b69674c01ea",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0041030",
+   "value": "GJ-2025-0041030",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0041030",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a4b179a94a3489fc",
+   "document_id": "doc-72670fcf0b69674c01ea",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "field",
+   "label": "Records",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0041030",
+   "value": "GJ-2025-0041030, p-00082",
+   "date": null,
+   "quote": "Records: GJ-2025-0041030, p-00082",
+   "locator": "header \"Records\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-56004088e9f911a0",
+   "document_id": "doc-72670fcf0b69674c01ea",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "field",
+   "label": "Further changes",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0041030",
+   "value": "no",
+   "date": null,
+   "quote": "Further changes: no",
+   "locator": "header \"Further changes\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a97da359a58598a2",
+   "document_id": "doc-72670fcf0b69674c01ea",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "date",
+   "label": "Changed at",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0041030",
+   "value": "2025-05-07T17:07",
+   "date": "2025-05-07",
+   "quote": "Changed at: 2025-05-07 17:07",
+   "locator": "table 1 row 1 col \"Changed at\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fa48b9fbf2c31642",
+   "document_id": "doc-72670fcf0b69674c01ea",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "changed_by",
+   "label": "Changed by",
+   "subject_name": "Lucas K. Fairmore",
+   "person_id": "p-00343",
+   "resolution": "id",
+   "counterparty": "p-00082",
+   "value": "record",
+   "date": "2025-05-07",
+   "quote": "2025-05-07 17:07 | Lucas K. Fairmore (p-00343) | p-00082 | people | record | - | created",
+   "locator": "table 1 row 1 col \"Changed by\"",
+   "details": {
+    "Changed at": "2025-05-07T17:07",
+    "Changed by": "Lucas K. Fairmore (p-00343)",
+    "Record": "p-00082",
+    "Record type": "people",
+    "Field": "record",
+    "Old value": "",
+    "New value": "created"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-881839fd3cd24f61",
+   "document_id": "doc-72670fcf0b69674c01ea",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "field",
+   "label": "Record",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0041030",
+   "value": "p-00082",
+   "date": null,
+   "quote": "Record: p-00082",
+   "locator": "table 1 row 1 col \"Record\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9e35013ee91278de",
+   "document_id": "doc-72670fcf0b69674c01ea",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "field",
+   "label": "Record type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0041030",
+   "value": "people",
+   "date": null,
+   "quote": "Record type: people",
+   "locator": "table 1 row 1 col \"Record type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5c151d7dba426882",
+   "document_id": "doc-72670fcf0b69674c01ea",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "field",
+   "label": "Field",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0041030",
+   "value": "record",
+   "date": null,
+   "quote": "Field: record",
+   "locator": "table 1 row 1 col \"Field\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-61f7e7f8a93deabb",
+   "document_id": "doc-72670fcf0b69674c01ea",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "field",
+   "label": "New value",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0041030",
+   "value": "created",
+   "date": null,
+   "quote": "New value: created",
+   "locator": "table 1 row 1 col \"New value\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

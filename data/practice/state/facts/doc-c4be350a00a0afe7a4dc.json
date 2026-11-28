@@ -1,5 +1,5 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-c4be350a00a0afe7a4dc",
  "filename": "expense_receipt-5760.1.pdf",
  "sha256": "1158da3a793b978af8e83141b56929560b5112222aa939a53090f06289e107b5",
@@ -8,6 +8,7 @@
  "llm_steps": [
   "document"
  ],
+ "llm_error": null,
  "parse_warnings": [
   "review: Gemini read payee_name 'GRANARY KITCHEN'; the parser did not",
   "review: Gemini read 7 other fact(s) the parser did not"
@@ -189,5 +190,95 @@
    "unverified_quote": true,
    "needs_review": true
   }
- ]
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:13:24Z",
+   "sha256": "1158da3a793b978af8e83141b56929560b5112222aa939a53090f06289e107b5",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "payee_name",
+     "subject_name": "GRANARY KITCHEN",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "GRANARY KITCHEN",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "102 Foundry Street Tolland",
+     "counterparty": null,
+     "date": null,
+     "quote": "102 Foundry Street Tolland",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Receipt No.",
+     "value": "R7456106",
+     "counterparty": null,
+     "date": null,
+     "quote": "Receipt No. R7456106",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Date",
+     "value": "February 1, 2025",
+     "counterparty": null,
+     "date": null,
+     "quote": "Date February 1, 2025",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Paid by",
+     "value": "personal card",
+     "counterparty": null,
+     "date": null,
+     "quote": "Paid by personal card",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Meals and entertainment",
+     "value": "49.21",
+     "counterparty": null,
+     "date": null,
+     "quote": "Meals and entertainment 49.21",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Tax",
+     "value": "2.95",
+     "counterparty": null,
+     "date": null,
+     "quote": "Tax 2.95",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total",
+     "value": "USD 52.16",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total USD 52.16",
+     "message_index": null
+    }
+   ]
+  }
+ }
 }

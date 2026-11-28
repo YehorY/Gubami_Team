@@ -1,0 +1,224 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-5a60bff9f386c504fd6e",
+ "filename": "sales_order-28654.html",
+ "sha256": "55a7c3c57d4703c8c5aef9fb726414ea708fefaa611592fc51d55f0131d641f3",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-44ebfb2333a3b51d",
+   "document_id": "doc-5a60bff9f386c504fd6e",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-634422",
+   "value": "SO-634422",
+   "date": null,
+   "quote": "Sales order: SO-634422",
+   "locator": "ref \"Sales order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a8455454553b6cdc",
+   "document_id": "doc-5a60bff9f386c504fd6e",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "party",
+   "label": "Customer",
+   "subject_name": "Selmont Mining Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-634422",
+   "value": "customer-000511",
+   "date": null,
+   "quote": "Customer: Selmont Mining Inc (customer-000511)",
+   "locator": "cell \"Customer\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a22eff53ea5a8b11",
+   "document_id": "doc-5a60bff9f386c504fd6e",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "field",
+   "label": "Customer order reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-634422",
+   "value": "CPO-645459",
+   "date": null,
+   "quote": "Customer order reference: CPO-645459",
+   "locator": "cell \"Customer order reference\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bc5a0dbf874b8d3b",
+   "document_id": "doc-5a60bff9f386c504fd6e",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "field",
+   "label": "Order type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-634422",
+   "value": "goods",
+   "date": null,
+   "quote": "Order type: goods",
+   "locator": "cell \"Order type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a06e54842ed86511",
+   "document_id": "doc-5a60bff9f386c504fd6e",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "sales_rep",
+   "label": "Sales representative",
+   "subject_name": "Leslie K. Dunman",
+   "person_id": "p-00115",
+   "resolution": "id",
+   "counterparty": "SO-634422",
+   "value": null,
+   "date": null,
+   "quote": "Sales representative: Leslie K. Dunman (p-00115)",
+   "locator": "cell \"Sales representative\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6d39fe68c47a6db0",
+   "document_id": "doc-5a60bff9f386c504fd6e",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "overridden_by",
+   "label": "Billing release overridden by",
+   "subject_name": "Dev K. Mercombe",
+   "person_id": "p-00278",
+   "resolution": "id",
+   "counterparty": "SO-634422",
+   "value": null,
+   "date": null,
+   "quote": "Billing release overridden by: Dev K. Mercombe (p-00278)",
+   "locator": "cell \"Billing release overridden by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c04f1f4ac29abc18",
+   "document_id": "doc-5a60bff9f386c504fd6e",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "amount",
+   "label": "Net order value",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-634422",
+   "value": "10861.70",
+   "date": null,
+   "quote": "Net order value: USD 10,861.70",
+   "locator": "table.totals row \"Net order value\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2b40e6dab978527f",
+   "document_id": "doc-5a60bff9f386c504fd6e",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-634422",
+   "value": "P-06",
+   "date": null,
+   "quote": "P-06 | Regolith drill Mk I | 83 each | 129.14 | 10,718.62",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "P-06",
+    "Description": "Regolith drill Mk I",
+    "Quantity": "83 each",
+    "Unit price": "129.14",
+    "Amount": "10718.62"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9ac528df7d205aa7",
+   "document_id": "doc-5a60bff9f386c504fd6e",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-634422",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 143.08 | 143.08",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "143.08",
+    "Amount": "143.08"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

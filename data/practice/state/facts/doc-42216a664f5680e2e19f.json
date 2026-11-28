@@ -1,5 +1,5 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-42216a664f5680e2e19f",
  "filename": "entry_correspondence-1105.html",
  "sha256": "c5d0a152c6a66ec3b8558131055066ffb8911d73adf9abd95858d83604a48706",
@@ -8,6 +8,7 @@
  "llm_steps": [
   "messages"
  ],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -228,5 +229,36 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": null,
+   "read_at": null,
+   "sha256": "c5d0a152c6a66ec3b8558131055066ffb8911d73adf9abd95858d83604a48706",
+   "sent": "message bodies",
+   "reconstructed": true,
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Nora S. Keston",
+     "label": null,
+     "value": "The sender states that the supplier is asking when 919023 will be paid.",
+     "counterparty": "The supplier",
+     "date": "2025-04-11",
+     "quote": "The supplier is asking when 919023 will be paid.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Mei P. Hartson",
+     "label": null,
+     "value": "The sender states that the supplier is asking when PO-67376 will be paid.",
+     "counterparty": "The supplier",
+     "date": "2026-01-29",
+     "quote": "The supplier is asking when PO-67376 will be paid.",
+     "message_index": 2
+    }
+   ]
+  }
+ }
 }

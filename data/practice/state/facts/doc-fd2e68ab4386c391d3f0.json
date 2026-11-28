@@ -1,12 +1,18 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-fd2e68ab4386c391d3f0",
  "filename": "supplier_contract_file-supplier-00035.pdf",
  "sha256": "644edf134aa0c7acfac51f9acb94b42c5f29c04cb88a81440b991eb3ac337c61",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
- "parse_warnings": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 8 party 1; Gemini did not confirm it",
+  "review: Gemini read 2 other fact(s) the parser did not"
+ ],
  "facts": [
   {
    "fact_id": "fact-ba941716c8dd41d7",
@@ -94,7 +100,271 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-760dcdaefd7dcdb8",
+   "document_id": "doc-fd2e68ab4386c391d3f0",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Acceptance",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00035",
+   "value": "site acceptance test",
+   "date": null,
+   "quote": "Acceptance: site acceptance test",
+   "locator": "page 1 line 24",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7f05525294fb7637",
+   "document_id": "doc-fd2e68ab4386c391d3f0",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Warranty",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00035",
+   "value": "24 months",
+   "date": null,
+   "quote": "Warranty: 24 months",
+   "locator": "page 1 line 25",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-617a1f751630fd58",
+   "document_id": "doc-fd2e68ab4386c391d3f0",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00035",
+   "value": "per supplier terms",
+   "date": null,
+   "quote": "Payment: per supplier terms",
+   "locator": "page 1 line 26",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7a281b90b5b26725",
+   "document_id": "doc-fd2e68ab4386c391d3f0",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Delivery",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00035",
+   "value": "delivered and installed",
+   "date": null,
+   "quote": "Delivery: delivered and installed",
+   "locator": "page 1 line 27",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-272bbbef9ba67223",
+   "document_id": "doc-fd2e68ab4386c391d3f0",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "party",
+   "label": "Signed for Anron Manufacturing, Inc.",
+   "subject_name": "Mateo Y. Thornley",
+   "person_id": "p-00262",
+   "resolution": "name",
+   "counterparty": "supplier-00035",
+   "value": null,
+   "date": null,
+   "quote": "Signed for Anron Manufacturing, Inc.: Mateo Y. Thornley",
+   "locator": "page 1 line 28",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e620c3289179df27",
+   "document_id": "doc-fd2e68ab4386c391d3f0",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "party",
+   "label": "Signed for Varbrook Test Rigs LLC",
+   "subject_name": "Quinn J. Hartman",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00035",
+   "value": null,
+   "date": null,
+   "quote": "Signed for Varbrook Test Rigs LLC: Quinn J. Hartman",
+   "locator": "page 1 line 29",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2e4f51e32b48d187",
+   "document_id": "doc-fd2e68ab4386c391d3f0",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "REFERENCE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00035",
+   "value": "SC-1844",
+   "date": null,
+   "quote": "REFERENCE: SC-1844",
+   "locator": "page 1 table 17 row 1 col \"REFERENCE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1f247f189780df60",
+   "document_id": "doc-fd2e68ab4386c391d3f0",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "CONTRACT TYPE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00035",
+   "value": "equipment_supply",
+   "date": null,
+   "quote": "CONTRACT TYPE: equipment_supply",
+   "locator": "page 1 table 17 row 1 col \"CONTRACT TYPE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fbeb03039b0f5661",
+   "document_id": "doc-fd2e68ab4386c391d3f0",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "date",
+   "label": "SIGNED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00035",
+   "value": "2023-05-20",
+   "date": "2023-05-20",
+   "quote": "SIGNED ON: 2023-05-20",
+   "locator": "page 1 table 17 row 1 col \"SIGNED ON\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3a436e8039c8401c",
+   "document_id": "doc-fd2e68ab4386c391d3f0",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "date",
+   "label": "TERM START",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00035",
+   "value": "2023-05-20",
+   "date": "2023-05-20",
+   "quote": "TERM START: 2023-05-20",
+   "locator": "page 1 table 17 row 1 col \"TERM START\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-975521e985196683",
+   "document_id": "doc-fd2e68ab4386c391d3f0",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "date",
+   "label": "TERM END",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00035",
+   "value": "2024-05-19",
+   "date": "2024-05-19",
+   "quote": "TERM END: 2024-05-19",
+   "locator": "page 1 table 17 row 1 col \"TERM END\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1e8e0014e7d9596d",
+   "document_id": "doc-fd2e68ab4386c391d3f0",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "amount",
+   "label": "CONTRACT VALUE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00035",
+   "value": "176300.00",
+   "date": null,
+   "quote": "CONTRACT VALUE: 176,300.00",
+   "locator": "page 1 table 17 row 1 col \"CONTRACT VALUE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-486c66a4bee5b8f7",
@@ -126,207 +396,218 @@
    "needs_review": false
   },
   {
-   "fact_id": "fact-10d063ea36a1274a",
+   "fact_id": "fact-e4970504d91ddce3",
    "document_id": "doc-fd2e68ab4386c391d3f0",
    "doc_kind": "supplier_contract_file",
    "entry_ids": [
     "GJ-2025-0039284"
    ],
-   "kind": "line",
-   "label": "REFERENCE",
+   "kind": "address",
+   "label": null,
    "subject_name": null,
    "person_id": null,
    "resolution": null,
    "counterparty": "supplier-00035",
-   "value": "SC-1844 - equipment supply",
+   "value": "7751 Birch Road Wexcombe",
    "date": null,
-   "quote": "SC-1844 - equipment supply |  |  |  |  | ",
-   "locator": "page 1 table 17 row 2",
-   "details": {
-    "REFERENCE": "SC-1844 - equipment supply",
-    "CONTRACT TYPE": "",
-    "SIGNED ON": "",
-    "TERM START": "",
-    "TERM END": "",
-    "CONTRACT VALUE": ""
-   },
-   "source": "parser",
+   "quote": "7751 Birch Road\nWexcombe",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
-   "fact_id": "fact-756af88d64aa7209",
+   "fact_id": "fact-0932316f55058c65",
    "document_id": "doc-fd2e68ab4386c391d3f0",
    "doc_kind": "supplier_contract_file",
    "entry_ids": [
     "GJ-2025-0039284"
    ],
-   "kind": "line",
-   "label": "REFERENCE",
+   "kind": "payment_terms",
+   "label": "Payment",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
    "counterparty": "supplier-00035",
-   "value": "Acceptance",
+   "value": "per supplier terms",
    "date": null,
-   "quote": "Acceptance |  | site acceptance test |  |  | ",
-   "locator": "page 1 table 17 row 3",
-   "details": {
-    "REFERENCE": "Acceptance",
-    "CONTRACT TYPE": "",
-    "SIGNED ON": "site acceptance test",
-    "TERM START": "",
-    "TERM END": "",
-    "CONTRACT VALUE": ""
-   },
-   "source": "parser",
+   "quote": "Payment per supplier terms",
+   "locator": "llm Payment",
+   "details": {},
+   "source": "llm",
    "unverified_quote": false,
-   "needs_review": false
-  },
-  {
-   "fact_id": "fact-126216e3073101e9",
-   "document_id": "doc-fd2e68ab4386c391d3f0",
-   "doc_kind": "supplier_contract_file",
-   "entry_ids": [
-    "GJ-2025-0039284"
-   ],
-   "kind": "line",
-   "label": "REFERENCE",
-   "subject_name": null,
-   "person_id": null,
-   "resolution": null,
-   "counterparty": "supplier-00035",
-   "value": "Warranty",
-   "date": null,
-   "quote": "Warranty |  | 24 months |  |  | ",
-   "locator": "page 1 table 17 row 4",
-   "details": {
-    "REFERENCE": "Warranty",
-    "CONTRACT TYPE": "",
-    "SIGNED ON": "24 months",
-    "TERM START": "",
-    "TERM END": "",
-    "CONTRACT VALUE": ""
-   },
-   "source": "parser",
-   "unverified_quote": false,
-   "needs_review": false
-  },
-  {
-   "fact_id": "fact-d8f486843eb92157",
-   "document_id": "doc-fd2e68ab4386c391d3f0",
-   "doc_kind": "supplier_contract_file",
-   "entry_ids": [
-    "GJ-2025-0039284"
-   ],
-   "kind": "line",
-   "label": "REFERENCE",
-   "subject_name": null,
-   "person_id": null,
-   "resolution": null,
-   "counterparty": "supplier-00035",
-   "value": "Payment",
-   "date": null,
-   "quote": "Payment |  | per supplier terms |  |  | ",
-   "locator": "page 1 table 17 row 5",
-   "details": {
-    "REFERENCE": "Payment",
-    "CONTRACT TYPE": "",
-    "SIGNED ON": "per supplier terms",
-    "TERM START": "",
-    "TERM END": "",
-    "CONTRACT VALUE": ""
-   },
-   "source": "parser",
-   "unverified_quote": false,
-   "needs_review": false
-  },
-  {
-   "fact_id": "fact-f8d3edcfb5fb0423",
-   "document_id": "doc-fd2e68ab4386c391d3f0",
-   "doc_kind": "supplier_contract_file",
-   "entry_ids": [
-    "GJ-2025-0039284"
-   ],
-   "kind": "line",
-   "label": "REFERENCE",
-   "subject_name": null,
-   "person_id": null,
-   "resolution": null,
-   "counterparty": "supplier-00035",
-   "value": "Delivery",
-   "date": null,
-   "quote": "Delivery |  | delivered and installed |  |  | ",
-   "locator": "page 1 table 17 row 6",
-   "details": {
-    "REFERENCE": "Delivery",
-    "CONTRACT TYPE": "",
-    "SIGNED ON": "delivered and installed",
-    "TERM START": "",
-    "TERM END": "",
-    "CONTRACT VALUE": ""
-   },
-   "source": "parser",
-   "unverified_quote": false,
-   "needs_review": false
-  },
-  {
-   "fact_id": "fact-f06cf479d5c5e485",
-   "document_id": "doc-fd2e68ab4386c391d3f0",
-   "doc_kind": "supplier_contract_file",
-   "entry_ids": [
-    "GJ-2025-0039284"
-   ],
-   "kind": "line",
-   "label": "REFERENCE",
-   "subject_name": null,
-   "person_id": null,
-   "resolution": null,
-   "counterparty": "supplier-00035",
-   "value": "Signed for Anron Manufacturing, Inc.",
-   "date": null,
-   "quote": "Signed for Anron Manufacturing, Inc. |  | Mateo Y. Thornley |  |  | ",
-   "locator": "page 1 table 17 row 7",
-   "details": {
-    "REFERENCE": "Signed for Anron Manufacturing, Inc.",
-    "CONTRACT TYPE": "",
-    "SIGNED ON": "Mateo Y. Thornley",
-    "TERM START": "",
-    "TERM END": "",
-    "CONTRACT VALUE": ""
-   },
-   "source": "parser",
-   "unverified_quote": false,
-   "needs_review": false
-  },
-  {
-   "fact_id": "fact-4f96881e249a3fe7",
-   "document_id": "doc-fd2e68ab4386c391d3f0",
-   "doc_kind": "supplier_contract_file",
-   "entry_ids": [
-    "GJ-2025-0039284"
-   ],
-   "kind": "line",
-   "label": "REFERENCE",
-   "subject_name": null,
-   "person_id": null,
-   "resolution": null,
-   "counterparty": "supplier-00035",
-   "value": "Signed for Varbrook Test Rigs LLC",
-   "date": null,
-   "quote": "Signed for Varbrook Test Rigs LLC |  | Quinn J. Hartman |  |  | ",
-   "locator": "page 1 table 17 row 8",
-   "details": {
-    "REFERENCE": "Signed for Varbrook Test Rigs LLC",
-    "CONTRACT TYPE": "",
-    "SIGNED ON": "Quinn J. Hartman",
-    "TERM START": "",
-    "TERM END": "",
-    "CONTRACT VALUE": ""
-   },
-   "source": "parser",
-   "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   }
- ]
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:14:48Z",
+   "sha256": "644edf134aa0c7acfac51f9acb94b42c5f29c04cb88a81440b991eb3ac337c61",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "party",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Anron Manufacturing, Inc.\n7751 Birch Road",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Varbrook Test Rigs LLC",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Varbrook Test Rigs LLC",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Party ID",
+     "value": "supplier-00035",
+     "counterparty": null,
+     "date": null,
+     "quote": "Party ID supplier-00035",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "7751 Birch Road\nWexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "7751 Birch Road\nWexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "REFERENCE",
+     "value": "SC-1844",
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nSC-1844 equipment_supply 2023-05-20 2023-05-20 2024-05-19 176,300.00",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "CONTRACT TYPE",
+     "value": "equipment_supply",
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nSC-1844 equipment_supply 2023-05-20 2023-05-20 2024-05-19 176,300.00",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "SIGNED ON",
+     "value": "2023-05-20",
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nSC-1844 equipment_supply 2023-05-20 2023-05-20 2024-05-19 176,300.00",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "TERM START",
+     "value": "2023-05-20",
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nSC-1844 equipment_supply 2023-05-20 2023-05-20 2024-05-19 176,300.00",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "TERM END",
+     "value": "2024-05-19",
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nSC-1844 equipment_supply 2023-05-20 2023-05-20 2024-05-19 176,300.00",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "CONTRACT VALUE",
+     "value": "176,300.00",
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nSC-1844 equipment_supply 2023-05-20 2023-05-20 2024-05-19 176,300.00",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Acceptance",
+     "value": "site acceptance test",
+     "counterparty": null,
+     "date": null,
+     "quote": "Acceptance site acceptance test",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Warranty",
+     "value": "24 months",
+     "counterparty": null,
+     "date": null,
+     "quote": "Warranty 24 months",
+     "message_index": null
+    },
+    {
+     "kind": "payment_terms",
+     "subject_name": null,
+     "label": "Payment",
+     "value": "per supplier terms",
+     "counterparty": null,
+     "date": null,
+     "quote": "Payment per supplier terms",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Delivery",
+     "value": "delivered and installed",
+     "counterparty": null,
+     "date": null,
+     "quote": "Delivery delivered and installed",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Mateo Y. Thornley",
+     "label": "Signed for Anron Manufacturing, Inc.",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Signed for Anron Manufacturing, Inc. Mateo Y. Thornley",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Quinn J. Hartman",
+     "label": "Signed for Varbrook Test Rigs LLC",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Signed for Varbrook Test Rigs LLC Quinn J. Hartman",
+     "message_index": null
+    }
+   ]
+  }
+ }
 }

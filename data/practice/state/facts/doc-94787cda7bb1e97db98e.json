@@ -1,0 +1,312 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-94787cda7bb1e97db98e",
+ "filename": "registry_extract-REG-45193441.html",
+ "sha256": "0aefc7ee8c5776a8696ba3a1bffc13f781c0883bd78e56bd1f0510f9fe89950b",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-76b85320433979c9",
+   "document_id": "doc-94787cda7bb1e97db98e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0043610"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Ardoch",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-45193441",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Ardoch",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9c23745551d96828",
+   "document_id": "doc-94787cda7bb1e97db98e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0043610"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-45193441",
+   "value": "REG-45193441",
+   "date": null,
+   "quote": "Registration number: REG-45193441",
+   "locator": "inline \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4b9fd6b3ed7586f7",
+   "document_id": "doc-94787cda7bb1e97db98e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0043610"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Jorcliff Resources Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-45193441",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Jorcliff Resources Co",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e33f248b3d81d41d",
+   "document_id": "doc-94787cda7bb1e97db98e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0043610"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-45193441",
+   "value": "General partnership",
+   "date": null,
+   "quote": "Legal form: General partnership",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-10f557c56a91e937",
+   "document_id": "doc-94787cda7bb1e97db98e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0043610"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-45193441",
+   "value": "State of Ardoch",
+   "date": null,
+   "quote": "Jurisdiction: State of Ardoch",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c9451a7e3b446ed1",
+   "document_id": "doc-94787cda7bb1e97db98e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0043610"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-45193441",
+   "value": "2010-06-16",
+   "date": "2010-06-16",
+   "quote": "Incorporated on: June 16, 2010",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8a28d260849e4018",
+   "document_id": "doc-94787cda7bb1e97db98e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0043610"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-45193441",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0c458cd05256acff",
+   "document_id": "doc-94787cda7bb1e97db98e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0043610"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-45193441",
+   "value": "3146 Mill Road; Eastmere",
+   "date": null,
+   "quote": "Registered address: 3146 Mill Road; Eastmere",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4e15499f691a46b2",
+   "document_id": "doc-94787cda7bb1e97db98e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0043610"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Anya N. Cromwood",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Jorcliff Resources Co",
+   "value": "50 percent",
+   "date": "2010-06-16",
+   "quote": "Anya N. Cromwood | 50 percent | June 16, 2010",
+   "locator": "lines \"Partners\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Anya N. Cromwood",
+    "Holding": "50 percent",
+    "Since": "2010-06-16"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0a8dc4d004291dd2",
+   "document_id": "doc-94787cda7bb1e97db98e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0043610"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Pavel G. Thornridge",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Jorcliff Resources Co",
+   "value": "50 percent",
+   "date": "2010-06-16",
+   "quote": "Pavel G. Thornridge | 50 percent | June 16, 2010",
+   "locator": "lines \"Partners\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Pavel G. Thornridge",
+    "Holding": "50 percent",
+    "Since": "2010-06-16"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f7484ddfa1dad221",
+   "document_id": "doc-94787cda7bb1e97db98e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0043610"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Jonas F. Langton",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Jorcliff Resources Co",
+   "value": "secretary",
+   "date": "2010-06-16",
+   "quote": "Jonas F. Langton | secretary | June 16, 2010",
+   "locator": "lines \"Officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Jonas F. Langton",
+    "Role": "secretary",
+    "Appointed on": "2010-06-16"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d925612ab5bf7305",
+   "document_id": "doc-94787cda7bb1e97db98e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0043610"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-45193441",
+   "value": "secretary",
+   "date": null,
+   "quote": "Role: secretary",
+   "locator": "lines \"Officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4f71fb3810e63a30",
+   "document_id": "doc-94787cda7bb1e97db98e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0043610"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-45193441",
+   "value": "2010-06-16",
+   "date": "2010-06-16",
+   "quote": "Appointed on: June 16, 2010",
+   "locator": "lines \"Officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

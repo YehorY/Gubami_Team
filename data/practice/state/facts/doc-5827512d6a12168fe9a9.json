@@ -1,0 +1,168 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-5827512d6a12168fe9a9",
+ "filename": "payee_setup-ACCT-444505927482.html",
+ "sha256": "d5ffcc16845a40e3e0d407ec7b9f1e5a65c2b21cb64c7c642b481fa9b60c384c",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-9155b37911a53bab",
+   "document_id": "doc-5827512d6a12168fe9a9",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-444505927482",
+   "value": "ACCT-444505927482",
+   "date": null,
+   "quote": "Account: ACCT-444505927482",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e5980fe0a5dc4df4",
+   "document_id": "doc-5827512d6a12168fe9a9",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Elkstone Advisors",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-444505927482",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Elkstone Advisors",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9fb4359143acb1c5",
+   "document_id": "doc-5827512d6a12168fe9a9",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-444505927482",
+   "value": "3279 Harbor Road; Harlow Bay",
+   "date": null,
+   "quote": "Address as keyed: 3279 Harbor Road; Harlow Bay",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ccde69600d1b4031",
+   "document_id": "doc-5827512d6a12168fe9a9",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-444505927482",
+   "value": "payee setup form",
+   "date": null,
+   "quote": "Set up from: payee setup form",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-938b711410592d57",
+   "document_id": "doc-5827512d6a12168fe9a9",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-444505927482",
+   "value": "2025-01-14",
+   "date": "2025-01-14",
+   "quote": "First paid on: 2025-01-14",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ec19eeddd4a850ba",
+   "document_id": "doc-5827512d6a12168fe9a9",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-444505927482",
+   "value": "GJ-2025-0000892",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000892",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e88a576d43f1f761",
+   "document_id": "doc-5827512d6a12168fe9a9",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000892"
+   ],
+   "kind": "entered_by",
+   "label": "Account entered on that payment by",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "ACCT-444505927482",
+   "value": null,
+   "date": null,
+   "quote": "Account entered on that payment by: Kofi D. Mercombe (p-00197)",
+   "locator": "cell \"Account entered on that payment by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

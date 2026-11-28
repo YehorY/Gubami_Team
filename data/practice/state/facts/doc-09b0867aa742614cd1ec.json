@@ -1,0 +1,102 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-09b0867aa742614cd1ec",
+ "filename": "bank_change_history-p-00160.csv",
+ "sha256": "d036bfb92247ae089c3b27709a026788d4e0b33f1ec2305ac873bc9e0aad08c2",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-19131388b8506106",
+   "document_id": "doc-09b0867aa742614cd1ec",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0041247"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00160",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cd4683cb907d7caa",
+   "document_id": "doc-09b0867aa742614cd1ec",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0041247"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Peter G. Elmson",
+   "person_id": "p-00160",
+   "resolution": "id",
+   "counterparty": "p-00160",
+   "value": "997132",
+   "date": null,
+   "quote": "Employee number: 997132",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ac02381954e1c2ae",
+   "document_id": "doc-09b0867aa742614cd1ec",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0041247"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Peter G. Elmson",
+   "person_id": "p-00160",
+   "resolution": "id",
+   "counterparty": "p-00160",
+   "value": null,
+   "date": null,
+   "quote": "Name: Peter G. Elmson",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-686505a833284086",
+   "document_id": "doc-09b0867aa742614cd1ec",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0041247"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Peter G. Elmson",
+   "person_id": "p-00160",
+   "resolution": "id",
+   "counterparty": "p-00160",
+   "value": "p-00160",
+   "date": null,
+   "quote": "Person ID: p-00160",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

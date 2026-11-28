@@ -1,0 +1,312 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-8094883141024f279068",
+ "filename": "registry_extract-REG-87584814.html",
+ "sha256": "63cfd41d3f7e4da3b2e2a27faa1ebff5676c80372abf10b7e681f5916783c138",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-b561407a1aaf3617",
+   "document_id": "doc-8094883141024f279068",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Merrow",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-87584814",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Merrow",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dab672e6c35ec774",
+   "document_id": "doc-8094883141024f279068",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-87584814",
+   "value": "REG-87584814",
+   "date": null,
+   "quote": "Registration number: REG-87584814",
+   "locator": "inline \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-854f1d7eec0405b8",
+   "document_id": "doc-8094883141024f279068",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Merrmere Deep Space Mining LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-87584814",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Merrmere Deep Space Mining LLC",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a91120a49756123f",
+   "document_id": "doc-8094883141024f279068",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-87584814",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-02f0d6aec2ee98d7",
+   "document_id": "doc-8094883141024f279068",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-87584814",
+   "value": "State of Merrow",
+   "date": null,
+   "quote": "Jurisdiction: State of Merrow",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7ab01bf478889b82",
+   "document_id": "doc-8094883141024f279068",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-87584814",
+   "value": "2005-09-09",
+   "date": "2005-09-09",
+   "quote": "Incorporated on: 09 Sep 2005",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1cb4404c4f7ebe00",
+   "document_id": "doc-8094883141024f279068",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-87584814",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3ff18ba929d4b255",
+   "document_id": "doc-8094883141024f279068",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-87584814",
+   "value": "9590 Larch Avenue; Brightwater",
+   "date": null,
+   "quote": "Registered address: 9590 Larch Avenue; Brightwater",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-81eeb073e2282c75",
+   "document_id": "doc-8094883141024f279068",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Helen E. Stockman",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Merrmere Deep Space Mining LLC",
+   "value": "50 percent",
+   "date": "2005-09-09",
+   "quote": "Helen E. Stockman | 50 percent | 09 Sep 2005",
+   "locator": "lines \"Members\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Helen E. Stockman",
+    "Holding": "50 percent",
+    "Since": "2005-09-09"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0aa58d713df1f3e9",
+   "document_id": "doc-8094883141024f279068",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Laura V. Oakman",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Merrmere Deep Space Mining LLC",
+   "value": "50 percent",
+   "date": "2005-09-09",
+   "quote": "Laura V. Oakman | 50 percent | 09 Sep 2005",
+   "locator": "lines \"Members\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Laura V. Oakman",
+    "Holding": "50 percent",
+    "Since": "2005-09-09"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e00b16790c74df94",
+   "document_id": "doc-8094883141024f279068",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Laura V. Oakman",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Merrmere Deep Space Mining LLC",
+   "value": "manager",
+   "date": "2005-09-09",
+   "quote": "Laura V. Oakman | manager | 09 Sep 2005",
+   "locator": "lines \"Managers and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Laura V. Oakman",
+    "Role": "manager",
+    "Appointed on": "2005-09-09"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3f3ca4a1b1c744aa",
+   "document_id": "doc-8094883141024f279068",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-87584814",
+   "value": "manager",
+   "date": null,
+   "quote": "Role: manager",
+   "locator": "lines \"Managers and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-af622879df23f61f",
+   "document_id": "doc-8094883141024f279068",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035944"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-87584814",
+   "value": "2005-09-09",
+   "date": "2005-09-09",
+   "quote": "Appointed on: 09 Sep 2005",
+   "locator": "lines \"Managers and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

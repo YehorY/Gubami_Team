@@ -1,0 +1,354 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-7455c9c85c4181d85f1e",
+ "filename": "timesheet-p-00082.csv",
+ "sha256": "61d33096e357f1474d0a70ab88d301ac85762529682da35db25f8d98f7f3d814",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-4e1d4c5eadc15f9c",
+   "document_id": "doc-7455c9c85c4181d85f1e",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00082",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6edaf5fb3293dffc",
+   "document_id": "doc-7455c9c85c4181d85f1e",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "p-00082",
+   "value": "375004",
+   "date": null,
+   "quote": "Employee number: 375004",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d6cb1b885275bd04",
+   "document_id": "doc-7455c9c85c4181d85f1e",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "p-00082",
+   "value": null,
+   "date": null,
+   "quote": "Name: Wei T. Cromwood",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b83538b19a92fdd4",
+   "document_id": "doc-7455c9c85c4181d85f1e",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "p-00082",
+   "value": "p-00082",
+   "date": null,
+   "quote": "Person ID: p-00082",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6e6068598873a62e",
+   "document_id": "doc-7455c9c85c4181d85f1e",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "p-00082",
+   "value": "2025-05",
+   "date": null,
+   "quote": "2025-05 | 160 | 8 | 2 | GJ-2025-0015788",
+   "locator": "table 1 row 1",
+   "details": {
+    "Period": "2025-05",
+    "Regular hours": "160",
+    "Overtime hours": "8",
+    "Days absent": "2",
+    "Payslip journal": "GJ-2025-0015788"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-870c2fbe1670c928",
+   "document_id": "doc-7455c9c85c4181d85f1e",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "p-00082",
+   "value": "2025-06",
+   "date": null,
+   "quote": "2025-06 | 160 | 8 | 2 | GJ-2025-0019413",
+   "locator": "table 1 row 2",
+   "details": {
+    "Period": "2025-06",
+    "Regular hours": "160",
+    "Overtime hours": "8",
+    "Days absent": "2",
+    "Payslip journal": "GJ-2025-0019413"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e58d6c50851a2b27",
+   "document_id": "doc-7455c9c85c4181d85f1e",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "p-00082",
+   "value": "2025-07",
+   "date": null,
+   "quote": "2025-07 | 160 | 8 | 0 | GJ-2025-0022824",
+   "locator": "table 1 row 3",
+   "details": {
+    "Period": "2025-07",
+    "Regular hours": "160",
+    "Overtime hours": "8",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0022824"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2cb18539ad408ab8",
+   "document_id": "doc-7455c9c85c4181d85f1e",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "p-00082",
+   "value": "2025-08",
+   "date": null,
+   "quote": "2025-08 | 160 | 8 | 2 | GJ-2025-0026180",
+   "locator": "table 1 row 4",
+   "details": {
+    "Period": "2025-08",
+    "Regular hours": "160",
+    "Overtime hours": "8",
+    "Days absent": "2",
+    "Payslip journal": "GJ-2025-0026180"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-246dd9e59c2a05f7",
+   "document_id": "doc-7455c9c85c4181d85f1e",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "p-00082",
+   "value": "2025-09",
+   "date": null,
+   "quote": "2025-09 | 160 | 8 | 1 | GJ-2025-0029800",
+   "locator": "table 1 row 5",
+   "details": {
+    "Period": "2025-09",
+    "Regular hours": "160",
+    "Overtime hours": "8",
+    "Days absent": "1",
+    "Payslip journal": "GJ-2025-0029800"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4dd5d989afb4c99e",
+   "document_id": "doc-7455c9c85c4181d85f1e",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "p-00082",
+   "value": "2025-10",
+   "date": null,
+   "quote": "2025-10 | 160 | 8 | 1 | GJ-2025-0033616",
+   "locator": "table 1 row 6",
+   "details": {
+    "Period": "2025-10",
+    "Regular hours": "160",
+    "Overtime hours": "8",
+    "Days absent": "1",
+    "Payslip journal": "GJ-2025-0033616"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6f3a0ae412c3145b",
+   "document_id": "doc-7455c9c85c4181d85f1e",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "p-00082",
+   "value": "2025-11",
+   "date": null,
+   "quote": "2025-11 | 160 | 8 | 1 | GJ-2025-0037421",
+   "locator": "table 1 row 7",
+   "details": {
+    "Period": "2025-11",
+    "Regular hours": "160",
+    "Overtime hours": "8",
+    "Days absent": "1",
+    "Payslip journal": "GJ-2025-0037421"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-928cb34dcde3e63c",
+   "document_id": "doc-7455c9c85c4181d85f1e",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "p-00082",
+   "value": "2025-12",
+   "date": null,
+   "quote": "2025-12 | 160 | 8 | 0 | GJ-2025-0041030",
+   "locator": "table 1 row 8",
+   "details": {
+    "Period": "2025-12",
+    "Regular hours": "160",
+    "Overtime hours": "8",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0041030"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-afea1dd8c8ba4028",
+   "document_id": "doc-7455c9c85c4181d85f1e",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "p-00082",
+   "value": "2026-01",
+   "date": null,
+   "quote": "2026-01 | 160 | 8 | 0 | GJ-2026-0044279",
+   "locator": "table 1 row 9",
+   "details": {
+    "Period": "2026-01",
+    "Regular hours": "160",
+    "Overtime hours": "8",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2026-0044279"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

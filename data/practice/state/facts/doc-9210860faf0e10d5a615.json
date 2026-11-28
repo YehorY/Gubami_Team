@@ -1,0 +1,102 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-9210860faf0e10d5a615",
+ "filename": "bank_change_history-p-00064.csv",
+ "sha256": "cd6b08c6f87311ebd88d38f789f8a6e41841795bf53ffa60c8ab5e95849ae0a1",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-0920d106915126d1",
+   "document_id": "doc-9210860faf0e10d5a615",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0040943"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00064",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eaa98d65d2b032f4",
+   "document_id": "doc-9210860faf0e10d5a615",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0040943"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Kenji W. Everford",
+   "person_id": "p-00064",
+   "resolution": "id",
+   "counterparty": "p-00064",
+   "value": "145397",
+   "date": null,
+   "quote": "Employee number: 145397",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7333d15cf128d4b8",
+   "document_id": "doc-9210860faf0e10d5a615",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0040943"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Kenji W. Everford",
+   "person_id": "p-00064",
+   "resolution": "id",
+   "counterparty": "p-00064",
+   "value": null,
+   "date": null,
+   "quote": "Name: Kenji W. Everford",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-87cfceebf0275168",
+   "document_id": "doc-9210860faf0e10d5a615",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0040943"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Kenji W. Everford",
+   "person_id": "p-00064",
+   "resolution": "id",
+   "counterparty": "p-00064",
+   "value": "p-00064",
+   "date": null,
+   "quote": "Person ID: p-00064",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

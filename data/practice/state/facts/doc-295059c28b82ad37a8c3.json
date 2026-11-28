@@ -1,0 +1,327 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-295059c28b82ad37a8c3",
+ "filename": "expense_receipt-27838.3.pdf",
+ "sha256": "240af5fd43fcd1ffeb0cb9c69d3fa593c8313536f600d52b7aeadf083cfffeb6",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: Gemini read 4 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-0d298e0566ef8934",
+   "document_id": "doc-295059c28b82ad37a8c3",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "field",
+   "label": "Receipt No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2181825",
+   "value": "R2181825",
+   "date": null,
+   "quote": "Receipt No.: R2181825",
+   "locator": "page 1 line 6",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ac1d8bde45398803",
+   "document_id": "doc-295059c28b82ad37a8c3",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2181825",
+   "value": "2025-08-14",
+   "date": "2025-08-14",
+   "quote": "Date: 14 August 2025",
+   "locator": "page 1 line 7",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-58fd603124fefaa0",
+   "document_id": "doc-295059c28b82ad37a8c3",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "field",
+   "label": "Paid by",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2181825",
+   "value": "personal card",
+   "date": null,
+   "quote": "Paid by: personal card",
+   "locator": "page 1 line 8",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ecd3b5707b9390b3",
+   "document_id": "doc-295059c28b82ad37a8c3",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "amount",
+   "label": "Travel",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2181825",
+   "value": "494.20",
+   "date": null,
+   "quote": "Travel: 494.20",
+   "locator": "page 1 line 11",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3564e0301b766744",
+   "document_id": "doc-295059c28b82ad37a8c3",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "amount",
+   "label": "Tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2181825",
+   "value": "29.65",
+   "date": null,
+   "quote": "Tax: 29.65",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6ec4693bab3e6704",
+   "document_id": "doc-295059c28b82ad37a8c3",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2181825",
+   "value": "523.85",
+   "date": null,
+   "quote": "Total: USD 523.85",
+   "locator": "page 1 line 15",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d23a77764ad49918",
+   "document_id": "doc-295059c28b82ad37a8c3",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "payee_name",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2181825",
+   "value": "SKYLINE AIR",
+   "date": null,
+   "quote": "SKYLINE AIR",
+   "locator": "llm payee_name",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-0bb709e4c3134faa",
+   "document_id": "doc-295059c28b82ad37a8c3",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2181825",
+   "value": "11 Tannery Street Harlow Bay",
+   "date": null,
+   "quote": "11 Tannery Street Harlow Bay",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-27b383728525e943",
+   "document_id": "doc-295059c28b82ad37a8c3",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "field",
+   "label": "Travel",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2181825",
+   "value": "494.20",
+   "date": null,
+   "quote": "Travel 494.20",
+   "locator": "llm Travel",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-852fc799a6aae301",
+   "document_id": "doc-295059c28b82ad37a8c3",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "field",
+   "label": "Tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2181825",
+   "value": "29.65",
+   "date": null,
+   "quote": "Tax 29.65",
+   "locator": "llm Tax",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:14:43Z",
+   "sha256": "240af5fd43fcd1ffeb0cb9c69d3fa593c8313536f600d52b7aeadf083cfffeb6",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "payee_name",
+     "subject_name": null,
+     "label": null,
+     "value": "SKYLINE AIR",
+     "counterparty": null,
+     "date": null,
+     "quote": "SKYLINE AIR",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "11 Tannery Street Harlow Bay",
+     "counterparty": null,
+     "date": null,
+     "quote": "11 Tannery Street Harlow Bay",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Receipt No.",
+     "value": "R2181825",
+     "counterparty": null,
+     "date": null,
+     "quote": "Receipt No. R2181825",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Date",
+     "value": "14 August 2025",
+     "counterparty": null,
+     "date": null,
+     "quote": "Date 14 August 2025",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Paid by",
+     "value": "personal card",
+     "counterparty": null,
+     "date": null,
+     "quote": "Paid by personal card",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Travel",
+     "value": "494.20",
+     "counterparty": null,
+     "date": null,
+     "quote": "Travel 494.20",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Tax",
+     "value": "29.65",
+     "counterparty": null,
+     "date": null,
+     "quote": "Tax 29.65",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total",
+     "value": "USD 523.85",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total USD 523.85",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

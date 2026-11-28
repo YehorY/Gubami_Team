@@ -1,0 +1,330 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-c394b6d42f593e567f8c",
+ "filename": "registry_extract-REG-69197337.html",
+ "sha256": "edae133673575baddadfe1e719a67ac0bb17161830279aa2432596a82bebc739",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-f12aa949b56dfd0f",
+   "document_id": "doc-c394b6d42f593e567f8c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Tessaly",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69197337",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Tessaly",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-91b40084c7b90571",
+   "document_id": "doc-c394b6d42f593e567f8c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69197337",
+   "value": "REG-69197337",
+   "date": null,
+   "quote": "Registration number: REG-69197337",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e084c2c50b416474",
+   "document_id": "doc-c394b6d42f593e567f8c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Kelvard Leasing",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69197337",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Kelvard Leasing",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d95c42d4c750ce70",
+   "document_id": "doc-c394b6d42f593e567f8c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69197337",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1f9036cf192defe7",
+   "document_id": "doc-c394b6d42f593e567f8c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69197337",
+   "value": "State of Tessaly",
+   "date": null,
+   "quote": "Jurisdiction: State of Tessaly",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0eba265e8da77161",
+   "document_id": "doc-c394b6d42f593e567f8c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69197337",
+   "value": "2010-07-21",
+   "date": "2010-07-21",
+   "quote": "Incorporated on: 21 Jul 2010",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-024befa5d0c440cb",
+   "document_id": "doc-c394b6d42f593e567f8c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69197337",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5ca289f5b2cd89a9",
+   "document_id": "doc-c394b6d42f593e567f8c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69197337",
+   "value": "8765 Rowan Lane; Eastmere",
+   "date": null,
+   "quote": "Registered address: 8765 Rowan Lane; Eastmere",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-69c0d70d47580256",
+   "document_id": "doc-c394b6d42f593e567f8c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Quinn F. Radwood",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Kelvard Leasing",
+   "value": "100 percent",
+   "date": "2010-07-21",
+   "quote": "Quinn F. Radwood | 100 percent | 21 Jul 2010",
+   "locator": "lines \"Members\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Quinn F. Radwood",
+    "Holding": "100 percent",
+    "Since": "2010-07-21"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d819f163ba01dec7",
+   "document_id": "doc-c394b6d42f593e567f8c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69197337",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Members\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7f67a0b8bf90956e",
+   "document_id": "doc-c394b6d42f593e567f8c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69197337",
+   "value": "2010-07-21",
+   "date": "2010-07-21",
+   "quote": "Since: 21 Jul 2010",
+   "locator": "lines \"Members\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-01b93ed7bef74ca9",
+   "document_id": "doc-c394b6d42f593e567f8c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Quinn F. Radwood",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Kelvard Leasing",
+   "value": "manager",
+   "date": "2010-07-21",
+   "quote": "Quinn F. Radwood | manager | 21 Jul 2010",
+   "locator": "lines \"Managers and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Quinn F. Radwood",
+    "Role": "manager",
+    "Appointed on": "2010-07-21"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aa81f957e7e04d84",
+   "document_id": "doc-c394b6d42f593e567f8c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69197337",
+   "value": "manager",
+   "date": null,
+   "quote": "Role: manager",
+   "locator": "lines \"Managers and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1795462f62144cfe",
+   "document_id": "doc-c394b6d42f593e567f8c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69197337",
+   "value": "2010-07-21",
+   "date": "2010-07-21",
+   "quote": "Appointed on: 21 Jul 2010",
+   "locator": "lines \"Managers and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

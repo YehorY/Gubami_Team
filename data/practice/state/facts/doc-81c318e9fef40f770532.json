@@ -1,0 +1,224 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-81c318e9fef40f770532",
+ "filename": "sales_order-40369.html",
+ "sha256": "1d60088a442651cbb4cf10c868367190bd68fc79393d9d24154df131ed434d10",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-868b4cf4c1ed9cd7",
+   "document_id": "doc-81c318e9fef40f770532",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0040369"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636379",
+   "value": "SO-636379",
+   "date": null,
+   "quote": "Sales order: SO-636379",
+   "locator": "ref \"Sales order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9d93678d6a8f27bb",
+   "document_id": "doc-81c318e9fef40f770532",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0040369"
+   ],
+   "kind": "party",
+   "label": "Customer",
+   "subject_name": "Ravmark Resources Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636379",
+   "value": "customer-000432",
+   "date": null,
+   "quote": "Customer: Ravmark Resources Ltd (customer-000432)",
+   "locator": "cell \"Customer\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-646090d188deacc2",
+   "document_id": "doc-81c318e9fef40f770532",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0040369"
+   ],
+   "kind": "field",
+   "label": "Customer order reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636379",
+   "value": "CPO-879133",
+   "date": null,
+   "quote": "Customer order reference: CPO-879133",
+   "locator": "cell \"Customer order reference\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-94a2791535f2ea2e",
+   "document_id": "doc-81c318e9fef40f770532",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0040369"
+   ],
+   "kind": "field",
+   "label": "Order type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636379",
+   "value": "goods",
+   "date": null,
+   "quote": "Order type: goods",
+   "locator": "cell \"Order type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-da8846c698b5cd01",
+   "document_id": "doc-81c318e9fef40f770532",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0040369"
+   ],
+   "kind": "sales_rep",
+   "label": "Sales representative",
+   "subject_name": "Rafael N. Blackmore",
+   "person_id": "p-00010",
+   "resolution": "id",
+   "counterparty": "SO-636379",
+   "value": null,
+   "date": null,
+   "quote": "Sales representative: Rafael N. Blackmore (p-00010)",
+   "locator": "cell \"Sales representative\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f2758d76336d35b1",
+   "document_id": "doc-81c318e9fef40f770532",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0040369"
+   ],
+   "kind": "overridden_by",
+   "label": "Billing release overridden by",
+   "subject_name": "Laura E. Winwood",
+   "person_id": "p-00167",
+   "resolution": "id",
+   "counterparty": "SO-636379",
+   "value": null,
+   "date": null,
+   "quote": "Billing release overridden by: Laura E. Winwood (p-00167)",
+   "locator": "cell \"Billing release overridden by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2135b44d0490302b",
+   "document_id": "doc-81c318e9fef40f770532",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0040369"
+   ],
+   "kind": "amount",
+   "label": "Net order value",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636379",
+   "value": "13297.95",
+   "date": null,
+   "quote": "Net order value: USD 13,297.95",
+   "locator": "table.totals row \"Net order value\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-41bb7aafa01094f9",
+   "document_id": "doc-81c318e9fef40f770532",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0040369"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636379",
+   "value": "P-10",
+   "date": null,
+   "quote": "P-10 | Survey sensor package Mk I | 77 each | 170.08 | 13,096.16",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "P-10",
+    "Description": "Survey sensor package Mk I",
+    "Quantity": "77 each",
+    "Unit price": "170.08",
+    "Amount": "13096.16"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cdb2ec024ac9fe5a",
+   "document_id": "doc-81c318e9fef40f770532",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0040369"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636379",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 201.79 | 201.79",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "201.79",
+    "Amount": "201.79"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-ba677ba08bafaf37ddfb",
  "filename": "expense_claims_list-p-00019.csv",
  "sha256": "44ae6bdb73ca981dbfc2d1292f216ce64d1314cef5b0e4a7acfa3514f5e0d8b5",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -1300,5 +1301,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

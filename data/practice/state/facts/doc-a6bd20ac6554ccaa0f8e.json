@@ -1,0 +1,286 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-a6bd20ac6554ccaa0f8e",
+ "filename": "sales_order-41330.html",
+ "sha256": "524c9ab21fa1c87c16ebf9e7dfa2e550ce075e457f45f314f1d0cea4eeeaddda",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-9ed6ca709a4dda58",
+   "document_id": "doc-a6bd20ac6554ccaa0f8e",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636495",
+   "value": "SO-636495",
+   "date": null,
+   "quote": "Sales order: SO-636495",
+   "locator": "ref \"Sales order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-976ab543d4b1f948",
+   "document_id": "doc-a6bd20ac6554ccaa0f8e",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "party",
+   "label": "Customer",
+   "subject_name": "Corcrest Metals Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636495",
+   "value": "customer-000594",
+   "date": null,
+   "quote": "Customer: Corcrest Metals Ltd (customer-000594)",
+   "locator": "cell \"Customer\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ca67c762037b81c3",
+   "document_id": "doc-a6bd20ac6554ccaa0f8e",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "field",
+   "label": "Customer order reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636495",
+   "value": "CPO-155751",
+   "date": null,
+   "quote": "Customer order reference: CPO-155751",
+   "locator": "cell \"Customer order reference\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f4aa16d8d34579ef",
+   "document_id": "doc-a6bd20ac6554ccaa0f8e",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "field",
+   "label": "Order type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636495",
+   "value": "goods",
+   "date": null,
+   "quote": "Order type: goods",
+   "locator": "cell \"Order type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ccb50f3a14d71b29",
+   "document_id": "doc-a6bd20ac6554ccaa0f8e",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "sales_rep",
+   "label": "Sales representative",
+   "subject_name": "Leslie K. Dunman",
+   "person_id": "p-00115",
+   "resolution": "id",
+   "counterparty": "SO-636495",
+   "value": null,
+   "date": null,
+   "quote": "Sales representative: Leslie K. Dunman (p-00115)",
+   "locator": "cell \"Sales representative\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8b1bc0bc77bf70a6",
+   "document_id": "doc-a6bd20ac6554ccaa0f8e",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "amount",
+   "label": "Net order value",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636495",
+   "value": "23044.70",
+   "date": null,
+   "quote": "Net order value: USD 23,044.70",
+   "locator": "table.totals row \"Net order value\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e2eda50e2f9e311e",
+   "document_id": "doc-a6bd20ac6554ccaa0f8e",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636495",
+   "value": "P-01",
+   "date": null,
+   "quote": "P-01 | Vacuum-rated housing Mk I | 37 each | 364.40 | 13,482.80",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "P-01",
+    "Description": "Vacuum-rated housing Mk I",
+    "Quantity": "37 each",
+    "Unit price": "364.40",
+    "Amount": "13482.80"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ab39b81fac8cd0dd",
+   "document_id": "doc-a6bd20ac6554ccaa0f8e",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636495",
+   "value": "P-12",
+   "date": null,
+   "quote": "P-12 | Spare parts kit Mk II | 34 each | 186.82 | 6,351.88",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "P-12",
+    "Description": "Spare parts kit Mk II",
+    "Quantity": "34 each",
+    "Unit price": "186.82",
+    "Amount": "6351.88"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-951dcd37081c665c",
+   "document_id": "doc-a6bd20ac6554ccaa0f8e",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636495",
+   "value": "P-10",
+   "date": null,
+   "quote": "P-10 | Survey sensor package Mk I | 6 each | 170.08 | 1,020.48",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "P-10",
+    "Description": "Survey sensor package Mk I",
+    "Quantity": "6 each",
+    "Unit price": "170.08",
+    "Amount": "1020.48"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a0e21b28a10042e2",
+   "document_id": "doc-a6bd20ac6554ccaa0f8e",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636495",
+   "value": "P-11",
+   "date": null,
+   "quote": "P-11 | Vacuum-rated housing Mk IV | 21 each | 103.40 | 2,171.40",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "P-11",
+    "Description": "Vacuum-rated housing Mk IV",
+    "Quantity": "21 each",
+    "Unit price": "103.40",
+    "Amount": "2171.40"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-29b9e35af2507a53",
+   "document_id": "doc-a6bd20ac6554ccaa0f8e",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636495",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 18.14 | 18.14",
+   "locator": "lines 1 row 5",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "18.14",
+    "Amount": "18.14"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

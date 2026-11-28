@@ -1,0 +1,102 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-f291721924f0bdae3587",
+ "filename": "account_holder-ACCT-624294861230.html",
+ "sha256": "e8a633ae1d728a648e0f888d208e716d1d56fadb696cef7e211f46d39262cc81",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-def2b8515876930e",
+   "document_id": "doc-f291721924f0bdae3587",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-624294861230",
+   "value": "ACCT-624294861230",
+   "date": null,
+   "quote": "Account: ACCT-624294861230",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f70e3a1cd815c21e",
+   "document_id": "doc-f291721924f0bdae3587",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Aisha A. Langwell",
+   "person_id": "p-00117",
+   "resolution": "name",
+   "counterparty": "ACCT-624294861230",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Aisha A. Langwell",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4969b043e950407e",
+   "document_id": "doc-f291721924f0bdae3587",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-624294861230",
+   "value": "9593 Mill Road; Marlow Heights",
+   "date": null,
+   "quote": "Holder address: 9593 Mill Road; Marlow Heights",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9537cbab2d7ec83f",
+   "document_id": "doc-f291721924f0bdae3587",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0027838"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-624294861230",
+   "value": "Dunmore Credit Bank",
+   "date": null,
+   "quote": "Bank: Dunmore Credit Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

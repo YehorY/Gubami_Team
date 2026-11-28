@@ -1,0 +1,312 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-26e9912203a2d11707eb",
+ "filename": "registry_extract-REG-99096199.html",
+ "sha256": "5dbe6af9118addf3af7cfda27dee28d5d2d0053b20f82765185ebecb96ff5333",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-189b564850e3f444",
+   "document_id": "doc-26e9912203a2d11707eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040457"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Merrow",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99096199",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Merrow",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e4839162a8257a39",
+   "document_id": "doc-26e9912203a2d11707eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040457"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99096199",
+   "value": "REG-99096199",
+   "date": null,
+   "quote": "Registration number: REG-99096199",
+   "locator": "inline \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-57d0a87be19280ba",
+   "document_id": "doc-26e9912203a2d11707eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040457"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Dorcliff Survey Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99096199",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Dorcliff Survey Inc",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a1bc0c04b437f9ad",
+   "document_id": "doc-26e9912203a2d11707eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040457"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99096199",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7ae1a15ceb15f91f",
+   "document_id": "doc-26e9912203a2d11707eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040457"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99096199",
+   "value": "State of Merrow",
+   "date": null,
+   "quote": "Jurisdiction: State of Merrow",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6f002a825145b490",
+   "document_id": "doc-26e9912203a2d11707eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040457"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99096199",
+   "value": "2005-07-19",
+   "date": "2005-07-19",
+   "quote": "Incorporated on: 19 Jul 2005",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f28ac10c04b3dd32",
+   "document_id": "doc-26e9912203a2d11707eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040457"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99096199",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-55f2269632b2dd56",
+   "document_id": "doc-26e9912203a2d11707eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040457"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99096199",
+   "value": "8976 Canal Street; Kettering Falls",
+   "date": null,
+   "quote": "Registered address: 8976 Canal Street; Kettering Falls",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3d36ff395d50543d",
+   "document_id": "doc-26e9912203a2d11707eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040457"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Bianca T. Oakmore",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Dorcliff Survey Inc",
+   "value": "100 percent",
+   "date": "2005-07-19",
+   "quote": "Bianca T. Oakmore | 100 percent | 19 Jul 2005",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Bianca T. Oakmore",
+    "Holding": "100 percent",
+    "Since": "2005-07-19"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-867f9d196769c5df",
+   "document_id": "doc-26e9912203a2d11707eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040457"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99096199",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Shareholders\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ecc046e349aa0a06",
+   "document_id": "doc-26e9912203a2d11707eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040457"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99096199",
+   "value": "2005-07-19",
+   "date": "2005-07-19",
+   "quote": "Since: 19 Jul 2005",
+   "locator": "lines \"Shareholders\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-700f1377c08c74bf",
+   "document_id": "doc-26e9912203a2d11707eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040457"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Bianca T. Oakmore",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Dorcliff Survey Inc",
+   "value": "director",
+   "date": "2005-07-19",
+   "quote": "Bianca T. Oakmore | director | 19 Jul 2005",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Bianca T. Oakmore",
+    "Role": "director",
+    "Appointed on": "2005-07-19"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8a4353e663bb8cf9",
+   "document_id": "doc-26e9912203a2d11707eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040457"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Mila R. Stockworth",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Dorcliff Survey Inc",
+   "value": "secretary",
+   "date": "2005-07-19",
+   "quote": "Mila R. Stockworth | secretary | 19 Jul 2005",
+   "locator": "lines \"Directors and officers\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Mila R. Stockworth",
+    "Role": "secretary",
+    "Appointed on": "2005-07-19"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

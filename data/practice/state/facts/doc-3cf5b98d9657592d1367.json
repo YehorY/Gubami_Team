@@ -1,0 +1,281 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-3cf5b98d9657592d1367",
+ "filename": "credit_note-42076.html",
+ "sha256": "1fc82cef998f20f5cc365d621383394209b00e1dc4926a30a3d61641d7a6f6b8",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-ac88c2fe26db2794",
+   "document_id": "doc-3cf5b98d9657592d1367",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2026-0042076"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-40703",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7cb4bd2e9f31037f",
+   "document_id": "doc-3cf5b98d9657592d1367",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2026-0042076"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-40703",
+   "value": "CN-40703",
+   "date": null,
+   "quote": "No.: CN-40703",
+   "locator": "table.kv row \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-88d1fcda4595e0c1",
+   "document_id": "doc-3cf5b98d9657592d1367",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2026-0042076"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-40703",
+   "value": "2026-01-05",
+   "date": "2026-01-05",
+   "quote": "Date: 2026-01-05",
+   "locator": "table.kv row \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d859ed549f07594e",
+   "document_id": "doc-3cf5b98d9657592d1367",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2026-0042076"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Orlcrest Mining Consortium Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-40703",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Orlcrest Mining Consortium Corp",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6a7d6dde0ff3122e",
+   "document_id": "doc-3cf5b98d9657592d1367",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2026-0042076"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-40703",
+   "value": "3581 Weaver Avenue; Marlow Heights",
+   "date": null,
+   "quote": "Bill to address: 3581 Weaver Avenue; Marlow Heights",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f8089137d09547c0",
+   "document_id": "doc-3cf5b98d9657592d1367",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2026-0042076"
+   ],
+   "kind": "field",
+   "label": "Customer ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-40703",
+   "value": "customer-000299",
+   "date": null,
+   "quote": "Customer ID: customer-000299",
+   "locator": "table.kv row \"Customer ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d09a6528e63d8094",
+   "document_id": "doc-3cf5b98d9657592d1367",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2026-0042076"
+   ],
+   "kind": "field",
+   "label": "Customer invoice",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-40703",
+   "value": "INV-40474",
+   "date": null,
+   "quote": "Customer invoice: INV-40474",
+   "locator": "table.kv row \"Customer invoice\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7833ac0cafc17789",
+   "document_id": "doc-3cf5b98d9657592d1367",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2026-0042076"
+   ],
+   "kind": "field",
+   "label": "Reason",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-40703",
+   "value": "goods returned",
+   "date": null,
+   "quote": "Reason: goods returned",
+   "locator": "table.kv row \"Reason\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-da4db22785614359",
+   "document_id": "doc-3cf5b98d9657592d1367",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2026-0042076"
+   ],
+   "kind": "amount",
+   "label": "Amount credited",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-40703",
+   "value": "9100.60",
+   "date": null,
+   "quote": "Amount credited: USD 9,100.60",
+   "locator": "table.totals row \"Amount credited\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-87439ad6e8291cfb",
+   "document_id": "doc-3cf5b98d9657592d1367",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2026-0042076"
+   ],
+   "kind": "field",
+   "label": "Description",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-40703",
+   "value": "Credit against invoice INV-40474",
+   "date": null,
+   "quote": "Description: Credit against invoice INV-40474",
+   "locator": "lines 1 row 1 col \"Description\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aaeab5a13ba08fcc",
+   "document_id": "doc-3cf5b98d9657592d1367",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2026-0042076"
+   ],
+   "kind": "amount",
+   "label": "Amount",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-40703",
+   "value": "9100.60",
+   "date": null,
+   "quote": "Amount: 9,100.60",
+   "locator": "lines 1 row 1 col \"Amount\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5c0bc665f642b931",
+   "document_id": "doc-3cf5b98d9657592d1367",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2026-0042076"
+   ],
+   "kind": "line",
+   "label": "Description",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-40703",
+   "value": "Credit against invoice INV-40474",
+   "date": null,
+   "quote": "Credit against invoice INV-40474 | 9,100.60",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Description": "Credit against invoice INV-40474",
+    "Amount": "9100.60"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

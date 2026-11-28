@@ -1,0 +1,501 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-2df2fc5c6da9952c0394",
+ "filename": "registry_extract-REG-90460374.pdf",
+ "sha256": "905fc556d2625e773bd8f0a6c4255cceb0282ad9855df6c16c45babe6e4b0c34",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party '01' at page 1 line 8; Gemini did not confirm it",
+  "review: the parser read party 'Zimbrook Belt Resources Ltd' at page 1 line 9 party 1; Gemini did not confirm it",
+  "review: the parser read party 'Corporation' at page 1 line 9 party 2; Gemini did not confirm it"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-1708ef9c9abd00fd",
+   "document_id": "doc-2df2fc5c6da9952c0394",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039396"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "REGISTRAR OF COMPANIES, STATE OF",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-90460374",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: REGISTRAR OF COMPANIES, STATE OF",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bb43b6e0ccd75cf2",
+   "document_id": "doc-2df2fc5c6da9952c0394",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039396"
+   ],
+   "kind": "party",
+   "label": "ENTITY",
+   "subject_name": "01",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-90460374",
+   "value": null,
+   "date": null,
+   "quote": "ENTITY: 01",
+   "locator": "page 1 line 8",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-0ec740b2d087af91",
+   "document_id": "doc-2df2fc5c6da9952c0394",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039396"
+   ],
+   "kind": "field",
+   "label": "LEGAL FORM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-90460374",
+   "value": "02",
+   "date": null,
+   "quote": "LEGAL FORM: 02",
+   "locator": "page 1 line 8",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-76f44035ded6fd34",
+   "document_id": "doc-2df2fc5c6da9952c0394",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039396"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Zimbrook Belt Resources Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-90460374",
+   "value": null,
+   "date": null,
+   "quote": "Party: Zimbrook Belt Resources Ltd",
+   "locator": "page 1 line 9 party 1",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-04a850142eb50ad9",
+   "document_id": "doc-2df2fc5c6da9952c0394",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039396"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Corporation",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-90460374",
+   "value": null,
+   "date": null,
+   "quote": "Party: Corporation",
+   "locator": "page 1 line 9 party 2",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-9fb149a304172a80",
+   "document_id": "doc-2df2fc5c6da9952c0394",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039396"
+   ],
+   "kind": "field",
+   "label": "JURISDICTION",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-90460374",
+   "value": "03",
+   "date": null,
+   "quote": "JURISDICTION: 03",
+   "locator": "page 1 line 12",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5dac0669e597149e",
+   "document_id": "doc-2df2fc5c6da9952c0394",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039396"
+   ],
+   "kind": "field",
+   "label": "INCORPORATED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-90460374",
+   "value": "04",
+   "date": null,
+   "quote": "INCORPORATED ON: 04",
+   "locator": "page 1 line 12",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-00823aeb5c5c90a7",
+   "document_id": "doc-2df2fc5c6da9952c0394",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039396"
+   ],
+   "kind": "date",
+   "label": "State of Brannock",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-90460374",
+   "value": "2010-12-31",
+   "date": "2010-12-31",
+   "quote": "State of Brannock: 31 Dec 2010",
+   "locator": "page 1 line 13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e75900b7ba04a512",
+   "document_id": "doc-2df2fc5c6da9952c0394",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039396"
+   ],
+   "kind": "field",
+   "label": "STATUS",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-90460374",
+   "value": "05",
+   "date": null,
+   "quote": "STATUS: 05",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0b9b8f05c8aa4e20",
+   "document_id": "doc-2df2fc5c6da9952c0394",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039396"
+   ],
+   "kind": "address",
+   "label": "REGISTERED ADDRESS",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-90460374",
+   "value": "06",
+   "date": null,
+   "quote": "REGISTERED ADDRESS: 06",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b0c7a4c2566ebde1",
+   "document_id": "doc-2df2fc5c6da9952c0394",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039396"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-90460374",
+   "value": "REG-90460374",
+   "date": null,
+   "quote": "Registration number: REG-90460374",
+   "locator": "page 1 line 47",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-880753fb1d1bf65d",
+   "document_id": "doc-2df2fc5c6da9952c0394",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039396"
+   ],
+   "kind": "owner_of",
+   "label": "NAME",
+   "subject_name": "Sofia A. Langwell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "01",
+   "value": "100 percent",
+   "date": "2010-12-31",
+   "quote": "Sofia A. Langwell | 100 percent | 31 Dec 2010",
+   "locator": "page 1 table \"SHAREHOLDERS\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Sofia A. Langwell",
+    "HOLDING": "100 percent",
+    "SINCE": "2010-12-31"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-673fb6aa96a47311",
+   "document_id": "doc-2df2fc5c6da9952c0394",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039396"
+   ],
+   "kind": "field",
+   "label": "HOLDING",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-90460374",
+   "value": "100 percent",
+   "date": null,
+   "quote": "HOLDING: 100 percent",
+   "locator": "page 1 table \"SHAREHOLDERS\" row 1 col \"HOLDING\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2758f4e9f648cfc2",
+   "document_id": "doc-2df2fc5c6da9952c0394",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039396"
+   ],
+   "kind": "date",
+   "label": "SINCE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-90460374",
+   "value": "2010-12-31",
+   "date": "2010-12-31",
+   "quote": "SINCE: 31 Dec 2010",
+   "locator": "page 1 table \"SHAREHOLDERS\" row 1 col \"SINCE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7985dc4f09225c77",
+   "document_id": "doc-2df2fc5c6da9952c0394",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039396"
+   ],
+   "kind": "director",
+   "label": "NAME",
+   "subject_name": "Sofia A. Langwell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "01",
+   "value": "director",
+   "date": "2010-12-31",
+   "quote": "Sofia A. Langwell | director | 31 Dec 2010",
+   "locator": "page 1 table \"DIRECTORS AND OFFICERS\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Sofia A. Langwell",
+    "ROLE": "director",
+    "APPOINTED ON": "2010-12-31"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-08034db62b003f6b",
+   "document_id": "doc-2df2fc5c6da9952c0394",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039396"
+   ],
+   "kind": "field",
+   "label": "ROLE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-90460374",
+   "value": "director",
+   "date": null,
+   "quote": "ROLE: director",
+   "locator": "page 1 table \"DIRECTORS AND OFFICERS\" row 1 col \"ROLE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e420cc4f5ef0dce1",
+   "document_id": "doc-2df2fc5c6da9952c0394",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039396"
+   ],
+   "kind": "date",
+   "label": "APPOINTED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-90460374",
+   "value": "2010-12-31",
+   "date": "2010-12-31",
+   "quote": "APPOINTED ON: 31 Dec 2010",
+   "locator": "page 1 table \"DIRECTORS AND OFFICERS\" row 1 col \"APPOINTED ON\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:15:17Z",
+   "sha256": "905fc556d2625e773bd8f0a6c4255cceb0282ad9855df6c16c45babe6e4b0c34",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "REGISTRATION NUMBER",
+     "value": "REG-90460374",
+     "counterparty": null,
+     "date": null,
+     "quote": "REGISTRATION NUMBER\nREG-90460374",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "ENTITY",
+     "value": "Zimbrook Belt Resources Ltd",
+     "counterparty": null,
+     "date": null,
+     "quote": "ENTITY\nZimbrook Belt Resources Ltd",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "LEGAL FORM",
+     "value": "Corporation",
+     "counterparty": null,
+     "date": null,
+     "quote": "LEGAL FORM\nCorporation",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "JURISDICTION",
+     "value": "State of Brannock",
+     "counterparty": null,
+     "date": null,
+     "quote": "JURISDICTION\nState of Brannock",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "INCORPORATED ON",
+     "value": "31 Dec 2010",
+     "counterparty": null,
+     "date": null,
+     "quote": "INCORPORATED ON\n31 Dec 2010",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "STATUS",
+     "value": "active",
+     "counterparty": null,
+     "date": null,
+     "quote": "STATUS\nactive",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "REGISTERED ADDRESS",
+     "value": "9533 Meadow Road; Dunmore",
+     "counterparty": null,
+     "date": null,
+     "quote": "REGISTERED ADDRESS\n9533 Meadow Road; Dunmore",
+     "message_index": null
+    },
+    {
+     "kind": "owner_of",
+     "subject_name": "Sofia A. Langwell",
+     "label": null,
+     "value": "100 percent",
+     "counterparty": null,
+     "date": "31 Dec 2010",
+     "quote": "Sofia A. Langwell 100 percent 31 Dec 2010",
+     "message_index": null
+    },
+    {
+     "kind": "director",
+     "subject_name": "Sofia A. Langwell",
+     "label": null,
+     "value": "director",
+     "counterparty": null,
+     "date": "31 Dec 2010",
+     "quote": "Sofia A. Langwell director 31 Dec 2010",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

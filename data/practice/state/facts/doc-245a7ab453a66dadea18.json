@@ -1,5 +1,5 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-245a7ab453a66dadea18",
  "filename": "rent_invoice-17.pdf",
  "sha256": "fcb9d8a647c6b7fc4fbed2b1994b5390fbb40af9ac38c8c6007d2428fbca4f77",
@@ -8,6 +8,7 @@
  "llm_steps": [
   "document"
  ],
+ "llm_error": null,
  "parse_warnings": [
   "page 1 line 17: joined a wrapped value of 'Premises'",
   "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 15-16; Gemini did not confirm it"
@@ -236,5 +237,135 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:13:11Z",
+   "sha256": "fcb9d8a647c6b7fc4fbed2b1994b5390fbb40af9ac38c8c6007d2428fbca4f77",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "party",
+     "subject_name": "Braxington Properties LLC",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Braxington Properties LLC I N VO I C E",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "5921 Granary Plaza Marlow Heights",
+     "counterparty": null,
+     "date": null,
+     "quote": "5921 Granary Plaza Marlow Heights",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "DATE",
+     "value": "01/02/2025",
+     "counterparty": null,
+     "date": null,
+     "quote": "DATE 01/02/2025",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "BILL TO",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "BILL TO Anron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "BILL TO",
+     "value": "7751 Birch Road Wexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "7751 Birch Road Wexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Lease",
+     "value": "LS-02",
+     "counterparty": null,
+     "date": null,
+     "quote": "Lease LS-02",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "Premises",
+     "value": "Vacuum test facility (SITE-04), 664 Station Lane, Dunmore",
+     "counterparty": null,
+     "date": null,
+     "quote": "Premises Vacuum test facility (SITE-04), 664 Station Lane, Dunmore",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Rent period",
+     "value": "2025-01",
+     "counterparty": null,
+     "date": null,
+     "quote": "Rent period 2025-01",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "DESCRIPTION",
+     "value": "Rent 2025-01",
+     "counterparty": null,
+     "date": null,
+     "quote": "DESCRIPTION AMOUNT Rent 2025-01 17,000.00",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "AMOUNT",
+     "value": "17,000.00",
+     "counterparty": null,
+     "date": null,
+     "quote": "DESCRIPTION AMOUNT Rent 2025-01 17,000.00",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total due",
+     "value": "USD 17,000.00",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total due USD 17,000.00",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "No.",
+     "value": "LS-02-2025-01",
+     "counterparty": null,
+     "date": null,
+     "quote": "No. LS-02-2025-01",
+     "message_index": null
+    }
+   ]
+  }
+ }
 }

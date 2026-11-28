@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-2c5ed5ee636f37c1f66b",
  "filename": "vendor_change_history-supplier-00089.csv",
  "sha256": "0043c98bb4d69a06163e192694558b82355753d72b4caecbcb5a1dee1ffcf760",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -96,5 +97,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

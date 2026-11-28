@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-afae26733b40cc200887",
  "filename": "incentive_statement-p-00269.csv",
  "sha256": "25c82b3b5dae7921df356197598a2a302553f95a825c607f653dd44240ebbcee",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -13,7 +14,8 @@
    "document_id": "doc-afae26733b40cc200887",
    "doc_kind": "incentive_statement",
    "entry_ids": [
-    "GJ-2025-0037055"
+    "GJ-2025-0037055",
+    "GJ-2025-0040889"
    ],
    "kind": "issuer",
    "label": "Source",
@@ -35,7 +37,8 @@
    "document_id": "doc-afae26733b40cc200887",
    "doc_kind": "incentive_statement",
    "entry_ids": [
-    "GJ-2025-0037055"
+    "GJ-2025-0037055",
+    "GJ-2025-0040889"
    ],
    "kind": "field",
    "label": "Employee number",
@@ -57,7 +60,8 @@
    "document_id": "doc-afae26733b40cc200887",
    "doc_kind": "incentive_statement",
    "entry_ids": [
-    "GJ-2025-0037055"
+    "GJ-2025-0037055",
+    "GJ-2025-0040889"
    ],
    "kind": "employee",
    "label": "Employee",
@@ -79,7 +83,8 @@
    "document_id": "doc-afae26733b40cc200887",
    "doc_kind": "incentive_statement",
    "entry_ids": [
-    "GJ-2025-0037055"
+    "GJ-2025-0037055",
+    "GJ-2025-0040889"
    ],
    "kind": "field",
    "label": "Person ID",
@@ -101,7 +106,8 @@
    "document_id": "doc-afae26733b40cc200887",
    "doc_kind": "incentive_statement",
    "entry_ids": [
-    "GJ-2025-0037055"
+    "GJ-2025-0037055",
+    "GJ-2025-0040889"
    ],
    "kind": "field",
    "label": "Title",
@@ -123,7 +129,8 @@
    "document_id": "doc-afae26733b40cc200887",
    "doc_kind": "incentive_statement",
    "entry_ids": [
-    "GJ-2025-0037055"
+    "GJ-2025-0037055",
+    "GJ-2025-0040889"
    ],
    "kind": "field",
    "label": "Department",
@@ -145,7 +152,8 @@
    "document_id": "doc-afae26733b40cc200887",
    "doc_kind": "incentive_statement",
    "entry_ids": [
-    "GJ-2025-0037055"
+    "GJ-2025-0037055",
+    "GJ-2025-0040889"
    ],
    "kind": "field",
    "label": "Period",
@@ -167,7 +175,8 @@
    "document_id": "doc-afae26733b40cc200887",
    "doc_kind": "incentive_statement",
    "entry_ids": [
-    "GJ-2025-0037055"
+    "GJ-2025-0037055",
+    "GJ-2025-0040889"
    ],
    "kind": "amount",
    "label": "Prior year booked",
@@ -189,7 +198,8 @@
    "document_id": "doc-afae26733b40cc200887",
    "doc_kind": "incentive_statement",
    "entry_ids": [
-    "GJ-2025-0037055"
+    "GJ-2025-0037055",
+    "GJ-2025-0040889"
    ],
    "kind": "amount",
    "label": "Target",
@@ -211,7 +221,8 @@
    "document_id": "doc-afae26733b40cc200887",
    "doc_kind": "incentive_statement",
    "entry_ids": [
-    "GJ-2025-0037055"
+    "GJ-2025-0037055",
+    "GJ-2025-0040889"
    ],
    "kind": "amount",
    "label": "Booked",
@@ -233,7 +244,8 @@
    "document_id": "doc-afae26733b40cc200887",
    "doc_kind": "incentive_statement",
    "entry_ids": [
-    "GJ-2025-0037055"
+    "GJ-2025-0037055",
+    "GJ-2025-0040889"
    ],
    "kind": "amount",
    "label": "Payout",
@@ -255,7 +267,8 @@
    "document_id": "doc-afae26733b40cc200887",
    "doc_kind": "incentive_statement",
    "entry_ids": [
-    "GJ-2025-0037055"
+    "GJ-2025-0037055",
+    "GJ-2025-0040889"
    ],
    "kind": "amount",
    "label": "Credited after the period",
@@ -277,7 +290,8 @@
    "document_id": "doc-afae26733b40cc200887",
    "doc_kind": "incentive_statement",
    "entry_ids": [
-    "GJ-2025-0037055"
+    "GJ-2025-0037055",
+    "GJ-2025-0040889"
    ],
    "kind": "amount",
    "label": "Clawback due",
@@ -299,7 +313,8 @@
    "document_id": "doc-afae26733b40cc200887",
    "doc_kind": "incentive_statement",
    "entry_ids": [
-    "GJ-2025-0037055"
+    "GJ-2025-0037055",
+    "GJ-2025-0040889"
    ],
    "kind": "line",
    "label": "Period",
@@ -326,5 +341,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

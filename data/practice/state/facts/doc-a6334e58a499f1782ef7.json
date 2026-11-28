@@ -1,0 +1,312 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-a6334e58a499f1782ef7",
+ "filename": "registry_extract-REG-89126224.html",
+ "sha256": "1b74614e116fae4aee9c7d678306cc52f1da201e4d35c34f0628892b4ccf2633",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-c57352a8a240dc06",
+   "document_id": "doc-a6334e58a499f1782ef7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040858"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Tessaly",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-89126224",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Tessaly",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fd8de814b451d3ac",
+   "document_id": "doc-a6334e58a499f1782ef7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040858"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-89126224",
+   "value": "REG-89126224",
+   "date": null,
+   "quote": "Registration number: REG-89126224",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-41791b485e2a38ee",
+   "document_id": "doc-a6334e58a499f1782ef7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040858"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Ternland Mining Consortium LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-89126224",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Ternland Mining Consortium LLC",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e939d4ae645f074f",
+   "document_id": "doc-a6334e58a499f1782ef7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040858"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-89126224",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-82bdf7303e8ad955",
+   "document_id": "doc-a6334e58a499f1782ef7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040858"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-89126224",
+   "value": "State of Tessaly",
+   "date": null,
+   "quote": "Jurisdiction: State of Tessaly",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6a00fda2f756da41",
+   "document_id": "doc-a6334e58a499f1782ef7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040858"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-89126224",
+   "value": "2000-07-08",
+   "date": "2000-07-08",
+   "quote": "Incorporated on: 08 Jul 2000",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5186e92830dc1fcc",
+   "document_id": "doc-a6334e58a499f1782ef7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040858"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-89126224",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a91c59793138514d",
+   "document_id": "doc-a6334e58a499f1782ef7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040858"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-89126224",
+   "value": "1060 Station Lane; Ashby Cross",
+   "date": null,
+   "quote": "Registered address: 1060 Station Lane; Ashby Cross",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b3e034284eaba07b",
+   "document_id": "doc-a6334e58a499f1782ef7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040858"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Leslie C. Marlwood",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Ternland Mining Consortium LLC",
+   "value": "50 percent",
+   "date": "2000-07-08",
+   "quote": "Leslie C. Marlwood | 50 percent | 08 Jul 2000",
+   "locator": "lines \"Members\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Leslie C. Marlwood",
+    "Holding": "50 percent",
+    "Since": "2000-07-08"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4c57cc234f159fcf",
+   "document_id": "doc-a6334e58a499f1782ef7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040858"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Zara J. Ashwell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Ternland Mining Consortium LLC",
+   "value": "50 percent",
+   "date": "2000-07-08",
+   "quote": "Zara J. Ashwell | 50 percent | 08 Jul 2000",
+   "locator": "lines \"Members\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Zara J. Ashwell",
+    "Holding": "50 percent",
+    "Since": "2000-07-08"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5e85ed4a2654e4ca",
+   "document_id": "doc-a6334e58a499f1782ef7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040858"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Zara J. Ashwell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Ternland Mining Consortium LLC",
+   "value": "manager",
+   "date": "2000-07-08",
+   "quote": "Zara J. Ashwell | manager | 08 Jul 2000",
+   "locator": "lines \"Managers and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Zara J. Ashwell",
+    "Role": "manager",
+    "Appointed on": "2000-07-08"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5a7138d50851ca79",
+   "document_id": "doc-a6334e58a499f1782ef7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040858"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-89126224",
+   "value": "manager",
+   "date": null,
+   "quote": "Role: manager",
+   "locator": "lines \"Managers and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aef36a67c75e86ad",
+   "document_id": "doc-a6334e58a499f1782ef7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040858"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-89126224",
+   "value": "2000-07-08",
+   "date": "2000-07-08",
+   "quote": "Appointed on: 08 Jul 2000",
+   "locator": "lines \"Managers and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

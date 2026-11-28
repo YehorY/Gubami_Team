@@ -1,0 +1,430 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-cfcdd25fc9829229fd74",
+ "filename": "claim_form-21790.html",
+ "sha256": "aaf96fff863027f7ac17ae9d3142f25d6e3f56a576f76f8d3e03e0345f959027",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-a9588ddfe97a5ccf",
+   "document_id": "doc-cfcdd25fc9829229fd74",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "EC-6180",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-41e0fc7eed51a990",
+   "document_id": "doc-cfcdd25fc9829229fd74",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "field",
+   "label": "Claim",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "EC-6180",
+   "value": "EC-6180",
+   "date": null,
+   "quote": "Claim: EC-6180",
+   "locator": "table.kv row \"Claim\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-29cf9b7682918c92",
+   "document_id": "doc-cfcdd25fc9829229fd74",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "date",
+   "label": "Submitted on",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "EC-6180",
+   "value": "2025-07-14",
+   "date": "2025-07-14",
+   "quote": "Submitted on: 2025-07-14",
+   "locator": "table.kv row \"Submitted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9b778a9aa40cd2a9",
+   "document_id": "doc-cfcdd25fc9829229fd74",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "claimed_by",
+   "label": "Claimant",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "EC-6180",
+   "value": null,
+   "date": null,
+   "quote": "Claimant: Diego C. Blackley",
+   "locator": "table.kv row \"Claimant\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-04dfbd365d35d115",
+   "document_id": "doc-cfcdd25fc9829229fd74",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "EC-6180",
+   "value": "541303",
+   "date": null,
+   "quote": "Employee number: 541303",
+   "locator": "table.kv row \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d8ec94dad7bbcb70",
+   "document_id": "doc-cfcdd25fc9829229fd74",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "EC-6180",
+   "value": "p-00179",
+   "date": null,
+   "quote": "Person ID: p-00179",
+   "locator": "table.kv row \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-34de9c6b96127221",
+   "document_id": "doc-cfcdd25fc9829229fd74",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "field",
+   "label": "Department",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "EC-6180",
+   "value": "Sales",
+   "date": null,
+   "quote": "Department: Sales",
+   "locator": "table.kv row \"Department\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-444a51dd3da5b562",
+   "document_id": "doc-cfcdd25fc9829229fd74",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Aisha R. Garcombe",
+   "person_id": "p-00041",
+   "resolution": "id",
+   "counterparty": "EC-6180",
+   "value": null,
+   "date": null,
+   "quote": "Approved by: Aisha R. Garcombe (p-00041)",
+   "locator": "table.kv row \"Approved by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7e0d640160aa1d66",
+   "document_id": "doc-cfcdd25fc9829229fd74",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "date",
+   "label": "Reimbursed on",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "EC-6180",
+   "value": "2025-07-16",
+   "date": "2025-07-16",
+   "quote": "Reimbursed on: 2025-07-16",
+   "locator": "table.kv row \"Reimbursed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-36446b28305cb381",
+   "document_id": "doc-cfcdd25fc9829229fd74",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "payee_account",
+   "label": "Reimbursed to account",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "EC-6180",
+   "value": "ACCT-186745005589",
+   "date": null,
+   "quote": "Reimbursed to account: ACCT-186745005589",
+   "locator": "table.kv row \"Reimbursed to account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-35bad39e205dd10b",
+   "document_id": "doc-cfcdd25fc9829229fd74",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "amount",
+   "label": "Total claimed",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "EC-6180",
+   "value": "1814.95",
+   "date": null,
+   "quote": "Total claimed: USD 1,814.95",
+   "locator": "table.totals row \"Total claimed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-089a659b1b1c610e",
+   "document_id": "doc-cfcdd25fc9829229fd74",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "amount",
+   "label": "Claimed",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "Harbor View Hotel",
+   "value": "1457.20",
+   "date": "2025-06-30",
+   "quote": "1 | Travel | Harbor View Hotel | 2025-06-30 | 1,457.20 | -",
+   "locator": "lines 1 row 1 col \"Claimed\"",
+   "details": {
+    "Line": "1",
+    "Category": "Travel",
+    "Merchant": "Harbor View Hotel",
+    "Expense date": "2025-06-30",
+    "Claimed": "1457.20",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d45d2be3c076abc3",
+   "document_id": "doc-cfcdd25fc9829229fd74",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "line",
+   "label": "Line",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "EC-6180",
+   "value": "1",
+   "date": "2025-06-30",
+   "quote": "1 | Travel | Harbor View Hotel | 2025-06-30 | 1,457.20 | -",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Line": "1",
+    "Category": "Travel",
+    "Merchant": "Harbor View Hotel",
+    "Expense date": "2025-06-30",
+    "Claimed": "1457.20",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-91fa8d859b98e6df",
+   "document_id": "doc-cfcdd25fc9829229fd74",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "amount",
+   "label": "Claimed",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "Bytewise Electronics",
+   "value": "211.98",
+   "date": "2025-06-26",
+   "quote": "2 | Office and supplies | Bytewise Electronics | 2025-06-26 | 211.98 | -",
+   "locator": "lines 1 row 2 col \"Claimed\"",
+   "details": {
+    "Line": "2",
+    "Category": "Office and supplies",
+    "Merchant": "Bytewise Electronics",
+    "Expense date": "2025-06-26",
+    "Claimed": "211.98",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-889cdb8741e10cbd",
+   "document_id": "doc-cfcdd25fc9829229fd74",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "line",
+   "label": "Line",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "EC-6180",
+   "value": "2",
+   "date": "2025-06-26",
+   "quote": "2 | Office and supplies | Bytewise Electronics | 2025-06-26 | 211.98 | -",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Line": "2",
+    "Category": "Office and supplies",
+    "Merchant": "Bytewise Electronics",
+    "Expense date": "2025-06-26",
+    "Claimed": "211.98",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-97ad92fef0eeba43",
+   "document_id": "doc-cfcdd25fc9829229fd74",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "amount",
+   "label": "Claimed",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "Harbor View Hotel",
+   "value": "145.77",
+   "date": "2025-06-30",
+   "quote": "3 | Travel | Harbor View Hotel | 2025-06-30 | 145.77 | -",
+   "locator": "lines 1 row 3 col \"Claimed\"",
+   "details": {
+    "Line": "3",
+    "Category": "Travel",
+    "Merchant": "Harbor View Hotel",
+    "Expense date": "2025-06-30",
+    "Claimed": "145.77",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e831a1123ce97101",
+   "document_id": "doc-cfcdd25fc9829229fd74",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "line",
+   "label": "Line",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "id",
+   "counterparty": "EC-6180",
+   "value": "3",
+   "date": "2025-06-30",
+   "quote": "3 | Travel | Harbor View Hotel | 2025-06-30 | 145.77 | -",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Line": "3",
+    "Category": "Travel",
+    "Merchant": "Harbor View Hotel",
+    "Expense date": "2025-06-30",
+    "Claimed": "145.77",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

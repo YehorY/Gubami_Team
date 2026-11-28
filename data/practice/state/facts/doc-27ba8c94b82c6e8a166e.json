@@ -1,0 +1,330 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-27ba8c94b82c6e8a166e",
+ "filename": "registry_extract-REG-36422002.html",
+ "sha256": "f7481c7b70350e49bcd51285079e222662ba677a29d0e5215888b2f00bdeadb6",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-acc182f2bb1d1d9f",
+   "document_id": "doc-27ba8c94b82c6e8a166e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Tessaly",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-36422002",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Tessaly",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-088cb58f02daa34c",
+   "document_id": "doc-27ba8c94b82c6e8a166e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-36422002",
+   "value": "REG-36422002",
+   "date": null,
+   "quote": "Registration number: REG-36422002",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5ad11bc56a81d72f",
+   "document_id": "doc-27ba8c94b82c6e8a166e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Corcrest Metals Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-36422002",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Corcrest Metals Ltd",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a3dd7ca32107c335",
+   "document_id": "doc-27ba8c94b82c6e8a166e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-36422002",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eab770c6405b69f5",
+   "document_id": "doc-27ba8c94b82c6e8a166e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-36422002",
+   "value": "State of Tessaly",
+   "date": null,
+   "quote": "Jurisdiction: State of Tessaly",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-20bcb5e96660a917",
+   "document_id": "doc-27ba8c94b82c6e8a166e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-36422002",
+   "value": "2015-02-24",
+   "date": "2015-02-24",
+   "quote": "Incorporated on: 24 Feb 2015",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1f646eefd334ee6d",
+   "document_id": "doc-27ba8c94b82c6e8a166e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-36422002",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dd75a9e2be5b7bb2",
+   "document_id": "doc-27ba8c94b82c6e8a166e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-36422002",
+   "value": "4582 Orchard Road; Eastmere",
+   "date": null,
+   "quote": "Registered address: 4582 Orchard Road; Eastmere",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c12170b646052215",
+   "document_id": "doc-27ba8c94b82c6e8a166e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Oskar D. Marlton",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Corcrest Metals Ltd",
+   "value": "100 percent",
+   "date": "2015-02-24",
+   "quote": "Oskar D. Marlton | 100 percent | 24 Feb 2015",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Oskar D. Marlton",
+    "Holding": "100 percent",
+    "Since": "2015-02-24"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-45c8103624df7560",
+   "document_id": "doc-27ba8c94b82c6e8a166e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-36422002",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Shareholders\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d2834f9ca2522b05",
+   "document_id": "doc-27ba8c94b82c6e8a166e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-36422002",
+   "value": "2015-02-24",
+   "date": "2015-02-24",
+   "quote": "Since: 24 Feb 2015",
+   "locator": "lines \"Shareholders\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-770ef8d51333f2a0",
+   "document_id": "doc-27ba8c94b82c6e8a166e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Oskar D. Marlton",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Corcrest Metals Ltd",
+   "value": "director",
+   "date": "2015-02-24",
+   "quote": "Oskar D. Marlton | director | 24 Feb 2015",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Oskar D. Marlton",
+    "Role": "director",
+    "Appointed on": "2015-02-24"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-799d2604fc91086e",
+   "document_id": "doc-27ba8c94b82c6e8a166e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-36422002",
+   "value": "director",
+   "date": null,
+   "quote": "Role: director",
+   "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4a7ef4ce16581803",
+   "document_id": "doc-27ba8c94b82c6e8a166e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041330"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-36422002",
+   "value": "2015-02-24",
+   "date": "2015-02-24",
+   "quote": "Appointed on: 24 Feb 2015",
+   "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

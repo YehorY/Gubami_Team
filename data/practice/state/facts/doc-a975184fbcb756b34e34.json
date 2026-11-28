@@ -1,5 +1,5 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-a975184fbcb756b34e34",
  "filename": "registry_extract-REG-99242942.pdf",
  "sha256": "050ce4d1ca566323ff4da1f300a6b78ee9cd8404a29ade9c0a456a6a8f10ca8e",
@@ -8,10 +8,8 @@
  "llm_steps": [
   "document"
  ],
- "parse_warnings": [
-  "review: Gemini read owner_of 'Diego J. Elmstead'; the parser did not",
-  "review: Gemini read director 'Diego J. Elmstead'; the parser did not"
- ],
+ "llm_error": null,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-5ed4582b15a28183",
@@ -212,22 +210,22 @@
    "needs_review": false
   },
   {
-   "fact_id": "fact-fea4ca9ef8deb8a0",
+   "fact_id": "fact-bacf4700694c6fee",
    "document_id": "doc-a975184fbcb756b34e34",
    "doc_kind": "registry_extract",
    "entry_ids": [
     "GJ-2025-0028490"
    ],
-   "kind": "line",
+   "kind": "owner_of",
    "label": "NAME",
-   "subject_name": null,
+   "subject_name": "Diego J. Elmstead",
    "person_id": null,
    "resolution": null,
-   "counterparty": "REG-99242942",
-   "value": "Diego J. Elmstead",
+   "counterparty": "Ostside Realty",
+   "value": "100 percent",
    "date": "2016-09-23",
    "quote": "Diego J. Elmstead | 100 percent | 23 Sep 2016",
-   "locator": "page 1 table 31 row 1",
+   "locator": "page 1 table \"Members\" row 1 col \"NAME\"",
    "details": {
     "NAME": "Diego J. Elmstead",
     "HOLDING": "100 percent",
@@ -238,55 +236,77 @@
    "needs_review": false
   },
   {
-   "fact_id": "fact-12feb93f3812d359",
-   "document_id": "doc-a975184fbcb756b34e34",
-   "doc_kind": "registry_extract",
-   "entry_ids": [
-    "GJ-2025-0028490"
-   ],
-   "kind": "line",
-   "label": "NAME",
-   "subject_name": null,
-   "person_id": null,
-   "resolution": null,
-   "counterparty": "REG-99242942",
-   "value": "Managers and officers",
-   "date": null,
-   "quote": "Managers and officers |  | ",
-   "locator": "page 1 table 31 row 2",
-   "details": {
-    "NAME": "Managers and officers",
-    "HOLDING": "",
-    "SINCE": ""
-   },
-   "source": "parser",
-   "unverified_quote": false,
-   "needs_review": false
-  },
-  {
-   "fact_id": "fact-3af9b9605cbf8504",
+   "fact_id": "fact-7b2d0b8769cddb4c",
    "document_id": "doc-a975184fbcb756b34e34",
    "doc_kind": "registry_extract",
    "entry_ids": [
     "GJ-2025-0028490"
    ],
    "kind": "field",
-   "label": "NAME",
+   "label": "HOLDING",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
    "counterparty": "REG-99242942",
-   "value": "Diego J. Elmstead",
+   "value": "100 percent",
    "date": null,
-   "quote": "NAME: Diego J. Elmstead",
-   "locator": "page 1 table 39 row 1 col \"NAME\"",
+   "quote": "HOLDING: 100 percent",
+   "locator": "page 1 table \"Members\" row 1 col \"HOLDING\"",
    "details": {},
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
   },
   {
-   "fact_id": "fact-fa80f36aaed5102a",
+   "fact_id": "fact-eef2703c99562644",
+   "document_id": "doc-a975184fbcb756b34e34",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "date",
+   "label": "SINCE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99242942",
+   "value": "2016-09-23",
+   "date": "2016-09-23",
+   "quote": "SINCE: 23 Sep 2016",
+   "locator": "page 1 table \"Members\" row 1 col \"SINCE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e6a5ff865bae541e",
+   "document_id": "doc-a975184fbcb756b34e34",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "director",
+   "label": "NAME",
+   "subject_name": "Diego J. Elmstead",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Ostside Realty",
+   "value": "manager",
+   "date": "2016-09-23",
+   "quote": "Diego J. Elmstead | manager | 23 Sep 2016",
+   "locator": "page 1 table \"Managers and officers\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Diego J. Elmstead",
+    "ROLE": "manager",
+    "APPOINTED ON": "2016-09-23"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9df915f05aad5d67",
    "document_id": "doc-a975184fbcb756b34e34",
    "doc_kind": "registry_extract",
    "entry_ids": [
@@ -301,14 +321,14 @@
    "value": "manager",
    "date": null,
    "quote": "ROLE: manager",
-   "locator": "page 1 table 39 row 1 col \"ROLE\"",
+   "locator": "page 1 table \"Managers and officers\" row 1 col \"ROLE\"",
    "details": {},
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
   },
   {
-   "fact_id": "fact-6b87818442c5e769",
+   "fact_id": "fact-011760a1c0cdf261",
    "document_id": "doc-a975184fbcb756b34e34",
    "doc_kind": "registry_extract",
    "entry_ids": [
@@ -323,81 +343,111 @@
    "value": "2016-09-23",
    "date": "2016-09-23",
    "quote": "APPOINTED ON: 23 Sep 2016",
-   "locator": "page 1 table 39 row 1 col \"APPOINTED ON\"",
+   "locator": "page 1 table \"Managers and officers\" row 1 col \"APPOINTED ON\"",
    "details": {},
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
-  },
-  {
-   "fact_id": "fact-6725d7886561b53a",
-   "document_id": "doc-a975184fbcb756b34e34",
-   "doc_kind": "registry_extract",
-   "entry_ids": [
-    "GJ-2025-0028490"
-   ],
-   "kind": "line",
-   "label": "NAME",
-   "subject_name": null,
-   "person_id": null,
-   "resolution": null,
-   "counterparty": "REG-99242942",
-   "value": "Diego J. Elmstead",
-   "date": "2016-09-23",
-   "quote": "Diego J. Elmstead | manager | 23 Sep 2016",
-   "locator": "page 1 table 39 row 1",
-   "details": {
-    "NAME": "Diego J. Elmstead",
-    "ROLE": "manager",
-    "APPOINTED ON": "2016-09-23"
-   },
-   "source": "parser",
-   "unverified_quote": false,
-   "needs_review": false
-  },
-  {
-   "fact_id": "fact-fd6a4400228b8463",
-   "document_id": "doc-a975184fbcb756b34e34",
-   "doc_kind": "registry_extract",
-   "entry_ids": [
-    "GJ-2025-0028490"
-   ],
-   "kind": "owner_of",
-   "label": null,
-   "subject_name": "Diego J. Elmstead",
-   "person_id": null,
-   "resolution": null,
-   "counterparty": "REG-99242942",
-   "value": "100 percent",
-   "date": null,
-   "quote": "Diego J. Elmstead 100 percent 23 Sep 2016",
-   "locator": "llm owner_of",
-   "details": {},
-   "source": "llm",
-   "unverified_quote": false,
-   "needs_review": true
-  },
-  {
-   "fact_id": "fact-04c61c7e5f88945e",
-   "document_id": "doc-a975184fbcb756b34e34",
-   "doc_kind": "registry_extract",
-   "entry_ids": [
-    "GJ-2025-0028490"
-   ],
-   "kind": "director",
-   "label": null,
-   "subject_name": "Diego J. Elmstead",
-   "person_id": null,
-   "resolution": null,
-   "counterparty": "REG-99242942",
-   "value": "manager",
-   "date": null,
-   "quote": "Diego J. Elmstead manager 23 Sep 2016",
-   "locator": "llm director",
-   "details": {},
-   "source": "llm",
-   "unverified_quote": false,
-   "needs_review": true
   }
- ]
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:13:25Z",
+   "sha256": "050ce4d1ca566323ff4da1f300a6b78ee9cd8404a29ade9c0a456a6a8f10ca8e",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Registration number",
+     "value": "REG-99242942",
+     "counterparty": null,
+     "date": null,
+     "quote": "Registration number REG-99242942",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Ostside Realty",
+     "label": "Entity",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Entity Ostside Realty",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Legal form",
+     "value": "Limited liability company",
+     "counterparty": null,
+     "date": null,
+     "quote": "Legal form Limited liability company",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Jurisdiction",
+     "value": "State of Tessaly",
+     "counterparty": null,
+     "date": null,
+     "quote": "Jurisdiction State of Tessaly",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Incorporated on",
+     "value": "23 Sep 2016",
+     "counterparty": null,
+     "date": null,
+     "quote": "Incorporated on 23 Sep 2016",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Status",
+     "value": "active",
+     "counterparty": null,
+     "date": null,
+     "quote": "Status active",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "Registered address",
+     "value": "6972 Harbor Avenue; Ashby Cross",
+     "counterparty": null,
+     "date": null,
+     "quote": "Registered address 6972 Harbor Avenue; Ashby Cross",
+     "message_index": null
+    },
+    {
+     "kind": "owner_of",
+     "subject_name": "Diego J. Elmstead",
+     "label": null,
+     "value": "100 percent",
+     "counterparty": null,
+     "date": null,
+     "quote": "Diego J. Elmstead 100 percent 23 Sep 2016",
+     "message_index": null
+    },
+    {
+     "kind": "director",
+     "subject_name": "Diego J. Elmstead",
+     "label": null,
+     "value": "manager",
+     "counterparty": null,
+     "date": null,
+     "quote": "Diego J. Elmstead manager 23 Sep 2016",
+     "message_index": null
+    }
+   ]
+  }
+ }
 }

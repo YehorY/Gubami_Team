@@ -1,11 +1,281 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-999ae8bdf10b353f1bfe",
  "filename": "expense_receipt-167.1.jpg",
  "sha256": "e997db72149b04be465f45eb43e7793d194e759bd0e05ed68d507c7039a3cd76",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
  "parse_warnings": [],
- "facts": []
+ "facts": [
+  {
+   "fact_id": "fact-356f9610a7ef2531",
+   "document_id": "doc-999ae8bdf10b353f1bfe",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "party",
+   "label": "payee",
+   "subject_name": "BYTEWISE ELECTRONICS",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "167.1",
+   "value": null,
+   "date": null,
+   "quote": "BYTEWISE ELECTRONICS",
+   "locator": "llm payee",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-678bb712f5db8804",
+   "document_id": "doc-999ae8bdf10b353f1bfe",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "167.1",
+   "value": "167 Meadow Street Marlow Heights",
+   "date": null,
+   "quote": "167 Meadow Street\nMarlow Heights",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f70dc1979392fc56",
+   "document_id": "doc-999ae8bdf10b353f1bfe",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "field",
+   "label": "Receipt No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "167.1",
+   "value": "R4881511",
+   "date": null,
+   "quote": "Receipt No. R4881511",
+   "locator": "llm Receipt No.",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-18ed0c0ce81c8bf9",
+   "document_id": "doc-999ae8bdf10b353f1bfe",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "167.1",
+   "value": "2025-01-01",
+   "date": "2025-01-01",
+   "quote": "Date 01/01/2025",
+   "locator": "llm Date",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-04f7fde2e1166cd5",
+   "document_id": "doc-999ae8bdf10b353f1bfe",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "field",
+   "label": "Paid by",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "167.1",
+   "value": "personal card",
+   "date": null,
+   "quote": "Paid by personal card",
+   "locator": "llm Paid by",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0b20714ce8c72f39",
+   "document_id": "doc-999ae8bdf10b353f1bfe",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "field",
+   "label": "Office and supplies",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "167.1",
+   "value": "261.43",
+   "date": null,
+   "quote": "Office and supplies 261.43",
+   "locator": "llm Office and supplies",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4a363260b5dd246c",
+   "document_id": "doc-999ae8bdf10b353f1bfe",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "amount",
+   "label": "Tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "167.1",
+   "value": "15.68",
+   "date": null,
+   "quote": "Tax 15.68",
+   "locator": "llm Tax",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bf1b97d5679b7afd",
+   "document_id": "doc-999ae8bdf10b353f1bfe",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "167.1",
+   "value": "277.11",
+   "date": null,
+   "quote": "Total USD 277.11",
+   "locator": "llm Total",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:14:08Z",
+   "sha256": "e997db72149b04be465f45eb43e7793d194e759bd0e05ed68d507c7039a3cd76",
+   "sent": "image bytes",
+   "facts": [
+    {
+     "kind": "party",
+     "subject_name": "BYTEWISE ELECTRONICS",
+     "label": "payee",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "BYTEWISE ELECTRONICS",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "167 Meadow Street Marlow Heights",
+     "counterparty": null,
+     "date": null,
+     "quote": "167 Meadow Street\nMarlow Heights",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Receipt No.",
+     "value": "R4881511",
+     "counterparty": null,
+     "date": null,
+     "quote": "Receipt No. R4881511",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Date",
+     "value": "01/01/2025",
+     "counterparty": null,
+     "date": null,
+     "quote": "Date 01/01/2025",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Paid by",
+     "value": "personal card",
+     "counterparty": null,
+     "date": null,
+     "quote": "Paid by personal card",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Office and supplies",
+     "value": "261.43",
+     "counterparty": null,
+     "date": null,
+     "quote": "Office and supplies 261.43",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Tax",
+     "value": "15.68",
+     "counterparty": null,
+     "date": null,
+     "quote": "Tax 15.68",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total",
+     "value": "USD 277.11",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total USD 277.11",
+     "message_index": null
+    }
+   ]
+  }
+ }
 }

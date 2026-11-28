@@ -1,0 +1,294 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-232c2a68f0edfd723235",
+ "filename": "registry_extract-REG-71407773.html",
+ "sha256": "ad5e4bb0d3950b0f58d8c594a11455a82c7da8671f7a847f30dff1e29f369221",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-787e2eb592e15a5f",
+   "document_id": "doc-232c2a68f0edfd723235",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Tessaly",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71407773",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Tessaly",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2dd80e11db0faf5d",
+   "document_id": "doc-232c2a68f0edfd723235",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71407773",
+   "value": "REG-71407773",
+   "date": null,
+   "quote": "Registration number: REG-71407773",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-93435759cae8de22",
+   "document_id": "doc-232c2a68f0edfd723235",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Braxbridge Survey Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71407773",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Braxbridge Survey Corp",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4a8100950f5496cb",
+   "document_id": "doc-232c2a68f0edfd723235",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71407773",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6c6373728aa728d0",
+   "document_id": "doc-232c2a68f0edfd723235",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71407773",
+   "value": "State of Tessaly",
+   "date": null,
+   "quote": "Jurisdiction: State of Tessaly",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1eb30022a0839e80",
+   "document_id": "doc-232c2a68f0edfd723235",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71407773",
+   "value": "2003-05-19",
+   "date": "2003-05-19",
+   "quote": "Incorporated on: 19 May 2003",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-de0db05a5fba8e50",
+   "document_id": "doc-232c2a68f0edfd723235",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71407773",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bbeb7fdc329200c2",
+   "document_id": "doc-232c2a68f0edfd723235",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71407773",
+   "value": "8348 Cedar Avenue; Tolland",
+   "date": null,
+   "quote": "Registered address: 8348 Cedar Avenue; Tolland",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-31a47e1686a6f478",
+   "document_id": "doc-232c2a68f0edfd723235",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Amara R. Everwick",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Braxbridge Survey Corp",
+   "value": "50 percent",
+   "date": "2003-05-19",
+   "quote": "Amara R. Everwick | 50 percent | 19 May 2003",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Amara R. Everwick",
+    "Holding": "50 percent",
+    "Since": "2003-05-19"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d8c1c6ee165cb327",
+   "document_id": "doc-232c2a68f0edfd723235",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Casey F. Fenford",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Braxbridge Survey Corp",
+   "value": "50 percent",
+   "date": "2003-05-19",
+   "quote": "Casey F. Fenford | 50 percent | 19 May 2003",
+   "locator": "lines \"Shareholders\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Casey F. Fenford",
+    "Holding": "50 percent",
+    "Since": "2003-05-19"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-04e992a6f73393aa",
+   "document_id": "doc-232c2a68f0edfd723235",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Casey F. Fenford",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Braxbridge Survey Corp",
+   "value": "director",
+   "date": "2003-05-19",
+   "quote": "Casey F. Fenford | director | 19 May 2003",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Casey F. Fenford",
+    "Role": "director",
+    "Appointed on": "2003-05-19"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bc3f26a19a6ad591",
+   "document_id": "doc-232c2a68f0edfd723235",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Jordan E. Dunton",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Braxbridge Survey Corp",
+   "value": "secretary",
+   "date": "2003-05-19",
+   "quote": "Jordan E. Dunton | secretary | 19 May 2003",
+   "locator": "lines \"Directors and officers\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Jordan E. Dunton",
+    "Role": "secretary",
+    "Appointed on": "2003-05-19"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

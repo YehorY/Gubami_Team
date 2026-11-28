@@ -1,0 +1,428 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-e0493f00cb47acfc9336",
+ "filename": "credit_note-41417.pdf",
+ "sha256": "66479c2c955ef54de5095cb9a399f5cf829d266bbaf8ea7b1e2677284e01d001",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Ternwood Deep Space Mining LLC' at page 1 line 12-13; Gemini did not confirm it",
+  "review: Gemini read party 'Anron Manufacturing, Inc.'; the parser did not",
+  "review: Gemini read 1 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-98a1df459d9e985d",
+   "document_id": "doc-e0493f00cb47acfc9336",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0041417"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-40594",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc. (REG-13394393)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ad2cfbe4d851afd4",
+   "document_id": "doc-e0493f00cb47acfc9336",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0041417"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-40594",
+   "value": "CN-40594",
+   "date": null,
+   "quote": "No.: CN-40594",
+   "locator": "page 1 line 4",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e80856ef9db992f3",
+   "document_id": "doc-e0493f00cb47acfc9336",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0041417"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-40594",
+   "value": "2025-12-29",
+   "date": "2025-12-29",
+   "quote": "Date: 2025-12-29",
+   "locator": "page 1 line 5",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fb88c5b191b6b89f",
+   "document_id": "doc-e0493f00cb47acfc9336",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0041417"
+   ],
+   "kind": "field",
+   "label": "Customer ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-40594",
+   "value": "customer-000082",
+   "date": null,
+   "quote": "Customer ID: customer-000082",
+   "locator": "page 1 line 12",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fa30615afd50b573",
+   "document_id": "doc-e0493f00cb47acfc9336",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0041417"
+   ],
+   "kind": "party",
+   "label": "BILL TO",
+   "subject_name": "Ternwood Deep Space Mining LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-40594",
+   "value": null,
+   "date": null,
+   "quote": "BILL TO: Ternwood Deep Space Mining LLC",
+   "locator": "page 1 line 12-13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-5bbd91a90d439bb4",
+   "document_id": "doc-e0493f00cb47acfc9336",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0041417"
+   ],
+   "kind": "field",
+   "label": "Customer invoice",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-40594",
+   "value": "INV-40109",
+   "date": null,
+   "quote": "Customer invoice: INV-40109",
+   "locator": "page 1 line 13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5707c415442215de",
+   "document_id": "doc-e0493f00cb47acfc9336",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0041417"
+   ],
+   "kind": "field",
+   "label": "Reason",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-40594",
+   "value": "goods returned",
+   "date": null,
+   "quote": "Reason: goods returned",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-027b1e2999cab512",
+   "document_id": "doc-e0493f00cb47acfc9336",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0041417"
+   ],
+   "kind": "amount",
+   "label": "Amount credited",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-40594",
+   "value": "236997.54",
+   "date": null,
+   "quote": "Amount credited: USD 236,997.54",
+   "locator": "page 1 line 24",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-944033a0ac3a1349",
+   "document_id": "doc-e0493f00cb47acfc9336",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0041417"
+   ],
+   "kind": "field",
+   "label": "DESCRIPTION",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-40594",
+   "value": "Credit against invoice INV-40109",
+   "date": null,
+   "quote": "DESCRIPTION: Credit against invoice INV-40109",
+   "locator": "page 1 table 19 row 1 col \"DESCRIPTION\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4d4586410112faa4",
+   "document_id": "doc-e0493f00cb47acfc9336",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0041417"
+   ],
+   "kind": "amount",
+   "label": "AMOUNT",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-40594",
+   "value": "236997.54",
+   "date": null,
+   "quote": "AMOUNT: 236,997.54",
+   "locator": "page 1 table 19 row 1 col \"AMOUNT\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-736a7aa7036bc9a2",
+   "document_id": "doc-e0493f00cb47acfc9336",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0041417"
+   ],
+   "kind": "line",
+   "label": "DESCRIPTION",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-40594",
+   "value": "Credit against invoice INV-40109",
+   "date": null,
+   "quote": "Credit against invoice INV-40109 | 236,997.54",
+   "locator": "page 1 table 19 row 1",
+   "details": {
+    "DESCRIPTION": "Credit against invoice INV-40109",
+    "AMOUNT": "236997.54"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e5ea7dcea32d2010",
+   "document_id": "doc-e0493f00cb47acfc9336",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0041417"
+   ],
+   "kind": "party",
+   "label": null,
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-40594",
+   "value": null,
+   "date": null,
+   "quote": "Anron Manufacturing, Inc.",
+   "locator": "llm party",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-1a139c24dbe10e6c",
+   "document_id": "doc-e0493f00cb47acfc9336",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0041417"
+   ],
+   "kind": "field",
+   "label": "REG",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-40594",
+   "value": "13394393",
+   "date": null,
+   "quote": "REG-13394393",
+   "locator": "llm REG",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:16:02Z",
+   "sha256": "66479c2c955ef54de5095cb9a399f5cf829d266bbaf8ea7b1e2677284e01d001",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "party",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Anron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "7751 Birch Road Wexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "7751 Birch Road Wexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "REG",
+     "value": "13394393",
+     "counterparty": null,
+     "date": null,
+     "quote": "REG-13394393",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "No.",
+     "value": "CN-40594",
+     "counterparty": null,
+     "date": null,
+     "quote": "No. CN-40594",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Date",
+     "value": "2025-12-29",
+     "counterparty": null,
+     "date": null,
+     "quote": "Date 2025-12-29",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "BILL TO",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "BILL TO Ternwood Deep Space Mining LLC",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "1097 Mill Lane Dunmore",
+     "counterparty": null,
+     "date": null,
+     "quote": "1097 Mill Lane Dunmore",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Customer ID",
+     "value": "customer-000082",
+     "counterparty": null,
+     "date": null,
+     "quote": "Customer ID customer-000082",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Customer invoice",
+     "value": "INV-40109",
+     "counterparty": null,
+     "date": null,
+     "quote": "Customer invoice INV-40109",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Reason",
+     "value": "goods returned",
+     "counterparty": null,
+     "date": null,
+     "quote": "Reason goods returned",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Amount credited",
+     "value": "USD 236,997.54",
+     "counterparty": null,
+     "date": null,
+     "quote": "Amount credited USD 236,997.54",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

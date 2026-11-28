@@ -1,0 +1,443 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-7c3aeb86e9137fe13f84",
+ "filename": "registry_extract-REG-43859615.pdf",
+ "sha256": "23db9c446f26a9362934d7d46f194735ebef206fbabf6667d1d71ffccf290b69",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-2f72b2cea3d5a36d",
+   "document_id": "doc-7c3aeb86e9137fe13f84",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "REGISTRAR OF COMPANIES, STATE OF MERROW",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-43859615",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: REGISTRAR OF COMPANIES, STATE OF MERROW",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cb7c9f5b2094dd23",
+   "document_id": "doc-7c3aeb86e9137fe13f84",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-43859615",
+   "value": "REG-43859615",
+   "date": null,
+   "quote": "Registration number: REG-43859615",
+   "locator": "page 1 line 5",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-44e0f63882979131",
+   "document_id": "doc-7c3aeb86e9137fe13f84",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "party",
+   "label": "ENTITY",
+   "subject_name": "Torham Capital",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-43859615",
+   "value": null,
+   "date": null,
+   "quote": "ENTITY: Torham Capital",
+   "locator": "page 1 line 11",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d63132b13782a892",
+   "document_id": "doc-7c3aeb86e9137fe13f84",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "field",
+   "label": "LEGAL FORM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-43859615",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "LEGAL FORM: Limited liability company",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-28a0fa0c0c392193",
+   "document_id": "doc-7c3aeb86e9137fe13f84",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "field",
+   "label": "JURISDICTION",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-43859615",
+   "value": "State of Merrow",
+   "date": null,
+   "quote": "JURISDICTION: State of Merrow",
+   "locator": "page 1 line 17",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-161330e47a1a0fee",
+   "document_id": "doc-7c3aeb86e9137fe13f84",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "date",
+   "label": "INCORPORATED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-43859615",
+   "value": "2017-07-31",
+   "date": "2017-07-31",
+   "quote": "INCORPORATED ON: 31 Jul 2017",
+   "locator": "page 1 line 20",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-623faf3b03bde1b8",
+   "document_id": "doc-7c3aeb86e9137fe13f84",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "field",
+   "label": "STATUS",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-43859615",
+   "value": "active",
+   "date": null,
+   "quote": "STATUS: active",
+   "locator": "page 1 line 23",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7fbb430a4f4a61c7",
+   "document_id": "doc-7c3aeb86e9137fe13f84",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "address",
+   "label": "REGISTERED ADDRESS",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-43859615",
+   "value": "9867 Foundry Street; Eastmere",
+   "date": null,
+   "quote": "REGISTERED ADDRESS: 9867 Foundry Street; Eastmere",
+   "locator": "page 1 line 26",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ce396d8013b8c770",
+   "document_id": "doc-7c3aeb86e9137fe13f84",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-43859615",
+   "value": "REG-43859615",
+   "date": null,
+   "quote": "Registration number: REG-43859615",
+   "locator": "page 1 line 57",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7fc00bf0e8db2978",
+   "document_id": "doc-7c3aeb86e9137fe13f84",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "owner_of",
+   "label": "NAME",
+   "subject_name": "Quinn A. Fairman",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Torham Capital",
+   "value": "100 percent",
+   "date": "2017-07-31",
+   "quote": "Quinn A. Fairman | 100 percent | 31 Jul 2017",
+   "locator": "page 1 table \"MEMBERS\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Quinn A. Fairman",
+    "HOLDING": "100 percent",
+    "SINCE": "2017-07-31"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a453abec654e1009",
+   "document_id": "doc-7c3aeb86e9137fe13f84",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "field",
+   "label": "HOLDING",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-43859615",
+   "value": "100 percent",
+   "date": null,
+   "quote": "HOLDING: 100 percent",
+   "locator": "page 1 table \"MEMBERS\" row 1 col \"HOLDING\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c12f306c05edc8a3",
+   "document_id": "doc-7c3aeb86e9137fe13f84",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "date",
+   "label": "SINCE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-43859615",
+   "value": "2017-07-31",
+   "date": "2017-07-31",
+   "quote": "SINCE: 31 Jul 2017",
+   "locator": "page 1 table \"MEMBERS\" row 1 col \"SINCE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3ff863e755359f6c",
+   "document_id": "doc-7c3aeb86e9137fe13f84",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "director",
+   "label": "NAME",
+   "subject_name": "Quinn A. Fairman",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Torham Capital",
+   "value": "manager",
+   "date": "2017-07-31",
+   "quote": "Quinn A. Fairman | manager | 31 Jul 2017",
+   "locator": "page 1 table \"MANAGERS AND OFFICERS\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Quinn A. Fairman",
+    "ROLE": "manager",
+    "APPOINTED ON": "2017-07-31"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-df5944fa806f685e",
+   "document_id": "doc-7c3aeb86e9137fe13f84",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "field",
+   "label": "ROLE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-43859615",
+   "value": "manager",
+   "date": null,
+   "quote": "ROLE: manager",
+   "locator": "page 1 table \"MANAGERS AND OFFICERS\" row 1 col \"ROLE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d44749020708c196",
+   "document_id": "doc-7c3aeb86e9137fe13f84",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003054"
+   ],
+   "kind": "date",
+   "label": "APPOINTED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-43859615",
+   "value": "2017-07-31",
+   "date": "2017-07-31",
+   "quote": "APPOINTED ON: 31 Jul 2017",
+   "locator": "page 1 table \"MANAGERS AND OFFICERS\" row 1 col \"APPOINTED ON\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:15:50Z",
+   "sha256": "23db9c446f26a9362934d7d46f194735ebef206fbabf6667d1d71ffccf290b69",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "party",
+     "subject_name": "Torham Capital",
+     "label": "ENTITY",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "ENTITY Torham Capital",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "LEGAL FORM",
+     "value": "Limited liability company",
+     "counterparty": null,
+     "date": null,
+     "quote": "LEGAL FORM Limited liability company",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "JURISDICTION",
+     "value": "State of Merrow",
+     "counterparty": null,
+     "date": null,
+     "quote": "JURISDICTION State of Merrow",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "INCORPORATED ON",
+     "value": "31 Jul 2017",
+     "counterparty": null,
+     "date": null,
+     "quote": "INCORPORATED ON 31 Jul 2017",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "STATUS",
+     "value": "active",
+     "counterparty": null,
+     "date": null,
+     "quote": "STATUS active",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "REGISTERED ADDRESS",
+     "value": "9867 Foundry Street; Eastmere",
+     "counterparty": null,
+     "date": null,
+     "quote": "REGISTERED ADDRESS 9867 Foundry Street; Eastmere",
+     "message_index": null
+    },
+    {
+     "kind": "owner_of",
+     "subject_name": "Quinn A. Fairman",
+     "label": null,
+     "value": "100 percent",
+     "counterparty": null,
+     "date": "31 Jul 2017",
+     "quote": "Quinn A. Fairman 100 percent 31 Jul 2017",
+     "message_index": null
+    },
+    {
+     "kind": "director",
+     "subject_name": "Quinn A. Fairman",
+     "label": null,
+     "value": "manager",
+     "counterparty": null,
+     "date": "31 Jul 2017",
+     "quote": "Quinn A. Fairman manager 31 Jul 2017",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-539527e51619cf8ddf44",
+ "filename": "account_holder-ACCT-186745005589.html",
+ "sha256": "315e2a8538d83aa2dfa8e2a7e8e2055a2872aec28d18014746ad64c1891e3cfa",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-20476d95f53deb55",
+   "document_id": "doc-539527e51619cf8ddf44",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-186745005589",
+   "value": "ACCT-186745005589",
+   "date": null,
+   "quote": "Account: ACCT-186745005589",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5ab1acaa1642f53f",
+   "document_id": "doc-539527e51619cf8ddf44",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Diego C. Blackley",
+   "person_id": "p-00179",
+   "resolution": "name",
+   "counterparty": "ACCT-186745005589",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Diego C. Blackley",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f2be4d7ca186206c",
+   "document_id": "doc-539527e51619cf8ddf44",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-186745005589",
+   "value": "7824 Tannery Street; Kettering Falls",
+   "date": null,
+   "quote": "Holder address: 7824 Tannery Street; Kettering Falls",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-45e90e0fe75017bb",
+   "document_id": "doc-539527e51619cf8ddf44",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-186745005589",
+   "value": "Kettering Union Bank",
+   "date": null,
+   "quote": "Bank: Kettering Union Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

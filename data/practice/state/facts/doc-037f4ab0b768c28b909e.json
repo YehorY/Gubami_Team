@@ -1,0 +1,312 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-037f4ab0b768c28b909e",
+ "filename": "journal_voucher-20055.csv",
+ "sha256": "082811dca738db492c85e5161f6e617f426f33c402c8102324b1cf1001d4e175",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-f8d309d694c95754",
+   "document_id": "doc-037f4ab0b768c28b909e",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001485",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d29214a98d3ff527",
+   "document_id": "doc-037f4ab0b768c28b909e",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "field",
+   "label": "Voucher",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001485",
+   "value": "JV-001485",
+   "date": null,
+   "quote": "Voucher: JV-001485",
+   "locator": "header \"Voucher\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3ea43fe165685fd5",
+   "document_id": "doc-037f4ab0b768c28b909e",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "date",
+   "label": "Posting date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001485",
+   "value": "2025-06-30",
+   "date": "2025-06-30",
+   "quote": "Posting date: 2025-06-30",
+   "locator": "header \"Posting date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f1ebc8f19603de77",
+   "document_id": "doc-037f4ab0b768c28b909e",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001485",
+   "value": "GJ-2025-0020055",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0020055",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3a50d33b10fd00e8",
+   "document_id": "doc-037f4ab0b768c28b909e",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "field",
+   "label": "Journal type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001485",
+   "value": "stock_count_adjustment",
+   "date": null,
+   "quote": "Journal type: stock_count_adjustment",
+   "locator": "header \"Journal type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2d230783e69b209a",
+   "document_id": "doc-037f4ab0b768c28b909e",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "field",
+   "label": "Purpose",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001485",
+   "value": "Stock count adjustment SC-2025-Q2-SITE-05",
+   "date": null,
+   "quote": "Purpose: Stock count adjustment SC-2025-Q2-SITE-05",
+   "locator": "header \"Purpose\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9a95e0d44aa9a481",
+   "document_id": "doc-037f4ab0b768c28b909e",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "field",
+   "label": "Reason",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001485",
+   "value": "Book stock adjusted to quarterly physical count",
+   "date": null,
+   "quote": "Reason: Book stock adjusted to quarterly physical count",
+   "locator": "header \"Reason\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1d31c36fb954c8db",
+   "document_id": "doc-037f4ab0b768c28b909e",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "prepared_by",
+   "label": "Prepared by",
+   "subject_name": "Clara N. Merwell",
+   "person_id": "p-00293",
+   "resolution": "id",
+   "counterparty": "JV-001485",
+   "value": null,
+   "date": null,
+   "quote": "Prepared by: Clara N. Merwell (p-00293)",
+   "locator": "header \"Prepared by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-42242447e3b40735",
+   "document_id": "doc-037f4ab0b768c28b909e",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "JV-001485",
+   "value": null,
+   "date": null,
+   "quote": "Approved by: Kofi D. Mercombe (p-00197)",
+   "locator": "header \"Approved by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d676c33461a907fb",
+   "document_id": "doc-037f4ab0b768c28b909e",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "field",
+   "label": "Approval route",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001485",
+   "value": "workflow",
+   "date": null,
+   "quote": "Approval route: workflow",
+   "locator": "header \"Approval route\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7811bdb16ffbecf5",
+   "document_id": "doc-037f4ab0b768c28b909e",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001485",
+   "value": "INVENTORY 001 Inventory",
+   "date": null,
+   "quote": "INVENTORY 001 Inventory | 1929.67 | ",
+   "locator": "table 1 row 1",
+   "details": {
+    "Account": "INVENTORY 001 Inventory",
+    "Debit": "1929.67",
+    "Credit": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cfb11186c15759e7",
+   "document_id": "doc-037f4ab0b768c28b909e",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001485",
+   "value": "INVENTORY ADJ 001 Stock count variance",
+   "date": null,
+   "quote": "INVENTORY ADJ 001 Stock count variance |  | 1929.67",
+   "locator": "table 1 row 2",
+   "details": {
+    "Account": "INVENTORY ADJ 001 Stock count variance",
+    "Debit": "",
+    "Credit": "1929.67"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8accb04467ab2ffc",
+   "document_id": "doc-037f4ab0b768c28b909e",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0020055"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001485",
+   "value": "Total",
+   "date": null,
+   "quote": "Total | 1929.67 | 1929.67",
+   "locator": "table 1 row 3",
+   "details": {
+    "Account": "Total",
+    "Debit": "1929.67",
+    "Credit": "1929.67"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

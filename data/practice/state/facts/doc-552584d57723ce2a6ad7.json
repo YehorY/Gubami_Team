@@ -1,5 +1,5 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-552584d57723ce2a6ad7",
  "filename": "entry_correspondence-2936.html",
  "sha256": "afd478c5a8f90429940a2c9f796754f67472bb32d22c24e1eb8a32831be96de3",
@@ -8,6 +8,7 @@
  "llm_steps": [
   "messages"
  ],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -304,5 +305,46 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": null,
+   "read_at": null,
+   "sha256": "afd478c5a8f90429940a2c9f796754f67472bb32d22c24e1eb8a32831be96de3",
+   "sent": "message bodies",
+   "reconstructed": true,
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Nora L. Oakford",
+     "label": null,
+     "value": "States that the supplier is asking when IN489018 will be paid.",
+     "counterparty": "The supplier",
+     "date": "2025-06-04",
+     "quote": "The supplier is asking when IN489018 will be paid.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar S. Stockwick",
+     "label": null,
+     "value": "States that no delivery from Jundale Power Systems Ltd has been booked through stores this month.",
+     "counterparty": "Jundale Power Systems Ltd",
+     "date": "2025-07-15",
+     "quote": "No delivery from Jundale Power Systems Ltd has been booked through stores this month.",
+     "message_index": 2
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Nora L. Oakford",
+     "label": null,
+     "value": "States that the delivery was made direct to site and the receipt is signed and attached to the order.",
+     "counterparty": "Omar S. Stockwick (p-00012)",
+     "date": "2025-07-15",
+     "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+     "message_index": 3
+    }
+   ]
+  }
+ }
 }

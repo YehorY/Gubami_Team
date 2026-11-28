@@ -1,0 +1,412 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-4ea340122fa884070f42",
+ "filename": "customer_invoice-38963.html",
+ "sha256": "51fd13df3bf897bc66ca5b25f9293bdf1ef90d9641830871c597ba5db9b13c20",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-26ab02482ba4d45d",
+   "document_id": "doc-4ea340122fa884070f42",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40198",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cb9f9f1714fdb1e9",
+   "document_id": "doc-4ea340122fa884070f42",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40198",
+   "value": "INV-40198",
+   "date": null,
+   "quote": "No.: INV-40198",
+   "locator": "table.kv row \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-68d6f33a45a4f41d",
+   "document_id": "doc-4ea340122fa884070f42",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40198",
+   "value": "2025-12-05",
+   "date": "2025-12-05",
+   "quote": "Date: 2025-12-05",
+   "locator": "table.kv row \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-deaef6a27869a553",
+   "document_id": "doc-4ea340122fa884070f42",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Ternwood Deep Space Mining LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40198",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Ternwood Deep Space Mining LLC",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a7dbb3c7048c5d6b",
+   "document_id": "doc-4ea340122fa884070f42",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40198",
+   "value": "1097 Mill Lane; Dunmore",
+   "date": null,
+   "quote": "Bill to address: 1097 Mill Lane; Dunmore",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fe4f1f51234d7014",
+   "document_id": "doc-4ea340122fa884070f42",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "field",
+   "label": "Customer ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40198",
+   "value": "customer-000082",
+   "date": null,
+   "quote": "Customer ID: customer-000082",
+   "locator": "table.kv row \"Customer ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f723014ca54c745b",
+   "document_id": "doc-4ea340122fa884070f42",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40198",
+   "value": "SO-636132",
+   "date": null,
+   "quote": "Sales order: SO-636132",
+   "locator": "table.kv row \"Sales order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6398ece6ea337ed8",
+   "document_id": "doc-4ea340122fa884070f42",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "field",
+   "label": "Customer order reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40198",
+   "value": "CPO-979015",
+   "date": null,
+   "quote": "Customer order reference: CPO-979015",
+   "locator": "table.kv row \"Customer order reference\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ae4df9a48dceee90",
+   "document_id": "doc-4ea340122fa884070f42",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40198",
+   "value": "60 days",
+   "date": null,
+   "quote": "Payment terms: 60 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5f170866d7b30299",
+   "document_id": "doc-4ea340122fa884070f42",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "field",
+   "label": "Delivery terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40198",
+   "value": "DAP buyer site",
+   "date": null,
+   "quote": "Delivery terms: DAP buyer site",
+   "locator": "table.kv row \"Delivery terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5f34b99165f38abf",
+   "document_id": "doc-4ea340122fa884070f42",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "amount",
+   "label": "Net",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40198",
+   "value": "296969.97",
+   "date": null,
+   "quote": "Net: 296,969.97",
+   "locator": "table.totals row \"Net\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e1be6e2a02343860",
+   "document_id": "doc-4ea340122fa884070f42",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "amount",
+   "label": "Sales tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40198",
+   "value": "19303.04",
+   "date": null,
+   "quote": "Sales tax: 19,303.04",
+   "locator": "table.totals row \"Sales tax\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b747d4e30fee957a",
+   "document_id": "doc-4ea340122fa884070f42",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40198",
+   "value": "316273.01",
+   "date": null,
+   "quote": "Total: USD 316,273.01",
+   "locator": "table.totals row \"Total\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8b494d35ea77fdf2",
+   "document_id": "doc-4ea340122fa884070f42",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40198",
+   "value": "P-03",
+   "date": null,
+   "quote": "P-03 | Thruster assembly Mk IV | 396 each | 287.70 | 113,929.20",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "P-03",
+    "Description": "Thruster assembly Mk IV",
+    "Quantity": "396 each",
+    "Unit price": "287.70",
+    "Amount": "113929.20"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-02ee37a436233397",
+   "document_id": "doc-4ea340122fa884070f42",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40198",
+   "value": "P-04",
+   "date": null,
+   "quote": "P-04 | Spare parts kit Mk III | 506 each | 194.15 | 98,239.90",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "P-04",
+    "Description": "Spare parts kit Mk III",
+    "Quantity": "506 each",
+    "Unit price": "194.15",
+    "Amount": "98239.90"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-913b0b9a78abc3b9",
+   "document_id": "doc-4ea340122fa884070f42",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40198",
+   "value": "P-02",
+   "date": null,
+   "quote": "P-02 | Anchoring system Mk IV | 460 each | 156.05 | 71,783.00",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "P-02",
+    "Description": "Anchoring system Mk IV",
+    "Quantity": "460 each",
+    "Unit price": "156.05",
+    "Amount": "71783.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9b3b4476ad9bb3a0",
+   "document_id": "doc-4ea340122fa884070f42",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0038963"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40198",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 13,017.87 | 13,017.87",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "13017.87",
+    "Amount": "13017.87"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

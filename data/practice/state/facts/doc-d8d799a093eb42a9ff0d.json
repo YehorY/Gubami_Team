@@ -1,0 +1,241 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-d8d799a093eb42a9ff0d",
+ "filename": "contract_file-customer-000216.pdf",
+ "sha256": "9f0008100e628f5d925d40b1c4435b37b51904e0afbd89e504fabfad8d741f7a",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: Gemini read 3 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-99254e42fe0c066e",
+   "document_id": "doc-d8d799a093eb42a9ff0d",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2026-0043610"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000216",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc. (REG-13394393)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6f4d7c18f13004c5",
+   "document_id": "doc-d8d799a093eb42a9ff0d",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2026-0043610"
+   ],
+   "kind": "field",
+   "label": "Party ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000216",
+   "value": "customer-000216",
+   "date": null,
+   "quote": "Party ID: customer-000216",
+   "locator": "page 1 line 1",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7508c39a0e93d7fc",
+   "document_id": "doc-d8d799a093eb42a9ff0d",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2026-0043610"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000216",
+   "value": null,
+   "date": null,
+   "quote": "Party: Anron Manufacturing, Inc.",
+   "locator": "page 1 line 8 party 1",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-846b53cb701da561",
+   "document_id": "doc-d8d799a093eb42a9ff0d",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2026-0043610"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Jorcliff Resources Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000216",
+   "value": null,
+   "date": null,
+   "quote": "Party: Jorcliff Resources Co",
+   "locator": "page 1 line 8 party 2",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-17990d9ad32ce040",
+   "document_id": "doc-d8d799a093eb42a9ff0d",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2026-0043610"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000216",
+   "value": "7751 Birch Road Wexcombe",
+   "date": null,
+   "quote": "7751 Birch Road\nWexcombe",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-24572629f349fe4e",
+   "document_id": "doc-d8d799a093eb42a9ff0d",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2026-0043610"
+   ],
+   "kind": "field",
+   "label": "REG",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000216",
+   "value": "13394393",
+   "date": null,
+   "quote": "REG-13394393",
+   "locator": "llm REG",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-65b1cf54207e5ce9",
+   "document_id": "doc-d8d799a093eb42a9ff0d",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2026-0043610"
+   ],
+   "kind": "field",
+   "label": "REFERENCE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000216",
+   "value": "None recorded",
+   "date": null,
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nNone recorded - - - - -",
+   "locator": "llm REFERENCE",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:16:01Z",
+   "sha256": "9f0008100e628f5d925d40b1c4435b37b51904e0afbd89e504fabfad8d741f7a",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "party",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Anron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Party ID",
+     "value": "customer-000216",
+     "counterparty": null,
+     "date": null,
+     "quote": "Party ID customer-000216",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "7751 Birch Road Wexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "7751 Birch Road\nWexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "REG",
+     "value": "13394393",
+     "counterparty": null,
+     "date": null,
+     "quote": "REG-13394393",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Jorcliff Resources Co",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Jorcliff Resources Co",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "REFERENCE",
+     "value": "None recorded",
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nNone recorded - - - - -",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

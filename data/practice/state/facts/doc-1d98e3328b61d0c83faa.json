@@ -1,0 +1,606 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-1d98e3328b61d0c83faa",
+ "filename": "payslip-41030.pdf",
+ "sha256": "9477cd26fedf7528fa6e3364500f21cc619d2024f07e77cde55b99eb3bdb9802",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read employee 'Wei T. Cromwood' at page 1 line 10-11; Gemini did not confirm it",
+  "review: Gemini read party 'Anron Manufacturing, Inc.'; the parser did not",
+  "review: Gemini did not confirm the person p-00082 this document is about; 14 fact(s) attributed to them need review",
+  "review: Gemini read 1 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-3447404390e0a565",
+   "document_id": "doc-1d98e3328b61d0c83faa",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYSLIP-2025-12-375004",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc. (REG-13394393)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-309f790ad52e2fd7",
+   "document_id": "doc-1d98e3328b61d0c83faa",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-12-375004",
+   "value": "PAYSLIP-2025-12-375004",
+   "date": null,
+   "quote": "No.: PAYSLIP-2025-12-375004",
+   "locator": "page 1 line 2",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-0c1ee9ab8ebe6261",
+   "document_id": "doc-1d98e3328b61d0c83faa",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "date",
+   "label": "Pay date",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-12-375004",
+   "value": "2025-12-26",
+   "date": "2025-12-26",
+   "quote": "Pay date: 2025-12-26",
+   "locator": "page 1 line 2",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-4e0e78520a41c8ac",
+   "document_id": "doc-1d98e3328b61d0c83faa",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-12-375004",
+   "value": "375004",
+   "date": null,
+   "quote": "Employee number: 375004",
+   "locator": "page 1 line 10",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-21dc847257d3a075",
+   "document_id": "doc-1d98e3328b61d0c83faa",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "employee",
+   "label": "EMPLOYEE",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-12-375004",
+   "value": null,
+   "date": null,
+   "quote": "EMPLOYEE: Wei T. Cromwood",
+   "locator": "page 1 line 10-11",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-c353c1f0aa53ce4a",
+   "document_id": "doc-1d98e3328b61d0c83faa",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-12-375004",
+   "value": "p-00082",
+   "date": null,
+   "quote": "Person ID: p-00082",
+   "locator": "page 1 line 11",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-efef34c3b02a274a",
+   "document_id": "doc-1d98e3328b61d0c83faa",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "field",
+   "label": "Title",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-12-375004",
+   "value": "Maintenance engineer",
+   "date": null,
+   "quote": "Title: Maintenance engineer",
+   "locator": "page 1 line 13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-3480ac22f20fab13",
+   "document_id": "doc-1d98e3328b61d0c83faa",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "field",
+   "label": "Department",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-12-375004",
+   "value": "Maintenance",
+   "date": null,
+   "quote": "Department: Maintenance",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-e20ed2b2b902b87f",
+   "document_id": "doc-1d98e3328b61d0c83faa",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "field",
+   "label": "Pay period",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-12-375004",
+   "value": "2025-12",
+   "date": null,
+   "quote": "Pay period: 2025-12",
+   "locator": "page 1 line 15",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-006269b71dd0883a",
+   "document_id": "doc-1d98e3328b61d0c83faa",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "field",
+   "label": "Pay type",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-12-375004",
+   "value": "regular",
+   "date": null,
+   "quote": "Pay type: regular",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-3a3bf3e3238d0e59",
+   "document_id": "doc-1d98e3328b61d0c83faa",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "payee_account",
+   "label": "Paid to account",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-12-375004",
+   "value": "ACCT-952754772559",
+   "date": null,
+   "quote": "Paid to account: ACCT-952754772559",
+   "locator": "page 1 line 17",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-6b6c860910a3b33c",
+   "document_id": "doc-1d98e3328b61d0c83faa",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "amount",
+   "label": "Regular pay",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-12-375004",
+   "value": "10769.95",
+   "date": null,
+   "quote": "Regular pay: 10,769.95",
+   "locator": "page 1 line 23",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-8230b7a0fede27f5",
+   "document_id": "doc-1d98e3328b61d0c83faa",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "amount",
+   "label": "Tax and contributions withheld",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-12-375004",
+   "value": "2369.38",
+   "date": null,
+   "quote": "Tax and contributions withheld: 2,369.38",
+   "locator": "page 1 line 23",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-ccab74371709938d",
+   "document_id": "doc-1d98e3328b61d0c83faa",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "amount",
+   "label": "Gross pay",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-12-375004",
+   "value": "10769.95",
+   "date": null,
+   "quote": "Gross pay: 10,769.95",
+   "locator": "page 1 line 26",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-a240f5011f718b6e",
+   "document_id": "doc-1d98e3328b61d0c83faa",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "amount",
+   "label": "Total deductions",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-12-375004",
+   "value": "2369.38",
+   "date": null,
+   "quote": "Total deductions: 2,369.38",
+   "locator": "page 1 line 26",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-14a6c391a83db2ce",
+   "document_id": "doc-1d98e3328b61d0c83faa",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "amount",
+   "label": "NET PAY",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-12-375004",
+   "value": "8400.57",
+   "date": null,
+   "quote": "NET PAY: USD 8,400.57",
+   "locator": "page 1 line 32",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-1b27c11be2478c9e",
+   "document_id": "doc-1d98e3328b61d0c83faa",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "party",
+   "label": "employer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYSLIP-2025-12-375004",
+   "value": null,
+   "date": null,
+   "quote": "Anron Manufacturing, Inc.",
+   "locator": "llm employer",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-552b192f3da38679",
+   "document_id": "doc-1d98e3328b61d0c83faa",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "field",
+   "label": "REG",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-12-375004",
+   "value": "13394393",
+   "date": null,
+   "quote": "REG-13394393",
+   "locator": "llm REG",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:15:36Z",
+   "sha256": "9477cd26fedf7528fa6e3364500f21cc619d2024f07e77cde55b99eb3bdb9802",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "party",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": "employer",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Anron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "7751 Birch Road\nWexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "7751 Birch Road\nWexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "REG",
+     "value": "13394393",
+     "counterparty": null,
+     "date": null,
+     "quote": "REG-13394393",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "No.",
+     "value": "PAYSLIP-2025-12-375004",
+     "counterparty": null,
+     "date": null,
+     "quote": "No. PAYSLIP-2025-12-375004",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Pay date",
+     "value": "2025-12-26",
+     "counterparty": null,
+     "date": null,
+     "quote": "Pay date 2025-12-26",
+     "message_index": null
+    },
+    {
+     "kind": "employee",
+     "subject_name": "Wei T. Cromwood",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "EMPLOYEE\nWei T. Cromwood",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Employee number",
+     "value": "375004",
+     "counterparty": null,
+     "date": null,
+     "quote": "Employee number 375004",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Person ID",
+     "value": "p-00082",
+     "counterparty": null,
+     "date": null,
+     "quote": "Person ID p-00082",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Title",
+     "value": "Maintenance engineer",
+     "counterparty": null,
+     "date": null,
+     "quote": "Title Maintenance engineer",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Department",
+     "value": "Maintenance",
+     "counterparty": null,
+     "date": null,
+     "quote": "Department Maintenance",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Pay period",
+     "value": "2025-12",
+     "counterparty": null,
+     "date": null,
+     "quote": "Pay period 2025-12",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Pay type",
+     "value": "regular",
+     "counterparty": null,
+     "date": null,
+     "quote": "Pay type regular",
+     "message_index": null
+    },
+    {
+     "kind": "payee_account",
+     "subject_name": null,
+     "label": "Paid to account",
+     "value": "ACCT-952754772559",
+     "counterparty": null,
+     "date": null,
+     "quote": "Paid to account ACCT-952754772559",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Regular pay",
+     "value": "10,769.95",
+     "counterparty": null,
+     "date": null,
+     "quote": "Regular pay 10,769.95",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Gross pay",
+     "value": "10,769.95",
+     "counterparty": null,
+     "date": null,
+     "quote": "Gross pay 10,769.95",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Tax and contributions withheld",
+     "value": "2,369.38",
+     "counterparty": null,
+     "date": null,
+     "quote": "Tax and contributions withheld 2,369.38",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total deductions",
+     "value": "2,369.38",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total deductions 2,369.38",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "NE T PAY",
+     "value": "USD 8,400.57",
+     "counterparty": null,
+     "date": null,
+     "quote": "NE T PAY USD 8,400.57",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

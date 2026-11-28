@@ -1,0 +1,102 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-64644bd34d7b9a784f3c",
+ "filename": "dispatch_record-41477.csv",
+ "sha256": "6b623b44d44f264e77dc7c15eb46c820838af85bbf1d844e3411d499128b94f6",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-da37a5c60fa27fd1",
+   "document_id": "doc-64644bd34d7b9a784f3c",
+   "doc_kind": "dispatch_record",
+   "entry_ids": [
+    "GJ-2025-0041477"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636528",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eac311e72f5a11c9",
+   "document_id": "doc-64644bd34d7b9a784f3c",
+   "doc_kind": "dispatch_record",
+   "entry_ids": [
+    "GJ-2025-0041477"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636528",
+   "value": "SO-636528",
+   "date": null,
+   "quote": "Sales order: SO-636528",
+   "locator": "header \"Sales order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-235317431c3b72fb",
+   "document_id": "doc-64644bd34d7b9a784f3c",
+   "doc_kind": "dispatch_record",
+   "entry_ids": [
+    "GJ-2025-0041477"
+   ],
+   "kind": "field",
+   "label": "Customer invoice",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636528",
+   "value": "INV-40608",
+   "date": null,
+   "quote": "Customer invoice: INV-40608",
+   "locator": "header \"Customer invoice\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fc828a088f6dee6d",
+   "document_id": "doc-64644bd34d7b9a784f3c",
+   "doc_kind": "dispatch_record",
+   "entry_ids": [
+    "GJ-2025-0041477"
+   ],
+   "kind": "field",
+   "label": "Order type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636528",
+   "value": "service",
+   "date": null,
+   "quote": "Order type: service",
+   "locator": "header \"Order type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

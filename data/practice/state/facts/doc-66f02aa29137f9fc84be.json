@@ -1,0 +1,284 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-66f02aa29137f9fc84be",
+ "filename": "expense_receipt-21790.1.pdf",
+ "sha256": "b0cbf5c447c8e8756f7405f77ff9d052bba02def17754a2c080ce651fbfdb51c",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: Gemini read payee_name 'HARBOR VIEW HOTEL'; the parser did not",
+  "review: Gemini read 7 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-196d3e4f610752a5",
+   "document_id": "doc-66f02aa29137f9fc84be",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "payee_name",
+   "label": null,
+   "subject_name": "HARBOR VIEW HOTEL",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "21790.1",
+   "value": null,
+   "date": null,
+   "quote": "HARBOR VIEW HOTEL",
+   "locator": "llm payee_name",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-ab183eae66c62493",
+   "document_id": "doc-66f02aa29137f9fc84be",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "21790.1",
+   "value": "37 Juniper Street Harlow Bay",
+   "date": null,
+   "quote": "37 Juniper Street Harlow Bay",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-e510f91b0651621f",
+   "document_id": "doc-66f02aa29137f9fc84be",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "field",
+   "label": "Receipt No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "21790.1",
+   "value": "R9715715",
+   "date": null,
+   "quote": "Receipt No. R9715715",
+   "locator": "llm Receipt No.",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-6a5296e7dc75f98a",
+   "document_id": "doc-66f02aa29137f9fc84be",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "21790.1",
+   "value": "2025-06-30",
+   "date": "2025-06-30",
+   "quote": "Date 30 Jun 2025",
+   "locator": "llm Date",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-876add0c854f63ff",
+   "document_id": "doc-66f02aa29137f9fc84be",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "field",
+   "label": "Paid by",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "21790.1",
+   "value": "personal card",
+   "date": null,
+   "quote": "Paid by personal card",
+   "locator": "llm Paid by",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-892067386ba56327",
+   "document_id": "doc-66f02aa29137f9fc84be",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "field",
+   "label": "Travel",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "21790.1",
+   "value": "1374.72",
+   "date": null,
+   "quote": "Travel 1,374.72",
+   "locator": "llm Travel",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-5cfb2b879ffc5881",
+   "document_id": "doc-66f02aa29137f9fc84be",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "field",
+   "label": "Tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "21790.1",
+   "value": "82.48",
+   "date": null,
+   "quote": "Tax 82.48",
+   "locator": "llm Tax",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-fdf4487134974fc6",
+   "document_id": "doc-66f02aa29137f9fc84be",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "21790.1",
+   "value": "1457.20",
+   "date": null,
+   "quote": "Total USD 1,457.20",
+   "locator": "llm Total",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:14:40Z",
+   "sha256": "b0cbf5c447c8e8756f7405f77ff9d052bba02def17754a2c080ce651fbfdb51c",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "payee_name",
+     "subject_name": "HARBOR VIEW HOTEL",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "HARBOR VIEW HOTEL",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "37 Juniper Street Harlow Bay",
+     "counterparty": null,
+     "date": null,
+     "quote": "37 Juniper Street Harlow Bay",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Receipt No.",
+     "value": "R9715715",
+     "counterparty": null,
+     "date": null,
+     "quote": "Receipt No. R9715715",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Date",
+     "value": "30 Jun 2025",
+     "counterparty": null,
+     "date": null,
+     "quote": "Date 30 Jun 2025",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Paid by",
+     "value": "personal card",
+     "counterparty": null,
+     "date": null,
+     "quote": "Paid by personal card",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Travel",
+     "value": "1,374.72",
+     "counterparty": null,
+     "date": null,
+     "quote": "Travel 1,374.72",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Tax",
+     "value": "82.48",
+     "counterparty": null,
+     "date": null,
+     "quote": "Tax 82.48",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total",
+     "value": "USD 1,457.20",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total USD 1,457.20",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

@@ -1,5 +1,5 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-add48d0509533ef08ff0",
  "filename": "entry_correspondence-12322.html",
  "sha256": "2934454f58e6096e957ae7c03b22c0486c435701b06e6613ba9c05cd40e73cf7",
@@ -8,6 +8,7 @@
  "llm_steps": [
   "messages"
  ],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -152,5 +153,26 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": null,
+   "read_at": null,
+   "sha256": "2934454f58e6096e957ae7c03b22c0486c435701b06e6613ba9c05cd40e73cf7",
+   "sent": "message bodies",
+   "reconstructed": true,
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Rafael B. Radson",
+     "label": null,
+     "value": "Requests to process final pay for Employee 481815.",
+     "counterparty": "Employee 481815",
+     "date": "2025-03-27",
+     "quote": "Employee 481815 leaves on 2025-03-30. Please process final pay.",
+     "message_index": 1
+    }
+   ]
+  }
+ }
 }

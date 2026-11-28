@@ -1,0 +1,102 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-1cd8f0201da58ff18e78",
+ "filename": "timesheet-p-00160.csv",
+ "sha256": "09584da293f7db287fafe751f93e54e246fc2e31e272f8c9afff3bb91ba56543",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-7f7a45675c87ba1a",
+   "document_id": "doc-1cd8f0201da58ff18e78",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0041247"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00160",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-04f71319b4d6547f",
+   "document_id": "doc-1cd8f0201da58ff18e78",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0041247"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Peter G. Elmson",
+   "person_id": "p-00160",
+   "resolution": "id",
+   "counterparty": "p-00160",
+   "value": "997132",
+   "date": null,
+   "quote": "Employee number: 997132",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-de9015e749e3cc16",
+   "document_id": "doc-1cd8f0201da58ff18e78",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0041247"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Peter G. Elmson",
+   "person_id": "p-00160",
+   "resolution": "id",
+   "counterparty": "p-00160",
+   "value": null,
+   "date": null,
+   "quote": "Name: Peter G. Elmson",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-37fb17c9069d95b5",
+   "document_id": "doc-1cd8f0201da58ff18e78",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0041247"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Peter G. Elmson",
+   "person_id": "p-00160",
+   "resolution": "id",
+   "counterparty": "p-00160",
+   "value": "p-00160",
+   "date": null,
+   "quote": "Person ID: p-00160",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

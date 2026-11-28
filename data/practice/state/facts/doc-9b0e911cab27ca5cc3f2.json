@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-9b0e911cab27ca5cc3f2",
  "filename": "supplier_contract_file-supplier-00089.html",
  "sha256": "140ca7ef64eabd9f31a490eb56d3b0ba53572eecdb326af5a846c6dc2f592bc0",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -207,19 +208,19 @@
    "needs_review": false
   },
   {
-   "fact_id": "fact-161ecf14ebc48c15",
+   "fact_id": "fact-58e26ad4bb62258e",
    "document_id": "doc-9b0e911cab27ca5cc3f2",
    "doc_kind": "supplier_contract_file",
    "entry_ids": [
     "GJ-2025-0028949"
    ],
-   "kind": "field",
+   "kind": "party",
    "label": "Signed for Anron Manufacturing, Inc.",
-   "subject_name": null,
-   "person_id": null,
-   "resolution": null,
+   "subject_name": "Mateo Y. Thornley",
+   "person_id": "p-00262",
+   "resolution": "name",
    "counterparty": "supplier-00089",
-   "value": "Mateo Y. Thornley",
+   "value": null,
    "date": null,
    "quote": "Signed for Anron Manufacturing, Inc.: Mateo Y. Thornley",
    "locator": "section \"SC-6280 - framework\" table.kv row \"Signed for Anron Manufacturing, Inc.\"",
@@ -229,19 +230,19 @@
    "needs_review": false
   },
   {
-   "fact_id": "fact-aa59d052683d50f7",
+   "fact_id": "fact-fc928a0608941613",
    "document_id": "doc-9b0e911cab27ca5cc3f2",
    "doc_kind": "supplier_contract_file",
    "entry_ids": [
     "GJ-2025-0028949"
    ],
-   "kind": "field",
+   "kind": "party",
    "label": "Signed for Paxbridge Legal Services Co",
-   "subject_name": null,
+   "subject_name": "Tara E. Bradbrook",
    "person_id": null,
    "resolution": null,
    "counterparty": "supplier-00089",
-   "value": "Tara E. Bradbrook",
+   "value": null,
    "date": null,
    "quote": "Signed for Paxbridge Legal Services Co: Tara E. Bradbrook",
    "locator": "section \"SC-6280 - framework\" table.kv row \"Signed for Paxbridge Legal Services Co\"",
@@ -411,5 +412,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

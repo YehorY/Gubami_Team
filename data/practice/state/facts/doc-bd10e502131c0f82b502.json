@@ -1,0 +1,312 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-bd10e502131c0f82b502",
+ "filename": "registry_extract-REG-76247867.html",
+ "sha256": "7e781ae281c828ade938858239902b3539693152b5f33c190109a3ec2b283dbe",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-b92a8f412d47ebfa",
+   "document_id": "doc-bd10e502131c0f82b502",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Tessaly",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-76247867",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Tessaly",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-25989b54af031441",
+   "document_id": "doc-bd10e502131c0f82b502",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-76247867",
+   "value": "REG-76247867",
+   "date": null,
+   "quote": "Registration number: REG-76247867",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b8877555e75f06f9",
+   "document_id": "doc-bd10e502131c0f82b502",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Selmont Mining Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-76247867",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Selmont Mining Inc",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e31aa430052d2408",
+   "document_id": "doc-bd10e502131c0f82b502",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-76247867",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8e9cf81a28588d29",
+   "document_id": "doc-bd10e502131c0f82b502",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-76247867",
+   "value": "State of Tessaly",
+   "date": null,
+   "quote": "Jurisdiction: State of Tessaly",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dd80a143dc33304c",
+   "document_id": "doc-bd10e502131c0f82b502",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-76247867",
+   "value": "2015-10-21",
+   "date": "2015-10-21",
+   "quote": "Incorporated on: 21 Oct 2015",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-41b2f8d2d59e49fa",
+   "document_id": "doc-bd10e502131c0f82b502",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-76247867",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-226617c93b18c2af",
+   "document_id": "doc-bd10e502131c0f82b502",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-76247867",
+   "value": "4951 Station Road; Marlow Heights",
+   "date": null,
+   "quote": "Registered address: 4951 Station Road; Marlow Heights",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1dba57cc70867c93",
+   "document_id": "doc-bd10e502131c0f82b502",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Jonas N. Greenworth",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Selmont Mining Inc",
+   "value": "50 percent",
+   "date": "2015-10-21",
+   "quote": "Jonas N. Greenworth | 50 percent | 21 Oct 2015",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Jonas N. Greenworth",
+    "Holding": "50 percent",
+    "Since": "2015-10-21"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-694b6cd093e03a8a",
+   "document_id": "doc-bd10e502131c0f82b502",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Samuel G. Elmfield",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Selmont Mining Inc",
+   "value": "50 percent",
+   "date": "2015-10-21",
+   "quote": "Samuel G. Elmfield | 50 percent | 21 Oct 2015",
+   "locator": "lines \"Shareholders\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Samuel G. Elmfield",
+    "Holding": "50 percent",
+    "Since": "2015-10-21"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-966e71a85d1762b6",
+   "document_id": "doc-bd10e502131c0f82b502",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Jonas N. Greenworth",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Selmont Mining Inc",
+   "value": "director",
+   "date": "2015-10-21",
+   "quote": "Jonas N. Greenworth | director | 21 Oct 2015",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Jonas N. Greenworth",
+    "Role": "director",
+    "Appointed on": "2015-10-21"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2457e7a6881694b1",
+   "document_id": "doc-bd10e502131c0f82b502",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-76247867",
+   "value": "director",
+   "date": null,
+   "quote": "Role: director",
+   "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7fba4fad854da46f",
+   "document_id": "doc-bd10e502131c0f82b502",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-76247867",
+   "value": "2015-10-21",
+   "date": "2015-10-21",
+   "quote": "Appointed on: 21 Oct 2015",
+   "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

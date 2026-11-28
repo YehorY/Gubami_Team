@@ -1,0 +1,494 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-64a8851788c57a0e3998",
+ "filename": "stock_count_sheet-SC-2025-Q4-SITE-02.html",
+ "sha256": "714564d482b726efb947414a01bbbe62d915e70c8b244b9b79da7a04095021fb",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-eb072844ce800a3a",
+   "document_id": "doc-64a8851788c57a0e3998",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041762"
+   ],
+   "kind": "field",
+   "label": "Count",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-02",
+   "value": "SC-2025-Q4-SITE-02",
+   "date": null,
+   "quote": "Count: SC-2025-Q4-SITE-02",
+   "locator": "ref \"Count\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cbbdffb2ca49563a",
+   "document_id": "doc-64a8851788c57a0e3998",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041762"
+   ],
+   "kind": "date",
+   "label": "Counted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-02",
+   "value": "2025-12-31",
+   "date": "2025-12-31",
+   "quote": "Counted on: 2025-12-31",
+   "locator": "cell \"Counted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fb413117df68ab5b",
+   "document_id": "doc-64a8851788c57a0e3998",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041762"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-02",
+   "value": "Fabrication plant (SITE-02), 3768 Meadow Lane, Eastmere",
+   "date": null,
+   "quote": "Site: Fabrication plant (SITE-02), 3768 Meadow Lane, Eastmere",
+   "locator": "cell \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aa5e7d01aa3217d2",
+   "document_id": "doc-64a8851788c57a0e3998",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041762"
+   ],
+   "kind": "counted_by",
+   "label": "Counted by",
+   "subject_name": "Dana H. Radton",
+   "person_id": "p-00192",
+   "resolution": "id",
+   "counterparty": "SC-2025-Q4-SITE-02",
+   "value": null,
+   "date": null,
+   "quote": "Counted by: Dana H. Radton (p-00192)",
+   "locator": "cell \"Counted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4c471d54984e1a37",
+   "document_id": "doc-64a8851788c57a0e3998",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041762"
+   ],
+   "kind": "field",
+   "label": "Adjustment journal",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-02",
+   "value": "GJ-2025-0041762",
+   "date": null,
+   "quote": "Adjustment journal: GJ-2025-0041762",
+   "locator": "cell \"Adjustment journal\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3742fc7df8524d11",
+   "document_id": "doc-64a8851788c57a0e3998",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041762"
+   ],
+   "kind": "amount",
+   "label": "Net variance",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-02",
+   "value": "-8981.22",
+   "date": null,
+   "quote": "Net variance: USD -8,981.22",
+   "locator": "table.totals row \"Net variance\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2972fc6e99f68edc",
+   "document_id": "doc-64a8851788c57a0e3998",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041762"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-02",
+   "value": "S00002-06",
+   "date": null,
+   "quote": "S00002-06 | Vacuum-rated ball bearing Standard | 2067 | 2067 | 61.10 | 0.00",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00002-06",
+    "Description": "Vacuum-rated ball bearing Standard",
+    "Book quantity": "2067",
+    "Counted quantity": "2067",
+    "Unit cost": "61.10",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4c7978fc470bc042",
+   "document_id": "doc-64a8851788c57a0e3998",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041762"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-02",
+   "value": "S00020-03",
+   "date": null,
+   "quote": "S00020-03 | Radiator panel Standard | 3092 | 3092 | 14.54 | 0.00",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00020-03",
+    "Description": "Radiator panel Standard",
+    "Book quantity": "3092",
+    "Counted quantity": "3092",
+    "Unit cost": "14.54",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d67e44ab31a13309",
+   "document_id": "doc-64a8851788c57a0e3998",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041762"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-02",
+   "value": "S00039-02",
+   "date": null,
+   "quote": "S00039-02 | Nickel alloy bar Grade 2 | 3218 | 3192 | 50.21 | -1,305.46",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00039-02",
+    "Description": "Nickel alloy bar Grade 2",
+    "Book quantity": "3218",
+    "Counted quantity": "3192",
+    "Unit cost": "50.21",
+    "Variance": "-1305.46"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4a846bb5f46c10bf",
+   "document_id": "doc-64a8851788c57a0e3998",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041762"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-02",
+   "value": "S00053-02",
+   "date": null,
+   "quote": "S00053-02 | Elastomer O-ring set Series 4 | 788 | 788 | 22.36 | 0.00",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "S00053-02",
+    "Description": "Elastomer O-ring set Series 4",
+    "Book quantity": "788",
+    "Counted quantity": "788",
+    "Unit cost": "22.36",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b8cc7ed096e060cc",
+   "document_id": "doc-64a8851788c57a0e3998",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041762"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-02",
+   "value": "S00057-04",
+   "date": null,
+   "quote": "S00057-04 | Carbon fibre panel Heavy duty | 3583 | 3555 | 27.88 | -780.64",
+   "locator": "lines 1 row 5",
+   "details": {
+    "Item": "S00057-04",
+    "Description": "Carbon fibre panel Heavy duty",
+    "Book quantity": "3583",
+    "Counted quantity": "3555",
+    "Unit cost": "27.88",
+    "Variance": "-780.64"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8c8ff98e695bdf13",
+   "document_id": "doc-64a8851788c57a0e3998",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041762"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-02",
+   "value": "S00082-03",
+   "date": null,
+   "quote": "S00082-03 | Anchor fluke forging Series 4 | 3001 | 3001 | 8.11 | 0.00",
+   "locator": "lines 1 row 6",
+   "details": {
+    "Item": "S00082-03",
+    "Description": "Anchor fluke forging Series 4",
+    "Book quantity": "3001",
+    "Counted quantity": "3001",
+    "Unit cost": "8.11",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-872e8f9c32f53c9b",
+   "document_id": "doc-64a8851788c57a0e3998",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041762"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-02",
+   "value": "S00097-04",
+   "date": null,
+   "quote": "S00097-04 | Drill head casting Type A | 3375 | 3335 | 160.25 | -6,410.00",
+   "locator": "lines 1 row 7",
+   "details": {
+    "Item": "S00097-04",
+    "Description": "Drill head casting Type A",
+    "Book quantity": "3375",
+    "Counted quantity": "3335",
+    "Unit cost": "160.25",
+    "Variance": "-6410.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d0eb1524a6e1b18e",
+   "document_id": "doc-64a8851788c57a0e3998",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041762"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-02",
+   "value": "S00099-05",
+   "date": null,
+   "quote": "S00099-05 | Linear actuator Series 2 | 119 | 119 | 67.07 | 0.00",
+   "locator": "lines 1 row 8",
+   "details": {
+    "Item": "S00099-05",
+    "Description": "Linear actuator Series 2",
+    "Book quantity": "119",
+    "Counted quantity": "119",
+    "Unit cost": "67.07",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f56585ceb5feabbf",
+   "document_id": "doc-64a8851788c57a0e3998",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041762"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-02",
+   "value": "S00134-01",
+   "date": null,
+   "quote": "S00134-01 | Dry-film lubricant kit Type B | 2034 | 2030 | 121.28 | -485.12",
+   "locator": "lines 1 row 9",
+   "details": {
+    "Item": "S00134-01",
+    "Description": "Dry-film lubricant kit Type B",
+    "Book quantity": "2034",
+    "Counted quantity": "2030",
+    "Unit cost": "121.28",
+    "Variance": "-485.12"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4119d900bc596dbc",
+   "document_id": "doc-64a8851788c57a0e3998",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041762"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-02",
+   "value": "S00140-03",
+   "date": null,
+   "quote": "S00140-03 | Power converter module Series 4 | 940 | 940 | 30.58 | 0.00",
+   "locator": "lines 1 row 10",
+   "details": {
+    "Item": "S00140-03",
+    "Description": "Power converter module Series 4",
+    "Book quantity": "940",
+    "Counted quantity": "940",
+    "Unit cost": "30.58",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c3062f67a501cf79",
+   "document_id": "doc-64a8851788c57a0e3998",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041762"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-02",
+   "value": "S00144-03",
+   "date": null,
+   "quote": "S00144-03 | Bearing housing Type B | 2712 | 2712 | 28.33 | 0.00",
+   "locator": "lines 1 row 11",
+   "details": {
+    "Item": "S00144-03",
+    "Description": "Bearing housing Type B",
+    "Book quantity": "2712",
+    "Counted quantity": "2712",
+    "Unit cost": "28.33",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c2aec77c37828433",
+   "document_id": "doc-64a8851788c57a0e3998",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041762"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-02",
+   "value": "S00149-01",
+   "date": null,
+   "quote": "S00149-01 | Elastomer O-ring set Type A | 1043 | 1043 | 90.12 | 0.00",
+   "locator": "lines 1 row 12",
+   "details": {
+    "Item": "S00149-01",
+    "Description": "Elastomer O-ring set Type A",
+    "Book quantity": "1043",
+    "Counted quantity": "1043",
+    "Unit cost": "90.12",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

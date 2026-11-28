@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-ea08c4712efdc1bafeb0",
  "filename": "purchase_order-5271.html",
  "sha256": "32bbc459839c66bfaa0d4788f59c0e7037cbe60a92309c565676bfb8f169c539",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -328,5 +329,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

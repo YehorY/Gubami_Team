@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-07e005d7f58dc8df6a6e",
  "filename": "vendor_master-supplier-00216.csv",
  "sha256": "d4ef13878dcbabd7e178ef6511940ec23337734ae346ed96dcf10a3abe34eacd",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -13,7 +14,8 @@
    "document_id": "doc-07e005d7f58dc8df6a6e",
    "doc_kind": "vendor_master",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "issuer",
    "label": "Source",
@@ -35,7 +37,8 @@
    "document_id": "doc-07e005d7f58dc8df6a6e",
    "doc_kind": "vendor_master",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "field",
    "label": "Number",
@@ -57,7 +60,8 @@
    "document_id": "doc-07e005d7f58dc8df6a6e",
    "doc_kind": "vendor_master",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "field",
    "label": "Supplier ID",
@@ -79,7 +83,8 @@
    "document_id": "doc-07e005d7f58dc8df6a6e",
    "doc_kind": "vendor_master",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "field",
    "label": "Name",
@@ -101,7 +106,8 @@
    "document_id": "doc-07e005d7f58dc8df6a6e",
    "doc_kind": "vendor_master",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "bank_account",
    "label": "Remittance account",
@@ -134,7 +140,8 @@
    "document_id": "doc-07e005d7f58dc8df6a6e",
    "doc_kind": "vendor_master",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "field",
    "label": "Category",
@@ -156,7 +163,8 @@
    "document_id": "doc-07e005d7f58dc8df6a6e",
    "doc_kind": "vendor_master",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "field",
    "label": "Registry no",
@@ -178,7 +186,8 @@
    "document_id": "doc-07e005d7f58dc8df6a6e",
    "doc_kind": "vendor_master",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "address",
    "label": "Registered address",
@@ -211,7 +220,8 @@
    "document_id": "doc-07e005d7f58dc8df6a6e",
    "doc_kind": "vendor_master",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "date",
    "label": "Onboarded on",
@@ -233,7 +243,8 @@
    "document_id": "doc-07e005d7f58dc8df6a6e",
    "doc_kind": "vendor_master",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "payment_terms",
    "label": "Terms (days)",
@@ -266,7 +277,8 @@
    "document_id": "doc-07e005d7f58dc8df6a6e",
    "doc_kind": "vendor_master",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "field",
    "label": "Delivery terms",
@@ -288,7 +300,8 @@
    "document_id": "doc-07e005d7f58dc8df6a6e",
    "doc_kind": "vendor_master",
    "entry_ids": [
-    "GJ-2025-0020494"
+    "GJ-2025-0020494",
+    "GJ-2025-0019102"
    ],
    "kind": "line",
    "label": "Supplier ID",
@@ -316,5 +329,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-0d14d7f11e43d0ccd7e7",
  "filename": "vendor_change_history-supplier-00055.csv",
  "sha256": "f035f547c9f674cdf059658ee05f182d858afdbde1a42d81d27af1c37a18bcaa",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -13,7 +14,8 @@
    "document_id": "doc-0d14d7f11e43d0ccd7e7",
    "doc_kind": "vendor_change_history",
    "entry_ids": [
-    "GJ-2025-0035892"
+    "GJ-2025-0035892",
+    "GJ-2025-0033396"
    ],
    "kind": "issuer",
    "label": "Source",
@@ -35,7 +37,8 @@
    "document_id": "doc-0d14d7f11e43d0ccd7e7",
    "doc_kind": "vendor_change_history",
    "entry_ids": [
-    "GJ-2025-0035892"
+    "GJ-2025-0035892",
+    "GJ-2025-0033396"
    ],
    "kind": "field",
    "label": "Supplier ID",
@@ -57,7 +60,8 @@
    "document_id": "doc-0d14d7f11e43d0ccd7e7",
    "doc_kind": "vendor_change_history",
    "entry_ids": [
-    "GJ-2025-0035892"
+    "GJ-2025-0035892",
+    "GJ-2025-0033396"
    ],
    "kind": "party",
    "label": "Supplier",
@@ -79,7 +83,8 @@
    "document_id": "doc-0d14d7f11e43d0ccd7e7",
    "doc_kind": "vendor_change_history",
    "entry_ids": [
-    "GJ-2025-0035892"
+    "GJ-2025-0035892",
+    "GJ-2025-0033396"
    ],
    "kind": "date",
    "label": "Onboarded on",
@@ -96,5 +101,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

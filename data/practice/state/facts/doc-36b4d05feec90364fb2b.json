@@ -1,0 +1,168 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-36b4d05feec90364fb2b",
+ "filename": "expense_receipt-21790.2.html",
+ "sha256": "5dbaad93f3f4215f1668ff838dbd76c0a70d8153ab444da5ed1375b9638d9c76",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-778e37a26c161f64",
+   "document_id": "doc-36b4d05feec90364fb2b",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Bytewise Electronics",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R0301904",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Bytewise Electronics",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aca28199147d4652",
+   "document_id": "doc-36b4d05feec90364fb2b",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "field",
+   "label": "Receipt No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R0301904",
+   "value": "R0301904",
+   "date": null,
+   "quote": "Receipt No.: R0301904",
+   "locator": "table row \"Receipt No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ff97e096069337ce",
+   "document_id": "doc-36b4d05feec90364fb2b",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R0301904",
+   "value": "2025-06-26",
+   "date": "2025-06-26",
+   "quote": "Date: 06/26/2025",
+   "locator": "table row \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-60a02c6b7b1510dd",
+   "document_id": "doc-36b4d05feec90364fb2b",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "field",
+   "label": "Paid by",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R0301904",
+   "value": "personal card",
+   "date": null,
+   "quote": "Paid by: personal card",
+   "locator": "table row \"Paid by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-79d387edfacea897",
+   "document_id": "doc-36b4d05feec90364fb2b",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "amount",
+   "label": "Office and supplies",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R0301904",
+   "value": "199.99",
+   "date": null,
+   "quote": "Office and supplies: 199.99",
+   "locator": "table row \"Office and supplies\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9194b92efadbc1ca",
+   "document_id": "doc-36b4d05feec90364fb2b",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "amount",
+   "label": "Tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R0301904",
+   "value": "11.99",
+   "date": null,
+   "quote": "Tax: 11.99",
+   "locator": "table row \"Tax\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c29329638d69cebd",
+   "document_id": "doc-36b4d05feec90364fb2b",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0021790"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R0301904",
+   "value": "211.98",
+   "date": null,
+   "quote": "Total: USD 211.98",
+   "locator": "table row \"Total\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

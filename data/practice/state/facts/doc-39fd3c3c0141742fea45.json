@@ -1,0 +1,314 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-39fd3c3c0141742fea45",
+ "filename": "sales_order-41341.html",
+ "sha256": "0afd93e1848508c74b639192e953f1d9557242dd4e5b7f4d26ebab476f4ab4a5",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-bd241d626de7d291",
+   "document_id": "doc-39fd3c3c0141742fea45",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041341"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636498",
+   "value": "SO-636498",
+   "date": null,
+   "quote": "Sales order: SO-636498",
+   "locator": "ref \"Sales order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-31e9378c1de10a4d",
+   "document_id": "doc-39fd3c3c0141742fea45",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041341"
+   ],
+   "kind": "party",
+   "label": "Customer",
+   "subject_name": "Junwood Metals Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636498",
+   "value": "customer-000178",
+   "date": null,
+   "quote": "Customer: Junwood Metals Co (customer-000178)",
+   "locator": "cell \"Customer\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d27f2d3352186e6f",
+   "document_id": "doc-39fd3c3c0141742fea45",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041341"
+   ],
+   "kind": "field",
+   "label": "Customer order reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636498",
+   "value": "CPO-321233",
+   "date": null,
+   "quote": "Customer order reference: CPO-321233",
+   "locator": "cell \"Customer order reference\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b8b842c8133ac572",
+   "document_id": "doc-39fd3c3c0141742fea45",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041341"
+   ],
+   "kind": "field",
+   "label": "Order type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636498",
+   "value": "goods",
+   "date": null,
+   "quote": "Order type: goods",
+   "locator": "cell \"Order type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fb356116684dd590",
+   "document_id": "doc-39fd3c3c0141742fea45",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041341"
+   ],
+   "kind": "sales_rep",
+   "label": "Sales representative",
+   "subject_name": "Leslie K. Dunman",
+   "person_id": "p-00115",
+   "resolution": "id",
+   "counterparty": "SO-636498",
+   "value": null,
+   "date": null,
+   "quote": "Sales representative: Leslie K. Dunman (p-00115)",
+   "locator": "cell \"Sales representative\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d35cc97f1cbccdf8",
+   "document_id": "doc-39fd3c3c0141742fea45",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041341"
+   ],
+   "kind": "amount",
+   "label": "Net order value",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636498",
+   "value": "8991.78",
+   "date": null,
+   "quote": "Net order value: USD 8,991.78",
+   "locator": "table.totals row \"Net order value\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-753c0e0927bf7cfe",
+   "document_id": "doc-39fd3c3c0141742fea45",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041341"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636498",
+   "value": "P-07",
+   "date": null,
+   "quote": "P-07 | Ore sorter Mk IV | 11 each | 409.31 | 4,502.41",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "P-07",
+    "Description": "Ore sorter Mk IV",
+    "Quantity": "11 each",
+    "Unit price": "409.31",
+    "Amount": "4502.41"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2a9d23f0089bed15",
+   "document_id": "doc-39fd3c3c0141742fea45",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041341"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636498",
+   "value": "P-03",
+   "date": null,
+   "quote": "P-03 | Thruster assembly Mk IV | 7 each | 287.70 | 2,013.90",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "P-03",
+    "Description": "Thruster assembly Mk IV",
+    "Quantity": "7 each",
+    "Unit price": "287.70",
+    "Amount": "2013.90"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-43ce2edc5f843cc8",
+   "document_id": "doc-39fd3c3c0141742fea45",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041341"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636498",
+   "value": "P-04",
+   "date": null,
+   "quote": "P-04 | Spare parts kit Mk III | 7 each | 194.15 | 1,359.05",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "P-04",
+    "Description": "Spare parts kit Mk III",
+    "Quantity": "7 each",
+    "Unit price": "194.15",
+    "Amount": "1359.05"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a4c67c01862bfb8b",
+   "document_id": "doc-39fd3c3c0141742fea45",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041341"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636498",
+   "value": "P-05",
+   "date": null,
+   "quote": "P-05 | Thruster assembly Mk II | 4 each | 141.57 | 566.28",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "P-05",
+    "Description": "Thruster assembly Mk II",
+    "Quantity": "4 each",
+    "Unit price": "141.57",
+    "Amount": "566.28"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-db2755fd7b25ae13",
+   "document_id": "doc-39fd3c3c0141742fea45",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041341"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636498",
+   "value": "P-06",
+   "date": null,
+   "quote": "P-06 | Regolith drill Mk I | 4 each | 129.14 | 516.56",
+   "locator": "lines 1 row 5",
+   "details": {
+    "Item": "P-06",
+    "Description": "Regolith drill Mk I",
+    "Quantity": "4 each",
+    "Unit price": "129.14",
+    "Amount": "516.56"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0651b5f32d545622",
+   "document_id": "doc-39fd3c3c0141742fea45",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041341"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636498",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 33.58 | 33.58",
+   "locator": "lines 1 row 6",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "33.58",
+    "Amount": "33.58"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

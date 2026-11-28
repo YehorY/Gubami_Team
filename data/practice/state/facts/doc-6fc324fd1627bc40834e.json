@@ -1,0 +1,177 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-6fc324fd1627bc40834e",
+ "filename": "entry_correspondence-2062.html",
+ "sha256": "1d6650c295b2f089fad9ce89fdb917cb39f82fe1c14873c772c053df37bbffdf",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-5afb22358a2abcc4",
+   "document_id": "doc-6fc324fd1627bc40834e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002062"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0002062",
+   "value": "GJ-2025-0002062, p-00343",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0002062, p-00343",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5174f7b6f1794927",
+   "document_id": "doc-6fc324fd1627bc40834e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002062"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0002062",
+   "value": "1",
+   "date": null,
+   "quote": "Messages found: 1",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-61ad3ab134cebf9f",
+   "document_id": "doc-6fc324fd1627bc40834e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002062"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0002062",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0a8eab90ead66260",
+   "document_id": "doc-6fc324fd1627bc40834e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002062"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Lucas K. Fairmore",
+   "person_id": "p-00343",
+   "resolution": "id",
+   "counterparty": "Taylor N. Cromley (p-00203)",
+   "value": "Bank details",
+   "date": "2025-01-30",
+   "quote": "My bank details have changed. The signed form is attached.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Bank details",
+    "At": "2025-01-30T15:01",
+    "From": "Lucas K. Fairmore (p-00343)",
+    "To": "Taylor N. Cromley (p-00203)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8c32ffe092fe713c",
+   "document_id": "doc-6fc324fd1627bc40834e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002062"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Taylor N. Cromley",
+   "person_id": "p-00203",
+   "resolution": "id",
+   "counterparty": "Lucas K. Fairmore (p-00343)",
+   "value": "Bank details",
+   "date": "2025-01-30",
+   "quote": "My bank details have changed. The signed form is attached.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Bank details",
+    "At": "2025-01-30T15:01",
+    "From": "Lucas K. Fairmore (p-00343)",
+    "To": "Taylor N. Cromley (p-00203)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-74d1eff656478316",
+   "document_id": "doc-6fc324fd1627bc40834e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002062"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Lucas K. Fairmore",
+   "person_id": "p-00343",
+   "resolution": "id",
+   "counterparty": "Taylor N. Cromley (p-00203)",
+   "value": "States that his bank details have changed and a signed form is attached.",
+   "date": "2025-01-30",
+   "quote": "My bank details have changed. The signed form is attached.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:15:13Z",
+   "sha256": "1d6650c295b2f089fad9ce89fdb917cb39f82fe1c14873c772c053df37bbffdf",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Lucas K. Fairmore (p-00343)",
+     "label": null,
+     "value": "States that his bank details have changed and a signed form is attached.",
+     "counterparty": null,
+     "date": "2025-01-30",
+     "quote": "My bank details have changed. The signed form is attached.",
+     "message_index": 1
+    }
+   ]
+  }
+ }
+}

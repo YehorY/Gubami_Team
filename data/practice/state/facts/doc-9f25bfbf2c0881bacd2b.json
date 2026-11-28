@@ -1,0 +1,424 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-9f25bfbf2c0881bacd2b",
+ "filename": "receipt_advice-32343.pdf",
+ "sha256": "72d1ee76d95f835b1c2f50fca9d31f4f1cab0e07fe81d89206a59aacc5307e9b",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Payer bank' at page 1 line 26 party 1; Gemini did not confirm it",
+  "review: Gemini read 3 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-22bdbf8e9a211bdf",
+   "document_id": "doc-9f25bfbf2c0881bacd2b",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Dunmore Credit Bank",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-27109",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Dunmore Credit Bank",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ca6bb2d47ee01962",
+   "document_id": "doc-9f25bfbf2c0881bacd2b",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "field",
+   "label": "Reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-27109",
+   "value": "RCPT-27109",
+   "date": null,
+   "quote": "Reference: RCPT-27109",
+   "locator": "page 1 line 12",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-76591f68ffd1ac86",
+   "document_id": "doc-9f25bfbf2c0881bacd2b",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "date",
+   "label": "Value date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-27109",
+   "value": "2025-10-15",
+   "date": "2025-10-15",
+   "quote": "Value date: October 15, 2025",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-721b0bf285f9d4b5",
+   "document_id": "doc-9f25bfbf2c0881bacd2b",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-27109",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Anron Manufacturing, Inc.",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-061dc698b84c4e89",
+   "document_id": "doc-9f25bfbf2c0881bacd2b",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "bank_account",
+   "label": "Credited account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-27109",
+   "value": "ACCT-124220711502",
+   "date": null,
+   "quote": "Credited account: ACCT-124220711502",
+   "locator": "page 1 line 20",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9564452d0051b9eb",
+   "document_id": "doc-9f25bfbf2c0881bacd2b",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "payer",
+   "label": "Payer",
+   "subject_name": "Selmont Mining Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-27109",
+   "value": "customer-000511",
+   "date": null,
+   "quote": "Payer: Selmont Mining Inc (customer-000511)",
+   "locator": "page 1 line 22",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-37fc295c27c84f5e",
+   "document_id": "doc-9f25bfbf2c0881bacd2b",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "bank_account",
+   "label": "Payer account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-27109",
+   "value": "ACCT-658509624654",
+   "date": null,
+   "quote": "Payer account: ACCT-658509624654",
+   "locator": "page 1 line 24",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ca14f92eaf071759",
+   "document_id": "doc-9f25bfbf2c0881bacd2b",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Payer bank",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-27109",
+   "value": null,
+   "date": null,
+   "quote": "Party: Payer bank",
+   "locator": "page 1 line 26 party 1",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-00355b335c5e8ef6",
+   "document_id": "doc-9f25bfbf2c0881bacd2b",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Dunmore Credit Bank",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-27109",
+   "value": null,
+   "date": null,
+   "quote": "Party: Dunmore Credit Bank",
+   "locator": "page 1 line 26 party 2",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-92ebc108b4c5cbbf",
+   "document_id": "doc-9f25bfbf2c0881bacd2b",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "field",
+   "label": "Customer invoice",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-27109",
+   "value": "INV-38470",
+   "date": null,
+   "quote": "Customer invoice: INV-38470",
+   "locator": "page 1 line 28",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a026b9e779f82107",
+   "document_id": "doc-9f25bfbf2c0881bacd2b",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "amount",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-27109",
+   "value": "11567.71",
+   "date": null,
+   "quote": "USD 11,567.71 Amount credited",
+   "locator": "llm amount",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-a1c81f4ce94580a3",
+   "document_id": "doc-9f25bfbf2c0881bacd2b",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-27109",
+   "value": "7751 Birch Road Wexcombe",
+   "date": null,
+   "quote": "7751 Birch Road Wexcombe",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-ebc0bdac112295d3",
+   "document_id": "doc-9f25bfbf2c0881bacd2b",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2025-0028654"
+   ],
+   "kind": "party",
+   "label": "Payer bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-27109",
+   "value": "Dunmore Credit Bank",
+   "date": null,
+   "quote": "Payer bank Dunmore Credit Bank",
+   "locator": "llm Payer bank",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:15:04Z",
+   "sha256": "72d1ee76d95f835b1c2f50fca9d31f4f1cab0e07fe81d89206a59aacc5307e9b",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "party",
+     "subject_name": "Dunmore Credit Bank",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Dunmore Credit Bank",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": null,
+     "value": "USD 11,567.71",
+     "counterparty": null,
+     "date": null,
+     "quote": "USD 11,567.71 Amount credited",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Reference",
+     "value": "RCPT-27109",
+     "counterparty": null,
+     "date": null,
+     "quote": "Reference RCPT-27109",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Value date",
+     "value": "October 15, 2025",
+     "counterparty": null,
+     "date": null,
+     "quote": "Value date October 15, 2025",
+     "message_index": null
+    },
+    {
+     "kind": "account_holder",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Account holder Anron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "7751 Birch Road Wexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "7751 Birch Road Wexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "bank_account",
+     "subject_name": null,
+     "label": "Credited account",
+     "value": "ACCT-124220711502",
+     "counterparty": null,
+     "date": null,
+     "quote": "Credited account ACCT-124220711502",
+     "message_index": null
+    },
+    {
+     "kind": "payer",
+     "subject_name": "Selmont Mining Inc (customer-000511)",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Payer Selmont Mining Inc (customer-000511)",
+     "message_index": null
+    },
+    {
+     "kind": "bank_account",
+     "subject_name": null,
+     "label": "Payer account",
+     "value": "ACCT-658509624654",
+     "counterparty": null,
+     "date": null,
+     "quote": "Payer account ACCT-658509624654",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "Payer bank",
+     "value": "Dunmore Credit Bank",
+     "counterparty": null,
+     "date": null,
+     "quote": "Payer bank Dunmore Credit Bank",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Customer invoice",
+     "value": "INV-38470",
+     "counterparty": null,
+     "date": null,
+     "quote": "Customer invoice INV-38470",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

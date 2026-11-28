@@ -1,0 +1,566 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-354d580725da56583e78",
+ "filename": "customer_invoice-37650.pdf",
+ "sha256": "f5830ac52b7172ba496034c069af43fd96ff0555559c6323d6d6d6790fb5ac4a",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Braxbridge Survey Corp' at page 1 line 12-13; Gemini did not confirm it",
+  "review: Gemini read party 'Anron Manufacturing, Inc.'; the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-9f5d99ea32e8c55c",
+   "document_id": "doc-354d580725da56583e78",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-39971",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc. (REG-13394393)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-05888075bf57b85c",
+   "document_id": "doc-354d580725da56583e78",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-39971",
+   "value": "INV-39971",
+   "date": null,
+   "quote": "No.: INV-39971",
+   "locator": "page 1 line 4",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3f706ddeadc48ecb",
+   "document_id": "doc-354d580725da56583e78",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-39971",
+   "value": "2025-11-25",
+   "date": "2025-11-25",
+   "quote": "Date: 2025-11-25",
+   "locator": "page 1 line 5",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d3a215acfd159754",
+   "document_id": "doc-354d580725da56583e78",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "field",
+   "label": "Customer ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-39971",
+   "value": "customer-000521",
+   "date": null,
+   "quote": "Customer ID: customer-000521",
+   "locator": "page 1 line 12",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3e3afcfae41c6402",
+   "document_id": "doc-354d580725da56583e78",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "party",
+   "label": "BILL TO",
+   "subject_name": "Braxbridge Survey Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-39971",
+   "value": null,
+   "date": null,
+   "quote": "BILL TO: Braxbridge Survey Corp",
+   "locator": "page 1 line 12-13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-cb98e2ab8e591be8",
+   "document_id": "doc-354d580725da56583e78",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-39971",
+   "value": "SO-635905",
+   "date": null,
+   "quote": "Sales order: SO-635905",
+   "locator": "page 1 line 13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-09c6e5c5eec69b00",
+   "document_id": "doc-354d580725da56583e78",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "field",
+   "label": "Customer order reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-39971",
+   "value": "CPO-908526",
+   "date": null,
+   "quote": "Customer order reference: CPO-908526",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9420e291a34f402b",
+   "document_id": "doc-354d580725da56583e78",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-39971",
+   "value": "60 days",
+   "date": null,
+   "quote": "Payment terms: 60 days",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-97ff20d5ebf60d51",
+   "document_id": "doc-354d580725da56583e78",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "field",
+   "label": "Delivery terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-39971",
+   "value": "DDP buyer site",
+   "date": null,
+   "quote": "Delivery terms: DDP buyer site",
+   "locator": "page 1 line 17",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-61f921381998af66",
+   "document_id": "doc-354d580725da56583e78",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "amount",
+   "label": "Net",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-39971",
+   "value": "177597.77",
+   "date": null,
+   "quote": "Net: 177,597.77",
+   "locator": "page 1 line 32",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cb16169450b89750",
+   "document_id": "doc-354d580725da56583e78",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "amount",
+   "label": "Sales tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-39971",
+   "value": "11543.85",
+   "date": null,
+   "quote": "Sales tax: 11,543.85",
+   "locator": "page 1 line 34",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6aa953923bf5d5e4",
+   "document_id": "doc-354d580725da56583e78",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-39971",
+   "value": "189141.62",
+   "date": null,
+   "quote": "Total: USD 189,141.62",
+   "locator": "page 1 line 36",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0c16668b4f191682",
+   "document_id": "doc-354d580725da56583e78",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-39971",
+   "value": "P-01",
+   "date": null,
+   "quote": "P-01 | Vacuum-rated housing Mk I | 195 each | 364.40 | 71,058.00",
+   "locator": "page 1 table 21 row 1",
+   "details": {
+    "ITEM": "P-01",
+    "DESCRIPTION": "Vacuum-rated housing Mk I",
+    "QUANTITY": "195 each",
+    "UNIT PRICE": "364.40",
+    "AMOUNT": "71058.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4ecad3ecf06c2af0",
+   "document_id": "doc-354d580725da56583e78",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-39971",
+   "value": "P-12",
+   "date": null,
+   "quote": "P-12 | Spare parts kit Mk II | 245 each | 186.82 | 45,770.90",
+   "locator": "page 1 table 21 row 2",
+   "details": {
+    "ITEM": "P-12",
+    "DESCRIPTION": "Spare parts kit Mk II",
+    "QUANTITY": "245 each",
+    "UNIT PRICE": "186.82",
+    "AMOUNT": "45770.90"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-02306c0fb01c8474",
+   "document_id": "doc-354d580725da56583e78",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-39971",
+   "value": "P-11",
+   "date": null,
+   "quote": "P-11 | Vacuum-rated housing Mk IV | 587 each | 103.40 | 60,695.80",
+   "locator": "page 1 table 21 row 3",
+   "details": {
+    "ITEM": "P-11",
+    "DESCRIPTION": "Vacuum-rated housing Mk IV",
+    "QUANTITY": "587 each",
+    "UNIT PRICE": "103.40",
+    "AMOUNT": "60695.80"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c323d353efc6c25a",
+   "document_id": "doc-354d580725da56583e78",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-39971",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 73.07 | 73.07",
+   "locator": "page 1 table 21 row 4",
+   "details": {
+    "ITEM": "FRT",
+    "DESCRIPTION": "Freight and handling",
+    "QUANTITY": "1 lot",
+    "UNIT PRICE": "73.07",
+    "AMOUNT": "73.07"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-04e6eb87a5e38b91",
+   "document_id": "doc-354d580725da56583e78",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0037650"
+   ],
+   "kind": "party",
+   "label": null,
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-39971",
+   "value": null,
+   "date": null,
+   "quote": "Anron Manufacturing, Inc.",
+   "locator": "llm party",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:15:38Z",
+   "sha256": "f5830ac52b7172ba496034c069af43fd96ff0555559c6323d6d6d6790fb5ac4a",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "party",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Anron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "7751 Birch Road\nWexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "7751 Birch Road\nWexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "No.",
+     "value": "INV-39971",
+     "counterparty": null,
+     "date": null,
+     "quote": "No. INV-39971",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Date",
+     "value": "2025-11-25",
+     "counterparty": null,
+     "date": null,
+     "quote": "Date 2025-11-25",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Braxbridge Survey Corp",
+     "label": "BILL TO",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "BILL TO\nBraxbridge Survey Corp",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "BILL TO",
+     "value": "8348 Cedar Avenue\nTolland",
+     "counterparty": null,
+     "date": null,
+     "quote": "8348 Cedar Avenue\nTolland",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Customer ID",
+     "value": "customer-000521",
+     "counterparty": null,
+     "date": null,
+     "quote": "Customer ID customer-000521",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Sales order",
+     "value": "SO-635905",
+     "counterparty": null,
+     "date": null,
+     "quote": "Sales order SO-635905",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Customer order reference",
+     "value": "CPO-908526",
+     "counterparty": null,
+     "date": null,
+     "quote": "Customer order reference CPO-908526",
+     "message_index": null
+    },
+    {
+     "kind": "payment_terms",
+     "subject_name": null,
+     "label": "Payment terms",
+     "value": "60 days",
+     "counterparty": null,
+     "date": null,
+     "quote": "Payment terms 60 days",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Delivery terms",
+     "value": "DDP buyer site",
+     "counterparty": null,
+     "date": null,
+     "quote": "Delivery terms DDP buyer site",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Net",
+     "value": "177,597.77",
+     "counterparty": null,
+     "date": null,
+     "quote": "Net 177,597.77",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Sales tax",
+     "value": "11,543.85",
+     "counterparty": null,
+     "date": null,
+     "quote": "Sales tax 11,543.85",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total USD",
+     "value": "189,141.62",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total USD 189,141.62",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-82a21f8e19985ce1318d",
  "filename": "customer_master-customer-000641.csv",
  "sha256": "4137d70a5ba3b437f20734e77746633138fa1c39c77a905af729c121e503cbf7",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -288,5 +289,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

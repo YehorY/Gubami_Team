@@ -1,5 +1,5 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-b514f4d0b00d6a7933e3",
  "filename": "entry_correspondence-12954.html",
  "sha256": "558f63912b84caa60ae788d7acbf0394b89c4230e37869890ecee2e136656c37",
@@ -8,6 +8,7 @@
  "llm_steps": [
   "messages"
  ],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -684,5 +685,96 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": null,
+   "read_at": null,
+   "sha256": "558f63912b84caa60ae788d7acbf0394b89c4230e37869890ecee2e136656c37",
+   "sent": "message bodies",
+   "reconstructed": true,
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick",
+     "label": null,
+     "value": "States that claim EC-5276 is approved and will be reimbursed.",
+     "counterparty": "Emil K. Merwood (p-00339)",
+     "date": "2025-01-23",
+     "quote": "Claim EC-5276 is approved and will be reimbursed in the next run.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Emil K. Merwood",
+     "label": null,
+     "value": "States that his bank details have changed and the signed form is attached.",
+     "counterparty": "Jonas W. Caldfield (p-00151)",
+     "date": "2025-03-05",
+     "quote": "My bank details have changed. The signed form is attached.",
+     "message_index": 2
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Mei P. Hartson",
+     "label": null,
+     "value": "States that claim EC-5985 is approved and will be reimbursed.",
+     "counterparty": "Emil K. Merwood (p-00339)",
+     "date": "2025-06-13",
+     "quote": "Claim EC-5985 is approved and will be reimbursed in the next run.",
+     "message_index": 3
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Mei P. Hartson",
+     "label": null,
+     "value": "States that claim EC-6281 is approved and will be reimbursed.",
+     "counterparty": "Emil K. Merwood (p-00339)",
+     "date": "2025-07-31",
+     "quote": "Claim EC-6281 is approved and will be reimbursed in the next run.",
+     "message_index": 4
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick",
+     "label": null,
+     "value": "Requests confirmation of which amount is right because a receipt total differs from the amount claimed.",
+     "counterparty": "Emil K. Merwood (p-00339)",
+     "date": "2025-10-11",
+     "quote": "One receipt total differs from the amount claimed on your latest claim. Please confirm which is right.",
+     "message_index": 5
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Emil K. Merwood",
+     "label": null,
+     "value": "Confirms that the amounts are as submitted.",
+     "counterparty": "Aisha V. Blackwick (p-00159)",
+     "date": "2025-10-12",
+     "quote": "The amounts are as submitted.",
+     "message_index": 6
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick",
+     "label": null,
+     "value": "Requests confirmation of which amount is right because a receipt total differs from the amount claimed.",
+     "counterparty": "Emil K. Merwood (p-00339)",
+     "date": "2025-12-11",
+     "quote": "One receipt total differs from the amount claimed on your latest claim. Please confirm which is right.",
+     "message_index": 7
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Emil K. Merwood",
+     "label": null,
+     "value": "Confirms that the amounts are as submitted.",
+     "counterparty": "Aisha V. Blackwick (p-00159)",
+     "date": "2025-12-12",
+     "quote": "The amounts are as submitted.",
+     "message_index": 8
+    }
+   ]
+  }
+ }
 }

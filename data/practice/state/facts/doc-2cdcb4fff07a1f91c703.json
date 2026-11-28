@@ -1,5 +1,5 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-2cdcb4fff07a1f91c703",
  "filename": "entry_correspondence-511.html",
  "sha256": "a44a460b04ce200dfface1269df17fd75f891932a88391fe63b706c5cdc051ca",
@@ -8,6 +8,7 @@
  "llm_steps": [
   "messages"
  ],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -304,5 +305,46 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": null,
+   "read_at": null,
+   "sha256": "a44a460b04ce200dfface1269df17fd75f891932a88391fe63b706c5cdc051ca",
+   "sent": "message bodies",
+   "reconstructed": true,
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Mei P. Hartson",
+     "label": null,
+     "value": "Asks to confirm if the goods or services for PO-63191 were received.",
+     "counterparty": "Quinn K. Pemworth (p-00073)",
+     "date": "2025-06-17",
+     "quote": "Please confirm the goods or services for PO-63191 were received so the invoice can be released.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Mei P. Hartson",
+     "label": null,
+     "value": "Asks to prioritise PO-64269 in the next run because the supplier is holding the delivery.",
+     "counterparty": "the supplier",
+     "date": "2025-08-15",
+     "quote": "Please prioritise PO-64269 in the next run; the supplier is holding the following delivery.",
+     "message_index": 2
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Mei P. Hartson",
+     "label": null,
+     "value": "Asks to prioritise PO-64929 in the next run because the supplier is holding the delivery.",
+     "counterparty": "the supplier",
+     "date": "2025-09-22",
+     "quote": "Please prioritise PO-64929 in the next run; the supplier is holding the following delivery.",
+     "message_index": 3
+    }
+   ]
+  }
+ }
 }

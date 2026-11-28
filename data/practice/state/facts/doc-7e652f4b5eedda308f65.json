@@ -1,5 +1,5 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-7e652f4b5eedda308f65",
  "filename": "entry_correspondence-3247.html",
  "sha256": "9a380d39dbff7d8ffec0d74d202af8f98ed6a264555723c30f05dbb163791f47",
@@ -8,6 +8,7 @@
  "llm_steps": [
   "messages"
  ],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -304,5 +305,46 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": null,
+   "read_at": null,
+   "sha256": "9a380d39dbff7d8ffec0d74d202af8f98ed6a264555723c30f05dbb163791f47",
+   "sent": "message bodies",
+   "reconstructed": true,
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Mei P. Hartson",
+     "label": null,
+     "value": "Requests to prioritise PO-64878 in the next run.",
+     "counterparty": "Bruno L. Caldworth (p-00294)",
+     "date": "2025-09-18",
+     "quote": "Please prioritise PO-64878 in the next run; the supplier is holding the following delivery.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Bruno L. Caldworth",
+     "label": null,
+     "value": "Requests confirmation that the goods or services for INV-268274 were received.",
+     "counterparty": "Mei P. Hartson (p-00169)",
+     "date": "2025-10-10",
+     "quote": "Please confirm the goods or services for INV-268274 were received so the invoice can be released.",
+     "message_index": 2
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Mei P. Hartson",
+     "label": null,
+     "value": "Requests confirmation that the goods or services for PO-66678 were received.",
+     "counterparty": "Bruno L. Caldworth (p-00294)",
+     "date": "2025-12-19",
+     "quote": "Please confirm the goods or services for PO-66678 were received so the invoice can be released.",
+     "message_index": 3
+    }
+   ]
+  }
+ }
 }

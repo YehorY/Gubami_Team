@@ -1,0 +1,202 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-ff90edc728f3a785b273",
+ "filename": "sales_order-41477.html",
+ "sha256": "28bb825b364276d8f0af12d510f59ffe9ae63fc09b83cd954d624bed5dc442c2",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-00a0a281dc66b739",
+   "document_id": "doc-ff90edc728f3a785b273",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041477"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636528",
+   "value": "SO-636528",
+   "date": null,
+   "quote": "Sales order: SO-636528",
+   "locator": "ref \"Sales order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e3a6a1217386a83e",
+   "document_id": "doc-ff90edc728f3a785b273",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041477"
+   ],
+   "kind": "party",
+   "label": "Customer",
+   "subject_name": "Iskcrest Prospecting LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636528",
+   "value": "customer-000367",
+   "date": null,
+   "quote": "Customer: Iskcrest Prospecting LLC (customer-000367)",
+   "locator": "cell \"Customer\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d1240f79e84927e7",
+   "document_id": "doc-ff90edc728f3a785b273",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041477"
+   ],
+   "kind": "field",
+   "label": "Customer order reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636528",
+   "value": "CPO-230281",
+   "date": null,
+   "quote": "Customer order reference: CPO-230281",
+   "locator": "cell \"Customer order reference\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6a48f1d0cb76c8f4",
+   "document_id": "doc-ff90edc728f3a785b273",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041477"
+   ],
+   "kind": "field",
+   "label": "Order type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636528",
+   "value": "service",
+   "date": null,
+   "quote": "Order type: service",
+   "locator": "cell \"Order type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e5bb01255b6f4384",
+   "document_id": "doc-ff90edc728f3a785b273",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041477"
+   ],
+   "kind": "sales_rep",
+   "label": "Sales representative",
+   "subject_name": "Leslie K. Dunman",
+   "person_id": "p-00115",
+   "resolution": "id",
+   "counterparty": "SO-636528",
+   "value": null,
+   "date": null,
+   "quote": "Sales representative: Leslie K. Dunman (p-00115)",
+   "locator": "cell \"Sales representative\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-54703e2060d4d8cc",
+   "document_id": "doc-ff90edc728f3a785b273",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041477"
+   ],
+   "kind": "amount",
+   "label": "Net order value",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636528",
+   "value": "3730.25",
+   "date": null,
+   "quote": "Net order value: USD 3,730.25",
+   "locator": "table.totals row \"Net order value\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-24ed02eb28238d27",
+   "document_id": "doc-ff90edc728f3a785b273",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041477"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636528",
+   "value": "SV-02",
+   "date": null,
+   "quote": "SV-02 | Installation hours | 23 hour | 156.77 | 3,605.71",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "SV-02",
+    "Description": "Installation hours",
+    "Quantity": "23 hour",
+    "Unit price": "156.77",
+    "Amount": "3605.71"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-64ca3941420e2912",
+   "document_id": "doc-ff90edc728f3a785b273",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041477"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636528",
+   "value": "EXP",
+   "date": null,
+   "quote": "EXP | Expenses recharged | 1 lot | 124.54 | 124.54",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "EXP",
+    "Description": "Expenses recharged",
+    "Quantity": "1 lot",
+    "Unit price": "124.54",
+    "Amount": "124.54"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

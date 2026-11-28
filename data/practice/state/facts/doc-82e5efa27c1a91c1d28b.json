@@ -1,0 +1,209 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-82e5efa27c1a91c1d28b",
+ "filename": "entry_correspondence-42076.html",
+ "sha256": "7dd0d87c54dfbb8f465d9203e406f7b50b228cf5a7c2a3ad39bde608bf31bcdc",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-ed36661eb0bb8e6b",
+   "document_id": "doc-82e5efa27c1a91c1d28b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2026-0042076"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2026-0042076",
+   "value": "GJ-2026-0042076, customer-000299",
+   "date": null,
+   "quote": "Mail archive search: GJ-2026-0042076, customer-000299",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4c0b86886f1e2132",
+   "document_id": "doc-82e5efa27c1a91c1d28b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2026-0042076"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2026-0042076",
+   "value": "1",
+   "date": null,
+   "quote": "Messages found: 1",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2fa596e6a8c5ce3a",
+   "document_id": "doc-82e5efa27c1a91c1d28b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2026-0042076"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2026-0042076",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d709e4c0f19d2b59",
+   "document_id": "doc-82e5efa27c1a91c1d28b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2026-0042076"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Laura E. Winwood (p-00167)",
+   "value": "Invoice date INV-40888",
+   "date": "2026-01-14",
+   "quote": "The customer asks for INV-40888 to be dated this month. Please release it when you can.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Invoice date INV-40888",
+    "At": "2026-01-14T09:52",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1ac768c0c879a693",
+   "document_id": "doc-82e5efa27c1a91c1d28b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2026-0042076"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Laura E. Winwood",
+   "person_id": "p-00167",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "Invoice date INV-40888",
+   "date": "2026-01-14",
+   "quote": "The customer asks for INV-40888 to be dated this month. Please release it when you can.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Invoice date INV-40888",
+    "At": "2026-01-14T09:52",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-244974941e9c98f9",
+   "document_id": "doc-82e5efa27c1a91c1d28b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2026-0042076"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "The customer",
+   "value": "States that the customer requested invoice INV-40888 to be dated this month.",
+   "date": "2026-01-14",
+   "quote": "The customer asks for INV-40888 to be dated this month.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b93e1e21516264b8",
+   "document_id": "doc-82e5efa27c1a91c1d28b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2026-0042076"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Laura E. Winwood (p-00167)",
+   "value": "Requests the release of the invoice.",
+   "date": "2026-01-14",
+   "quote": "Please release it when you can.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:15:42Z",
+   "sha256": "7dd0d87c54dfbb8f465d9203e406f7b50b228cf5a7c2a3ad39bde608bf31bcdc",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Omar F. Carrman (p-00053)",
+     "label": null,
+     "value": "States that the customer requested invoice INV-40888 to be dated this month.",
+     "counterparty": "The customer",
+     "date": null,
+     "quote": "The customer asks for INV-40888 to be dated this month.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar F. Carrman (p-00053)",
+     "label": null,
+     "value": "Requests the release of the invoice.",
+     "counterparty": "Laura E. Winwood (p-00167)",
+     "date": null,
+     "quote": "Please release it when you can.",
+     "message_index": 1
+    }
+   ]
+  }
+ }
+}

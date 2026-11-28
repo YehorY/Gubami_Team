@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-d066d4dfc0356e6da44b",
  "filename": "supplier_invoice-26068.html",
  "sha256": "137574c9532baab4f8e50e3fb537e613398d94940442de0db4fd5a7f28d2c2b3",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -240,5 +241,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

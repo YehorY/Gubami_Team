@@ -1,0 +1,453 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-1fa196b17bcc073dda87",
+ "filename": "registry_extract-REG-56196554.pdf",
+ "sha256": "7e0cf54528764624b8cd575330767d37815f215ca6d4c07956127546b836cb72",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-e5f5f46ed2dd61d8",
+   "document_id": "doc-1fa196b17bcc073dda87",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Tessaly",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-56196554",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Tessaly",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a208ddf1a5d74a6b",
+   "document_id": "doc-1fa196b17bcc073dda87",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-56196554",
+   "value": "REG-56196554",
+   "date": null,
+   "quote": "Registration number: REG-56196554",
+   "locator": "page 1 line 4",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-06338b39ff945db7",
+   "document_id": "doc-1fa196b17bcc073dda87",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Braxway Resources Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-56196554",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Braxway Resources Co",
+   "locator": "page 1 line 10",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a1f261e64dbf56fc",
+   "document_id": "doc-1fa196b17bcc073dda87",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-56196554",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "page 1 line 13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ffc2c719b0021968",
+   "document_id": "doc-1fa196b17bcc073dda87",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-56196554",
+   "value": "State of Tessaly",
+   "date": null,
+   "quote": "Jurisdiction: State of Tessaly",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-082f6385e62089fd",
+   "document_id": "doc-1fa196b17bcc073dda87",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-56196554",
+   "value": "2018-07-27",
+   "date": "2018-07-27",
+   "quote": "Incorporated on: 27 Jul 2018",
+   "locator": "page 1 line 19",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a4d2225f68bcbe5e",
+   "document_id": "doc-1fa196b17bcc073dda87",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-56196554",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "page 1 line 22",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-65bed4bc67c39f0a",
+   "document_id": "doc-1fa196b17bcc073dda87",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-56196554",
+   "value": "6515 Harbor Road; Harlow Bay",
+   "date": null,
+   "quote": "Registered address: 6515 Harbor Road; Harlow Bay",
+   "locator": "page 1 line 25",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a6081521943acde5",
+   "document_id": "doc-1fa196b17bcc073dda87",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-56196554",
+   "value": "REG-56196554",
+   "date": null,
+   "quote": "Registration number: REG-56196554",
+   "locator": "page 1 line 56",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-52c5c03add64cefb",
+   "document_id": "doc-1fa196b17bcc073dda87",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "owner_of",
+   "label": "NAME",
+   "subject_name": "Fatima R. Radcombe",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Braxway Resources Co",
+   "value": "100 percent",
+   "date": "2018-07-27",
+   "quote": "Fatima R. Radcombe | 100 percent | 27 Jul 2018",
+   "locator": "page 1 table \"Shareholders\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Fatima R. Radcombe",
+    "HOLDING": "100 percent",
+    "SINCE": "2018-07-27"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-358a24d2b03dc27d",
+   "document_id": "doc-1fa196b17bcc073dda87",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "field",
+   "label": "HOLDING",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-56196554",
+   "value": "100 percent",
+   "date": null,
+   "quote": "HOLDING: 100 percent",
+   "locator": "page 1 table \"Shareholders\" row 1 col \"HOLDING\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-18cef8adad254e88",
+   "document_id": "doc-1fa196b17bcc073dda87",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "date",
+   "label": "SINCE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-56196554",
+   "value": "2018-07-27",
+   "date": "2018-07-27",
+   "quote": "SINCE: 27 Jul 2018",
+   "locator": "page 1 table \"Shareholders\" row 1 col \"SINCE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dbef64556142b11b",
+   "document_id": "doc-1fa196b17bcc073dda87",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "director",
+   "label": "NAME",
+   "subject_name": "Fatima R. Radcombe",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Braxway Resources Co",
+   "value": "director",
+   "date": "2018-07-27",
+   "quote": "Fatima R. Radcombe | director | 27 Jul 2018",
+   "locator": "page 1 table \"Directors and officers\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Fatima R. Radcombe",
+    "ROLE": "director",
+    "APPOINTED ON": "2018-07-27"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dccb2ccb40c8182e",
+   "document_id": "doc-1fa196b17bcc073dda87",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "field",
+   "label": "ROLE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-56196554",
+   "value": "director",
+   "date": null,
+   "quote": "ROLE: director",
+   "locator": "page 1 table \"Directors and officers\" row 1 col \"ROLE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a491c08091229e7b",
+   "document_id": "doc-1fa196b17bcc073dda87",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "date",
+   "label": "APPOINTED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-56196554",
+   "value": "2018-07-27",
+   "date": "2018-07-27",
+   "quote": "APPOINTED ON: 27 Jul 2018",
+   "locator": "page 1 table \"Directors and officers\" row 1 col \"APPOINTED ON\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:14:55Z",
+   "sha256": "7e0cf54528764624b8cd575330767d37815f215ca6d4c07956127546b836cb72",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Registration number",
+     "value": "REG-56196554",
+     "counterparty": null,
+     "date": null,
+     "quote": "Registration number REG-56196554",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Braxway Resources Co",
+     "label": "Entity",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Entity Braxway Resources Co",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Legal form",
+     "value": "Corporation",
+     "counterparty": null,
+     "date": null,
+     "quote": "Legal form Corporation",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Jurisdiction",
+     "value": "State of Tessaly",
+     "counterparty": null,
+     "date": null,
+     "quote": "Jurisdiction State of Tessaly",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Incorporated on",
+     "value": "27 Jul 2018",
+     "counterparty": null,
+     "date": null,
+     "quote": "Incorporated on 27 Jul 2018",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Status",
+     "value": "active",
+     "counterparty": null,
+     "date": null,
+     "quote": "Status active",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "Registered address",
+     "value": "6515 Harbor Road; Harlow Bay",
+     "counterparty": null,
+     "date": null,
+     "quote": "Registered address 6515 Harbor Road; Harlow Bay",
+     "message_index": null
+    },
+    {
+     "kind": "owner_of",
+     "subject_name": "Fatima R. Radcombe",
+     "label": null,
+     "value": "100 percent",
+     "counterparty": null,
+     "date": null,
+     "quote": "Fatima R. Radcombe 100 percent 27 Jul 2018",
+     "message_index": null
+    },
+    {
+     "kind": "director",
+     "subject_name": "Fatima R. Radcombe",
+     "label": null,
+     "value": "director",
+     "counterparty": null,
+     "date": null,
+     "quote": "Fatima R. Radcombe director 27 Jul 2018",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-93d020a9a884baa72aab",
  "filename": "bonus_plan_statement-p-00010.csv",
  "sha256": "85c8f15320ef1e861cbb405b1480379452deae1be15c6a02d0fa12b30a49ba1b",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -14,7 +15,9 @@
    "doc_kind": "bonus_plan_statement",
    "entry_ids": [
     "GJ-2025-0041419",
-    "GJ-2025-0037940"
+    "GJ-2025-0037940",
+    "GJ-2025-0040369",
+    "GJ-2025-0035690"
    ],
    "kind": "issuer",
    "label": "Source",
@@ -37,7 +40,9 @@
    "doc_kind": "bonus_plan_statement",
    "entry_ids": [
     "GJ-2025-0041419",
-    "GJ-2025-0037940"
+    "GJ-2025-0037940",
+    "GJ-2025-0040369",
+    "GJ-2025-0035690"
    ],
    "kind": "field",
    "label": "Employee number",
@@ -60,7 +65,9 @@
    "doc_kind": "bonus_plan_statement",
    "entry_ids": [
     "GJ-2025-0041419",
-    "GJ-2025-0037940"
+    "GJ-2025-0037940",
+    "GJ-2025-0040369",
+    "GJ-2025-0035690"
    ],
    "kind": "employee",
    "label": "Employee",
@@ -83,7 +90,9 @@
    "doc_kind": "bonus_plan_statement",
    "entry_ids": [
     "GJ-2025-0041419",
-    "GJ-2025-0037940"
+    "GJ-2025-0037940",
+    "GJ-2025-0040369",
+    "GJ-2025-0035690"
    ],
    "kind": "field",
    "label": "Person ID",
@@ -106,7 +115,9 @@
    "doc_kind": "bonus_plan_statement",
    "entry_ids": [
     "GJ-2025-0041419",
-    "GJ-2025-0037940"
+    "GJ-2025-0037940",
+    "GJ-2025-0040369",
+    "GJ-2025-0035690"
    ],
    "kind": "field",
    "label": "Title",
@@ -129,7 +140,9 @@
    "doc_kind": "bonus_plan_statement",
    "entry_ids": [
     "GJ-2025-0041419",
-    "GJ-2025-0037940"
+    "GJ-2025-0037940",
+    "GJ-2025-0040369",
+    "GJ-2025-0035690"
    ],
    "kind": "field",
    "label": "Department",
@@ -152,7 +165,9 @@
    "doc_kind": "bonus_plan_statement",
    "entry_ids": [
     "GJ-2025-0041419",
-    "GJ-2025-0037940"
+    "GJ-2025-0037940",
+    "GJ-2025-0040369",
+    "GJ-2025-0035690"
    ],
    "kind": "field",
    "label": "Plan",
@@ -175,7 +190,9 @@
    "doc_kind": "bonus_plan_statement",
    "entry_ids": [
     "GJ-2025-0041419",
-    "GJ-2025-0037940"
+    "GJ-2025-0037940",
+    "GJ-2025-0040369",
+    "GJ-2025-0035690"
    ],
    "kind": "field",
    "label": "Period",
@@ -198,7 +215,9 @@
    "doc_kind": "bonus_plan_statement",
    "entry_ids": [
     "GJ-2025-0041419",
-    "GJ-2025-0037940"
+    "GJ-2025-0037940",
+    "GJ-2025-0040369",
+    "GJ-2025-0035690"
    ],
    "kind": "amount",
    "label": "Target",
@@ -221,7 +240,9 @@
    "doc_kind": "bonus_plan_statement",
    "entry_ids": [
     "GJ-2025-0041419",
-    "GJ-2025-0037940"
+    "GJ-2025-0037940",
+    "GJ-2025-0040369",
+    "GJ-2025-0035690"
    ],
    "kind": "amount",
    "label": "Booked",
@@ -244,7 +265,9 @@
    "doc_kind": "bonus_plan_statement",
    "entry_ids": [
     "GJ-2025-0041419",
-    "GJ-2025-0037940"
+    "GJ-2025-0037940",
+    "GJ-2025-0040369",
+    "GJ-2025-0035690"
    ],
    "kind": "amount",
    "label": "Payout",
@@ -267,7 +290,9 @@
    "doc_kind": "bonus_plan_statement",
    "entry_ids": [
     "GJ-2025-0041419",
-    "GJ-2025-0037940"
+    "GJ-2025-0037940",
+    "GJ-2025-0040369",
+    "GJ-2025-0035690"
    ],
    "kind": "field",
    "label": "Paid in",
@@ -290,7 +315,9 @@
    "doc_kind": "bonus_plan_statement",
    "entry_ids": [
     "GJ-2025-0041419",
-    "GJ-2025-0037940"
+    "GJ-2025-0037940",
+    "GJ-2025-0040369",
+    "GJ-2025-0035690"
    ],
    "kind": "line",
    "label": "Plan",
@@ -314,5 +341,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

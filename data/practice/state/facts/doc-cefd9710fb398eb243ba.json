@@ -1,0 +1,202 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-cefd9710fb398eb243ba",
+ "filename": "sales_order-40858.html",
+ "sha256": "abf9e9518340c882b67f4483e81a4c340de2667ac3635a65ce84ed8e82aa4ae4",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-79913b006f42dffa",
+   "document_id": "doc-cefd9710fb398eb243ba",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0040858"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636466",
+   "value": "SO-636466",
+   "date": null,
+   "quote": "Sales order: SO-636466",
+   "locator": "ref \"Sales order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cf8150de01bb0122",
+   "document_id": "doc-cefd9710fb398eb243ba",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0040858"
+   ],
+   "kind": "party",
+   "label": "Customer",
+   "subject_name": "Ternland Mining Consortium LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636466",
+   "value": "customer-000506",
+   "date": null,
+   "quote": "Customer: Ternland Mining Consortium LLC (customer-000506)",
+   "locator": "cell \"Customer\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3ee4915b22a36d66",
+   "document_id": "doc-cefd9710fb398eb243ba",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0040858"
+   ],
+   "kind": "field",
+   "label": "Customer order reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636466",
+   "value": "CPO-555138",
+   "date": null,
+   "quote": "Customer order reference: CPO-555138",
+   "locator": "cell \"Customer order reference\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6e66bc6c8eb47462",
+   "document_id": "doc-cefd9710fb398eb243ba",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0040858"
+   ],
+   "kind": "field",
+   "label": "Order type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636466",
+   "value": "goods",
+   "date": null,
+   "quote": "Order type: goods",
+   "locator": "cell \"Order type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-34673f8de5b87478",
+   "document_id": "doc-cefd9710fb398eb243ba",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0040858"
+   ],
+   "kind": "sales_rep",
+   "label": "Sales representative",
+   "subject_name": "Leslie K. Dunman",
+   "person_id": "p-00115",
+   "resolution": "id",
+   "counterparty": "SO-636466",
+   "value": null,
+   "date": null,
+   "quote": "Sales representative: Leslie K. Dunman (p-00115)",
+   "locator": "cell \"Sales representative\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a8bcba8c3d016a51",
+   "document_id": "doc-cefd9710fb398eb243ba",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0040858"
+   ],
+   "kind": "amount",
+   "label": "Net order value",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636466",
+   "value": "38492.81",
+   "date": null,
+   "quote": "Net order value: USD 38,492.81",
+   "locator": "table.totals row \"Net order value\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-45796bdb0bb68c33",
+   "document_id": "doc-cefd9710fb398eb243ba",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0040858"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636466",
+   "value": "P-02",
+   "date": null,
+   "quote": "P-02 | Anchoring system Mk IV | 246 each | 156.05 | 38,388.30",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "P-02",
+    "Description": "Anchoring system Mk IV",
+    "Quantity": "246 each",
+    "Unit price": "156.05",
+    "Amount": "38388.30"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4c92d9c55fa7e526",
+   "document_id": "doc-cefd9710fb398eb243ba",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0040858"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636466",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 104.51 | 104.51",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "104.51",
+    "Amount": "104.51"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

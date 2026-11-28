@@ -1,0 +1,312 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-983bab4125bc8980abdb",
+ "filename": "journal_voucher-14214.csv",
+ "sha256": "72b49bdcd15da7f5410f528e273f3d4e79c2cab737bdbdbdf716e3145637e913",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-8bcb75ab02454f2b",
+   "document_id": "doc-983bab4125bc8980abdb",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001099",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-515f41ad3ef5a652",
+   "document_id": "doc-983bab4125bc8980abdb",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "field",
+   "label": "Voucher",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001099",
+   "value": "JV-001099",
+   "date": null,
+   "quote": "Voucher: JV-001099",
+   "locator": "header \"Voucher\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5bfa10b51e46e0cf",
+   "document_id": "doc-983bab4125bc8980abdb",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "date",
+   "label": "Posting date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001099",
+   "value": "2025-05-12",
+   "date": "2025-05-12",
+   "quote": "Posting date: 2025-05-12",
+   "locator": "header \"Posting date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1fc233c3ae71c068",
+   "document_id": "doc-983bab4125bc8980abdb",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001099",
+   "value": "GJ-2025-0014214",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0014214",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-534bebe1f3a3faf2",
+   "document_id": "doc-983bab4125bc8980abdb",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "field",
+   "label": "Journal type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001099",
+   "value": "payment",
+   "date": null,
+   "quote": "Journal type: payment",
+   "locator": "header \"Journal type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5d518cb51b273873",
+   "document_id": "doc-983bab4125bc8980abdb",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "field",
+   "label": "Purpose",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001099",
+   "value": "Wire payment - Kelvard Leasing per agreement",
+   "date": null,
+   "quote": "Purpose: Wire payment - Kelvard Leasing per agreement",
+   "locator": "header \"Purpose\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e231641ac9e53556",
+   "document_id": "doc-983bab4125bc8980abdb",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "field",
+   "label": "Reason",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001099",
+   "value": "per agreement - Kelvard Leasing",
+   "date": null,
+   "quote": "Reason: per agreement - Kelvard Leasing",
+   "locator": "header \"Reason\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e42113a08c427eb6",
+   "document_id": "doc-983bab4125bc8980abdb",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "prepared_by",
+   "label": "Prepared by",
+   "subject_name": "Cyrus C. Halworth",
+   "person_id": "p-00326",
+   "resolution": "id",
+   "counterparty": "JV-001099",
+   "value": null,
+   "date": null,
+   "quote": "Prepared by: Cyrus C. Halworth (p-00326)",
+   "locator": "header \"Prepared by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-acabf4c69fdb2bc6",
+   "document_id": "doc-983bab4125bc8980abdb",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Jordan G. Thornbrook",
+   "person_id": "p-00209",
+   "resolution": "id",
+   "counterparty": "JV-001099",
+   "value": null,
+   "date": null,
+   "quote": "Approved by: Jordan G. Thornbrook (p-00209)",
+   "locator": "header \"Approved by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-23a7e5aa5913ed82",
+   "document_id": "doc-983bab4125bc8980abdb",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "field",
+   "label": "Approval route",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001099",
+   "value": "workflow",
+   "date": null,
+   "quote": "Approval route: workflow",
+   "locator": "header \"Approval route\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-13ae9cad2f634bf5",
+   "document_id": "doc-983bab4125bc8980abdb",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001099",
+   "value": "UTILITIES 001 Utilities",
+   "date": null,
+   "quote": "UTILITIES 001 Utilities | 54442.74 | ",
+   "locator": "table 1 row 1",
+   "details": {
+    "Account": "UTILITIES 001 Utilities",
+    "Debit": "54442.74",
+    "Credit": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1a4b3ff8ba4b420a",
+   "document_id": "doc-983bab4125bc8980abdb",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001099",
+   "value": "CASH 001 Cash",
+   "date": null,
+   "quote": "CASH 001 Cash |  | 54442.74",
+   "locator": "table 1 row 2",
+   "details": {
+    "Account": "CASH 001 Cash",
+    "Debit": "",
+    "Credit": "54442.74"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-26cb6ea7346b10b0",
+   "document_id": "doc-983bab4125bc8980abdb",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0014214"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001099",
+   "value": "Total",
+   "date": null,
+   "quote": "Total | 54442.74 | 54442.74",
+   "locator": "table 1 row 3",
+   "details": {
+    "Account": "Total",
+    "Debit": "54442.74",
+    "Credit": "54442.74"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

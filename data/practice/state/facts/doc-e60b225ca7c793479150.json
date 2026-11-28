@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-e60b225ca7c793479150",
  "filename": "payment_confirmation-621.html",
  "sha256": "ab323530364a6284e384c6c954eee1234694aa802dcd005baff5a2f104c49bd8",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -208,5 +209,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

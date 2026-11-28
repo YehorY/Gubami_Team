@@ -1,0 +1,102 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-600946992a2eed6d6596",
+ "filename": "bank_change_history-p-00082.csv",
+ "sha256": "283d0b659feff602c89ca3feeebcc543228811617952238e9c69100cb55d1a8e",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-933cf900ac58e984",
+   "document_id": "doc-600946992a2eed6d6596",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00082",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-db8ab85143e23fce",
+   "document_id": "doc-600946992a2eed6d6596",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "p-00082",
+   "value": "375004",
+   "date": null,
+   "quote": "Employee number: 375004",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0ec08fd288f22872",
+   "document_id": "doc-600946992a2eed6d6596",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "p-00082",
+   "value": null,
+   "date": null,
+   "quote": "Name: Wei T. Cromwood",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2fa35ce90cb57ae3",
+   "document_id": "doc-600946992a2eed6d6596",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0041030"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Wei T. Cromwood",
+   "person_id": "p-00082",
+   "resolution": "id",
+   "counterparty": "p-00082",
+   "value": "p-00082",
+   "date": null,
+   "quote": "Person ID: p-00082",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

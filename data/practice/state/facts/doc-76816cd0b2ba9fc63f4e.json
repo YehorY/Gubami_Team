@@ -1,0 +1,330 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-76816cd0b2ba9fc63f4e",
+ "filename": "registry_extract-REG-55185432.html",
+ "sha256": "955e8bd588aec0ab79a4dc4faa63349f316283ca05fd1a8244996de6ac785d59",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-f4577bbb93878794",
+   "document_id": "doc-76816cd0b2ba9fc63f4e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039355"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Wenlow",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55185432",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Wenlow",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d261480f597017b3",
+   "document_id": "doc-76816cd0b2ba9fc63f4e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039355"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55185432",
+   "value": "REG-55185432",
+   "date": null,
+   "quote": "Registration number: REG-55185432",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-494856a6024eb9dd",
+   "document_id": "doc-76816cd0b2ba9fc63f4e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039355"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Arbhaven Translations",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55185432",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Arbhaven Translations",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d1bc18c2ae9437cb",
+   "document_id": "doc-76816cd0b2ba9fc63f4e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039355"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55185432",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-086a7191215869c3",
+   "document_id": "doc-76816cd0b2ba9fc63f4e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039355"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55185432",
+   "value": "State of Wenlow",
+   "date": null,
+   "quote": "Jurisdiction: State of Wenlow",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9c369a1d4981fcc5",
+   "document_id": "doc-76816cd0b2ba9fc63f4e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039355"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55185432",
+   "value": "2010-08-04",
+   "date": "2010-08-04",
+   "quote": "Incorporated on: 2010-08-04",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-10e2171af7ae8f77",
+   "document_id": "doc-76816cd0b2ba9fc63f4e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039355"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55185432",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c16a9b2cfcf71ff7",
+   "document_id": "doc-76816cd0b2ba9fc63f4e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039355"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55185432",
+   "value": "2886 Station Avenue; Eastmere",
+   "date": null,
+   "quote": "Registered address: 2886 Station Avenue; Eastmere",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-023d25c9bce9750a",
+   "document_id": "doc-76816cd0b2ba9fc63f4e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039355"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Priya C. Ashwood",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Arbhaven Translations",
+   "value": "100 percent",
+   "date": "2010-08-04",
+   "quote": "Priya C. Ashwood | 100 percent | 2010-08-04",
+   "locator": "lines \"Members\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Priya C. Ashwood",
+    "Holding": "100 percent",
+    "Since": "2010-08-04"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-81eb51d1af2ea4b1",
+   "document_id": "doc-76816cd0b2ba9fc63f4e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039355"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55185432",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Members\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c1174253cc1bed85",
+   "document_id": "doc-76816cd0b2ba9fc63f4e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039355"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55185432",
+   "value": "2010-08-04",
+   "date": "2010-08-04",
+   "quote": "Since: 2010-08-04",
+   "locator": "lines \"Members\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2e5dc9932fae86d1",
+   "document_id": "doc-76816cd0b2ba9fc63f4e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039355"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Priya C. Ashwood",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Arbhaven Translations",
+   "value": "manager",
+   "date": "2010-08-04",
+   "quote": "Priya C. Ashwood | manager | 2010-08-04",
+   "locator": "lines \"Managers and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Priya C. Ashwood",
+    "Role": "manager",
+    "Appointed on": "2010-08-04"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-973bf14ab1a34a3a",
+   "document_id": "doc-76816cd0b2ba9fc63f4e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039355"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55185432",
+   "value": "manager",
+   "date": null,
+   "quote": "Role: manager",
+   "locator": "lines \"Managers and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e076b3865b3a930f",
+   "document_id": "doc-76816cd0b2ba9fc63f4e",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039355"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55185432",
+   "value": "2010-08-04",
+   "date": "2010-08-04",
+   "quote": "Appointed on: 2010-08-04",
+   "locator": "lines \"Managers and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

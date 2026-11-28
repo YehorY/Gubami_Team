@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-92ec261738de14a0ecab",
  "filename": "timesheet-p-00023.csv",
  "sha256": "5e297c392103c1f62746a6fb00cacecc30f4fc2424c816498e39f143b8ff8d72",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -460,5 +461,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

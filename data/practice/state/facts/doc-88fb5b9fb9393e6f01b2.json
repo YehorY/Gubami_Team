@@ -1,0 +1,392 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-88fb5b9fb9393e6f01b2",
+ "filename": "receipt_advice-43598.pdf",
+ "sha256": "a761c74cfca1d801112f63f8fd2f63f0fa4598ac9f9a53acc9c2bdc57c76410e",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Payer bank' at page 1 line 26 party 1; Gemini did not confirm it",
+  "review: Gemini read 2 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-ef14e2fc8f9c7815",
+   "document_id": "doc-88fb5b9fb9393e6f01b2",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2026-0043598"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Dunmore Credit Bank",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-29004",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Dunmore Credit Bank",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-620e7406909ad07e",
+   "document_id": "doc-88fb5b9fb9393e6f01b2",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2026-0043598"
+   ],
+   "kind": "field",
+   "label": "Reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-29004",
+   "value": "RCPT-29004",
+   "date": null,
+   "quote": "Reference: RCPT-29004",
+   "locator": "page 1 line 12",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b4cb13054ee99fff",
+   "document_id": "doc-88fb5b9fb9393e6f01b2",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2026-0043598"
+   ],
+   "kind": "date",
+   "label": "Value date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-29004",
+   "value": "2026-01-20",
+   "date": "2026-01-20",
+   "quote": "Value date: January 20, 2026",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9d722b9618f4b563",
+   "document_id": "doc-88fb5b9fb9393e6f01b2",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2026-0043598"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-29004",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Anron Manufacturing, Inc.",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-45f8d0872353e52d",
+   "document_id": "doc-88fb5b9fb9393e6f01b2",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2026-0043598"
+   ],
+   "kind": "bank_account",
+   "label": "Credited account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-29004",
+   "value": "ACCT-124220711502",
+   "date": null,
+   "quote": "Credited account: ACCT-124220711502",
+   "locator": "page 1 line 20",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-18ae6c7934a56802",
+   "document_id": "doc-88fb5b9fb9393e6f01b2",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2026-0043598"
+   ],
+   "kind": "payer",
+   "label": "Payer",
+   "subject_name": "Wexiton Ore Processing Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-29004",
+   "value": "customer-000610",
+   "date": null,
+   "quote": "Payer: Wexiton Ore Processing Corp (customer-000610)",
+   "locator": "page 1 line 22",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b74936262a154e18",
+   "document_id": "doc-88fb5b9fb9393e6f01b2",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2026-0043598"
+   ],
+   "kind": "bank_account",
+   "label": "Payer account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-29004",
+   "value": "ACCT-231378836409",
+   "date": null,
+   "quote": "Payer account: ACCT-231378836409",
+   "locator": "page 1 line 24",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-921087ed3ee2dff2",
+   "document_id": "doc-88fb5b9fb9393e6f01b2",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2026-0043598"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Payer bank",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-29004",
+   "value": null,
+   "date": null,
+   "quote": "Party: Payer bank",
+   "locator": "page 1 line 26 party 1",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-8ea2cb1e2bb7530d",
+   "document_id": "doc-88fb5b9fb9393e6f01b2",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2026-0043598"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Harlow Commercial Bank",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-29004",
+   "value": null,
+   "date": null,
+   "quote": "Party: Harlow Commercial Bank",
+   "locator": "page 1 line 26 party 2",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5e5ad874a565e8b5",
+   "document_id": "doc-88fb5b9fb9393e6f01b2",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2026-0043598"
+   ],
+   "kind": "field",
+   "label": "Customer invoice",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-29004",
+   "value": "INV-40250",
+   "date": null,
+   "quote": "Customer invoice: INV-40250",
+   "locator": "page 1 line 28",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a3a892c33161313b",
+   "document_id": "doc-88fb5b9fb9393e6f01b2",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2026-0043598"
+   ],
+   "kind": "amount",
+   "label": "Amount credited",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-29004",
+   "value": "129462.65",
+   "date": null,
+   "quote": "USD 129,462.65 Amount credited",
+   "locator": "llm Amount credited",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-6a1a284f7b52860c",
+   "document_id": "doc-88fb5b9fb9393e6f01b2",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2026-0043598"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-29004",
+   "value": "7751 Birch Road Wexcombe",
+   "date": null,
+   "quote": "7751 Birch Road Wexcombe",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:16:09Z",
+   "sha256": "a761c74cfca1d801112f63f8fd2f63f0fa4598ac9f9a53acc9c2bdc57c76410e",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Amount credited",
+     "value": "USD 129,462.65",
+     "counterparty": null,
+     "date": null,
+     "quote": "USD 129,462.65 Amount credited",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Reference",
+     "value": "RCPT-29004",
+     "counterparty": null,
+     "date": null,
+     "quote": "Reference RCPT-29004",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Value date",
+     "value": "January 20, 2026",
+     "counterparty": null,
+     "date": null,
+     "quote": "Value date January 20, 2026",
+     "message_index": null
+    },
+    {
+     "kind": "account_holder",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Account holder Anron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "7751 Birch Road Wexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "7751 Birch Road Wexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "bank_account",
+     "subject_name": null,
+     "label": "Credited account",
+     "value": "ACCT-124220711502",
+     "counterparty": null,
+     "date": null,
+     "quote": "Credited account ACCT-124220711502",
+     "message_index": null
+    },
+    {
+     "kind": "payer",
+     "subject_name": "Wexiton Ore Processing Corp (customer-000610)",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Payer Wexiton Ore Processing Corp (customer-000610)",
+     "message_index": null
+    },
+    {
+     "kind": "bank_account",
+     "subject_name": null,
+     "label": "Payer account",
+     "value": "ACCT-231378836409",
+     "counterparty": null,
+     "date": null,
+     "quote": "Payer account ACCT-231378836409",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Harlow Commercial Bank",
+     "label": "Payer bank",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Payer bank Harlow Commercial Bank",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Customer invoice",
+     "value": "INV-40250",
+     "counterparty": null,
+     "date": null,
+     "quote": "Customer invoice INV-40250",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

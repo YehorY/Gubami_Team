@@ -1,11 +1,14 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-2f55a23616237627ba71",
  "filename": "entry_correspondence-28954.html",
  "sha256": "954e15e111e52a17c501a9ad07d82f6f178b0ee0ad4ab762a6006390f086b865",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -235,6 +238,112 @@
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
+  },
+  {
+   "fact_id": "fact-36a60afb896c6799",
+   "document_id": "doc-2f55a23616237627ba71",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Callum E. Northwood (p-00019)",
+   "value": "Asks to confirm if the goods or services for PO-61171 were received.",
+   "date": "2025-02-28",
+   "quote": "Please confirm the goods or services for PO-61171 were received so the invoice can be released.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bdbcfe991efa5927",
+   "document_id": "doc-2f55a23616237627ba71",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "The supplier",
+   "value": "States that the supplier is asking when PO-61836 will be paid.",
+   "date": "2025-04-03",
+   "quote": "The supplier is asking when PO-61836 will be paid. Which run is it in?",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0bffdbfc6c437a3f",
+   "document_id": "doc-2f55a23616237627ba71",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "The supplier",
+   "value": "States that the supplier is asking when A697259 will be paid.",
+   "date": "2025-09-26",
+   "quote": "The supplier is asking when A697259 will be paid. Which run is it in?",
+   "locator": "msg 3 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:14:03Z",
+   "sha256": "954e15e111e52a17c501a9ad07d82f6f178b0ee0ad4ab762a6006390f086b865",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Mei P. Hartson (p-00169)",
+     "label": null,
+     "value": "Asks to confirm if the goods or services for PO-61171 were received.",
+     "counterparty": null,
+     "date": "2025-02-28 13:09",
+     "quote": "Please confirm the goods or services for PO-61171 were received so the invoice can be released.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Mei P. Hartson (p-00169)",
+     "label": null,
+     "value": "States that the supplier is asking when PO-61836 will be paid.",
+     "counterparty": "The supplier",
+     "date": "2025-04-03 08:58",
+     "quote": "The supplier is asking when PO-61836 will be paid. Which run is it in?",
+     "message_index": 2
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Callum E. Northwood (p-00019)",
+     "label": null,
+     "value": "States that the supplier is asking when A697259 will be paid.",
+     "counterparty": "The supplier",
+     "date": "2025-09-26 14:08",
+     "quote": "The supplier is asking when A697259 will be paid. Which run is it in?",
+     "message_index": 3
+    }
+   ]
+  }
+ }
 }

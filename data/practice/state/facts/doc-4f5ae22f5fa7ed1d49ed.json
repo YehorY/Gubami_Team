@@ -1,5 +1,5 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-4f5ae22f5fa7ed1d49ed",
  "filename": "supplier_invoice-2936.pdf",
  "sha256": "c797284b5c6866b22a971ee5834d9d51b035ae0da210334e68d177046c4597d4",
@@ -8,13 +8,14 @@
  "llm_steps": [
   "document"
  ],
+ "llm_error": null,
  "parse_warnings": [
   "review: Gemini read party 'Jundale Power Systems Ltd'; the parser did not",
   "review: Gemini read 4 other fact(s) the parser did not"
  ],
  "facts": [
   {
-   "fact_id": "fact-4deff653ae40639a",
+   "fact_id": "fact-24867e9535e3088b",
    "document_id": "doc-4f5ae22f5fa7ed1d49ed",
    "doc_kind": "supplier_invoice",
    "entry_ids": [
@@ -26,9 +27,9 @@
    "person_id": null,
    "resolution": null,
    "counterparty": "2936",
-   "value": null,
+   "value": "REG-95550394",
    "date": null,
-   "quote": "Issuer: Jundale Power Systems Ltd",
+   "quote": "Issuer: Jundale Power Systems Ltd (REG-95550394)",
    "locator": "page 1 line 1 letterhead",
    "details": {},
    "source": "parser",
@@ -395,5 +396,125 @@
    "unverified_quote": false,
    "needs_review": true
   }
- ]
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:13:53Z",
+   "sha256": "c797284b5c6866b22a971ee5834d9d51b035ae0da210334e68d177046c4597d4",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "party",
+     "subject_name": "Jundale Power Systems Ltd",
+     "label": "supplier",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Jundale Power Systems Ltd",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "address",
+     "value": "3662 Harbor Avenue Ashby Cross",
+     "counterparty": null,
+     "date": null,
+     "quote": "3662 Harbor Avenue Ashby Cross",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "REG",
+     "value": "REG-95550394",
+     "counterparty": null,
+     "date": null,
+     "quote": "REG-95550394",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "NO.",
+     "value": "IN468550",
+     "counterparty": null,
+     "date": null,
+     "quote": "NO. IN468550",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "DATE",
+     "value": "January 27, 2025",
+     "counterparty": null,
+     "date": null,
+     "quote": "DATE January 27, 2025",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": "BILL TO",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "BILL TO Anron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "BILL TO address",
+     "value": "7751 Birch Road Wexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "7751 Birch Road Wexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "REG",
+     "value": "REG-13394393",
+     "counterparty": null,
+     "date": null,
+     "quote": "REG-13394393",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "PURCHASE ORDER",
+     "value": "PO-60671",
+     "counterparty": null,
+     "date": null,
+     "quote": "PURCHASE ORDER PO-60671",
+     "message_index": null
+    },
+    {
+     "kind": "payment_terms",
+     "subject_name": null,
+     "label": "PAYMENT TERMS",
+     "value": "30 days",
+     "counterparty": null,
+     "date": null,
+     "quote": "PAYMENT TERMS 30 days",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total due",
+     "value": "USD 23,240.60",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total due USD 23,240.60",
+     "message_index": null
+    }
+   ]
+  }
+ }
 }

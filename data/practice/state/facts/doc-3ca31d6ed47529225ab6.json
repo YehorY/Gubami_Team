@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-3ca31d6ed47529225ab6",
  "filename": "dispatch_record-41419.csv",
  "sha256": "a50a0ee58cbb454d1b7ffa1506bdd5cbb5e1fac1c71b6c19e298d9a27746e613",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -234,5 +235,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

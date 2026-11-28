@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-4f218ae0e2debcd94f7f",
  "filename": "bank_change_history-p-00038.csv",
  "sha256": "8b6a6e6591c49724fa0f1034785b1476cee9ad64263dd439f2d19bb4a2f9eacf",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -96,5 +97,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

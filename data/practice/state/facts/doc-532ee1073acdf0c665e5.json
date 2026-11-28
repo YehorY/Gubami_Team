@@ -1,12 +1,20 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-532ee1073acdf0c665e5",
  "filename": "payslip-19345.pdf",
  "sha256": "59254bc2834051efc9cdda32c3e9b3172a2c4e5154c3f310bd6f398d5157e18e",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
- "parse_warnings": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read employee 'Quinn D. Halworth' at page 1 line 10-11; Gemini did not confirm it",
+  "review: Gemini read payer 'Anron Manufacturing, Inc.'; the parser did not",
+  "review: Gemini did not confirm the person p-00178 this document is about; 14 fact(s) attributed to them need review",
+  "review: Gemini read 1 other fact(s) the parser did not"
+ ],
  "facts": [
   {
    "fact_id": "fact-76930764712327a5",
@@ -50,7 +58,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-88958394c711c92f",
@@ -72,7 +80,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-3c670dda2a19eebf",
@@ -94,7 +102,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-14682ee29ee4cd7b",
@@ -138,7 +146,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-1bb28330dac7cef7",
@@ -160,7 +168,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-e646cc5addb2fea6",
@@ -182,7 +190,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-4b764929439725f3",
@@ -204,7 +212,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-690829eca1e664fa",
@@ -226,7 +234,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-4ba079a386fc9bd6",
@@ -248,7 +256,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-7b4495d7ed5517ca",
@@ -270,7 +278,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-e9439c29ccbea440",
@@ -292,7 +300,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-13ca3e540c5e2f56",
@@ -314,7 +322,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-6b1dec63f6d15fbe",
@@ -336,7 +344,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-b03b80bcbec17b62",
@@ -358,7 +366,241 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-bf9fd80931ee8f88",
+   "document_id": "doc-532ee1073acdf0c665e5",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "payer",
+   "label": null,
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYSLIP-2025-06-184731",
+   "value": null,
+   "date": null,
+   "quote": "Anron Manufacturing, Inc.",
+   "locator": "llm payer",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-9a3979a0c8dfce03",
+   "document_id": "doc-532ee1073acdf0c665e5",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "field",
+   "label": "REG",
+   "subject_name": "Quinn D. Halworth",
+   "person_id": "p-00178",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-06-184731",
+   "value": "13394393",
+   "date": null,
+   "quote": "REG-13394393",
+   "locator": "llm REG",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
   }
- ]
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:14:34Z",
+   "sha256": "59254bc2834051efc9cdda32c3e9b3172a2c4e5154c3f310bd6f398d5157e18e",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "payer",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Anron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "address",
+     "value": "7751 Birch Road Wexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "7751 Birch Road Wexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "REG",
+     "value": "13394393",
+     "counterparty": null,
+     "date": null,
+     "quote": "REG-13394393",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "No.",
+     "value": "PAYSLIP-2025-06-184731",
+     "counterparty": null,
+     "date": null,
+     "quote": "No. PAYSLIP-2025-06-184731",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Pay date",
+     "value": "2025-06-25",
+     "counterparty": null,
+     "date": null,
+     "quote": "Pay date 2025-06-25",
+     "message_index": null
+    },
+    {
+     "kind": "employee",
+     "subject_name": "Quinn D. Halworth",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "EMPLOYEE Quinn D. Halworth",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Employee number",
+     "value": "184731",
+     "counterparty": null,
+     "date": null,
+     "quote": "Employee number 184731",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Person ID",
+     "value": "p-00178",
+     "counterparty": null,
+     "date": null,
+     "quote": "Person ID p-00178",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Title",
+     "value": "Machine operator",
+     "counterparty": null,
+     "date": null,
+     "quote": "Title Machine operator",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Department",
+     "value": "Production",
+     "counterparty": null,
+     "date": null,
+     "quote": "Department Production",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Pay period",
+     "value": "2025-06",
+     "counterparty": null,
+     "date": null,
+     "quote": "Pay period 2025-06",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Pay type",
+     "value": "regular",
+     "counterparty": null,
+     "date": null,
+     "quote": "Pay type regular",
+     "message_index": null
+    },
+    {
+     "kind": "payee_account",
+     "subject_name": null,
+     "label": "Paid to account",
+     "value": "ACCT-646935011839",
+     "counterparty": null,
+     "date": null,
+     "quote": "Paid to account ACCT-646935011839",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Regular pay",
+     "value": "4,570.94",
+     "counterparty": null,
+     "date": null,
+     "quote": "Regular pay 4,570.94",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Gross pay",
+     "value": "4,570.94",
+     "counterparty": null,
+     "date": null,
+     "quote": "Gross pay 4,570.94",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Tax and contributions withheld",
+     "value": "1,005.60",
+     "counterparty": null,
+     "date": null,
+     "quote": "Tax and contributions withheld 1,005.60",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total deductions",
+     "value": "1,005.60",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total deductions 1,005.60",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "NE T PAY",
+     "value": "USD 3,565.34",
+     "counterparty": null,
+     "date": null,
+     "quote": "NE T PAY USD 3,565.34",
+     "message_index": null
+    }
+   ]
+  }
+ }
 }

@@ -1,0 +1,124 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-c56a42d343c5ee343dd6",
+ "filename": "contract_file-customer-000506.html",
+ "sha256": "5484f3fd2932c705f8614954a58af0cea816a33d95524ab213a436b2a7dc92bb",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-0b73498424ce476a",
+   "document_id": "doc-c56a42d343c5ee343dd6",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0040858"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000506",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5f73f2b718211af8",
+   "document_id": "doc-c56a42d343c5ee343dd6",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0040858"
+   ],
+   "kind": "field",
+   "label": "Party ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000506",
+   "value": "customer-000506",
+   "date": null,
+   "quote": "Party ID: customer-000506",
+   "locator": "inline \"Party ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-60d28e37330f2dd7",
+   "document_id": "doc-c56a42d343c5ee343dd6",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0040858"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000506",
+   "value": null,
+   "date": null,
+   "quote": "Party: Anron Manufacturing, Inc.",
+   "locator": "addr \"Anron Manufacturing, Inc.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-97e243a5aa5b150f",
+   "document_id": "doc-c56a42d343c5ee343dd6",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0040858"
+   ],
+   "kind": "address",
+   "label": "Party address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000506",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Party address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "addr \"Anron Manufacturing, Inc.\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3982e485512077c5",
+   "document_id": "doc-c56a42d343c5ee343dd6",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0040858"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Ternland Mining Consortium LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000506",
+   "value": null,
+   "date": null,
+   "quote": "Party: Ternland Mining Consortium LLC",
+   "locator": "addr \"Ternland Mining Consortium LLC\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

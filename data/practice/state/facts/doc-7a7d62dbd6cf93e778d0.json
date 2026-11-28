@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-7a7d62dbd6cf93e778d0",
  "filename": "payee_setup-ACCT-435797395563.html",
  "sha256": "556115472f7e8fff3d517b6d1ea02d342d6baaec0d5c8cf8d3f9de0b6d1e6903",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -162,5 +163,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

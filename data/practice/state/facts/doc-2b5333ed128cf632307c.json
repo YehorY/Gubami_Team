@@ -1,0 +1,83 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-2b5333ed128cf632307c",
+ "filename": "account_holder-ACCT-779773792037.html",
+ "sha256": "3471df5133a2ae044f82768512fb06096bb55ef7c8caa119ab03a4c1c6478253",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-373a15719b0fe53b",
+   "document_id": "doc-2b5333ed128cf632307c",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0040943",
+    "GJ-2025-0002062"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-779773792037",
+   "value": "ACCT-779773792037",
+   "date": null,
+   "quote": "Account: ACCT-779773792037",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f52061a6a68a4389",
+   "document_id": "doc-2b5333ed128cf632307c",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0040943",
+    "GJ-2025-0002062"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "name as keyed on the payment",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-779773792037",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: name as keyed on the payment",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5b206a83783b16a9",
+   "document_id": "doc-2b5333ed128cf632307c",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0040943",
+    "GJ-2025-0002062"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-779773792037",
+   "value": "Kettering Union Bank",
+   "date": null,
+   "quote": "Bank: Kettering Union Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

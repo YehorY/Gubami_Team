@@ -1,5 +1,5 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-eef609c8a8aaeae8b3eb",
  "filename": "registry_extract-REG-50670512.pdf",
  "sha256": "c1bc2196c57cffa29a60e842c632a24a1e914edec93250fcbf3ded4c995d4e90",
@@ -8,10 +8,8 @@
  "llm_steps": [
   "document"
  ],
- "parse_warnings": [
-  "review: Gemini read owner_of 'Felix Y. Greenbrook'; the parser did not",
-  "review: Gemini read director 'Felix Y. Greenbrook'; the parser did not"
- ],
+ "llm_error": null,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-19f8397271f1fb3f",
@@ -212,22 +210,22 @@
    "needs_review": false
   },
   {
-   "fact_id": "fact-3e906288aff93e3c",
+   "fact_id": "fact-c6c8378a20c2035e",
    "document_id": "doc-eef609c8a8aaeae8b3eb",
    "doc_kind": "registry_extract",
    "entry_ids": [
     "GJ-2025-0017409"
    ],
-   "kind": "line",
+   "kind": "owner_of",
    "label": "NAME",
-   "subject_name": null,
+   "subject_name": "Felix Y. Greenbrook",
    "person_id": null,
    "resolution": null,
-   "counterparty": "REG-50670512",
-   "value": "Felix Y. Greenbrook",
+   "counterparty": "Cambar Agency",
+   "value": "100 percent",
    "date": "2022-07-06",
    "quote": "Felix Y. Greenbrook | 100 percent | 06 Jul 2022",
-   "locator": "page 1 table 31 row 1",
+   "locator": "page 1 table \"Members\" row 1 col \"NAME\"",
    "details": {
     "NAME": "Felix Y. Greenbrook",
     "HOLDING": "100 percent",
@@ -238,55 +236,77 @@
    "needs_review": false
   },
   {
-   "fact_id": "fact-24dce0fd5f95ea13",
-   "document_id": "doc-eef609c8a8aaeae8b3eb",
-   "doc_kind": "registry_extract",
-   "entry_ids": [
-    "GJ-2025-0017409"
-   ],
-   "kind": "line",
-   "label": "NAME",
-   "subject_name": null,
-   "person_id": null,
-   "resolution": null,
-   "counterparty": "REG-50670512",
-   "value": "Managers and officers",
-   "date": null,
-   "quote": "Managers and officers |  | ",
-   "locator": "page 1 table 31 row 2",
-   "details": {
-    "NAME": "Managers and officers",
-    "HOLDING": "",
-    "SINCE": ""
-   },
-   "source": "parser",
-   "unverified_quote": false,
-   "needs_review": false
-  },
-  {
-   "fact_id": "fact-5a42f60bc7fefad0",
+   "fact_id": "fact-a944bd54a32d7a58",
    "document_id": "doc-eef609c8a8aaeae8b3eb",
    "doc_kind": "registry_extract",
    "entry_ids": [
     "GJ-2025-0017409"
    ],
    "kind": "field",
-   "label": "NAME",
+   "label": "HOLDING",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
    "counterparty": "REG-50670512",
-   "value": "Felix Y. Greenbrook",
+   "value": "100 percent",
    "date": null,
-   "quote": "NAME: Felix Y. Greenbrook",
-   "locator": "page 1 table 39 row 1 col \"NAME\"",
+   "quote": "HOLDING: 100 percent",
+   "locator": "page 1 table \"Members\" row 1 col \"HOLDING\"",
    "details": {},
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
   },
   {
-   "fact_id": "fact-61da8b03613d0691",
+   "fact_id": "fact-7b8dc3c53ea01b31",
+   "document_id": "doc-eef609c8a8aaeae8b3eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017409"
+   ],
+   "kind": "date",
+   "label": "SINCE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-50670512",
+   "value": "2022-07-06",
+   "date": "2022-07-06",
+   "quote": "SINCE: 06 Jul 2022",
+   "locator": "page 1 table \"Members\" row 1 col \"SINCE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c7cf350589317744",
+   "document_id": "doc-eef609c8a8aaeae8b3eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017409"
+   ],
+   "kind": "director",
+   "label": "NAME",
+   "subject_name": "Felix Y. Greenbrook",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Cambar Agency",
+   "value": "manager",
+   "date": "2022-07-06",
+   "quote": "Felix Y. Greenbrook | manager | 06 Jul 2022",
+   "locator": "page 1 table \"Managers and officers\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Felix Y. Greenbrook",
+    "ROLE": "manager",
+    "APPOINTED ON": "2022-07-06"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9ac42a8bb0feb6c0",
    "document_id": "doc-eef609c8a8aaeae8b3eb",
    "doc_kind": "registry_extract",
    "entry_ids": [
@@ -301,14 +321,14 @@
    "value": "manager",
    "date": null,
    "quote": "ROLE: manager",
-   "locator": "page 1 table 39 row 1 col \"ROLE\"",
+   "locator": "page 1 table \"Managers and officers\" row 1 col \"ROLE\"",
    "details": {},
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
   },
   {
-   "fact_id": "fact-22c96caf23be997c",
+   "fact_id": "fact-e8fc815aef39eb95",
    "document_id": "doc-eef609c8a8aaeae8b3eb",
    "doc_kind": "registry_extract",
    "entry_ids": [
@@ -323,81 +343,111 @@
    "value": "2022-07-06",
    "date": "2022-07-06",
    "quote": "APPOINTED ON: 06 Jul 2022",
-   "locator": "page 1 table 39 row 1 col \"APPOINTED ON\"",
+   "locator": "page 1 table \"Managers and officers\" row 1 col \"APPOINTED ON\"",
    "details": {},
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
-  },
-  {
-   "fact_id": "fact-4c3e422cf6cbe073",
-   "document_id": "doc-eef609c8a8aaeae8b3eb",
-   "doc_kind": "registry_extract",
-   "entry_ids": [
-    "GJ-2025-0017409"
-   ],
-   "kind": "line",
-   "label": "NAME",
-   "subject_name": null,
-   "person_id": null,
-   "resolution": null,
-   "counterparty": "REG-50670512",
-   "value": "Felix Y. Greenbrook",
-   "date": "2022-07-06",
-   "quote": "Felix Y. Greenbrook | manager | 06 Jul 2022",
-   "locator": "page 1 table 39 row 1",
-   "details": {
-    "NAME": "Felix Y. Greenbrook",
-    "ROLE": "manager",
-    "APPOINTED ON": "2022-07-06"
-   },
-   "source": "parser",
-   "unverified_quote": false,
-   "needs_review": false
-  },
-  {
-   "fact_id": "fact-09e8a1f270ac9b2e",
-   "document_id": "doc-eef609c8a8aaeae8b3eb",
-   "doc_kind": "registry_extract",
-   "entry_ids": [
-    "GJ-2025-0017409"
-   ],
-   "kind": "owner_of",
-   "label": null,
-   "subject_name": "Felix Y. Greenbrook",
-   "person_id": null,
-   "resolution": null,
-   "counterparty": "REG-50670512",
-   "value": "100 percent",
-   "date": null,
-   "quote": "Felix Y. Greenbrook 100 percent 06 Jul 2022",
-   "locator": "llm owner_of",
-   "details": {},
-   "source": "llm",
-   "unverified_quote": false,
-   "needs_review": true
-  },
-  {
-   "fact_id": "fact-22c1c747b0c6ab7c",
-   "document_id": "doc-eef609c8a8aaeae8b3eb",
-   "doc_kind": "registry_extract",
-   "entry_ids": [
-    "GJ-2025-0017409"
-   ],
-   "kind": "director",
-   "label": null,
-   "subject_name": "Felix Y. Greenbrook",
-   "person_id": null,
-   "resolution": null,
-   "counterparty": "REG-50670512",
-   "value": "manager",
-   "date": null,
-   "quote": "Felix Y. Greenbrook manager 06 Jul 2022",
-   "locator": "llm director",
-   "details": {},
-   "source": "llm",
-   "unverified_quote": false,
-   "needs_review": true
   }
- ]
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:13:18Z",
+   "sha256": "c1bc2196c57cffa29a60e842c632a24a1e914edec93250fcbf3ded4c995d4e90",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Registration number",
+     "value": "REG-50670512",
+     "counterparty": null,
+     "date": null,
+     "quote": "Registration number REG-50670512",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Cambar Agency",
+     "label": "Entity",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Entity Cambar Agency",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Legal form",
+     "value": "Limited liability company",
+     "counterparty": null,
+     "date": null,
+     "quote": "Legal form Limited liability company",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Jurisdiction",
+     "value": "State of Tessaly",
+     "counterparty": null,
+     "date": null,
+     "quote": "Jurisdiction State of Tessaly",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Incorporated on",
+     "value": "06 Jul 2022",
+     "counterparty": null,
+     "date": null,
+     "quote": "Incorporated on 06 Jul 2022",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Status",
+     "value": "active",
+     "counterparty": null,
+     "date": null,
+     "quote": "Status active",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "Registered address",
+     "value": "1594 Meadow Avenue; Kettering Falls",
+     "counterparty": null,
+     "date": null,
+     "quote": "Registered address 1594 Meadow Avenue; Kettering Falls",
+     "message_index": null
+    },
+    {
+     "kind": "owner_of",
+     "subject_name": "Felix Y. Greenbrook",
+     "label": null,
+     "value": "100 percent",
+     "counterparty": null,
+     "date": null,
+     "quote": "Felix Y. Greenbrook 100 percent 06 Jul 2022",
+     "message_index": null
+    },
+    {
+     "kind": "director",
+     "subject_name": "Felix Y. Greenbrook",
+     "label": null,
+     "value": "manager",
+     "counterparty": null,
+     "date": null,
+     "quote": "Felix Y. Greenbrook manager 06 Jul 2022",
+     "message_index": null
+    }
+   ]
+  }
+ }
 }

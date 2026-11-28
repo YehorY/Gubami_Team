@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-ad186e4245c205b58ed3",
  "filename": "supplier_contract_file-supplier-00055.html",
  "sha256": "faa5e7cb9bc543ed88b4a4d4c54d9614373c5d0ea9602e7121c0e36d9a8ba8d5",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -13,7 +14,8 @@
    "document_id": "doc-ad186e4245c205b58ed3",
    "doc_kind": "supplier_contract_file",
    "entry_ids": [
-    "GJ-2025-0035892"
+    "GJ-2025-0035892",
+    "GJ-2025-0033396"
    ],
    "kind": "issuer",
    "label": "Issuer",
@@ -35,7 +37,8 @@
    "document_id": "doc-ad186e4245c205b58ed3",
    "doc_kind": "supplier_contract_file",
    "entry_ids": [
-    "GJ-2025-0035892"
+    "GJ-2025-0035892",
+    "GJ-2025-0033396"
    ],
    "kind": "field",
    "label": "Party ID",
@@ -57,7 +60,8 @@
    "document_id": "doc-ad186e4245c205b58ed3",
    "doc_kind": "supplier_contract_file",
    "entry_ids": [
-    "GJ-2025-0035892"
+    "GJ-2025-0035892",
+    "GJ-2025-0033396"
    ],
    "kind": "party",
    "label": "Party",
@@ -79,7 +83,8 @@
    "document_id": "doc-ad186e4245c205b58ed3",
    "doc_kind": "supplier_contract_file",
    "entry_ids": [
-    "GJ-2025-0035892"
+    "GJ-2025-0035892",
+    "GJ-2025-0033396"
    ],
    "kind": "address",
    "label": "Party address",
@@ -101,7 +106,8 @@
    "document_id": "doc-ad186e4245c205b58ed3",
    "doc_kind": "supplier_contract_file",
    "entry_ids": [
-    "GJ-2025-0035892"
+    "GJ-2025-0035892",
+    "GJ-2025-0033396"
    ],
    "kind": "party",
    "label": "Party",
@@ -118,5 +124,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

@@ -1,5 +1,5 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-725d1b715b9e9cff515a",
  "filename": "supplier_invoice-28949.pdf",
  "sha256": "2269901f49ada162cb77e822c488715874d1890006908e904ab013887cbe43d2",
@@ -8,13 +8,14 @@
  "llm_steps": [
   "document"
  ],
+ "llm_error": null,
  "parse_warnings": [
   "review: the parser read party '1577 Station Street' at page 1 line 9-10; Gemini did not confirm it",
   "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 9-10; Gemini did not confirm it"
  ],
  "facts": [
   {
-   "fact_id": "fact-312cdf975ac8410f",
+   "fact_id": "fact-10b39b12c6df678f",
    "document_id": "doc-725d1b715b9e9cff515a",
    "doc_kind": "supplier_invoice",
    "entry_ids": [
@@ -26,9 +27,9 @@
    "person_id": null,
    "resolution": null,
    "counterparty": "PO-64558",
-   "value": "REG-13394393",
+   "value": "REG-33565915",
    "date": null,
-   "quote": "Issuer: Paxbridge Legal Services Co (REG-13394393)",
+   "quote": "Issuer: Paxbridge Legal Services Co (REG-33565915)",
    "locator": "page 1 line 1 letterhead",
    "details": {},
    "source": "parser",
@@ -245,5 +246,105 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:13:04Z",
+   "sha256": "2269901f49ada162cb77e822c488715874d1890006908e904ab013887cbe43d2",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "party",
+     "subject_name": "Paxbridge Legal Services Co",
+     "label": "vendor",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Paxbridge Legal Services Co I N V O I C E",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "I N V O I C E",
+     "value": "R-INV-747501",
+     "counterparty": null,
+     "date": null,
+     "quote": "I N V O I C E\nR-INV-747501",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "FROM",
+     "value": "1577 Station Street\nTolland",
+     "counterparty": null,
+     "date": null,
+     "quote": "FROM\n1577 Station Street\nTolland",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": "BILL TO",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "BILL TO\nAnron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "BILL TO",
+     "value": "7751 Birch Road\nWexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "BILL TO\nAnron Manufacturing, Inc.\n7751 Birch Road\nWexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Date",
+     "value": "2025-09-01",
+     "counterparty": null,
+     "date": null,
+     "quote": "Date 2025-09-01",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Purchase order",
+     "value": "PO-64558",
+     "counterparty": null,
+     "date": null,
+     "quote": "Purchase order PO-64558",
+     "message_index": null
+    },
+    {
+     "kind": "payment_terms",
+     "subject_name": null,
+     "label": "Payment terms",
+     "value": "15 days",
+     "counterparty": null,
+     "date": null,
+     "quote": "Payment terms 15 days",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "TOTAL DUE",
+     "value": "USD 12,426.79",
+     "counterparty": null,
+     "date": null,
+     "quote": "TOTAL DUE USD 12,426.79",
+     "message_index": null
+    }
+   ]
+  }
+ }
 }

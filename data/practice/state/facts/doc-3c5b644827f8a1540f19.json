@@ -1,11 +1,12 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-3c5b644827f8a1540f19",
  "filename": "property_purchase_file-PT-01.html",
  "sha256": "4aaf5636da525329a89407f04356616a74c2d9f22a589b69602b95ac7b4efa9b",
  "llm_pending": false,
  "llm_used": false,
  "llm_steps": [],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -646,5 +647,6 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {}
 }

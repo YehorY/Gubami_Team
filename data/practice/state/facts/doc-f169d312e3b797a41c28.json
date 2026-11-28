@@ -1,5 +1,5 @@
 {
- "reader_version": 4,
+ "reader_version": 5,
  "document_id": "doc-f169d312e3b797a41c28",
  "filename": "entry_correspondence-13887.html",
  "sha256": "f7bec085ff9f537454244a99552a20f01b7a4d108519e1713bad0bb8a95f3692",
@@ -8,6 +8,7 @@
  "llm_steps": [
   "messages"
  ],
+ "llm_error": null,
  "parse_warnings": [],
  "facts": [
   {
@@ -380,5 +381,56 @@
    "unverified_quote": false,
    "needs_review": false
   }
- ]
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": null,
+   "read_at": null,
+   "sha256": "f7bec085ff9f537454244a99552a20f01b7a4d108519e1713bad0bb8a95f3692",
+   "sent": "message bodies",
+   "reconstructed": true,
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Emil K. Merwood",
+     "label": null,
+     "value": "Requests to prioritise Pellwell Fasteners Ltd in the next run.",
+     "counterparty": "Pellwell Fasteners Ltd",
+     "date": "2025-02-04",
+     "quote": "Please prioritise Pellwell Fasteners Ltd in the next run; the supplier is holding the following delivery.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Emil K. Merwood",
+     "label": null,
+     "value": "Requests to prioritise Pellwell Fasteners Ltd in the next run.",
+     "counterparty": "Pellwell Fasteners Ltd",
+     "date": "2025-02-07",
+     "quote": "Please prioritise Pellwell Fasteners Ltd in the next run; the supplier is holding the following delivery.",
+     "message_index": 2
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar S. Stockwick",
+     "label": null,
+     "value": "States that no delivery from Pellwell Fasteners Ltd has been booked through stores this month.",
+     "counterparty": "Pellwell Fasteners Ltd",
+     "date": "2025-04-18",
+     "quote": "No delivery from Pellwell Fasteners Ltd has been booked through stores this month.",
+     "message_index": 3
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Emil K. Merwood",
+     "label": null,
+     "value": "States that the delivery went direct to the line and he signed the receipts himself.",
+     "counterparty": "Omar S. Stockwick (p-00012)",
+     "date": "2025-04-19",
+     "quote": "Delivered direct to the line. I signed the receipts myself.",
+     "message_index": 4
+    }
+   ]
+  }
+ }
 }

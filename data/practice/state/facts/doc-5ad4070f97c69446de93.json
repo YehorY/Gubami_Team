@@ -1,0 +1,202 @@
+{
+ "reader_version": 5,
+ "document_id": "doc-5ad4070f97c69446de93",
+ "filename": "sales_order-38145.html",
+ "sha256": "938347e02f9965c9ac7fde5e0eb3f765dffea0354c54584052ff11596df03d68",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-3deb017f40d0f502",
+   "document_id": "doc-5ad4070f97c69446de93",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636007",
+   "value": "SO-636007",
+   "date": null,
+   "quote": "Sales order: SO-636007",
+   "locator": "ref \"Sales order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0606de4104438ccd",
+   "document_id": "doc-5ad4070f97c69446de93",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "party",
+   "label": "Customer",
+   "subject_name": "Braxway Resources Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636007",
+   "value": "customer-000345",
+   "date": null,
+   "quote": "Customer: Braxway Resources Co (customer-000345)",
+   "locator": "cell \"Customer\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a78bd4b894a6f3ec",
+   "document_id": "doc-5ad4070f97c69446de93",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "field",
+   "label": "Customer order reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636007",
+   "value": "CPO-185948",
+   "date": null,
+   "quote": "Customer order reference: CPO-185948",
+   "locator": "cell \"Customer order reference\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4ca90f4636dbdcaa",
+   "document_id": "doc-5ad4070f97c69446de93",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "field",
+   "label": "Order type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636007",
+   "value": "goods",
+   "date": null,
+   "quote": "Order type: goods",
+   "locator": "cell \"Order type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8fec9cd48f2823d7",
+   "document_id": "doc-5ad4070f97c69446de93",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "sales_rep",
+   "label": "Sales representative",
+   "subject_name": "Leslie K. Dunman",
+   "person_id": "p-00115",
+   "resolution": "id",
+   "counterparty": "SO-636007",
+   "value": null,
+   "date": null,
+   "quote": "Sales representative: Leslie K. Dunman (p-00115)",
+   "locator": "cell \"Sales representative\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-be06daaf2f532e25",
+   "document_id": "doc-5ad4070f97c69446de93",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "amount",
+   "label": "Net order value",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636007",
+   "value": "1355172.42",
+   "date": null,
+   "quote": "Net order value: USD 1,355,172.42",
+   "locator": "table.totals row \"Net order value\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6f2227dfd9068746",
+   "document_id": "doc-5ad4070f97c69446de93",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636007",
+   "value": "P-07",
+   "date": null,
+   "quote": "P-07 | Ore sorter Mk IV | 3310 each | 409.31 | 1,354,816.10",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "P-07",
+    "Description": "Ore sorter Mk IV",
+    "Quantity": "3310 each",
+    "Unit price": "409.31",
+    "Amount": "1354816.10"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a00b8c5fd58d228b",
+   "document_id": "doc-5ad4070f97c69446de93",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0038145"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636007",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 356.32 | 356.32",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "356.32",
+    "Amount": "356.32"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}
