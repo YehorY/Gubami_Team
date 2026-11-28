@@ -1,0 +1,163 @@
+"""A synthetic mini case (ledger + records) for people-graph and lead-finder tests.
+
+Every planted case and innocent look-alike is listed in PLANTED / the comments below,
+so tests can assert on exact entry numbers.
+"""
+
+import csv
+import gzip
+from datetime import date, timedelta
+from pathlib import Path
+
+from auditclue.ingest import LEDGER_COLUMNS, ingest
+
+D0 = date(2025, 1, 1)
+
+STAFF = [
+    # Person ID, Employee no, Name, Title, Department, Site, Manager
+    ("p-001", "1001", "Ann Q. Clerk", "Accounts payable specialist", "Finance", "HQ", "p-003"),
+    ("p-002", "1002", "Ben R. Clerk", "Accounts payable specialist", "Finance", "HQ", "p-003"),
+    ("p-003", "1003", "Cara S. Super", "Accounts payable supervisor", "Finance", "HQ", "p-004"),
+    ("p-004", "1004", "Dev T. Money", "Treasury manager", "Finance", "HQ", ""),
+    ("p-005", "1005", "Yuki Y. Blackford", "Buyer", "Procurement", "HQ", "p-004"),
+    ("p-006", "1006", "Eve U. Boss", "Chief financial officer", "Finance", "HQ", ""),
+]
+
+SUPPLIERS = [
+    ("supplier-001", "Alder Freight Co", "services", "Town"),       # planted fast payment
+    ("supplier-002", "Birch Seals LLC", "goods", "Town"),           # always paid fast: look-alike
+    ("supplier-003", "Cedar Tools Ltd", "goods", "Town"),           # planted duplicate payment
+    ("supplier-004", "Dun Optics Inc", "goods", "Town"),            # duplicate that is refunded
+    ("supplier-005", "Elm Consulting Co", "services", "Town"),      # planted split under limit
+    ("supplier-006", "Fir Legal LLC", "services", "Town"),          # two under-limit a month apart
+    ("supplier-007", "Oak Partners Ltd", "services", "Town"),       # name-matching tests
+    ("supplier-008", "Oak Partners Ltd Holdings", "services", "Town"),
+]
+
+AUTHORITY = [
+    ("ap_sup", "Accounts payable supervisor", "10000.00", "own function"),
+    ("treasury", "Treasury manager", "250000.00", "own function"),
+    ("cfo", "Chief financial officer", "Unlimited", "all"),
+    ("ap", "Accounts payable specialist", "0.00", "own function"),
+]
+
+DISCLOSURES = [
+    ("2023-01-04", "Yuki Y. Blackford (p-005)", "Cedar Tools Ltd", "supplier-003", "small shareholding in a supplier"),
+    ("2022-05-14", "Ann Q. Clerk (p-001)", "-", "-", "outside directorship"),
+]
+
+DELEGATIONS = [
+    ("Eve U. Boss (p-006)", "Cara S. Super (p-003)", "2025-01-10", "2025-01-20", "period-end close"),
+    ("Eve U. Boss (p-006)", "Dev T. Money (p-004)", "2025-03-01", "2025-03-31", "standing journal approval"),
+]
+
+PLANTED = {
+    "fast_payment": ["AP-0105", "CD-0105"],
+    "duplicate_payment": ["AP-0301", "CD-0301", "CD-0302"],
+    "split_under_limit": ["AP-0501", "AP-0502", "AP-0503"],
+}
+
+
+class Ledger:
+    def __init__(self):
+        self.rows: list[dict[str, str]] = []
+        self.line_no = 0
+
+    def entry(self, number, day, source, doc, memo, amount, debit_account, credit_account,
+              preparer="p-001", approver=""):
+        for line, (account, debit, credit) in enumerate(
+            [(debit_account, amount, "0"), (credit_account, "0", amount)], start=1
+        ):
+            self.line_no += 1
+            self.rows.append({
+                "Entry number": number, "Line": str(line), "Line ID": f"L-{self.line_no:05d}",
+                "Parent line ID": f"L-{self.line_no:05d}", "Posting date": (D0 + timedelta(days=day)).isoformat(),
+                "Source": source, "Document number": doc, "Memo": memo, "Account": account,
+                "Debit": debit, "Credit": credit, "Preparer": "", "Approver": "", "Status": "posted",
+                "Company": "Mini Co", "Company code": "MC1", "Preparer ID": preparer, "Approver ID": approver,
+            })
+
+    def invoice(self, number, day, supplier, inv, amount, approver="", account="EXP 001 Expenses"):
+        self.entry(number, day, "Accounts Payable", inv, f"{supplier} inv {inv}", amount,
+                   account, "AP 001 Accounts payable", approver=approver)
+
+    def payment(self, number, day, supplier, inv, amount):
+        self.entry(number, day, "Cash Disbursements", f"PAYREF-{number}", f"AP pymt - {supplier} inv {inv}",
+                   amount, "AP 001 Accounts payable", "CASH 001 Cash", preparer="p-002", approver="p-004")
+
+
+def build_ledger() -> Ledger:
+    led = Ledger()
+    # Alder Freight Co: four invoices paid after 30 days, the fifth paid the next day (planted).
+    for i, day in enumerate([0, 20, 40, 60]):
+        led.invoice(f"AP-010{i + 1}", day, "Alder Freight Co", f"INV-11{i}", "1200.00")
+        led.payment(f"CD-010{i + 1}", day + 30, "Alder Freight Co", f"INV-11{i}", "1200.00")
+    led.invoice("AP-0105", 100, "Alder Freight Co", "INV-115", "4800.00")
+    led.payment("CD-0105", 101, "Alder Freight Co", "INV-115", "4800.00")
+    # Birch Seals LLC: always paid within one or two days (innocent look-alike).
+    for i, (day, gap) in enumerate([(5, 1), (25, 2), (45, 1), (65, 2), (85, 1)]):
+        led.invoice(f"AP-020{i + 1}", day, "Birch Seals LLC", f"B-{i}", "700.00")
+        led.payment(f"CD-020{i + 1}", day + gap, "Birch Seals LLC", f"B-{i}", "700.00")
+    # Cedar Tools Ltd: one invoice paid twice, the second time under an altered number (planted).
+    led.invoice("AP-0301", 10, "Cedar Tools Ltd", "INV-1001", "5000.00")
+    led.payment("CD-0301", 40, "Cedar Tools Ltd", "INV-1001", "5000.00")
+    led.payment("CD-0302", 47, "Cedar Tools Ltd", "INV-1001-1", "5000.00")
+    led.invoice("AP-0302", 50, "Cedar Tools Ltd", "INV-1002", "900.00")
+    led.payment("CD-0303", 80, "Cedar Tools Ltd", "INV-1002", "900.00")
+    # Dun Optics Inc: paid twice, then the duplicate is refunded (innocent look-alike).
+    led.invoice("AP-0401", 12, "Dun Optics Inc", "INV-2001", "4000.00")
+    led.payment("CD-0401", 42, "Dun Optics Inc", "INV-2001", "4000.00")
+    led.payment("CD-0402", 49, "Dun Optics Inc", "INV-2001", "4000.00")
+    led.entry("CR-0401", 60, "Cash Receipts", "RCPT-1", "Refund - Dun Optics Inc duplicate pymt inv INV-2001",
+              "4000.00", "CASH 001 Cash", "EXP 001 Expenses", preparer="p-002")
+    # Elm Consulting Co: three invoices within six days, each just under the 10,000 limit (planted).
+    led.invoice("AP-0501", 120, "Elm Consulting Co", "E-1", "9200.00", approver="p-003")
+    led.invoice("AP-0502", 122, "Elm Consulting Co", "E-2", "9500.00", approver="p-003")
+    led.invoice("AP-0503", 126, "Elm Consulting Co", "E-3", "9800.00", approver="p-003")
+    # Fir Legal LLC: two invoices just under the limit, a month apart (innocent look-alike).
+    led.invoice("AP-0601", 130, "Fir Legal LLC", "F-1", "9300.00", approver="p-003")
+    led.invoice("AP-0602", 166, "Fir Legal LLC", "F-2", "9400.00", approver="p-003")
+    # Name matching: longest supplier name wins, unknown names and partial words do not match.
+    led.entry("GJ-0701", 140, "General", "GJ-0701", "Wire payment - Oak Partners Ltd Holdings retainer",
+              "100.00", "EXP 001 Expenses", "CASH 001 Cash", approver="p-003")
+    led.entry("GJ-0702", 141, "General", "GJ-0702", "Wire payment - Oak Partners Ltd retainer",
+              "100.00", "EXP 001 Expenses", "CASH 001 Cash", approver="p-003")
+    led.entry("GJ-0703", 142, "General", "GJ-0703", "Wire payment - Ghost Supplies Inc retainer",
+              "100.00", "EXP 001 Expenses", "CASH 001 Cash", approver="p-003")
+    led.entry("GJ-0704", 143, "General", "GJ-0704", "Wire payment - Oak Partners Ltdx retainer",
+              "100.00", "EXP 001 Expenses", "CASH 001 Cash", approver="p-003")
+    return led
+
+
+def _write_csv(path: Path, header: list[str], rows) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(header)
+        writer.writerows(rows)
+
+
+def write_case(root: Path) -> None:
+    """Write data/<practice>/raw/ledger.csv.gz and records/ under root."""
+    case = root / "practice"
+    (case / "raw").mkdir(parents=True, exist_ok=True)
+    headers = [header for header, *_ in LEDGER_COLUMNS]
+    with gzip.open(case / "raw" / "ledger.csv.gz", "wt", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=headers)
+        writer.writeheader()
+        writer.writerows(build_ledger().rows)
+    records = case / "records"
+    _write_csv(records / "company" / "staff-directory.csv",
+               ["Person ID", "Employee no", "Name", "Title", "Department", "Site", "Manager"], STAFF)
+    _write_csv(records / "company" / "supplier-list.csv", ["Supplier ID", "Name", "Category", "City"], SUPPLIERS)
+    _write_csv(records / "authority_matrix" / "all.csv", ["Role", "Title", "Approval limit", "Scope"], AUTHORITY)
+    _write_csv(records / "disclosures" / "all.csv",
+               ["Filed on", "Employee", "Supplier", "Supplier ID", "Nature"], DISCLOSURES)
+    _write_csv(records / "delegations" / "all.csv", ["From", "To", "Valid from", "Valid to", "Scope"], DELEGATIONS)
+
+
+def build(tmp_path: Path, monkeypatch) -> None:
+    """Point AUDIT_CLUE_DATA_DIR at tmp_path and ingest the mini case as dataset 'practice'."""
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    write_case(tmp_path)
+    ingest("practice")
