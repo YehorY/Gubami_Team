@@ -1,0 +1,18 @@
+Record,Journal voucher
+Source,"Anron Manufacturing, Inc."
+Voucher,JV-000615
+Posting date,2025-03-18
+Journal entry,GJ-2025-0007745
+Journal type,loan_drawdown
+Purpose,Drawdown RCF-01 Fenford Bank Corp
+Reason,Drawdown under revolving credit facility for site purchase
+Prepared by,Clara N. Merwell (p-00293)
+Approved by,Mateo Y. Thornley (p-00262)
+Approval route,workflow
+Approval recorded by,None recorded
+Reverses entry,None recorded
+
+Account,Debit,Credit
+CASH 001 Cash,300000.00,
+LOAN 002 Revolving credit facility,,300000.00
+Total,300000.00,300000.00
