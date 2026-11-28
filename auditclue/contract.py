@@ -440,6 +440,15 @@ class FindingAuthorization(_Model):
     twofa_verified: bool
 
 
+class FindingPromotion(_Model):
+    """The auditor's recorded decision a promoted finding rests on (`candidate_promoted` in approvals.jsonl)."""
+
+    promoted_by: NonBlank
+    reason: NonBlank  # quoted verbatim in accusation.reasoning
+    at: Timestamp
+    case_fingerprint: Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
+
+
 class Finding(_Model):
     finding_id: str
     hypothesis_id: str
@@ -456,6 +465,52 @@ class Finding(_Model):
     accusation_id: str | None
     fingerprint: Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")] | None = None  # API overlay
     authorization: FindingAuthorization | None = None  # API overlay
+    # task 19a: a strong candidate an auditor promoted (absent on every finding the gate made ready)
+    promoted: Literal[True] | None = None
+    missing_elements: list[str] | None = None  # what the gate did not find, e.g. "no documented target"
+    promotion: FindingPromotion | None = None
+
+    @model_validator(mode="after")
+    def _promotion_keys(self) -> Finding:
+        keys = (self.promoted, self.missing_elements, self.promotion)
+        if any(k is not None for k in keys) and not all(k is not None for k in keys):
+            raise ValueError("promoted, missing_elements and promotion come together")
+        return self
+
+
+class CandidatePromotion(_Model):
+    """API overlay: the standing promotion recorded for this candidate; `current` is false once the evidence
+    changed (the promotion has lapsed and builds no finding)."""
+
+    promoted_by: NonBlank
+    reason: NonBlank
+    at: Timestamp
+    case_fingerprint: Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
+    current: bool
+
+
+class Candidate(_Model):
+    """Task 19a: a strong candidate and what an auditor promoting it must see and send."""
+
+    hypothesis_id: str
+    person_id: str
+    employee_no: str  # the auditor types it to confirm
+    status: Literal["strong_candidate"]
+    case_fingerprint: Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]  # echo it in the promote request
+    missing_elements: list[str]
+    checks: list[str]  # every open check and counter-fact text; the promote request acknowledges exactly these
+    refusals: list[str]  # why it can never be promoted as it stands (empty: promotable)
+    promotable: bool
+    promoted: bool  # the snapshot carries its promoted finding
+    promotion: CandidatePromotion | None = None  # API overlay
+
+    @model_validator(mode="after")
+    def _promotable(self) -> Candidate:
+        if self.promotable == bool(self.refusals):
+            raise ValueError("promotable is true exactly when there is no refusal")
+        if self.promoted and not self.promotable:
+            raise ValueError("an unpromotable candidate carries no promoted finding")
+        return self
 
 
 class Request(_Model):
@@ -510,6 +565,7 @@ class Snapshot(_Model):
     findings: list[Finding]
     requests: list[Request]
     accusations: list[Accusation]
+    candidates: list[Candidate] | None = None  # task 19a: strong candidates (absent in golden data)
 
 
 def dump_snapshot(snapshot: Snapshot) -> dict[str, Any]:

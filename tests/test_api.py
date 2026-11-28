@@ -1,6 +1,7 @@
 """Tests for the API server (auditclue/api.py) against the golden run directory.
 
-No test touches the network: an autouse fixture makes every real httpx transport raise, and the
+No test touches the network: an autouse fixture makes every real httpx transport raise and refuses
+non-loopback sockets, and the
 Vonage provider is only ever driven through `httpx.MockTransport`.
 """
 
@@ -10,6 +11,7 @@ import json
 import logging
 import os
 import shutil
+import socket
 from pathlib import Path
 
 import httpx
@@ -38,6 +40,14 @@ def no_network(monkeypatch):
         raise AssertionError(f"network call attempted: {request.method} {request.url}")
 
     monkeypatch.setattr(httpx.HTTPTransport, "handle_request", refuse)
+    real_connect = socket.socket.connect
+
+    def loopback_only(self, address, *a, **k):  # noqa: ANN001
+        if isinstance(address, tuple) and address[0] not in ("127.0.0.1", "::1", "localhost"):
+            raise AssertionError(f"socket connect attempted: {address}")
+        return real_connect(self, address, *a, **k)
+
+    monkeypatch.setattr(socket.socket, "connect", loopback_only)
 
 
 class Clock:
@@ -845,13 +855,14 @@ def test_internal_error_has_no_stack_trace_or_path(client, monkeypatch, caplog):
     assert "RuntimeError" in caplog.text
 
 
-def test_exactly_eight_routes(client):
+def test_exactly_ten_routes(client):
     routes = {(m, r.path) for r in client.app.routes if hasattr(r, "methods") for m in r.methods
               if m not in ("HEAD", "OPTIONS")}
     assert routes == {
         ("GET", "/snapshot"), ("GET", "/runlog"), ("GET", "/documents/{document_id}"),
         ("GET", "/records/{path:path}"), ("POST", "/findings/{finding_id}/review"),
         ("POST", "/accusations/otp"), ("POST", "/accusations"), ("DELETE", "/accusations/{accusation_id}"),
+        ("POST", "/candidates/{hypothesis_id}/promote"), ("POST", "/candidates/{hypothesis_id}/promotion/revoke"),
     }
 
 
@@ -1241,3 +1252,196 @@ def test_snapshot_approval_on_unverified_finding_is_refused(client, run_dir):
     f["verification_status"] = "failed"
     write_snapshot_dict(run_dir, data)
     assert_error(client.post("/accusations", json={"finding_ids": ["F-007"], "otp_code": None}), 409, "not_verified")
+
+
+# --- task 19a: auditor promotion of a strong candidate ------------------------------------------------
+
+CASE_FP = "c" * 64
+PROMO_REASON = "The quarter-end customer confirmed in writing that no such order was ever placed with us."
+CANDIDATE = {"hypothesis_id": "H-040", "person_id": "p-99906", "employee_no": "900006", "status": "strong_candidate",
+             "case_fingerprint": CASE_FP, "missing_elements": ["no documented target"],
+             "checks": ["Was the quarter-end sale returned in January?", "Is the customer a related party?"],
+             "refusals": [], "promotable": True, "promoted": False}
+
+
+def with_candidates(run_dir, *extra, promoted_finding=False, profile="practice") -> dict:
+    data = golden_snapshot()
+    data["profile"] = profile
+    data["candidates"] = [dict(CANDIDATE), *extra]
+    if promoted_finding:
+        f = json.loads(json.dumps(finding_of(data, "F-004")))
+        f.update(finding_id="F-p-99906", hypothesis_id="H-040", person_id="p-99906", promoted=True,
+                 missing_elements=["no documented target"],
+                 promotion={"promoted_by": "Avery Q. Ledgerwood", "reason": PROMO_REASON,
+                            "at": "2026-11-29T09:00:00Z", "case_fingerprint": CASE_FP})
+        f["accusation"]["reasoning"] += f' No document shows a target; the auditor concluded, because: "{PROMO_REASON}"'
+        data["findings"].append(f)
+        data["candidates"][0]["promoted"] = True
+    Snapshot.model_validate(data)
+    write_snapshot_dict(run_dir, data)
+    return data
+
+
+def promote(client, hypothesis_id="H-040", **kw):
+    body = {"person_id": "p-99906", "promoted_by": "Avery Q. Ledgerwood", "reason": PROMO_REASON,
+            "acknowledged_checks": list(CANDIDATE["checks"]), "case_fingerprint": CASE_FP, "employee_no": "900006"}
+    body.update(kw)
+    return client.post(f"/candidates/{hypothesis_id}/promote", json=body)
+
+
+def test_promote_records_one_row_and_sends_or_authorises_nothing(client, run_dir):
+    from auditclue import accuse
+
+    data = with_candidates(run_dir)
+    r = promote(client)
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["status"] == "promoted" and body["case_fingerprint"] == CASE_FP and "Nothing was sent" in body["notice"]
+    rows = approvals(run_dir)
+    assert [x["type"] for x in rows] == ["candidate_promoted"]
+    assert rows[0]["reason"] == PROMO_REASON and rows[0]["acknowledged_checks"] == CANDIDATE["checks"]
+    assert rows[0]["run_id"] == data["run_id"] and rows[0]["promoted_by"] == "Avery Q. Ledgerwood"
+    # a promotion is never an approval, and the sender's reader accepts the row
+    assert accuse.load_approvals(approvals_path=run_dir / "approvals.jsonl", run_id=data["run_id"]) == []
+    assert ("H-040", "p-99906") in accuse.load_promotions(run_dir / "approvals.jsonl", data["run_id"])
+    snap = client.get("/snapshot").json()
+    Snapshot.model_validate(snap)
+    cand = snap["candidates"][0]
+    assert cand["promotion"]["current"] is True and cand["promotion"]["reason"] == PROMO_REASON
+    assert snap["findings"] == [dict(f, fingerprint=f["fingerprint"]) for f in snap["findings"]]
+    assert "p-99906" not in {f["person_id"] for f in snap["findings"]}  # the finding comes with the next export
+    assert_error(promote(client), 409, "already_promoted")
+    assert len(approvals(run_dir)) == 1
+
+
+@pytest.mark.parametrize("change, status, code", [
+    ({"hypothesis_id": "H-999"}, 404, "not_found"),
+    ({"person_id": "p-99901"}, 404, "not_found"),  # not on H-040
+    ({"person_id": "p-99905"}, 409, "not_promotable"),  # on H-040, but not a strong candidate
+    ({"case_fingerprint": "d" * 64}, 409, "case_changed"),
+    ({"acknowledged_checks": ["Was the quarter-end sale returned in January?"]}, 409, "acknowledgement_incomplete"),
+    ({"acknowledged_checks": []}, 409, "acknowledgement_incomplete"),
+    ({"acknowledged_checks": CANDIDATE["checks"] + ["something else"]}, 409, "acknowledgement_incomplete"),
+    ({"acknowledged_checks": CANDIDATE["checks"] * 2}, 409, "acknowledgement_incomplete"),
+    ({"employee_no": "900005"}, 400, "employee_no_mismatch"),
+    ({"reason": "too short"}, 400, "reason_invalid"),
+    ({"reason": "The interview makes it likely that the controller arranged the entries."}, 400, "reason_invalid"),
+    ({"reason": 'The controller said "do it" in the meeting with the whole finance team.'}, 400, "reason_invalid"),
+    ({"promoted_by": "   "}, 400, "promoted_by_required"),
+    ({"reason": None}, 422, "invalid_request"),
+    ({"extra": 1}, 422, "invalid_request"),
+])
+def test_promote_refusals_write_nothing(client, run_dir, change, status, code):
+    with_candidates(run_dir)
+    hypothesis_id = change.pop("hypothesis_id", "H-040")
+    error = assert_error(promote(client, hypothesis_id, **change), status, code,
+                         details=code in ("case_changed", "acknowledgement_incomplete", "not_promotable"))
+    if code == "case_changed":
+        assert error["details"]["case_fingerprint"] == CASE_FP
+    assert approvals(run_dir) == []
+
+
+def test_never_promotable_candidates_are_refused_with_their_reasons(client, run_dir):
+    blocked = {**CANDIDATE, "hypothesis_id": "H-060", "person_id": "p-99905", "employee_no": "900005",
+               "refusals": ["blocking counter-fact (reversal): the payment was reversed"], "promotable": False}
+    with_candidates(run_dir, blocked)
+    error = assert_error(promote(client, "H-060", person_id="p-99905", employee_no="900005"), 409, "not_promotable",
+                         details=True)
+    assert error["details"]["refusals"] == blocked["refusals"]
+    # a person who already has a finding needs no promotion
+    with_candidates(run_dir, {**CANDIDATE, "hypothesis_id": "H-021", "person_id": "p-99901", "employee_no": "900001"})
+    assert_error(promote(client, "H-021", person_id="p-99901", employee_no="900001"), 409, "not_promotable",
+                 details=True)
+    # a cleared person on a cleared hypothesis is not a candidate
+    assert_error(promote(client, "H-031", person_id="p-99904", employee_no="900004"), 409, "not_promotable",
+                 details=True)
+    assert approvals(run_dir) == []
+
+
+def test_one_standing_promotion_per_person(client, run_dir):
+    with_candidates(run_dir, {**CANDIDATE, "hypothesis_id": "H-070"})
+    assert promote(client).status_code == 200
+    assert_error(promote(client, "H-070"), 409, "person_already_promoted")
+    assert len(approvals(run_dir)) == 1
+
+
+def test_promote_after_the_evidence_changed_replaces_the_lapsed_promotion(client, run_dir):
+    data = with_candidates(run_dir)
+    assert promote(client).status_code == 200
+    data["candidates"][0]["case_fingerprint"] = "e" * 64
+    write_snapshot_dict(run_dir, data)
+    snap = client.get("/snapshot").json()
+    assert snap["candidates"][0]["promotion"]["current"] is False
+    assert promote(client, case_fingerprint="e" * 64).status_code == 200
+    assert client.get("/snapshot").json()["candidates"][0]["promotion"]["current"] is True
+
+
+def test_revoke_promotion(client, run_dir):
+    from auditclue import accuse
+
+    data = with_candidates(run_dir)
+    revoke = {"person_id": "p-99906", "revoked_by": "Avery Q. Ledgerwood", "reason": "the letter was withdrawn"}
+    assert_error(client.post("/candidates/H-040/promotion/revoke", json=revoke), 409, "not_promoted")
+    assert promote(client).status_code == 200
+    assert_error(client.post("/candidates/H-040/promotion/revoke", json={**revoke, "reason": " "}), 400,
+                 "reason_required")
+    r = client.post("/candidates/H-040/promotion/revoke", json=revoke)
+    assert r.status_code == 200 and r.json()["status"] == "promotion_revoked"
+    assert [x["type"] for x in approvals(run_dir)] == ["candidate_promoted", "candidate_promotion_revoked"]
+    assert accuse.load_promotions(run_dir / "approvals.jsonl", data["run_id"]) == {}
+    assert "promotion" not in client.get("/snapshot").json()["candidates"][0]
+
+
+def test_a_promoted_finding_follows_the_normal_path_and_a_revocation_stops_it(client, run_dir):
+    with_candidates(run_dir, promoted_finding=True)
+    assert promote(client).status_code == 200
+    approve(client, "F-p-99906")
+    r = client.post("/accusations", json={"finding_ids": ["F-p-99906"], "otp_code": None})
+    assert r.status_code == 202, r.text
+    assert client.get("/snapshot").json()["findings"][-1]["authorization"]["status"] == "authorized"
+    r = client.post("/candidates/H-040/promotion/revoke",
+                    json={"person_id": "p-99906", "revoked_by": "Avery Q. Ledgerwood", "reason": "withdrawn"})
+    assert r.status_code == 200 and r.json()["authorizations_revoked"] == ["F-p-99906"]
+    types = [x["type"] for x in approvals(run_dir)]
+    assert types[-2:] == ["authorization_revoked", "candidate_promotion_revoked"]
+    assert "authorization" not in client.get("/snapshot").json()["findings"][-1]
+    assert_error(client.post("/accusations", json={"finding_ids": ["F-p-99906"], "otp_code": None}), 409,
+                 "promotion_revoked")
+    assert_error(client.post("/accusations/otp", json={"finding_ids": ["F-p-99906"]}), 409, "promotion_revoked")
+
+
+def test_a_promoted_finding_without_its_promotion_cannot_be_approved(client, run_dir):
+    with_candidates(run_dir, promoted_finding=True)  # the snapshot says promoted, the approvals file does not
+    assert_error(client.post("/findings/F-p-99906/review", json={"decision": "approved"}), 409, "promotion_revoked")
+    r = client.post("/findings/F-p-99906/review", json={"decision": "rejected", "reason": "not convinced"})
+    assert r.status_code == 200
+    assert_error(client.post("/accusations", json={"finding_ids": ["F-p-99906"], "otp_code": None}), 409,
+                 "promotion_revoked")
+
+
+def test_a_promoted_finding_on_the_final_needs_the_real_second_factor(run_dir, clock):
+    with_candidates(run_dir, promoted_finding=True, profile="final")
+    fake = FakeVonage()
+    client = make_client(run_dir, clock, settings=vonage_settings(), twofa_mode="vonage", otp_provider=provider(fake))
+    assert promote(client).status_code == 200
+    assert fake.calls == []  # promoting sends no code and nothing else
+    approve(client, "F-p-99906")
+    assert_error(client.post("/accusations", json={"finding_ids": ["F-p-99906"], "otp_code": None}), 403,
+                 "otp_required")
+    request_code(client, {"finding_ids": ["F-p-99906"]})
+    r = client.post("/accusations", json={"finding_ids": ["F-p-99906"], "otp_code": "123456"})
+    assert r.status_code == 202 and r.json()["twofa_verified"] is True
+
+
+def test_promotion_routes_keep_the_guards(client, run_dir):
+    with_candidates(run_dir)
+    body = json.dumps({"person_id": "p-99906"}).encode()
+    for url in ("/candidates/H-040/promote", "/candidates/H-040/promotion/revoke"):
+        assert_error(client.post(url, content=body, headers={"content-type": "text/plain"}), 403, "json_required")
+        assert_error(client.post(url, content=body, headers={**JSON, "origin": "https://evil.example"}), 403,
+                     "origin_not_allowed")
+        assert_error(client.post(url, content=body, headers={**JSON, "host": "evil.example"}), 403,
+                     "host_not_allowed")
+    (run_dir / "approvals.jsonl").write_text('{"v": 1\n')
+    assert_error(promote(client), 503, "approvals_corrupt")
+    assert (run_dir / "approvals.jsonl").read_text() == '{"v": 1\n'

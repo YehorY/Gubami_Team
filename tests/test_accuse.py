@@ -945,3 +945,34 @@ def test_one_sentence_on_extent_from_the_ledger():
     payload = accuse.build_payload(case, people(), text, facts=facts, received=set(case.received),
                                    ledger=accuse.ListLedger(rows))
     assert not set(payload["transaction_ids"]) & {"PR-080", "PR-081", "PR-082", "PR-0000"}
+
+
+# ------------------------------------------------------------------ task 19a: promotions never widen the rules
+
+
+def test_a_promotion_never_unlocks_a_held_or_merged_case():
+    case, facts, clerk = ghost_case(status="strong_candidate")
+    case.components = [c for c in case.components if c.name != "knowledge"]
+    case.component_facts = list(facts)
+    promo = accuse.Promotion(hypothesis_id=case.hypothesis_id, person_id=case.person_id,
+                             case_fingerprint=accuse.case_fingerprint(case), promoted_by="Avery Q. Ledgerwood",
+                             reason="The payroll lead confirmed it in our interview with the whole team.",
+                             acknowledged_checks=accuse.promotion_checks(case), at="2026-11-29T09:00:00Z")
+    promotions = {(case.hypothesis_id, case.person_id): promo}
+    reasoning = accuse.write_reasoning(case, people(), facts=facts, around=[clerk], promotion=promo)
+    payload = accuse.build_payload(case, people(), reasoning, facts=facts, received=set(case.received), promotion=promo)
+    other, _, _ = ghost_case()  # a ready case of the same person: never merged with a promoted one
+    with pytest.raises(ValueError):
+        accuse.build_payload(case, people(), reasoning, facts=facts, received=set(case.received), also=[other],
+                             promotion=promo)
+    with pytest.raises(accuse.AccuseRefused):
+        accuse.check_send("practice", payload, case, also=[other], approvals=approve(case, payload),
+                          promotions=promotions)
+    case.status = "held"  # the same record on a held case
+    with pytest.raises(accuse.AccuseRefused):
+        accuse.check_send("practice", payload, case, approvals=approve(case, payload), promotions=promotions)
+    calls = []
+    with pytest.raises(accuse.AccuseRefused):
+        accuse.send("practice", payload, SETTINGS, case=case, approvals=approve(case, payload), promotions=promotions,
+                    transport=transport(calls))
+    assert calls == []

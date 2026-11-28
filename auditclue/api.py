@@ -14,6 +14,8 @@ an accusation:
 | `POST /accusations/otp` | Starts the second factor for a batch (offline code or Vonage Verify SMS), bound to it. |
 | `POST /accusations` | Checks the code (Final + vonage) and records the batch as **authorized** (202). Nothing is sent. |
 | `DELETE /accusations/{id}` | Final only: records a withdrawal **request** (202). Nothing is sent. |
+| `POST /candidates/{hypothesis_id}/promote` | Records an auditor's promotion of a strong candidate (task 19a). Nothing is sent or authorised. |
+| `POST /candidates/{hypothesis_id}/promotion/revoke` | Revokes a standing promotion (and a pending authorisation of its finding). |
 
 The pipeline's sender reads the approvals file (record format and the `fingerprint` definition are
 in API_CONTRACT.md) and reflects what it sent in the next snapshot. The file fails closed: one
@@ -396,9 +398,32 @@ class WithdrawalRequestedRow(_Row):
     finding_id: str
 
 
+NonBlankStr = Annotated[str, Field(min_length=1, pattern=r"\S")]
+
+
+class CandidatePromotedRow(_Row):
+    """Task 19a: an auditor promoted a strong candidate (never an approval; see API_CONTRACT.md)."""
+
+    type: Literal["candidate_promoted"]
+    hypothesis_id: NonBlankStr
+    person_id: NonBlankStr
+    case_fingerprint: Sha256
+    promoted_by: NonBlankStr
+    reason: NonBlankStr
+    acknowledged_checks: list[str]
+
+
+class CandidatePromotionRevokedRow(_Row):
+    type: Literal["candidate_promotion_revoked"]
+    hypothesis_id: NonBlankStr
+    person_id: NonBlankStr
+    revoked_by: NonBlankStr
+    reason: NonBlankStr
+
+
 ApprovalRow = Annotated[
     Union[ReviewRow, OtpIssuedRow, OtpAttemptRow, OtpConsumedRow, AccusationAuthorizedRow,
-          AuthorizationRevokedRow, WithdrawalRequestedRow],
+          AuthorizationRevokedRow, WithdrawalRequestedRow, CandidatePromotedRow, CandidatePromotionRevokedRow],
     Field(discriminator="type"),
 ]
 ROW_ADAPTER: TypeAdapter[Any] = TypeAdapter(ApprovalRow)
@@ -481,6 +506,7 @@ class _State:
         self.reviews: dict[str, ReviewRow] = {}
         self.auth: dict[str, AccusationAuthorizedRow] = {}
         self.withdrawals: dict[str, WithdrawalRequestedRow] = {}
+        self.promotions: dict[tuple[str, str], CandidatePromotedRow] = {}  # standing, by (hypothesis, person)
         self.challenge: OtpIssuedRow | None = None
         self.attempts = 0
         self.consumed = False
@@ -496,6 +522,10 @@ class _State:
                 self.auth.pop(row.finding_id, None)
             elif isinstance(row, WithdrawalRequestedRow):
                 self.withdrawals[row.accusation_id] = row
+            elif isinstance(row, CandidatePromotedRow):
+                self.promotions[(row.hypothesis_id, row.person_id)] = row
+            elif isinstance(row, CandidatePromotionRevokedRow):
+                self.promotions.pop((row.hypothesis_id, row.person_id), None)
             elif isinstance(row, OtpIssuedRow):
                 self.challenge, self.attempts, self.consumed = row, 0, False
             elif self.challenge is not None and row.challenge_id == self.challenge.challenge_id:
@@ -507,6 +537,14 @@ class _State:
     def authorization(self, f: Finding) -> AccusationAuthorizedRow | None:
         row = self.auth.get(f.finding_id)
         return row if row is not None and row.fingerprints.get(f.finding_id) == fingerprint(f) else None
+
+    def promotion_holds(self, f: Finding) -> bool:
+        """A finding the gate made ready, or a promoted one whose promotion still stands as recorded."""
+        if not f.promoted:
+            return True
+        row = self.promotions.get((f.hypothesis_id, f.person_id))
+        return row is not None and f.promotion is not None and row.case_fingerprint == f.promotion.case_fingerprint \
+            and row.reason == f.promotion.reason
 
 
 # --- second factor providers ------------------------------------------------------------------
@@ -680,6 +718,27 @@ class AccuseBody(_Body):
         return _unique(v)
 
 
+CONTROL_CHARS = re.compile(r"[\x00-\x1f\x7f]")
+PROMOTED_BY_MAX = 80
+
+
+class PromoteBody(_Body):
+    """Task 19a: promote one strong candidate (`snapshot.candidates[]`). Every field is required."""
+
+    person_id: str = Field(min_length=1)
+    promoted_by: str = Field(min_length=1, max_length=PROMOTED_BY_MAX)
+    reason: str
+    acknowledged_checks: list[str]  # exactly the candidate's `checks`
+    case_fingerprint: Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]  # the candidate's, as on screen
+    employee_no: str  # typed by the auditor; must equal the candidate's `employee_no`
+
+
+class RevokePromotionBody(_Body):
+    person_id: str = Field(min_length=1)
+    revoked_by: str = Field(min_length=1, max_length=PROMOTED_BY_MAX)
+    reason: str = Field(min_length=1)
+
+
 # --- app --------------------------------------------------------------------------------------
 
 
@@ -777,11 +836,17 @@ def create_app(
                 return f
         raise ApiError(404, "not_found", f"No finding {finding_id}.")
 
+    def check_promotion(f: Finding, state: _State) -> None:
+        if not state.promotion_holds(f):
+            raise ApiError(409, "promotion_revoked", f"Finding {f.finding_id} rests on a promotion that was revoked "
+                                                     "or replaced; it waits for the next export.")
+
     def check_approved(f: Finding, state: _State) -> None:
         if f.external_status != "not_accused":
             raise ApiError(409, "already_accused", f"Finding {f.finding_id} has already been accused.")
         if f.verification_status != "passed":
             raise ApiError(409, "not_verified", f"Finding {f.finding_id} has not passed verification.")
+        check_promotion(f, state)
         if effective_review(f, state).decision != "approved":
             raise ApiError(409, "not_approved", f"Finding {f.finding_id} is not approved.")
 
@@ -809,6 +874,12 @@ def create_app(
                 row = state.withdrawals.get(acc.accusation_id or "")
                 if row is not None and acc.status == "sent":
                     out["withdrawal_requested_at"] = row.at
+            for cand, out in zip(snap.candidates or [], data.get("candidates") or []):
+                row = state.promotions.get((cand.hypothesis_id, cand.person_id))
+                if row is not None:
+                    out["promotion"] = {"promoted_by": row.promoted_by, "reason": row.reason, "at": row.at,
+                                        "case_fingerprint": row.case_fingerprint,
+                                        "current": row.case_fingerprint == cand.case_fingerprint}
         return JSONResponse(data)
 
     @app.get("/runlog")
@@ -858,6 +929,8 @@ def create_app(
             reason = (body.reason or "").strip() or None
             if body.decision == "rejected" and reason is None:
                 raise ApiError(400, "reason_required", "A reason is required to reject a finding.")
+            if body.decision == "approved":
+                check_promotion(f, state)
             auth = state.authorization(f)
             if auth is not None:
                 if body.decision == "approved":
@@ -1022,6 +1095,97 @@ def create_app(
             log.info("withdrawal requested (not sent): %s", accusation_id)
             return JSONResponse({"accusation_id": accusation_id, "finding_id": acc.finding_id,
                                  "status": "withdrawal_requested"}, status_code=202)
+
+    # -- auditor promotion of a strong candidate (task 19a): records a decision, sends and authorises nothing --
+
+    def candidate_of(snap: Snapshot, hypothesis_id: str, person_id: str) -> Any:
+        hyp = next((h for h in snap.hypotheses if h.hypothesis_id == hypothesis_id), None)
+        if hyp is None or person_id not in {p.person_id for p in hyp.persons}:
+            raise ApiError(404, "not_found", f"No person {person_id} on hypothesis {hypothesis_id}.")
+        cand = next((c for c in snap.candidates or [] if c.hypothesis_id == hypothesis_id
+                     and c.person_id == person_id), None)
+        if cand is None:
+            raise ApiError(409, "not_promotable", f"{person_id} is not a strong candidate on {hypothesis_id}; only a "
+                                                  "strong candidate can be promoted.", details={"refusals": []})
+        return cand
+
+    @app.post("/candidates/{hypothesis_id}/promote")
+    def post_promote(hypothesis_id: str, body: PromoteBody) -> JSONResponse:
+        from auditclue.accuse import reason_problem
+
+        with store.session() as s:
+            s.require_intact()
+            snap = snapshot()
+            state = _State(s.rows, snap.run_id)
+            cand = candidate_of(snap, hypothesis_id, body.person_id)
+            if cand.refusals:
+                raise ApiError(409, "not_promotable", "This case can never be promoted as it stands: "
+                               + "; ".join(cand.refusals), details={"refusals": list(cand.refusals)})
+            if any(f.person_id == body.person_id and not f.promoted for f in snap.findings):
+                raise ApiError(409, "not_promotable", f"{body.person_id} already has a finding; no promotion is needed.",
+                               details={"refusals": ["the person already has a finding"]})
+            if body.case_fingerprint != cand.case_fingerprint:
+                raise ApiError(409, "case_changed", "The case changed since you read it; read it again.",
+                               details={"case_fingerprint": cand.case_fingerprint, "checks": list(cand.checks),
+                                        "missing_elements": list(cand.missing_elements)})
+            acked = list(body.acknowledged_checks)
+            if len(set(acked)) != len(acked) or sorted(acked) != sorted(cand.checks):
+                raise ApiError(409, "acknowledgement_incomplete", "Acknowledge exactly every open check of the case.",
+                               details={"missing": [c for c in cand.checks if c not in acked],
+                                        "unexpected": [c for c in dict.fromkeys(acked) if c not in cand.checks]})
+            if not cand.employee_no or body.employee_no.strip() != cand.employee_no:
+                raise ApiError(400, "employee_no_mismatch", "The employee number typed is not this person's.")
+            by = body.promoted_by.strip()
+            if not by or CONTROL_CHARS.search(by):
+                raise ApiError(400, "promoted_by_required", "Name the auditor who promotes (one line).")
+            problem = reason_problem(body.reason)
+            if problem:
+                raise ApiError(400, "reason_invalid", problem[0].upper() + problem[1:] + ".")
+            standing = state.promotions.get((hypothesis_id, body.person_id))
+            if standing is not None and standing.case_fingerprint == cand.case_fingerprint:
+                raise ApiError(409, "already_promoted", "This case is already promoted for its current evidence.")
+            if any(pid == body.person_id and hid != hypothesis_id for hid, pid in state.promotions):
+                raise ApiError(409, "person_already_promoted",
+                               f"{body.person_id} already has a standing promotion on another hypothesis.")
+            row = CandidatePromotedRow(**row_base(), run_id=snap.run_id, type="candidate_promoted",
+                                       hypothesis_id=hypothesis_id, person_id=body.person_id,
+                                       case_fingerprint=cand.case_fingerprint, promoted_by=by,
+                                       reason=body.reason.strip(), acknowledged_checks=acked)
+            s.append(row)
+            log.info("candidate promoted (nothing sent): %s on %s", body.person_id, hypothesis_id)
+            return JSONResponse({
+                "hypothesis_id": hypothesis_id, "person_id": body.person_id, "status": "promoted", "at": row.at,
+                "case_fingerprint": row.case_fingerprint,
+                "notice": "Promotion recorded. Nothing was sent or authorised. The finding appears, flagged as "
+                          "promoted, after the next export; it then needs review, the second factor and "
+                          "authorisation like any finding."})
+
+    @app.post("/candidates/{hypothesis_id}/promotion/revoke")
+    def post_revoke_promotion(hypothesis_id: str, body: RevokePromotionBody) -> JSONResponse:
+        with store.session() as s:
+            s.require_intact()
+            snap = snapshot()
+            state = _State(s.rows, snap.run_id)
+            if (hypothesis_id, body.person_id) not in state.promotions:
+                raise ApiError(409, "not_promoted", f"{body.person_id} has no standing promotion on {hypothesis_id}.")
+            by, reason = body.revoked_by.strip(), body.reason.strip()
+            if not by or not reason or CONTROL_CHARS.search(by + reason):
+                raise ApiError(400, "reason_required", "Name who revokes and say why (one line each).")
+            revoked = []
+            for f in snap.findings:
+                auth = state.authorization(f)
+                if f.promoted and f.hypothesis_id == hypothesis_id and f.person_id == body.person_id \
+                        and f.external_status == "not_accused" and auth is not None:
+                    s.append(AuthorizationRevokedRow(**row_base(), run_id=snap.run_id, type="authorization_revoked",
+                                                     finding_id=f.finding_id, fingerprint=fingerprint(f),
+                                                     batch_id=auth.batch_id, reason=f"promotion revoked: {reason}"))
+                    revoked.append(f.finding_id)
+            s.append(CandidatePromotionRevokedRow(**row_base(), run_id=snap.run_id,
+                                                  type="candidate_promotion_revoked", hypothesis_id=hypothesis_id,
+                                                  person_id=body.person_id, revoked_by=by, reason=reason))
+            log.info("promotion revoked: %s on %s", body.person_id, hypothesis_id)
+            return JSONResponse({"hypothesis_id": hypothesis_id, "person_id": body.person_id,
+                                 "status": "promotion_revoked", "authorizations_revoked": revoked})
 
     return app
 

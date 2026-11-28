@@ -457,3 +457,122 @@ def test_a_counter_fact_without_a_citable_source_stays_visible_as_a_gap(run):
     adapter.export(inv, out)
     hyp = next(h for h in snapshot_of(out)["hypotheses"] if h["hypothesis_id"] == case.hypothesis_id)
     assert any("An innocent explanation the reviewer must check." in g for g in hyp["gaps"])
+
+
+# --- task 19a: an auditor's promotion of a strong candidate -----------------------------------------
+
+PROMOTION_REASON = "The stores supervisor confirmed in writing that the culprit kept the extra claim on purpose."
+
+
+def demote_culprit(inv):
+    """The culprit one element short: every ready case of theirs loses its knowledge component and becomes a strong
+    candidate (what the gate gives route A without knowledge). Returns the first such case."""
+    cases = [c for c in inv.cases if c.person_id == CULPRIT and c.status == "ready"]
+    for c in cases:
+        c.status = "strong_candidate"
+        c.components = [x for x in c.components if x.name != "knowledge"]
+    return cases[0]
+
+
+def promote_body(cand, **kw):
+    return {"person_id": cand["person_id"], "promoted_by": "Avery Q. Ledgerwood", "reason": PROMOTION_REASON,
+            "acknowledged_checks": list(cand["checks"]), "case_fingerprint": cand["case_fingerprint"],
+            "employee_no": cand["employee_no"], **kw}
+
+
+def client_for(out):
+    app = create_app(out, out / "records", out / "documents", Settings(token="", gemini_keys=[]), twofa_mode="offline")
+    return TestClient(app, base_url="http://127.0.0.1", raise_server_exceptions=False)
+
+
+def test_a_promoted_strong_candidate_becomes_a_flagged_finding_and_lapses_with_its_evidence(run):
+    inv, out, _, _, pbc = run
+    case = demote_culprit(inv)
+    adapter.export(inv, out)
+    data = snapshot_of(out)
+    assert CULPRIT not in {f["person_id"] for f in data["findings"]}  # never a finding by itself
+    cand = next(c for c in data["candidates"] if c["person_id"] == CULPRIT and c["hypothesis_id"] == case.hypothesis_id)
+    assert cand["promotable"] and not cand["refusals"] and not cand["promoted"]
+    assert cand["missing_elements"] == ["knowledge not shown"] and cand["checks"] == accuse.promotion_checks(case)
+    assert cand["case_fingerprint"] == accuse.case_fingerprint(case)
+
+    client = client_for(out)
+    r = client.post(f"/candidates/{case.hypothesis_id}/promote", headers=JSON, json=promote_body(cand))
+    assert r.status_code == 200, r.text
+    assert accuse.load_approvals(approvals_path=out / "approvals.jsonl", run_id=data["run_id"]) == []
+    assert pbc.accuse_calls == 0
+
+    adapter.export(inv, out)
+    data = snapshot_of(out)
+    f = next(x for x in data["findings"] if x["person_id"] == CULPRIT)
+    assert f["promoted"] is True and f["missing_elements"] == ["knowledge not shown"]
+    assert f["promotion"]["reason"] == PROMOTION_REASON and f["promotion"]["promoted_by"] == "Avery Q. Ledgerwood"
+    assert f["hypothesis_id"] == case.hypothesis_id and f"\"{PROMOTION_REASON}\"" in f["accusation"]["reasoning"]
+    assert not accuse.FORBIDDEN.search(f["accusation"]["reasoning"])
+    hyp = next(h for h in data["hypotheses"] if h["hypothesis_id"] == case.hypothesis_id)
+    assert hyp["state"] == "READY_FOR_REVIEW"
+    assert next(c for c in data["candidates"] if c["hypothesis_id"] == case.hypothesis_id
+                and c["person_id"] == CULPRIT)["promoted"] is True
+    assert adapter.problems(Snapshot.model_validate(data), out / "records") == []
+    fp = documented_fingerprint(f)
+    again = adapter.export(inv, out)  # stable: same evidence, same finding, same approval hash
+    assert not again.snapshot_written and documented_fingerprint(
+        next(x for x in snapshot_of(out)["findings"] if x["person_id"] == CULPRIT)) == fp
+
+    # the normal path applies unchanged: review -> code -> authorise; the sender checks the promotion again
+    snap = client.get("/snapshot").json()
+    served = next(x for x in snap["findings"] if x["person_id"] == CULPRIT)
+    assert served["promoted"] is True and served["fingerprint"] == fp
+    assert next(c for c in snap["candidates"] if c["person_id"] == CULPRIT
+                and c["hypothesis_id"] == case.hypothesis_id)["promotion"]["current"] is True
+    assert client.post(f"/findings/{served['finding_id']}/review", headers=JSON,
+                       json={"decision": "approved", "reason": None, "fingerprint": fp}).status_code == 200
+    assert client.post("/accusations", headers=JSON,
+                       json={"finding_ids": [served["finding_id"]], "otp_code": None}).status_code == 202
+    source = accuse.ApprovalSource(approvals_path=out / "approvals.jsonl", run_id=snap["run_id"])
+    built = {c[0].person_id: (c, p) for c, p in cli.ready_payloads(inv, promotions=source.promotions())}
+    cases, payload = built[CULPRIT]
+    assert accuse.approval_fingerprint(cases[0].hypothesis_id, CULPRIT, payload) == fp
+    approval = accuse.check_send("practice", payload, cases[0], approvals=source.load(), promotions=source.promotions())
+    assert approval.source == "server"
+    adapter.export(inv, out)
+    hyp = next(h for h in snapshot_of(out)["hypotheses"] if h["hypothesis_id"] == case.hypothesis_id)
+    assert hyp["state"] == "APPROVED_FOR_SUBMISSION"
+
+    # the evidence changes: the promotion lapses, the finding disappears and the sender refuses
+    case.components[0].summary += " (and a second receipt)"
+    adapter.export(inv, out)
+    data = snapshot_of(out)
+    assert CULPRIT not in {x["person_id"] for x in data["findings"]}
+    hyp = next(h for h in data["hypotheses"] if h["hypothesis_id"] == case.hypothesis_id)
+    assert hyp["state"] == "SUSPICION"
+    snap = client.get("/snapshot").json()
+    assert next(c for c in snap["candidates"] if c["person_id"] == CULPRIT
+                and c["hypothesis_id"] == case.hypothesis_id)["promotion"]["current"] is False
+    with pytest.raises(accuse.AccuseRefused, match="promot"):
+        accuse.check_send("practice", payload, case, approvals=source.load(), promotions=source.promotions())
+    assert pbc.accuse_calls == 0
+
+
+def test_never_promotable_candidates_carry_their_refusals(run):
+    inv, out, _, strong, _ = run
+    case = demote_culprit(inv)
+    from auditclue.gate_counters import CounterFact
+
+    case.counter.append(CounterFact(counter_id="cf-rev", kind="reversal", clears=True,
+                                    question="The claim was reversed on the next payroll run."))
+    adapter.export(inv, out)
+    data = snapshot_of(out)
+    cand = next(c for c in data["candidates"] if c["person_id"] == CULPRIT and c["hypothesis_id"] == case.hypothesis_id)
+    assert not cand["promotable"] and any("reversal" in r for r in cand["refusals"])
+    client = client_for(out)
+    r = client.post(f"/candidates/{case.hypothesis_id}/promote", headers=JSON, json=promote_body(cand))
+    assert r.status_code == 409 and r.json()["error"]["code"] == "not_promotable"
+    assert not (out / "approvals.jsonl").exists() or not (out / "approvals.jsonl").read_text()
+    # a cleared person on a hypothesis is not a candidate at all
+    cleared = next(c for c in inv.cases if c.status == "cleared")
+    r = client.post(f"/candidates/{cleared.hypothesis_id}/promote", headers=JSON,
+                    json={**promote_body(cand), "person_id": cleared.person_id})
+    assert r.status_code == 409 and r.json()["error"]["code"] == "not_promotable"
+    # every strong candidate is listed (the fixture's own one too), with refusals when it lacks the basics
+    assert strong in {c["person_id"] for c in data["candidates"]}

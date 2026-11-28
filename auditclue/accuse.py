@@ -1,6 +1,7 @@
 """Accusations: the payload, its reasoning, approval-bound sending, reconciliation, withdrawal and the score.
 
-Only a `ready` case file (see `auditclue.gate`) is ever accused. The payload cites the case files'
+Only a `ready` case file (see `auditclue.gate`) is ever accused, or a strong candidate an auditor promoted by a
+recorded decision that still matches its evidence (see "auditor promotion" below). The payload cites the case files'
 `scheme_entry_ids` only (entries an established payment fact ties to the scheme; never the requested entry,
 lead entries or ledger look-alikes) and the received documents holding the component facts, most decisive first.
 
@@ -628,27 +629,37 @@ def _acceptable(template: str, reworded: Reworded, people: PeopleGraph) -> bool:
 
 def write_reasoning(case: CaseFile, people: PeopleGraph, llm=None, *, facts: Iterable[Fact] | dict[str, Fact],
                     around: Iterable[CaseFile] = (), also: Iterable[CaseFile] = (), ledger: LedgerLike | None = None,
-                    received: set[str] | None = None) -> str:
+                    received: set[str] | None = None, promotion: "Promotion | None" = None) -> str:
     """The reasoning judges read: a deterministic template from the case's established facts, optionally
-    reworded by `llm` (kept only if it carries exactly the same IDs and names and stays in range)."""
+    reworded by `llm` (kept only if it carries exactly the same IDs and names and stays in range). For a promoted
+    strong candidate (`promotion`) one last sentence says which element rests on the auditor's judgement and quotes
+    their reason verbatim; that text is never reworded."""
     also, around = list(also), list(around)
     by_id = _with_case_facts(_facts_by_id(facts), [case, *also])
     received = set(case.received) if received is None else set(received)
     for c in also:
         received |= set(c.received)
+    judgement = ""
+    if promotion is not None:
+        person = people.by_id(case.person_id)
+        judgement = judgement_sentence(case, promotion, person.name if person else case.person_name or case.person_id)
+        llm = None
+    limit = MAX_REASONING - (len(judgement) + 1 if judgement else 0)
     entries = select_entries(case, by_id, people, also=also, ledger=ledger)
     docs = select_documents(case, by_id, received, also=also)
     extent = extent_sentence(case, people, by_id, [e.entry_id for e in entries], also=also, ledger=ledger)
     for compact in (0, 1, 2, 3):
         text = _drop_forbidden(_template(case, people, by_id, entries, docs, around, also, ledger, compact=compact,
                                          extent=extent))
-        if len(text) <= MAX_REASONING:
+        if len(text) <= limit:
             break
-    if len(text) > MAX_REASONING:  # still too long: whole sentences go from the end, never mid-quote
+    if len(text) > limit:  # still too long: whole sentences go from the end, never mid-quote
         sentences = _sentences(text)
-        while len(" ".join(sentences)) > MAX_REASONING and len(sentences) > 2:
+        while len(" ".join(sentences)) > limit and len(sentences) > 2:
             sentences.pop()
         text = " ".join(sentences)
+    if judgement:
+        return f"{text} {judgement}".strip()
     if llm is not None:
         try:
             result = llm.extract([REWORD_PROMPT, text], Reworded)
@@ -666,11 +677,22 @@ def write_reasoning(case: CaseFile, people: PeopleGraph, llm=None, *, facts: Ite
 
 
 def build_payload(case: CaseFile, people: PeopleGraph, reasoning: str, *, facts: Iterable[Fact] | dict[str, Fact],
-                  received: set[str], also: Iterable[CaseFile] = (), ledger: LedgerLike | None = None) -> dict:
-    """The API body for one person (their ready case, plus `also`: their other ready cases)."""
+                  received: set[str], also: Iterable[CaseFile] = (), ledger: LedgerLike | None = None,
+                  promotion: "Promotion | None" = None) -> dict:
+    """The API body for one person (their ready case, plus `also`: their other ready cases). A strong candidate
+    gets one only with a `promotion` that still holds for it (`promotion_for`), on its own, and only when the
+    reasoning quotes the auditor's reason."""
     also = list(also)
+    if promotion is not None:
+        if also:
+            raise ValueError("a promoted case is accused on its own, never merged with other cases")
+        if promotion_for(case, {(promotion.hypothesis_id, promotion.person_id): promotion}, people) is not promotion:
+            raise ValueError(f"the promotion of {case.person_id}/{case.hypothesis_id} does not hold (other case, "
+                             "changed evidence, unacknowledged checks, or a case that can never be promoted)")
+        if f'"{promotion.reason.strip()}' not in (reasoning or ""):
+            raise ValueError("the reasoning of a promoted case must quote the auditor's reason verbatim")
     for c in [case, *also]:
-        if c.status != "ready":
+        if c.status != "ready" and not (promotion is not None and c is case):
             raise ValueError(f"case {c.person_id}/{c.hypothesis_id} is {c.status}, not ready")
         if c.person_id != case.person_id:
             raise ValueError("every merged case must be about the same person")
@@ -824,7 +846,12 @@ ROW_KEYS = {  # type -> (required keys, optional keys), per API_CONTRACT.md "App
                                "fingerprints"}, set()),
     "authorization_revoked": ({"finding_id", "fingerprint", "batch_id", "reason"}, set()),
     "withdrawal_requested": ({"accusation_id", "finding_id"}, set()),
+    "candidate_promoted": ({"hypothesis_id", "person_id", "case_fingerprint", "promoted_by", "reason",
+                            "acknowledged_checks"}, set()),
+    "candidate_promotion_revoked": ({"hypothesis_id", "person_id", "revoked_by", "reason"}, set()),
 }
+PROMOTION_STRINGS = {"candidate_promoted": ("hypothesis_id", "person_id", "case_fingerprint", "promoted_by", "reason"),
+                     "candidate_promotion_revoked": ("hypothesis_id", "person_id", "revoked_by", "reason")}
 
 
 def read_server_approvals(path: Path) -> list[dict]:
@@ -857,6 +884,11 @@ def read_server_approvals(path: Path) -> list[dict]:
                     or not isinstance(row["twofa_verified"], bool) or row["profile"] not in ("practice", "final") \
                     or row["challenge_id"] is not None and not isinstance(row["challenge_id"], str):
                 raise ApprovalsDamaged(f"{path} line {number}: malformed accusation_authorized record")
+        if row["type"] in PROMOTION_STRINGS:
+            checks = row.get("acknowledged_checks", [])
+            if not all(isinstance(row[k], str) and row[k].strip() for k in PROMOTION_STRINGS[row["type"]]) \
+                    or not isinstance(checks, list) or not all(isinstance(c, str) for c in checks):
+                raise ApprovalsDamaged(f"{path} line {number}: malformed {row['type']} record")
         rows.append(row)
     return rows
 
@@ -927,6 +959,12 @@ class ApprovalSource:
     def load(self) -> list[Approval]:
         return load_approvals(approvals_path=self.approvals_path, approved_file=self.approved_file, run_id=self.run_id)
 
+    def promotions(self) -> dict[tuple[str, str], "Promotion"]:
+        """Standing auditor promotions in the server's approvals file (none without one; a preview file has none)."""
+        if self.approvals_path is None:
+            return {}
+        return load_promotions(Path(self.approvals_path), self.run_id)
+
     def locked(self):
         import contextlib
         import fcntl
@@ -943,6 +981,189 @@ class ApprovalSource:
                 finally:
                     fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
         return hold()
+
+
+# ---------------------------------------------------------------- auditor promotion (task 19a)
+#
+# A strong candidate (route B capped by the gate, or route A one element short) is never accused automatically. An
+# auditor may promote it by an explicit, recorded decision: a `candidate_promoted` row in the server's approvals file,
+# bound to the case's evidence (`case_fingerprint`) and to the checks they read (`acknowledged_checks`). The gate does
+# not change; while the promotion stands and still matches the case, `build_payload` builds the accusation and its
+# reasoning says, in one sentence, which element rests on the auditor's judgement, quoting their reason verbatim.
+# Review, second factor, authorisation and the sender's checks then apply exactly as for any finding.
+
+PROMOTABLE = "strong_candidate"
+REASON_MIN, REASON_MAX = 30, 600
+PROMOTED_BY_MAX = 80
+MISSING = {  # gate element -> (label shown to the auditor, what no document shows, as the reasoning says it)
+    "contradiction": ("contradiction not shown", "that the booking is wrong in substance"),
+    "own_benefit": ("benefit not shown", "a personal gain for {name}"),
+    "motive": ("no documented target", "a target these entries were needed to reach"),
+    "decision": ("decision not shown", "that {name} made or instructed the booking"),
+    "knowledge": ("knowledge not shown", "that {name} knew"),
+    "second_document": ("only one document", "a second document backing these points"),
+    "reviewed_method": ("method for this kind of misstatement not yet reviewed",
+                        "a reviewed method confirming this kind of misstatement"),
+}
+CONTROL_CHARS = re.compile(r"[\x00-\x1f\x7f]")
+
+
+class Promotion(BaseModel):
+    """A standing `candidate_promoted` row (the latest for its case, not revoked)."""
+
+    hypothesis_id: str
+    person_id: str
+    case_fingerprint: str
+    promoted_by: str
+    reason: str
+    acknowledged_checks: list[str] = Field(default_factory=list)
+    at: str = ""
+
+
+def case_fingerprint(case: CaseFile) -> str:
+    """SHA-256 of what the promotion rests on: status, components, counter-facts and answers, scheme entries and
+    their reasons, open checks, the held documents and the component facts. Any change lapses the promotion."""
+    facts = {f.fact_id: {"fact_id": f.fact_id, "document_id": f.document_id, "kind": f.kind, "quote": f.quote,
+                         "value": f.value, "person_id": f.person_id, "resolution": f.resolution,
+                         "established": established(f)}
+             for f in [*case.component_facts, *case.supporting]}
+    docs = {d for c in case.components for d in c.document_ids}
+    data = {"hypothesis_id": case.hypothesis_id, "person_id": case.person_id, "status": case.status,
+            "components": sorted((c.model_dump(mode="json") for c in case.components),
+                                 key=lambda d: json.dumps(d, sort_keys=True)),
+            "counter": sorted((c.model_dump(mode="json") for c in case.counter), key=lambda d: d["counter_id"]),
+            "answers": dict(sorted(case.answers.items())), "scheme_entry_ids": sorted(case.scheme_entry_ids),
+            "scheme_entry_reasons": dict(sorted(case.scheme_entry_reasons.items())),
+            "open_checks": list(case.open_checks), "received": sorted(set(case.received) & docs),
+            "facts": [facts[k] for k in sorted(facts)]}
+    return hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()
+
+
+def _missing_keys(case: CaseFile) -> list[str]:
+    """The elements the gate did not find (keys of MISSING), read with the gate's own rules."""
+    from auditclue.gate import CORE, ROUTE_B, ROUTE_B_MAX_STATUS, present, route_a_complete
+
+    have = present(case)
+    received = set(case.received)
+    if case.hypothesis.no_cash and not route_a_complete(have):
+        keys = [n for n in ROUTE_B if n not in have]
+        if not keys:
+            docs = {d for c in case.components if c.name in ROUTE_B and c.name != "motive" for d in c.document_ids
+                    if d in received}
+            if len(docs) < 2:
+                keys.append("second_document")
+            if ROUTE_B_MAX_STATUS != "ready":
+                keys.append("reviewed_method")
+        return keys
+    keys = [n for n in CORE if n not in have]
+    if not keys and len({d for c in case.components if c.name in CORE for d in c.document_ids if d in received}) < 2:
+        keys.append("second_document")
+    return keys
+
+
+def missing_elements(case: CaseFile) -> list[str]:
+    """What the gate did not find, in short labels (e.g. "no documented target", "benefit not shown")."""
+    return [MISSING[k][0] for k in _missing_keys(case)]
+
+
+def promotion_checks(case: CaseFile) -> list[str]:
+    """What the auditor must confirm having read: every open check and every counter-fact text, in case order."""
+    return list(dict.fromkeys([*case.open_checks, *(c.question for c in case.counter)]))
+
+
+def reason_problem(text) -> str | None:
+    """Why `text` cannot be a promotion reason (None when it can). It is quoted verbatim in the reasoning."""
+    if not isinstance(text, str):
+        return "the reason must be text"
+    t = text.strip()
+    if len(t) < REASON_MIN:
+        return f"the reason must be at least {REASON_MIN} characters, in the auditor's own words"
+    if len(t) > REASON_MAX:
+        return f"the reason must be at most {REASON_MAX} characters"
+    if CONTROL_CHARS.search(t):
+        return "the reason must be one line without control characters"
+    if '"' in t:
+        return "the reason must not contain double quotes (the reasoning quotes it)"
+    m = FORBIDDEN.search(t)
+    if m:
+        return f"the reason uses a word that does not belong in an accusation ({m.group(0)!r})"
+    return None
+
+
+def promotion_refusals(case: CaseFile, people: PeopleGraph | None = None) -> list[str]:
+    """Why this case can never be promoted as it stands (empty when it can). Any unanswered counter-fact blocks."""
+    from auditclue.gate import unanswered
+    from auditclue.roles import resolved
+
+    out = []
+    if case.status != PROMOTABLE:
+        out.append(f"the case is {case.status}; only a strong candidate can be promoted")
+    for c in unanswered(case):
+        out.append(f"blocking counter-fact ({c.kind}): {c.question}")
+    by_id = {f.fact_id: f for f in case.component_facts}
+    if not any(i in by_id and established(by_id[i]) for c in case.components for i in c.fact_ids):
+        out.append("no evidence component rests on an established fact")
+    if not any(resolved(f) and f.person_id == case.person_id for f in [*case.component_facts, *case.supporting]):
+        out.append("no established fact links this person by ID or exact staff name")
+    if not case.scheme_entry_ids:
+        out.append("no ledger entry is tied to the scheme by a document")
+    if not {d for c in case.components for d in c.document_ids} & set(case.received):
+        out.append("no document holding the case's facts has been received")
+    if not _missing_keys(case):
+        out.append("no missing element can be named, so nothing would rest on the auditor's judgement")
+    if people is not None:
+        person = people.by_id(case.person_id)
+        if person is None or not person.name:
+            out.append("the person is not in the staff directory")
+        elif not person.employee_no:
+            out.append("the person has no employee number to confirm")
+    return out
+
+
+def promotion_for(case: CaseFile, promotions: dict | None, people: PeopleGraph | None = None) -> Promotion | None:
+    """The standing promotion of this case if it still holds: same evidence, every check acknowledged, a valid reason,
+    and nothing that makes the case unpromotable. Otherwise None (never promoted, revoked or lapsed)."""
+    p = (promotions or {}).get((case.hypothesis_id, case.person_id))
+    if p is None or p.hypothesis_id != case.hypothesis_id or p.person_id != case.person_id:
+        return None
+    if p.case_fingerprint != case_fingerprint(case) or sorted(p.acknowledged_checks) != sorted(promotion_checks(case)):
+        return None
+    if reason_problem(p.reason) or p.reason != p.reason.strip() or not p.promoted_by.strip():
+        return None
+    if promotion_refusals(case, people):
+        return None
+    return p
+
+
+def judgement_sentence(case: CaseFile, promotion: Promotion, name: str) -> str:
+    """One sentence: which element rests on the auditor's judgement, with their reason quoted verbatim."""
+    phrases = [MISSING[k][1].format(name=name) for k in _missing_keys(case)]
+    joined = phrases[0] if len(phrases) == 1 else ", ".join(phrases[:-1]) + " or " + phrases[-1]
+    reason = promotion.reason.strip()
+    return (f"No document shows {joined}; the auditor concluded, on their own judgement and not on a document, that "
+            f"{name} is responsible, because: \"{reason}\"" + ("" if reason[-1] in ".!?" else "."))
+
+
+def load_promotions(path: Path, run_id: str | None) -> dict[tuple[str, str], Promotion]:
+    """(hypothesis, person) -> the standing promotion of `run_id`: the latest `candidate_promoted` row later in the
+    file than any `candidate_promotion_revoked` row for it. A damaged file raises ApprovalsDamaged."""
+    if not run_id:
+        raise ValueError("reading promotions needs the snapshot's run_id")
+    if not Path(path).exists():
+        return {}
+    out: dict[tuple[str, str], Promotion] = {}
+    for row in read_server_approvals(Path(path)):
+        if row["run_id"] != run_id or row["type"] not in PROMOTION_STRINGS:
+            continue
+        key = (row["hypothesis_id"], row["person_id"])
+        if row["type"] == "candidate_promoted":
+            out[key] = Promotion(hypothesis_id=row["hypothesis_id"], person_id=row["person_id"],
+                                 case_fingerprint=row["case_fingerprint"], promoted_by=row["promoted_by"],
+                                 reason=row["reason"], acknowledged_checks=list(row["acknowledged_checks"]),
+                                 at=row["at"])
+        else:
+            out.pop(key, None)
+    return out
 
 
 # ---------------------------------------------------------------- sending
@@ -973,13 +1194,26 @@ def validate_payload(payload: dict, case: CaseFile) -> None:
 
 def check_send(dataset: str, payload: dict, case: CaseFile, *, also: Iterable[CaseFile] = (),
                approvals: list[Approval] = (), allow_final: bool = False, confirm: bool = False,
-               accept_offline_approval: bool = False, ignore_standing: bool = False) -> Approval:
+               accept_offline_approval: bool = False, ignore_standing: bool = False,
+               promotions: dict | None = None) -> Approval:
     """The approval this send rests on, or AccuseRefused when the rules forbid sending this payload now.
-    `ignore_standing` skips only the one-standing-accusation rule (for `replace`, which withdraws it)."""
+    `ignore_standing` skips only the one-standing-accusation rule (for `replace`, which withdraws it).
+    A strong candidate is sent only on its own, with a standing promotion (`promotions`, from the server's approvals
+    file) that still holds for its current evidence, and a reasoning that quotes the auditor's reason."""
     also = list(also)
     for c in [case, *also]:
-        if c.status != "ready":
-            raise AccuseRefused(f"case {c.person_id}/{c.hypothesis_id} is {c.status}; only a ready case is accused")
+        if c.status == "ready":
+            continue
+        if c.status == PROMOTABLE and c is case and not also:
+            promoted = promotion_for(c, promotions)
+            if promoted is None:
+                raise AccuseRefused(f"case {c.person_id}/{c.hypothesis_id} is a strong candidate with no standing "
+                                    "promotion for its current evidence (never promoted, revoked or lapsed)")
+            if f'"{promoted.reason.strip()}' not in (payload.get("reasoning") or ""):
+                raise AccuseRefused(f"case {c.person_id}/{c.hypothesis_id}: the reasoning does not quote the auditor's "
+                                    "promotion reason")
+            continue
+        raise AccuseRefused(f"case {c.person_id}/{c.hypothesis_id} is {c.status}; only a ready case is accused")
     if dataset == "final" and not (allow_final and confirm):
         raise AccuseRefused("dataset final needs both allow_final and confirm")
     validate_payload(payload, case)
@@ -1054,10 +1288,12 @@ def mark_not_sent(dataset: str, person: str) -> int:
 
 def send(dataset: str, payload: dict, settings: Settings, *, case: CaseFile, also: Iterable[CaseFile] = (),
          approvals: "list[Approval] | ApprovalSource" = (), allow_final: bool = False, confirm: bool = False,
-         accept_offline_approval: bool = False, transport: httpx.BaseTransport | None = None) -> dict:
+         accept_offline_approval: bool = False, transport: httpx.BaseTransport | None = None,
+         promotions: dict | None = None) -> dict:
     """POST one approved accusation after `reconcile` and `check_send`; every attempt goes to accusations.jsonl.
-    With an `ApprovalSource` the approvals are re-read from disk under the file lock immediately before the
-    POST. A timeout or a 5xx/429 is recorded as an unknown outcome, which blocks this person until reconciled."""
+    With an `ApprovalSource` the approvals and the promotions are re-read from disk under the file lock immediately
+    before the POST (`promotions` is used only with a plain list of approvals). A timeout or a 5xx/429 is recorded as
+    an unknown outcome, which blocks this person until reconciled."""
     also = list(also)
     meta = {"person_id": case.person_id, "hypothesis_ids": _hypothesis_ids(case, also),
             "statuses": [c.status for c in [case, *also]], "dataset": dataset}
@@ -1069,10 +1305,12 @@ def send(dataset: str, payload: dict, settings: Settings, *, case: CaseFile, als
         try:
             try:
                 current = source.load() if source is not None else list(approvals)
+                promoted = source.promotions() if source is not None else dict(promotions or {})
             except ApprovalsDamaged as exc:
                 raise AccuseRefused(f"the approvals file is damaged at send time: {exc}") from None
             approval = check_send(dataset, payload, case, also=also, approvals=current, allow_final=allow_final,
-                                  confirm=confirm, accept_offline_approval=accept_offline_approval)
+                                  confirm=confirm, accept_offline_approval=accept_offline_approval,
+                                  promotions=promoted)
         except AccuseRefused as exc:
             _append(dataset, {"at": _now(), **meta, "refused": str(exc), "payload": payload})
             raise
@@ -1155,8 +1393,9 @@ def replace(dataset: str, person_id: str, payload: dict, settings: Settings, *, 
     if not standing:
         raise AccuseRefused(f"{person_id} has no standing accusation to replace")
     current = approvals.load() if isinstance(approvals, ApprovalSource) else list(approvals)
+    promoted = approvals.promotions() if isinstance(approvals, ApprovalSource) else {}
     check_send(dataset, payload, case, also=also, approvals=current, allow_final=allow_final, confirm=confirm,
-               accept_offline_approval=accept_offline_approval, ignore_standing=True)
+               accept_offline_approval=accept_offline_approval, ignore_standing=True, promotions=promoted)
     for record in standing:
         withdraw(dataset, record["response"]["accusation_id"], settings, allow_final=allow_final, confirm=confirm,
                  transport=transport)

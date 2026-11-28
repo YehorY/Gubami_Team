@@ -26,7 +26,10 @@ State mapping (case-file status -> contract state; also in API_CONTRACT.md):
 A person (node) and a person-subject edge take the strongest state of their own cases on the same scale, with
 `strong_candidate` / `held` / an `open` case that has evidence components -> SUSPICION, only cleared cases ->
 CLEARED_FOR_HYPOTHESIS, and everything else (a clerk who only keyed the entries) -> UNFLAGGED.
-`strong_candidate` and `held` cases never become findings: they carry no sendable accusation.
+`strong_candidate` and `held` cases never become findings by themselves: they carry no sendable accusation. The one
+exception (task 19a) is a strong candidate with a standing auditor promotion in approvals.jsonl that still matches its
+evidence: it becomes a finding flagged `promoted: true` with its `missing_elements`; every strong candidate is listed
+in `candidates[]` with what promoting it needs and why it may never be promoted.
 """
 
 from __future__ import annotations
@@ -556,6 +559,20 @@ def _approved_fingerprints(out_dir: Path, run_id: str, notes: list[str]) -> set[
         return set()
 
 
+def _promotions(out_dir: Path, run_id: str, notes: list[str]) -> dict:
+    """Standing auditor promotions in the run directory's approvals.jsonl (task 19a); a damaged file promotes nothing."""
+    from auditclue import accuse
+
+    path = out_dir / "approvals.jsonl"
+    if not path.exists():
+        return {}
+    try:
+        return accuse.load_promotions(path, run_id)
+    except Exception as exc:  # noqa: BLE001 - fails closed, like the approvals
+        notes.append(f"approvals.jsonl promotions not used: {type(exc).__name__}")
+        return {}
+
+
 def _standing(dataset: str) -> list[dict]:
     from auditclue import accuse
 
@@ -728,7 +745,8 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
     cases_by_h: dict[str, list] = {}
     for c in inv.cases:
         cases_by_h.setdefault(c.hypothesis_id, []).append(c)
-    built = ready_payloads(inv, llm=None)
+    promotions = _promotions(Path(out_dir), run_id, notes)
+    built = ready_payloads(inv, llm=None, promotions=promotions)
     entry_ids: set[str] = set()
     for h in hyps:
         entry_ids |= set(h.entry_ids)
@@ -759,6 +777,7 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
 
     findings, accusation_rows, finding_state, finding_of_hyp = [], [], {}, {}
     finding_cases: dict[str, list] = {}
+    promoted_keys: set[tuple[str, str]] = set()
     ready_people = {c.person_id for c in inv.cases if c.status == "ready"}
     for cases, payload in built:
         primary = cases[0]
@@ -782,14 +801,21 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
         finding_cases[fid] = cases
         for c in cases:
             finding_of_hyp.setdefault(c.hypothesis_id, []).append(state)
-        findings.append({
+        finding = {
             "finding_id": fid, "hypothesis_id": primary.hypothesis_id, "person_id": pid,
             "responsibility_basis": _contract_roles(cases), "verification_status": "passed", "failed_checks": [],
             "suspected_exposure": round(amounts, 2), "verified_loss": None, "policy_refs": [], "accusation": preview,
             "review": {"decision": None, "reason": None, "at": None},
             "external_status": "accused" if sent is not None else "not_accused",
             "accusation_id": response.get("accusation_id") if sent is not None else None,
-        })
+        }
+        if primary.status != "ready":  # a strong candidate an auditor promoted (ready_payloads checked it holds)
+            holds = promotions[(primary.hypothesis_id, pid)]
+            promoted_keys.add((primary.hypothesis_id, pid))
+            finding |= {"promoted": True, "missing_elements": accuse.missing_elements(primary),
+                        "promotion": {"promoted_by": holds.promoted_by, "reason": holds.reason, "at": _ts(holds.at),
+                                      "case_fingerprint": holds.case_fingerprint}}
+        findings.append(finding)
         approval = (sent or {}).get("approval") or {}
         accusation_rows.append({
             "accusation_id": response.get("accusation_id") if sent is not None else None, "finding_id": fid,
@@ -804,6 +830,23 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
     unbuilt = ready_people - set(finding_state)
     for pid in sorted(unbuilt):
         notes.append(f"{pid} has a ready case but no accusation could be built for it; shown as a candidate")
+
+    # strong candidates (task 19a): what an auditor promoting one must see, and why some never can be
+    candidates = []
+    for c in sorted((c for c in inv.cases if c.status == accuse.PROMOTABLE and c.person_id),
+                    key=lambda c: (c.hypothesis_id, c.person_id)):
+        person = people.by_id(c.person_id) if people is not None else None
+        refusals = accuse.promotion_refusals(c, people)
+        if c.person_id in ready_people:
+            refusals.append("the person already has a case that passed the evidence check (no promotion needed)")
+        key = (c.hypothesis_id, c.person_id)
+        if key in promotions and key not in promoted_keys and accuse.promotion_for(c, promotions, people) is not None:
+            notes.append(f"{c.person_id} on {c.hypothesis_id}: promoted, but no accusation could be built for it")
+        candidates.append({"hypothesis_id": c.hypothesis_id, "person_id": c.person_id,
+                           "employee_no": person.employee_no if person else "", "status": c.status,
+                           "case_fingerprint": accuse.case_fingerprint(c), "missing_elements": accuse.missing_elements(c),
+                           "checks": accuse.promotion_checks(c), "refusals": refusals, "promotable": not refusals,
+                           "promoted": key in promoted_keys and not refusals})
 
     # hypotheses
     scores = _scores(inv)
@@ -839,6 +882,8 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
             if c.status in ("strong_candidate", "held") or (c.status == "ready" and c.person_id in unbuilt):
                 label = {"strong_candidate": "strong candidate, not ready to accuse", "held": "held for review",
                          "ready": "passed the evidence check, but no accusation could be built"}[c.status]
+                if (c.hypothesis_id, c.person_id) in promoted_keys:
+                    label = "strong candidate, promoted by the auditor (part of the finding rests on their judgement)"
                 gaps.append(f"{who} ({c.person_id}): {label}" + (f": {'; '.join(c.reasons)}" if c.reasons else ""))
             gaps += list(c.gaps)
             for req in c.document_requests:
@@ -977,7 +1022,8 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
         entries = edge["entries"] | edge["benefit"]
         links = list({link["evidence_id"]: link for link in edge["links"]}.values())
         state = _person_state(edge["cases"], {}, pid)
-        if finding_state.get(pid) and any(c.status == "ready" for c in edge["cases"]):
+        if finding_state.get(pid) and any(c.status == "ready" or (c.hypothesis_id, c.person_id) in promoted_keys
+                                          for c in edge["cases"]):
             state = finding_state[pid]
         edge_rows.append({
             "edge_id": eid, "person_id": pid, "subject_id": edge["subject_id"],
@@ -1026,6 +1072,7 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
                       "cache_hit": False, "is_control": False}
                      for r in requests],
         "accusations": accusation_rows,
+        "candidates": candidates,
     }
     if ctx.dropped_refs:
         notes.append("evidence left out because its ref does not resolve: " +

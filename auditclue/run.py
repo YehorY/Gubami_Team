@@ -287,8 +287,11 @@ def cmd_cases(args: argparse.Namespace) -> None:
         inv.close()
 
 
-def ready_payloads(inv, *, llm=None, person: str | None = None) -> list[tuple[list, dict]]:
-    """(the person's ready cases, payload) for every person with a ready case (or only `person`)."""
+def ready_payloads(inv, *, llm=None, person: str | None = None, promotions: dict | None = None
+                   ) -> list[tuple[list, dict]]:
+    """(the person's ready cases, payload) for every person with a ready case (or only `person`), then
+    ([the promoted case], payload) for every person with no ready case and exactly one standing auditor promotion
+    (`promotions`, from `accuse.load_promotions`) that still holds for its strong-candidate case."""
     from auditclue import accuse
     from auditclue.cases import load_pbc_log
 
@@ -312,12 +315,35 @@ def ready_payloads(inv, *, llm=None, person: str | None = None) -> list[tuple[li
             print(f"# {cases[0].person_name} ({pid}): no payload: {exc}")
             continue
         out.append((cases, payload))
+    promoted: dict[str, list] = {}
+    for case in inv.cases:
+        if case.status != accuse.PROMOTABLE or case.person_id in by_person or (person is not None
+                                                                              and case.person_id != person):
+            continue
+        holds = accuse.promotion_for(case, promotions, inv.people)
+        if holds is not None:
+            promoted.setdefault(case.person_id, []).append((case, holds))
+    for pid, items in promoted.items():
+        if len(items) != 1:
+            print(f"# {pid}: {len(items)} standing promotions; none is used (one promoted case per person)")
+            continue
+        case, holds = items[0]
+        around = [c for c in inv.cases if c.hypothesis_id == case.hypothesis_id and c.person_id != pid]
+        try:
+            reasoning = accuse.write_reasoning(case, inv.people, None, facts=facts, around=around, ledger=ledger,
+                                               received=received, promotion=holds)
+            payload = accuse.build_payload(case, inv.people, reasoning, facts=facts, received=received, ledger=ledger,
+                                           promotion=holds)
+        except ValueError as exc:
+            print(f"# {case.person_name} ({pid}): promoted, but no payload: {exc}")
+            continue
+        out.append(([case], payload))
     return out
 
 
 def accuse_ready(inv, *, send: bool = False, allow_final: bool = False, confirm: bool = False, llm=None,
                  transport=None, approvals=None, accept_offline_approval: bool = False, person: str | None = None,
-                 out: Path | None = None, ask=input) -> list[dict]:
+                 out: Path | None = None, ask=input, promotions: dict | None = None) -> list[dict]:
     """Print the payload for every person with a ready case (`out`: also write them as a preview file to
     approve; never together with `send`). With `send`, send only payloads whose exact fingerprint is approved;
     the payload is rebuilt without any LLM and compared, and `approvals` (an `ApprovalSource` or a list) is
@@ -331,7 +357,7 @@ def accuse_ready(inv, *, send: bool = False, allow_final: bool = False, confirm:
         raise ValueError("no rewording at send time")
     if send and out is not None:
         raise ValueError("sending never writes a preview or approval file")
-    built = ready_payloads(inv, llm=llm, person=person)
+    built = ready_payloads(inv, llm=llm, person=person, promotions=promotions)
     previews, responses = [], []
     for cases, payload in built:
         record = accuse.preview_record(cases[0], payload, cases[1:])
@@ -360,7 +386,8 @@ def accuse_ready(inv, *, send: bool = False, allow_final: bool = False, confirm:
             response = accuse.send(inv.dataset, payload, inv.settings, case=cases[0], also=cases[1:],
                                    approvals=approvals if isinstance(approvals, accuse.ApprovalSource)
                                    else list(approvals or []), allow_final=allow_final, confirm=confirm,
-                                   accept_offline_approval=accept_offline_approval, transport=transport)
+                                   accept_offline_approval=accept_offline_approval, transport=transport,
+                                   promotions=promotions)
         except (accuse.AccuseRefused, accuse.AccuseError) as exc:
             print(f"# not sent: {exc}")
             continue
@@ -413,6 +440,7 @@ def cmd_accuse(args: argparse.Namespace) -> None:
     try:
         if args.approved or args.approvals:
             approvals.load()  # fail early on damage; it is read again immediately before each send
+        promotions = approvals.promotions()  # auditor promotions (server file only); re-read before each send
     except accuse.ApprovalsDamaged as exc:
         print(f"refusing everything: the approvals file is damaged ({exc})", file=sys.stderr)
         sys.exit(2)
@@ -420,7 +448,7 @@ def cmd_accuse(args: argparse.Namespace) -> None:
     try:
         inv.prepare()
         if args.replace:
-            built = ready_payloads(inv, person=args.replace)
+            built = ready_payloads(inv, person=args.replace, promotions=promotions)
             if not built:
                 print(f"# {args.replace} has no ready case")
                 return
@@ -436,9 +464,150 @@ def cmd_accuse(args: argparse.Namespace) -> None:
         llm = _llm(argparse.Namespace(no_llm=not args.reword), inv.settings) if not args.send else None
         accuse_ready(inv, send=args.send, allow_final=args.allow_final, confirm=args.confirm, llm=llm,
                      approvals=approvals, accept_offline_approval=args.accept_offline_approval, person=args.person,
-                     out=args.out)
+                     out=args.out, promotions=promotions)
     finally:
         inv.close()
+
+
+# ---------------------------------------------------------------- auditor promotion (task 19a)
+
+
+def _refuse(message: str) -> None:
+    print(f"refusing: {message}", file=sys.stderr)
+    sys.exit(2)
+
+
+def _promotion_target(args: argparse.Namespace) -> tuple[Path, str]:
+    """(the server's approvals file, the snapshot's run_id) for the run directory."""
+    import json
+
+    from auditclue import api
+
+    run_dir = args.run_dir or Path("out") / args.dataset
+    path = args.approvals_file or api.default_approvals_path(run_dir)
+    if Path(path).resolve().is_relative_to(api.TESTS_DIR.resolve()):
+        _refuse("the approvals file must not be inside the repository's tests/ directory")
+    try:
+        run_id = json.loads((run_dir / "snapshot.json").read_text(encoding="utf-8")).get("run_id")
+    except (OSError, ValueError, AttributeError):
+        run_id = None
+    if not isinstance(run_id, str) or not run_id:
+        _refuse(f"no snapshot.json with a run_id in {run_dir} (export the dataset first)")
+    return Path(path), run_id
+
+
+def _auditor_name(text: str) -> str:
+    from auditclue import accuse
+
+    name = (text or "").strip()
+    if not name or len(name) > accuse.PROMOTED_BY_MAX or accuse.CONTROL_CHARS.search(name):
+        _refuse(f"--by must name the auditor (1-{accuse.PROMOTED_BY_MAX} characters, one line)")
+    return name
+
+
+def cmd_cases_promote(args: argparse.Namespace) -> None:
+    """Promote one strong candidate by an explicit, recorded decision. Prints the case, every missing element and
+    every check first, needs --ack-all and the person's employee number typed, then appends one `candidate_promoted`
+    row to the server's approvals file. Sends nothing and authorises nothing."""
+    import time
+
+    from auditclue import accuse, api
+
+    path, run_id = _promotion_target(args)
+    problem = accuse.reason_problem(args.reason)
+    if problem:
+        _refuse(problem)
+    by, reason = _auditor_name(args.by), args.reason.strip()
+    inv = _investigation(args)
+    try:
+        inv.prepare()
+        case = next((c for c in inv.cases if c.hypothesis_id == args.hypothesis and c.person_id == args.person), None)
+        if case is None:
+            _refuse(f"{args.person} has no case on {args.hypothesis}")
+        print("\n".join(_case_lines(case)))
+        print("missing elements (the gate did not find them; with a promotion they rest on your judgement):")
+        for label in accuse.missing_elements(case) or ["(none named)"]:
+            print(f"  - {label}")
+        checks = accuse.promotion_checks(case)
+        print("open checks and counter-facts you confirm having read (--ack-all):")
+        for i, text in enumerate(checks, start=1):
+            print(f"  {i}. {text}")
+        if not checks:
+            print("  (none)")
+        for req in case.document_requests:
+            if isinstance(req, dict):
+                print(f"  document that would decide it: {req.get('kind') or 'document'}: {req.get('reason') or ''}")
+        refusals = accuse.promotion_refusals(case, inv.people)
+        if any(c.person_id == case.person_id and c.status == "ready" for c in inv.cases):
+            refusals.append("the person already has a case that passed the evidence check (no promotion needed)")
+        for text in refusals:
+            print(f"never promotable as it stands: {text}")
+        if refusals:
+            _refuse("this case cannot be promoted")
+        if not args.ack_all:
+            _refuse("confirm with --ack-all that you read every check above")
+        person = inv.people.by_id(case.person_id)
+        typed = input(f"type the employee number of {person.name} to promote this case: ").strip()
+        if typed != person.employee_no:
+            _refuse(f"{person.name} was not confirmed; nothing recorded")
+        fingerprint = accuse.case_fingerprint(case)
+        with api.ApprovalStore(path).session() as s:
+            try:
+                s.require_intact()
+            except api.ApiError as exc:
+                _refuse(exc.message)
+            state = api._State(s.rows, run_id)
+            standing = state.promotions.get((case.hypothesis_id, case.person_id))
+            if standing is not None and standing.case_fingerprint == fingerprint:
+                _refuse("this case is already promoted for its current evidence")
+            if any(pid == case.person_id and hid != case.hypothesis_id for hid, pid in state.promotions):
+                _refuse("this person already has a standing promotion on another hypothesis (one per person)")
+            s.append(api.CandidatePromotedRow(
+                v=1, at=api._iso(time.time()), run_id=run_id, type="candidate_promoted",
+                hypothesis_id=case.hypothesis_id, person_id=case.person_id, case_fingerprint=fingerprint,
+                promoted_by=by, reason=reason, acknowledged_checks=checks))
+        print(f"promotion recorded in {path.name} for {person.name} ({case.person_id}) on {case.hypothesis_id}. "
+              "Nothing was sent and nothing was authorised. The next export shows it as a finding flagged "
+              "'promoted'; it then needs review, the second factor and authorisation like any finding, and "
+              "`accuse --send --approvals` sends it only while this promotion still matches the evidence.")
+    finally:
+        inv.close()
+
+
+def cmd_cases_revoke_promotion(args: argparse.Namespace) -> None:
+    """Revoke a standing promotion (and any pending authorisation of its finding in the current snapshot)."""
+    import time
+
+    from auditclue import api
+
+    path, run_id = _promotion_target(args)
+    by, reason = _auditor_name(args.by), (args.reason or "").strip()
+    if not reason or api.CONTROL_CHARS.search(reason):
+        _refuse("--reason must say why (one line)")
+    run_dir = args.run_dir or Path("out") / args.dataset
+    try:
+        snap = api._parse_snapshot((run_dir / "snapshot.json").read_bytes())
+    except (OSError, ValueError):
+        snap = None
+    with api.ApprovalStore(path).session() as s:
+        try:
+            s.require_intact()
+        except api.ApiError as exc:
+            _refuse(exc.message)
+        state = api._State(s.rows, run_id)
+        if (args.hypothesis, args.person) not in state.promotions:
+            _refuse(f"{args.person} has no standing promotion on {args.hypothesis}")
+        for f in (snap.findings if snap is not None and snap.run_id == run_id else []):
+            auth = state.authorization(f)
+            if f.promoted and f.hypothesis_id == args.hypothesis and f.person_id == args.person and auth is not None:
+                s.append(api.AuthorizationRevokedRow(v=1, at=api._iso(time.time()), run_id=run_id,
+                                                     type="authorization_revoked", finding_id=f.finding_id,
+                                                     fingerprint=api.fingerprint(f), batch_id=auth.batch_id,
+                                                     reason=f"promotion revoked: {reason}"))
+        s.append(api.CandidatePromotionRevokedRow(v=1, at=api._iso(time.time()), run_id=run_id,
+                                                  type="candidate_promotion_revoked", hypothesis_id=args.hypothesis,
+                                                  person_id=args.person, revoked_by=by, reason=reason))
+    print(f"promotion of {args.person} on {args.hypothesis} revoked in {path.name}; the sender will not send it.")
 
 
 def cmd_score(args: argparse.Namespace) -> None:
@@ -496,6 +665,22 @@ def _investigation_parsers(commands) -> None:
     cases_parser.add_argument("dataset", choices=DATASETS)
     cases_parser.add_argument("--status", choices=("open", "strong_candidate", "ready", "cleared", "held"))
     cases_parser.set_defaults(func=cmd_cases)
+    for name, func, text in (("promote", cmd_cases_promote, "`cases promote`: an auditor promotes one strong candidate "
+                                                            "by a recorded decision (sends nothing)"),
+                             ("revoke-promotion", cmd_cases_revoke_promotion,
+                              "`cases revoke-promotion`: revoke a standing promotion (sends nothing)")):
+        sub = commands.add_parser(f"cases-{name}", help=text)
+        sub.add_argument("dataset", choices=DATASETS)
+        sub.add_argument("--hypothesis", required=True, help="hypothesis id (H-...)")
+        sub.add_argument("--person", required=True, help="person id")
+        sub.add_argument("--by", required=True, help="the auditor's name, as recorded")
+        sub.add_argument("--reason", required=True, help="the auditor's own words (promote: at least 30 characters, "
+                                                         "quoted verbatim in the accusation)")
+        sub.add_argument("--run-dir", type=Path, help="the run directory the API serves (default: out/<dataset>)")
+        sub.add_argument("--approvals-file", type=Path, help="default: the API server's default for the run dir")
+        if name == "promote":
+            sub.add_argument("--ack-all", action="store_true", help="confirm you read every open check printed")
+        sub.set_defaults(func=func)
     accuse_parser = commands.add_parser("accuse", help="print (or with --send, send) payloads for ready cases")
     accuse_parser.add_argument("dataset", choices=DATASETS)
     accuse_parser.add_argument("--send", action="store_true", help="send them (final also needs both flags below)")
@@ -542,6 +727,9 @@ def main(argv: list[str] | None = None) -> None:
     resolve_parser.add_argument("--allow-final", action="store_true", help="permit dataset final")
     resolve_parser.set_defaults(func=cmd_pbc_resolve)
     _investigation_parsers(commands)
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv[:2] in (["cases", "promote"], ["cases", "revoke-promotion"]):  # `cases promote <dataset> ...`
+        argv = [f"cases-{argv[1]}", *argv[2:]]
     args = parser.parse_args(argv)
     args.func(args)
 
