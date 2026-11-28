@@ -1528,10 +1528,11 @@ def create_app(
                 research_log(query=query, result="error", rule=None, results=0, live=not cached, cached=cached)
                 log.error("research lookup failed: %s", message)
                 raise ApiError(502, "research_provider_error", f"{message}.") from None
-        results = [{"title": " ".join(str(r.get("title") or r["url"]).split())[:200], "url": r["url"],
-                    "snippet": " ".join(str(r.get("content") or "").split())[:RESEARCH_SNIPPET_CHARS]}
-                   for r in raw if isinstance(r.get("url"), str) and re.match(r"^https?://", r["url"])]
-        research_log(query=query, result="passed", rule=None, results=len(results), live=not cached, cached=cached)
+            results = [{"title": " ".join(str(r.get("title") or r["url"]).split())[:200], "url": r["url"],
+                        "snippet": " ".join(str(r.get("content") or "").split())[:RESEARCH_SNIPPET_CHARS]}
+                       for r in raw if isinstance(r.get("url"), str) and re.match(r"^https?://", r["url"])]
+            # task 46: logged under the lock, so the next request's cap check (live_searches) already counts it
+            research_log(query=query, result="passed", rule=None, results=len(results), live=not cached, cached=cached)
         log.info("research lookup: %d result(s)%s", len(results), " (cached)" if cached else "")
         return JSONResponse({"query": query, "check": {"result": "passed", "rule": None}, "cached": cached,
                              "results": results, "summary": summary_of(description, results),
