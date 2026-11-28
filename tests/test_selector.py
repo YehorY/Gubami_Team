@@ -193,3 +193,68 @@ def test_reason_for_a_pattern_without_counterparty():
     loose = [lead("pay-1", "payroll_outliers", ["PR-1"], 0.7, candidates=())]
     choice = next_request(loose, [], FakeGateway())
     assert "payroll" in choice.reason and not INTERNAL.search(choice.reason), choice.reason
+
+
+# ------------------------------------------------------------------ structured gaps (fix round 1, group 4)
+
+
+def staff_entries(mapping):
+    return lambda pid: list(mapping.get(pid, []))
+
+
+def requesting(leads, lead_id, person="p-001", requests=(), status="open", name="Ann Q. Clerk"):
+    c = case(leads, lead_id, person=person, status=status, name=name)
+    c.document_requests = [dict(r) for r in requests]
+    return c
+
+
+PF = {"kind": "personnel_file", "subject_person": "p-077", "reason": "rule out a household link"}
+
+
+def test_a_document_request_maps_to_the_persons_own_entry_and_outranks_new_leads(leads):
+    cases = [requesting(leads, "split-C", requests=[PF])]
+    choice = next_request(leads, cases, FakeGateway(), person_entries=staff_entries({"p-077": ["PR-77"]}))
+    assert choice.entry_id == "PR-77" and choice.finishing and choice.gap_key
+    assert "personnel file" in choice.reason and not INTERNAL.search(choice.reason), choice.reason
+
+
+def test_a_requested_kind_already_held_for_that_person_is_not_a_gap(leads):
+    cases = [requesting(leads, "split-C", requests=[PF])]
+    choice = next_request(leads, cases, FakeGateway(), person_entries=staff_entries({"p-077": ["PR-77"]}),
+                          held_kinds={"person:p-077": {"personnel_file"}})
+    assert choice.entry_id == "AP-1"
+
+
+def test_a_gap_is_parked_after_two_requests(leads):
+    cases = [requesting(leads, "split-C", requests=[PF])]
+    first = next_request(leads, cases, FakeGateway(), person_entries=staff_entries({"p-077": ["PR-77", "PR-78"]}))
+    parked = {first.gap_key: 2}
+    choice = next_request(leads, cases, FakeGateway({"PR-77"}), parked=parked,
+                          person_entries=staff_entries({"p-077": ["PR-77", "PR-78"]}))
+    assert choice.entry_id == "AP-1"
+
+
+def test_a_knowledge_gap_is_parked_after_two_requests(leads):
+    gap = "knowledge: correspondence for AP-1 (was Ann told?), or other entries of the same kind"
+    cases = [case(leads, "dup-A", status="strong_candidate", gaps=[gap], name="Ann Q. Clerk")]
+    first = next_request(leads, cases, FakeGateway({"AP-1"}))
+    assert first.finishing
+    later = next_request(leads, cases, FakeGateway({"AP-1", first.entry_id}), parked={first.gap_key: 2})
+    assert not later.finishing
+
+
+def test_gap_prose_mentioning_a_held_document_kind_is_not_a_request(leads):
+    gap = "registry_extract doc-1 names 'Mateo R. Stanwood' as owner of Alder Freight Co, but the name does not match"
+    cases = [case(leads, "dup-A", gaps=[gap])]
+    chosen = [c.entry_id for c in plan(leads, cases, FakeGateway({"AP-1"}), 10,
+                                       held_kinds={"supplier-001": {"supplier_invoice"}, "supplier-009": {"registry_extract"}})]
+    assert "CD-1" not in chosen and "CD-2" not in chosen
+
+
+def test_leads_with_the_same_subject_share_one_file():
+    pay = [lead("pay-1", "payroll_outliers", ["PR-1"], 0.8, candidates=()),
+           lead("pay-2", "payroll_outliers", ["PR-2"], 0.7, candidates=())]
+    for item in pay:
+        item.subject = "employee 145397"
+    chosen = [c.entry_id for c in plan(pay, [], FakeGateway(), 10)]
+    assert chosen == ["PR-1"]

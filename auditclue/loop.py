@@ -20,6 +20,7 @@ reach the selector through the case files (each mismatch attaches to a hypothesi
 
 import inspect
 import json
+import re
 import time
 from collections import Counter
 from contextlib import contextmanager
@@ -28,6 +29,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
+from auditclue import cases as _cases_module
 from auditclue.cases import CaseFile, build_cases, group_leads, load_entry_people, load_pbc_log
 from auditclue.config import Settings, case_dir
 from auditclue.models import Lead
@@ -103,6 +105,11 @@ class Investigation:
         self.steps_path = self.state_dir / STEPS_LOG
         self.refused_path = self.state_dir / REFUSED_LOG
         self.refused: dict[str, str] = self._load_refused()
+        self.parked: dict[str, int] = self._load_parked()  # case gap key -> requests made for it
+        self.notes: list[str] = []
+        self.motives: list = []
+        self.motive_links: list = []
+        self._person_entries: dict[str, list[str]] = {}
 
     # ------------------------------------------------------------ helpers
 
@@ -148,15 +155,56 @@ class Investigation:
         if missing:
             self.entry_people.update(load_entry_people(self.db, missing))
         extra = {}
-        if "ledger_rows" in inspect.signature(build_cases).parameters:  # newer case builders read repayments
+        if "ledger_rows" in inspect.signature(_cases_module.build_cases).parameters:  # newer case builders read repayments
             if self.ledger_rows is None:
                 from auditclue import cases as cases_module
 
                 loader = getattr(cases_module, "load_ledger_rows", None)
                 self.ledger_rows = loader(self.db) if loader else []
             extra["ledger_rows"] = self.ledger_rows
+        params = inspect.signature(_cases_module.build_cases).parameters
+        if "motives" in params:
+            extra["motives"] = self.motives
+        if "motive_links" in params:
+            extra["motive_links"] = self.motive_links
         return build_cases(self.leads, self.facts, self.people, mismatches=self.mismatches, received=received,
                            entry_people=self.entry_people, unavailable=unavailable, **extra)
+
+    def _load_motives(self) -> None:
+        """Motives from the free records and held documents, linked to the leads; a failure is a note only."""
+        try:
+            from auditclue import motives as motives_module
+
+            self.motives, notes = motives_module.case_motives(self.db, case_dir(self.dataset))
+            self.motive_links, more = motives_module.link_leads(self.leads, self.motives, self.db)
+            self.notes += [f"motives: {n}" for n in [*notes, *more]]
+        except Exception as exc:  # noqa: BLE001 - the case files stand without motives
+            self.motives, self.motive_links = [], []
+            self.notes.append(f"motives: not loaded ({type(exc).__name__}: {str(exc)[:200]})")
+
+    def person_entries(self, person_id: str) -> list[str]:
+        """A person's own ledger entries (their pay and claims name their employee number), newest first: what
+        returns their personnel file. Free (the ledger)."""
+        if person_id not in self._person_entries:
+            from auditclue.accuse import DbLedger
+
+            person = self.people.by_id(person_id) if self.people else None
+            rows = DbLedger(self.db).naming(person.employee_no) if person and person.employee_no else []
+            rows.sort(key=lambda r: (str(r.get("posting_date", "")), r["entry_number"]), reverse=True)
+            self._person_entries[person_id] = [r["entry_number"] for r in rows if r["entry_number"] not in self.refused]
+        return self._person_entries[person_id]
+
+    def _load_parked(self) -> dict[str, int]:
+        counts: dict[str, int] = {}
+        for row in self._log_lines():
+            if row.get("type", "step") != "step":
+                continue
+            requested = set(row.get("requested") or [])
+            for choice in row.get("choices") or []:
+                key = choice.get("gap_key")
+                if key and choice.get("entry_id") in requested:
+                    counts[key] = counts.get(key, 0) + 1
+        return counts
 
     def held_kinds(self) -> dict[str, set[str]]:
         """Subject key -> document kinds held about it (see `auditclue.selector.subject_key`)."""
@@ -171,13 +219,22 @@ class Investigation:
         hyps = {c.hypothesis_id: c.hypothesis for c in self.cases}
         for h in group_leads(self.leads, self.people):
             hyps.setdefault(h.hypothesis_id, h)
+        lead_map = {lead.lead_id: lead for lead in self.leads}
         for h in hyps.values():
             kinds = set().union(*(by_entry.get(e, set()) for e in h.entry_ids)) if h.entry_ids else set()
             if kinds:
-                out.setdefault(subject_key(h), set()).update(kinds)
+                out.setdefault(subject_key(h, lead_map), set()).update(kinds)
         for f in self.facts:  # a document about one employee (its own Person ID row) is part of their file
             if f.kind == "field" and (f.label or "").strip().lower() == "person id" and f.value:
                 out.setdefault(f"person:{f.value.strip()}", set()).add(f.doc_kind)
+        if self.people is not None:  # a lead's subject "employee 123456" is that employee's file
+            by_number = {p.employee_no: p.person_id for p in self.people.persons() if p.employee_no}
+            for lead in self.leads:
+                subject = getattr(lead, "subject", None)
+                number = re.search(r"\b(\d{3,})\b", subject or "")
+                pid = by_number.get(number.group(1)) if number else None
+                if pid and out.get(f"person:{pid}"):
+                    out.setdefault(f"subject:{subject}", set()).update(out[f"person:{pid}"])
         return out
 
     def _held(self):
@@ -285,7 +342,8 @@ class Investigation:
             handle.write(json.dumps(row, ensure_ascii=False) + "\n")
 
     def _rank(self) -> list[dict]:
-        return ranking(self.leads, self.cases, self._held(), top=RANKING_TOP, held_kinds=self.held_kinds())
+        return ranking(self.leads, self.cases, self._held(), top=RANKING_TOP, held_kinds=self.held_kinds(),
+                       person_entries=self.person_entries, parked=self.parked)
 
     def _statuses(self) -> dict[tuple[str, str], CaseFile]:
         return {(c.person_id, c.hypothesis_id): c for c in self.cases}
@@ -305,6 +363,8 @@ class Investigation:
         with self._timed(timing, "leads"):
             self.leads, self.lead_notes = run_all(self.db, self.people)
             self.leads += self.extra_leads
+        with self._timed(timing, "motives"):
+            self._load_motives()
         with self._timed(timing, "download"):
             self.download_errors = self.fetch_missing()
         with self._timed(timing, "read"):
@@ -336,18 +396,22 @@ class Investigation:
 
         out: list[Choice] = []
         kinds = self.held_kinds()
+        parked_now = dict(self.parked)
         while len(out) < n:
             choice = next_request(self.leads, self.cases, Planned(), strategy=self.strategy, seed=self.seed,
-                                  held_kinds=kinds)
+                                  held_kinds=kinds, person_entries=self.person_entries, parked=parked_now)
             if choice is None:
                 break
             planned.add(choice.entry_id)
+            if choice.gap_key:
+                parked_now[choice.gap_key] = parked_now.get(choice.gap_key, 0) + 1
             if set(choice.hypothesis_ids or [choice.hypothesis_id]) & {h for c in out for h in c.hypothesis_ids or
                                                                        [c.hypothesis_id]}:
                 continue  # one entry per hypothesis in a batch
             out.append(choice)
         if not out:
-            self.stop_reason = why_stopped(self.leads, self.cases, held, held_kinds=kinds)
+            self.stop_reason = why_stopped(self.leads, self.cases, held, held_kinds=kinds,
+                                           person_entries=self.person_entries, parked=self.parked)
         return out
 
     def _request(self, entries: list[str]) -> tuple[list, list[str], dict[str, str]]:
@@ -447,6 +511,9 @@ class Investigation:
             self.mismatches = self._crosscheck()
         with self._timed(timing, "cases"):
             self.cases = self._build()
+        for c in choices:
+            if c.gap_key and c.entry_id in requested:
+                self.parked[c.gap_key] = self.parked.get(c.gap_key, 0) + 1
         after = self._statuses()
         changes = []
         for key, case in after.items():
@@ -461,6 +528,9 @@ class Investigation:
                 changes.append({"person_id": old.person_id, "person": old.person_name, "hypothesis_id": old.hypothesis_id,
                                 "scheme": old.hypothesis.scheme, "from": old.status, "to": "gone",
                                 "why": "the hypothesis no longer exists after the new documents"})
+        for change in changes:  # a case that moved gets its gaps back
+            prefix = f"{change['person_id']}|{change['hypothesis_id']}|"
+            self.parked = {k: v for k, v in self.parked.items() if not k.startswith(prefix)}
         with self._timed(timing, "rank"):
             after_rank = self._rank()
         added = [{"check": m.check, "description": m.description, "entry_ids": list(m.entry_ids),
@@ -515,7 +585,8 @@ class Investigation:
         return {"entry_id": choice.entry_id, "hypothesis_id": choice.hypothesis_id,
                 "hypothesis_ids": list(choice.hypothesis_ids or [choice.hypothesis_id]), "lead_ids": choice.lead_ids,
                 "reason": choice.reason, "score": choice.score,
-                "expected_document_kinds": choice.expected_document_kinds, "finishing": choice.finishing}
+                "expected_document_kinds": choice.expected_document_kinds, "finishing": choice.finishing,
+                "gap_key": choice.gap_key}
 
     def _next_step_number(self) -> int:
         if not self.steps_path.exists():

@@ -403,3 +403,48 @@ def test_batch_one_is_one_entry_per_step(mini):
     inv = investigation(db, pbc, batch=1)
     result = inv.step()
     assert len(result.choices) == 1 and pbc.requested == [CLAIM_ENTRY]
+
+
+def test_person_entries_are_the_persons_own_ledger_entries(mini):
+    db, root = mini
+    inv = investigation(db, FakePbc())
+    inv.prepare()
+    assert CLAIM_ENTRY in inv.person_entries(CULPRIT)  # the claim memo names employee 1005
+    assert inv.person_entries("p-unknown") == []
+
+
+def test_motives_reach_the_case_builder(mini, monkeypatch):
+    import auditclue.loop as loop_module
+    import auditclue.motives as motives
+
+    db, root = mini
+    seen = {}
+    monkeypatch.setattr(motives, "case_motives", lambda db, case: (["M"], []))
+    monkeypatch.setattr(motives, "link_leads", lambda leads, ms, db: (["L"], []))
+    original = loop_module.build_cases
+    monkeypatch.setattr(loop_module, "build_cases", lambda *a, **kw: seen.update(kw) or original(*a, **{
+        k: v for k, v in kw.items() if k not in ("motives", "motive_links")}))
+    inv = investigation(db, FakePbc())
+    inv.prepare()
+    assert seen["motives"] == ["M"] and seen["motive_links"] == ["L"]
+
+
+def test_a_motives_failure_is_a_note_not_a_stop(mini, monkeypatch):
+    import auditclue.motives as motives
+
+    db, root = mini
+    monkeypatch.setattr(motives, "case_motives", lambda db, case: (_ for _ in ()).throw(RuntimeError("bad record")))
+    inv = investigation(db, FakePbc())
+    inv.prepare()
+    assert inv.cases and any("motives" in n and "bad record" in n for n in inv.notes)
+
+
+def test_gap_requests_are_counted_from_the_log(mini):
+    db, root = mini
+    state = root / "practice" / "state"
+    state.mkdir(parents=True, exist_ok=True)
+    rows = [{"type": "step", "step": i, "requested": [f"E-{i}"],
+             "choices": [{"entry_id": f"E-{i}", "gap_key": "p-1|H-1|personnel_file|p-2"}]} for i in (1, 2)]
+    (state / "steps.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    inv = investigation(db, FakePbc())
+    assert inv.parked == {"p-1|H-1|personnel_file|p-2": 2}

@@ -36,11 +36,10 @@ from auditclue.models import Lead
 Strategy = Literal["utility", "static", "random"]
 FLOOR_MIN = 0.05
 FLOOR_SHARE_OF_MEDIAN = 0.5
-GAP_PRIORITY = 10.0  # added to a strong candidate's gap entry so it outranks every fresh hypothesis
-OPEN_GAP_WEIGHT = 1.0
+GAP_PRIORITY = 10.0  # added to a gap entry so it outranks every fresh hypothesis
+GAP_LIMIT = 2  # requests per case gap without a status change; then the gap is parked for an auditor
 CLOSED = {"cleared", "ready", "held"}
 ENTRY_TOKEN = re.compile(r"[A-Za-z]{1,6}-[0-9][A-Za-z0-9-]*[0-9]")
-KIND_TOKEN = re.compile(r"\b[a-z]+(?:_[a-z]+)+\b")
 SCHEME_WORDS = {
     "duplicate_payments": "duplicate payments",
     "fast_payment": "unusually fast payment",
@@ -69,6 +68,7 @@ class Choice(BaseModel):
     expected_document_kinds: list[str] = Field(default_factory=list)
     hypothesis_ids: list[str] = Field(default_factory=list)  # every hypothesis the entry serves
     finishing: bool = False  # requested for a named gap of an existing case
+    gap_key: str = ""  # which case gap it serves (the loop parks a gap after GAP_LIMIT requests)
 
 
 # ---------------------------------------------------------------- hypotheses and subjects
@@ -85,9 +85,13 @@ def _hypotheses(leads: list[Lead], cases: list[CaseFile]) -> tuple[list[Hypothes
     return list(hyps.values()), by_hyp
 
 
-def subject_key(h: Hypothesis) -> str:
+def subject_key(h: Hypothesis, lead_map: dict | None = None) -> str:
     """The subject whose file one entry returns: the counterparty, else the single person the scheme is
     about (an employee's claims or pay), else the hypothesis itself."""
+    subjects = {getattr(lead_map[r.lead_id], "subject", None) for r in h.leads if lead_map and r.lead_id in lead_map}
+    subjects.discard(None)
+    if len(subjects) == 1:  # the record the finder names (e.g. "employee 123456")
+        return f"subject:{subjects.pop()}"
     if h.subject_kind == "employee" and not h.subject_id.startswith("supplier") and len(h.candidate_person_ids) == 1:
         return f"person:{h.candidate_person_ids[0]}"
     if h.subject_id:
@@ -143,30 +147,34 @@ def _open_share(cases: list[CaseFile]) -> float:
 # ---------------------------------------------------------------- gaps
 
 
-def _gap_entries(c: CaseFile, h: Hypothesis, order: list[str], held: HeldLike,
-                 held_kinds: dict[str, set[str]] | None) -> tuple[list[str], str]:
-    """Entries (not held) that could fill a named gap of this case, and the gap in plain words."""
-    known = held_kinds.get(subject_key(h), set()) if held_kinds else set()
-    for gap in c.gaps:
-        named = [e for e in ENTRY_TOKEN.findall(gap) if e in h.entry_ids]
-        if gap.startswith("knowledge:"):
+def _gaps(c: CaseFile, h: Hypothesis, order: list[str], held: HeldLike, held_kinds: dict[str, set[str]] | None,
+          person_entries, parked: dict[str, int]) -> list[tuple[list[str], str, str, str]]:
+    """(entries not held, kind wanted, subject person, gap key) for each open gap of this case, read only from
+    structured data: the case's `document_requests` (a kind wanted for a person: their own pay or claim entry
+    returns it), and a strong candidate's knowledge gap (the entries it names, then the hypothesis' others).
+    A kind already held for that person is no gap; a gap asked GAP_LIMIT times is parked."""
+    out = []
+    for req in getattr(c, "document_requests", None) or []:
+        kind, subject = str(req.get("kind") or ""), str(req.get("subject_person") or "")
+        if not kind or not subject or kind in (held_kinds or {}).get(f"person:{subject}", set()):
+            continue
+        key = f"{c.person_id}|{c.hypothesis_id}|{kind}|{subject}"
+        if parked.get(key, 0) >= GAP_LIMIT or person_entries is None:
+            continue
+        entries = [e for e in person_entries(subject) if not held.held(e)]
+        if entries:
+            out.append((entries, kind, subject, key))
+    if c.status == "strong_candidate":
+        key = f"{c.person_id}|{c.hypothesis_id}|knowledge"
+        for gap in c.gaps:
+            if not gap.startswith("knowledge:") or parked.get(key, 0) >= GAP_LIMIT:
+                continue
+            named = [e for e in ENTRY_TOKEN.findall(gap) if e in h.entry_ids]
             fresh = [e for e in named if not held.held(e)] or [e for e in order if not held.held(e)]
             if fresh:
-                return fresh, "knowledge"
-            continue
-        fresh = [e for e in named if not held.held(e)]
-        if fresh:
-            return fresh, "entry"
-        if held_kinds is not None:
-            wanted = [k for k in KIND_TOKEN.findall(gap) if k not in known and k in _all_kinds(held_kinds)]
-            others = [e for e in order if not held.held(e)]
-            if wanted and others:
-                return others, wanted[0].replace("_", " ")
-    return [], ""
-
-
-def _all_kinds(held_kinds: dict[str, set[str]]) -> set[str]:
-    return {k for kinds in held_kinds.values() for k in kinds}
+                out.append((fresh, "knowledge", c.person_id, key))
+            break
+    return out
 
 
 # ---------------------------------------------------------------- utility
@@ -201,7 +209,7 @@ def _subject_held(hyps: list[Hypothesis], held: HeldLike, held_kinds: dict[str, 
     subject (any kind if they expect none)."""
     by_key: dict[str, list[Hypothesis]] = {}
     for h in hyps:
-        by_key.setdefault(subject_key(h), []).append(h)
+        by_key.setdefault(subject_key(h, lead_map), []).append(h)
     out = set()
     for key, members in by_key.items():
         entry_held = any(held.held(e) for h in members for e in h.entry_ids)
@@ -231,36 +239,30 @@ def floor(base: dict[str, float]) -> float:
 
 
 def _candidates(leads: list[Lead], cases: list[CaseFile], held: HeldLike,
-                held_kinds: dict[str, set[str]] | None):
+                held_kinds: dict[str, set[str]] | None, person_entries=None, parked: dict[str, int] | None = None):
     hyps, by_hyp = _hypotheses(leads, cases)
     lead_map = _lead_map(leads)
     base = _base_scores(hyps, by_hyp)
     cut = floor(base)
     held_subjects = _subject_held(hyps, held, held_kinds, lead_map)
+    parked = parked or {}
     cands: dict[str, _Candidate] = {}
     for h in hyps:
         score = base[h.hypothesis_id]
         order = _ordered_entries(h, lead_map)
-        hcases = by_hyp.get(h.hypothesis_id, [])
-        if score > 0 and h.hypothesis_id in held_subjects:
-            # the subject's file is held: only a named gap justifies another entry of it
-            for c in sorted(hcases, key=lambda c: c.status != "strong_candidate"):
-                if c.status in CLOSED:
-                    continue
-                entries, what = _gap_entries(c, h, order, held, held_kinds)
-                if not entries:
-                    continue
-                weight = GAP_PRIORITY + _strength(h) if c.status == "strong_candidate" else OPEN_GAP_WEIGHT * score
+        for c in sorted(by_hyp.get(h.hypothesis_id, []), key=lambda c: c.status != "strong_candidate"):
+            if c.status in CLOSED:
+                continue
+            for entries, kind, subject, key in _gaps(c, h, order, held, held_kinds, person_entries, parked):
+                weight = GAP_PRIORITY + _strength(h)
                 cand = cands.setdefault(entries[0], _Candidate(entries[0]))
-                if cand.finishing is None or weight > _gap_weight(cand):
-                    cand.finishing = (c, what)
+                if cand.finishing is None:
+                    cand.finishing = (c, kind, subject, key)
                 cand.score += weight
                 cand.hyps.append(h)
                 cand.lead_ids += [r.lead_id for r in h.leads if entries[0] in r.entry_ids] or h.lead_ids[:1]
-                break
-            continue
-        if score <= 0:
-            continue
+        if score <= 0 or h.hypothesis_id in held_subjects:
+            continue  # decided, or the subject's file is held: only a gap justifies another of its entries
         entry = next((e for e in order if not held.held(e)), None)
         if entry is None:
             continue
@@ -280,25 +282,21 @@ def _candidates(leads: list[Lead], cases: list[CaseFile], held: HeldLike,
     return hyps, by_hyp, lead_map, base, cut, cands
 
 
-def _gap_weight(cand: _Candidate) -> float:
-    return GAP_PRIORITY if cand.finishing and cand.finishing[0].status == "strong_candidate" else 0.0
-
-
 def _reason(cand: _Candidate, by_hyp: dict[str, list[CaseFile]]) -> str:
     h = cand.hyps[0]
     cases = by_hyp.get(h.hypothesis_id, [])
     subject = _subject_text(h, cases)
     words = scheme_words(h.scheme)
     if cand.finishing is not None:
-        c, what = cand.finishing
+        c, kind, person, _ = cand.finishing
         who = c.person_name or c.person_id
-        if what == "knowledge":
-            missing = ("whether they were told of the discrepancy and kept it, or whether it repeats on another "
-                       "entry")
-        else:
-            missing = f"the {what} still missing"
-        return (f"Entry {cand.entry_id} of {subject} may show {missing}: the documents already held point to "
-                f"{who} over {words}, and this is the one point not yet shown.")
+        if kind == "knowledge":
+            return (f"Entry {cand.entry_id} of {subject} may show whether {who} was told of the discrepancy and kept it, "
+                    f"or whether it repeats: the documents already held point to {who} over {words}, and this is the "
+                    f"one point not yet shown.")
+        named = next((x.person_name for x in cases if x.person_id == person and x.person_name), "") or person
+        return (f"Entry {cand.entry_id}, a pay or claim entry of {named}, should return their "
+                f"{kind.replace('_', ' ')}, which the case against {who} over {words} still needs.")
     also = len({x.hypothesis_id for x in cand.hyps}) - 1
     shared = (f", and the same entry also covers {also} other suspicion{'s' if also > 1 else ''} about it"
               if also else "")
@@ -315,11 +313,11 @@ def _choice(cand: _Candidate, by_hyp, lead_map, hyps, held_kinds) -> Choice:
                   lead_ids=list(dict.fromkeys(cand.lead_ids)), score=round(cand.score, 4),
                   reason=_reason(cand, by_hyp), expected_document_kinds=_expected_kinds(h, lead_map, held_kinds, hyps),
                   hypothesis_ids=list(dict.fromkeys(x.hypothesis_id for x in cand.hyps)),
-                  finishing=cand.finishing is not None)
+                  finishing=cand.finishing is not None, gap_key=cand.finishing[3] if cand.finishing else "")
 
 
-def _utility(leads, cases, held, held_kinds) -> list[Choice]:
-    hyps, by_hyp, lead_map, base, cut, cands = _candidates(leads, cases, held, held_kinds)
+def _utility(leads, cases, held, held_kinds, person_entries=None, parked=None) -> list[Choice]:
+    hyps, by_hyp, lead_map, base, cut, cands = _candidates(leads, cases, held, held_kinds, person_entries, parked)
     ranked = sorted(cands.values(), key=lambda c: (-c.score, c.entry_id))
     return [_choice(c, by_hyp, lead_map, hyps, held_kinds) for c in ranked
             if c.finishing is not None or c.score > cut]
@@ -362,10 +360,12 @@ def _baseline_choice(lead: Lead, entry: str, score: float, how: str) -> Choice:
 
 
 def choices(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, *, strategy: Strategy = "utility",
-            seed: int = 0, held_kinds: dict[str, set[str]] | None = None) -> list[Choice]:
-    """Every requestable entry, best first (the first is what `next_request` returns)."""
+            seed: int = 0, held_kinds: dict[str, set[str]] | None = None, person_entries=None,
+            parked: dict[str, int] | None = None) -> list[Choice]:
+    """Every requestable entry, best first (the first is what `next_request` returns). `person_entries(pid)`
+    lists a person's own pay/claim entries (for document requests); `parked` counts requests per gap key."""
     if strategy == "utility":
-        return _utility(leads, cases, gateway, held_kinds)
+        return _utility(leads, cases, gateway, held_kinds, person_entries, parked)
     if strategy == "static":
         return _static(leads, gateway)
     if strategy == "random":
@@ -374,9 +374,11 @@ def choices(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, *, stra
 
 
 def next_request(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, *, strategy: Strategy = "utility",
-                 seed: int = 0, held_kinds: dict[str, set[str]] | None = None) -> Choice | None:
+                 seed: int = 0, held_kinds: dict[str, set[str]] | None = None, person_entries=None,
+                 parked: dict[str, int] | None = None) -> Choice | None:
     """The one entry to request next, or None when the stop rule holds. Never a held entry."""
-    found = choices(leads, cases, gateway, strategy=strategy, seed=seed, held_kinds=held_kinds)
+    found = choices(leads, cases, gateway, strategy=strategy, seed=seed, held_kinds=held_kinds,
+                    person_entries=person_entries, parked=parked)
     return found[0] if found else None
 
 
@@ -389,23 +391,30 @@ class _Simulated:
 
 
 def plan(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, n: int, *, strategy: Strategy = "utility",
-         seed: int = 0, held_kinds: dict[str, set[str]] | None = None) -> list[Choice]:
-    """The next `n` choices if no document changed any case (a dry run: nothing is requested)."""
+         seed: int = 0, held_kinds: dict[str, set[str]] | None = None, person_entries=None,
+         parked: dict[str, int] | None = None) -> list[Choice]:
+    """The next `n` choices if no document changed any case (a dry run: nothing is requested). Gap requests
+    count towards parking as the loop would count them."""
     sim = _Simulated(gateway)
+    parked = dict(parked or {})
     out = []
     for _ in range(n):
-        choice = next_request(leads, cases, sim, strategy=strategy, seed=seed, held_kinds=held_kinds)
+        choice = next_request(leads, cases, sim, strategy=strategy, seed=seed, held_kinds=held_kinds,
+                              person_entries=person_entries, parked=parked)
         if choice is None:
             break
         out.append(choice)
         sim.extra.add(choice.entry_id)
+        if choice.gap_key:
+            parked[choice.gap_key] = parked.get(choice.gap_key, 0) + 1
     return out
 
 
 def ranking(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, *, top: int | None = None,
-            held_kinds: dict[str, set[str]] | None = None) -> list[dict]:
+            held_kinds: dict[str, set[str]] | None = None, person_entries=None,
+            parked: dict[str, int] | None = None) -> list[dict]:
     """Hypotheses by the value of their best requestable entry now (0 when nothing more is worth asking)."""
-    hyps, by_hyp, lead_map, base, cut, cands = _candidates(leads, cases, gateway, held_kinds)
+    hyps, by_hyp, lead_map, base, cut, cands = _candidates(leads, cases, gateway, held_kinds, person_entries, parked)
     best: dict[str, tuple[float, str]] = {}
     for cand in cands.values():
         for h in cand.hyps:
@@ -416,16 +425,17 @@ def ranking(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, *, top:
         score, entry = best.get(h.hypothesis_id, (0.0, ""))
         statuses = sorted({c.status for c in by_hyp.get(h.hypothesis_id, [])})
         rows.append({"hypothesis_id": h.hypothesis_id, "score": round(score, 4), "base": base[h.hypothesis_id],
-                     "entry_id": entry, "subject": subject_key(h), "subject_kind": h.subject_kind,
+                     "entry_id": entry, "subject": subject_key(h, lead_map), "subject_kind": h.subject_kind,
                      "scheme": h.scheme, "statuses": statuses})
     rows.sort(key=lambda r: (-r["score"], -r["base"], r["hypothesis_id"]))
     return rows[:top] if top else rows
 
 
 def why_stopped(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, *,
-                held_kinds: dict[str, set[str]] | None = None) -> str:
+                held_kinds: dict[str, set[str]] | None = None, person_entries=None,
+                parked: dict[str, int] | None = None) -> str:
     """Why `next_request` returns None (or, if it does not, that it has not stopped)."""
-    hyps, by_hyp, lead_map, base, cut, cands = _candidates(leads, cases, gateway, held_kinds)
+    hyps, by_hyp, lead_map, base, cut, cands = _candidates(leads, cases, gateway, held_kinds, person_entries, parked)
     if any(c.finishing is not None or c.score > cut for c in cands.values()):
         return "not stopped: an entry is still worth requesting"
     closed = sum(1 for h in hyps if base[h.hypothesis_id] == 0)
@@ -434,4 +444,4 @@ def why_stopped(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, *,
         "no unrequested entry remains on any undecided suspicion"
     return (f"stopped: no fresh suspicion is above the floor {cut:.3f} (half the median of the undecided ones); "
             f"{best_text}; {closed} of {len(hyps)} suspicions are decided (cleared, ready or held); "
-            "no strong candidate has a gap another entry could fill")
+            "no case has an open gap another entry could fill (gaps asked twice are parked for an auditor)")
