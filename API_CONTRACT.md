@@ -155,6 +155,31 @@ Regenerate: `uv run python tests/golden/build_golden.py`. Check: `uv run pytest 
 - **`comparison.fields[].match` is the backend's normalised verdict,** not string equality. Example: `"SP-0325"` vs `"SP-325"` is `match: true`, because both are the same invoice number with and without the leading zero. Show both values as they are.
 - **Row highlighting in CSV documents is not in the contract.** A `field` ref into a CSV locates the row only in its free-text `note` (e.g. "row 9 (Morgan E. Phantomly) vs row 3 (Casey L. Placeholder)"). This is unlike records refs, which have `row` / `row_key` since 0.3.
 
+## API server (`auditclue/api.py`): what the contract left open
+
+Start: `uv run python -m auditclue.api --run-dir tests/golden` (port 8000; `--records-dir`, `--documents-dir` default to `RUN_DIR/records` and `RUN_DIR/documents`; `--dataset practice` takes them from `data/practice/`). The server reads the run's files and records the auditor's decisions. It never calls Audit Clue, Gemini or Tavily.
+
+- **Errors:** every error is `{"error": {"code": "<snake_case>", "message": "<one sentence>"}}`, with no stack trace or file path. Codes used: `not_found` 404, `method_not_allowed` 405, `invalid_request` 422 (body or query), `snapshot_unavailable` 503 (no valid snapshot yet), `internal_error` 500, plus the route codes below.
+- **`GET /snapshot`:** re-read whenever the file changes. If the file is torn or fails the models, the last good version is served (503 only if there never was one).
+- **`GET /runlog?after_seq=N`:** `N` defaults to 0 and must be >= 0. The body is JSONL (`application/x-ndjson`), one event per line, sorted by `seq`. A torn or invalid line is left out. A missing file returns an empty body.
+- **`GET /documents/{id}`:** only ids in the snapshot's `documents[]` whose `filename` is a file directly in the documents directory. Anything else is 404. A file whose sha256 differs from the snapshot's gets `409 document_changed`.
+- **Served files:** documents and records are sent with `X-Content-Type-Options: nosniff`. HTML also gets `Content-Security-Policy: sandbox; …`, so a document's script never runs on the API origin.
+- **`POST /findings/{id}/review`:** errors are `404 not_found`, `409 not_verified` (verification not passed), `409 already_decided` (the snapshot already holds a decision, or the finding was accused), `409 already_authorized`, and `400 reason_required` (rejected with a blank reason). The decision is appended to `RUN_DIR/approvals.jsonl` and overlaid on `findings[].review` in `GET /snapshot` until the pipeline writes its own. It is tied to a fingerprint of the accusation text. If the pipeline changes that text, the decision lapses and the finding needs a new review. The server changes no state, node or edge.
+- **`POST /accusations/otp`:** optional body `{"finding_ids": [...]}` binds the code to that batch. The response is `{"twofa_mode", "expires_at"}`:
+  - offline mode adds `offline_code` and a `notice` saying it is not a second factor;
+  - vonage mode adds `sent_to`, the number masked to its last 2 digits.
+
+  Errors: `409 nothing_to_accuse` / `not_approved`, `429 otp_cooldown` (30 s between codes, `Retry-After`), `502 twofa_provider_error` (Vonage failed; no fallback to offline). A code lives 300 s, allows 5 attempts and works once, and a new code replaces the old one.
+- **`POST /accusations` records an authorization and sends nothing.** This differs from §5 ("sends one accusation per approved finding"): sending is the pipeline's job.
+  - Response `202`: `{"batch_id", "status": "authorized", "twofa_mode", "twofa_verified", "accusations": [{"finding_id", "status": "authorized", "accusation_id": null, "http_status": null, "practice_result": null}]}`.
+  - The real `accusation_id` / `practice_result` reach the UI through the next snapshot and an `accusation` event.
+  - The batch is appended to `approvals.jsonl` as `accusation_authorized`, with each finding's fingerprint.
+  - In vonage mode the code is required on **both** profiles. §5 requires it only on the Final; requiring it on practice too is stricter, because practice accusations are instant and final. Offline mode accepts `otp_code: null` (`twofa_verified: false`).
+  - Errors: `404 not_found`, `409 not_approved` / `already_accused` / `already_authorized`, `403 otp_required` / `otp_missing` / `otp_wrong` / `otp_expired` / `otp_attempts_exhausted` / `otp_batch_mismatch`, `502 twofa_provider_error`.
+- **`DELETE /accusations/{id}` records a withdrawal request (`202 {"accusation_id", "finding_id", "status": "withdrawal_requested"}`) and sends nothing.** Errors: `409 practice_no_withdrawal`, `404 not_found`, `409 not_sent` (status is not `sent`), `409 already_requested`.
+- **`approvals.jsonl`** is append-only JSONL with rows `review`, `otp_issued`, `otp_attempt`, `otp_consumed`, `accusation_authorized` and `withdrawal_requested`. It holds no secret: offline codes appear only as a salted scrypt hash, and the phone number never appears. Replaying the file restores every decision and the OTP attempt count after a restart.
+- **CORS:** only `http://localhost:3000` and `http://127.0.0.1:3000` (`next dev`), or the origins given with `--cors-origin`. Never `*`.
+
 ## Inconsistencies and open questions in the contract
 
 1. **Route count.** §5 says "7 routes" but its table lists 6. The 7th, `POST /accusations/otp`, is only in a bullet below the table. Count: `GET /snapshot`, `GET /runlog`, `GET /documents/{id}`, `POST /findings/{id}/review`, `POST /accusations/otp`, `POST /accusations`, `DELETE /accusations/{id}` = 7. With `GET /records/{path}` (0.3) there are 8.

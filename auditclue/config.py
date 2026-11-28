@@ -4,6 +4,8 @@ import os
 from pathlib import Path
 
 from dotenv import dotenv_values
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -19,6 +21,13 @@ class Settings(BaseModel):
     gemini_keys: list[str] = Field(repr=False)
     base_url: str = DEFAULT_BASE_URL
     tavily_key: str = Field(default="", repr=False)
+    # Second factor for the auditor's accusation batch (auditclue.api). "offline" is the default;
+    # "vonage" sends a real SMS through Vonage Verify v2 and must be chosen explicitly.
+    twofa_mode: Literal["offline", "vonage"] = "offline"
+    vonage_api_key: str = Field(default="", repr=False)
+    vonage_api_secret: str = Field(default="", repr=False)
+    vonage_verify_to: str = Field(default="", repr=False)  # the auditor's phone number, E.164
+    vonage_brand: str = "Audit Clue"
 
 
 def load_settings(env_path: Path | None = None) -> Settings:
@@ -31,6 +40,11 @@ def load_settings(env_path: Path | None = None) -> Settings:
         gemini_keys=[key for key in keys if key],
         base_url=values.get("AUDIT_CLUE_BASE_URL") or DEFAULT_BASE_URL,
         tavily_key=values.get("TAVILY_API_KEY", ""),
+        twofa_mode=values.get("AUDIT_CLUE_TWOFA") or "offline",
+        vonage_api_key=values.get("VONAGE_API_KEY", ""),
+        vonage_api_secret=values.get("VONAGE_API_SECRET", ""),
+        vonage_verify_to=values.get("VONAGE_VERIFY_TO", ""),
+        vonage_brand=values.get("VONAGE_BRAND") or "Audit Clue",
     )
 
 
