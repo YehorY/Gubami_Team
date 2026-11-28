@@ -1,5 +1,5 @@
 {
- "reader_version": 8,
+ "reader_version": 9,
  "document_id": "doc-55f5322560a7ecf1d0dc",
  "filename": "supplier_invoice-35892.pdf",
  "sha256": "90634702d8ca6e5825866fcda4689e7589da5808c7b330ffd2ff39cfa9b263b2",
@@ -11,7 +11,6 @@
  "llm_error": null,
  "parse_warnings": [
   "review: Gemini did not give the issuer 'Torwick Power Systems Inc' with registry number 'REG-27306903'",
-  "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 15-16; Gemini did not confirm it",
   "review: Gemini read party 'Torwick Power Systems Inc'; the parser did not",
   "review: Gemini read 1 other fact(s) the parser did not"
  ],
@@ -102,7 +101,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-db4b0569b994c9e6",

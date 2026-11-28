@@ -1,5 +1,5 @@
 {
- "reader_version": 8,
+ "reader_version": 9,
  "document_id": "doc-b072d19057b803d244ae",
  "filename": "supplier_invoice-14650.pdf",
  "sha256": "b1eb6b6b6237167b70520b9a7c6576eded85f7415ad66e20d5720a17baf4514b",
@@ -12,7 +12,7 @@
  "parse_warnings": [
   "page 1 line 17: joined a wrapped cell into the row above in table None",
   "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 4-5; Gemini did not confirm it",
-  "review: Gemini read 1 other fact(s) the parser did not"
+  "review: Gemini read 2 other fact(s) the parser did not"
  ],
  "facts": [
   {
@@ -327,6 +327,30 @@
     "AMOUNT": "31321.95"
    },
    "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-5a989ffc3b8069af",
+   "document_id": "doc-b072d19057b803d244ae",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "party",
+   "label": "BILL TO",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "697613",
+   "value": null,
+   "date": null,
+   "quote": "BILL TO\nAnron Manufacturing, Inc.",
+   "locator": "llm BILL TO",
+   "details": {
+    "quote_match": "pair"
+   },
+   "source": "llm",
    "unverified_quote": false,
    "needs_review": true
   },

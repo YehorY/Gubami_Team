@@ -1,5 +1,5 @@
 {
- "reader_version": 8,
+ "reader_version": 9,
  "document_id": "doc-725d1b715b9e9cff515a",
  "filename": "supplier_invoice-28949.pdf",
  "sha256": "2269901f49ada162cb77e822c488715874d1890006908e904ab013887cbe43d2",
@@ -11,7 +11,8 @@
  "llm_error": null,
  "parse_warnings": [
   "review: the parser read party '1577 Station Street' at page 1 line 9-10; Gemini did not confirm it",
-  "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 9-10; Gemini did not confirm it"
+  "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 9-10; Gemini did not confirm it",
+  "review: Gemini read 1 other fact(s) the parser did not"
  ],
  "facts": [
   {
@@ -245,6 +246,30 @@
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
+  },
+  {
+   "fact_id": "fact-e7725d16c55e8288",
+   "document_id": "doc-725d1b715b9e9cff515a",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "party",
+   "label": "BILL TO",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64558",
+   "value": null,
+   "date": null,
+   "quote": "BILL TO Anron Manufacturing, Inc.",
+   "locator": "llm BILL TO",
+   "details": {
+    "quote_match": "pair"
+   },
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
   }
  ],
  "llm_reading": {

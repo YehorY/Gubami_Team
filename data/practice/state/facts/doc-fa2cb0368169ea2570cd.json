@@ -1,5 +1,5 @@
 {
- "reader_version": 8,
+ "reader_version": 9,
  "document_id": "doc-fa2cb0368169ea2570cd",
  "filename": "purchase_order-25393.pdf",
  "sha256": "450b0ebe0207d589043aaa90a0dba6d1ce77d126aa457168c721358fc63b0026",
@@ -15,7 +15,7 @@
   "review: the parser read party 'Spares depot' at page 1 line 12-13; Gemini did not confirm it",
   "review: the parser read requested_by 'Omar S. Stockwick' at page 1 line 14; Gemini did not confirm it",
   "review: the parser read person_mention 'Omar S. Stockwick Tolland Wexcombe REG-20263466' at text p-00012 #1; Gemini did not confirm it",
-  "review: Gemini read 1 other fact(s) the parser did not"
+  "review: Gemini read 3 other fact(s) the parser did not"
  ],
  "facts": [
   {
@@ -384,6 +384,54 @@
    "quote": "Anron Manufacturing, Inc.",
    "locator": "llm company",
    "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-246458001feb636a",
+   "document_id": "doc-fa2cb0368169ea2570cd",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "party",
+   "label": "SUPPLIER",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63923",
+   "value": "Estmont Castings Co",
+   "date": null,
+   "quote": "SUPPLIER Estmont Castings Co",
+   "locator": "llm SUPPLIER",
+   "details": {
+    "quote_match": "pair"
+   },
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-2a79c113de10d913",
+   "document_id": "doc-fa2cb0368169ea2570cd",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "party",
+   "label": "SHIP TO",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63923",
+   "value": "Spares depot",
+   "date": null,
+   "quote": "SHIP TO Spares depot",
+   "locator": "llm SHIP TO",
+   "details": {
+    "quote_match": "pair"
+   },
    "source": "llm",
    "unverified_quote": false,
    "needs_review": true

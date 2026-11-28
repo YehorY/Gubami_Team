@@ -1,5 +1,5 @@
 {
- "reader_version": 8,
+ "reader_version": 9,
  "document_id": "doc-e0493f00cb47acfc9336",
  "filename": "credit_note-41417.pdf",
  "sha256": "66479c2c955ef54de5095cb9a399f5cf829d266bbaf8ea7b1e2677284e01d001",
@@ -13,7 +13,7 @@
   "review: Gemini did not give the issuer 'Anron Manufacturing, Inc.' with registry number 'REG-13394393'",
   "review: the parser read party 'Ternwood Deep Space Mining LLC' at page 1 line 12-13; Gemini did not confirm it",
   "review: Gemini read party 'Anron Manufacturing, Inc.'; the parser did not",
-  "review: Gemini read 1 other fact(s) the parser did not"
+  "review: Gemini read 2 other fact(s) the parser did not"
  ],
  "facts": [
   {
@@ -301,6 +301,30 @@
    "quote": "REG-13394393",
    "locator": "llm REG",
    "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-93837f79ee563ee6",
+   "document_id": "doc-e0493f00cb47acfc9336",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0041417"
+   ],
+   "kind": "party",
+   "label": "BILL TO",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-40594",
+   "value": null,
+   "date": null,
+   "quote": "BILL TO Ternwood Deep Space Mining LLC",
+   "locator": "llm BILL TO",
+   "details": {
+    "quote_match": "pair"
+   },
    "source": "llm",
    "unverified_quote": false,
    "needs_review": true

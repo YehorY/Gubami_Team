@@ -134,25 +134,36 @@ def document_reading_facts(doc, parsed, reading: dict, *, verify: bool = True) -
     haystack = (_squash(parsed.text) if verify and parsed is not None and len(clean(parsed.text)) >= 20
                 else None)
     lines = [line.casefold().split() for line in parsed.text.splitlines()] if haystack is not None else []
+    # "<label> <value>" of every labelled value the parser itself read, in whatever layout it read it
+    pairs = {_tokens(f"{p.label} {' '.join(p.lines)}") for p in parsed.pairs} if haystack is not None else set()
     for raw in reading.get("facts", []):
         try:
             item = LlmFact.model_validate(raw)
         except ValueError:
             continue  # a malformed stored item is no fact
-        on_line = False
+        match = None
         if haystack is not None and _squash(item.quote) not in haystack:
-            on_line = _on_one_line(item.quote, lines)
-            if not on_line:
+            if _on_one_line(item.quote, lines):
+                match = "line"
+            elif _tokens(item.quote) in pairs:
+                match = "pair"  # e.g. a label with its value on the line below, as the parser read it
+            else:
                 continue
         before = len(side.facts)
         _add_llm_fact(side, item, f"llm {item.label or item.kind}", unverified=haystack is None)
-        if on_line:  # the stored quote stays as Gemini wrote it; the mark shows how it was found
+        if match:  # the stored quote stays as Gemini wrote it; the mark shows how it was found
             for fact in side.facts[before:]:
-                fact.details = {**fact.details, QUOTE_MATCH_KEY: "line"}
+                fact.details = {**fact.details, QUOTE_MATCH_KEY: match}
     return side.facts
 
 
 QUOTE_MATCH_KEY = "quote_match"
+
+
+def _tokens(text: str) -> tuple[str, ...]:
+    """Normalised tokens: case-folded, a label's trailing colon and pure punctuation dropped."""
+    found = (token.strip(":;") for token in (text or "").casefold().split())
+    return tuple(token for token in found if token)
 
 
 def _on_one_line(quote: str, lines: list[list[str]]) -> bool:

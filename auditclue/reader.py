@@ -70,7 +70,7 @@ from auditclue.reader_pdf import parse_pdf_text, pdf_pages
 __all__ = ["READER_VERSION", "Fact", "PeopleLike", "PersonLike", "PersonResolver", "doc_kind", "is_signatory",
            "normalise_amount", "normalise_date", "read_all", "read_document"]
 
-READER_VERSION = 8
+READER_VERSION = 9
 LLM_STEPS = ("document", "messages")
 DEFAULT_LLM_WORKERS = 6
 LLM_RETRIES = 2  # more tries per document after a 429, a 5xx or a timeout

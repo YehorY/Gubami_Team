@@ -1801,3 +1801,48 @@ def test_a_person_beside_another_persons_label_is_not_established(tmp_path, monk
     assert not [f for f in facts if f.kind == "employee" and not f.needs_review]
     bob = [f for f in facts if f.kind == "employee" and f.source == "llm"]
     assert bob and bob[0].details.get("quote_match") == "line" and bob[0].needs_review
+
+
+# --- task 6e: a quote equal to a label/value pair the parser itself read ---------------------------
+
+PAIR_PAYSLIP = ("Sellco Gear Works Ltd" + " " * 60 + "Payslip\n"
+                "1 Station Street" + " " * 40 + "No. PAYSLIP-2025-04-1\n\n"
+                "    " + "EMPLOYEE".ljust(63) + "Employee number".ljust(28) + "481815\n"
+                "    " + "Ann B. Example".ljust(63) + "Person ID".ljust(28) + "p-00001\n\n"
+                + " " * 67 + "Pay period".ljust(28) + "2025-04\n"
+                + " " * 67 + "Department".ljust(28) + "Finance\n\n"
+                "  Gross pay" + " " * 40 + "USD 4,374.83\n")
+
+
+def test_quote_equal_to_a_parser_pair_across_lines_is_kept_marked_and_established(tmp_path, monkeypatch):
+    doc = fake_pdf(tmp_path, monkeypatch, "payslip-95.pdf", PAIR_PAYSLIP)
+    gemini = [{"kind": "employee", "subject_name": "Ann B. Example", "quote": "EMPLOYEE Ann B. Example"}]
+    facts = read_document(doc, STAFF, FakeLlm(gemini), cache_dir=tmp_path / "facts")
+    employee = only(facts, "employee", source="parser")
+    assert established(employee) and employee.person_id == "p-00001"
+    attributed = [f for f in facts if f.person_id == "p-00001" and f.kind != "employee" and f.source == "parser"]
+    assert attributed and not any(f.needs_review for f in attributed)
+    cached = read_cached(tmp_path, doc)
+    reading_facts = reader.document_reading_facts(doc, reader._parse(doc), cached["llm_reading"]["document"])
+    assert [f.details.get("quote_match") for f in reading_facts] == ["pair"]
+
+
+def test_quote_pairing_a_label_with_another_labels_value_is_rejected(tmp_path, monkeypatch):
+    doc = fake_pdf(tmp_path, monkeypatch, "payslip-96.pdf", PAIR_PAYSLIP)
+    parsed = reader._parse(doc)
+    reading = {"facts": [{"kind": "field", "label": "Person ID", "value": "Ann B. Example",
+                          "quote": "Person ID Ann B. Example"}]}
+    assert reader.document_reading_facts(doc, parsed, reading) == []
+
+
+def test_two_employees_in_two_columns_the_other_name_is_not_established(tmp_path, monkeypatch):
+    text = ("Sellco Gear Works Ltd\n\n"
+            "    " + "EMPLOYEE".ljust(40) + "MANAGER\n"
+            "    " + "Ann B. Example".ljust(40) + "Bob C. Sample\n\n"
+            + "Pay period".ljust(20) + "2025-04\n")
+    doc = fake_pdf(tmp_path, monkeypatch, "payslip-97.pdf", text)
+    wrong = [{"kind": "employee", "subject_name": "Bob C. Sample", "quote": "EMPLOYEE Bob C. Sample"}]
+    facts = read_document(doc, STAFF, FakeLlm(wrong), cache_dir=tmp_path / "facts")
+    assert not [f for f in facts if f.kind == "employee" and not f.needs_review]
+    assert not [f for f in facts if f.subject_name == "Bob C. Sample" and f.kind == "employee"
+                and f.source == "llm" and not f.needs_review]

@@ -1,5 +1,5 @@
 {
- "reader_version": 8,
+ "reader_version": 9,
  "document_id": "doc-245a7ab453a66dadea18",
  "filename": "rent_invoice-17.pdf",
  "sha256": "fcb9d8a647c6b7fc4fbed2b1994b5390fbb40af9ac38c8c6007d2428fbca4f77",
@@ -12,7 +12,8 @@
  "parse_warnings": [
   "page 1 line 17: joined a wrapped value of 'Premises'",
   "review: Gemini did not give the issuer 'Braxington Properties LLC' with registry number 'REGX-54612258'",
-  "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 15-16; Gemini did not confirm it"
+  "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 15-16; Gemini did not confirm it",
+  "review: Gemini read 2 other fact(s) the parser did not"
  ],
  "facts": [
   {
@@ -123,7 +124,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-635c27d27cc9cb73",
@@ -237,6 +238,54 @@
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
+  },
+  {
+   "fact_id": "fact-e09ede6823bb111b",
+   "document_id": "doc-245a7ab453a66dadea18",
+   "doc_kind": "rent_invoice",
+   "entry_ids": [
+    "GJ-2025-0000017"
+   ],
+   "kind": "party",
+   "label": "BILL TO",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "LS-02",
+   "value": null,
+   "date": null,
+   "quote": "BILL TO Anron Manufacturing, Inc.",
+   "locator": "llm BILL TO",
+   "details": {
+    "quote_match": "pair"
+   },
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-a18a31ee16dab919",
+   "document_id": "doc-245a7ab453a66dadea18",
+   "doc_kind": "rent_invoice",
+   "entry_ids": [
+    "GJ-2025-0000017"
+   ],
+   "kind": "address",
+   "label": "Premises",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "LS-02",
+   "value": "Vacuum test facility (SITE-04), 664 Station Lane, Dunmore",
+   "date": null,
+   "quote": "Premises Vacuum test facility (SITE-04), 664 Station Lane, Dunmore",
+   "locator": "llm Premises",
+   "details": {
+    "quote_match": "pair"
+   },
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
   }
  ],
  "llm_reading": {

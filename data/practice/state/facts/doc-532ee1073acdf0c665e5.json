@@ -1,5 +1,5 @@
 {
- "reader_version": 8,
+ "reader_version": 9,
  "document_id": "doc-532ee1073acdf0c665e5",
  "filename": "payslip-19345.pdf",
  "sha256": "59254bc2834051efc9cdda32c3e9b3172a2c4e5154c3f310bd6f398d5157e18e",
@@ -11,9 +11,7 @@
  "llm_error": null,
  "parse_warnings": [
   "review: Gemini did not give the issuer 'Anron Manufacturing, Inc.' with registry number 'REG-13394393'",
-  "review: the parser read employee 'Quinn D. Halworth' at page 1 line 10-11; Gemini did not confirm it",
   "review: Gemini read payer 'Anron Manufacturing, Inc.'; the parser did not",
-  "review: Gemini did not confirm the person p-00178 this document is about; 14 fact(s) attributed to them need review",
   "review: Gemini read 1 other fact(s) the parser did not"
  ],
  "facts": [
@@ -59,7 +57,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-88958394c711c92f",
@@ -81,7 +79,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-3c670dda2a19eebf",
@@ -103,7 +101,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-14682ee29ee4cd7b",
@@ -125,7 +123,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-e925272ebaf3a651",
@@ -147,7 +145,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-1bb28330dac7cef7",
@@ -169,7 +167,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-e646cc5addb2fea6",
@@ -191,7 +189,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-4b764929439725f3",
@@ -213,7 +211,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-690829eca1e664fa",
@@ -235,7 +233,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-4ba079a386fc9bd6",
@@ -257,7 +255,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-7b4495d7ed5517ca",
@@ -279,7 +277,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-e9439c29ccbea440",
@@ -301,7 +299,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-13ca3e540c5e2f56",
@@ -323,7 +321,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-6b1dec63f6d15fbe",
@@ -345,7 +343,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-b03b80bcbec17b62",
@@ -367,7 +365,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-bf9fd80931ee8f88",

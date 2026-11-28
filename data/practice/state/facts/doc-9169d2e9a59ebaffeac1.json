@@ -1,5 +1,5 @@
 {
- "reader_version": 8,
+ "reader_version": 9,
  "document_id": "doc-9169d2e9a59ebaffeac1",
  "filename": "wire_instruction-24.pdf",
  "sha256": "a4cf70af68dafe87de39a0d77601c404f2f6183323fedf2ea51f87923efb18b7",
@@ -12,7 +12,6 @@
  "parse_warnings": [
   "page 1 line 36: joined a wrapped value of 'Purpose'",
   "review: Gemini did not give the issuer 'Anron Manufacturing, Inc.' with registry number 'REG-13394393'",
-  "review: the parser read party 'Dunmore Credit Bank' at page 1 line 23-24; Gemini did not confirm it",
   "review: Gemini read party 'Marlow National Bank'; the parser did not"
  ],
  "facts": [
@@ -146,7 +145,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-830075c89deb2fdc",
