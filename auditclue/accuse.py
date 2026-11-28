@@ -2078,7 +2078,7 @@ ELEMENT_WORDING = {
 }
 NEUTRAL_WORDING = "a point of the accusation that no document shows"
 ELEMENTS = ("contradiction", "own_benefit", "motive", "decision", "knowledge")
-CONTROL_CHARS = re.compile(r"[\x00-\x1f\x7f\x85  ​-‏⁠﻿]")
+CONTROL_CHARS = re.compile(r"[\x00-\x1f\x7f\x85\u2028\u2029\u200b-\u200f\u2060\ufeff]")
 # fix round 1, I3: the reason is shown as the auditor's own words and must not be able to look like a document
 REASON_CHARS = re.compile(r"[A-Za-z0-9 .,;:()\-'/%]+")
 HEDGES = re.compile(r"\b(probabl|suspect|guess|assum|think|maybe|possibl|perhaps|seem|believe|might|presumabl|"
