@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Backend } from "@/data/backend";
 import type { Snapshot } from "@/domain/contract";
 import { humanize, nextBatch } from "@/domain/view";
@@ -90,6 +90,12 @@ interface Props {
 export function Header({ snapshot, backend, view, onView, onOpenTray }: Props) {
   const [healthOpen, setHealthOpen] = useState(false);
   const search = useLocationSearch();
+  useEffect(() => {
+    if (!healthOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setHealthOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [healthOpen]);
   const { budget, stage0, labels } = snapshot;
   const practice = snapshot.profile !== "final";
   const percent = (rate: number) => `${(rate * 100).toFixed(1).replace(/\.0$/, "")}%`;
@@ -118,7 +124,13 @@ export function Header({ snapshot, backend, view, onView, onOpenTray }: Props) {
             </span>
           </div>
           <div className="text-sm text-ink3">
-            {snapshot.dataset} · {stage0.entries.toLocaleString("en-US")} entries · {labels.currency}
+            {snapshot.dataset}
+            {stage0.ledger_lines != null && (
+              <span title="The ledger is loaded and queried in embedded ClickHouse (chDB) before any document is bought.">
+                {" "}· {stage0.ledger_lines.toLocaleString("en-US")} ledger lines · ClickHouse (chDB)
+              </span>
+            )}{" "}
+            · {stage0.entries.toLocaleString("en-US")} entries · {labels.currency}
             {labels.person_level ? "" : " · no person-level data"}
           </div>
         </div>
@@ -140,6 +152,17 @@ export function Header({ snapshot, backend, view, onView, onOpenTray }: Props) {
         </nav>
 
         <div className="flex-1" />
+        {/* What the run has paid, always beside what it has found. */}
+        <div className="flex flex-col items-end" title={`Fewest possible ${budget.floor} · our ceiling ${budget.cap}`}>
+          <Caps>Units spent</Caps>
+          <span className="text-base font-semibold">
+            <span className="font-mono">{budget.spent}</span>
+            <span className="text-sm font-normal text-ink3">
+              {" "}
+              of {budget.cap} · floor {budget.floor}
+            </span>
+          </span>
+        </div>
         <Culprits snapshot={snapshot} />
         <button
           type="button"
@@ -186,11 +209,21 @@ export function Header({ snapshot, backend, view, onView, onOpenTray }: Props) {
               <span className="font-mono">{budget.floor}</span>
               <span>Our own ceiling</span>
               <span className="font-mono">{budget.cap}</span>
-              <span>Control requests on unflagged entries</span>
-              <span className="font-mono">
-                {budget.control_spent} of {budget.control_reserved}
-              </span>
+              {(budget.control_reserved > 0 || budget.control_spent > 0) && (
+                <>
+                  <span>Control requests on unflagged entries</span>
+                  <span className="font-mono">
+                    {budget.control_spent} of {budget.control_reserved}
+                  </span>
+                </>
+              )}
             </div>
+            {stage0.ledger_lines != null && (
+              <div className="flex justify-between border-t border-line pt-2">
+                <span>Ledger lines, in embedded ClickHouse (chDB)</span>
+                <span className="font-mono font-semibold">{stage0.ledger_lines.toLocaleString("en-US")}</span>
+              </div>
+            )}
             <div className="flex justify-between border-t border-line pt-2">
               <span>Active rules</span>
               <span className="font-mono font-semibold">{stage0.active_rules.length}</span>

@@ -281,7 +281,7 @@ function Item(props: {
         <span className="flex-1" />
         <StateChip state={withdrawn ? "WITHDRAWN" : sent ? "ACCUSED" : "APPROVED_FOR_SUBMISSION"} />
       </div>
-      <dl className="grid grid-cols-[96px_1fr] gap-x-2.5 gap-y-1 px-3 py-2 text-sm">
+      <dl className="grid grid-cols-[96px_minmax(0,1fr)] [&_dd]:break-words gap-x-2.5 gap-y-1 px-3 py-2 text-sm">
         <dt className="text-ink3">Hypothesis</dt>
         <dd>
           <span className="font-mono">{f.hypothesis_id}</span>

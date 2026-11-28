@@ -915,7 +915,7 @@ function FindingCard({
           <div className="bg-ink px-2.5 py-1 text-2xs font-semibold uppercase tracking-caps text-surface">
             Exactly what will be sent
           </div>
-          <dl className="grid grid-cols-[96px_1fr] gap-x-2.5 gap-y-1 px-2.5 py-2 text-sm">
+          <dl className="grid grid-cols-[96px_minmax(0,1fr)] [&_dd]:break-words gap-x-2.5 gap-y-1 px-2.5 py-2 text-sm">
             <dt className="text-ink3">Name</dt>
             <dd className="font-semibold">{f.accusation.name}</dd>
             <dt className="text-ink3">Employee ID</dt>

@@ -12,11 +12,18 @@ interface Props {
   onSelect: (id: string) => void;
 }
 
-export function MainViews(props: Props & { view: "scatter" | "graph" }) {
+export function MainViews(props: Props & { view: "scatter" | "graph"; live?: boolean }) {
   const { snapshot, hypotheses } = props;
   return (
     <main className="flex min-w-0 flex-1 flex-col bg-surface">
-      {hypotheses.length === 0 ? (
+      {hypotheses.length === 0 && props.live ? (
+        <div className="flex flex-1 flex-col items-center justify-center gap-1.5 text-center">
+          <span className="text-lg font-semibold">The run is still working</span>
+          <span className="max-w-[440px] text-base text-pretty text-ink2">
+            No hypothesis yet. This view fills in when the rules report their first one.
+          </span>
+        </div>
+      ) : hypotheses.length === 0 ? (
         <div className="flex flex-1 flex-col items-center justify-center gap-1.5 text-center">
           <span className="font-mono text-5xl font-semibold">0</span>
           <span className="text-lg font-semibold">No hypotheses, no findings</span>

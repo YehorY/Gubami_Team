@@ -7,6 +7,8 @@ import { locateCsv, locatePassage, parseCsv } from "@/domain/highlight";
 import { findNode, formatRef, humanize, money } from "@/domain/view";
 import { Caps, docStatus, smallButton, type ViewerTarget } from "./ui";
 
+const PARSER: Record<string, string> = { csv: "CSV", html: "HTML", pdf_text: "PDF text" };
+
 interface Props {
   snapshot: Snapshot;
   backend: Backend;
@@ -100,6 +102,14 @@ export function DocViewer({ snapshot, backend, target, onClose }: Props) {
               style={{ color: status.color, border: `1px ${doc.status === "served" ? "solid" : "dashed"} ${status.color}` }}
             >
               {status.mark} {status.label}
+            </span>
+          )}
+          {doc?.parsed_by && doc.parsed_by !== "none" && (
+            <span
+              className="rounded-sm border border-line2 px-2 py-px text-xs"
+              title="Which reader extracted the facts from this file (documents[].parsed_by)"
+            >
+              {doc.parsed_by === "gemini" ? "read by Gemini" : `read by the ${PARSER[doc.parsed_by] ?? doc.parsed_by} parser`}
             </span>
           )}
           <span className="flex-1" />

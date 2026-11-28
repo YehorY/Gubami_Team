@@ -177,6 +177,7 @@ export function App() {
           </>
         ) : (
           <MainViews
+            live={live}
             view={view === "graph" ? "graph" : "scatter"}
             snapshot={snapshot}
             runlog={runlog}

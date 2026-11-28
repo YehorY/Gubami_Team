@@ -168,10 +168,11 @@ function Card({ step }: { step: StepCard }) {
             </span>
           )}
         </div>
-        <div className={column}>
-          <Caps>Field comparison</Caps>
-          {cmp ? (
+        {/* The adapter writes no comparison events today: an empty block is left out, not labelled. */}
+        <div className={cmp ? column : "px-3.5"}>
+          {cmp && (
             <>
+              <Caps>Field comparison</Caps>
               <span className="text-sm font-semibold">{cmp.field}</span>
               <div className="grid grid-cols-[62px_1fr] gap-x-2 gap-y-0.5 text-sm">
                 <span className="text-ink3">ledger</span>
@@ -188,8 +189,6 @@ function Card({ step }: { step: StepCard }) {
                 {cmp.verdict}
               </span>
             </>
-          ) : (
-            <span className="text-sm text-ink3">Nothing to compare.</span>
           )}
         </div>
         <div className={column}>
