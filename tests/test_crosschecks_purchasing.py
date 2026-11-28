@@ -221,6 +221,15 @@ def test_denial_is_not_vouching():
     assert run(facts, B5)[0] == []
 
 
+def test_a_stores_person_who_requested_and_accepted_is_not_their_own_stores_record():
+    facts = order("PO-71", "E71", requester="p-26", acceptor="p-26")
+    facts += [said("p-26", "I signed the receipts myself.", "E71"),
+              said("p-26", "No delivery from Quillon Seals Co has been booked through stores this month.", "E71",
+                   day="2025-03-09")]
+    m = b5(facts)
+    assert m.person_components["p-26"]["knowledge"] is False and m.severity_components["unresolved"]
+
+
 def test_vouching_by_someone_else_is_quiet():
     facts = order("PO-71", "E71") + [said("p-22", "She signed the receipts herself.", "E71")]
     assert run(facts, B5)[0] == []
@@ -407,6 +416,7 @@ def test_unit_of_measure_mismatch_is_unresolved():
         facts = priced_chain(price="240.00", qty="2 box") + priced_chain(**PEER)
         (m,) = strong(run(facts, B1, db=db)[0])
         assert m.severity_components["contradiction"] == 0 and m.severity_components["unresolved"]
+        assert "invoiced per box" in m.description
     finally:
         db.close()
 
@@ -430,7 +440,7 @@ def test_a_sales_document_or_another_suppliers_list_does_not_exempt(item_master)
 
 
 def test_below_the_materiality_floor_is_quiet(item_master):
-    assert run(priced_chain(price="20.80") + priced_chain(**PEER), B1, db=item_master)[0] == []  # 4%
+    assert run(priced_chain(price="20.80", qty="100 each"), B1, db=item_master)[0] == []  # 4%, 80.00 per line
     facts = priced_chain(1, price="15.00", item="KB-3", requester="p-25", start=60, qty="1 each")
     for k in range(3):  # 25% but 1 unit: 3.75 on the line
         line = (("KB-3", "Bracket", "1 each", "18.75"),)
@@ -454,7 +464,8 @@ def test_copies_of_one_invoice_count_once(item_master):
               for f in invoice("PO-71", "E71", "INV-71")]
     facts += [f.model_copy(update={"document_id": "d-vch", "fact_id": f.fact_id + "v", "counterparty": "VCH-71"})
               for f in invoice("PO-71", "E71", "INV-71")]
-    assert strong(run(facts, B1, db=item_master)[0]) == []
+    found = run(facts, B1, db=item_master)[0]
+    assert strong(found) == [] and len(found) == 2  # one context line per invoice, copies not repeated
 
 
 # --- B2: one receipt claimed twice ----------------------------------------------------------------
@@ -611,6 +622,21 @@ def test_three_orders_each_under_the_buyer_limit_together_over_it():
 
 def test_orders_for_different_goods_are_quiet():
     assert run(split(goods=("KB-3", "QS-12", "QS-11")), B4)[0] == []
+
+
+def test_orders_with_an_extra_different_goods_line_are_not_the_same_goods():
+    facts = split()
+    facts.append(F("d-po-PO-51", "line", "Item", entries=("E51",), cp="PO-51", value="ZX-9", loc="lines 1 row 9",
+                   details={"Item": "ZX-9", "Description": "Hinge", "Quantity": "1 each", "Unit price": "80.00"}))
+    found = run(facts, B4)[0]
+    assert all("PO-51" not in m.counterparties for m in found)
+
+
+def test_one_order_signed_by_a_higher_authority_clears_the_split():
+    facts = split()
+    facts.append(F("d-po-PO-52", "approved_by", "Approved by", entries=("E52",), name=NAME["p-24"], pid="p-24",
+                   cp="PO-52"))
+    assert run(facts, B4)[0] == []
 
 
 def test_orders_further_apart_than_the_window_are_quiet():
