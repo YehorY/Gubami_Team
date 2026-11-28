@@ -91,7 +91,31 @@ def _investigation(args: argparse.Namespace, *, spend: bool = False):
     llm = _llm(args, settings) if spend else None
     return Investigation(args.dataset, settings, unit_cap=unit_cap, strategy=getattr(args, "strategy", "utility"),
                          llm=llm, dry_run=dry_run, allow_final=getattr(args, "allow_final", False),
-                         seed=getattr(args, "seed", 0), batch=getattr(args, "batch", 1))
+                         seed=getattr(args, "seed", 0), batch=getattr(args, "batch", 1),
+                         export_dir=_export_dir(args) if spend else None)
+
+
+def _export_dir(args: argparse.Namespace) -> Path | None:
+    """The run directory the loop writes after prepare and after every batch (None with --no-export)."""
+    if getattr(args, "no_export", False):
+        return None
+    return getattr(args, "export_dir", None) or Path("out") / args.dataset
+
+
+def cmd_export(args: argparse.Namespace) -> None:
+    from auditclue import adapter
+
+    try:
+        result = adapter.export_dataset(args.dataset, args.out or Path("out") / args.dataset,
+                                        secrets_from=load_settings())
+    except adapter.ExportError as exc:
+        print(f"export refused: {exc}", file=sys.stderr)
+        sys.exit(2)
+    counts = " ".join(f"{k}={v}" for k, v in result.counts.items())
+    print(f"exported to {result.out_dir} in {result.seconds:.2f}s (snapshot "
+          f"{'written' if result.snapshot_written else 'unchanged'}, {result.events_appended} new events) {counts}")
+    for note in result.notes:
+        print("note:", note)
 
 
 def _print_timing(timing: dict) -> None:
@@ -448,9 +472,16 @@ def _investigation_parsers(commands) -> None:
         sub.add_argument("--seed", type=int, default=0)
         sub.add_argument("--batch", type=int, default=5, help="entries requested per step before one rebuild "
                                                                "(each for a different hypothesis; 1 = one at a time)")
+        sub.add_argument("--export-dir", type=Path, help="run directory for the API server (default: out/<dataset>)")
+        sub.add_argument("--no-export", action="store_true", help="do not write the run directory")
         if name == "run":
             sub.add_argument("--max-steps", type=int, default=None)
         sub.set_defaults(func=func)
+    export_parser = commands.add_parser("export", help="write snapshot.json, run.jsonl, documents and records for "
+                                                       "the API server (free, offline)")
+    export_parser.add_argument("dataset", choices=DATASETS)
+    export_parser.add_argument("--out", type=Path, help="run directory (default: out/<dataset>)")
+    export_parser.set_defaults(func=cmd_export)
     plan_parser = commands.add_parser("plan", help="the next choices per strategy, requesting nothing")
     plan_parser.add_argument("dataset", choices=DATASETS)
     plan_parser.add_argument("--n", type=int, default=10)

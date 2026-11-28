@@ -267,6 +267,61 @@ The rules behind it:
 
 `otp_*` and `review` rows are not approvals.
 
+## Adapter (`auditclue/adapter.py`): the run directory from the pipeline
+
+`uv run python -m auditclue.run export practice` (default `--out out/practice`) prepares the dataset offline and writes `snapshot.json`, `run.jsonl`, `documents/` (every served document, copied) and `records/` (the records `index.csv` and every file it lists). `step` and `run` write the same directory after `prepare` and after every batch (`--export-dir`, `--no-export`). Serve it with `uv run python -m auditclue.api --run-dir out/practice`. The export never calls the network, and it never sends anything.
+
+**State mapping** (case-file status to contract state):
+
+| The hypothesis has ... | `hypotheses[].state` |
+|---|---|
+| a finding whose person has a standing accusation (accusation logs) | `ACCUSED` |
+| a finding authorised in `approvals.jsonl` for its current fingerprint, not yet sent | `APPROVED_FOR_SUBMISSION` |
+| a finding: a `ready` case whose accusation `build_payload` can build | `READY_FOR_REVIEW` |
+| only `cleared` cases (at least one) | `CLEARED_FOR_HYPOTHESIS` |
+| anything else: `open`, `strong_candidate`, `held`, or no candidate yet | `SUSPICION` |
+
+- **People and edges:** a person node or person–subject edge uses the same scale. In addition, `strong_candidate`, `held`, or an `open` case with evidence components gives `SUSPICION`. Only cleared cases give `CLEARED_FOR_HYPOTHESIS`. Anything else, such as the clerk who only keyed the entries, stays `UNFLAGGED`.
+- **Not used by the adapter:** `EVIDENCE_REQUESTED` (each step requests and reads before it exports) and `WITHDRAWN`.
+- **Candidates:** `strong_candidate` and `held` cases never become findings, so they never carry a sendable accusation. They are listed in `persons[]`, and the hypothesis's `gaps` say why they are not ready (the gate's reasons).
+
+**Where each field comes from** (no text is written by the adapter except the short labels named here):
+- **`findings[]`:**
+  - one per person with ready cases, merged as `accuse --send` merges them: `finding_id` is `F-<person_id>`, and `hypothesis_id` is the primary case;
+  - `accusation` is exactly what `auditclue.run.ready_payloads` (that is, `accuse.build_payload` with the template reasoning) returns, and the approval hash is `accuse.approval_fingerprint`;
+  - **`accusation.employee_id` is the employee number** (what the accuse API wants and what the approval hash covers), not the `p-…` person id the golden mocks use. `check_references` still reports `employee_id != person_id` for every finding. The adapter's `problems()` drops exactly that remark when the value equals the person's `employee_no`, and fails the export on any other problem.
+- **Evidence:** case-file evidence items, counter-facts and cross-check mismatches, summaries verbatim. The refs map as follows:
+  - a document ref becomes a `field` ref (`field` = the reader's locator, `document_value` = the fact's verbatim quote);
+  - a register ref becomes a `row` ref into the records file, located by its cell values (`row_key` = first cell);
+  - a ref that does not resolve is left out, and the export notes it.
+- **`not_responsible_reason`:** the gate's not-to-blame sentence, only on `cleared` persons. It carries the clearing counter-facts' evidence ids, and only when those cite a document or a record.
+- **`hidden_links`:** `declared_interest` (`declared: true`, `declared_on` = the register row's Filed-on date, `declared_late` against the hypothesis's first entry) and, for an undeclared ownership or shared account, `declared: false`.
+- **`gaps`:** the case gaps, plus these labelled lines:
+  - `document needed: …` from `document_requests`;
+  - `open check: …` from the innocent checks;
+  - the strong-candidate and held reasons.
+- **`requests[]` and `request` events:** one per line of `state/pbc.jsonl`, numbered `R-001…` in log order, so the numbers are stable.
+  - `selection_reason` is the loop's recorded reason. A request made outside the loop says so.
+  - `step` groups the requests of one loop batch; every request made outside the loop is its own step.
+  - `budget_spent` is the server's metered total when the log has it. `budget.spent` is the same figure, so it includes units spent outside our log.
+- **`topsis_score`** is the selector's current value of the hypothesis's best requestable entry. It is 0 once nothing more is worth requesting, for example on a ready, cleared or accused hypothesis. `rank` orders by it.
+- **`parse_rate_by_source`** is 1.0 for every source: ingest refuses a ledger with any malformed value.
+- **Not filled:**
+  - `control_reserved` and `control_spent` are 0 (no control sample);
+  - `verified_loss` is null;
+  - `policy_refs` are empty;
+  - `policies` are the authority-matrix approval limits only;
+  - `review` stays null: the API overlay carries it;
+  - `comparison` events are not written.
+- **Accusations:** a sent accusation is taken from the accusation logs (ours and the manual log) by person id, employee number or name, latest first. Its `practice_result` is the API's response; `entries_matched` and `entries_cited` default to 0 and the cited count when the response omits them. `twofa_mode` is `vonage` only for an approval that Vonage verified. The finding still shows the current payload, which may differ from what was sent.
+
+**The run log is append-only and rebuilt from the inputs.**
+- Each export appends only what is not yet in the log: new requests, with `ranking` events before and after a loop batch; `state_change` from the last logged state to the current one, so the chain always holds; `verify` for new findings; `accusation` for newly sent ones; and `review_decision` for review rows in `approvals.jsonl`.
+- An unchanged state appends nothing and leaves `snapshot.json` untouched (`generated_at` included).
+- `run_id` is kept from the existing snapshot, so approvals stay valid across re-exports.
+- **Atomic writes:** `snapshot.json` is written to a temp file and renamed. Documents and records are copied the same way and before the snapshot, so the server never lists a file it cannot serve.
+- **Before writing,** the export validates the snapshot and every event, and refuses to write any text that holds a configured secret, the 2FA phone number or an absolute path.
+
 ## For the frontend (what the UI in `web/` should change)
 
 1. **Accuse result:** `POST /accusations` returns `202` and means "authorized, waiting to send". Show the per-finding `accusations[].status`, and label the stage "Authorized: the pipeline sends it" instead of "Result". The accused state arrives in a later snapshot.

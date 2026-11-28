@@ -76,7 +76,8 @@ class Investigation:
 
     def __init__(self, dataset: str, settings: Settings, *, unit_cap: int, strategy: Strategy = "utility",
                  llm=None, dry_run: bool = False, allow_final: bool = False, seed: int = 0, db=None,
-                 transport=None, extra_leads: list[Lead] | None = None, batch: int = 1):
+                 transport=None, extra_leads: list[Lead] | None = None, batch: int = 1,
+                 export_dir: Path | None = None):
         from auditclue.pbc import PbcGateway
 
         if dataset == "final" and not allow_final and not dry_run:
@@ -110,8 +111,24 @@ class Investigation:
         self.motives: list = []
         self.motive_links: list = []
         self._person_entries: dict[str, list[str]] = {}
+        self.export_dir = Path(export_dir) if export_dir is not None else None  # run directory for the API server
 
     # ------------------------------------------------------------ helpers
+
+    def export(self) -> None:
+        """Write the run directory (`auditclue.adapter`) when `export_dir` is set; a failure is a note, never a
+        reason to lose a step."""
+        if self.export_dir is None:
+            return
+        try:
+            from auditclue.adapter import export
+
+            result = export(self, self.export_dir)
+            self.notes.append(f"export: {result.events_appended} events, {result.seconds:.1f}s")
+        except Exception as exc:  # noqa: BLE001 - the paid work is logged already; the export can be rerun
+            self.notes.append(f"export failed: {type(exc).__name__}: {str(exc)[:300]}")
+            print(f"export failed (run `python -m auditclue.run export {self.dataset}` again): "
+                  f"{type(exc).__name__}: {str(exc)[:300]}", file=__import__("sys").stderr)
 
     @contextmanager
     def _timed(self, timing: dict, name: str):
@@ -377,6 +394,8 @@ class Investigation:
             self.finish_open_steps()
         self.prepared = True
         self.timing = timing
+        with self._timed(timing, "export"):
+            self.export()
         return timing
 
     def next_choice(self) -> Choice | None:
@@ -551,6 +570,8 @@ class Investigation:
                             units_before=units_before, units_used=self.gateway.units_used(), timing=timing, at=_now(),
                             meta=self._meta())
         self._log_step(result)
+        with self._timed(result.timing, "export"):
+            self.export()
         return result
 
     def run(self, max_steps: int | None = None, on_step=None) -> list[StepResult]:
