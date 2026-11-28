@@ -11,7 +11,7 @@ import minicase
 import statement_case as sc
 from auditclue.leads import FINDERS
 from auditclue.leads import books
-from auditclue.leads import costs_as_assets, period_shift
+from auditclue.leads import costs_as_assets, period_shift, writeoffs
 from auditclue.people import PeopleGraph
 
 
@@ -255,3 +255,75 @@ def test_account_types_from_chart_column_and_opening_entry(tmp_path_factory):
             assert types.types[sc.ACC["ap"]] in ("liability", "equity")
             assert types.types[sc.ACC["upkeep"]] == "expense"
             assert sc.ACC["cash"] not in types.of("revenue")
+
+
+# ---------------------------------------------------------------- writeoffs
+
+
+def writeoff_book(d0=date(2025, 1, 1), *, planted=True):
+    """Sales with cost-of-sales relief, quarterly count adjustments at four sites spread evenly (routine);
+    optionally a receivable written off and then paid by the customer, and one site scrapped monthly."""
+    book = sc.Book(d0)
+    book.opening()
+    for k in range(120):
+        d = d0 + timedelta(days=3 * k + 1)
+        cust = ("Ulvane Drilling Ltd", "Varrow Mining Inc", "Zorrel Metals Ltd")[k % 3]
+        amount = round(3000 + book.r() * 4000, 2)
+        book.sale(d, cust, "9101", amount)
+        book.multi(d, "Stock", f"DN-{k}", f"Cost of sales for delivery DN-{k}",
+                   [("cogs", round(amount * 0.6, 2), 0), ("stock", 0, round(amount * 0.6, 2))], preparer="")
+        if k % 4 == 0:
+            book.multi(d + timedelta(days=20), "Receipts", f"RC-{k}", f"Deposit - {cust}",
+                       [("cash", amount, 0), ("ar", 0, amount)])
+    routine = []
+    for q, end in enumerate(quarter_ends(d0)):
+        for site in range(1, 5):
+            v = round((book.r() - 0.5) * 400, 2)
+            lines = [("loss", v, 0), ("stock", 0, v)] if v > 0 else [("stock", -v, 0), ("loss", 0, -v)]
+            routine.append(book.multi(end, "Stock", f"SC-Q{q + 1}-S{site}",
+                                      f"Stock count adjustment SC-Q{q + 1}-SITE-0{site}", lines,
+                                      preparer=("p-212", "p-213")[site % 2]))
+    ar_ids, site_ids = [], []
+    if planted:
+        w = book.multi(d0 + timedelta(days=200), "General", "WO-1", "Balance written off - Zorrel Metals Ltd",
+                       [("baddebt", 18500.0, 0), ("ar", 0, 18500.0)], preparer="p-210", approver="p-220")
+        r = book.multi(d0 + timedelta(days=235), "Receipts", "RC-X", "Deposit - Zorrel Metals Ltd",
+                       [("cash", 18500.0, 0), ("ar", 0, 18500.0)])
+        ar_ids = [w, r]
+        for m in range(10):
+            site_ids.append(book.multi(d0 + timedelta(days=20 + 30 * m), "Stock", f"SCR-{m}",
+                                       f"Scrapped damaged stock SITE-09 lot {m}",
+                                       [("loss", 2800.0 + 31 * m, 0), ("stock", 0, 2800.0 + 31 * m)],
+                                       preparer="p-213"))
+    return book, routine, ar_ids, site_ids
+
+
+@pytest.fixture(scope="module")
+def writeoffs_result(tmp_path_factory):
+    book, routine, ar_ids, site_ids = writeoff_book()
+    leads, notes = run_finder(tmp_path_factory, writeoffs, sc.setup_sql() + book.sql())
+    return leads, notes, routine, ar_ids, site_ids
+
+
+def test_receivable_written_off_then_paid_is_found(writeoffs_result):
+    leads, _, _, ar_ids, _ = writeoffs_result
+    found = [lead for lead in leads if ar_ids[0] in lead.entry_ids]
+    assert len(found) == 1
+    assert found[0].request_entry_id == ar_ids[0] and ar_ids[1] in found[0].entry_ids
+    assert found[0].strength > 0.5
+    assert "Zorrel Metals Ltd" in found[0].summary
+
+
+def test_one_site_scrapped_far_more_than_its_peers_is_found(writeoffs_result):
+    leads, _, _, _, site_ids = writeoffs_result
+    found = [lead for lead in leads if set(site_ids) <= set(lead.entry_ids)]
+    assert found and found[0].strength > 0.4
+    assert "SITE-09" in found[0].summary
+
+
+def test_routine_count_adjustments_are_not_leads(tmp_path_factory, writeoffs_result):
+    leads, _, routine, _, _ = writeoffs_result
+    assert all(lead.strength <= 0.3 for lead in leads if set(lead.entry_ids) <= set(routine))
+    book, *_ = writeoff_book(planted=False)
+    clean, _ = run_finder(tmp_path_factory, writeoffs, sc.setup_sql() + book.sql())
+    assert [lead for lead in clean if lead.strength > 0.3] == []

@@ -202,7 +202,7 @@ WHERE entry_number = {sql_str(opening_row['entry_number'])} GROUP BY account""")
                 types[a] = "revenue" if net[a] < 0 else "expense"
         notes.append(f"account types inferred from the opening entry {opening_row['entry_number']} "
                      f"(no type column in the chart of accounts)"
-                     + (f"; {late} account(s) first used later were placed by their names" if late else ""))
+                     + (f"; {late} account(s) first used later were placed as balance-sheet accounts by their flows" if late else ""))
     else:
         method = "names"
         types = {}
