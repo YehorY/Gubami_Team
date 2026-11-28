@@ -318,8 +318,11 @@ class CaseTerms(BaseModel):
             words |= distinctive
             compact |= {w for w in distinctive if len(w) >= COMPACT_MIN}
             core = [w for w in parts if w not in LEGAL_FORMS]
-            if not distinctive and len(core) >= 2 and not orgs_from_documents:
-                phrases.add(" ".join(core))  # a listed supplier named only with ordinary words
+            if not distinctive and len(core) >= 2 and not (orgs_from_documents and set(core) <= generic):
+                # a listed supplier named only with ordinary words; task 31: also a party seen only in a document
+                # ("Silver Oak Bank", or a person written without a middle initial, "Frank Miller"), unless every
+                # word is generic ("Head Office")
+                phrases.add(" ".join(core))
         for place in self.places:
             parts = [w for w in _words(place) if not w.isdigit()]
             distinctive = {w for w in parts if len(w) >= 4 and w not in generic}

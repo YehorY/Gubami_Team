@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from auditclue.research import TavilySearch, UnsafeQuery, check_query, good_sources
+from auditclue.research import CaseTerms, TavilySearch, UnsafeQuery, check_query, good_sources
 from tests.test_research import PLACES_TERMS
 
 REPO = Path(__file__).resolve().parent.parent
@@ -32,6 +32,23 @@ def test_search_results_that_are_not_web_pages_are_dropped(tmp_path, url):
 def test_firewall_blocks_unicode_spellings_of_case_names(query):
     with pytest.raises(UnsafeQuery):
         check_query(query, PLACES_TERMS)
+
+
+DOC_TERMS = PLACES_TERMS.merged(CaseTerms(document_orgs=["Frank Miller", "Silver Oak Bank", "Grace Baker",
+                                                         "Head Office", "Northwind Holdings Ltd"]))
+
+
+@pytest.mark.parametrize("query", ["Frank Miller severance", "payments to grace baker", "Silver Oak Bank loan",
+                                   "silver-oak bank", "Northwind invoices"])
+def test_firewall_blocks_document_parties_named_with_ordinary_words(query):
+    with pytest.raises(UnsafeQuery):
+        check_query(query, DOC_TERMS)
+
+
+@pytest.mark.parametrize("query", ["supplier paid from head office account", "bank loan covenant breach",
+                                   "severance paid to a second account"])
+def test_firewall_still_lets_generic_words_through(query):
+    check_query(query, DOC_TERMS)
 
 
 def test_env_example_has_placeholders_only():
