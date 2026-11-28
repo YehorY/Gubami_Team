@@ -27,6 +27,12 @@ kind = "customer"
 regex = '^(?P<subject>.+?) inv (?P<invoice>\S+) SR (?P<rep_no>\d+)$'
 
 [[normalize.patterns]]
+id = "sales_credit_note"
+source = "Sales"
+kind = "customer"
+regex = '^(?P<subject>.+?) credit note (?P<invoice>CN-\S+)'
+
+[[normalize.patterns]]
 id = "payroll"
 source = "Payroll"
 kind = "employee"
@@ -87,6 +93,16 @@ final_markers = ["final pay", "severance"]
 [rules.payroll_new_hire]
 payroll_patterns = ["payroll"]
 final_markers = ["final pay", "severance"]
+[rules.split_purchases]
+invoice_patterns = ["ap_invoice"]
+window_days = 7
+min_share = 0.5
+[rules.period_end_reversal]
+sales_patterns = ["sales_invoice"]
+credit_patterns = ["sales_credit_note"]
+year_end = "2025-12-31"
+days_before = 15
+days_after = 45
 [rules.expense_below_second_approval]
 claim_patterns = ["expense_claim"]
 band_share = 0.9
@@ -119,6 +135,7 @@ links = [
   {kind = "personnel_file", type = "address", value = "Emergency contacts and household:Address", name = "Employee", party = "household"},
   {kind = "payee_setup", type = "account", value = "Account", name = "Payee name as keyed", party = "payee"},
   {kind = "vendor_master", type = "account", value = "table1:Remittance account", name = "table1:Name", party = "payee"},
+  {kind = "payment_instruction", type = "account", value = "Beneficiary account", name = "Supplier", party = "payee"},
   {kind = "vendor_master", type = "address", value = "table1:Registered address", name = "table1:Name", party = "payee"},
 ]
 [read.registry]
@@ -139,4 +156,17 @@ control_roles = [
 # Rules whose flag on a person is itself a control breach by that person.
 control_rules = ["self_approval", "approval_over_limit"]
 max_transactions = 100   # API limits for one accusation
+
+# Document roles that make someone responsible for some schemes (portal worked example: the culprit requested
+# the order and accepted the goods herself; the AP clerk who keyed and paid it was cleared).
+requester_roles = ["Requested by"]
+acceptor_roles = ["Accepted by"]
+role_basis = [
+  {role = "Requested by", basis = "requester", schemes = ["phantom_supplier", "duplicate_payments", "fast_payment", "split_purchases", "unsupported_payment"]},
+  {role = "Accepted by", basis = "acceptor", schemes = ["phantom_supplier", "duplicate_payments", "fast_payment", "split_purchases", "unsupported_payment"]},
+  {role = "Supplier onboarded by", basis = "onboarded_supplier", schemes = ["phantom_supplier"]},
+]
+price_tolerance = 0.2                       # PO unit price more than 20% above the item master's standard cost
+master_account_kinds = ["vendor_master"]    # supplier accounts on record (change notices are added too)
+paid_account_kinds = ["payment_instruction", "payment_confirmation", "wire_instruction"]
 max_documents = 20

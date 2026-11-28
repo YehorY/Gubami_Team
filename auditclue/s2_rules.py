@@ -228,8 +228,54 @@ def _off_cycle_payment(cfg, db):
     )
 
 
+def _split_purchases(cfg, db):
+    """Invoices from one supplier, approved by one person within a window, each below that approver's limit
+    but together at or above it (portal: "several orders just below an approval threshold, same supplier,
+    same week"). Windows are fixed calendar buckets of `window_days`, so a cluster split by a boundary is missed."""
+    p = cfg.rule("split_purchases")
+    days, least = int(p["window_days"]), int(p.get("min_invoices", 2))
+    share = float(p.get("min_share", 0.0))  # each invoice at least this share of the limit ("just below" it)
+    ap = _parties("invoice_patterns", cfg, "split_purchases")
+    return (
+        f"WITH ap AS (SELECT x.en AS en, x.k AS k, toFloat64(x.a) AS amt, x.d AS d, e.approver_id AS appr "
+        f"  FROM ({ap}) AS x INNER JOIN entries AS e ON e.entry_number = x.en WHERE e.approver_id != ''), "
+        "lim AS (SELECT person_id, toFloat64OrNull(approval_limit) AS l FROM persons "
+        "  WHERE isNotNull(toFloat64OrNull(approval_limit)) AND toFloat64OrNull(approval_limit) > 0), "
+        f"g AS (SELECT ap.k AS k, ap.appr AS appr, toStartOfInterval(ap.d, INTERVAL {days} DAY) AS w, any(lim.l) AS l, "
+        "  count() AS n, sum(ap.amt) AS total, max(ap.amt) AS biggest, min(ap.amt) AS smallest, groupArray(ap.en) AS ens "
+        f"  FROM ap INNER JOIN lim ON lim.person_id = ap.appr GROUP BY k, appr, w "
+        f"  HAVING n >= {least} AND biggest < l AND total >= l AND smallest >= l * {share}) "
+        "SELECT arrayJoin(g.ens) AS entry_number, g.k AS subject_id, "
+        f"concat(toString(g.n), ' invoices within {days} days total ', toString(round(g.total, 2)), "
+        "', each below approver ', g.appr, ' limit ', toString(g.l)) AS detail FROM g"
+    )
+
+
+def _period_end_reversal(cfg, db):
+    """Sales booked just before year end that the same customer is credited for just after
+    (portal: "revenue just before year-end that is reversed or credited just after")."""
+    p = cfg.rule("period_end_reversal")
+    ye, before, after = quote(str(p["year_end"])), int(p["days_before"]), int(p["days_after"])
+    return (
+        f"WITH s AS ({_parties('sales_patterns', cfg, 'period_end_reversal')}), "
+        f"c AS ({_parties('credit_patterns', cfg, 'period_end_reversal')}), "
+        f"late AS (SELECT k, groupArray(en) AS ens, sum(toFloat64(a)) AS amt FROM s "
+        f"  WHERE d > toDate({ye}) - {before} AND d <= toDate({ye}) GROUP BY k), "
+        f"rev AS (SELECT k, groupArray(en) AS ens, sum(toFloat64(a)) AS amt FROM c "
+        f"  WHERE d > toDate({ye}) AND d <= toDate({ye}) + {after} GROUP BY k) "
+        "SELECT arrayJoin(arrayConcat(late.ens, rev.ens)) AS entry_number, late.k AS subject_id, "
+        f"concat('sales ', toString(round(late.amt, 2)), ' in the last {before} days before ', {ye}, "
+        f"', credited ', toString(round(rev.amt, 2)), ' within {after} days after') AS detail "
+        "FROM late INNER JOIN rev ON rev.k = late.k"
+    )
+
+
 RULES = (
     Rule("self_approval", "self_or_over_limit", 2, "history", "person", _self_approval),
+    Rule("split_purchases", "split_purchases", 2, "history", "counterparty", _split_purchases, ("persons",),
+         needs_params=("invoice_patterns", "window_days")),
+    Rule("period_end_reversal", "period_end_sales", 2, "history", "counterparty", _period_end_reversal,
+         needs_params=("sales_patterns", "credit_patterns", "year_end", "days_before", "days_after")),
     Rule("approval_over_limit", "self_or_over_limit", 2, "registry", "person", _approval_over_limit, ("persons",)),
     Rule("unregistered_payee", "phantom_supplier", 2, "registry", "counterparty", _unregistered_payee, ("subjects",)),
     Rule("fast_payment", "fast_payment", 1, "history", "counterparty", _fast_payment,

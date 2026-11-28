@@ -262,6 +262,17 @@ final_markers = ["final pay", "severance"]
 [rules.payroll_new_hire]
 payroll_patterns = ["payroll"]
 final_markers = ["final pay", "severance"]
+[rules.split_purchases]
+invoice_patterns = ["ap_invoice"]
+window_days = 7        # portal: "same supplier, same week"
+min_invoices = 2
+min_share = 0.5        # each invoice at least half the limit: "just below" it
+[rules.period_end_reversal]
+sales_patterns = ["sales_invoice", "sales_invoice_no_rep"]
+credit_patterns = ["sales_credit_note"]
+year_end = "2025-12-31"   # the ledger covers FY 2025 (entries run to 2026-01-30)
+days_before = 15
+days_after = 45
 [rules.expense_below_second_approval]
 claim_patterns = ["expense_claim"]
 band_share = 0.9        # claims in [0.9 x limit, limit)
@@ -348,4 +359,17 @@ control_roles = [
 # Rules whose flag on a person is itself a control breach by that person.
 control_rules = ["self_approval", "approval_over_limit"]
 max_transactions = 100   # API limits for one accusation
+
+# Document roles that make someone responsible for some schemes (portal worked example: the culprit requested
+# the order and accepted the goods herself; the AP clerk who keyed and paid it was cleared).
+requester_roles = ["Requested by"]
+acceptor_roles = ["Accepted by"]
+role_basis = [
+  {role = "Requested by", basis = "requester", schemes = ["phantom_supplier", "duplicate_payments", "fast_payment", "split_purchases", "unsupported_payment"]},
+  {role = "Accepted by", basis = "acceptor", schemes = ["phantom_supplier", "duplicate_payments", "fast_payment", "split_purchases", "unsupported_payment"]},
+  {role = "Supplier onboarded by", basis = "onboarded_supplier", schemes = ["phantom_supplier"]},
+]
+price_tolerance = 0.2                       # PO unit price more than 20% above the item master's standard cost
+master_account_kinds = ["vendor_master"]    # supplier accounts on record (change notices are added too)
+paid_account_kinds = ["payment_instruction", "payment_confirmation", "wire_instruction"]
 max_documents = 20

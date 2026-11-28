@@ -64,11 +64,15 @@ def test_all_stages_ok_and_every_rule_active(run):
         # E07 pays an invoice settled from the opening items
         ("payment_without_invoice", [("known supplier co", "E08")]),
         # E11/E13 have the same amount, but invoice 1021 was voided as a duplicate
-        ("duplicate_amount", [("known supplier co", "E09"), ("known supplier co", "E10")]),
+        ("duplicate_amount", [("known supplier co", "E09"), ("known supplier co", "E10"), ("split supplier co", "E31"), ("split supplier co", "E32")]),
+        # two invoices in one week, each below the buyer's 10,000 limit, together above it
+        ("split_purchases", [("split supplier co", "E31"), ("split supplier co", "E32")]),
+        # sales in the last 15 days of 2025 credited to the same customer in January
+        ("period_end_reversal", [("big customer inc", "E28"), ("big customer inc", "E33"), ("big customer inc", "E34")]),
         ("payroll_after_final_pay", [("p-004", "E21")]),
         # p-004 has one claim in the band, below min_claims
         ("expense_below_second_approval", [("p-005", "E22"), ("p-005", "E23"), ("p-005", "E24")]),
-        ("sales_without_shipment", [("big customer inc", "E28")]),
+        ("sales_without_shipment", [("big customer inc", "E28"), ("big customer inc", "E33")]),
         ("staff_paid_outside_payroll", [("p-005", "E18")]),
         ("capitalised_from_repair_supplier", [("repair co", "E30")]),
         ("off_cycle_payment", [("quick supplier co", "E06")]),
@@ -93,7 +97,8 @@ def test_hypotheses_points_are_capped_per_level(run):
         "counterparty:declared agency": (3, ["unregistered_payee"]),
         "counterparty:quick supplier co": (2, ["fast_payment", "off_cycle_payment"]),  # two level-1 rules, capped at 2
         "counterparty:known supplier co": (6, ["duplicate_amount", "payment_without_invoice"]),
-        "counterparty:big customer inc": (1, ["sales_without_shipment"]),
+        "counterparty:big customer inc": (4, ["period_end_reversal", "sales_without_shipment"]),
+        "counterparty:split supplier co": (6, ["duplicate_amount", "split_purchases"]),
         "counterparty:repair co": (1, ["capitalised_from_repair_supplier"]),
     }
 
@@ -113,14 +118,17 @@ def test_candidates_mark_keyed_only_people(run):
 
 def test_ranking_and_plan(run):
     ranking = query("SELECT hypothesis_id, rank, score FROM ranking ORDER BY rank")
-    assert [r["rank"] for r in ranking] == list(range(1, 10))
+    assert [r["rank"] for r in ranking] == list(range(1, 11))
     assert all(0.0 <= r["score"] <= 1.0 for r in ranking)
     declared_rank = next(r["rank"] for r in ranking if r["hypothesis_id"] == "counterparty:declared agency")
     shadow_rank = next(r["rank"] for r in ranking if r["hypothesis_id"] == "counterparty:shadow agency")
     assert shadow_rank < declared_rank  # same rule and points, but the declared interest lowers priority
 
     plan = query("SELECT step, entry_number, units, cached, hypotheses_served FROM request_plan ORDER BY step")
-    assert plan[0] == {"step": 1, "entry_number": "E22", "units": 0, "cached": 1, "hypotheses_served": ["person:p-005"]}
+    assert plan[:2] == [
+        {"step": 1, "entry_number": "E09", "units": 0, "cached": 1, "hypotheses_served": ["counterparty:known supplier co"]},
+        {"step": 2, "entry_number": "E22", "units": 0, "cached": 1, "hypotheses_served": ["person:p-005"]},
+    ]
     paid = [p for p in plan if p["units"] == 1]
     assert len(paid) == 3
     assert len({p["entry_number"] for p in plan}) == len(plan)
@@ -132,7 +140,7 @@ def test_ranking_and_plan(run):
 def test_s4_summary_and_exports(run):
     s4 = json.loads((run.path / "S4.summary.json").read_text())
     assert s4["metrics"]["plan_units"] == 3
-    assert s4["metrics"]["plan_cached_entries"] == 1
+    assert s4["metrics"]["plan_cached_entries"] == 2
     assert s4["exported"] == ["S4.ranking.parquet", "S4.request_plan.parquet"]
     for stage, tables in (("S2", ["flags"]), ("S3", ["hypotheses", "hypothesis_entries", "candidates"])):
         assert json.loads((run.path / f"{stage}.summary.json").read_text())["exported"] == [f"{stage}.{t}.parquet" for t in tables]
@@ -146,6 +154,8 @@ def test_s5_cache_only_lists_held_documents_and_gaps(run):
     assert [(d["document_id"], d["kind"], d["on_disk"]) for d in docs] == [
         ("doc-a1", "personnel_file", 1), ("doc-a2", "payee_setup", 1), ("doc-a3", "registry_extract", 1),
         ("doc-a4", "entry_correspondence", 1), ("doc-a5", "vendor_master", 1), ("doc-a6", "payslip", 1),
+        ("doc-b1", "purchase_order", 1), ("doc-b2", "supplier_invoice", 1), ("doc-b3", "payment_instruction", 1),
+        ("doc-b4", "vendor_master", 1),
     ]
     assert query("SELECT entry_number, status FROM unavailable") == [{"entry_number": "E22", "status": "poor_quality"}]
     outcomes = {o["entry_number"]: o["outcome"] for o in s5["metrics"]["plan_outcomes"]}
@@ -155,7 +165,7 @@ def test_s5_cache_only_lists_held_documents_and_gaps(run):
 
 def test_s6_reads_documents_roles_and_messages(run):
     s6 = json.loads((run.path / "S6.summary.json").read_text())
-    assert s6["metrics"]["read_status"] == {"parsed": 5, "needs_reader": 1}
+    assert s6["metrics"]["read_status"] == {"parsed": 9, "needs_reader": 1}
     roles = {(r["person_id"], r["role"]) for r in query("SELECT person_id, role FROM doc_roles")}
     assert ("p-003", "Account entered on that payment by") in roles
     assert ("p-002", "Manager") in roles
@@ -183,7 +193,7 @@ def test_topsis_method_still_available(run):
     rerun = run_pipeline("practice", ("S4",), cfg=topsis_cfg)
     s4 = json.loads((rerun.path / "S4.summary.json").read_text())
     assert s4["metrics"]["method"] == "topsis"
-    assert [r["rank"] for r in query("SELECT rank FROM ranking ORDER BY rank")] == list(range(1, 10))
+    assert [r["rank"] for r in query("SELECT rank FROM ranking ORDER BY rank")] == list(range(1, 11))
 
 
 def findings():
@@ -194,7 +204,7 @@ def findings():
 def test_s7_ready_findings_need_a_document_link_and_independent_sources(run):
     f = findings()
     ready = sorted(k for k, v in f.items() if v["state"] == "READY_FOR_REVIEW")
-    assert ready == ["counterparty:quick supplier co|p-005", "counterparty:shadow agency|p-005"]
+    assert ready == ["counterparty:known supplier co|p-002", "counterparty:quick supplier co|p-005", "counterparty:shadow agency|p-005"]
     shadow = f["counterparty:shadow agency|p-005"]
     assert shadow["basis"] == ["interested_party"]
     assert shadow["sources"] == ["document", "registry"]
@@ -219,8 +229,8 @@ def test_s7_gate_and_checks_explain_failures(run):
 
 def test_s7_payload_is_one_accusation_per_person(run):
     s7 = json.loads((run.path / "S7.summary.json").read_text())
-    assert s7["metrics"]["ready_persons"] == ["p-005"]
-    [payload] = s7["metrics"]["payloads"]
+    assert s7["metrics"]["ready_persons"] == ["p-002", "p-005"]
+    payload = next(p for p in s7["metrics"]["payloads"] if p["employee_id"] == "p-005")
     assert payload["name"] == "Dana Payee" and payload["employee_id"] == "p-005"
     assert payload["transaction_ids"] == ["E14", "E06"]
     assert payload["document_ids"] == ["doc-a2", "doc-a3"]
@@ -243,7 +253,25 @@ def test_s7_blocks_people_already_shown_wrong_and_scores_feedback(run):
         s7 = json.loads((rerun.path / "S7.summary.json").read_text())["metrics"]
         assert s7["feedback"]["answered_people"] == 2 and s7["feedback"]["correct_people"] == 1
         assert s7["feedback"]["wrong_people_we_would_still_send"] == ["p-005"]
-        assert [p["transaction_ids"] for p in s7["payloads"]] == [["E06"]]
+        assert [p["transaction_ids"] for p in s7["payloads"]] == [["E09", "E10", "E08"], ["E06"]]
     finally:
         (state / "team_accusations.json").unlink()
         run_pipeline("practice", ("S7",), cfg=load_case_config("practice", S2 / "case.toml"))
+
+
+
+def test_s7_document_facts_and_requester_basis(run):
+    facts = {r["field"]: (r["person_id"], r["level"]) for r in query(
+        "SELECT field, person_id, level FROM evidence WHERE hypothesis_id = 'counterparty:known supplier co' AND source = 'document'")}
+    assert facts == {
+        "off_master_account": ("", 3),        # paid into ACCT-999, master record says ACCT-555
+        "short_po_terms": ("p-002", 2),       # PO 5 days vs invoice 30 days, attributed to the requester
+        "price_above_standard": ("p-002", 2), # 15.00 vs standard 10.00
+    }
+    f = findings()
+    requester = f["counterparty:known supplier co|p-002"]
+    assert requester["basis"] == ["requester"] and requester["state"] == "READY_FOR_REVIEW"
+    assert requester["sources"] == ["document", "history"]
+    # the clerk who keyed the same entries is ruled out, and the reasoning says so
+    assert f["counterparty:known supplier co|p-001"]["failed_checks"] == ["responsibility: keyed the entries only"]
+    assert "Others considered and not accused: Ann Clerk (p-001, preparer)" in requester["reasoning"]

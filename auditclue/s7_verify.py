@@ -57,9 +57,10 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
     control_roles = set(params.get("control_roles", []))
     control_rules = set(params.get("control_rules", ["self_approval", "approval_over_limit"]))
     max_tx, max_docs = int(params.get("max_transactions", 100)), int(params.get("max_documents", 20))
+    role_basis = {rb["role"]: rb for rb in params.get("role_basis", [])}  # document role -> basis for some schemes
 
     hyps = {h["hypothesis_id"]: h for h in rows(
-        db, "SELECT hypothesis_id, subject_type, subject_id, subject_name, rules, declared_by, toFloat64(exposure) AS exposure FROM hypotheses")}
+        db, "SELECT hypothesis_id, subject_type, subject_id, subject_name, rules, schemes, declared_by, toFloat64(exposure) AS exposure FROM hypotheses")}
     h_entries = defaultdict(list)
     for r in rows(db, "SELECT hypothesis_id, entry_number FROM hypothesis_entries"):
         h_entries[r["hypothesis_id"]].append(r["entry_number"])
@@ -97,9 +98,11 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
     for c in rows(db, "SELECT hypothesis_id, person_id, roles FROM candidates"):
         roles[(c["hypothesis_id"], c["person_id"])] |= set(c["roles"])
     doc_role_rows = rows(db, "SELECT document_id, entry_number, person_id, person_name, role FROM doc_roles")
+    doc_entries = defaultdict(set)  # (hypothesis, person) -> entries whose documents name the person
     for r in doc_role_rows:
         for h in entry_hyps.get(r["entry_number"], ()):
             roles[(h, r["person_id"])].add(f"doc:{r['role']}")
+            doc_entries[(h, r["person_id"])].add(r["entry_number"])
             if r["role"] in control_roles:
                 add(h, r["person_id"], "supporting", "document", 2, f"{r['person_name']} named as '{r['role']}' in {doc_kind.get(r['document_id'], 'document')}",
                     r["entry_number"], r["document_id"], r["role"])
@@ -160,6 +163,15 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
             add(f"person:{p}", p, "counter", "registry", 0, f"all {len(flagged)} flagged approvals fall inside a written "
                 f"delegation to {p} ({', '.join(scopes)}): approval authority was delegated")
 
+    # 2c. Document facts (portal patterns): off-master account, short PO terms, price above standard, ghost signs
+    for fact in _document_facts(db, params, entry_hyps, hyps):
+        add(**fact)
+    for (h, p), rs in list(roles.items()):
+        if {f"doc:{r}" for r in params.get("requester_roles", ["Requested by"])} & rs and \
+                {f"doc:{r}" for r in params.get("acceptor_roles", ["Accepted by"])} & rs:
+            add(h, p, "supporting", "document", 2, f"{persons.get(p, {}).get('name', p)} ({p}) requested the order and accepted "
+                "the goods themselves (no segregation of duties)", field="self-acceptance")
+
     # 3. Gemini message signals: context only
     for m in rows(db, "SELECT document_id, entry_number, row, label, quote, persons FROM message_signals"):
         for h in entry_hyps.get(m["entry_number"], ()):
@@ -200,13 +212,17 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
         documented_breach = any(r.startswith("doc:") and r[4:] in control_roles for r in rs)
         if ("approver" in rs or is_subject) and (ruled_breach or documented_breach):
             basis.append("approver_with_control_breach")
+        for r in sorted(rs):
+            rb = role_basis.get(r[4:]) if r.startswith("doc:") else None
+            if rb and set(hyp["schemes"]) & set(rb["schemes"]) and rb["basis"] not in basis:
+                basis.append(rb["basis"])
         mine = [e for e in ev if e["person_id"] in ("", p)]
         support = [e for e in mine if e["kind"] == "supporting"]
         counter = [e for e in ev if e["kind"] == "counter" and e["person_id"] == p]
         sources = sorted({e["source"] for e in support if e["level"] > 0})
         points = _points({f"{e['source']}:{e['summary']}": e["level"] for e in support if e["level"] > 0})
         whole = is_subject or "interested_party" in rs
-        own_entries = [e for e in entries if whole or e in person_entries[p]]
+        own_entries = [e for e in entries if whole or e in person_entries[p] or e in doc_entries[(h, p)]]
         tx = sorted(own_entries, key=lambda e: (e not in docs_by_entry, -amounts.get(e, 0.0), e))[:max_tx]
         person = persons[p]
         reasoning = _reasoning(person, p, hyp, basis, support, counter, documents)
@@ -242,6 +258,19 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
             "transaction_ids": tx, "document_ids": documents, "reasoning": reasoning,
             "exposure": round(sum(amounts.get(e, 0.0) for e in own_entries), 2),
         })
+
+    # "Be ready to show why the people around them are not to blame": add the ruled-out people to each ready finding.
+    by_h = defaultdict(list)
+    for f in findings:
+        by_h[f["hypothesis_id"]].append(f)
+    for f in findings:
+        if f["state"] != "READY_FOR_REVIEW":
+            continue
+        others = [o for o in by_h[f["hypothesis_id"]] if o["person_id"] != f["person_id"] and o["state"] != "READY_FOR_REVIEW"]
+        if others:
+            why = "; ".join(f"{o['name']} ({o['person_id']}, {', '.join(r for r in o['roles'] if not r.startswith('doc:message'))}): "
+                            f"{(o['failed_checks'] or ['not established'])[0].split(' (')[0]}" for o in others[:4])
+            f["reasoning"] = (f["reasoning"] + f" Others considered and not accused: {why}.")[:4000]
 
     for table in OUTPUT_TABLES:
         db.query(f"DROP TABLE IF EXISTS {table}")
@@ -294,6 +323,106 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
     return summary
 
 
+def _days(text: str) -> int | None:
+    import re
+    m = re.search(r"(\d+)", text or "")
+    return int(m.group(1)) if m else None
+
+
+def _money(text: str) -> float | None:
+    import re
+    m = re.search(r"-?[\d,]+(?:\.\d+)?", (text or "").replace(" ", ""))
+    try:
+        return float(m.group(0).replace(",", "")) if m else None
+    except ValueError:
+        return None
+
+
+def _document_facts(db: chs.Session, params: dict, entry_hyps: dict, hyps: dict) -> list[dict]:
+    """Deterministic facts from held documents, each attached to the hypotheses of the entry it came with.
+
+    - off_master_account: a payment document pays a supplier into an account that is not on its master record
+      or change notices (portal: invoice paid twice "sometimes into a different account"; "bank details that match")
+    - short_po_terms: the purchase order sets shorter payment terms than the supplier's own invoice
+      (worked example: paid 5 days after entry against 30-day terms); attributed to the requester
+    - price_above_standard: a PO line priced above the item master's standard cost by more than `price_tolerance`
+      (portal: "prices drifting up for one supplier"); attributed to the requester
+    - ghost signs: the personnel file names no manager, or held timesheets have no record for a paid month
+      (portal: ghost "with no manager, no time records, or a shared bank account")
+    """
+    facts: list[dict] = []
+
+    def fact(entry, person, level, summary, document, field):
+        for h in entry_hyps.get(entry, ()):
+            facts.append({"h": h, "person": person, "kind": "supporting", "source": "document", "level": level,
+                          "summary": summary, "entry": entry, "document": document, "field": field})
+
+    master = defaultdict(set)
+    for r in rows(db, "SELECT name_key, value_key FROM doc_links WHERE party = 'payee' AND link_type = 'account' "
+                      f"AND kind IN ({', '.join(quote(k) for k in params.get('master_account_kinds', ['vendor_master'])) })"):
+        master[r["name_key"]].add(r["value_key"])
+    for r in rows(db, "SELECT lowerUTF8(trimBoth(s.value)) AS k, lowerUTF8(trimBoth(a.value)) AS acct FROM doc_fields AS a "
+                      "INNER JOIN doc_fields AS s ON s.document_id = a.document_id AND s.section = '' AND s.field = 'Supplier' "
+                      "WHERE a.kind = 'vendor_change_history' AND a.field = 'New remittance account' "
+                      "AND lowerUTF8(trimBoth(a.value)) NOT IN ('', '-', 'none recorded')"):
+        master[r["k"]].add(r["acct"])
+    paid_kinds = params.get("paid_account_kinds", ["payment_instruction", "payment_confirmation", "wire_instruction"])
+    for r in rows(db, "SELECT document_id, entry_number, name, name_key, value, value_key FROM doc_links WHERE party = 'payee' "
+                      f"AND link_type = 'account' AND kind IN ({', '.join(quote(k) for k in paid_kinds)})"):
+        if master.get(r["name_key"]) and r["value_key"] not in master[r["name_key"]]:
+            fact(r["entry_number"], "", 3, f"paid {r['name']} into {r['value']}, which is not on its supplier master record",
+                 r["document_id"], "off_master_account")
+
+    requesters = {r["document_id"]: (r["person_id"], r["person_name"]) for r in rows(
+        db, "SELECT document_id, person_id, person_name FROM doc_roles WHERE role IN "
+            f"({', '.join(quote(x) for x in params.get('requester_roles', ['Requested by']))})")}
+    terms = defaultdict(dict)  # entry -> kind -> (days, document)
+    for r in rows(db, "SELECT entry_number, kind, document_id, value FROM doc_fields WHERE section = '' AND field = 'Payment terms' "
+                      "AND kind IN ('purchase_order', 'supplier_invoice')"):
+        d = _days(r["value"])
+        if d is not None:
+            terms[r["entry_number"]][r["kind"]] = (d, r["document_id"])
+    for entry, t in terms.items():
+        if "purchase_order" in t and "supplier_invoice" in t and t["purchase_order"][0] < t["supplier_invoice"][0]:
+            doc = t["purchase_order"][1]
+            pid, pname = requesters.get(doc, ("", ""))
+            fact(entry, pid, 2, f"purchase order terms {t['purchase_order'][0]} days, supplier invoice terms "
+                 f"{t['supplier_invoice'][0]} days" + (f"; order requested by {pname} ({pid})" if pid else ""), doc, "short_po_terms")
+
+    tolerance = float(params.get("price_tolerance", 0.2))
+    standard = {r["item"]: _money(r["standard_cost"]) for r in rows(db, "SELECT item, standard_cost FROM item_master")} \
+        if table_exists(db, "item_master") else {}
+    for r in rows(db, "SELECT i.entry_number AS entry_number, i.document_id AS document_id, i.value AS item, u.value AS price "
+                      "FROM doc_fields AS i INNER JOIN doc_fields AS u ON u.document_id = i.document_id AND u.section = i.section "
+                      "AND u.row = i.row AND u.field = 'Unit price' WHERE i.kind = 'purchase_order' AND i.field = 'Item'"):
+        cost, price = standard.get(r["item"]), _money(r["price"])
+        if cost and price and price > cost * (1 + tolerance):
+            pid, pname = requesters.get(r["document_id"], ("", ""))
+            fact(r["entry_number"], pid, 2, f"item {r['item']} ordered at {price:.2f}, standard cost {cost:.2f} "
+                 f"(+{(price / cost - 1):.0%})" + (f"; requested by {pname} ({pid})" if pid else ""), r["document_id"], "price_above_standard")
+
+    for r in rows(db, "SELECT document_id, entry_number FROM doc_fields WHERE kind = 'personnel_file' AND section = '' "
+                      "AND field = 'Person ID' AND document_id NOT IN (SELECT document_id FROM doc_fields WHERE kind = 'personnel_file' "
+                      "AND field = 'Manager' AND lowerUTF8(trimBoth(value)) NOT IN ('', '-', 'none recorded'))"):
+        fact(r["entry_number"], "", 2, "personnel file names no manager", r["document_id"], "no_manager")
+    held = rows(db, "SELECT t.entry_number AS entry_number, t.document_id AS document_id, pid.value AS person_id, "
+                    "groupUniqArray(t.value) AS periods FROM doc_fields AS t INNER JOIN doc_fields AS pid "
+                    "ON pid.document_id = t.document_id AND pid.section = '' AND pid.field = 'Person ID' "
+                    "WHERE t.kind = 'timesheet' AND t.field = 'Period' GROUP BY t.entry_number, t.document_id, pid.value")
+    for t in held:
+        h = f"person:{t['person_id']}"
+        if h not in hyps:
+            continue
+        paid = rows(db, "SELECT DISTINCT p.ref AS ref FROM entry_parties AS p INNER JOIN hypothesis_entries AS he "
+                        f"ON he.entry_number = p.entry_number WHERE he.hypothesis_id = {quote(h)} AND p.ref != ''")
+        missing = sorted({r["ref"] for r in paid} - set(t["periods"]))
+        if missing:
+            fact(t["entry_number"], "", 2, f"paid for {', '.join(missing[:6])} with no time record on the held timesheet",
+                 t["document_id"], "no_time_record")
+    return [{"h": f["h"], "person": f["person"], "kind": f["kind"], "source": f["source"], "level": f["level"],
+             "summary": f["summary"], "entry": f["entry"], "document": f["document"], "field": f["field"]} for f in facts]
+
+
 def _payloads(ready: list[dict], max_tx: int, max_docs: int) -> list[dict]:
     """One accusation per person: their ready findings merged (strongest first), within the API limits."""
     by_person: dict[str, list[dict]] = defaultdict(list)
@@ -337,8 +466,10 @@ def _count_failures(findings: list[dict]) -> dict[str, int]:
 def _reasoning(person: dict, pid: str, hyp: dict, basis: list[str], support: list[dict], counter: list[dict], documents: list[str]) -> str:
     """Plain-text accusation reasoning built only from evidence rows; every document is named by its id."""
     role_text = {"beneficiary": "received the payments", "interested_party": "is linked to the payee by documents",
-                 "approver_with_control_breach": "approved the entries in breach of a control"}
-    lines = [f"{person['name']} ({pid}), {person['title']}, {' and '.join(role_text[b] for b in basis) or 'role unclear'}"
+                 "approver_with_control_breach": "approved the entries in breach of a control",
+                 "requester": "requested the purchases", "acceptor": "accepted the goods",
+                 "onboarded_supplier": "brought the supplier in"}
+    lines = [f"{person['name']} ({pid}), {person['title']}, {' and '.join(role_text.get(b, b) for b in basis) or 'role unclear'}"
              f" in relation to {hyp['subject_name'] or hyp['subject_id']}."]
     ledger = [e for e in support if e["source"] in ("history", "registry") and e["level"] > 0]
     docs = [e for e in support if e["source"] == "document"]
