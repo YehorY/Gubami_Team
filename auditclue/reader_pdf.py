@@ -19,14 +19,15 @@ import re
 from pathlib import Path
 
 from auditclue.facts import ACTOR_KINDS
-from auditclue.reader_common import LABEL_KINDS, Pair, Parsed, Table, norm_label
+from auditclue.reader_common import LABEL_KINDS, Pair, Parsed, Table, is_empty, norm_label
 
 _SEGMENT = re.compile(r"\S+(?: \S+)*")
 _GLUED = re.compile(r"(\d)([A-Z][a-z])")
 _HEADING = re.compile(r"^[A-Z][A-Z &/()-]*$")  # a section title: upper-case words, no digits
 _PAGE_FOOTER = re.compile(r"\bPage \d+ of \d+\b")
 _HEADER_CELL = re.compile(r"^[A-Z][A-Z0-9 ()./&-]*$")
-_LABEL_LIKE = re.compile(r"^[A-Z][A-Za-z'/&().-]*(?: [A-Za-z'/&().-]+){0,5}:?$")
+_LABEL_LIKE = re.compile(r"^[A-Z][A-Za-z'/&().-]*(?: [A-Za-z0-9'/&().-]+){0,5}:?$")  # "Approver 2" too
+_COLON_PAIR = re.compile(r"^(?P<label>[A-Z][^:]{0,48}?):\s+(?P<value>\S.*)$")  # "Approved by: Ann B. Example"
 _ORG = re.compile(r"\b(?:Inc|LLC|Ltd|Limited|Co|Corp|Corporation|Company|Bank|plc|LLP|GmbH|AG|Trust|Registrar)\b",
                   re.IGNORECASE)
 _REGISTRY_ID = re.compile(r"^[A-Z]{2,}-\d{4,}$")
@@ -129,7 +130,8 @@ class _Page:
         self.pending, self.previous_pairs, self.heading = [], [], None
         if self.table is not None:
             self.carried, self.break_noted = True, False
-            self.last_row_line, self.header_line = 0, 0  # line numbers restart on the new page
+            # line numbers restart; nothing on the new page continues the last row of the old one
+            self.last_row_line, self.header_line = -10, 0
 
     def warn(self, message: str, unsure: bool = True) -> None:
         self.parsed.warnings.append(f"page {self.page} {message}")
@@ -229,7 +231,10 @@ class _Page:
         # lone labels from the line above take their value from this line
         for start, end, label, line_number in self.pending:
             index = next((i for i, seg in enumerate(segs) if i not in consumed and _below(start, end, seg)), None)
-            if index is not None and not self.is_label(segs[index][1]):
+            # the value below must not itself be the label of a row of its own ("Payroll clerk   Bob")
+            labels_a_row = (index is not None and index + 1 < len(segs) and bool(_LABEL_LIKE.match(segs[index][1]))
+                            and not self.is_label(segs[index + 1][1]))
+            if index is not None and not self.is_label(segs[index][1]) and not labels_a_row:
                 consumed.add(index)
                 self.parsed.pairs.append(Pair(label, [segs[index][1]], f"page {self.page} line {line_number}-{number}"))
             elif LABEL_KINDS.get(norm_label(label)) in ACTOR_KINDS:
@@ -238,10 +243,10 @@ class _Page:
         # a segment straight under a labelled value continues it (a wrapped value)
         continued: list[tuple[int, int, int, Pair, int]] = []
         for label_start, value_start, value_end, pair, line_number in self.previous_pairs:
-            if number != line_number + 1 or _HAS_REF.search(pair.raw):
-                continue  # never continue a value that already names a person "(p-x)"
-            # a real wrap is alone in the label's columns: a segment under the label means a new labelled row
-            if any(label_start - 3 <= start < value_start - 1 for start, _ in segs):
+            if number != line_number + 1 or _HAS_REF.search(pair.raw) or is_empty(pair.raw):
+                continue  # never continue a value that names a person "(p-x)" or is empty ("-")
+            # a real wrap is alone in the label's columns: a segment there means a new labelled row
+            if any(start < value_start - 1 and start + len(text) > label_start - 3 for start, text in segs):
                 continue
             for index, (start, text) in enumerate(segs):
                 aligned = abs(start - value_start) <= 8 and start < value_end
@@ -274,6 +279,11 @@ class _Page:
                     index += 2
                     continue
                 self.pending.append((start, start + len(text), text, number))
+            elif (colon := _COLON_PAIR.match(text)) and (self.is_label(colon["label"])
+                                                         or _LABEL_LIKE.match(colon["label"])):
+                pair = Pair(colon["label"], [colon["value"]], locator)
+                self.parsed.pairs.append(pair)
+                self.previous_pairs.append((start, start + colon.start("value"), start + len(text), pair, number))
             elif (split := _split_label(text, self.labels)) is not None:
                 pair = Pair(split[0], [split[1]], locator)
                 self.parsed.pairs.append(pair)

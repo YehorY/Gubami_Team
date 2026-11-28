@@ -45,13 +45,21 @@ from auditclue.reader_facts import (
     doc_kind,
 )
 from auditclue.reader_html import parse_html
-from auditclue.reader_llm import _format, _squash, complement, llm_document_facts, llm_messages, reconcile
+from auditclue.reader_llm import (
+    _format,
+    _squash,
+    complement,
+    llm_document_facts,
+    llm_messages,
+    names_person,
+    reconcile,
+)
 from auditclue.reader_pdf import parse_pdf_text, pdf_pages
 
 __all__ = ["READER_VERSION", "Fact", "PeopleLike", "PersonLike", "PersonResolver", "doc_kind", "normalise_amount",
            "normalise_date", "read_all", "read_document"]
 
-READER_VERSION = 3
+READER_VERSION = 4
 USABLE_MIN_PAIRS = 3  # fewer labelled values than this (and no table rows) = the code could not read it
 
 
@@ -96,7 +104,10 @@ def _extract(doc: Document, llm, reuse_llm: list[Fact] | None = None, reuse_step
     builder = build(doc, parsed) if parsed is not None else _Builder(doc, Parsed())
     warnings = list(parsed.warnings if parsed else []) + builder.warnings
     unsure = bool(parsed and parsed.unsure) or builder.unsure
-    needs_document = not usable or unsure
+    is_pdf = _format(doc) == "pdf"
+    # controller ruling: every PDF is read by the parser AND Gemini, and the two are reconciled
+    reconciling = unsure or is_pdf
+    needs_document = not usable or reconciling
     needs_messages = parsed is not None and any(m.body for m in parsed.messages)
     needed = {"document"} if needs_document else set()
     needed |= {"messages"} if needs_messages else set()
@@ -106,15 +117,17 @@ def _extract(doc: Document, llm, reuse_llm: list[Fact] | None = None, reuse_step
     def combine(document_facts: list[Fact] | None, message_facts: list[Fact]) -> list[Fact]:
         facts = builder.facts
         if document_facts is not None:
-            if unsure:
+            if reconciling:
                 facts, notes = reconcile(facts, document_facts)
                 warnings.extend(notes)
             else:
                 facts = complement(facts, document_facts)
+        elif is_pdf:  # not reconciled yet: no person named by a PDF is established
+            facts = [f.model_copy(update={"needs_review": True}) if names_person(f) else f for f in facts]
         return facts + message_facts
 
     if reuse_llm is not None:
-        steps = needed if reuse_steps is None else reuse_steps  # an old cache without steps did what it needed
+        steps = reuse_steps or set()  # an old cache without `llm_steps` counts as not reconciled
         text = _squash(parsed.text) if parsed is not None and len(parsed.text.strip()) >= 20 else None
         kept = [f.model_copy(update={"needs_review": False}) for f in reuse_llm
                 if text is None or _squash(f.quote) in text]
@@ -127,7 +140,7 @@ def _extract(doc: Document, llm, reuse_llm: list[Fact] | None = None, reuse_step
         return _Result(combine(document_facts, message_facts), pending=pending, used=True, warnings=warnings,
                        parsed=parsed, steps=sorted(set(steps) & needed))
     if llm is None:
-        return _Result(builder.facts, pending=True, warnings=warnings, parsed=parsed)
+        return _Result(combine(None, []), pending=True, warnings=warnings, parsed=parsed)
     try:
         document_facts = llm_document_facts(doc, parsed, llm) if needs_document else None
         message_facts: list[Fact] = []
@@ -136,11 +149,11 @@ def _extract(doc: Document, llm, reuse_llm: list[Fact] | None = None, reuse_step
             llm_messages(parsed, side, llm)
             message_facts = side.facts
     except LlmUnavailable:
-        return _Result(builder.facts, pending=True, warnings=warnings, parsed=parsed)
+        return _Result(combine(None, []), pending=True, warnings=warnings, parsed=parsed)
     except Exception as error:  # noqa: BLE001 - one failing call must not stop a run over thousands of documents
         print(f"LLM failed on {doc.document_id} ({type(error).__name__}: {str(error)[:200]}); left pending",
               file=sys.stderr)
-        return _Result(builder.facts, pending=True, warnings=warnings, parsed=parsed)
+        return _Result(combine(None, []), pending=True, warnings=warnings, parsed=parsed)
     return _Result(combine(document_facts, message_facts), used=True, warnings=warnings, parsed=parsed,
                    steps=sorted(needed))
 
@@ -317,7 +330,9 @@ def main(argv: list[str] | None = None) -> int:
         path = cache_dir / f"{doc.document_id}.json"
         if path.exists() and json.loads(path.read_text(encoding="utf-8")).get("llm_pending"):
             pending.append(doc)
-    print(f"\ndocuments waiting for the LLM: {len(pending)}")
+    pdfs = [doc for doc in pending if _format(doc) == "pdf"]
+    print(f"\n{len(pdfs)} PDFs awaiting Gemini (their person facts need review until reconciled)")
+    print(f"documents waiting for the LLM: {len(pending)}")
     for doc in pending:
         print(f"  {doc.document_id} {doc.filename}")
     return 0

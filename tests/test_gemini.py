@@ -49,7 +49,7 @@ def test_extract_returns_schema_instance_with_structured_config():
     client = GeminiClient(SETTINGS, client_factory=factory(log))
     assert client.extract(["hello"], Answer) == Answer(text="ok")
     key, model, contents, config = log[0]
-    assert (key, model) == ("key-one", DEFAULT_MODEL) and DEFAULT_MODEL == "gemini-pro-latest"
+    assert (key, model) == ("key-one", DEFAULT_MODEL) and DEFAULT_MODEL == "gemini-3.1-pro-preview"
     assert config.response_mime_type == "application/json"
     assert config.response_schema is Answer
     assert "hello" in contents
@@ -109,3 +109,19 @@ def test_bytes_part_is_sent_as_inline_pdf():
     client.extract(["read this", (b"%PDF-1.4 x", "application/pdf")], Answer)
     part = log[0][2][1]
     assert part.inline_data.mime_type == "application/pdf" and part.inline_data.data == b"%PDF-1.4 x"
+
+
+def test_default_client_uses_api_v1beta(monkeypatch):
+    from auditclue import gemini
+
+    seen = {}
+
+    class Client:
+        def __init__(self, **kwargs):
+            seen.update(kwargs)
+
+    import google.genai
+
+    monkeypatch.setattr(google.genai, "Client", Client)
+    gemini._default_factory("key-x")
+    assert seen["http_options"]["api_version"] == "v1beta"

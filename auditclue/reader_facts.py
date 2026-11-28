@@ -47,6 +47,13 @@ PERSON_MENTION = re.compile(r"\(\s*(p-\d+)\s*\)")
 TITLE_REF = re.compile(r"^(?:[A-Za-z]+-[\w.-]*\d[\w.-]*|[A-Za-z]+\d[\w.-]*)$")  # PO-60186, R8034601
 REFERENCE_LABEL = re.compile(r"(?:\bno\.?|\bnumber|\breference|\bref\.?)$")
 ID_RESOLUTIONS = {"id", "id_unknown", "id_name_mismatch"}
+
+
+def looks_like_name(text: str) -> bool:
+    """2-4 capitalised words of letters (an initial like "B." allowed): "Ann B. Example", "Élodie Martin"."""
+    tokens = clean(text).split()
+    return 2 <= len(tokens) <= 4 and all(t[:1].isupper() and t.replace(".", "").replace("-", "").replace("'", "")
+                                         .isalpha() for t in tokens)
 NAME_COLUMNS = {"name", "contact", "employee", "person", "dependant", "dependent", "claimant", "payee"}
 NAME_PARTICLES = {"de", "la", "le", "da", "di", "du", "del", "della", "des", "dos", "das", "van", "von", "der", "den",
                   "ter", "ten", "bin", "ibn", "al", "el", "y", "e", "st.", "mc"}
@@ -284,7 +291,8 @@ class _Builder:
             value = normalise_value(kind, text) if value is None else value
             if refs:  # a value naming a person "(p-x)" carries that person, whatever its label
                 subject, person_id, resolution = self.resolve.check_id(refs[0].name, refs[0].person_id)
-            elif self.primary_id and primary:
+            elif self.primary_id and primary and not looks_like_name(text):
+                # (a value shaped like someone's name is that person's, not the document's employee's)
                 subject, person_id, resolution = self.primary_name, self.primary_id, "id"
         if date is None and kind == "date" and value:
             date = value[:10]

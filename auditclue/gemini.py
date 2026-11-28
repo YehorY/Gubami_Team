@@ -11,7 +11,7 @@ from pydantic import BaseModel
 
 from auditclue.config import Settings
 
-DEFAULT_MODEL = "gemini-pro-latest"
+DEFAULT_MODEL = "gemini-3.1-pro-preview"  # an explicit name: the -latest aliases 404 on some API versions
 
 SYSTEM_PROMPT = """You read company documents for an audit and extract facts as structured data.
 Rules:
@@ -37,7 +37,7 @@ def _is_quota_error(error: Exception) -> bool:
 def _default_factory(api_key: str) -> Any:
     from google import genai
 
-    # `gemini-pro-latest` and structured output are served on v1beta (this SDK defaults to v1)
+    # the preview models and structured output are served on v1beta (this SDK defaults to v1)
     return genai.Client(api_key=api_key, http_options={"api_version": "v1beta"})
 
 

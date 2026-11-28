@@ -108,7 +108,10 @@ def names_person(fact: Fact) -> bool:
 
 
 def _agree(a: Fact, b: Fact) -> bool:
-    if not (a.kind == b.kind or "field" in (a.kind, b.kind)):
+    """Strict: the same kind and the same person. A `field` agrees only with a `field` of the same label."""
+    if a.kind != b.kind:
+        return False
+    if a.kind == "field" and _squash(a.label or "") != _squash(b.label or ""):
         return False
     if a.person_id and b.person_id:
         return a.person_id == b.person_id
@@ -116,9 +119,10 @@ def _agree(a: Fact, b: Fact) -> bool:
 
 
 def reconcile(parser_facts: list[Fact], llm_facts: list[Fact]) -> tuple[list[Fact], list[str]]:
-    """The parser was unsure; Gemini read the same document. A person-naming fact is established only
-    where both agree on (kind, person); otherwise both versions are kept with `needs_review=True` and
-    the reason is returned. Other uncertain facts are confirmed when Gemini states the same value."""
+    """Parser and Gemini read the same document. A person-naming fact is established only where both
+    agree on (kind, person) (see `_agree`); otherwise both versions are kept with `needs_review=True` and
+    the reason is returned. Non-person parser facts stay as they are (an uncertain one is confirmed when
+    Gemini states the same value); facts only Gemini produced are kept with `needs_review=True`."""
     warnings: list[str] = []
     llm_people = [f for f in llm_facts if names_person(f)]
     matched: set[int] = set()
@@ -142,8 +146,10 @@ def reconcile(parser_facts: list[Fact], llm_facts: list[Fact]) -> tuple[list[Fac
         if index not in matched:
             warnings.append(f"review: Gemini read {fact.kind} {fact.subject_name!r}; the parser did not")
             result.append(fact.model_copy(update={"needs_review": True}))
-    others = complement(result, [f for f in llm_facts if not names_person(f)])
-    return others, warnings
+    extra = complement(result, [f for f in llm_facts if not names_person(f)])[len(result):]
+    if extra:
+        warnings.append(f"review: Gemini read {len(extra)} other fact(s) the parser did not")
+    return result + [f.model_copy(update={"needs_review": True}) for f in extra], warnings
 
 
 def llm_messages(parsed, builder, llm) -> None:
