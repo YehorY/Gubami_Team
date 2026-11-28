@@ -1,6 +1,6 @@
 import pytest
 
-from auditclue.config import case_dir, load_settings
+from auditclue.config import Settings, case_dir, load_settings
 
 
 def test_load_settings_reads_env_file(tmp_path, monkeypatch):
@@ -39,3 +39,11 @@ def test_load_settings_reads_tavily_key(tmp_path, monkeypatch):
 
     env.write_text("")
     assert load_settings(env).tavily_key == ""
+
+
+def test_settings_repr_hides_secrets():
+    settings = Settings(token="tok-secret", gemini_keys=["gem-secret"], tavily_key="tv-secret")
+    for text in (repr(settings), str(settings)):
+        assert "tok-secret" not in text and "gem-secret" not in text and "tv-secret" not in text
+    assert settings.token == "tok-secret" and settings.gemini_keys == ["gem-secret"]
+    assert settings.tavily_key == "tv-secret"

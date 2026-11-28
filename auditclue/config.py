@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 
 from dotenv import dotenv_values
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DATASETS = ("practice", "final")
@@ -13,10 +13,12 @@ DEFAULT_BASE_URL = "https://audit-clue.exe.xyz"
 
 
 class Settings(BaseModel):
-    token: str
-    gemini_keys: list[str]
+    """Secrets are plain strings for callers but never shown by repr()/str()."""
+
+    token: str = Field(repr=False)
+    gemini_keys: list[str] = Field(repr=False)
     base_url: str = DEFAULT_BASE_URL
-    tavily_key: str = ""
+    tavily_key: str = Field(default="", repr=False)
 
 
 def load_settings(env_path: Path | None = None) -> Settings:
