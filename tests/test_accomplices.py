@@ -222,6 +222,31 @@ def test_an_accomplice_is_never_promoted_automatically_and_never_ready():
     assert accuse.promotion_for(ivo, {}, people()) is None
 
 
+def test_task46_an_accomplice_with_every_core_element_is_promotable_and_says_what_the_auditor_decides():
+    """An accomplice candidate is never automatic, so the human path must work even when no core element is missing:
+    what rests on the auditor's judgement is that the two acted together."""
+    from auditclue.cases import Component
+
+    cases, facts = build()
+    ivo, graph = of(cases, RECV), people()
+    knew = next(c for c in ivo.components if c.name == "knowledge")
+    ivo.components.append(Component(name="own_benefit", route="test", summary="a gain", fact_ids=list(knew.fact_ids),
+                                    document_ids=list(knew.document_ids), scheme_entry_ids=list(knew.scheme_entry_ids)))
+    assert accuse.missing_elements(ivo, graph) == ["that Ivo K. Brannock acted together with Wren P. Halvard"]
+    assert accuse.promotion_refusals(ivo, graph) == []
+    promotion = accuse.Promotion(hypothesis_id=ivo.hypothesis_id, person_id=RECV, case_fingerprint=accuse.case_fingerprint(ivo),
+                                 promoted_by="A. Auditor", acknowledged_checks=accuse.promotion_checks(ivo),
+                                 reason="He signed the receipts for both suppliers although stores logged nothing.")
+    assert accuse.promotion_for(ivo, {(ivo.hypothesis_id, RECV): promotion}, graph) is promotion
+    ending = accuse.judgement_sentence(ivo, promotion, "Ivo K. Brannock")
+    assert ending.startswith("The documents show what Ivo K. Brannock did and the record that contradicts it; that Ivo "
+                             "K. Brannock acted together with Wren P. Halvard rests on the auditor's judgement.")
+    assert "No document shows" not in ending and ending.endswith(accuse.own_words(promotion.reason))
+    promotion.acknowledged_checks = []  # the usual acknowledgement of every open check still applies
+    assert accuse.promotion_for(ivo, {(ivo.hypothesis_id, RECV): promotion}, graph) is None or \
+        not accuse.promotion_checks(ivo)
+
+
 # ---------------------------------------------------------------- the instructing superior
 
 

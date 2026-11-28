@@ -297,3 +297,86 @@ def test_an_active_finding_outranks_a_withdrawn_one_on_the_same_hypothesis():
     assert adapter._max_state(["APPROVED_FOR_SUBMISSION", "WITHDRAWN"]) == "APPROVED_FOR_SUBMISSION"
     assert adapter._max_state(["WITHDRAWN", "SUSPICION"]) == "WITHDRAWN"
     json.dumps(adapter.STATE_RANK)
+
+
+# ------------------------------------------------------------------ review notes must be acknowledged (controller)
+
+
+NOTE = "instruction from Basil K. Thorne (p-90003) on 2025-02-03: review who is responsible"
+
+
+def noted_client(tmp_path, notes=(NOTE,)):
+    import shutil
+    import time
+
+    import test_api as tapi
+
+    run_dir = tmp_path / "run"
+    shutil.copytree(tapi.GOLDEN, run_dir, ignore=shutil.ignore_patterns("__pycache__", "*.py", "approvals*.jsonl"))
+    snap = json.loads((run_dir / "snapshot.json").read_text(encoding="utf-8"))
+    finding = next(f for f in snap["findings"] if f["finding_id"] == "F-004")
+    if notes:
+        finding["review_notes"] = list(notes)
+    tapi.write_snapshot_dict(run_dir, snap)
+    return tapi.make_client(run_dir, tapi.Clock(time.time())), run_dir, snap
+
+
+def test_approving_a_finding_with_review_notes_needs_each_note_acknowledged(tmp_path):
+    client, run_dir, _ = noted_client(tmp_path)
+    r = client.post("/findings/F-004/review", json={"decision": "approved", "reason": None})
+    assert r.status_code == 409 and r.json()["error"]["code"] == "review_notes_unacknowledged"
+    assert r.json()["error"]["details"]["review_notes"] == [NOTE]
+    r = client.post("/findings/F-004/review", json={"decision": "approved", "reason": None,
+                                                    "acknowledged_review_notes": ["something else"]})
+    assert r.status_code == 409
+    r = client.post("/findings/F-004/review", json={"decision": "approved", "reason": None,
+                                                    "acknowledged_review_notes": [NOTE]})
+    assert r.status_code == 200 and r.json()["review"]["decision"] == "approved"
+    row = json.loads((run_dir / "approvals.jsonl").read_text().splitlines()[-1])
+    assert row["acknowledged_review_notes"] == [NOTE]
+    accuse.read_server_approvals(run_dir / "approvals.jsonl")  # the sender reads the row
+    code = client.post("/accusations/otp", json={"finding_ids": ["F-004"]})
+    assert code.status_code == 200, code.text
+
+
+def test_a_rejection_or_a_finding_without_notes_needs_no_acknowledgement(tmp_path):
+    client, run_dir, _ = noted_client(tmp_path, notes=())
+    assert client.post("/findings/F-004/review", json={"decision": "approved", "reason": None}).status_code == 200
+    assert "acknowledged_review_notes" not in json.loads((run_dir / "approvals.jsonl").read_text().splitlines()[-1])
+    client, _, _ = noted_client(tmp_path / "b")
+    assert client.post("/findings/F-004/review", json={"decision": "rejected", "reason": "not him"}).status_code == 200
+
+
+def test_an_approval_from_before_a_review_note_appeared_no_longer_counts(tmp_path):
+    import test_api as tapi
+
+    client, run_dir, snap = noted_client(tmp_path, notes=())
+    assert client.post("/findings/F-004/review", json={"decision": "approved", "reason": None}).status_code == 200
+    finding = next(f for f in snap["findings"] if f["finding_id"] == "F-004")
+    finding["review_notes"] = [NOTE]  # the next export raised a note; the text is unchanged
+    tapi.write_snapshot_dict(run_dir, snap)
+    view = next(f for f in client.get("/snapshot").json()["findings"] if f["finding_id"] == "F-004")
+    assert view["review"]["decision"] is None
+    r = client.post("/accusations/otp", json={"finding_ids": ["F-004"]})
+    assert r.status_code == 409
+
+
+def test_the_sender_refuses_an_approval_that_did_not_acknowledge_the_cases_review_notes(tmp_path):
+    case, payload, fp = ta.ready_payload()
+    case.open_checks = [*case.open_checks, NOTE]
+    review = lambda acked: ta.row("review", finding_id="F-1", hypothesis_id=case.hypothesis_id,  # noqa: E731
+                                  person_id=case.person_id, decision="approved", reason=None, fingerprint=fp,
+                                  **({"acknowledged_review_notes": acked} if acked is not None else {}))
+    for rows, ok in (([review(None), ta.authorized("F-1", fp)], False),
+                     ([review([NOTE]), ta.authorized("F-1", fp)], True),
+                     ([ta.authorized("F-1", fp), review([NOTE])], False)):  # acknowledged only after authorising
+        path = ta.write_rows(tmp_path, rows)
+        approvals = accuse.load_approvals(approvals_path=path, run_id=ta.RUN)
+        if ok:
+            accuse.check_send("final", payload, case, approvals=approvals, allow_final=True, confirm=True)
+        else:
+            with pytest.raises(accuse.AccuseRefused, match="review note"):
+                accuse.check_send("final", payload, case, approvals=approvals, allow_final=True, confirm=True)
+    cli = [accuse.Approval(fingerprint=fp, source="cli", offline=True)]
+    with pytest.raises(accuse.AccuseRefused, match="review note"):
+        accuse.check_send("practice", payload, case, approvals=cli)

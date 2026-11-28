@@ -2013,6 +2013,7 @@ class Approval:
     profile: str = ""  # the server's profile ("practice"/"final") for server approvals
     row: int = -1  # position of the authorising row in the server's approvals file (-1: not from that file)
     at: str = ""  # the authorising row's time (server approvals); a preview file has none
+    acknowledged_notes: tuple[str, ...] = ()  # task 46: the review notes the approval before that row acknowledged
 
 
 class ApprovalsDamaged(RuntimeError):
@@ -2021,7 +2022,8 @@ class ApprovalsDamaged(RuntimeError):
 
 COMMON_KEYS = {"v", "type", "run_id", "at"}
 ROW_KEYS = {  # type -> (required keys, optional keys), per API_CONTRACT.md "Approvals file: record format"
-    "review": ({"finding_id", "hypothesis_id", "person_id", "decision", "reason", "fingerprint"}, set()),
+    "review": ({"finding_id", "hypothesis_id", "person_id", "decision", "reason", "fingerprint"},
+               {"acknowledged_review_notes"}),  # task 46
     "otp_issued": ({"challenge_id", "mode", "issued_epoch", "expires_epoch", "fingerprints"},
                    {"salt", "code_hash", "vonage_request_id"}),
     "otp_attempt": ({"challenge_id"}, set()),
@@ -2068,6 +2070,9 @@ def read_server_approvals(path: Path) -> list[dict]:
                     or not isinstance(row["twofa_verified"], bool) or row["profile"] not in ("practice", "final") \
                     or row["challenge_id"] is not None and not isinstance(row["challenge_id"], str):
                 raise ApprovalsDamaged(f"{path} line {number}: malformed accusation_authorized record")
+        notes = row.get("acknowledged_review_notes", []) if row["type"] == "review" else []
+        if not isinstance(notes, list) or not all(isinstance(n, str) for n in notes):
+            raise ApprovalsDamaged(f"{path} line {number}: malformed review record")
         if row["type"] in PROMOTION_STRINGS:
             checks = row.get("acknowledged_checks", [])
             if not all(isinstance(row[k], str) and row[k].strip() for k in PROMOTION_STRINGS[row["type"]]) \
@@ -2092,14 +2097,21 @@ def load_approvals(*, approvals_path: Path | None = None, approved_file: Path | 
         rows = read_server_approvals(Path(approvals_path)) if Path(approvals_path).exists() else []
         last_auth: dict[str, tuple[int, dict]] = {}
         last_revoked: dict[str, int] = {}
+        acked: dict[str, tuple[str, ...]] = {}  # task 46: per authorisation row and finding, the notes acknowledged
+        last_review: dict[str, dict] = {}
         verified_codes = {r["challenge_id"] for r in rows if r["type"] == "otp_consumed" and r["reason"] == "verified"
                           and r["run_id"] == run_id}
         for index, row in enumerate(rows):
             if row["run_id"] != run_id:
                 continue
+            if row["type"] == "review":
+                last_review[row["finding_id"]] = row
             if row["type"] == "accusation_authorized":
                 for fid in row["finding_ids"]:
                     last_auth[fid] = (index, row)
+                    review = last_review.get(fid) or {}
+                    acked[f"{index}|{fid}"] = tuple(review.get("acknowledged_review_notes") or []) \
+                        if review.get("decision") == "approved" else ()
             elif row["type"] == "authorization_revoked":
                 last_revoked[row["finding_id"]] = index
         for fid, (index, row) in last_auth.items():
@@ -2108,7 +2120,8 @@ def load_approvals(*, approvals_path: Path | None = None, approved_file: Path | 
             verified = (row["twofa_mode"] == "vonage" and row["twofa_verified"] is True
                         and isinstance(row["challenge_id"], str) and row["challenge_id"] in verified_codes)
             out.append(Approval(fingerprint=str(row["fingerprints"][fid]), source="server", offline=not verified,
-                                finding_id=fid, profile=row["profile"], row=index, at=str(row["at"])))
+                                finding_id=fid, profile=row["profile"], row=index, at=str(row["at"]),
+                                acknowledged_notes=acked.get(f"{index}|{fid}", ())))
     if approved_file is not None:
         for item in json.loads(Path(approved_file).read_text(encoding="utf-8")):
             # a preview file the tool wrote is not a second factor: on final it counts as an offline approval
@@ -2189,6 +2202,7 @@ ELEMENT_WORDING = {
     "knowledge": "that {name} knew the entries were wrong",
     "second_document": "only one document supports these points",
     "reviewed_method": "this type of misstatement is not accused automatically",
+    "acted_together": "that {name} acted together with {other}",  # task 46: an accomplice with no core gap
 }
 NEUTRAL_WORDING = "a point of the accusation that no document shows"
 ELEMENTS = ("contradiction", "own_benefit", "motive", "decision", "knowledge")
@@ -2237,7 +2251,19 @@ def case_fingerprint(case: CaseFile) -> str:
 
 
 def _missing_keys(case: CaseFile) -> list[str]:
-    """The elements the gate did not find (keys of ELEMENT_WORDING), read with the gate's own rules."""
+    """The elements the gate did not find (keys of ELEMENT_WORDING), read with the gate's own rules. Task 46: an
+    accomplice candidate (never accused automatically) with no gap still rests on one judgement: that the two acted
+    together."""
+    keys = _gate_missing_keys(case)
+    return keys or (["acted_together"] if getattr(case, "accomplice_of", None) else [])
+
+
+def _other(case: CaseFile) -> str:
+    link = getattr(case, "accomplice_of", None) or {}
+    return link.get("name") or link.get("person_id") or "the other person"
+
+
+def _gate_missing_keys(case: CaseFile) -> list[str]:
     from auditclue.gate import CORE, ROUTE_B, ROUTE_B_MAX_STATUS, present, route_a_complete
 
     have = present(case)
@@ -2263,15 +2289,15 @@ def _name(case: CaseFile, people: PeopleGraph | None = None) -> str:
     return (person.name if person else "") or case.person_name or case.person_id
 
 
-def element_wording(key: str, name: str) -> str:
+def element_wording(key: str, name: str, other: str = "the other person") -> str:
     """Plain wording for one element the gate did not find; a neutral wording for one it does not know."""
-    return ELEMENT_WORDING.get(key, NEUTRAL_WORDING).format(name=name)
+    return ELEMENT_WORDING.get(key, NEUTRAL_WORDING).format(name=name, other=other)
 
 
 def missing_elements(case: CaseFile, people: PeopleGraph | None = None) -> list[str]:
     """What the gate did not find, in plain auditor language (e.g. "a personal gain for <name>")."""
     name = _name(case, people)
-    return list(dict.fromkeys(element_wording(k, name) for k in _missing_keys(case)))
+    return list(dict.fromkeys(element_wording(k, name, _other(case)) for k in _missing_keys(case)))
 
 
 def promotion_checks(case: CaseFile) -> list[str]:
@@ -2384,7 +2410,10 @@ def judgement_sentence(case: CaseFile, promotion: Promotion, name: str) -> str:
     if "second_document" in keys:
         parts.append(element_wording("second_document", name)[0].upper() + element_wording("second_document", name)[1:]
                      + ".")
-    if "reviewed_method" in keys:  # every element documented; this type is never accused automatically
+    if keys == ["acted_together"]:  # task 46: an accomplice with every element documented
+        parts.append(f"The documents show what {name} did and the record that contradicts it; that {name} acted "
+                     f"together with {_other(case)} rests on the auditor's judgement.")
+    elif "reviewed_method" in keys:  # every element documented; this type is never accused automatically
         parts.append(f"The documents show the misstatement, the target, the decision and that {name} knew; no document "
                      f"shows a payment to {name}.")
         parts.append("This type of misstatement is not accused automatically; an auditor reviewed the documents above "
@@ -2494,6 +2523,11 @@ def check_send(dataset: str, payload: dict, case: CaseFile, *, also: Iterable[Ca
     if approval is None:
         raise AccuseRefused(f"{payload.get('name')}: no approval matches this exact payload (never approved, or the "
                             "rebuilt payload differs from the approved one)")
+    notes = review_notes([case, *also])
+    if notes and not set(notes) <= set(approval.acknowledged_notes):  # task 46
+        raise AccuseRefused(f"{payload.get('name')}: the approval does not acknowledge the review note(s) "
+                            f"{'; '.join(notes)} (approved before they were shown, or not on the server); approve "
+                            "again in the UI, acknowledging each note")
     if approval.source == "server" and approval.profile and approval.profile != dataset:
         raise AccuseRefused(f"{payload.get('name')}: the approval was recorded for {approval.profile}, not {dataset}")
     if dataset == "final" and approval.offline and not accept_offline_approval:
@@ -2509,6 +2543,14 @@ def check_send(dataset: str, payload: dict, case: CaseFile, *, also: Iterable[Ca
                                 f"({record['response'].get('accusation_id')}); replacing it is an explicit, separate "
                                 "action (accuse --replace on final)")
     return approval
+
+
+REVIEW_NOTE_PREFIX = "instruction from "  # the open checks the export shows as `findings[].review_notes` (task 37)
+
+
+def review_notes(cases: Iterable[CaseFile]) -> list[str]:
+    """Task 46: the review notes of a finding (`adapter`: open checks starting with REVIEW_NOTE_PREFIX)."""
+    return list(dict.fromkeys(q for c in cases for q in c.open_checks if q.startswith(REVIEW_NOTE_PREFIX)))
 
 
 def reconcile(dataset: str, settings: Settings, *, transport: httpx.BaseTransport | None = None,

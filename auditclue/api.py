@@ -110,6 +110,12 @@ def _iso(epoch: float) -> str:
     return datetime.fromtimestamp(epoch, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _acknowledged(f: Any, row: Any) -> bool:
+    """Task 46: an approval counts for a finding with review notes only if its review row acknowledged each of them."""
+    notes = set(getattr(f, "review_notes", None) or [])
+    return not notes or (row is not None and notes <= set(getattr(row, "acknowledged_review_notes", None) or []))
+
+
 def _after_withdrawal(at: str, f: Any) -> bool:
     """Task 46: a review or authorisation row counts for a withdrawn finding only when recorded after the withdrawal
     (`withdrawn_at`), the same rule as the sender's (`accuse.check_send`); always True for any other finding."""
@@ -429,6 +435,8 @@ class ReviewRow(_Row):
     decision: Literal["approved", "rejected"]
     reason: str | None
     fingerprint: Sha256
+    # task 46: on an approval of a finding with `review_notes`: the notes the auditor acknowledged (absent otherwise)
+    acknowledged_review_notes: list[str] | None = None
 
 
 class OtpIssuedRow(_Row):
@@ -556,6 +564,8 @@ class _Session:
     def append(self, row: _Row) -> None:
         self.require_intact()
         data = row.model_dump(mode="json")
+        if data.get("type") == "review" and data.get("acknowledged_review_notes") is None:
+            data.pop("acknowledged_review_notes", None)  # task 46: written only when there were notes
         ROW_ADAPTER.validate_python(data)
         text = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
         self._f.seek(0, os.SEEK_END)
@@ -636,7 +646,7 @@ class _State:
     def authorization(self, f: Finding) -> AccusationAuthorizedRow | None:
         row = self.auth.get(f.finding_id)
         if row is None or row.fingerprints.get(f.finding_id) != fingerprint(f) or not self.after_promotion(f, row) \
-                or not _after_withdrawal(row.at, f):
+                or not _after_withdrawal(row.at, f) or not _acknowledged(f, self.reviews.get(f.finding_id)):
             return None
         return row
 
@@ -811,6 +821,9 @@ class ReviewBody(_Body):
     # `text_sha256` is accepted as another name for the same value.
     fingerprint: Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")] | None = Field(
         default=None, validation_alias=AliasChoices("fingerprint", "text_sha256"))
+    # task 46: required to approve a finding with `review_notes`: exactly those notes, as shown
+    acknowledged_review_notes: list[Annotated[str, Field(max_length=REVIEW_REASON_MAX)]] | None = Field(
+        default=None, max_length=FINDING_IDS_MAX)
 
 
 class OtpBody(_Body):
@@ -1005,7 +1018,7 @@ def create_app(
             return f.review
         row = state.reviews.get(f.finding_id)
         if row is None or row.fingerprint != fingerprint(f) or not state.after_promotion(f, row) \
-                or not _after_withdrawal(row.at, f):
+                or not _after_withdrawal(row.at, f) or (row.decision == "approved" and not _acknowledged(f, row)):
             return f.review
         return Review(decision=row.decision, reason=row.reason, at=row.at)
 
@@ -1144,6 +1157,10 @@ def create_app(
                 raise ApiError(400, "reason_required", "A reason is required to reject a finding.")
             if body.decision == "approved":
                 check_promotion(f, state)
+            notes = list(f.review_notes or [])
+            if body.decision == "approved" and notes and set(body.acknowledged_review_notes or []) != set(notes):
+                raise ApiError(409, "review_notes_unacknowledged", "Acknowledge each review note of this finding "
+                               "(acknowledged_review_notes) to approve it.", details={"review_notes": notes})
             auth = state.authorization(f)
             if auth is not None:
                 if body.decision == "approved":
@@ -1155,7 +1172,8 @@ def create_app(
                 log.info("authorization of %s revoked (batch %s)", finding_id, auth.batch_id)
             row = ReviewRow(**row_base(), run_id=snap.run_id, type="review", finding_id=finding_id,
                             hypothesis_id=f.hypothesis_id, person_id=f.person_id, decision=body.decision,
-                            reason=reason, fingerprint=current)
+                            reason=reason, fingerprint=current,
+                            acknowledged_review_notes=notes if body.decision == "approved" and notes else None)
             s.append(row)
             log.info("review recorded: %s %s", finding_id, row.decision)
             state = _State(s.rows, snap.run_id)
