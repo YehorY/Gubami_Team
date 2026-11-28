@@ -404,6 +404,27 @@ def _csv_rows(path: Path, key: str) -> tuple[list[str], list[dict[str, str]], li
     return header, [dict(zip(header, row)) for row in data], sources
 
 
+def _record_rows(path: Path, table: str) -> tuple[list[str], list[dict[str, str]], list[str]]:
+    """Task 46: `_csv_rows` with the columns found by meaning, as ingest names them (`ingest.record_columns`:
+    "Full name" is `name`, "Employee number" is `employee_no`, "City" is `city`); the table header is the first row
+    that has a name column."""
+    from auditclue.ingest import record_columns
+
+    try:
+        rows = list(csv.reader(path.open(newline="", encoding="utf-8-sig")))
+    except (OSError, UnicodeDecodeError, csv.Error) as error:
+        raise RuntimeError(f"cannot read {path.name}: {type(error).__name__}") from None
+    sources = [row[1].strip() for row in rows[:10] if len(row) >= 2 and row[0] == "Source" and row[1].strip()]
+    start = next((i for i, row in enumerate(rows) if row and "name" in record_columns(table, row)[0]), None)
+    if start is None:
+        return [], [], sources
+    header = record_columns(table, rows[start])[0]
+    data = [row for row in rows[start + 1:] if any(cell.strip() for cell in row)]
+    if any(len(row) < len(header) for row in data):
+        raise RuntimeError(f"cannot read {path.name}: a row has fewer fields than the header")
+    return header, [dict(zip(header, row)) for row in data], sources
+
+
 def _record_sources(records: Path) -> list[str]:
     """Every `Source` value (the audited company, and others such as its bank) in the records CSVs."""
     found: list[str] = []
@@ -432,46 +453,64 @@ def load_case_terms_from(records: Path, facts_dir: Path | None, *, label: str) -
     facts (`facts_dir` None or missing: none read yet). Raises RuntimeError when a file, a needed column or a
     list is missing or empty; the message names `label` and file names, never a path.
     """
+    from auditclue.ingest import NAMED_RECORD_FILES, _record_files
+
     dataset = label
-    folder = records / "company"
-    files = {"staff": "staff-directory.csv", "suppliers": "supplier-list.csv", "customers": "customer-list.csv"}
-    missing = [name for name in files.values() if not (folder / name).exists()]
+    # task 46: the files ingest reads (a renamed staff, supplier or customer list is found by its file name)
+    found = _record_files(records)[0] if records.is_dir() else {}
+    files = {key: found[key] for key in ("staff", "suppliers", "customers") if key in found}
+    missing = [Path(NAMED_RECORD_FILES[key]).name for key in ("staff", "suppliers", "customers") if key not in files]
     if missing:
         raise RuntimeError(f"cannot load case names for {dataset}: missing {', '.join(missing)}")
-    tables = {key: _csv_rows(folder / name, "Name") for key, name in files.items()}
+    tables = {key: _record_rows(path, key) for key, path in files.items()}
     for key, (header, rows, _) in tables.items():
-        if "Name" not in header or not [r for r in rows if r.get("Name", "").strip()]:
-            raise RuntimeError(f"cannot load case names for {dataset}: no names in {files[key]}")
+        if "name" not in header or not [r for r in rows if r.get("name", "").strip()]:
+            raise RuntimeError(f"cannot load case names for {dataset}: no names in {files[key].name}")
     staff_header, staff, _ = tables["staff"]
-    if "Employee no" not in staff_header:
+    if "employee_no" not in staff_header:
         raise RuntimeError(f"cannot load case names for {dataset}: no 'Employee no' column in staff directory")
-    if not any(r.get("Employee no", "").strip() for r in staff):
+    if not any(r.get("employee_no", "").strip() for r in staff):
         raise RuntimeError(f"cannot load case names for {dataset}: no employee numbers in staff directory")
     sources = list(dict.fromkeys([s for _, _, srcs in tables.values() for s in srcs] + _record_sources(records)))
     if not sources:
         raise RuntimeError(f"cannot load case names for {dataset}: no audited-company name (no Source line)")
-    if not any(col in header for header, _, _ in tables.values() for col in ("City", "Site")):
+    if not any(col in header for header, _, _ in tables.values() for col in ("city", "site")):
         raise RuntimeError(f"cannot load case names for {dataset}: no City or Site column")
-    places = {r.get(col, "").strip() for _, rows, _ in tables.values() for r in rows for col in ("City", "Site")}
+    places = {r.get(col, "").strip() for _, rows, _ in tables.values() for r in rows for col in ("city", "site")}
     if not any(places):
         raise RuntimeError(f"cannot load case names for {dataset}: no City or Site value")
-    companies = sources + [r["Name"].strip() for key in ("suppliers", "customers") for r in tables[key][1]
-                           if r.get("Name", "").strip()]
+    companies = sources + [r["name"].strip() for key in ("suppliers", "customers") for r in tables[key][1]
+                           if r.get("name", "").strip()]
     documents = _document_terms(facts_dir) if facts_dir is not None else \
         {"persons": [], "orgs": [], "places": [], "streets": []}
     return CaseTerms(
-        persons=list(dict.fromkeys([r["Name"].strip() for r in staff if r.get("Name", "").strip()]
+        persons=list(dict.fromkeys([r["name"].strip() for r in staff if r.get("name", "").strip()]
                                    + documents["persons"])),
         companies=list(dict.fromkeys(companies)),
         places=sorted({p for p in places if p} | set(documents["places"])),
         streets=sorted(set(documents["streets"])),
         document_orgs=sorted(set(documents["orgs"]) - set(companies)),
-        employee_numbers=[r["Employee no"].strip() for r in staff if r.get("Employee no", "").strip()])
+        employee_numbers=[r["employee_no"].strip() for r in staff if r.get("employee_no", "").strip()])
 
 
 _PERSON_NAME = re.compile(r"^[A-Z][A-Za-z'\-]+ (?:[A-Z]\. )+[A-Z][A-Za-z'\-]+$")  # "Mira K. Weswold"
 _BANK_LABELS = {"bank", "beneficiary bank", "payer bank", "bank name", "remitting bank"}
 _PLACE_LABELS = {"jurisdiction", "city", "site", "town", "country"}
+
+
+_FACTS_FILES: dict[Path, tuple[int, int, object]] = {}  # task 46: path -> (mtime_ns, size, parsed), per process
+
+
+def _facts_file(path: Path) -> object:
+    """One document facts file, parsed once per version (each research lookup re-reads the whole cache; a facts
+    file is rewritten, never edited in place, so a new mtime or size is a new version)."""
+    stat = path.stat()
+    hit = _FACTS_FILES.get(path)
+    if hit is not None and hit[:2] == (stat.st_mtime_ns, stat.st_size):
+        return hit[2]
+    document = json.loads(path.read_text(encoding="utf-8"))
+    _FACTS_FILES[path] = (stat.st_mtime_ns, stat.st_size, document)
+    return document
 
 
 def _document_terms(facts_dir: Path) -> dict[str, list[str]]:
@@ -485,7 +524,7 @@ def _document_terms(facts_dir: Path) -> dict[str, list[str]]:
         return found
     try:
         paths = sorted(facts_dir.glob("*.json"))
-        documents = [json.loads(path.read_text(encoding="utf-8")) for path in paths]
+        documents = [_facts_file(path) for path in paths]
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
         raise RuntimeError(f"cannot read the document facts cache: {type(error).__name__}") from None
 

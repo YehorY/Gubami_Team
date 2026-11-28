@@ -95,3 +95,47 @@ def test_credits_written_as_negative_amounts_next_to_a_side_column_are_read_as_c
     assert query_rows("SELECT account, debit, credit FROM ledger_lines ORDER BY account") == [
         ["2000", "0", "80"], ["5000", "80", "0"]]
     assert summary["ledger"]["side_sign"] == "credits written as negative amounts"
+
+
+# --- research case terms read the records the way ingest does (renamed files, aliased headers) -------------------
+
+from auditclue.research import load_case_terms_from  # noqa: E402
+
+
+def test_case_terms_come_from_renamed_record_files_and_aliased_headers(tmp_path):
+    company = tmp_path / "records" / "company"
+    company.mkdir(parents=True)
+    (company / "employees.csv").write_text(
+        'Record,Employees\nSource,"Harrowgate Kilns, Ltd."\n\nStaff ID,Employee number,Full name,Job title,City\n'
+        "p-07711,812201,Odessa V. Quarrin,Buyer,Fenmarch\n", encoding="utf-8")
+    (company / "vendor-list.csv").write_text(
+        "Record,Vendors\n\nVendor ID,Vendor name,City\nsupplier-0311,Brackwell Tiles GmbH,Oxlow\n", encoding="utf-8")
+    (company / "client-list.csv").write_text(
+        "Record,Clients\n\nClient ID,Client name,Site\ncustomer-0412,Lunmere Hotels plc,Gorse Point\n",
+        encoding="utf-8")
+
+    terms = load_case_terms_from(tmp_path / "records", None, label="the served run")
+
+    assert terms.persons == ["Odessa V. Quarrin"]
+    assert terms.employee_numbers == ["812201"]
+    assert terms.companies == ["Harrowgate Kilns, Ltd.", "Brackwell Tiles GmbH", "Lunmere Hotels plc"]
+    assert sorted(terms.places) == ["Fenmarch", "Gorse Point", "Oxlow"]
+
+
+def test_document_facts_are_parsed_once_per_version(tmp_path, monkeypatch):
+    import json as _json
+
+    from auditclue import research
+
+    facts = tmp_path / "facts"
+    facts.mkdir()
+    doc = facts / "doc-0a1b2c3d4e5f60718293.json"
+    doc.write_text(_json.dumps({"facts": [{"kind": "household_contact", "counterparty": "Wenna F. Holloway"}]}))
+    calls = []
+    real = research.json.loads
+    monkeypatch.setattr(research.json, "loads", lambda text, *a, **k: calls.append(1) or real(text, *a, **k))
+    assert research._document_terms(facts)["persons"] == ["Wenna F. Holloway"]
+    assert research._document_terms(facts)["persons"] == ["Wenna F. Holloway"]
+    assert len(calls) == 1
+    doc.write_text(_json.dumps({"facts": [{"kind": "household_contact", "counterparty": "Orrin T. Vale"}]}))
+    assert research._document_terms(facts)["persons"] == ["Orrin T. Vale"]
