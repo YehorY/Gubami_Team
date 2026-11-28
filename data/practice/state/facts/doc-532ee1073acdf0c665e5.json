@@ -1,5 +1,5 @@
 {
- "reader_version": 6,
+ "reader_version": 7,
  "document_id": "doc-532ee1073acdf0c665e5",
  "filename": "payslip-19345.pdf",
  "sha256": "59254bc2834051efc9cdda32c3e9b3172a2c4e5154c3f310bd6f398d5157e18e",
@@ -10,6 +10,7 @@
  ],
  "llm_error": null,
  "parse_warnings": [
+  "review: Gemini did not give the issuer 'Anron Manufacturing, Inc.' with registry number 'REG-13394393'",
   "review: the parser read employee 'Quinn D. Halworth' at page 1 line 10-11; Gemini did not confirm it",
   "review: Gemini read payer 'Anron Manufacturing, Inc.'; the parser did not",
   "review: Gemini did not confirm the person p-00178 this document is about; 14 fact(s) attributed to them need review",
@@ -36,7 +37,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-e0c2b16efc164dc8",

@@ -1,5 +1,5 @@
 {
- "reader_version": 6,
+ "reader_version": 7,
  "document_id": "doc-1d98e3328b61d0c83faa",
  "filename": "payslip-41030.pdf",
  "sha256": "9477cd26fedf7528fa6e3364500f21cc619d2024f07e77cde55b99eb3bdb9802",
@@ -10,6 +10,7 @@
  ],
  "llm_error": null,
  "parse_warnings": [
+  "review: Gemini did not give the issuer 'Anron Manufacturing, Inc.' with registry number 'REG-13394393'",
   "review: the parser read employee 'Wei T. Cromwood' at page 1 line 10-11; Gemini did not confirm it",
   "review: Gemini read party 'Anron Manufacturing, Inc.'; the parser did not",
   "review: Gemini did not confirm the person p-00082 this document is about; 14 fact(s) attributed to them need review",
@@ -36,7 +37,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-309f790ad52e2fd7",

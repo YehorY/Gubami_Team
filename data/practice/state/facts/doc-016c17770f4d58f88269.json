@@ -1,5 +1,5 @@
 {
- "reader_version": 6,
+ "reader_version": 7,
  "document_id": "doc-016c17770f4d58f88269",
  "filename": "supplier_invoice-28564.pdf",
  "sha256": "378dad548d066a3121893f3cb9d95eb991029a3371a56119916f2ae87aaf47cc",
@@ -10,6 +10,7 @@
  ],
  "llm_error": null,
  "parse_warnings": [
+  "review: Gemini did not give the issuer 'Vexford Security LLC' with registry number 'REG-59153479'",
   "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 5-6; Gemini did not confirm it",
   "review: Gemini read party 'Vexford Security LLC'; the parser did not",
   "review: Gemini read 3 other fact(s) the parser did not"
@@ -35,7 +36,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-51e933f8e5db6846",

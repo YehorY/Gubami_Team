@@ -1,5 +1,5 @@
 {
- "reader_version": 6,
+ "reader_version": 7,
  "document_id": "doc-27a4d6da940772d736d5",
  "filename": "contract_file-customer-000389.pdf",
  "sha256": "b7de284435c20a0e4dbd437c5c737063ba29ccbd44903bede767930f20d8ad33",
@@ -10,6 +10,7 @@
  ],
  "llm_error": null,
  "parse_warnings": [
+  "review: Gemini did not give the issuer 'Anron Manufacturing, Inc.' with registry number 'REG-13394393'",
   "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 8 party 1; Gemini did not confirm it",
   "review: Gemini read 2 other fact(s) the parser did not"
  ],
@@ -35,7 +36,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-81f2f19c0ca2a51a",

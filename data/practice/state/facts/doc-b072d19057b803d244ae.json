@@ -1,5 +1,5 @@
 {
- "reader_version": 6,
+ "reader_version": 7,
  "document_id": "doc-b072d19057b803d244ae",
  "filename": "supplier_invoice-14650.pdf",
  "sha256": "b1eb6b6b6237167b70520b9a7c6576eded85f7415ad66e20d5720a17baf4514b",
@@ -11,6 +11,7 @@
  "llm_error": null,
  "parse_warnings": [
   "page 1 line 17: joined a wrapped cell into the row above in table None",
+  "review: Gemini did not give the issuer 'Corbridge Actuators Co' with registry number 'REG-31070918'",
   "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 4-5; Gemini did not confirm it",
   "review: Gemini read 3 other fact(s) the parser did not"
  ],
@@ -35,7 +36,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-f77938e3f94bc2b7",

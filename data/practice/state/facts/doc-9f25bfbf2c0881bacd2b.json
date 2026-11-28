@@ -1,5 +1,5 @@
 {
- "reader_version": 6,
+ "reader_version": 7,
  "document_id": "doc-9f25bfbf2c0881bacd2b",
  "filename": "receipt_advice-32343.pdf",
  "sha256": "72d1ee76d95f835b1c2f50fca9d31f4f1cab0e07fe81d89206a59aacc5307e9b",
@@ -10,6 +10,7 @@
  ],
  "llm_error": null,
  "parse_warnings": [
+  "review: Gemini did not give the issuer 'Dunmore Credit Bank' with registry number None",
   "review: the parser read party 'Payer bank' at page 1 line 26 party 1; Gemini did not confirm it",
   "review: Gemini read 3 other fact(s) the parser did not"
  ],
@@ -34,7 +35,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-ca6bb2d47ee01962",
