@@ -357,7 +357,7 @@ class Context:
             names: dict[str, str] = {}
             for m in self.master_accounts():
                 for f in self.doc_facts(m.fact.document_id):
-                    if f.kind == "party" and f.subject_name:
+                    if f.kind == "party" and f.subject_name and "signatory_for" not in f.details:
                         names.setdefault(normalise(f.subject_name), m.key)
                     elif f.kind == "field" and (f.label or "").casefold() == "name" and f.value:
                         names.setdefault(normalise(f.value), m.key)

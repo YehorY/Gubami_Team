@@ -35,6 +35,7 @@ from auditclue.reader_common import (
     KNOWN_FIELD_LABELS,
     LABEL_KINDS,
     Parsed,
+    is_signatory,
     norm_label,
     normalise_amount,
     normalise_date,
@@ -66,10 +67,10 @@ from auditclue.reader_llm import (
 )
 from auditclue.reader_pdf import parse_pdf_text, pdf_pages
 
-__all__ = ["READER_VERSION", "Fact", "PeopleLike", "PersonLike", "PersonResolver", "doc_kind", "normalise_amount",
-           "normalise_date", "read_all", "read_document"]
+__all__ = ["READER_VERSION", "Fact", "PeopleLike", "PersonLike", "PersonResolver", "doc_kind", "is_signatory",
+           "normalise_amount", "normalise_date", "read_all", "read_document"]
 
-READER_VERSION = 5
+READER_VERSION = 6
 LLM_STEPS = ("document", "messages")
 DEFAULT_LLM_WORKERS = 6
 LLM_RETRIES = 2  # more tries per document after a 429, a 5xx or a timeout
@@ -116,13 +117,17 @@ def _combine(doc: Document, parsed: Parsed | None, builder: _Builder, readings: 
     if "document" in needed and "document" in readings:
         document_facts = document_reading_facts(doc, parsed, readings["document"])
         if reconciling:
-            facts, notes = reconcile(facts, document_facts, primary_id=builder.primary_id if is_pdf else None)
+            facts, notes = reconcile(facts, document_facts, primary_id=builder.primary_id if is_pdf else None,
+                                     pdf=is_pdf,
+                                     reading=document_reading_facts(doc, parsed, readings["document"], verify=False))
         else:
             facts = complement(facts, document_facts)
     elif "document" in needed and is_pdf:
-        # not reconciled yet: no person named by a PDF is established, nor what it attributes to one
+        # not reconciled yet: no person named by a PDF is established, nor what it attributes to one,
+        # nor its letterhead issuer
         facts = [f.model_copy(update={"needs_review": True})
-                 if names_person(f) or attributed_to(f, builder.primary_id) else f for f in facts]
+                 if names_person(f) or attributed_to(f, builder.primary_id) or f.kind == "issuer" else f
+                 for f in facts]
     message_facts = (message_reading_facts(doc, parsed, readings["messages"])
                      if "messages" in needed and "messages" in readings and parsed is not None else [])
     return facts + message_facts, notes
@@ -203,8 +208,10 @@ def _stored_readings(cached: dict, sha256: str) -> dict:
     if cached.get("sha256") != sha256:
         return {}
     if "llm_reading" in cached:
-        return {step: reading for step, reading in (cached["llm_reading"] or {}).items()
-                if isinstance(reading, dict) and reading.get("sha256") == sha256}
+        stored = cached["llm_reading"] if isinstance(cached["llm_reading"], dict) else {}
+        return {step: reading for step, reading in stored.items()  # a malformed reading counts as none
+                if step in LLM_STEPS and isinstance(reading, dict) and reading.get("sha256") == sha256
+                and isinstance(reading.get("facts"), list)}
     if "messages" in cached.get("llm_steps", []):
         return {"messages": _migrated_messages(cached, sha256)}
     return {}
@@ -226,14 +233,20 @@ def read_document(doc: Document, people: PeopleLike | None, llm=None, *, cache_d
             cached = json.loads(cache_path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             cached = {}
+    if not isinstance(cached, dict):
+        cached = {}
     same_file = cached.get("sha256") == sha256
     if (cached.get("reader_version") == READER_VERSION and same_file
             and not (cached.get("llm_pending") and llm is not None)):
-        stored = [Fact.model_validate({**raw, "entry_ids": list(doc.entry_ids)}) for raw in cached["facts"]]
-        facts = apply_people(stored, people)
-        if facts != stored and cache_path is not None:
-            _write_cache(cache_path, {**cached, "facts": [f.model_dump(mode="json") for f in facts]})
-        return facts
+        try:
+            stored = [Fact.model_validate({**raw, "entry_ids": list(doc.entry_ids)}) for raw in cached["facts"]]
+        except (KeyError, TypeError, ValueError):  # a malformed cache file: read the document again
+            stored = None
+        if stored is not None:
+            facts = apply_people(stored, people)
+            if facts != stored and cache_path is not None:
+                _write_cache(cache_path, {**cached, "facts": [f.model_dump(mode="json") for f in facts]})
+            return facts
     result = _extract(doc, llm, _stored_readings(cached, sha256))
     facts = apply_people(result.facts, people)
     if cache_path is not None:
@@ -362,7 +375,14 @@ def read_all(dataset: str, people: PeopleLike | None, llm=None, *, llm_limit: in
         print("WARNING: read_all without a staff list: written IDs are not checked, no name resolves",
               file=sys.stderr)
     documents = [doc for doc in held_documents(dataset) if doc.path.exists()]
-    facts_by_doc = {doc.document_id: read_document(doc, people, None, cache_dir=cache_dir) for doc in documents}
+    facts_by_doc: dict[str, list[Fact]] = {}
+    for doc in documents:
+        try:
+            facts_by_doc[doc.document_id] = read_document(doc, people, None, cache_dir=cache_dir)
+        except Exception as error:  # noqa: BLE001 - one broken document must not stop the run
+            print(f"reader failed on {doc.document_id} ({type(error).__name__}: {str(error)[:200]}); "
+                  "no facts from it", file=sys.stderr)
+            facts_by_doc[doc.document_id] = []
     if llm is not None:
         waiting = [doc for doc in documents if _cached(cache_dir, doc).get("llm_pending")]
         if waiting:

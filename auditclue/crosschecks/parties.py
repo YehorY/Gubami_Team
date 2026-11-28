@@ -102,7 +102,7 @@ def _owned_supplier(ctx: Context, pid: str, *docs) -> list:
     names = set()
     for doc in docs:
         for d in ([doc] if isinstance(doc, str) else doc):
-            names |= {normalise(f.subject_name) for f in ctx.doc_facts(d) if f.kind == "party" and f.subject_name}
+            names |= {normalise(f.subject_name) for f in ctx.doc_facts(d) if f.kind == "party" and f.subject_name and "signatory_for" not in f.details}
     return [f for f in _owner_facts(ctx) if ctx.resolve(f) == pid and normalise(f.counterparty or "") in names]
 
 

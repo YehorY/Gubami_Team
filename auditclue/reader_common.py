@@ -164,12 +164,32 @@ LABEL_KINDS: dict[str, str] = {
     "payment terms": "payment_terms", "terms (days)": "payment_terms", "terms": "payment_terms",
 }
 
-# A label starting with one of these words and going on with the party signed for names a signatory,
-# kept as a `party` with the label as written ("Signed for Acme Manufacturing, Inc."). Exact labels in
-# LABEL_KINDS win ("signed for by" is a goods receipt).
-LABEL_PREFIX_KINDS: tuple[tuple[str, str], ...] = (
-    ("signed for ", "party"), ("signed on behalf of ", "party"), ("for and on behalf of ", "party"),
-)
+# "Signed for <organisation name>" names a signatory: kept as a `party` (the person who signed) with the
+# label as written and `details["signatory_for"]` = the organisation (see `is_signatory`). Only a name
+# written as one (capitalised words, no digits) counts: "Signed for goods", "Signed for delivery by" and
+# "Signed for on <date>" are not signatories. Exact labels in LABEL_KINDS win ("signed for by").
+_SIGNED_FOR = re.compile(r"^signed for\s+(?P<org>.+)$", re.IGNORECASE)
+_NAME_CONNECTORS = {"of", "and", "&", "the", "de", "la", "du", "der", "van", "von", "y", "e", "for"}
+SIGNATORY_KEY = "signatory_for"
+
+
+def signatory_for(label: str | None) -> str | None:
+    """The organisation a `Signed for <organisation>` label names, or None."""
+    match = _SIGNED_FOR.match(clean(label or "").rstrip(":").strip())
+    if not match or norm_label(label or "") in LABEL_KINDS:
+        return None
+    org = match.group("org").strip()
+    words = org.split()
+    if re.search(r"\d", org) or not words[0][:1].isupper() or words[-1].casefold() == "by":
+        return None
+    if not all(w[:1].isupper() or w.casefold() in _NAME_CONNECTORS or not w[:1].isalpha() for w in words):
+        return None
+    return org
+
+
+def is_signatory(fact) -> bool:
+    """A `party` fact naming the person who signed for an organisation (`details["signatory_for"]`)."""
+    return fact.kind == "party" and bool(fact.details.get(SIGNATORY_KEY))
 
 # Block labels of a document's sender and of its addressee (an invoice's `FROM` block and its `BILL TO`
 # block). The PDF reader takes the issuer's registry ID from a sender block, never from an addressee block.
@@ -229,9 +249,8 @@ def label_kind(label: str, value: str) -> str:
     key = norm_label(label)
     if key in LABEL_KINDS:
         return LABEL_KINDS[key]
-    for prefix, kind in LABEL_PREFIX_KINDS:
-        if key.startswith(prefix) and len(key) > len(prefix):
-            return kind
+    if signatory_for(label):
+        return "party"
     if normalise_amount(value) is not None and (
         any(hint in key for hint in AMOUNT_HINTS) or clean(value)[:1].isalpha() or re.search(r"\.\d{2}$", value)
     ):
@@ -241,12 +260,29 @@ def label_kind(label: str, value: str) -> str:
     return "field"
 
 
-def column_kind(section: str | None, column: str) -> tuple[str | None, str | None]:
-    """(kind, value column) for a column of a multi-row table, or (None, None) if it is not a fact."""
+# Ownership and control tables (`owner_of` / `director` rows from a section title) are read only on a
+# registry-type document (its kind names a register) or from a table that has the kind's value column
+# (`holding`, `role`): "Team members" or "Account managers" elsewhere name no owner or director.
+REGISTRY_KIND_WORDS = ("registry", "register")
+_CONTROL_KINDS = ("owner_of", "director")
+
+
+def is_registry_kind(doc_kind: str) -> bool:
+    return any(word in (doc_kind or "").casefold() for word in REGISTRY_KIND_WORDS)
+
+
+def column_kind(section: str | None, column: str, *, headers: list[str] | None = None,
+                registry: bool = True) -> tuple[str | None, str | None]:
+    """(kind, value column) for a column of a multi-row table, or (None, None) if it is not a fact.
+    `registry=False` (not a registry-type document): a title gives `owner_of` / `director` only when
+    the table has that kind's value column (`headers`)."""
     title = (section or "").casefold()
     key = norm_label(column)
+    heads = {norm_label(h) for h in headers or []}
     for words, label, kind, value_column in SECTION_COLUMNS:
         if key == label and any(word in title for word in words):
+            if kind in _CONTROL_KINDS and not registry and value_column not in heads:
+                continue
             return kind, value_column
     kind = LABEL_KINDS.get(key)
     if kind is None or kind == "party" and key in ("to", "from", "entity", "party"):

@@ -25,17 +25,20 @@ from auditclue.reader_common import (
     PRIMARY_NAME_LABELS,
     ROW_COUNTERPARTY_COLUMN,
     ROW_DATE_COLUMN,
+    SIGNATORY_KEY,
     Message,
     Pair,
     Parsed,
     clean,
     column_kind,
     is_empty,
+    is_registry_kind,
     label_kind,
     norm_label,
     normalise_amount,
     normalise_date,
     normalise_value,
+    signatory_for,
 )
 
 PERSON_REF = re.compile(r"^(?P<name>.*?)\s*\((?P<id>[^()]+)\)$")
@@ -323,6 +326,8 @@ class _Builder:
         text = pair.lines[0] if kind in ACTOR_KINDS and len(pair.lines) > 1 and not any(
             PERSON_MENTION.search(line) for line in pair.lines[1:]) else pair.raw
         details = {"Lines": pair.raw} if kind in ACTOR_KINDS and len(pair.lines) > 1 else None
+        if kind == "party" and (org := signatory_for(pair.label)):
+            details = {**(details or {}), SIGNATORY_KEY: org}
         reviewing, self.reviewing = self.reviewing, self.reviewing or pair.uncertain
         self.add(kind, pair.label, text, pair.locator, f"{pair.label}: {pair.raw}", details=details,
                  primary=primary, primary_name=is_primary)
@@ -333,6 +338,7 @@ class _Builder:
         single = len(rows) == 1
         party_column = next((h for h in table.headers if norm_label(h) in LINE_PARTY_COLUMNS), None)
         first_header = table.headers[0] if table.headers else None
+        registry = is_registry_kind(self.kind)
         for number, (index, row) in enumerate(rows, start=1):
             self.reviewing = index in table.uncertain_rows
             cells = dict(zip(table.headers, row, strict=False))
@@ -341,14 +347,14 @@ class _Builder:
             row_key = row[0] if row and ID_LIKE.match(row[0]) else None
             emitted = False
             # a row that names its own person is not attributed to the employee the document is about
-            own_person = any((column_kind(table.title, h)[0] in ACTOR_KINDS or PERSON_MENTION.search(c)
+            own_person = any((column_kind(table.title, h, headers=table.headers, registry=registry)[0] in ACTOR_KINDS or PERSON_MENTION.search(c)
                               or norm_label(h) in NAME_COLUMNS or norm_label(h).endswith(" name"))
                              for h, c in cells.items() if not is_empty(c))
             for column, cell in cells.items():
                 if is_empty(cell):
                     continue
                 locator = f'{table.locator} row {number} col "{column}"'
-                kind, value_column = column_kind(table.title, column)
+                kind, value_column = column_kind(table.title, column, headers=table.headers, registry=registry)
                 if kind in ACCOUNT_KINDS and not ACCOUNT_LIKE.match(cell):
                     kind = None
                 if kind is None:

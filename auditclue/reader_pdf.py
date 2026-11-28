@@ -17,7 +17,7 @@ segments with their column offsets. Rules, in order, for each line:
 - the letterhead organisation is the issuer. Its registry ID comes only from the issuer's own block:
   the column under the letterhead name, a sender-labelled block (`FROM`, `Supplier`, ...) or a block
   headed by the same name; never from a buyer block (`BILL TO`, `Customer`, ...). A name wrapped onto
-  a line holding only a legal-form word (`Corbridge Actuators` / `Co`) is joined. When the block is
+  a line holding only a legal-form word (`Sellco Gear` / `Ltd`) is joined. When the block is
   unclear (several numbers, or the buyer's number under the letterhead) the issuer is `uncertain`;
 - a line made only of organisation names (contract title blocks) names the parties.
 """
@@ -54,6 +54,7 @@ _REGISTRY_ID = re.compile(r"^[A-Z]{2,}-\d{4,}$")
 _ISSUER_BLOCK_LINES = 15  # how far below the letterhead name its block (address, registry ID) may go
 _LETTERHEAD_LINES = 8
 _TABLE_GAP = 4  # more blank lines than this between rows ends a table
+_MARKER = re.compile(r"^\d{1,2}$")  # a printed field number ("ENTITY   01"): never a label's value
 _ENDS_WITH_REF = re.compile(r"\(\s*p-\d+\s*\)\s*$")
 _HAS_REF = re.compile(r"\(\s*p-\d+\s*\)")
 
@@ -279,8 +280,12 @@ class _Page:
         for start, end, label, line_number in self.pending:
             index = next((i for i, seg in enumerate(segs) if i not in consumed and _below(start, end, seg)), None)
             # the value below must not itself be the label of a row of its own ("Payroll clerk   Bob")
+            # (unless the segment beside it is itself the value under another lone label: a label grid)
             labels_a_row = (index is not None and index + 1 < len(segs) and bool(_LABEL_LIKE.match(segs[index][1]))
-                            and not self.is_label(segs[index + 1][1]))
+                            and not self.is_label(segs[index + 1][1])
+                            and not any(_below(s, e, segs[index + 1]) for s, e, _, _ in self.pending))
+            if index is not None and _MARKER.match(segs[index][1]):
+                index = None
             if index is not None and not self.is_label(segs[index][1]) and not labels_a_row:
                 consumed.add(index)
                 self.parsed.pairs.append(Pair(label, [segs[index][1]], f"page {self.page} line {line_number}-{number}"))
@@ -305,7 +310,7 @@ class _Page:
                     continued.append((label_start, value_start, max(value_end, start + len(text)), pair, number))
         self.previous_pairs = continued
         # an all-organisation line (contract title block) names the parties
-        if (len(texts) >= 2 and len(set(texts)) == len(texts)
+        if (len(texts) >= 2 and len(set(texts)) == len(texts) and not consumed
                 and all(_ORG.search(t) and not re.search(r"\d", t) and not self.is_label(t) for t in texts)):
             for index, text in enumerate(texts):
                 consumed.add(index)
@@ -319,6 +324,9 @@ class _Page:
             start, text = segs[index]
             following = segs[index + 1] if index + 1 < len(segs) and index + 1 not in consumed else None
             if self.is_label(text):
+                if following is not None and _MARKER.match(following[1]):
+                    consumed.add(index + 1)  # "ENTITY  01": the value is below the label, not the marker
+                    following = None
                 if following is not None and not self.is_label(following[1]):
                     pair = Pair(text, [following[1]], locator)
                     self.parsed.pairs.append(pair)
@@ -406,7 +414,7 @@ def _letterhead(segments: list[list[tuple[int, str]]], parsed: Parsed, known: se
             if _org_word(text) and not re.search(r"\d", text) and norm_label(text) not in known:
                 found = (number, index, start, text)
                 if _only_org_words(text) and previous is not None:
-                    # a name wrapped onto a line of its own legal form: "Corbridge Actuators" / "Co"
+                    # a name wrapped onto a line of its own legal form: "Sellco Gear" / "Ltd"
                     head = next(((i, t) for i, (s, t) in enumerate(previous[1]) if _aligned(s, start)
                                  and not re.search(r"\d", t) and norm_label(t) not in known), None)
                     if head is not None:
