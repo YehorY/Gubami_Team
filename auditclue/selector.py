@@ -1,49 +1,76 @@
-"""Which ONE ledger entry to request next, and why.
+"""Which ledger entries to request, and why: a request is made only when the free signals give a reason.
 
-The unit of choice is a hypothesis (one subject, one scheme; see `auditclue.cases`) and its case files.
-Every metered request should change the status of some case:
+A request costs one unit and returns the entry's own paperwork and the records of the people and companies involved in
+it, so the craft is choosing the ONE right entry per target. Every planned request carries a structured
+justification (target, the free signals behind it, the document kinds expected, and which element it would settle -
+contradiction, benefit or knowledge - for which hypothesis); a request with no nameable resolution is not planned.
+Tiers, strictly in this order (task 21):
 
-- a hypothesis about which no document is held yet is worth `strength of its best lead x share of its
-  cases still undecided`; an entry shared by several such hypotheses counts for each;
-- one entry per subject (a supplier, an employee, a customer) first: once any entry of a subject is held,
-  its file (master data, registry, contract, bank history, personnel file) is held too, so a second entry
-  is requested only when a case file's gap names something only another entry can supply;
-- a `strong_candidate` with such a gap comes before any fresh hypothesis: finishing a case beats
-  starting one;
-- hypotheses whose every case is `cleared`, `ready` or `held` (waiting for an auditor) score zero;
-- a held entry is never returned.
+- T1 intersection: an entry flagged by two or more INDEPENDENT finders (different patterns), per ENTRY - two signals
+  on different entries of the same target are no intersection. Targets rank by how many of their flagged entries
+  coincide, then by the largest share of one finder's flagged entries that coincide (3 of 3 beats 1 of 3).
+- T2 single strong signal: a lead in the top decile of its own finder's leads in this run AND above a floor
+  (`auditclue.cases.strong_leads`), at most `per_finder(batch)` per finder in one batch.
+- T3 gap closing: an open or strong-candidate case with a structured `document_request`, a strong candidate's
+  knowledge gap naming entries, or an L1/L2 link to check: the person prepared and approved (or keyed the account of)
+  a held payment whose payee account is on file, and their own bank history and personnel file are not held - their
+  own pay entry returns them.
+- T4 payee sweep, only within an explicit budget: unexplained unregistered payees (`sweep_candidates`), person-prepared
+  payments and largest totals first, one entry per payee.
 
-`held_kinds` maps a subject key (`subject_key`: a counterparty ID, or `person:<id>` for a scheme about one
-employee) to the document kinds already held about it; a subject with any is treated as held, and the kinds
-learned for subjects of the same kind and scheme become a choice's `expected_document_kinds`.
+Nothing else is requested: a weak single signal is listed by `skipped` with the reason, never bought. One entry per
+target, chosen for document yield: `Signals.family_kinds` maps an entry family (its ledger source) to the document
+kinds its entries return - learned from the documents held in this run, else what the finders expect - and the entry
+whose family returns the most of the kinds the justification needs is chosen (ties: the finder's own order). A
+person's own entries are taken earliest first: the earliest pay entry's payslip shows the account in force before any
+change in the period, and the personnel file and bank history come with every pay entry.
 
-The stop rule: nothing fresh scores above a floor derived from the current score distribution (half the
-median of the undecided hypotheses' scores, at least `FLOOR_MIN`), and no strong candidate has a
-requestable gap. `static` (lead strength order, ignoring cases) and `random` (seeded) exist only to
-compare strategies.
+`held_kinds` maps a subject key (`subject_key`) to the document kinds already held about it; a subject with any is held,
+and a second entry of a held subject is requested only for a gap. A gap asked GAP_LIMIT times is parked. A held entry
+is never returned. `static` (lead strength order) and `random` (seeded) exist only to compare strategies.
 """
 
 import random
 import re
-import statistics
+from dataclasses import dataclass, field
 from typing import Literal, Protocol
 
 from pydantic import BaseModel, Field
 
-from auditclue.cases import CaseFile, Hypothesis, group_leads
+from auditclue.cases import (
+    STRONG_FLOOR, CaseFile, Hypothesis, _subject, finder_thresholds, group_leads, ledger_finder, strong_leads,
+)
 from auditclue.models import Lead
 
 Strategy = Literal["utility", "static", "random"]
-FLOOR_MIN = 0.05
+FLOOR_MIN = 0.05  # kept for callers of `floor`
 FLOOR_SHARE_OF_MEDIAN = 0.5
-GAP_PRIORITY = 10.0  # added to a gap entry so it outranks every fresh hypothesis
+GAP_PRIORITY = 10.0
 GAP_LIMIT = 2  # requests per case gap without a status change; then the gap is parked for an auditor
 CLOSED = {"cleared", "ready", "held"}
+TIERS = ("T1", "T2", "T3", "T4")
+TIER_NAMES = {"T1": "intersection", "T2": "single strong signal", "T3": "gap closing", "T4": "payee sweep"}
 ENTRY_TOKEN = re.compile(r"[A-Za-z]{1,6}-[0-9][A-Za-z0-9-]*[0-9]")
+PAYEE_KINDS = ("payee_setup", "account_holder")
+PERSON_FILE_KINDS = ("bank_change_history", "personnel_file", "payslip")
+ELEMENT_KINDS = {  # which element of a case a document kind can settle
+    "contradiction": {"supplier_invoice", "purchase_order", "goods_receipt", "ap_voucher", "claim_form",
+                      "expense_receipt", "payslip", "timesheet", "journal_voucher", "bank_statement",
+                      "payment_instruction", "payment_confirmation", "wire_instruction", "vendor_master",
+                      "supplier_contract_file", "stock_count_sheet", "stock_movements", "sales_order",
+                      "customer_invoice", "dispatch_record", "delivery_note", "credit_note", "receipt_advice",
+                      "customer_master", "incentive_statement"},
+    "benefit": {"payee_setup", "account_holder", "bank_change_history", "personnel_file", "registry_extract",
+                "vendor_change_history"},
+    "knowledge": {"entry_correspondence", "entry_change_history", "approval_record"},
+}
 SCHEME_WORDS = {
     "duplicate_payments": "duplicate payments",
+    "duplicate_payment": "duplicate payments",
     "fast_payment": "unusually fast payment",
     "split_purchases": "purchases split under an approval limit",
+    "split_under_limit": "purchases split under an approval limit",
+    "manual_approval_band": "person approval where the system normally approves",
     "expense_claims": "expense claims above their receipts",
     "payroll_outliers": "unusual payroll payments",
     "ghost_payroll": "pay to employees who should not be paid",
@@ -52,6 +79,9 @@ SCHEME_WORDS = {
     "payee_account_held_by_other": "payments into an account held by someone else",
     "payee_account_vs_master": "payments to an account that differs from the master record",
     "leaver_paid_or_reactivated": "pay to a leaver",
+    "self_approval": "payments prepared and approved by the same person",
+    "unregistered_payee": "payments to a payee in no supplier, customer or staff list",
+    "approval_over_limit": "approval above the approver's limit",
 }
 
 
@@ -69,6 +99,29 @@ class Choice(BaseModel):
     hypothesis_ids: list[str] = Field(default_factory=list)  # every hypothesis the entry serves
     finishing: bool = False  # requested for a named gap of an existing case
     gap_key: str = ""  # which case gap it serves (the loop parks a gap after GAP_LIMIT requests)
+    tier: str = ""  # T1..T4 (utility strategy)
+    justification: dict = Field(default_factory=dict)  # target, signals, expected kinds, settles
+
+
+@dataclass
+class Signals:
+    """Free inputs beyond the leads. `entry_flags`: per-entry flags a finder raises without a lead ({entry_id, finder,
+    target, reason}); `sweep`: `sweep_candidates` rows (optionally with `person_prepared`); `sweep_budget`: sweep
+    requests still allowed; `entry_family` / `entry_date`: entry -> ledger source / posting date; `family_kinds`: family
+    -> document kinds its entries return; `learned_families`: families whose kinds come from held documents."""
+
+    entry_flags: list[dict] = field(default_factory=list)
+    sweep: list[dict] = field(default_factory=list)
+    sweep_budget: int = 0
+    entry_family: dict[str, str] = field(default_factory=dict)
+    entry_date: dict[str, str] = field(default_factory=dict)
+    family_kinds: dict[str, list[str]] = field(default_factory=dict)
+    learned_families: list[str] = field(default_factory=list)
+
+
+def per_finder(batch: int) -> int:
+    """At most this many T2 requests of one finder in one batch: half a batch, so one finder cannot fill it."""
+    return max(1, batch // 2)
 
 
 # ---------------------------------------------------------------- hypotheses and subjects
@@ -88,7 +141,10 @@ def _hypotheses(leads: list[Lead], cases: list[CaseFile]) -> tuple[list[Hypothes
 def subject_key(h: Hypothesis, lead_map: dict | None = None) -> str:
     """The subject whose file one entry returns: the counterparty, else the single person the scheme is
     about (an employee's claims or pay), else the hypothesis itself."""
-    subjects = {getattr(lead_map[r.lead_id], "subject", None) for r in h.leads if lead_map and r.lead_id in lead_map}
+    # a lead's `subject` names the file only when it names no counterparty (a counterparty's file is the counterparty's,
+    # even when a finder also names, say, the approver who holds its exceptions)
+    subjects = {getattr(lead_map[r.lead_id], "subject", None) for r in h.leads if lead_map and r.lead_id in lead_map
+                and not lead_map[r.lead_id].counterparties}
     subjects.discard(None)
     if len(subjects) == 1:  # the record the finder names (e.g. "employee 123456")
         return f"subject:{subjects.pop()}"
@@ -144,18 +200,111 @@ def _open_share(cases: list[CaseFile]) -> float:
     return sum(1 for c in cases if c.status not in CLOSED) / len(cases)
 
 
-# ---------------------------------------------------------------- gaps
+def _subject_held(hyps: list[Hypothesis], held: HeldLike, held_kinds: dict[str, set[str]] | None,
+                  lead_map: dict[str, Lead] | None = None) -> set[str]:
+    """Hypothesis ids whose subject's file is held: an entry of the same subject is held, or the main document
+    kind this hypothesis' leads expect (the first proving kind, e.g. the claim form) is already held about the
+    subject (any kind if they expect none)."""
+    by_key: dict[str, list[Hypothesis]] = {}
+    for h in hyps:
+        by_key.setdefault(subject_key(h, lead_map), []).append(h)
+    out = set()
+    for key in sorted(by_key):
+        members = by_key[key]
+        entry_held = any(held.held(e) for h in members for e in h.entry_ids)
+        kinds = (held_kinds or {}).get(key, set())
+        for h in members:
+            expected = {lead_map[r.lead_id].proving_document_kinds[0] for r in h.leads
+                        if lead_map and r.lead_id in lead_map and lead_map[r.lead_id].proving_document_kinds}
+            if entry_held or (kinds and (not expected or kinds & expected)):
+                out.add(h.hypothesis_id)
+    return out
+
+
+def _base_scores(hyps: list[Hypothesis], by_hyp: dict[str, list[CaseFile]]) -> dict[str, float]:
+    out = {}
+    for h in hyps:
+        cases = by_hyp.get(h.hypothesis_id, [])
+        out[h.hypothesis_id] = 0.0 if cases and all(c.status in CLOSED for c in cases) else \
+            round(_strength(h) * _open_share(cases), 6)
+    return out
+
+
+def floor(base: dict[str, float]) -> float:
+    """Half the median of the positive scores, at least FLOOR_MIN (kept for the comparison strategies' callers)."""
+    import statistics
+
+    positive = [v for v in base.values() if v > 0]
+    if not positive:
+        return FLOOR_MIN
+    return round(max(FLOOR_MIN, FLOOR_SHARE_OF_MEDIAN * statistics.median(positive)), 6)
+
+
+# ---------------------------------------------------------------- document yield
+
+
+def _yield_order(entries: list[str], wanted: list[str], signals: Signals, *, flagged: set[str] | None = None,
+                 earliest: bool = False) -> list[str]:
+    """Entries best first for the kinds wanted: the family that returns most of them, then flagged entries, then (for
+    a person's own entries) the earliest, then the given order."""
+    want = set(wanted)
+
+    def key(item):
+        index, entry = item
+        kinds = set(signals.family_kinds.get(signals.entry_family.get(entry, ""), ()))
+        date = signals.entry_date.get(entry, "9999") if earliest and signals.entry_date else ""
+        return (-len(kinds & want), entry not in (flagged or set()), date, index)
+
+    return [e for _, e in sorted(enumerate(entries), key=key)]
+
+
+def _expected(entry: str, wanted: list[str], signals: Signals) -> list[str]:
+    """What the entry should return: its family's kinds when learned from held documents, else the kinds wanted."""
+    family = signals.entry_family.get(entry, "")
+    if family and family in signals.learned_families:
+        return list(signals.family_kinds.get(family, []))
+    return list(dict.fromkeys(wanted))
+
+
+def _settles(kinds: list[str], hyp_ids: list[str], only: str | None = None) -> list[dict]:
+    out = []
+    for element in ("contradiction", "benefit", "knowledge"):
+        if only and element != only:
+            continue
+        hits = sorted(ELEMENT_KINDS[element] & set(kinds))
+        if hits:
+            out += [{"element": element, "hypothesis_id": h, "by": hits} for h in hyp_ids]
+    return out
+
+
+# ---------------------------------------------------------------- gaps (T3)
 
 
 def _gaps(c: CaseFile, h: Hypothesis, order: list[str], held: HeldLike, held_kinds: dict[str, set[str]] | None,
-          person_entries, parked: dict[str, int]) -> list[tuple[list[str], str, str, str]]:
+          person_entries, parked: dict[str, int], lead_map: dict[str, Lead]) -> list[tuple[list[str], str, str, str]]:
     """(entries not held, kind wanted, subject person, gap key) for each open gap of this case, read only from
     structured data: the case's `document_requests` (a kind wanted for a person: their own pay or claim entry
-    returns it), and a strong candidate's knowledge gap (the entries it names, then the hypothesis' others).
-    A kind already held for that person is no gap; a gap asked GAP_LIMIT times is parked."""
+    returns it), the L1/L2 link check (`_link_gap`), and a strong candidate's knowledge gap (the entries it names, then
+    the hypothesis' others). A kind already held for that person is no gap; a gap asked GAP_LIMIT times is parked."""
     out = []
-    for req in getattr(c, "document_requests", None) or []:
+    requests = [dict(r) for r in getattr(c, "document_requests", None) or []]
+    link = _link_gap(c, h, held, held_kinds, lead_map)
+    if link and not any(str(r.get("subject_person") or "") == c.person_id for r in requests):
+        requests.append(link)
+    # a document request drives a purchase only for a case that already stands on something: an established
+    # component, or the person's own act on a held payment (the L1/L2 check); an actor with nothing else is no reason
+    standing = bool(c.components) or link is not None
+    for req in requests if standing else []:
         kind, subject = str(req.get("kind") or ""), str(req.get("subject_person") or "")
+        party = str(req.get("subject_party") or "")
+        if kind and not subject and party:  # e.g. the payee's registry extract: any entry of the party returns it
+            key = f"document|{kind}|party:{party}"
+            if kind in (held_kinds or {}).get(subject_key(h, lead_map), set()) or parked.get(key, 0) >= GAP_LIMIT:
+                continue
+            entries = [e for e in order if not held.held(e)]
+            if entries:
+                out.append((entries, kind, f"party:{party}", key))
+            continue
         if not kind or not subject or kind in (held_kinds or {}).get(f"person:{subject}", set()):
             continue
         key = f"document|{kind}|{subject}"  # parked per requested document, whichever cases want it
@@ -177,150 +326,386 @@ def _gaps(c: CaseFile, h: Hypothesis, order: list[str], held: HeldLike, held_kin
     return out
 
 
-# ---------------------------------------------------------------- utility
+def _link_gap(c: CaseFile, h: Hypothesis, held: HeldLike, held_kinds: dict[str, set[str]] | None,
+              lead_map: dict[str, Lead]) -> dict | None:
+    """The L1/L2 link check as a document request: the person's own act on a held payment (they prepared AND approved
+    it, or keyed the payee's account) whose payee setup or account holder is held, while their own bank history and
+    personnel file are not. Those decide whether the account is (or was) their own (L1) or the holder address their
+    home (L2); their own pay entry returns both."""
+    kinds = held_kinds or {}
+    roles = {r.role: set(r.entry_ids) for r in c.roles}
+    prepared, approved = roles.get("preparer", set()), roles.get("approver", set())
+    own = sorted(e for e in prepared & approved if held.held(e))
+    keyed = "changed_master_data" in roles
+    if not own and not keyed:
+        return None
+    if not set(PAYEE_KINDS) & kinds.get(subject_key(h, lead_map), set()):
+        return None  # no payee account on file for this subject yet
+    if set(PERSON_FILE_KINDS[:2]) & kinds.get(f"person:{c.person_id}", set()):
+        return None
+    act = f"prepared and approved {own[0]} themselves" if own else "keyed the payee's account"
+    return {"kind": "bank_change_history", "subject_person": c.person_id,
+            "reason": f"{c.person_id} {act}; their own bank history and personnel file show whether the payee's "
+                      f"account is or was their own, or the holder address their home"}
 
 
-class _Candidate:
-    def __init__(self, entry_id: str):
-        self.entry_id = entry_id
+# ---------------------------------------------------------------- the tiers
+
+
+class _Cand:
+    def __init__(self, entry_id: str, tier: str, rank: tuple):
+        self.entry_id, self.tier, self.rank = entry_id, tier, rank
         self.score = 0.0
         self.hyps: list[Hypothesis] = []
         self.lead_ids: list[str] = []
-        self.finishing: tuple[CaseFile, str] | None = None
+        self.finder = ""
+        self.finishing: tuple | None = None
+        self.gap_key = ""
+        self.target = ""
+        self.target_text = ""
+        self.signals: list[dict] = []
+        self.expected: list[str] = []
+        self.settles: list[dict] = []
+        self.note = ""
+        self.reason = ""
 
 
-def _expected_kinds(h: Hypothesis, leads: dict[str, Lead], held_kinds: dict[str, set[str]] | None,
-                    hyps: list[Hypothesis]) -> list[str]:
-    kinds: list[str] = []
-    for ref in sorted(h.leads, key=lambda r: (-r.strength, r.lead_id)):
-        if ref.lead_id in leads:
-            kinds += leads[ref.lead_id].proving_document_kinds
-    if held_kinds:  # what entries about subjects of the same kind returned before
-        same = {subject_key(x) for x in hyps if x.subject_kind == h.subject_kind and x.scheme == h.scheme}
-        for key in sorted(same):
-            kinds += sorted(held_kinds.get(key, ()))
-    return list(dict.fromkeys(kinds))
+def _flag_target(lead: Lead) -> str:
+    if lead.counterparties:
+        return _subject(lead.counterparties[0])[0]
+    return lead.subject or lead.lead_id
 
 
-def _subject_held(hyps: list[Hypothesis], held: HeldLike, held_kinds: dict[str, set[str]] | None,
-                  lead_map: dict[str, Lead] | None = None) -> set[str]:
-    """Hypothesis ids whose subject's file is held: an entry of the same subject is held, or the main document
-    kind this hypothesis' leads expect (the first proving kind, e.g. the claim form) is already held about the
-    subject (any kind if they expect none)."""
-    by_key: dict[str, list[Hypothesis]] = {}
-    for h in hyps:
-        by_key.setdefault(subject_key(h, lead_map), []).append(h)
-    out = set()
-    for key, members in by_key.items():
-        entry_held = any(held.held(e) for h in members for e in h.entry_ids)
-        kinds = (held_kinds or {}).get(key, set())
-        for h in members:
-            expected = {lead_map[r.lead_id].proving_document_kinds[0] for r in h.leads
-                        if lead_map and r.lead_id in lead_map and lead_map[r.lead_id].proving_document_kinds}
-            if entry_held or (kinds and (not expected or kinds & expected)):
-                out.add(h.hypothesis_id)
-    return out
-
-
-def _base_scores(hyps: list[Hypothesis], by_hyp: dict[str, list[CaseFile]]) -> dict[str, float]:
-    out = {}
-    for h in hyps:
-        cases = by_hyp.get(h.hypothesis_id, [])
-        out[h.hypothesis_id] = 0.0 if cases and all(c.status in CLOSED for c in cases) else \
-            round(_strength(h) * _open_share(cases), 6)
-    return out
-
-
-def floor(base: dict[str, float]) -> float:
-    positive = [v for v in base.values() if v > 0]
-    if not positive:
-        return FLOOR_MIN
-    return round(max(FLOOR_MIN, FLOOR_SHARE_OF_MEDIAN * statistics.median(positive)), 6)
-
-
-def _candidates(leads: list[Lead], cases: list[CaseFile], held: HeldLike,
-                held_kinds: dict[str, set[str]] | None, person_entries=None, parked: dict[str, int] | None = None):
-    hyps, by_hyp = _hypotheses(leads, cases)
-    lead_map = _lead_map(leads)
-    base = _base_scores(hyps, by_hyp)
-    cut = floor(base)
-    held_subjects = _subject_held(hyps, held, held_kinds, lead_map)
-    parked = parked or {}
-    cands: dict[str, _Candidate] = {}
-    for h in hyps:
-        score = base[h.hypothesis_id]
-        order = _ordered_entries(h, lead_map)
-        for c in sorted(by_hyp.get(h.hypothesis_id, []), key=lambda c: c.status != "strong_candidate"):
-            if c.status in CLOSED:
-                continue
-            for entries, kind, subject, key in _gaps(c, h, order, held, held_kinds, person_entries, parked):
-                weight = GAP_PRIORITY + _strength(h)
-                cand = cands.setdefault(entries[0], _Candidate(entries[0]))
-                if cand.finishing is None:
-                    cand.finishing = (c, kind, subject, key)
-                cand.score += weight
-                cand.hyps.append(h)
-                cand.lead_ids += [r.lead_id for r in h.leads if entries[0] in r.entry_ids] or h.lead_ids[:1]
-        if score <= 0 or h.hypothesis_id in held_subjects:
-            continue  # decided, or the subject's file is held: only a gap justifies another of its entries
-        entry = next((e for e in order if not held.held(e)), None)
-        if entry is None:
+def _entry_flags(leads: list[Lead], signals: Signals) -> dict[str, dict[str, dict]]:
+    """Entry -> finder -> flag {finder, lead_id, strength, target, reason}: each free ledger lead's flagged entries (all
+    its entries when it names none), then the extra flags of `signals` (a finder's own lead flag wins), then every
+    payment to an unexplained unregistered payee (finder unregistered_payee)."""
+    out: dict[str, dict[str, dict]] = {}
+    for lead in sorted(leads, key=lambda x: (x.pattern, -x.strength, x.lead_id)):
+        if not ledger_finder(lead.pattern):
             continue
-        cand = cands.setdefault(entry, _Candidate(entry))
-        cand.score += score
-        cand.hyps.append(h)
-        cand.lead_ids += [r.lead_id for r in h.leads if entry in r.entry_ids] or h.lead_ids[:1]
-    # an entry chosen for one hypothesis also serves every other undecided, fresh hypothesis containing it
-    for entry, cand in cands.items():
-        for h in hyps:
-            if h in cand.hyps or base[h.hypothesis_id] <= 0 or h.hypothesis_id in held_subjects:
+        flagged = lead.flagged_entry_ids or {e: "" for e in lead.entry_ids}
+        for entry, why in flagged.items():
+            out.setdefault(entry, {}).setdefault(lead.pattern, {
+                "finder": lead.pattern, "lead_id": lead.lead_id, "strength": lead.strength,
+                "target": _flag_target(lead), "reason": why or scheme_words(lead.pattern)})
+    for f in sorted(signals.entry_flags, key=lambda x: (str(x.get("finder")), str(x.get("entry_id")))):
+        entry, finder = str(f.get("entry_id") or ""), str(f.get("finder") or "")
+        if entry and finder:
+            out.setdefault(entry, {}).setdefault(finder, {
+                "finder": finder, "lead_id": "", "strength": 0.0, "target": _subject(str(f.get("target") or ""))[0],
+                "reason": str(f.get("reason") or scheme_words(finder))})
+    for row in sorted(signals.sweep, key=lambda r: str(r.get("name"))):
+        if row.get("lookalike") is not None:
+            continue
+        for entry in row.get("entry_ids") or []:
+            out.setdefault(entry, {}).setdefault("unregistered_payee", {
+                "finder": "unregistered_payee", "lead_id": "", "strength": 0.0, "target": str(row.get("name")),
+                "reason": f"paid to {row.get('name')}, a payee in no supplier, customer or staff list"})
+    return out
+
+
+class _Ctx:
+    def __init__(self, leads, cases, held, held_kinds, person_entries, parked, signals):
+        self.leads, self.cases, self.held = leads, cases, held
+        self.held_kinds, self.person_entries = held_kinds or {}, person_entries
+        self.parked, self.signals = parked or {}, signals or Signals()
+        self.hyps, self.by_hyp = _hypotheses(leads, cases)
+        self.lead_map = _lead_map(leads)
+        self.base = _base_scores(self.hyps, self.by_hyp)
+        self.held_subjects = _subject_held(self.hyps, held, held_kinds, self.lead_map)
+        self.hyp_of_lead = {lid: h for h in self.hyps for lid in h.lead_ids}
+        self.hyps_of_entry: dict[str, list[Hypothesis]] = {}
+        for h in self.hyps:
+            for e in h.entry_ids:
+                self.hyps_of_entry.setdefault(e, []).append(h)
+        self.strong = strong_leads(leads)
+        self.thresholds = finder_thresholds(leads)
+        self.flags = _entry_flags(leads, self.signals)
+
+    def closed(self, h: Hypothesis) -> bool:
+        return self.base[h.hypothesis_id] <= 0
+
+    def fresh_hyps(self, entry: str) -> list[Hypothesis]:
+        return [h for h in self.hyps_of_entry.get(entry, []) if not self.closed(h)
+                and h.hypothesis_id not in self.held_subjects]
+
+
+def _t1(ctx: _Ctx) -> list[_Cand]:
+    by_target: dict[str, dict[str, set[str]]] = {}  # target -> finder -> flagged entries
+    for entry in sorted(ctx.flags):
+        for finder, flag in ctx.flags[entry].items():
+            by_target.setdefault(flag["target"], {}).setdefault(finder, set()).add(entry)
+    coincide: dict[str, list[str]] = {}
+    for entry in sorted(ctx.flags):
+        if len(ctx.flags[entry]) < 2:
+            continue
+        targets = sorted({f["target"] for f in ctx.flags[entry].values()})
+        target = max(targets, key=lambda t: (sum(1 for f in ctx.flags[entry].values() if f["target"] == t), t))
+        coincide.setdefault(target, []).append(entry)
+    out = []
+    for target in sorted(coincide):
+        entries = coincide[target]
+        finders = by_target.get(target, {})
+        flagged_all = sorted({e for es in finders.values() for e in es})
+        if any(ctx.held.held(e) for e in flagged_all) or ctx.held_kinds.get(target):
+            continue  # the target's file is held: only a gap justifies another of its entries
+        hyps = list({h.hypothesis_id: h for e in entries for h in ctx.hyps_of_entry.get(e, [])}.values())
+        if hyps and all(ctx.closed(h) for h in hyps):
+            continue
+        if any(h.hypothesis_id in ctx.held_subjects for h in hyps):
+            continue
+        fresh = [e for e in entries if not ctx.held.held(e)]
+        if not fresh:
+            continue
+        involved = sorted({f for e in entries for f in ctx.flags[e]})
+        shares = {f: sum(1 for e in entries if e in finders.get(f, set())) / max(1, len(finders.get(f, set())))
+                  for f in involved}
+        best_share = max(shares.values())
+        strongest = max((fl["strength"] for e in entries for fl in ctx.flags[e].values()), default=0.0)
+        wanted = list(dict.fromkeys(k for e in entries for fl in ctx.flags[e].values() if fl["lead_id"]
+                                    for k in ctx.lead_map[fl["lead_id"]].proving_document_kinds))
+        pick = _yield_order(sorted(fresh, key=lambda e: (-len(ctx.flags[e]), _finder_order(e, ctx.flags[e], ctx),
+                                                         e)), wanted, ctx.signals)[0]
+        cand = _Cand(pick, "T1", (-len(entries), -best_share, -strongest, target))
+        cand.score = round(len(entries) + best_share, 4)
+        cand.target = target
+        cand.hyps = [h for h in sorted(hyps, key=lambda h: (-_strength(h), h.hypothesis_id)) if not ctx.closed(h)]
+        cand.lead_ids = list(dict.fromkeys(fl["lead_id"] for fl in ctx.flags[pick].values() if fl["lead_id"]))
+        cand.signals = [{"finder": f, "lead_id": ctx.flags[pick][f]["lead_id"],
+                         "strength": ctx.flags[pick][f]["strength"], "entry_id": pick,
+                         "reason": ctx.flags[pick][f]["reason"],
+                         "coinciding": f"{sum(1 for e in entries if e in finders.get(f, set()))} of "
+                                       f"{len(finders.get(f, set()))} flagged entries"}
+                        for f in sorted(ctx.flags[pick])]
+        cand.expected = _expected(pick, wanted or ["supplier_invoice", "entry_correspondence"], ctx.signals)
+        cand.note = (f"{len(entries)} entr{'y' if len(entries) == 1 else 'ies'} of this target carry two independent "
+                     f"signals at once: {', '.join(entries[:6])}")
+        out.append(cand)
+    return out
+
+
+def _finder_order(entry: str, flags: dict[str, dict], ctx: "_Ctx") -> tuple:
+    """Where the strongest flagging lead puts the entry (its request entry first, then its own order); entries no lead
+    flags come last."""
+    leads = sorted((ctx.lead_map[f["lead_id"]] for f in flags.values() if f["lead_id"] in ctx.lead_map),
+                   key=lambda x: (-x.strength, x.lead_id))
+    for lead in leads:
+        if entry in lead.entry_ids:
+            return (-lead.strength, lead.entry_ids.index(entry))
+    return (0.0, 1 << 30)
+
+
+def _t2(ctx: _Ctx) -> list[_Cand]:
+    out, seen = [], set()
+    for lead_id in sorted(ctx.strong, key=lambda i: (-ctx.lead_map[i].strength, i)):
+        lead, info = ctx.lead_map[lead_id], ctx.strong[lead_id]
+        h = ctx.hyp_of_lead.get(lead_id)
+        if h is None or ctx.closed(h) or h.hypothesis_id in ctx.held_subjects:
+            continue
+        key = subject_key(h, ctx.lead_map)
+        if key in seen:
+            continue
+        fresh = [e for e in lead.entry_ids if not ctx.held.held(e)]
+        if not fresh:
+            continue
+        seen.add(key)
+        pick = _yield_order(fresh, lead.proving_document_kinds, ctx.signals,
+                            flagged=set(lead.flagged_entry_ids) or None)[0]
+        cand = _Cand(pick, "T2", (-lead.strength, lead_id))
+        cand.score, cand.finder, cand.target = lead.strength, lead.pattern, key
+        cand.hyps = [h] + [x for x in ctx.fresh_hyps(pick) if x.hypothesis_id != h.hypothesis_id]
+        cand.lead_ids = [lead_id] + [r.lead_id for x in cand.hyps[1:] for r in x.leads if pick in r.entry_ids]
+        cand.signals = [{"finder": lead.pattern, "lead_id": lead_id, "strength": lead.strength, "entry_id": pick,
+                         "reason": lead.flagged_entry_ids.get(pick) or scheme_words(lead.pattern),
+                         "rank": f"{info['rank']} of {info['of']} leads of this finder",
+                         "threshold": ctx.thresholds.get(lead.pattern, STRONG_FLOOR)}]
+        cand.expected = _expected(pick, lead.proving_document_kinds, ctx.signals)
+        out.append(cand)
+    return out
+
+
+def _t3(ctx: _Ctx) -> list[_Cand]:
+    by_key: dict[str, _Cand] = {}
+    cases = sorted(ctx.cases, key=lambda c: (c.status != "strong_candidate", -_strength(c.hypothesis), c.person_id,
+                                            c.hypothesis_id))
+    hyps = {h.hypothesis_id: h for h in ctx.hyps}
+    for c in cases:
+        if c.status in CLOSED:
+            continue
+        h = hyps.get(c.hypothesis_id, c.hypothesis)
+        order = _ordered_entries(h, ctx.lead_map)
+        for entries, kind, subject, key in _gaps(c, h, order, ctx.held, ctx.held_kinds, ctx.person_entries,
+                                                 ctx.parked, ctx.lead_map):
+            if key in by_key:
+                cand = by_key[key]
+                if h not in cand.hyps:
+                    cand.hyps.append(h)
                 continue
-            if entry in h.entry_ids:
-                cand.score += base[h.hypothesis_id]
-                cand.hyps.append(h)
-                cand.lead_ids += [r.lead_id for r in h.leads if entry in r.entry_ids]
-    return hyps, by_hyp, lead_map, base, cut, cands
+            if kind == "knowledge":
+                wanted, pick = ["entry_correspondence", "entry_change_history"], entries[0]
+            elif subject.startswith("party:"):
+                wanted = [kind]
+                pick = _yield_order(entries, wanted, ctx.signals)[0]
+            else:
+                wanted = [kind] + [k for k in PERSON_FILE_KINDS if kind in PERSON_FILE_KINDS and k != kind]
+                pick = _yield_order(entries, wanted, ctx.signals, earliest=True)[0]
+            cand = _Cand(pick, "T3", (c.status != "strong_candidate", -_strength(h), key))
+            cand.score = round(GAP_PRIORITY + _strength(h), 4)
+            cand.finishing, cand.gap_key = (c, kind, subject, key), key
+            cand.hyps = [h]
+            cand.lead_ids = [r.lead_id for r in h.leads if pick in r.entry_ids] or h.lead_ids[:1]
+            cand.target = subject if subject.startswith("party:") else f"person:{subject}"
+            reason = next((str(r.get("reason") or "") for r in c.document_requests if r.get("kind") == kind
+                           and r.get("subject_person") == subject), "")
+            held_parts = sorted({comp.name for comp in c.components})
+            cand.signals = [{"finder": "case", "case": f"{c.person_id} on {c.hypothesis_id} ({c.status})",
+                             "established": held_parts, "reason": reason or (
+                                 _link_gap(c, h, ctx.held, ctx.held_kinds, ctx.lead_map) or {}).get("reason", "")
+                             or f"{kind.replace('_', ' ')} wanted"}]
+            cand.expected = _expected(pick, wanted, ctx.signals)
+            by_key[key] = cand
+    return list(by_key.values())
 
 
-def _reason(cand: _Candidate, by_hyp: dict[str, list[CaseFile]]) -> str:
-    h = cand.hyps[0]
-    cases = by_hyp.get(h.hypothesis_id, [])
-    subject = _subject_text(h, cases)
-    words = scheme_words(h.scheme)
-    if cand.finishing is not None:
+def _t4(ctx: _Ctx) -> list[_Cand]:
+    out = []
+    rows = [r for r in ctx.signals.sweep if r.get("lookalike") is None]
+    rows.sort(key=lambda r: (not r.get("person_prepared", bool(r.get("preparers"))), -float(r.get("total") or 0),
+                             str(r.get("name"))))
+    for i, row in enumerate(rows):
+        entries = list(dict.fromkeys([*([row["first_entry_id"]] if row.get("first_entry_id") else []),
+                                      *(row.get("entry_ids") or [])]))
+        if not entries or any(ctx.held.held(e) for e in entries) or ctx.held_kinds.get(str(row.get("name"))):
+            continue
+        pick = _yield_order(entries, list(PAYEE_KINDS), ctx.signals)[0]
+        cand = _Cand(pick, "T4", (i,))
+        cand.target = cand.target_text = str(row.get("name"))
+        cand.score = round(float(row.get("total") or 0.0), 2)
+        cand.hyps = ctx.fresh_hyps(pick)
+        cand.signals = [{"finder": "unregistered_payee", "entry_id": pick, "payments": row.get("payments"),
+                         "total": row.get("total"), "person_prepared": row.get("person_prepared"),
+                         "reason": "a payee in no supplier, customer or staff list, not explained by the records"}]
+        cand.expected = _expected(pick, list(PAYEE_KINDS) + ["payment_instruction", "entry_correspondence"],
+                                  ctx.signals)
+        cand.note = f"{row.get('payments')} payment(s), total {float(row.get('total') or 0):,.2f}"
+        out.append(cand)
+    return out
+
+
+def _finish(cand: _Cand, ctx: _Ctx) -> _Cand | None:
+    """Settles, reason and target text; None when the request would settle nothing nameable."""
+    hyp_ids = [h.hypothesis_id for h in cand.hyps] or [f"sweep:{cand.target}" if cand.tier == "T4"
+                                                       else f"entry:{cand.entry_id}"]
+    if cand.tier == "T3":
+        _, kind, _, _ = cand.finishing
+        only = "knowledge" if kind == "knowledge" else "benefit" if kind in ELEMENT_KINDS["benefit"] else None
+        cand.settles = _settles(cand.expected + [kind], hyp_ids[:1], only)
+    elif cand.tier == "T4":
+        cand.settles = _settles(cand.expected, hyp_ids, "benefit")
+    else:
+        cand.settles = _settles(cand.expected, hyp_ids)
+    if not cand.settles:
+        return None
+    h = cand.hyps[0] if cand.hyps else None
+    if not cand.target_text:
+        cand.target_text = _subject_text(h, ctx.by_hyp.get(h.hypothesis_id, [])) if h else cand.target
+    cand.reason = _reason(cand, ctx)
+    return cand
+
+
+def _reason(cand: _Cand, ctx: _Ctx) -> str:
+    subject = cand.target_text or "a ledger pattern that names no counterparty"
+    if cand.tier == "T1":
+        words = "; ".join(scheme_words(s["finder"]) for s in cand.signals)
+        return (f"Entry {cand.entry_id} of {subject} carries two independent ledger signals at once ({words}); "
+                f"{cand.note.split(':')[0]}, and no document about it is held yet.")
+    if cand.tier == "T4":
+        return (f"Entry {cand.entry_id} is a payment to {subject}, a payee in no supplier, customer or staff list "
+                f"({cand.note}); its payee setup and account holder show who was really paid.")
+    if cand.tier == "T3":
         c, kind, person, _ = cand.finishing
+        h = cand.hyps[0]
         who = c.person_name or c.person_id
+        cases = ctx.by_hyp.get(h.hypothesis_id, [])
+        words = scheme_words(h.scheme)
+        subject = _subject_text(h, cases)
         if kind == "knowledge":
-            return (f"Entry {cand.entry_id} of {subject} may show whether {who} was told of the discrepancy and kept it, "
-                    f"or whether it repeats: the documents already held point to {who} over {words}, and this is the "
-                    f"one point not yet shown.")
+            return (f"Entry {cand.entry_id} of {subject} may show whether {who} was told of the discrepancy and kept "
+                    f"it, or whether it repeats: the documents already held point to {who} over {words}, and this is "
+                    f"the one point not yet shown.")
+        if person.startswith("party:"):
+            return (f"Entry {cand.entry_id} of {subject} should return the {kind.replace('_', ' ')} of "
+                    f"{person.removeprefix('party:')}, which the case against {who} over {words} still needs.")
         named = next((x.person_name for x in cases if x.person_id == person and x.person_name), "") or person
         return (f"Entry {cand.entry_id}, a pay or claim entry of {named}, should return their "
                 f"{kind.replace('_', ' ')}, which the case against {who} over {words} still needs.")
-    also = len({x.hypothesis_id for x in cand.hyps}) - 1
+    h = cand.hyps[0] if cand.hyps else None
+    words = scheme_words(h.scheme) if h else scheme_words(cand.finder)
+    also = len(cand.hyps) - 1
     shared = (f", and the same entry also covers {also} other suspicion{'s' if also > 1 else ''} about it"
-              if also else "")
-    if not subject:
+              if also > 0 else "")
+    if not cand.target_text or not h or not _subject_text(h, []):
         return (f"Entry {cand.entry_id} is the first look at a ledger pattern of {words} that names no counterparty; "
-                f"no document about it is held yet{shared}.")
-    return (f"Entry {cand.entry_id} opens the file of {subject}, suspected of {words}, about which no document "
-            f"is held yet{shared}.")
+                f"its signal is among the strongest of its kind and no document about it is held yet{shared}.")
+    return (f"Entry {cand.entry_id} opens the file of {subject}, suspected of {words}, one of the strongest signals "
+            f"of its kind; no document about it is held yet{shared}.")
 
 
-def _choice(cand: _Candidate, by_hyp, lead_map, hyps, held_kinds) -> Choice:
-    h = cand.hyps[0]
-    return Choice(entry_id=cand.entry_id, hypothesis_id=h.hypothesis_id,
-                  lead_ids=list(dict.fromkeys(cand.lead_ids)), score=round(cand.score, 4),
-                  reason=_reason(cand, by_hyp), expected_document_kinds=_expected_kinds(h, lead_map, held_kinds, hyps),
-                  hypothesis_ids=list(dict.fromkeys(x.hypothesis_id for x in cand.hyps)),
-                  finishing=cand.finishing is not None, gap_key=cand.finishing[3] if cand.finishing else "")
+def _tiered(leads, cases, held, held_kinds, person_entries, parked, signals) -> tuple[_Ctx, list[_Cand]]:
+    ctx = _Ctx(leads, cases, held, held_kinds, person_entries, parked, signals)
+    out, seen = [], set()
+    for tier, build in (("T1", _t1), ("T2", _t2), ("T3", _t3), ("T4", _t4)):
+        for cand in sorted(build(ctx), key=lambda c: c.rank):
+            if cand.entry_id in seen:
+                continue
+            done = _finish(cand, ctx)
+            if done is not None:
+                seen.add(cand.entry_id)
+                out.append(done)
+    return ctx, out
 
 
-def _utility(leads, cases, held, held_kinds, person_entries=None, parked=None) -> list[Choice]:
-    hyps, by_hyp, lead_map, base, cut, cands = _candidates(leads, cases, held, held_kinds, person_entries, parked)
-    ranked = sorted(cands.values(), key=lambda c: (-c.score, c.entry_id))
-    return [_choice(c, by_hyp, lead_map, hyps, held_kinds) for c in ranked
-            if c.finishing is not None or c.score > cut]
+def _choice(cand: _Cand, ctx: _Ctx) -> Choice:
+    hyp_ids = [h.hypothesis_id for h in cand.hyps] or [f"sweep:{cand.target}" if cand.tier == "T4"
+                                                       else f"entry:{cand.entry_id}"]
+    justification = {
+        "tier": cand.tier, "tier_name": TIER_NAMES[cand.tier], "target": cand.target_text or cand.target,
+        "target_key": cand.target, "signals": cand.signals, "expected_document_kinds": list(cand.expected),
+        "settles": cand.settles,
+    }
+    if cand.note:
+        justification["note"] = cand.note
+    return Choice(entry_id=cand.entry_id, hypothesis_id=hyp_ids[0], lead_ids=list(dict.fromkeys(cand.lead_ids)),
+                  score=round(cand.score, 4), reason=cand.reason, expected_document_kinds=list(cand.expected),
+                  hypothesis_ids=list(dict.fromkeys(hyp_ids)), finishing=cand.finishing is not None,
+                  gap_key=cand.gap_key, tier=cand.tier, justification=justification)
+
+
+def _select(cands: list[_Cand], ctx: _Ctx, n: int, batch: int) -> list[_Cand]:
+    """Up to n candidates in tier order: one per hypothesis, at most per_finder(batch) T2 per finder, T4 within the
+    sweep budget."""
+    out: list[_Cand] = []
+    hyps: set[str] = set()
+    finders: dict[str, int] = {}
+    sweep = 0
+    for cand in cands:
+        if len(out) >= n:
+            break
+        ids = {h.hypothesis_id for h in cand.hyps}
+        if ids & hyps:
+            continue
+        if cand.tier == "T2" and finders.get(cand.finder, 0) >= per_finder(batch):
+            continue
+        if cand.tier == "T4":
+            if sweep >= ctx.signals.sweep_budget:
+                continue
+            sweep += 1
+        if cand.tier == "T2":
+            finders[cand.finder] = finders.get(cand.finder, 0) + 1
+        hyps |= ids
+        out.append(cand)
+    return out
 
 
 # ---------------------------------------------------------------- baselines
@@ -353,7 +738,11 @@ def _baseline_choice(lead: Lead, entry: str, score: float, how: str) -> Choice:
     subject = _subject_text(h, []) or "a pattern that names no counterparty"
     return Choice(entry_id=entry, hypothesis_id=h.hypothesis_id, lead_ids=[lead.lead_id], score=round(score, 4),
                   reason=f"Entry {entry} of {subject}, suspected of {scheme_words(h.scheme)}, {how}.",
-                  expected_document_kinds=list(lead.proving_document_kinds), hypothesis_ids=[h.hypothesis_id])
+                  expected_document_kinds=list(lead.proving_document_kinds), hypothesis_ids=[h.hypothesis_id],
+                  justification={"tier": "", "target": subject, "signals": [{"finder": lead.pattern,
+                                                                              "lead_id": lead.lead_id}],
+                                 "expected_document_kinds": list(lead.proving_document_kinds),
+                                 "settles": [], "note": f"comparison strategy: {how}"})
 
 
 # ---------------------------------------------------------------- public API
@@ -361,11 +750,12 @@ def _baseline_choice(lead: Lead, entry: str, score: float, how: str) -> Choice:
 
 def choices(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, *, strategy: Strategy = "utility",
             seed: int = 0, held_kinds: dict[str, set[str]] | None = None, person_entries=None,
-            parked: dict[str, int] | None = None) -> list[Choice]:
-    """Every requestable entry, best first (the first is what `next_request` returns). `person_entries(pid)`
-    lists a person's own pay/claim entries (for document requests); `parked` counts requests per gap key."""
+            parked: dict[str, int] | None = None, signals: Signals | None = None) -> list[Choice]:
+    """Every requestable entry with a reason, best first (tier order; no batch limits). `person_entries(pid)` lists a
+    person's own pay/claim entries (for document requests); `parked` counts requests per gap key."""
     if strategy == "utility":
-        return _utility(leads, cases, gateway, held_kinds, person_entries, parked)
+        ctx, cands = _tiered(leads, cases, gateway, held_kinds, person_entries, parked, signals)
+        return [_choice(c, ctx) for c in cands if c.tier != "T4" or ctx.signals.sweep_budget > 0]
     if strategy == "static":
         return _static(leads, gateway)
     if strategy == "random":
@@ -373,12 +763,30 @@ def choices(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, *, stra
     raise ValueError(f"unknown strategy {strategy!r}")
 
 
+def batch(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, n: int, *, strategy: Strategy = "utility",
+          seed: int = 0, held_kinds: dict[str, set[str]] | None = None, person_entries=None,
+          parked: dict[str, int] | None = None, signals: Signals | None = None) -> list[Choice]:
+    """Up to n entries to request together, each for a different hypothesis (utility: tier order, at most
+    per_finder(n) T2 requests per finder, T4 within `signals.sweep_budget`)."""
+    if strategy == "utility":
+        ctx, cands = _tiered(leads, cases, gateway, held_kinds, person_entries, parked, signals)
+        return [_choice(c, ctx) for c in _select(cands, ctx, n, n)]
+    out: list[Choice] = []
+    for choice in choices(leads, cases, gateway, strategy=strategy, seed=seed):
+        if len(out) >= n:
+            break
+        if set(choice.hypothesis_ids or [choice.hypothesis_id]) & {h for c in out for h in c.hypothesis_ids}:
+            continue
+        out.append(choice)
+    return out
+
+
 def next_request(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, *, strategy: Strategy = "utility",
                  seed: int = 0, held_kinds: dict[str, set[str]] | None = None, person_entries=None,
-                 parked: dict[str, int] | None = None) -> Choice | None:
-    """The one entry to request next, or None when the stop rule holds. Never a held entry."""
-    found = choices(leads, cases, gateway, strategy=strategy, seed=seed, held_kinds=held_kinds,
-                    person_entries=person_entries, parked=parked)
+                 parked: dict[str, int] | None = None, signals: Signals | None = None) -> Choice | None:
+    """The one entry to request next, or None when nothing has a reason. Never a held entry."""
+    found = batch(leads, cases, gateway, 1, strategy=strategy, seed=seed, held_kinds=held_kinds,
+                  person_entries=person_entries, parked=parked, signals=signals)
     return found[0] if found else None
 
 
@@ -392,56 +800,113 @@ class _Simulated:
 
 def plan(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, n: int, *, strategy: Strategy = "utility",
          seed: int = 0, held_kinds: dict[str, set[str]] | None = None, person_entries=None,
-         parked: dict[str, int] | None = None) -> list[Choice]:
-    """The next `n` choices if no document changed any case (a dry run: nothing is requested). Gap requests
-    count towards parking as the loop would count them."""
+         parked: dict[str, int] | None = None, signals: Signals | None = None, batch_size: int = 1) -> list[Choice]:
+    """The next `n` choices in batches of `batch_size` if no document changed any case (a dry run: nothing is
+    requested). Gap requests count towards parking and sweep picks towards the sweep budget as the loop counts them."""
     sim = _Simulated(gateway)
     parked = dict(parked or {})
-    out = []
-    for _ in range(n):
-        choice = next_request(leads, cases, sim, strategy=strategy, seed=seed, held_kinds=held_kinds,
-                              person_entries=person_entries, parked=parked)
-        if choice is None:
+    signals = signals or Signals()
+    budget = signals.sweep_budget
+    out: list[Choice] = []
+    while len(out) < n:
+        step_signals = Signals(**{**signals.__dict__, "sweep_budget": budget})
+        found = batch(leads, cases, sim, min(batch_size, n - len(out)), strategy=strategy, seed=seed,
+                      held_kinds=held_kinds, person_entries=person_entries, parked=parked, signals=step_signals)
+        if not found:
             break
-        out.append(choice)
-        sim.extra.add(choice.entry_id)
-        if choice.gap_key:
-            parked[choice.gap_key] = parked.get(choice.gap_key, 0) + 1
+        for choice in found:
+            out.append(choice)
+            sim.extra.add(choice.entry_id)
+            if choice.gap_key:
+                parked[choice.gap_key] = parked.get(choice.gap_key, 0) + 1
+            if choice.tier == "T4":
+                budget -= 1
     return out
+
+
+def skipped(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, *,
+            held_kinds: dict[str, set[str]] | None = None, signals: Signals | None = None,
+            planned: list[Choice] | None = None) -> list[dict]:
+    """Free ledger leads that are not bought, with the reason: a weak single signal below its finder's threshold and
+    with no second finder on any of its entries, a held or decided subject, or (sweep) no budget."""
+    ctx = _Ctx(leads, cases, gateway, held_kinds, None, None, signals)
+    served = {h for c in planned or [] for h in c.hypothesis_ids}
+    out = []
+    for lead in sorted(leads, key=lambda x: (x.pattern, -x.strength, x.lead_id)):
+        if not ledger_finder(lead.pattern):
+            continue
+        h = ctx.hyp_of_lead.get(lead.lead_id)
+        if h is None or h.hypothesis_id in served:
+            continue
+        threshold = ctx.thresholds.get(lead.pattern, STRONG_FLOOR)
+        if ctx.closed(h):
+            why = "decided: every case on it is cleared, ready or held"
+        elif h.hypothesis_id in ctx.held_subjects:
+            why = "its subject's file is held; only a case gap justifies another of its entries"
+        elif lead.lead_id in ctx.strong:
+            why = "strong, but not within the planned requests"
+        else:
+            why = (f"weak single signal: strength {lead.strength:.3f} below this finder's threshold {threshold:.3f} "
+                   f"(top decile of its {sum(1 for x in leads if x.pattern == lead.pattern)} leads, floor "
+                   f"{STRONG_FLOOR}), and no entry of it is flagged by a second finder")
+        out.append({"lead_id": lead.lead_id, "finder": lead.pattern, "strength": lead.strength,
+                    "entry_id": lead.request_entry_id, "target": subject_key(h, ctx.lead_map),
+                    "hypothesis_id": h.hypothesis_id, "reason": why})
+    if ctx.signals.sweep_budget <= 0:
+        for row in ctx.signals.sweep:
+            if row.get("lookalike") is None:
+                out.append({"lead_id": "", "finder": "payee sweep", "strength": 0.0,
+                            "entry_id": row.get("first_entry_id"), "target": row.get("name"), "hypothesis_id": "",
+                            "reason": "unexplained unregistered payee: bought only with --sweep-budget"})
+    return out
+
+
+def budget(planned: list[Choice]) -> list[dict]:
+    """Per tier: the number of targets and the units they would cost (one unit per entry)."""
+    rows = []
+    for tier in TIERS:
+        picks = [c for c in planned if c.tier == tier]
+        rows.append({"tier": tier, "name": TIER_NAMES[tier], "targets": len({c.justification.get("target_key")
+                                                                             or c.entry_id for c in picks}),
+                     "units": len(picks)})
+    return rows
 
 
 def ranking(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, *, top: int | None = None,
             held_kinds: dict[str, set[str]] | None = None, person_entries=None,
-            parked: dict[str, int] | None = None) -> list[dict]:
-    """Hypotheses by the value of their best requestable entry now (0 when nothing more is worth asking)."""
-    hyps, by_hyp, lead_map, base, cut, cands = _candidates(leads, cases, gateway, held_kinds, person_entries, parked)
-    best: dict[str, tuple[float, str]] = {}
-    for cand in cands.values():
+            parked: dict[str, int] | None = None, signals: Signals | None = None) -> list[dict]:
+    """Hypotheses by their best requestable entry now: tier first, then value (0 when nothing is worth asking)."""
+    ctx, cands = _tiered(leads, cases, gateway, held_kinds, person_entries, parked, signals)
+    best: dict[str, tuple[int, float, str, str]] = {}
+    for cand in cands:
         for h in cand.hyps:
-            if cand.score > best.get(h.hypothesis_id, (0.0, ""))[0]:
-                best[h.hypothesis_id] = (cand.score, cand.entry_id)
+            current = best.get(h.hypothesis_id)
+            rank = (TIERS.index(cand.tier), -cand.score)
+            if current is None or rank < (current[0], -current[1]):
+                best[h.hypothesis_id] = (TIERS.index(cand.tier), cand.score, cand.entry_id, cand.tier)
     rows = []
-    for h in hyps:
-        score, entry = best.get(h.hypothesis_id, (0.0, ""))
-        statuses = sorted({c.status for c in by_hyp.get(h.hypothesis_id, [])})
-        rows.append({"hypothesis_id": h.hypothesis_id, "score": round(score, 4), "base": base[h.hypothesis_id],
-                     "entry_id": entry, "subject": subject_key(h, lead_map), "subject_kind": h.subject_kind,
-                     "scheme": h.scheme, "statuses": statuses})
-    rows.sort(key=lambda r: (-r["score"], -r["base"], r["hypothesis_id"]))
+    for h in ctx.hyps:
+        _, score, entry, tier = best.get(h.hypothesis_id, (len(TIERS), 0.0, "", ""))
+        statuses = sorted({c.status for c in ctx.by_hyp.get(h.hypothesis_id, [])})
+        rows.append({"hypothesis_id": h.hypothesis_id, "score": round(score, 4), "base": ctx.base[h.hypothesis_id],
+                     "entry_id": entry, "tier": tier, "subject": subject_key(h, ctx.lead_map),
+                     "subject_kind": h.subject_kind, "scheme": h.scheme, "statuses": statuses})
+    rows.sort(key=lambda r: (TIERS.index(r["tier"]) if r["tier"] else len(TIERS), -r["score"], -r["base"],
+                             r["hypothesis_id"]))
     return rows[:top] if top else rows
 
 
 def why_stopped(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, *,
                 held_kinds: dict[str, set[str]] | None = None, person_entries=None,
-                parked: dict[str, int] | None = None) -> str:
+                parked: dict[str, int] | None = None, signals: Signals | None = None) -> str:
     """Why `next_request` returns None (or, if it does not, that it has not stopped)."""
-    hyps, by_hyp, lead_map, base, cut, cands = _candidates(leads, cases, gateway, held_kinds, person_entries, parked)
-    if any(c.finishing is not None or c.score > cut for c in cands.values()):
-        return "not stopped: an entry is still worth requesting"
-    closed = sum(1 for h in hyps if base[h.hypothesis_id] == 0)
-    best = max(cands.values(), key=lambda c: c.score, default=None)
-    best_text = f"the best remaining entry {best.entry_id} is worth {best.score:.3f}" if best else \
-        "no unrequested entry remains on any undecided suspicion"
-    return (f"stopped: no fresh suspicion is above the floor {cut:.3f} (half the median of the undecided ones); "
-            f"{best_text}; {closed} of {len(hyps)} suspicions are decided (cleared, ready or held); "
-            "no case has an open gap another entry could fill (gaps asked twice are parked for an auditor)")
+    ctx, cands = _tiered(leads, cases, gateway, held_kinds, person_entries, parked, signals)
+    if any(c.tier != "T4" or ctx.signals.sweep_budget > 0 for c in cands):
+        return "not stopped: an entry still has a reason to be requested"
+    closed = sum(1 for h in ctx.hyps if ctx.closed(h))
+    sweep = sum(1 for c in cands if c.tier == "T4")
+    return (f"stopped: no entry has a reason to be requested - no unrequested entry is flagged by two independent "
+            f"finders, no fresh signal is in the top decile of its finder above the floor {STRONG_FLOOR}, and no case "
+            f"has an open gap one document would settle (gaps asked twice are parked for an auditor); {closed} of "
+            f"{len(ctx.hyps)} suspicions are decided (cleared, ready or held)"
+            + (f"; {sweep} unexplained payee(s) wait for a payee sweep budget" if sweep else ""))

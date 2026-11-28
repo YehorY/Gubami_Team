@@ -93,7 +93,7 @@ def _investigation(args: argparse.Namespace, *, spend: bool = False):
                          llm=llm, dry_run=dry_run, allow_final=getattr(args, "allow_final", False),
                          seed=getattr(args, "seed", 0), batch=getattr(args, "batch", 1),
                          export_dir=_export_dir(args) if spend else None,
-                         dry_batches=getattr(args, "dry_batches", 3))
+                         dry_batches=getattr(args, "dry_batches", 3), sweep_budget=getattr(args, "sweep_budget", 0))
 
 
 def _export_dir(args: argparse.Namespace) -> Path | None:
@@ -181,7 +181,8 @@ def cmd_prepare(args: argparse.Namespace) -> None:
 def _print_step(result) -> None:
     print(f"step {result.step}: {len(result.choices or [result.choice])} entr{'y' if len(result.choices) <= 1 else 'ies'}")
     for choice in result.choices or [result.choice]:
-        print(f"  {choice['entry_id']} (score {choice['score']}) {choice['reason']}")
+        tier = f"{choice['tier']} " if choice.get("tier") else ""
+        print(f"  {tier}{choice['entry_id']} (score {choice['score']}) {choice['reason']}")
     for entry, problem in result.problems.items():
         print(f"  {entry}: {problem}")
     if result.dry_run:
@@ -226,6 +227,8 @@ def cmd_run(args: argparse.Namespace) -> None:
     from auditclue.pbc import PbcError
 
     inv = _investigation(args, spend=True)
+    print(f"verify server usage before raising the cap: the cap ({args.unit_cap}) is checked against the local log "
+          f"only (GET /api/{args.dataset}/usage shows what the server counted)")
     try:
         _print_timing(inv.prepare())
         inv.run(max_steps=args.max_steps, on_step=_print_step)
@@ -240,17 +243,51 @@ def cmd_run(args: argparse.Namespace) -> None:
         inv.close()
 
 
+def _justification_lines(choice) -> list[str]:
+    j = choice.justification or {}
+    lines = []
+    for sig in j.get("signals") or []:
+        extra = ", ".join(f"{k} {sig[k]}" for k in ("strength", "rank", "coinciding", "established") if sig.get(k))
+        lines.append(f"      signal {sig.get('finder')}: {str(sig.get('reason') or '')[:150]}" + (f" ({extra})" if extra else ""))
+    if j.get("expected_document_kinds"):
+        lines.append(f"      expects {', '.join(j['expected_document_kinds'][:12])}")
+    settles = sorted({f"{s['element']} for {s['hypothesis_id']}" for s in j.get("settles") or []})
+    if settles:
+        lines.append(f"      would settle {'; '.join(settles[:6])}")
+    return lines
+
+
 def cmd_plan(args: argparse.Namespace) -> None:
-    from auditclue.selector import plan
+    from auditclue.selector import budget, plan, skipped
 
     inv = _investigation(args)
     try:
         inv.prepare()
+        signals = inv.signals()
         for strategy in args.strategy or ["utility", "static", "random"]:
             print(f"== {strategy}")
-            for i, choice in enumerate(plan(inv.leads, inv.cases, inv.gateway, args.n, strategy=strategy,
-                                            seed=args.seed, held_kinds=inv.held_kinds()), start=1):
-                print(f"{i:2}. {choice.entry_id} score {choice.score:.3f}: {choice.reason}")
+            chosen = plan(inv.leads, inv.cases, inv._held(), args.n, strategy=strategy, seed=args.seed,
+                          held_kinds=inv.held_kinds(), person_entries=inv.person_entries, parked=inv.parked,
+                          signals=signals, batch_size=args.batch)
+            for i, choice in enumerate(chosen, start=1):
+                tier = f"{choice.tier} " if choice.tier else ""
+                print(f"{i:2}. {tier}{choice.entry_id} score {choice.score:.3f}: {choice.reason}")
+                if strategy == "utility":
+                    print("\n".join(_justification_lines(choice)))
+            if strategy != "utility":
+                continue
+            print("budget (one unit per entry; T3 grows as documents arrive, T4 needs --sweep-budget):")
+            for row in budget(chosen):
+                print(f"  {row['tier']} {row['name']}: {row['targets']} target(s), {row['units']} unit(s)")
+            sweep = sum(1 for r in inv.sweep if r.get("lookalike") is None)
+            print(f"  payee sweep list: {sweep} unexplained unregistered payee(s); budget {inv.sweep_budget} "
+                  f"({inv.sweep_used} used)")
+            if args.show_skipped:
+                rows = skipped(inv.leads, inv.cases, inv._held(), held_kinds=inv.held_kinds(), signals=signals,
+                               planned=chosen)
+                print(f"skipped ({len(rows)}; never bought without a second signal or a budget):")
+                for row in rows:
+                    print(f"  {row['finder']} {row['strength']:.3f} {row['entry_id']} {row['target']}: {row['reason']}")
     finally:
         inv.close()
 
@@ -653,6 +690,8 @@ def _investigation_parsers(commands) -> None:
         sub.add_argument("--batch", type=int, default=5, help="entries requested per step before one rebuild "
                                                                "(each for a different hypothesis; 1 = one at a time)")
         sub.add_argument("--export-dir", type=Path, help="run directory for the API server (default: out/<dataset>)")
+        sub.add_argument("--sweep-budget", type=int, default=0, help="payee-sweep requests allowed over the dataset's "
+                                                                     "life (tier T4; default 0 = no sweep)")
         sub.add_argument("--no-export", action="store_true", help="do not write the run directory")
         if name == "run":
             sub.add_argument("--max-steps", type=int, default=None)
@@ -670,6 +709,9 @@ def _investigation_parsers(commands) -> None:
     plan_parser.add_argument("--n", type=int, default=10)
     plan_parser.add_argument("--strategy", choices=("utility", "static", "random"), action="append")
     plan_parser.add_argument("--seed", type=int, default=0)
+    plan_parser.add_argument("--batch", type=int, default=5, help="plan in batches of this size (as `run --batch`)")
+    plan_parser.add_argument("--sweep-budget", type=int, default=0, help="payee-sweep requests to plan (tier T4)")
+    plan_parser.add_argument("--show-skipped", action="store_true", help="list the leads that are not bought, and why")
     plan_parser.set_defaults(func=cmd_plan)
     cases_parser = commands.add_parser("cases", help="case files with components, counters, gaps (free)")
     cases_parser.add_argument("dataset", choices=DATASETS)
@@ -713,6 +755,18 @@ def _investigation_parsers(commands) -> None:
     accuse_parser.set_defaults(func=cmd_accuse)
 
 
+def cmd_clickhouse(args: argparse.Namespace) -> None:  # task 33: the embedded ClickHouse, made visible
+    from auditclue.chlog import report
+
+    print("\n".join(report(args.dataset)))
+
+
+def _clickhouse_parser(commands) -> None:
+    sub = commands.add_parser("clickhouse", help="chDB version, tables, and the query journal's totals (free)")
+    sub.add_argument("dataset", choices=DATASETS)
+    sub.set_defaults(func=cmd_clickhouse)
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="auditclue")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -737,6 +791,7 @@ def main(argv: list[str] | None = None) -> None:
     resolve_parser.add_argument("--allow-final", action="store_true", help="permit dataset final")
     resolve_parser.set_defaults(func=cmd_pbc_resolve)
     _investigation_parsers(commands)
+    _clickhouse_parser(commands)
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv[:2] in (["cases", "promote"], ["cases", "revoke-promotion"]):  # `cases promote <dataset> ...`
         argv = [f"cases-{argv[1]}", *argv[2:]]

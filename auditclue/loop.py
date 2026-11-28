@@ -39,7 +39,7 @@ from auditclue.config import Settings, case_dir
 from auditclue.models import Lead
 from auditclue.people import PeopleGraph
 from auditclue.roles import established, resolved
-from auditclue.selector import Choice, Strategy, next_request, ranking, subject_key, why_stopped
+from auditclue.selector import Choice, Signals, Strategy, batch as select_batch, ranking, subject_key, why_stopped
 
 STEPS_LOG = "steps.jsonl"
 REFUSED_LOG = "refused.jsonl"
@@ -86,7 +86,8 @@ class Investigation:
     def __init__(self, dataset: str, settings: Settings, *, unit_cap: int, strategy: Strategy = "utility",
                  llm=None, dry_run: bool = False, allow_final: bool = False, seed: int = 0, db=None,
                  transport=None, extra_leads: list[Lead] | None = None, batch: int = 1,
-                 export_dir: Path | None = None, dry_batches: int = DRY_BATCHES):
+                 export_dir: Path | None = None, dry_batches: int = DRY_BATCHES, sweep_budget: int = 0,
+                 prune_cases: bool = True):
         from auditclue.pbc import PbcGateway
 
         if dataset == "final" and not allow_final and not dry_run:
@@ -122,6 +123,14 @@ class Investigation:
         self.motive_links: list = []
         self._person_entries: dict[str, list[str]] = {}
         self.export_dir = Path(export_dir) if export_dir is not None else None  # run directory for the API server
+        self.prune_cases = prune_cases
+        self.case_notes: list[str] = []
+        self.sweep_budget = max(0, int(sweep_budget))  # payee-sweep requests allowed over the dataset's life (T4)
+        self.sweep_used = self._load_sweep_used()
+        self.entry_flags: list[dict] = []  # per-entry flags a finder raises without a lead (task 21)
+        self.sweep: list[dict] = []  # unregistered payees that are no lead (`sweep_candidates`)
+        self.entry_family: dict[str, str] = {}
+        self.entry_date: dict[str, str] = {}
 
     # ------------------------------------------------------------ helpers
 
@@ -194,6 +203,9 @@ class Investigation:
             extra["motives"] = self.motives
         if "motive_links" in params:
             extra["motive_links"] = self.motive_links
+        if "prune" in params:  # task 21: no empty open files for weak hypotheses (speed); the count is a note
+            self.case_notes = []
+            extra["prune"], extra["notes"] = self.prune_cases, self.case_notes
         return build_cases(self.leads, self.facts, self.people, mismatches=self.mismatches, received=received,
                            entry_people=self.entry_people, unavailable=unavailable, **extra)
 
@@ -220,6 +232,79 @@ class Investigation:
             rows.sort(key=lambda r: (str(r.get("posting_date", "")), r["entry_number"]), reverse=True)
             self._person_entries[person_id] = [r["entry_number"] for r in rows if r["entry_number"] not in self.refused]
         return self._person_entries[person_id]
+
+    def _load_sweep_used(self) -> int:
+        """Payee-sweep (T4) requests made so far, from the step log."""
+        used = 0
+        for row in self._log_lines():
+            if row.get("type", "step") != "step":
+                continue
+            requested = set(row.get("requested") or [])
+            used += sum(1 for c in row.get("choices") or [] if c.get("tier") == "T4" and c.get("entry_id") in requested)
+        return used
+
+    def _load_signals(self) -> None:
+        """The free inputs of the selector beyond the leads: per-entry flags below a finder's lead threshold, the payee
+        sweep list and each entry's ledger source and date. A failure is a note; the tiers then work on the leads."""
+        from auditclue.leads import query_rows
+        from auditclue.people import table_columns
+
+        try:
+            from auditclue.leads import manual_approval_band
+
+            self.entry_flags = manual_approval_band.entry_flags(self.db, self.people)
+        except Exception as exc:  # noqa: BLE001
+            self.entry_flags = []
+            self.notes.append(f"selector: per-entry approval flags not loaded ({type(exc).__name__}: {str(exc)[:160]})")
+        try:
+            from auditclue.leads.unregistered_payee import sweep_candidates
+
+            rows = sweep_candidates(self.db, self.people)
+            for row in rows:
+                row["person_prepared"] = any(self.people.by_id(p) for p in row.get("preparers") or [])
+            self.sweep = rows
+        except Exception as exc:  # noqa: BLE001
+            self.sweep = []
+            self.notes.append(f"selector: payee sweep list not loaded ({type(exc).__name__}: {str(exc)[:160]})")
+        try:
+            columns = table_columns(self.db).get("entries", set())
+            if {"entry_number", "source"} <= columns:
+                date = "toString(min(posting_date))" if "posting_date" in columns else "''"
+                for r in query_rows(self.db, f"SELECT entry_number, min(source) AS s, {date} AS d FROM entries "
+                                             f"GROUP BY entry_number ORDER BY entry_number"):
+                    self.entry_family[r["entry_number"]] = str(r["s"])
+                    self.entry_date[r["entry_number"]] = str(r["d"])[:10]
+        except Exception as exc:  # noqa: BLE001
+            self.notes.append(f"selector: entry sources not loaded ({type(exc).__name__}: {str(exc)[:160]})")
+
+    def family_kinds(self) -> tuple[dict[str, list[str]], list[str]]:
+        """(entry family -> document kinds its entries return, families learned from documents held in this run).
+        Learned: the kinds each requested entry returned, by the entry's ledger source. Otherwise what the leads whose
+        request entries are of that family expect (their proving kinds)."""
+        learned: dict[str, set[str]] = {}
+        kind_of = {f.document_id: f.doc_kind for f in self.facts}
+        for record in self.gateway.log():
+            entries = record.get("entry_ids") or []
+            if len(entries) != 1 or entries[0] not in self.entry_family:
+                continue
+            kinds = {kind_of.get(d.get("document_id")) or _doc_kind(d.get("filename", ""))
+                     for d in record.get("documents") or []}
+            if kinds:
+                learned.setdefault(self.entry_family[entries[0]], set()).update(kinds)
+        prior: dict[str, set[str]] = {}
+        for lead in self.leads:
+            family = self.entry_family.get(lead.request_entry_id or "")
+            if family:
+                prior.setdefault(family, set()).update(lead.proving_document_kinds)
+        out = {f: sorted(k) for f, k in sorted(prior.items())}
+        out.update({f: sorted(k) for f, k in sorted(learned.items())})
+        return out, sorted(learned)
+
+    def signals(self) -> Signals:
+        kinds, learned = self.family_kinds()
+        return Signals(entry_flags=self.entry_flags, sweep=self.sweep,
+                       sweep_budget=max(0, self.sweep_budget - self.sweep_used), entry_family=self.entry_family,
+                       entry_date=self.entry_date, family_kinds=kinds, learned_families=learned)
 
     def _load_parked(self) -> dict[str, int]:
         counts: dict[str, int] = {}
@@ -327,6 +412,7 @@ class Investigation:
 
     def _meta(self) -> dict:
         return {"dataset": self.dataset, "strategy": self.strategy, "seed": self.seed, "unit_cap": self.gateway.unit_cap,
+                "sweep_budget": self.sweep_budget,
                 "llm": self.llm is not None}
 
     def _log_lines(self) -> list[dict]:
@@ -370,7 +456,7 @@ class Investigation:
 
     def _rank(self) -> list[dict]:
         return ranking(self.leads, self.cases, self._held(), top=RANKING_TOP, held_kinds=self.held_kinds(),
-                       person_entries=self.person_entries, parked=self.parked)
+                       person_entries=self.person_entries, parked=self.parked, signals=self.signals())
 
     def _statuses(self) -> dict[tuple[str, str], CaseFile]:
         return {(c.person_id, c.hypothesis_id): c for c in self.cases}
@@ -390,6 +476,8 @@ class Investigation:
         with self._timed(timing, "leads"):
             self.leads, self.lead_notes = run_all(self.db, self.people)
             self.leads += self.extra_leads
+        with self._timed(timing, "signals"):
+            self._load_signals()
         with self._timed(timing, "motives"):
             self._load_motives()
         with self._timed(timing, "download"):
@@ -415,32 +503,15 @@ class Investigation:
         return found[0] if found else None
 
     def _choose(self, n: int) -> list[Choice]:
-        """Up to n choices, each for a different hypothesis, as if the earlier ones were already held."""
+        """Up to n choices, each for a different hypothesis, in tier order (`auditclue.selector.batch`)."""
         held = self._held()
-        planned: set[str] = set()
-
-        class Planned:
-            def held(self, entry_id: str) -> bool:
-                return entry_id in planned or held.held(entry_id)
-
-        out: list[Choice] = []
         kinds = self.held_kinds()
-        parked_now = dict(self.parked)
-        while len(out) < n:
-            choice = next_request(self.leads, self.cases, Planned(), strategy=self.strategy, seed=self.seed,
-                                  held_kinds=kinds, person_entries=self.person_entries, parked=parked_now)
-            if choice is None:
-                break
-            planned.add(choice.entry_id)
-            if choice.gap_key:
-                parked_now[choice.gap_key] = parked_now.get(choice.gap_key, 0) + 1
-            if set(choice.hypothesis_ids or [choice.hypothesis_id]) & {h for c in out for h in c.hypothesis_ids or
-                                                                       [c.hypothesis_id]}:
-                continue  # one entry per hypothesis in a batch
-            out.append(choice)
+        signals = self.signals()
+        out = select_batch(self.leads, self.cases, held, n, strategy=self.strategy, seed=self.seed, held_kinds=kinds,
+                           person_entries=self.person_entries, parked=dict(self.parked), signals=signals)
         if not out:
             self.stop_reason = why_stopped(self.leads, self.cases, held, held_kinds=kinds,
-                                           person_entries=self.person_entries, parked=self.parked)
+                                           person_entries=self.person_entries, parked=self.parked, signals=signals)
         return out
 
     def _request(self, entries: list[str]) -> tuple[list, list[str], dict[str, str]]:
@@ -551,6 +622,8 @@ class Investigation:
         for c in choices:
             if c.gap_key and c.entry_id in requested:
                 self.parked[c.gap_key] = self.parked.get(c.gap_key, 0) + 1
+            if c.tier == "T4" and c.entry_id in requested:
+                self.sweep_used += 1
         after = self._statuses()
         changes = []
         for key, case in after.items():
@@ -685,7 +758,7 @@ class Investigation:
                 "hypothesis_ids": list(choice.hypothesis_ids or [choice.hypothesis_id]), "lead_ids": choice.lead_ids,
                 "reason": choice.reason, "score": choice.score,
                 "expected_document_kinds": choice.expected_document_kinds, "finishing": choice.finishing,
-                "gap_key": choice.gap_key}
+                "gap_key": choice.gap_key, "tier": choice.tier, "justification": choice.justification}
 
     def _next_step_number(self) -> int:
         if not self.steps_path.exists():

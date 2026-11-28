@@ -9,6 +9,7 @@ Nothing here sends anything. The gate's rules are documented in `auditclue/gate.
 
 import hashlib
 import json
+import math
 import re
 from pathlib import Path
 from typing import Literal
@@ -184,6 +185,53 @@ def group_leads(leads: list[Lead], people: PeopleGraph | None = None) -> list[Hy
             innocent_checks=list(dict.fromkeys(c for m in members for c in m.innocent_checks)),
             candidate_person_ids=list(dict.fromkeys(p for m in members for p in m.candidate_person_ids)),
         ))
+    return out
+
+
+STRONG_SHARE = 0.1  # task 21: a single signal is strong in the top decile of its finder's leads or of all leads ...
+STRONG_FLOOR = 0.5  # ... and above every finder's cap for weak, uncorroborated evidence (0.3 to 0.5)
+
+
+def ledger_finder(pattern: str) -> bool:
+    """A free ledger finder (not a cross-check of held documents)."""
+    return not pattern.startswith("crosscheck:")
+
+
+def _top_count(n: int) -> int:
+    return max(1, math.ceil(round(n * STRONG_SHARE, 9)))
+
+
+def _ranked(leads: list[Lead]) -> tuple[dict[str, list[Lead]], float]:
+    """(finder -> its free ledger leads by strength then id, the strength of the weakest lead in the run's top share)."""
+    by_finder: dict[str, list[Lead]] = {}
+    for lead in leads:
+        if ledger_finder(lead.pattern):
+            by_finder.setdefault(lead.pattern, []).append(lead)
+    every = sorted((lead.strength for ls in by_finder.values() for lead in ls), reverse=True)
+    overall = every[_top_count(len(every)) - 1] if every else 1.0
+    return {f: sorted(by_finder[f], key=lambda x: (-x.strength, x.lead_id)) for f in sorted(by_finder)}, overall
+
+
+def finder_thresholds(leads: list[Lead]) -> dict[str, float]:
+    """Finder -> the strength a single lead of it must reach to be strong: the weakest lead in the top share of its own
+    finder's leads or, if lower, of all ledger leads of the run (a finder with few leads is not held to its own
+    decile alone), and above STRONG_FLOOR. Derived from this run's leads only."""
+    by_finder, overall = _ranked(leads)
+    return {f: max(min(ranked[_top_count(len(ranked)) - 1].strength, overall), STRONG_FLOOR)
+            for f, ranked in by_finder.items()}
+
+
+def strong_leads(leads: list[Lead]) -> dict[str, dict]:
+    """Lead id -> {finder, rank, of, threshold} for every strong single signal of this run: at or above its finder's
+    threshold (`finder_thresholds`) and strictly above STRONG_FLOOR."""
+    by_finder, _ = _ranked(leads)
+    thresholds = finder_thresholds(leads)
+    out: dict[str, dict] = {}
+    for finder, ranked in by_finder.items():
+        for rank, lead in enumerate(ranked, start=1):
+            if lead.strength >= thresholds[finder] and lead.strength > STRONG_FLOOR:
+                out[lead.lead_id] = {"finder": finder, "rank": rank, "of": len(ranked),
+                                     "threshold": thresholds[finder]}
     return out
 
 

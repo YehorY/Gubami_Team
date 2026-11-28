@@ -667,3 +667,120 @@ def test_cli_passes_dry_batches(offline_cli, monkeypatch):
     assert seen["dry_batches"] == 5
     cli.main(["run", "practice", "--unit-cap", "1", "--no-export"])
     assert seen["dry_batches"] == 3
+
+
+# ---------------------------------------------------------------- task 21: tiers in the loop
+
+
+def test_cli_passes_the_sweep_budget_and_reminds_to_check_server_usage(offline_cli, monkeypatch, capsys):
+    seen = {}
+
+    class Inv:
+        def __init__(self, *args, **kwargs):
+            seen.update(kwargs)
+
+        def prepare(self):
+            return {}
+
+        def run(self, **kwargs):
+            return []
+
+        def state(self):
+            return {"units_used": 0, "unit_cap": 1, "leads": 0, "facts": 0, "mismatches": 0, "cases": 0,
+                    "statuses": {}, "ready": [], "documents_missing": {}, "refused": {}, "stop_reason": ""}
+
+        def close(self):
+            pass
+
+    import auditclue.loop as loop_module
+    monkeypatch.setattr(loop_module, "Investigation", Inv)
+    cli.main(["run", "practice", "--unit-cap", "1", "--no-export", "--sweep-budget", "24"])
+    assert seen["sweep_budget"] == 24
+    assert "verify server usage before raising the cap" in capsys.readouterr().out
+    cli.main(["run", "practice", "--unit-cap", "1", "--no-export"])
+    assert seen["sweep_budget"] == 0
+
+
+def test_every_logged_choice_carries_its_tier_and_justification(mini):
+    db, root = mini
+    inv = investigation(db, FakePbc(), batch=2)
+    inv.step()
+    rows = [json.loads(line) for line in (root / "practice" / "state" / "steps.jsonl").read_text().splitlines()]
+    choices = [c for r in rows for c in r.get("choices") or []]
+    assert choices
+    for c in choices:
+        assert c["tier"] in ("T1", "T2", "T3", "T4")
+        j = c["justification"]
+        assert j["target"] and j["signals"] and j["expected_document_kinds"] and j["settles"], j
+
+
+def test_sweep_requests_are_counted_from_the_log(mini):
+    db, root = mini
+    state = root / "practice" / "state"
+    state.mkdir(parents=True, exist_ok=True)
+    rows = [{"type": "step", "step": 1, "requested": ["W-1", "W-2"],
+             "choices": [{"entry_id": "W-1", "tier": "T4"}, {"entry_id": "W-2", "tier": "T2"},
+                         {"entry_id": "W-3", "tier": "T4"}]}]
+    (state / "steps.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    inv = investigation(db, FakePbc(), sweep_budget=3)
+    assert inv.sweep_used == 1 and inv.signals().sweep_budget == 2
+
+
+def test_the_selector_learns_which_entry_families_return_which_documents(mini):
+    db, root = mini
+    inv = investigation(db, FakePbc(), batch=1)
+    inv.step()  # the claim entry: claim form, receipt, correspondence
+    kinds, learned = inv.family_kinds()
+    assert "Expense Claims" in learned
+    assert {"claim_form", "expense_receipt", "entry_correspondence"} <= set(kinds["Expense Claims"])
+
+
+def test_plan_prints_tiers_justifications_the_budget_view_and_what_is_skipped(offline_cli, monkeypatch, capsys):
+    from auditclue.selector import Signals
+
+    def mk(i, pattern, strength, entries, cp):
+        return Lead(lead_id=f"{pattern}-{i}", pattern=pattern, entry_ids=entries, counterparties=[cp],
+                    candidate_person_ids=[], proving_document_kinds=["supplier_invoice"], strength=strength,
+                    innocent_checks=[], summary="t", request_entry_id=entries[0])
+
+    leads = [mk(1, "duplicate_payment", 0.9, ["AP-1"], "Anvel Tubes (supplier-101)"),
+             mk(2, "fast_payment", 0.2, ["AP-2"], "Brisk Gears (supplier-102)"),
+             mk(3, "manual_approval_band", 0.2, ["AP-2"], "Brisk Gears (supplier-102)"),
+             mk(4, "fast_payment", 0.25, ["AP-4"], "Coldby Wire (supplier-104)")]
+    sweep = [{"name": "Dunmore Partners", "payments": 2, "total": 500.0, "preparers": ["p-1"], "first_entry_id": "W-1",
+              "entry_ids": ["W-1"], "lookalike": None, "person_prepared": True}]
+
+    class Inv:
+        def __init__(self, *args, **kwargs):
+            self.sweep_budget, self.sweep_used, self.sweep = kwargs["sweep_budget"], 0, sweep
+            self.leads, self.cases, self.parked = leads, [], {}
+
+        def prepare(self):
+            return {}
+
+        def signals(self):
+            return Signals(sweep=self.sweep, sweep_budget=self.sweep_budget)
+
+        def _held(self):
+            class H:
+                def held(self, e):
+                    return False
+            return H()
+
+        def held_kinds(self):
+            return {}
+
+        def person_entries(self, pid):
+            return []
+
+        def close(self):
+            pass
+
+    import auditclue.loop as loop_module
+    monkeypatch.setattr(loop_module, "Investigation", Inv)
+    cli.main(["plan", "practice", "--strategy", "utility", "--sweep-budget", "1", "--show-skipped"])
+    out = capsys.readouterr().out
+    assert " T1 AP-2 " in out and " T2 AP-1 " in out and " T4 W-1 " in out
+    assert "signal fast_payment" in out and "would settle" in out and "expects" in out
+    assert "T1 intersection: 1 target(s), 1 unit(s)" in out and "T4 payee sweep: 1 target(s), 1 unit(s)" in out
+    assert "skipped (1;" in out and "fast_payment 0.250 AP-4" in out and "weak single signal" in out
