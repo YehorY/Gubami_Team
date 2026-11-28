@@ -2019,3 +2019,98 @@ def test_engine_without_stats_or_journal_is_empty_not_an_error(run_dir, clock, t
 def test_engine_without_snapshot_or_dataset_is_503(run_dir, clock):
     (run_dir / "snapshot.json").unlink()
     assert_error(make_client(run_dir, clock).get("/engine"), 503, "engine_unavailable")
+
+
+# --- task 31: security headers, body limits, OTP cap, bind address -------------------------
+
+
+@pytest.mark.parametrize("path", ["/health", "/snapshot", "/no-such-route", "/documents/doc-unknown"])
+def test_every_json_response_carries_the_security_headers(client, path):
+    r = client.get(path)
+    assert r.headers["x-content-type-options"] == "nosniff"
+    assert r.headers["referrer-policy"] == "no-referrer"
+    assert r.headers["x-frame-options"] == "DENY"
+    assert r.headers["cache-control"] == "no-store"
+    assert r.headers["content-security-policy"] == "default-src 'none'; frame-ancestors 'none'"
+
+
+def test_rejections_from_the_guard_carry_the_security_headers(client):
+    r = client.get("/snapshot", headers={"Authorization": ""})
+    assert r.status_code == 401
+    assert r.headers["x-content-type-options"] == "nosniff" and r.headers["cache-control"] == "no-store"
+    r = client.get("/snapshot", headers={"Host": "evil.example"})
+    assert r.status_code == 403 and r.headers["referrer-policy"] == "no-referrer"
+
+
+def test_documents_keep_their_own_csp_and_are_not_cached(client):
+    html = client.get("/documents/doc-99990000000000000a01")
+    assert html.headers["content-security-policy"] == api_module.SANDBOX_CSP  # not replaced by the JSON policy
+    assert html.headers["cache-control"] == "no-store" and html.headers["x-content-type-options"] == "nosniff"
+
+
+@pytest.mark.parametrize("host", ["[::1]evil.example", "127.0.0.1@evil.example", "localhost:80:80", "evil.example",
+                                  "127.0.0.1.evil.example"])
+def test_malformed_or_foreign_host_header_is_refused(client, host):
+    assert_error(client.get("/snapshot", headers={"Host": host}), 403, "host_not_allowed")
+
+
+@pytest.mark.parametrize("host", ["127.0.0.1", "127.0.0.1:8000", "localhost:3000", "[::1]:8000", "[::1]", "::1"])
+def test_loopback_host_headers_are_allowed(client, host):
+    assert client.get("/snapshot", headers={"Host": host}).status_code == 200
+
+
+def test_oversized_body_is_refused_before_parsing(client, run_dir):
+    big = json.dumps({"decision": "rejected", "reason": "x" * (api_module.MAX_BODY_BYTES + 10)})
+    r = client.post("/findings/F-004/review", content=big, headers=JSON)
+    assert_error(r, 413, "body_too_large")
+    assert approvals(run_dir) == []
+
+
+def test_oversized_body_without_content_length_is_refused(client, run_dir):
+    def chunks():
+        yield b'{"decision": "rejected", "reason": "'
+        for _ in range(40):
+            yield b"x" * 65536
+        yield b'"}'
+
+    r = client.post("/findings/F-004/review", content=chunks(), headers=JSON)
+    assert_error(r, 413, "body_too_large")
+    assert approvals(run_dir) == []
+
+
+def test_review_reason_and_otp_code_lengths_are_bounded(client):
+    r = client.post("/findings/F-004/review", json={"decision": "rejected", "reason": "x" * 2001})
+    assert_error(r, 422, "invalid_request")
+    r = client.post("/accusations", json={"finding_ids": ["F-004"], "otp_code": "1" * 33})
+    assert_error(r, 422, "invalid_request")
+    assert client.post("/findings/F-004/review", json={"decision": "rejected", "reason": "x" * 2000}).status_code == 200
+
+
+def test_vonage_sms_codes_per_run_are_capped(run_dir, clock, monkeypatch):
+    monkeypatch.setattr(api_module, "OTP_MAX_SMS_PER_RUN", 3)
+    make_final(run_dir)
+    fake = FakeVonage()
+    client = make_client(run_dir, clock, settings=vonage_settings(), twofa_mode="vonage", otp_provider=provider(fake))
+    for _ in range(3):
+        request_code(client)
+        clock.t += api_module.OTP_COOLDOWN_S + 1
+    sent = len([c for c in fake.calls if c.method == "POST" and c.url.path == "/v2/verify"])
+    assert_error(client.post("/accusations/otp", headers=JSON), 429, "otp_cap_reached")
+    assert len([c for c in fake.calls if c.method == "POST" and c.url.path == "/v2/verify"]) == sent == 3
+
+
+def test_offline_codes_are_not_capped(client, clock, monkeypatch):
+    monkeypatch.setattr(api_module, "OTP_MAX_SMS_PER_RUN", 1)
+    approve(client)
+    for _ in range(3):
+        request_code(client)
+        clock.t += api_module.OTP_COOLDOWN_S + 1
+
+
+@pytest.mark.parametrize("argv", [["--host", "0.0.0.0", "--no-auth"], ["--host", "0.0.0.0"],
+                                  ["--host", "192.168.1.5", "--no-auth", "--allow-host", "box.lan"]])
+def test_main_refuses_public_bind_without_allow_host_or_with_no_auth(argv, monkeypatch):
+    monkeypatch.setattr(api_module, "create_app", lambda *a, **k: (_ for _ in ()).throw(AssertionError("started")))
+    with pytest.raises(SystemExit) as exc:
+        api_module.main(argv)
+    assert exc.value.code == 2

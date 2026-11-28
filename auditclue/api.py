@@ -86,11 +86,13 @@ DEFAULT_CORS_ORIGINS = ("http://localhost:3000", "http://localhost:3111", "https
 UI_TOKEN_MIN_LENGTH = 16
 OPEN_ROUTES = {("GET", "/health")}  # plus every CORS preflight (OPTIONS)
 DEFAULT_ALLOWED_HOSTS = ("localhost", "127.0.0.1", "::1")
+LOOPBACK_BINDS = ("127.0.0.1", "::1", "localhost")
 VONAGE_BASE_URL = "https://api.nexmo.com"
 VONAGE_BRAND_MAX = 16
 OTP_TTL_S = 300
 OTP_MAX_ATTEMPTS = 3  # Vonage ends a request after 3 wrong codes; match it
 OTP_COOLDOWN_S = 30
+OTP_MAX_SMS_PER_RUN = 30  # task 31: a cap on real SMS per run (cost), on top of the cooldown
 OTP_CODE_LENGTH = 6
 TESTS_DIR = REPO_ROOT / "tests"
 
@@ -172,11 +174,30 @@ def _install_error_handlers(app: FastAPI) -> None:
         return JSONResponse(_error_body("invalid_request", "; ".join(parts) or "Invalid request."), status_code=422)
 
 
+_HOST_HEADER = re.compile(r"\[([0-9a-f:.]+)\](?::\d{1,5})?|([a-z0-9.-]+)(?::\d{1,5})?|([0-9a-f:]+)")
+
+
 def _host_name(host: str) -> str:
-    host = host.strip().lower()
-    if host.startswith("["):
-        return host[1:host.find("]")] if "]" in host else ""
-    return host.rsplit(":", 1)[0] if host.count(":") == 1 else host
+    """The name in a Host header, or "" when the header is malformed (`[::1]evil.com` is not ::1)."""
+    m = _HOST_HEADER.fullmatch(host.strip().lower())
+    return next((g for g in m.groups() if g), "") if m else ""
+
+
+# Task 31: every response gets these unless the route set its own (documents set a sandbox CSP; PDFs none).
+BASE_HEADERS = {"x-content-type-options": "nosniff", "referrer-policy": "no-referrer", "x-frame-options": "DENY",
+                "cache-control": "no-store"}
+JSON_CSP = "default-src 'none'; frame-ancestors 'none'"  # API answers are data, never a page
+MAX_BODY_BYTES = 1 << 20  # request bodies are small JSON; anything larger is refused before it is parsed
+LOG_UNSAFE = re.compile(r"[\x00-\x1f\x7f]")
+
+
+def _with_base_headers(message: dict) -> dict:
+    present = {k.decode("latin-1").lower() for k, _ in message.get("headers", [])}
+    extra = [(k.encode(), v.encode()) for k, v in BASE_HEADERS.items() if k not in present]
+    ctype = next((v.decode("latin-1") for k, v in message.get("headers", []) if k.lower() == b"content-type"), "")
+    if "content-security-policy" not in present and ctype.startswith(("application/json", "application/x-ndjson")):
+        extra.append((b"content-security-policy", JSON_CSP.encode()))
+    return {**message, "headers": [*message.get("headers", []), *extra]} if extra else message
 
 
 def _bearer_ok(header: str, token: bytes) -> bool:
@@ -206,6 +227,10 @@ class _Guard:
         origin = headers.get("origin")
         method = scope.get("method", "GET")
         cors = {"Access-Control-Allow-Origin": origin, "Vary": "Origin"} if origin in self.origins else {}
+        outer_send = send
+
+        async def send(message: dict) -> None:  # noqa: F811 - every response, rejections included
+            await outer_send(_with_base_headers(message) if message["type"] == "http.response.start" else message)
 
         async def reject(status: int, code: str, message: str, extra: dict[str, str] | None = None) -> None:
             await JSONResponse(_error_body(code, message), status_code=status,
@@ -227,6 +252,34 @@ class _Guard:
             if ctype != "application/json":
                 await reject(403, "json_required", "State-changing requests need Content-Type: application/json.")
                 return
+        too_large = (413, "body_too_large", f"Request bodies are limited to {MAX_BODY_BYTES} bytes.")
+        try:
+            declared = int(headers.get("content-length") or 0)
+        except ValueError:
+            declared = 0
+        if declared > MAX_BODY_BYTES:
+            await reject(*too_large)
+            return
+        if method in self.STATE_CHANGING or headers.get("transfer-encoding") or declared:
+            # read the body here (it is small JSON), so a body without Content-Length cannot exceed the cap either
+            body, more = b"", True
+            while more:
+                message = await receive()
+                if message["type"] != "http.request":
+                    return  # the client went away
+                body += message.get("body", b"")
+                more = message.get("more_body", False)
+                if len(body) > MAX_BODY_BYTES:
+                    await reject(*too_large)
+                    return
+            replayed = False
+
+            async def receive() -> dict:  # noqa: F811 - the app reads the body read above
+                nonlocal replayed
+                if not replayed:
+                    replayed = True
+                    return {"type": "http.request", "body": body, "more_body": False}
+                return {"type": "http.disconnect"}
 
         started = False
 
@@ -239,7 +292,8 @@ class _Guard:
         try:
             await self.app(scope, receive, tracked_send)
         except Exception as exc:  # noqa: BLE001 - last resort, no traceback (it carries absolute paths)
-            log.error("internal error on %s %s: %s", method, scope.get("path", "?"), type(exc).__name__)
+            log.error("internal error on %s %s: %s", LOG_UNSAFE.sub("?", method),
+                      LOG_UNSAFE.sub("?", str(scope.get("path", "?")))[:200], type(exc).__name__)
             if not started:
                 await reject(500, "internal_error", "Internal server error.")
 
@@ -332,7 +386,7 @@ def _file_response(path: Path, declared_type: str | None, inline: bool) -> Respo
     media = f"{main}; charset=utf-8" if main.startswith("text/") or main == "application/json" else main
     headers = {
         "X-Content-Type-Options": "nosniff",
-        "Cache-Control": "no-cache",
+        "Cache-Control": "no-store",  # case documents: never kept in a browser or proxy cache
         "Referrer-Policy": "no-referrer",
         "Content-Disposition": f"inline; filename=\"{re.sub(r'[^A-Za-z0-9._-]', '_', path.name)}\"",
     }
@@ -725,6 +779,10 @@ class _Body(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+REVIEW_REASON_MAX = 2000  # task 31: bodies are appended to approvals.jsonl, which every request reads again
+FINDING_IDS_MAX = 500
+
+
 def _unique(ids: list[str]) -> list[str]:
     if len(set(ids)) != len(ids):
         raise ValueError("finding_ids must not repeat")
@@ -733,7 +791,7 @@ def _unique(ids: list[str]) -> list[str]:
 
 class ReviewBody(_Body):
     decision: Literal["approved", "rejected"]
-    reason: str | None = None
+    reason: str | None = Field(default=None, max_length=REVIEW_REASON_MAX)
     # The fingerprint of the finding as the auditor saw it (`findings[].fingerprint` in GET /snapshot).
     # `text_sha256` is accepted as another name for the same value.
     fingerprint: Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")] | None = Field(
@@ -741,7 +799,7 @@ class ReviewBody(_Body):
 
 
 class OtpBody(_Body):
-    finding_ids: list[str] | None = Field(default=None, min_length=1)
+    finding_ids: list[str] | None = Field(default=None, min_length=1, max_length=FINDING_IDS_MAX)
 
     @field_validator("finding_ids")
     @classmethod
@@ -750,8 +808,8 @@ class OtpBody(_Body):
 
 
 class AccuseBody(_Body):
-    finding_ids: list[str] = Field(min_length=1)
-    otp_code: str | None
+    finding_ids: list[str] = Field(min_length=1, max_length=FINDING_IDS_MAX)
+    otp_code: str | None = Field(max_length=32)
 
     @field_validator("finding_ids")
     @classmethod
@@ -794,7 +852,7 @@ class LookupBody(_Body):
 class RevokePromotionBody(_Body):
     person_id: str = Field(min_length=1)
     revoked_by: str = Field(min_length=1, max_length=PROMOTED_BY_MAX)
-    reason: str = Field(min_length=1)
+    reason: str = Field(min_length=1, max_length=REVIEW_REASON_MAX)
 
 
 # --- app --------------------------------------------------------------------------------------
@@ -1120,6 +1178,10 @@ def create_app(
                 if wait > 0:
                     raise ApiError(429, "otp_cooldown", f"A code was just issued; wait {int(wait) + 1} s.",
                                    {"Retry-After": str(int(wait) + 1)})
+            if mode == "vonage" and sum(isinstance(r, OtpIssuedRow) and r.run_id == snap.run_id
+                                        for r in s.rows) >= OTP_MAX_SMS_PER_RUN:
+                raise ApiError(429, "otp_cap_reached", f"The {OTP_MAX_SMS_PER_RUN} SMS codes for this run are used "
+                                                       "up; restart with a new run to send more.")
             old = state.challenge if state.challenge is not None and not state.consumed else None
             if old is not None and old.mode == mode:
                 otp_provider.cancel(old.model_dump())
@@ -1467,6 +1529,11 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args(argv)
+    if args.host not in LOOPBACK_BINDS:  # task 31: loopback unless the operator names the public host
+        if args.no_auth:
+            parser.error("--no-auth serves only on loopback (--host 127.0.0.1, ::1 or localhost)")
+        if not args.allow_host:
+            parser.error(f"--host {args.host} is not loopback: also pass --allow-host <the name clients use>")
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)  # it logs Vonage request URLs at INFO
