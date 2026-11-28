@@ -256,6 +256,8 @@ The rules behind it:
 | `accusation_authorized` | `batch_id`, `profile` (`"practice"`/`"final"`), `twofa_mode`, `twofa_verified` (bool; true **only** when Vonage checked the code, so offline is always false), `challenge_id` (str when verified, else null), `finding_ids` (non-empty, unique), `fingerprints` ({finding_id: fingerprint}, exactly the `finding_ids`) |
 | `authorization_revoked` | `finding_id`, `fingerprint`, `batch_id` (the authorisation it revokes), `reason` |
 | `withdrawal_requested` | `accusation_id`, `finding_id` |
+| `candidate_promoted` | `hypothesis_id`, `person_id`, `case_fingerprint` (64 hex), `promoted_by` (non-blank), `reason` (non-blank; the API and CLI require 30-600 characters, one line, no `"`), `acknowledged_checks` (list of str) |
+| `candidate_promotion_revoked` | `hypothesis_id`, `person_id`, `revoked_by`, `reason` (all non-blank) |
 
 **Fails closed.** A line that is not one complete JSON record of these shapes, a blank line, or a last line with no newline is damage. Read routes keep working (snapshot without overlay). Review, OTP, accusation and withdrawal answer `503 approvals_corrupt`, naming the line number, until someone repairs the file.
 
@@ -264,8 +266,37 @@ The rules behind it:
 2. The last `accusation_authorized` row containing the finding for the current `run_id` is **later in the file than any `authorization_revoked` row for it**.
 3. Its `fingerprints[finding_id]` equals the fingerprint of the finding being sent.
 4. On `profile: "final"`, `twofa_mode == "vonage"` and `twofa_verified == true` (recommended; the contract allows offline on the Final, but offline is not a second factor).
+5. For a promoted strong candidate (below), additionally: the last `candidate_promoted` row for its (hypothesis, person) in the current `run_id` is later than any `candidate_promotion_revoked` row for it, its `case_fingerprint` equals the case's fingerprint **at send time**, its `acknowledged_checks` equal the case's current checks, the case is still promotable, and the payload's reasoning quotes the row's `reason`. All of this is re-read under the file lock immediately before the POST.
 
-`otp_*` and `review` rows are not approvals.
+`otp_*`, `review` and `candidate_*` rows are not approvals.
+
+## Auditor promotion of a strong candidate (task 19a)
+
+A `strong_candidate` case (route B, capped by the gate, or route A one element short) is **never** accused automatically. An auditor can promote one by an explicit, recorded decision. The gate does not change: the case stays `strong_candidate`; the promotion is a layer above it. Recording a promotion sends nothing, authorises nothing and sends no code.
+
+**Never promotable** (the snapshot lists the reasons in `candidates[].refusals`; the sender re-checks them): a case that is not `strong_candidate` (cleared, held, open, ready); any unanswered counter-fact (reversal or void, payee-is-holder household, same name / different person, a timely disclosure, an admission, any other); no component resting on an established fact; no established fact linking the person by ID or exact staff name; no scheme entry tied by a document; no received document; no missing element that could be named; a person not in the staff directory or without an employee number; a person who already has a ready case. One standing promotion per person; a promoted case is never merged with other cases.
+
+**`case_fingerprint`** is SHA-256 over the case's status, components, counter-facts and answers, scheme entries and their reasons, open checks, held documents and component facts. When any of it changes, the promotion lapses: the next export drops the finding and the sender refuses. Promote again to re-instate it.
+
+### Snapshot keys (optional; absent in golden data)
+
+- **`candidates[]`**: one per strong-candidate case: `{"hypothesis_id", "person_id", "employee_no", "status": "strong_candidate", "case_fingerprint", "missing_elements": [...], "checks": [...], "refusals": [...], "promotable": bool, "promoted": bool}`. `checks` is every open check and counter-fact text; `missing_elements` are short labels such as `"no documented target"`, `"benefit not shown"`, `"knowledge not shown"`, `"decision not shown"`, `"only one document"`, `"method for this kind of misstatement not yet reviewed"`. The API overlays `promotion: {"promoted_by", "reason", "at", "case_fingerprint", "current": bool}` for a standing promotion; `current: false` means the evidence changed and the promotion lapsed.
+- **`findings[]`** of a promoted case additionally carry `"promoted": true`, `"missing_elements": [...]` and `"promotion": {"promoted_by", "reason", "at", "case_fingerprint"}` (all three together or none). Everything else, including `fingerprint`, review, OTP and authorisation, is as for any finding. Its `accusation.reasoning` is the usual template from the established components, plus one last sentence: `No document shows <missing elements>; the auditor concluded, on their own judgement and not on a document, that <name> is responsible, because: "<reason verbatim>"`. The auditor's name is not in the reasoning.
+
+### Routes (the API now has 10)
+
+- **`POST /candidates/{hypothesis_id}/promote`** (same Host / Origin / JSON guards as the other POSTs):
+  - **Body** (all required, no other keys): `{"person_id", "promoted_by", "reason", "acknowledged_checks": [exactly the candidate's checks, any order, no repeats], "case_fingerprint": the candidate's, "employee_no": typed by the auditor}`.
+  - **200:** `{"hypothesis_id", "person_id", "status": "promoted", "at", "case_fingerprint", "notice"}`. The finding appears after the next export (`auditclue.run export`, or the loop's next batch).
+  - **Errors:** `404 not_found` (no such hypothesis, or the person is not on it); `409 not_promotable` (not a strong candidate, refusals, or the person already has a finding; `details.refusals`); `409 case_changed` (`details`: current `case_fingerprint`, `checks`, `missing_elements`); `409 acknowledgement_incomplete` (`details.missing`, `details.unexpected`); `400 employee_no_mismatch`; `400 promoted_by_required`; `400 reason_invalid`; `409 already_promoted` (same evidence); `409 person_already_promoted` (another hypothesis); `422 invalid_request`; `503 approvals_corrupt`.
+- **`POST /candidates/{hypothesis_id}/promotion/revoke`**: body `{"person_id", "revoked_by", "reason"}`. Writes `authorization_revoked` for a pending authorisation of the promoted finding, then `candidate_promotion_revoked`. **200** `{"hypothesis_id", "person_id", "status": "promotion_revoked", "authorizations_revoked": [finding ids]}`. Errors: `409 not_promoted`, `400 reason_required`, `422`, `503`.
+- **Review, OTP and authorisation of a promoted finding** answer `409 promotion_revoked` when its promotion no longer stands as recorded (rejecting is still allowed).
+
+### CLI
+
+- `uv run python -m auditclue.run cases promote <dataset> --hypothesis H --person P --by NAME --reason TEXT --ack-all [--run-dir out/<dataset>] [--approvals-file F]`: prepares offline, prints the case, every missing element and every check, refuses if anything makes it unpromotable, needs `--ack-all`, asks for the person's employee number, then appends one `candidate_promoted` row (same lock and format as the server). The run directory needs a `snapshot.json` (its `run_id`).
+- `uv run python -m auditclue.run cases revoke-promotion <dataset> --hypothesis H --person P --by NAME --reason TEXT`.
+- `accuse --send --approvals <run dir>/approvals.jsonl` builds and sends a promoted finding only under rule 5 above; a preview file (`--approved`) never carries a promotion.
 
 ## Adapter (`auditclue/adapter.py`): the run directory from the pipeline
 
@@ -277,13 +308,13 @@ The rules behind it:
 |---|---|
 | a finding whose person has a standing accusation (accusation logs) | `ACCUSED` |
 | a finding authorised in `approvals.jsonl` for its current fingerprint, not yet sent | `APPROVED_FOR_SUBMISSION` |
-| a finding: a `ready` case whose accusation `build_payload` can build | `READY_FOR_REVIEW` |
+| a finding: a `ready` case whose accusation `build_payload` can build, or a strong candidate with a standing auditor promotion that still matches its evidence (`promoted: true`) | `READY_FOR_REVIEW` |
 | only `cleared` cases (at least one) | `CLEARED_FOR_HYPOTHESIS` |
 | anything else: `open`, `strong_candidate`, `held`, or no candidate yet | `SUSPICION` |
 
 - **People and edges:** a person node or person–subject edge uses the same scale. In addition, `strong_candidate`, `held`, or an `open` case with evidence components gives `SUSPICION`. Only cleared cases give `CLEARED_FOR_HYPOTHESIS`. Anything else, such as the clerk who only keyed the entries, stays `UNFLAGGED`.
 - **Not used by the adapter:** `EVIDENCE_REQUESTED` (each step requests and reads before it exports) and `WITHDRAWN`.
-- **Candidates:** `strong_candidate` and `held` cases never become findings, so they never carry a sendable accusation. They are listed in `persons[]`, and the hypothesis's `gaps` say why they are not ready (the gate's reasons).
+- **Candidates:** `strong_candidate` and `held` cases never become findings by themselves, so they never carry a sendable accusation. They are listed in `persons[]`, and the hypothesis's `gaps` say why they are not ready (the gate's reasons). The only exception is an auditor's promotion of a strong candidate (see "Auditor promotion"); every strong candidate is also listed in `candidates[]`.
 
 **Where each field comes from** (no text is written by the adapter except the short labels named here):
 - **`findings[]`:**
