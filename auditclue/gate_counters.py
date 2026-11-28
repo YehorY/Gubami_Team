@@ -22,6 +22,9 @@ if TYPE_CHECKING:  # pragma: no cover
 
 HR_WORDS = re.compile(r"severance|final pay|settlement|re-?hire|reinstat|withdrawn resignation|resignation withdrawn",
                       re.IGNORECASE)
+ROUTE_B_EXPLAINS = re.compile(r"return(ed)?[ _](note|goods|by customer)|goods[ _]return|\brma\b|capital[^.;]{0,80}approv|"
+                              r"approv[^.;]{0,40}capital|capex approv|board[ _]resolution|count[ _]sheet|scrap approv|"
+                              r"stock[ _]count", re.IGNORECASE)
 ADMIT = re.compile(r"in error|my mistake|will repay|repay the|refund|will return", re.IGNORECASE)
 REASON_KEY = re.compile(r"reason|justification|comment|grund", re.IGNORECASE)
 EMPTY = {"", "-", "none", "none recorded", "n/a"}
@@ -143,6 +146,17 @@ def counters(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:
                 question=f"Explained by the cross-check ({m.check}): {m.description[:200]}"))
     # R2: repaid, refunded, voided or reversed (facts of any document kind, and the ledger)
     out += _repayments(case, ctx)
+    # route B: a held document explaining the booking (return note, capital approval, count sheet / scrap approval)
+    if hyp.no_cash:
+        tie = set(case.scheme_entry_ids)
+        for f in ctx.related:
+            text = f"{f.doc_kind} {f.label or ''} {f.quote} {f.value or ''}"
+            if set(f.entry_ids) & tie and ROUTE_B_EXPLAINS.search(text):
+                out.append(CounterFact(
+                    counter_id=_cid("explains-b", hyp.hypothesis_id, f.document_id), kind="explained", clears=True,
+                    fact_ids=[f.fact_id], ref={"type": "document", "document_id": f.document_id, "locator": f.locator},
+                    because=f"a held document explains the booking ({f.doc_kind} {f.document_id}: \"{f.quote}\")",
+                    question=f"{f.doc_kind} {f.document_id} explains the booking: \"{f.quote}\""))
     # approved HR action explaining the payment
     for f in ctx.related:
         text = " ".join([f.quote, *f.details.values()])

@@ -47,7 +47,12 @@ if TYPE_CHECKING:  # pragma: no cover
 # --- materiality (R3): a claim above its receipt counts only when the excess reaches both ----------
 MATERIAL_SHARE = Decimal("0.02")  # 2% of the receipt
 MATERIAL_MIN = Decimal("1.00")  # 1.00 in the ledger currency
-REPEAT_MIN = 3  # R4c: distinct scheme entries with the same material contradiction
+REPEAT_MIN = 3  # R4c: distinct contradictions by the person's own act
+# Repetition without a told-and-maintained message needs, per item, at least this share AND this amount (review 3).
+REPEAT_SHARE = Decimal("0.10")
+REPEAT_MIN_AMOUNT = Decimal("10.00")
+# Route B can reach at most this status until a statement-scheme cross-check exists and has been reviewed.
+ROUTE_B_MAX_STATUS = "strong_candidate"
 
 ACT_KINDS = {"claimed_by", "entered_by", "changed_by", "requested_by", "received_by", "prepared_by",
              "overridden_by", "onboarded_by", "released_by"}
@@ -167,9 +172,17 @@ def _amount(text) -> Decimal | None:
     return value if value.is_finite() else None
 
 
+ADDRESS_WORDS = {"st": "street", "rd": "road", "ave": "avenue", "av": "avenue", "ln": "lane", "dr": "drive",
+                 "ct": "court", "pl": "place", "sq": "square", "blvd": "boulevard", "hwy": "highway", "str": "strasse"}
+UNIT = re.compile(r"\b(apt|apartment|unit|flat|suite|ste|no|#)\.?\s*[0-9a-z]+\b", re.IGNORECASE)
+
+
 def _street(text: str | None) -> str:
-    """The FULL normalised address (street AND town): a street alone never matches (review 2, C1)."""
-    return normalise(re.sub(r"[;,]", " ", text or ""))
+    """The FULL normalised address (street AND town; a street alone never matches): case, punctuation, common
+    abbreviations (St/Street, Rd/Road, Ave/Avenue, ...), unit/apartment markers and whitespace are normalised."""
+    text = UNIT.sub(" ", (text or "").casefold())
+    words = re.findall(r"[0-9a-zäöüßéè]+", text)
+    return " ".join(ADDRESS_WORDS.get(w, w) for w in words)
 
 
 def _shape(token: str) -> str:
@@ -324,8 +337,7 @@ class AccountIndex:
         """A held personnel record of this person: an established home address, household-contact row or the
         bank account on their own record (what can show or rule out a household link)."""
         key = normalise(pid)
-        return key in self.homes or key in self.contacts or any(
-            f.kind == "bank_account" and normalise(f.counterparty or "") == key for f in self.by_person.get(pid, []))
+        return key in self.homes or key in self.contacts
 
     def _own(self, pid: str, account: str, f: Fact) -> None:
         self.own.setdefault(pid, {}).setdefault(account, []).append(f)
@@ -406,13 +418,13 @@ class AccountIndex:
     def own_act(self, pid: str, record: str, account: str, entries: set[str]) -> list[Fact]:
         """An established act of the person's own about this record or account (I5): their message, request,
         approval or change row naming the record or the account, or on one of its entries."""
-        kinds = {"sent_message", "statement", "requested_by", "approved_by", "changed_by", "entered_by", "released_by"}
+        kinds = {"sent_message", "statement", "requested_by", "changed_by"}  # never a routine approval (review 3)
         out = []
         for f in self.by_person.get(pid, []):
             if f.kind not in kinds:
                 continue
             text = normalise(" ".join([f.counterparty or "", f.value or "", f.quote, *f.details.values()]))
-            if record in text or (account and account in text.replace(" ", "")) or set(f.entry_ids) & entries:
+            if record in text or (account and account in text.replace(" ", "")):
                 out.append(f)
         return out
 
@@ -464,6 +476,7 @@ class Reading:
     facts: list[Fact]
     scheme: list[str]
     excess: Decimal | None = None
+    receipt: Decimal | None = None
     claim_facts: list[Fact] = field(default_factory=list)
     note: str = ""
 
@@ -518,6 +531,7 @@ def read_mismatch(m: MismatchRef, pid: str, facts: dict[str, Fact], index: Accou
             reading.facts = []
             return reading
         reading.excess = excess
+        reading.receipt = receipt[0]
         reading.claim_facts = [f for f in claims if resolved(f) and f.person_id == pid]
     return reading
 
@@ -608,6 +622,9 @@ def repetition_index(mismatches: list[MismatchRef], facts: dict[str, Fact], inde
             if not reading or not reading.facts or not reading.scheme:
                 continue
             acts = [f for f in reading.facts if resolved(f) and f.person_id == pid and f.kind in ACT_KINDS]
+            if reading.excess is not None and (reading.excess < REPEAT_SHARE * abs(reading.receipt or 0)
+                                               or reading.excess < REPEAT_MIN_AMOUNT):
+                continue  # below 10% / 10.00 an item repeats as tips and fees do: it needs told-and-maintained
             if not acts or repayments(m, reading, pid, facts, index, ledger_rows or [], people) \
                     or voided(set(reading.scheme), facts, index, ledger_rows or []):
                 continue
@@ -668,13 +685,14 @@ def components(case: "CaseFile", ctx: HypContext) -> tuple[list[Component], dict
         out.append(_comp("contradiction", "routed_account", f"payments owed to {arr.record} went to account {arr.account}, "
                          f"{how} ({who})", pay[:3] + own_facts, scheme))
         record_pid = next((k for k in idx.by_person if normalise(k) == arr.record), arr.record)
-        if idx.is_staff(arr.record) and not (idx.has_personnel_record(pid) or idx.has_personnel_record(record_pid)):
-            # an employee payee: without a held personnel file a household link cannot be ruled out (ruling 964454b)
-            for subject in (pid, record_pid):
+        missing_files = [x for x in (pid, record_pid) if not idx.has_personnel_record(x)]
+        if idx.is_staff(arr.record) and missing_files:
+            # an employee payee: both personnel files must be held to rule out a household link (review 3, C1)
+            for subject in missing_files:
                 case.document_requests.append({"kind": "personnel_file", "subject_person": subject,
                                                "reason": f"rule out a household link between {pid} and {record_pid} "
                                                          f"before {arr.account} counts as routed"})
-            gaps.append(f"missing document: a personnel file of {pid} or {record_pid} to rule out a household link; "
+            gaps.append(f"missing document: the personnel file(s) of {', '.join(missing_files)} to rule out a household link; "
                         f"until one is held the routing to {arr.account} is not self-dealing")
             out.append(_comp("own_benefit", "arranged_routing", f"{who} {arr.how} ({arr.fact.doc_kind} "
                              f"{arr.fact.document_id}); the account is {how} (household link not yet ruled out)",
@@ -751,11 +769,22 @@ def components(case: "CaseFile", ctx: HypContext) -> tuple[list[Component], dict
 # ---------------------------------------------------------------- route B (no monetary benefit)
 
 ACT_EVIDENCE = {"sent_message", "statement", "requested_by", "approved_by", "overridden_by", "released_by", "changed_by"}
-SIGNED_KINDS = {"approved_by", "received_by", "released_by", "counted_by", "requested_by", "sales_rep"}
+SIGNED_KINDS = {"approved_by", "received_by", "released_by", "counted_by"}
+SIGNED = re.compile(r"\bsign|accepted|unterschr", re.IGNORECASE)
 
 
 def _persons(value) -> set[str]:
     return {p if isinstance(p, str) else _get(p, "person_id", "") for p in (value or [])} - {""}
+
+
+def _metric_material(reported, without) -> bool:
+    """B1 floor against the metric: the entries move it by at least MATERIAL_SHARE of the reported value."""
+    if reported is None or without is None:
+        return True  # nothing to compare: the motive module decided
+    try:
+        return abs(float(reported) - float(without)) >= float(MATERIAL_SHARE) * abs(float(reported))
+    except (TypeError, ValueError, OverflowError):
+        return True
 
 
 def _targets(ctx: HypContext, hyp, entries: set[str]):
@@ -763,23 +792,27 @@ def _targets(ctx: HypContext, hyp, entries: set[str]):
     `missed_without`, for a lead of the hypothesis) joined to its Motive, or a plain MotiveLike object."""
     by_id = {_get(m, "motive_id"): m for m in ctx.motives}
     linked = set()
+    lead_entries = {lr.lead_id: set(lr.entry_ids) for lr in hyp.leads}
     for link in ctx.motive_links:
-        if _get(link, "lead_id") not in set(hyp.lead_ids):
-            continue
+        if _get(link, "lead_id") not in set(hyp.lead_ids) or not lead_entries.get(_get(link, "lead_id"), set()) & entries:
+            continue  # the link must concern a lead that holds the contradicted entries
         motive = by_id.get(_get(link, "motive_id"))
         if motive is None:
             continue
         linked.add(_get(link, "motive_id"))
         summary = f"{_get(motive, 'kind', '')} {_get(motive, 'metric', '')} ({_get(motive, 'period', '')})".strip()
         ref = f"{_get(motive, 'source_path', '')} {_get(motive, 'location', '')}; {_get(link, 'reasoning', '')}".strip()
-        yield summary, ref, _persons(_get(motive, "persons")), bool(_get(link, "missed_without", False))
+        material = _metric_material(_get(link, "reported"), _get(link, "reported_without"))
+        yield summary, ref, _persons(_get(motive, "persons")), bool(_get(link, "missed_without", False)) and material
     for t in ctx.motives:
         if _get(t, "motive_id") in linked or _get(t, "would_miss") is None:
             continue  # a Motive without a computed link to this hypothesis says nothing about these entries
-        if not (set(_get(t, "lead_ids", []) or []) & set(hyp.lead_ids) or set(_get(t, "entry_ids", []) or []) & entries):
+        t_leads = set(_get(t, "lead_ids", []) or []) & set(hyp.lead_ids)
+        if not (any(lead_entries.get(lid, set()) & entries for lid in t_leads) or set(_get(t, "entry_ids", []) or []) & entries):
             continue
         summary = _get(t, "summary", "") or f"{_get(t, 'metric', 'target')} {_get(t, 'threshold', '')} ({_get(t, 'period', '')})"
-        yield summary, _get(t, "ref", {}), _persons(_get(t, "persons")), bool(_get(t, "would_miss"))
+        material = _metric_material(_get(t, "reported"), _get(t, "reported_without"))
+        yield summary, _get(t, "ref", {}), _persons(_get(t, "persons")), bool(_get(t, "would_miss")) and material
 
 
 def route_b(case: "CaseFile", ctx: HypContext, found: list[Component], reasons: dict[str, str]) -> list[Component]:
@@ -792,7 +825,7 @@ def route_b(case: "CaseFile", ctx: HypContext, found: list[Component], reasons: 
     out: list[Component] = []
     contra = [c for c in found if c.name == "contradiction"]
     tie = sorted({e for c in contra for e in c.scheme_entry_ids})
-    entries = set(tie) | set(hyp.entry_ids)
+    entries = set(tie)  # B2 and B3 must concern the contradicted entries themselves (review 3)
     contra_docs = {d for c in contra for d in c.document_ids}
     # B2: a documented target the contradicted entries were needed to reach, tied to this person
     for summary, ref, persons, would_miss in _targets(ctx, hyp, entries):
@@ -827,7 +860,8 @@ def route_b(case: "CaseFile", ctx: HypContext, found: list[Component], reasons: 
                          f"({acts[0].doc_kind} {acts[0].document_id}: \"{acts[0].quote}\")", acts[:3], tie))
     # B3 knowledge: the document they held at the time shows the true state (they signed it)
     message_docs = {f.document_id for f in idx.by_person.get(pid, []) if f.kind in ("sent_message", "statement")}
-    signed = [f for f in idx.by_person.get(pid, []) if f.kind in SIGNED_KINDS and f.document_id in contra_docs - message_docs]
+    signed = [f for f in idx.by_person.get(pid, []) if f.kind in SIGNED_KINDS and f.document_id in contra_docs - message_docs
+              and (f.kind in ("received_by", "counted_by") or SIGNED.search(f"{f.label or ''} {f.quote}"))]
     if signed and tie:
         out.append(_comp("knowledge", "held_true_document", f"{who} signed the document that shows the true state "
                          f"({signed[0].doc_kind} {signed[0].document_id}: \"{signed[0].quote}\")", signed[:1], tie))
@@ -892,6 +926,9 @@ def gate(case: "CaseFile") -> tuple[bool, list[str]]:
                     if d in case.received}
             if len(docs) < 2:
                 reasons.append("the components rest on a single document; at least two are needed")
+            if ROUTE_B_MAX_STATUS != "ready":
+                reasons.append(f"route B is capped at {ROUTE_B_MAX_STATUS} until a statement-scheme cross-check "
+                               f"exists and has been reviewed")
     else:
         if "contradiction" not in have:
             reasons.append("missing contradiction: no established document contradicts the booking about money, account "
@@ -936,6 +973,10 @@ def refresh(case: "CaseFile") -> "CaseFile":
         case.status = "ready"
     elif any(c.clears and c.kind in EXPLAINS_CONTRADICTION for c in open_counters):
         case.status = "cleared"  # R2: a repaid, reversed or explained item contributes nothing
+    elif case.hypothesis.no_cash and not route_a_complete(have) and set(ROUTE_B) <= have \
+            and ROUTE_B_MAX_STATUS != "ready" and not any(c.kind == "llm_explanation" for c in open_counters) \
+            and not [r for r in structural if not r.startswith("route B is capped")]:
+        case.status = ROUTE_B_MAX_STATUS  # all of B1, B2, B3, but route B is capped (review 3)
     elif ((route_a_complete(have) or (case.hypothesis.no_cash and set(ROUTE_B) <= have)) and not structural) \
             or any(c.kind == "llm_explanation" for c in open_counters):
         case.status = "held"

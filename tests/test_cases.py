@@ -552,6 +552,12 @@ def ghost_facts(creator=HRAPP, creator_name="Talia S. Ferro", created="created",
         fact("d-ah3", "account_holder", "account_holder", None, "Ivy M. Pell", tuple(entries), HH_ACCT,
              quote="Account holder: Ivy M. Pell"),
     ]
+    out.append(fact("d-pf3", "personnel_file", "address", HRAPP, "Talia S. Ferro", ("GJ-9-0490",), HRAPP,
+                    value="4 Mill Lane; Townley", quote="Home address: 4 Mill Lane; Townley", locator="home"))
+    for n, ghost in enumerate(ghosts):  # the ghosts' own personnel files (held; no household link)
+        out.append(fact(f"d-pf-{ghost}", "personnel_file", "address", ghost, None, (entries[0],), ghost,
+                        value=f"{20 + n} Quarry Road; Eastmere", quote=f"Home address: {20 + n} Quarry Road; Eastmere",
+                        locator="home"))
     if own_slip:  # his own regular January pay went to OWN_OLD
         out.append(fact("d-own-slip", "payslip", "payee_account", HRAPP, "Talia S. Ferro", ("GJ-9-0490",), "SLIP-JAN",
                         value=OWN_OLD, quote=f"Paid to account: {OWN_OLD}"))
@@ -1346,10 +1352,30 @@ def b_scheme(pattern, wording, *, motive=True, would_miss=True, explained=False,
     return run(facts, [m], leads=[ld], motives=targets)
 
 
+@pytest.fixture
+def uncapped(monkeypatch):
+    import auditclue.gate as gate_module
+
+    monkeypatch.setattr(gate_module, "ROUTE_B_MAX_STATUS", "ready")
+
+
+@needs_pc
+@pytest.mark.parametrize("pattern", sorted(B_PATTERNS))
+def test_route_b_is_capped_at_strong_candidate_until_a_statement_cross_check_is_reviewed(pattern):
+    import auditclue.gate as gate_module
+
+    case = of(b_scheme(pattern, "instruction"), MANAGER)
+
+    assert gate_module.ROUTE_B_MAX_STATUS == "strong_candidate"
+    assert {"contradiction", "motive", "decision", "knowledge"} <= case.component_names()
+    assert case.status == "strong_candidate" and not gate(case)[0]
+    assert any("route B is capped" in r for r in case.reasons)
+
+
 @needs_pc
 @pytest.mark.parametrize("pattern", sorted(B_PATTERNS))
 @pytest.mark.parametrize("wording", ["instruction", "own_journal"])
-def test_route_b_culprit_is_ready_only_with_b1_b2_b3(pattern, wording):
+def test_route_b_culprit_is_ready_only_with_b1_b2_b3(pattern, wording, uncapped):
     case = of(b_scheme(pattern, wording), MANAGER)
 
     assert case.status == "ready", case.reasons
@@ -1393,7 +1419,7 @@ def test_route_b_narrow_target_pass_without_a_contradiction_stays_open():
 
 
 @needs_pc
-def test_route_b_clerk_booking_on_instruction_is_not_ready():
+def test_route_b_clerk_booking_on_instruction_is_not_ready(uncapped):
     cases = b_scheme("manual_topside", "instruction", clerk_books=True)
 
     assert of(cases, CLERK).status not in ("ready", "held")
@@ -1437,12 +1463,41 @@ def test_employee_payee_without_any_personnel_file_is_not_ready_and_requests_one
     assert asked >= {("personnel_file", PAYADMIN), ("personnel_file", Y)}
 
 
-@pytest.mark.parametrize("with_file", ["arranger", "payee"])
-def test_employee_payee_with_a_held_personnel_file_and_no_household_link_is_ready(with_file):
+@pytest.mark.parametrize("with_file,missing_file", [("arranger", Y), ("payee", PAYADMIN)])
+def test_employee_payee_with_only_one_personnel_file_is_a_strong_candidate(with_file, missing_file):
     case = of(run(joint_without_personnel_files(with_file), leads=payroll_lead(YE, [PAYADMIN])), PAYADMIN)
+
+    assert case.status == "strong_candidate", case.reasons
+    assert {(r["kind"], r["subject_person"]) for r in case.document_requests} == {("personnel_file", missing_file)}
+
+
+def test_employee_payee_with_both_personnel_files_and_no_household_link_is_ready():
+    case = of(run(joint_without_personnel_files("arranger") + joint_without_personnel_files("payee")[-1:],
+                  leads=payroll_lead(YE, [PAYADMIN])), PAYADMIN)
 
     assert case.status == "ready", case.reasons
     assert not case.document_requests
+
+
+@pytest.mark.parametrize("payee_address", ["9 Weaver Rd, Wexcombe", "9 WEAVER ROAD WEXCOMBE", "Apt 2, 9 Weaver Road; Wexcombe"])
+def test_same_address_written_differently_is_still_a_household(payee_address):
+    facts = joint_without_personnel_files()
+    facts += [fact("d-pf-p", "personnel_file", "address", PAYADMIN, "Jory M. Calder", ("GJ-9-1300",), PAYADMIN,
+                   value="9 Weaver Road; Wexcombe", quote="Home address: 9 Weaver Road; Wexcombe", locator="home"),
+              fact("d-pf-y", "personnel_file", "address", Y, YN, (YE[0],), Y, value=payee_address,
+                   quote=f"Home address: {payee_address}", locator="home")]
+    case = of(run(facts, leads=payroll_lead(YE, [PAYADMIN])), PAYADMIN)
+
+    assert case.status != "ready" and missing(case, "own benefit")
+
+
+def test_a_file_holding_only_an_own_bank_account_does_not_count_as_held():
+    facts = joint_without_personnel_files("arranger") + [
+        fact("d-pf-y", "personnel_file", "bank_account", Y, YN, (YE[0],), Y, value="ACCT-444000444000",
+             quote="Payroll account: ACCT-444000444000", locator="payroll account")]
+    case = of(run(facts, leads=payroll_lead(YE, [PAYADMIN])), PAYADMIN)
+
+    assert case.status == "strong_candidate"
 
 
 def real_targets(lead_id, missed_without=True, role="paid_on"):
@@ -1459,7 +1514,7 @@ def real_targets(lead_id, missed_without=True, role="paid_on"):
 
 
 @needs_pc
-def test_route_b_reads_task16_motive_and_link_objects():
+def test_route_b_reads_task16_motive_and_link_objects(uncapped):
     plain = b_scheme("period_shift", "instruction", motive=False)
     ld_id = of(plain, MANAGER).hypothesis.lead_ids[0]
     facts = list({f.fact_id: f for c in plain for f in c.supporting + c.component_facts}.values())
@@ -1488,3 +1543,91 @@ def test_route_b_headroom_used_without_a_miss_is_not_a_motive():
                         mismatches=[MismatchRef.of(m) for m in of(plain, MANAGER).hypothesis.mismatches])
 
     assert of(cases, MANAGER).status == "strong_candidate"
+
+
+# ---------------------------------------------------------------- review 3
+
+
+@needs_pc
+@pytest.mark.parametrize("claimed,status", [("72.79", "strong_candidate"), ("75.00", "strong_candidate"),
+                                            ("78.50", "strong_candidate"), ("82.06", "ready")])
+def test_repetition_needs_ten_percent_and_ten_units_per_item(claimed, status):
+    facts, ms = three_claims(claimed=claimed)
+
+    assert {c.status for c in run(facts, ms) if c.person_id == CLAIMANT} == {status}
+
+
+@needs_pc
+def test_single_told_and_maintained_claim_keeps_the_two_percent_floor():
+    facts = claim_facts(claimed="72.79") + correspondence(TOLD, "The amounts are as submitted.")
+
+    assert of(run(facts, [claim_case(facts, knowledge=True)]), CLAIMANT).status == "ready"
+
+
+def test_routine_approval_does_not_confirm_a_typed_request():
+    approval = fact("d-apv", "ap_voucher", "approved_by", CULPRIT2, "Rufus A. Kettle", (E_COPY,), "V-1",
+                    quote="Approved by: Rufus A. Kettle")
+    facts = REQUEST_HOUSEHOLD + [requested_change(f"{HH_ACCT} at request of Rufus A. Kettle (p-90020)"), approval] \
+        + payment(E_COPY, HH_ACCT, SUP_A)
+    case = of(run(facts, leads=[dup_lead(SUP_A, (E_ORIG, E_COPY))]), CULPRIT2)
+
+    assert case.status == "strong_candidate"
+
+
+def test_requesters_own_message_about_the_change_confirms_it():
+    message = fact("d-mail-r", "entry_correspondence", "sent_message", CULPRIT2, "Rufus A. Kettle", (E_COPY,),
+                   "Mara J. Quell (p-90011)", quote=f"Please change the Brindle remittance account to {HH_ACCT}.")
+    facts = REQUEST_HOUSEHOLD + [requested_change(f"{HH_ACCT} at request of Rufus A. Kettle (p-90020)"), message] \
+        + payment(E_COPY, HH_ACCT, SUP_A)
+
+    assert of(run(facts, leads=[dup_lead(SUP_A, (E_ORIG, E_COPY))]), CULPRIT2).status == "ready"
+
+
+@needs_pc
+@pytest.mark.parametrize("pattern,doc_kind,quote", [
+    ("period_shift", "goods_return_note", "Goods returned by customer: Halvex order, return note RN-77"),
+    ("costs_as_assets", "board_resolution", "Capital expenditure approved: pump overhaul project CP-12"),
+    ("writeoffs", "stock_count_sheet", "Count sheet signed: lot 7 scrapped, scrap approval SA-3"),
+    ("costs_as_assets", "board_minutes", "Resolved: capital project CP-12 (pump line upgrade) approved, budget 80,000"),
+])
+def test_route_b_held_explanatory_document_clears(pattern, doc_kind, quote, uncapped, monkeypatch):
+    import auditclue.crosschecks.base  # noqa: F401  (Mismatch built by the fixture)
+
+    cases = b_scheme(pattern, "instruction")
+    facts = list({f.fact_id: f for c in cases for f in c.supporting + c.component_facts}.values())
+    facts.append(fact("d-expl", doc_kind, "field", None, None, (B_ENTRIES[0],), "X-1", quote=quote, value=quote))
+    hyp = of(cases, MANAGER).hypothesis
+    ld = Lead(lead_id=hyp.lead_ids[0], pattern=pattern, entry_ids=B_ENTRIES, counterparties=[],
+              candidate_person_ids=[MANAGER, CLERK], proving_document_kinds=[], strength=0.7, innocent_checks=[], summary="x")
+    out = build_cases([ld], facts, staff([OPERATOR_DISCLOSURE]), received=received(facts),
+                      mismatches=list(hyp.mismatches), motives=[Target([MANAGER], lead_ids=[ld.lead_id])])
+
+    assert of(out, MANAGER).status == "cleared"
+
+
+@needs_pc
+def test_route_b_decision_on_another_entry_of_the_lead_does_not_count(uncapped):
+    cases = b_scheme("period_shift", "instruction")
+    facts = [f.model_copy(update={"entry_ids": [B_ENTRIES[2]]}) if f.kind == "sent_message" else f
+             for f in {f.fact_id: f for c in cases for f in c.supporting + c.component_facts}.values()]
+    hyp = of(cases, MANAGER).hypothesis
+    ld = Lead(lead_id=hyp.lead_ids[0], pattern="period_shift", entry_ids=B_ENTRIES, counterparties=[],
+              candidate_person_ids=[MANAGER], proving_document_kinds=[], strength=0.7, innocent_checks=[], summary="x")
+    out = build_cases([ld], facts, staff([OPERATOR_DISCLOSURE]), received=received(facts),
+                      mismatches=list(hyp.mismatches), motives=[Target([MANAGER], lead_ids=[ld.lead_id])])
+
+    assert "decision" not in of(out, MANAGER).component_names()
+
+
+def test_route_b_effect_below_the_materiality_floor_against_the_metric_is_not_a_motive(uncapped):
+    plain = b_scheme("period_shift", "instruction", motive=False)
+    hyp = of(plain, MANAGER).hypothesis
+    facts = list({f.fact_id: f for c in plain for f in c.supporting + c.component_facts}.values())
+    motives, links = real_targets(hyp.lead_ids[0])
+    links = [links[0].model_copy(update={"reported": 3.05, "reported_without": 3.04, "missed_without": True})]
+    ld = Lead(lead_id=hyp.lead_ids[0], pattern="period_shift", entry_ids=B_ENTRIES, counterparties=[],
+              candidate_person_ids=[MANAGER], proving_document_kinds=[], strength=0.7, innocent_checks=[], summary="x")
+    out = build_cases([ld], facts, staff([OPERATOR_DISCLOSURE]), received=received(facts),
+                      mismatches=list(hyp.mismatches), motives=motives, motive_links=links)
+
+    assert "motive" not in {c.name for c in of(out, MANAGER).components if c.route == "target_motive"}
