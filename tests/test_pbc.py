@@ -49,27 +49,31 @@ class FakeApi:
         self.docs_per_id = docs_per_id
         self.calls: list[httpx.Request] = []
         self.pbc_responses: list = []  # optional queue of overrides
-        self.server_units = 0  # transaction_units reported by GET /usage
+        self.server_units = 0  # the team's running total: reported by GET /usage and in each served answer
+        self.usage_override: dict | None = None
 
     def pbc_calls(self) -> list[list[str]]:
         return [json.loads(r.content)["transaction_ids"] for r in self.calls if r.url.path.endswith("/pbc")]
 
     def default_pbc(self, ids: list[str]) -> httpx.Response:
         docs = [doc_json(self.dataset, f"d-{i}-{n}", f"invoice {n}.pdf") for i in ids for n in range(self.docs_per_id)]
-        return httpx.Response(200, json=ready(self.dataset, ids, docs))
+        self.server_units += len(ids)
+        body = ready(self.dataset, ids, docs)
+        body["usage"] = self.usage()
+        return httpx.Response(200, json=body)
+
+    def usage(self) -> dict:
+        units = self.server_units
+        return {
+            "requests": 1, "unique_transaction_ids": units, "source_requests": 0, "bytes_downloaded": 0,
+            "transaction_units": units, "question_documents": 0, "metered_units": units,
+        }
 
     def __call__(self, request: httpx.Request) -> httpx.Response:
         self.calls.append(request)
         assert request.headers["Authorization"] == f"Bearer {TOKEN}"
         if request.url.path.endswith("/usage"):
-            units = self.server_units
-            return httpx.Response(
-                200,
-                json={
-                    "requests": 1, "unique_transaction_ids": units, "source_requests": 0, "bytes_downloaded": 0,
-                    "transaction_units": units, "question_documents": 0, "metered_units": units,
-                },
-            )
+            return httpx.Response(200, json=self.usage_override if self.usage_override is not None else self.usage())
         if request.url.path.endswith("/pbc"):
             ids = json.loads(request.content)["transaction_ids"]
             if self.pbc_responses:
@@ -960,7 +964,8 @@ def test_pbc_resolve_uncharged_closes_intent(monkeypatch, capsys):
     run.main(["pbc-resolve", "practice", key])
 
     out = capsys.readouterr().out
-    assert "server units 0" in out and "local units 0" in out
+    assert "server units now 0" in out and "server units at last logged request none" in out
+    assert "local units 0" in out
     gw = gateway(api, unit_cap=1)
     assert not gw.held("GJ-BAD")
     api.calls.clear()
@@ -1011,3 +1016,175 @@ def test_pbc_resolve_unknown_key_and_final_guard(monkeypatch, capsys):
         run.main(["pbc-resolve", "final", "k"])
     assert "FinalNotAllowed" in capsys.readouterr().err
     assert api.calls == []
+
+
+# --- fix round 4 -------------------------------------------------------------------------------
+
+
+def resolve(run, key: str, *flags: str) -> None:
+    run.main(["pbc-resolve", "practice", key, *flags])
+
+
+def test_probe_c_charged_refused_when_nothing_unaccounted(monkeypatch, capsys, data_dir):
+    api = FakeApi()
+    key1 = get_stuck(api, "GJ-B1")  # never charged: server 0, local 0
+    run = cli(monkeypatch, api)
+
+    with pytest.raises(SystemExit):
+        resolve(run, key1, "--charged")
+    assert "nothing unaccounted" in capsys.readouterr().err
+    assert gateway(api).units_used() == 0 and not gateway(api).held("GJ-B1")
+    resolve(run, key1)  # correctly closed as not charged
+    capsys.readouterr()
+
+    api.calls.clear()
+    key2 = get_stuck(api, "GJ-B2")  # served, response lost, then a 400 on the same call
+    api.server_units = 1
+    with pytest.raises(SystemExit):
+        resolve(run, key2)  # server 1 > local 0: must not be closed as "not charged"
+    assert "--charged" in capsys.readouterr().err
+    resolve(run, key2, "--charged")
+
+    api.calls.clear()
+    gw = gateway(api, unit_cap=5)
+    gw.request(["GJ-B2", "GJ-C"])
+    assert api.pbc_calls() == [["GJ-C"]]  # B2 is never sent again
+    assert gw.units_used() == 2 and api.server_units == 2
+
+
+def test_resolve_refuses_when_server_total_is_below_baseline(monkeypatch, capsys):
+    api = FakeApi()
+    key = get_stuck(api)
+    run = cli(monkeypatch, api)
+    api.server_units = 0
+    gw = gateway(api)
+    assert gw.units_used() == 0
+    # local ahead of the server (fallback baseline = local units)
+    monkeypatch.setattr(PbcGateway, "units_used", lambda self: 1)
+
+    for flags in ((), ("--charged",)):
+        with pytest.raises(SystemExit):
+            resolve(run, key, *flags)
+        assert "totals disagree" in capsys.readouterr().err
+
+
+def test_resolve_uses_last_logged_server_total_as_baseline(monkeypatch, capsys, data_dir):
+    api = FakeApi()
+    api.server_units = 4  # units spent before this log existed (or by another machine)
+    gateway(api).request(["GJ-A"])  # logged answer carries usage.transaction_units == 5; local units 1
+    api.calls.clear()
+    key = get_stuck(api)
+    run = cli(monkeypatch, api)
+
+    with pytest.raises(SystemExit):
+        resolve(run, key, "--charged")  # server 5 == last logged 5: nothing unaccounted
+    assert "nothing unaccounted" in capsys.readouterr().err
+
+    resolve(run, key)  # a local-only comparison (5 > 1) would wrongly refuse here
+    out = capsys.readouterr().out
+    assert "server units now 5" in out and "server units at last logged request 5" in out
+    assert "local units 1" in out and "not charged" in out
+
+
+def test_resolve_server_moved_since_last_logged_request(monkeypatch, capsys):
+    api = FakeApi()
+    gateway(api).request(["GJ-A"])  # server and log both at 1
+    api.calls.clear()
+    key = get_stuck(api)
+    api.server_units = 2  # the stuck request was charged
+    run = cli(monkeypatch, api)
+
+    with pytest.raises(SystemExit):
+        resolve(run, key)
+    assert "--charged" in capsys.readouterr().err
+
+    resolve(run, key, "--charged")
+    gw = gateway(api)
+    assert gw.held("GJ-BAD") and gw.units_used() == 2
+    assert gw.log()[-1]["server_usage"]["transaction_units"] == 2  # the new baseline
+
+
+def test_resolve_repairs_torn_tail_first(monkeypatch, capsys, data_dir):
+    api = FakeApi()
+    gw = gateway(api)
+
+    def torn(entry):
+        line = json.dumps(entry)
+        with (data_dir / "practice" / "state" / "pbc.jsonl").open("a") as handle:
+            handle.write(line[: len(line) // 2])
+        raise KeyboardInterrupt("power cut mid-write")
+
+    monkeypatch.setattr(gw, "_append_log", torn)
+    with pytest.raises(KeyboardInterrupt):
+        gw.request(["GJ-T"])  # served (server 1), log line torn
+    key = pbc_keys(api)[0]
+    run = cli(monkeypatch, api)
+
+    resolve(run, key, "--charged")
+
+    reborn = gateway(api, unit_cap=5)
+    assert reborn._problem is None and reborn.held("GJ-T")
+    api.calls.clear()
+    reborn.request(["GJ-U"])
+    assert api.pbc_calls() == [["GJ-U"]]
+
+
+def test_resolve_refuses_on_unexplained_log_line(monkeypatch, capsys, data_dir):
+    api = FakeApi()
+    key = get_stuck(api)
+    with (data_dir / "practice" / "state" / "pbc.jsonl").open("a") as handle:
+        handle.write("not json\n")
+    run = cli(monkeypatch, api)
+    api.calls.clear()
+
+    with pytest.raises(SystemExit):
+        resolve(run, key)
+
+    assert "pbc.jsonl" in capsys.readouterr().err
+    assert api.calls == []
+
+
+@pytest.mark.parametrize("bad", [True, -1, "3", None])
+def test_server_usage_rejects_bad_totals(monkeypatch, capsys, bad):
+    api = FakeApi()
+    key = get_stuck(api)
+    api.usage_override = {**api.usage(), "transaction_units": bad}
+    run = cli(monkeypatch, api)
+
+    with pytest.raises(SystemExit):
+        resolve(run, key)
+
+    assert "transaction_units" in capsys.readouterr().err
+
+
+def test_resolve_with_two_open_intents_never_reopens_a_charged_one(monkeypatch, capsys):
+    api = FakeApi()
+    gateway(api).request(["GJ-A"])  # server and log at 1
+    api.calls.clear()
+    key1 = get_stuck(api, "GJ-S1")
+    api.calls.clear()
+    # the second stuck intent is recorded without replaying the first (as a second machine would)
+    api.pbc_responses = [retryable(503), bad_body()]
+    gw2 = gateway(api)
+    monkeypatch.setattr(gw2, "_open", {})
+    monkeypatch.setattr(gw2, "_load", lambda: None)
+    with pytest.raises(PbcError):
+        gw2.request(["GJ-S2"])
+    key2 = pbc_keys(api)[0]
+    assert key1 != key2
+    api.server_units = 2  # exactly one of the two was charged; we cannot tell which
+    run = cli(monkeypatch, api)
+
+    resolve(run, key1, "--charged")
+    capsys.readouterr()
+    with pytest.raises(SystemExit):
+        resolve(run, key2)  # the movement is still unexplained for key2: must not close as not charged
+    assert "--charged" in capsys.readouterr().err
+    resolve(run, key2, "--charged")
+
+    api.calls.clear()
+    final = gateway(api, unit_cap=10)
+    final.request(["GJ-S1", "GJ-S2"])
+    assert api.pbc_calls() == []  # neither is ever re-sent (conservative: local over-counts by one)
+    assert final.units_used() == 3
+    assert final.last_logged_server_total() == 2  # the real total once nothing is left open

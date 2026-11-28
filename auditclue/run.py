@@ -59,7 +59,10 @@ def cmd_pbc_resolve(args: argparse.Namespace) -> None:
     except PbcError as exc:
         _fail(exc)
     print("intent", report["key"], " ".join(report["entry_ids"]))
-    print("server units", report["server_units"], "local units", report["local_units"])
+    logged = report["logged_server_units"]
+    print("server units now", report["server_units"])
+    print("server units at last logged request", "none" if logged is None else logged)
+    print("local units", report["local_units"])
     print(report["outcome"])
     print("units", gateway.units_used())
 

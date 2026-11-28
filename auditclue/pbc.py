@@ -81,6 +81,14 @@ def _read_jsonl(path: Path) -> tuple[list[tuple[int, dict]], list[tuple[int, str
     return good, bad, bool(text) and not text.endswith("\n")
 
 
+def _server_total(usage: object) -> int | None:
+    """`transaction_units` from a Usage object if it is a non-negative int (not bool), else None."""
+    total = usage.get("transaction_units") if isinstance(usage, dict) else None
+    if isinstance(total, int) and not isinstance(total, bool) and total >= 0:
+        return total
+    return None
+
+
 def _append_line(path: Path, record: dict) -> None:
     """Append one JSON line and fsync it, first terminating any torn (unterminated) tail."""
     with path.open("a+", encoding="utf-8") as handle:
@@ -394,41 +402,90 @@ class PbcGateway:
         """The team's usage for this dataset (GET /api/<dataset>/usage, a free call)."""
         response = self._http("GET", f"/api/{self.dataset}/usage")
         body = self._error(response)
-        if response.status_code != 200 or not isinstance(body.get("transaction_units"), int):
+        if response.status_code != 200:
             raise PbcError(self._describe(response, body))
+        if _server_total(body) is None:
+            raise PbcError(
+                f"GET /api/{self.dataset}/usage returned transaction_units={body.get('transaction_units')!r}; "
+                "expected a non-negative integer"
+            )
         return body
 
-    def resolve_intent(self, key: str, *, charged: bool = False) -> dict:
-        """Close a stuck pending intent by hand, after comparing server and local unit totals.
+    def last_logged_server_total(self) -> int | None:
+        """The server's running total recorded with the most recent log line that carries one."""
+        for entry in reversed(self._log):
+            total = _server_total(entry.get("server_usage"))
+            if total is not None:
+                return total
+        return None
 
-        Without `charged`, refuses when the server reports more units than the log (the intent may have
-        been served). With `charged`, logs its IDs as held with unknown documents and counts their units,
-        so they are never sent again."""
+    def resolve_intent(self, key: str, *, charged: bool = False) -> dict:
+        """Close a stuck pending intent by hand, deciding on whether the server total moved.
+
+        Baseline: the server total stored with the last logged request, or (if no line carries one) the
+        local units total. Server now == baseline: nothing unaccounted for, so the intent was not charged;
+        it may be closed without `charged`, and `charged` is refused. Server now > baseline: something
+        was charged that the log does not explain; closing as not charged is refused, and `charged` logs
+        the IDs as held with unknown documents and counts their units, so they are never sent again.
+        Server now < baseline: the totals disagree and both are refused. While other intents are open,
+        a `charged` line carries the old baseline instead of the new total, so the movement stays
+        unexplained for them (conservative: never re-send a possibly charged ID)."""
         self._check_final()
         if self.dry_run:
             raise PbcError("dry run: pbc-resolve writes state; run it without --dry-run")
         with self._locked():
+            if self._problem:
+                raise PbcError(self._problem)
             if key not in self._open:
                 raise PbcError(f"no open pending intent with key {key} in {self._pending_path}")
-            entry_ids = self._open[key]
+            entry_ids = list(self._open[key])
+            self._repair_torn_tail()
             usage = self.server_usage()
+            logged_total = self.last_logged_server_total()
             report = {
                 "key": key,
-                "entry_ids": list(entry_ids),
+                "entry_ids": entry_ids,
                 "server_units": usage["transaction_units"],
+                "logged_server_units": logged_total,
                 "local_units": self.units_used(),
+                "other_open_intents": len(self._open) - 1,
             }
+            baseline, basis = (
+                (logged_total, "the server total at the last logged request")
+                if logged_total is not None
+                else (report["local_units"], "the local units total (no logged request carries a server total)")
+            )
+            now = report["server_units"]
+            totals = f"server units now {now}, baseline {baseline} ({basis})"
+            if now < baseline:
+                raise PbcError(f"totals disagree: {totals}; the server reports fewer units, inspect before resolving")
             if charged:
+                if now == baseline:
+                    raise PbcError(
+                        f"nothing unaccounted for: {totals}; intent {key} for {', '.join(entry_ids)} was not "
+                        "charged, so --charged is refused. Re-run without --charged"
+                    )
                 entry = self._log_entry(entry_ids, key, "charged_unknown_documents", len(entry_ids), {}, [], [])
-                entry["server_usage"] = usage
+                if report["other_open_intents"]:
+                    # The movement cannot be attributed to this intent alone: carry the old baseline so the
+                    # other open intents still see it unexplained and can never be closed as not charged.
+                    entry["server_usage"] = {
+                        "transaction_units": baseline,
+                        "baseline_carried": True,
+                        "server_units_now": now,
+                    }
+                else:
+                    entry["server_usage"] = usage  # the new baseline
                 self._append_log(entry)
                 self._resolve(key, "manual charged")
                 report["outcome"] = "charged: held with unknown documents"
-            elif report["server_units"] > report["local_units"]:
+            elif now > baseline:
+                others = report["other_open_intents"]
                 raise PbcError(
-                    f"server units {report['server_units']} > local units {report['local_units']}: intent {key} "
-                    f"for {', '.join(entry_ids)} may have been charged (or another pending intent was). Re-run "
-                    "with --charged to mark its IDs held with unknown documents and count the units"
+                    f"{totals}: {now - baseline} unit(s) charged that the log does not explain; intent {key} for "
+                    f"{', '.join(entry_ids)} may have been charged"
+                    + (f" (or one of {others} other open intent(s))" if others else "")
+                    + ". Re-run with --charged to mark its IDs held with unknown documents and count the units"
                 )
             else:
                 self._resolve(key, "manual")
