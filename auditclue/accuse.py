@@ -423,6 +423,16 @@ def _title(title: str) -> str:
     return title[0].lower() + title[1:] if len(title) > 1 and title[1].islower() else title
 
 
+def _money(value) -> str:
+    """'1695.4' -> '1695.40' (as written when it is not a number)."""
+    from decimal import Decimal, InvalidOperation
+
+    try:
+        return f"{Decimal(str(value).replace(',', '')):.2f}"
+    except (InvalidOperation, ValueError):
+        return str(value or "").strip()
+
+
 def _poss(name: str) -> str:
     return name + ("'" if name.endswith("s") else "'s")
 
@@ -502,6 +512,16 @@ class _Story:
         self.on_doc: dict[str, list[Fact]] = {}
         for f in raw:
             self.on_doc.setdefault(f.document_id, []).append(f)
+        self.held: dict[str, list[Fact]] = {}  # every established fact of the held documents, by document
+        self.by_ref: dict[str, list[Fact]] = {}  # ... and by the reference they are about (counterparty)
+        self.alone: dict[str, list[Fact]] = {}  # ... and by entry, for facts of a document requested for one entry
+        for f in by_id.values():
+            if established(f):
+                self.held.setdefault(f.document_id, []).append(f)
+                if f.counterparty:
+                    self.by_ref.setdefault(f.counterparty, []).append(f)
+                if len(f.entry_ids) == 1:
+                    self.alone.setdefault(f.entry_ids[0], []).append(f)
         groups: dict[tuple, list[Fact]] = {}
         for f in raw:
             key = (f.kind, f.person_id or "", " ".join(f.quote.split()), f.value or "", (f.date or "")[:10],
@@ -777,6 +797,9 @@ class _Story:
                     whose = _poss(payees[0]) if len(payees) == 1 else "the payee's"
                     lines.append(_Line(f"The {_kind(f.doc_kind)} gives {whose} registered address as {f.value}",
                                        [f.document_id]))
+            setup = self.setup_line(account)
+            if setup is not None:
+                lines.append(setup)
             own = [f for f in self.mine("payee_account") if _acct_of(f.value) == account and f.doc_kind == "payslip"]
             if own:
                 refs = [f.counterparty for f in own if f.counterparty]
@@ -823,6 +846,53 @@ class _Story:
                                  f"{self.who(f.counterparty)}", [f.document_id]))
         return out
 
+    def setup_line(self, account: str) -> _Line | None:
+        """A held payee setup record for the account that gives no address: how it was set up and its first payment
+        (the person's own payslip when a held payslip of theirs is that payment)."""
+        docs = sorted({f.document_id for f in self.by_ref.get(account, []) if f.doc_kind == "payee_setup"},
+                      key=self.doc_rank)
+        for doc in docs:
+            facts = self.held.get(doc, [])
+            if any(f.kind == "address" for f in facts):
+                continue
+            label = {(f.label or "").lower(): f for f in facts}
+            source = label.get("set up from")
+            if source is None or not source.value:
+                continue
+            text = f"The payee setup record for {account} gives no address and was set up from a {source.value}"
+            cited = [doc]
+            first, on = label.get("first payment"), label.get("first paid on")
+            day = _day_text(on.value if on else "")
+            if first is not None and first.value:
+                slip = next((f for f in self.held_payslips() if first.value in f.entry_ids
+                             and _acct_of(f.value) == account), None)
+                when = f", on {day}," if day else ""
+                if slip is not None:
+                    text += f"; the first payment into the account{when} was {self.name}'s own payslip " \
+                            f"{slip.counterparty or ''}".rstrip()
+                    cited.append(slip.document_id)
+                else:
+                    text += f"; the first payment into the account{when} was entry {first.value}"
+            return _Line(text, cited)
+        return None
+
+    def held_payslips(self) -> list[Fact]:
+        return sorted((f for d in self.held.values() for f in d if f.doc_kind == "payslip" and f.kind == "payee_account"
+                       and f.person_id == self.pid), key=lambda f: (self.doc_rank(f.document_id), f.fact_id))
+
+    def registered(self, payee: str) -> bool:
+        """A real registered party: an id from the supplier, customer or staff lists, a staff name, or a held registry
+        extract or supplier master record that names it."""
+        if not payee:
+            return False
+        if PARTY_REF.match(payee) or payee in self.names.values() or \
+                any(_same(p.name, payee) for p in self.people.persons()):
+            return True
+        if not hasattr(self, "_registers"):
+            self._registers = [f.quote.casefold() for d in self.held.values() for f in d
+                               if f.doc_kind in ("registry_extract", "vendor_master")]
+        return any(payee.casefold() in q for q in self._registers)
+
     # -------------------------------------------------- what they said
 
     def messages(self) -> list[Fact]:
@@ -833,14 +903,33 @@ class _Story:
             if f.person_id == self.pid or "told_or_asserted" in self.routes.get(f.fact_id, set()) or \
                     self.pid in (f.counterparty or ""):
                 out.append(f)
-        return sorted(out, key=lambda f: ((f.date or "")[:10], f.details.get("At", ""), f.person_id != self.pid,
-                                         self.doc_rank(f.document_id), f.fact_id))
+        out.sort(key=lambda f: ((f.date or "")[:10], f.details.get("At", ""), f.person_id != self.pid,
+                                self.doc_rank(f.document_id), f.fact_id))
+        once, kept = set(), []
+        for f in out:
+            key = (f.person_id, (f.date or "")[:10], self.body(f))
+            if key not in once:
+                once.add(key)
+                kept.append(f)
+        return kept
+
+    def body(self, f: Fact) -> str:
+        """The whole message a statement was taken from (same sender and day, same document), when the document
+        holds it and it is at most 300 characters; otherwise the stored quote."""
+        quote = " ".join(f.quote.split())
+        for g in sorted(self.held.get(f.document_id, []), key=lambda g: (g.details.get("At", ""), g.fact_id)):
+            text = " ".join(g.quote.split())
+            if g.kind == "sent_message" and g.person_id == f.person_id and quote in text and len(text) <= 300 \
+                    and (not f.date or not (g.date or g.details.get("At")) or
+                         (g.date or g.details.get("At", ""))[:10] == f.date[:10]):
+                return text
+        return quote
 
     def words(self) -> list[_Line]:
         out, seen, again, previous = [], set(), [], None
         self.asked = 0
         for f in self.messages():
-            key = (f.person_id, " ".join(f.quote.split()))
+            key = (f.person_id, self.body(f))
             if f.person_id != self.pid:
                 self.asked += 1
             self.used.add(f.fact_id)
@@ -850,7 +939,7 @@ class _Story:
             seen.add(key)
             day = _day_text(f.date)
             on = f"On {day} " if day else ""
-            said = f'"{" ".join(f.quote.split())}"'
+            said = f'"{self.body(f)}"'
             mine = f.person_id == self.pid
             speaker = self.name if mine else self.who(f.person_id)
             replied = mine and previous is not None and previous.person_id != self.pid and (
@@ -927,37 +1016,74 @@ class _Story:
     # -------------------------------------------------- the entries
 
     def entry_clause(self, entry: str, reason: str, docs: set[str]) -> str:
+        """What the entry is, from the ledger (an invoice, a payment, a payroll entry, an expense claim; otherwise
+        "the entry for <party>"), with a document of that entry itself, never one of another entry."""
+        row = (self.ledger.rows([entry]).get(entry) if self.ledger is not None else None) or {}
+        number = str(row.get("document_number") or "").strip()
+        source, memo = str(row.get("source") or "").lower(), str(row.get("memo") or "")
+        amount = _money(row.get("amount"))
+        day = _day_text(row.get("posting_date"))
+        statement = next((f for f in self.facts if f.kind == "bank_account" and f.doc_kind == "bank_statement"
+                          and f.details.get("Journal entry") == entry), None)
+        party = self.entry_party(entry, reason, memo, statement)
+        cite = self.entry_document(entry, number, statement)
+        cite = f" [{cite}]" if cite else ""
+        if "payroll" in source:
+            person = next((self.who(f.person_id) for f in self.by_ref.get(number, []) if f.doc_kind == "payslip"
+                           and f.person_id), "") or party
+            return f"the payroll entry of {amount} for {person}" + (f" on {day}" if day else "") + cite
+        if "expense" in source:
+            return f"the expense claim {number} of {self.name} for {amount}{cite}"
+        if "payable" in source and not re.match(r"\s*AP pymt\b", memo, re.IGNORECASE):
+            return f"the invoice {number} of {party} for {amount}{cite}" if party else \
+                f"the invoice {number} for {amount}{cite}"
+        if row and re.search(r"disburse|payment|bank|cash", source + " " + memo, re.IGNORECASE):
+            return f"the payment of {amount} to {party}" + (f" on {day}" if day else "") + cite if party else \
+                f"the payment of {amount}" + (f" on {day}" if day else "") + cite
+        if statement is not None and not row:
+            d = statement.details
+            paid = _money(d.get("Paid out") or d.get("Paid in"))
+            when = _day_text(d.get("Date") or statement.date)
+            return f"the payment of {paid} to {party or _acct_of(statement.value)}" + (f" on {when}" if when else "") \
+                + cite
+        return f"the entry for {party}{cite}" if party else f"the entry{cite}"
+
+    def entry_party(self, entry: str, reason: str, memo: str, statement: Fact | None) -> str:
         m = REASON_PAYS.match(reason.strip())
+        if m and m.group(4):
+            party = m.group(4)
+            if party in self.names:
+                return self.who(party)
+            named = next((c.hypothesis.subject_name for c in self.cases if _same(c.hypothesis.subject_name, party)), "")
+            if named:
+                return named
+        if statement is not None and statement.details.get("Counterparty"):
+            return self.named(statement.details["Counterparty"])
         if m:
-            kind, doc, account, party = m.groups()
-            party = party or ""
-            name = self.who(party) if party in self.names else next(
-                (self.payee(f) for f in self.payments() if f.document_id == doc), "") or next(
-                (c.hypothesis.subject_name for c in self.cases if _same(c.hypothesis.subject_name, party)), party)
-            cite = f" [{doc}]" if doc in docs else f" ({_kind(kind)})"
-            into = f" into {_acct_of(account)}" if len(self.accounts()) > 1 or not name else ""
-            return (f"the payment for {name}{into}" if name else f"the payment{into}") + cite
-        row = next((f for f in self.facts if f.kind == "bank_account" and f.doc_kind == "bank_statement"
-                    and f.details.get("Journal entry") == entry), None)
-        if row is not None:
-            d = row.details
-            amount = d.get("Paid out") or d.get("Paid in") or ""
-            to = f" to {self.named(d['Counterparty'])}" if d.get("Counterparty") else ""
-            day = _day_text(d.get("Date") or row.date)
-            into = f" into {_acct_of(row.value)}" if len(self.accounts()) > 1 or not to else ""
-            return f"{amount} paid{to}{into}" + (f" on {day}" if day else "") + f" [{row.document_id}]"
-        if reason:
-            text = _plain(re.sub(r"^\w+: ", "", reason.strip()), self.name)
-            text = re.split(r", but |; ", text)[0]
-            paid = re.match(r"Account (ACCT-\S+) is recorded for (.+)$", text, re.IGNORECASE)
-            if paid:
-                return f"a payment into {paid.group(1).upper()}, the account recorded for {self.named(paid.group(2))}"
-            text = ID_TOKEN.sub(lambda t: t.group(0) if not t.group(0).startswith("doc-") or t.group(0) in docs else
-                                _kind(self.on_doc.get(t.group(0), [None])[0].doc_kind if self.on_doc.get(t.group(0))
-                                      else "document"), text)
-            if text:
-                return "the booking where " + self.named(text[0].lower() + text[1:])
-        return "a payment tied to the facts above"
+            payee = next((self.payee(f) for f in self.payments() if f.document_id == m.group(2)), "")
+            if payee:
+                return payee
+        lead = re.match(r"^(?:AP pymt - )?(.+?) inv\b", memo)
+        if lead:
+            return lead.group(1).strip()
+        return self.case.hypothesis.subject_name or ""
+
+    def entry_document(self, entry: str, number: str, statement: Fact | None) -> str:
+        """A held document of this entry: the one whose own reference is the entry's document number, else its bank
+        statement row, else a document requested for this entry alone."""
+        order = ("supplier_invoice", "wire_instruction", "payment_instruction", "payslip", "claim_form",
+                 "journal_voucher", "bank_statement")
+        def rank(doc: str, kind: str) -> tuple:
+            return (order.index(kind) if kind in order else len(order), self.doc_rank(doc))
+        if number:
+            own = sorted({(f.document_id, f.doc_kind) for f in self.by_ref.get(number, [])}, key=lambda dk: rank(*dk))
+            if own:
+                return own[0][0]
+        if statement is not None:
+            return statement.document_id
+        alone = sorted({(f.document_id, f.doc_kind) for f in self.alone.get(entry, []) if f.doc_kind in order},
+                       key=lambda dk: rank(*dk))
+        return alone[0][0] if alone else ""
 
     # -------------------------------------------------- who is not to blame
 
@@ -1040,7 +1166,7 @@ class _Story:
 
     def opening(self, scheme: str) -> str:
         who = f"{self.who(self.pid)}" + (f", {self.title}," if self.title else "")
-        legs = []
+        legs, listed = [], []
         for account in self.accounts():
             payees = _join(self.payee(f) for f in self.payments() if _acct_of(f.value) == account) or \
                 _join(p for a, p in self.reason_pays() if a == account)
@@ -1057,8 +1183,20 @@ class _Story:
                 dest = "an account held at their own home address"
             else:
                 continue
+            names = [p for p in dict.fromkeys(
+                [self.payee(f) for f in self.payments() if _acct_of(f.value) == account]
+                + [p for a, p in self.reason_pays() if a == account]) if p]
+            if names and not any(self.registered(n) for n in names):  # a payee on no list: nothing was owed to it
+                was = "was " + dest.removeprefix("an account ")  # "was held by ...", "was their own ... account"
+                listed.append(False)
+                legs.append(f"company money paid to a payee named {_join(names)} whose bank account {was}")
+                continue
+            listed.append(True)
             legs.append(f"{pay} owed to {payees or 'others'} paid into {dest}")
         if legs:
+            paid = any(self.mine(k) for k in ("prepared_by", "approved_by", "released_by"))
+            if len(legs) == 1 and not listed[0] and paid:
+                return f"{who} paid " + legs[0].replace("company money paid to", "company money to", 1) + "."
             return f"{who} had " + ", and ".join(legs) + "."
         if self.mine("claimed_by") and any(f.doc_kind == "expense_receipt" for f in self.facts if f.kind == "amount"):
             kept = ", and kept the claim when asked" if getattr(self, "asked", 0) and getattr(self, "spoke", False) \

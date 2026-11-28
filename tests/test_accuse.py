@@ -918,7 +918,7 @@ def test_each_cited_entry_is_explained_in_a_clause():
     case, facts, clerk, _ = judged_case()
     payload, text = built(case, facts, clerk)
     for entry in payload["transaction_ids"]:
-        assert re.search(r"^- " + re.escape(entry) + r": (the payment|a payment|[\d.]+ paid|the booking)", text,
+        assert re.search(r"^- " + re.escape(entry) + r": (the payment of|the invoice|the payroll entry|the expense claim|the entry)", text,
                          re.MULTILINE), entry
 
 
@@ -1145,8 +1145,8 @@ def test_t22_names_first_with_their_id_then_by_name_only():
 def test_t22_entries_each_with_what_it_is():
     text = routed_reasoning()
     entries = text.split("Entries:", 1)[1].split("Not to blame:", 1)[0]
-    assert "AP-0101: the payment for Brackwell Tools Ltd [doc-pi]" in entries  # one account: said once, above
-    assert "AP-0102: 1200.00 paid to Brackwell Tools Ltd on 1 Mar 2025 [doc-bs]" in entries
+    assert "AP-0101: the entry for Brackwell Tools Ltd [doc-pi]" in entries  # no ledger row: kind unknown
+    assert "AP-0102: the payment of 1200.00 to Brackwell Tools Ltd on 1 Mar 2025 [doc-bs]" in entries  # its bank row
 
 
 def test_t22_not_to_blame_and_the_look_alike_with_its_records_path():
@@ -1255,3 +1255,109 @@ def test_t22_length_pressure_keeps_the_words_and_the_tie():
     text = accuse.write_reasoning(case, people(), facts=facts, around=around)
     assert len(text) <= accuse.MAX_REASONING
     assert long_words in text and "names Mei R. Oaks" in text
+
+
+# ------------------------------------------------------------------ task 22 follow-up: accuracy
+
+
+ROUTED_LEDGER = [
+    {"entry_number": ROUTED_PAY, "posting_date": "2025-02-20", "source": "Accounts Payable", "document_number": "INV-77",
+     "memo": "Brackwell Tools Ltd inv INV-77", "amount": "500"},
+    {"entry_number": ROUTED_PAY2, "posting_date": "2025-03-01", "source": "Cash Disbursements",
+     "document_number": "PAYREF-0102", "memo": "AP pymt - Brackwell Tools Ltd inv INV-77", "amount": "1200"},
+]
+
+
+def routed_with_entry_documents():
+    case, facts, around = routed_case()
+    invoice = fact("doc-inv", "supplier_invoice", "amount", [ROUTED_PAY], counterparty="INV-77", value="500.00",
+                   label="Total", quote="Total: 500.00")
+    order = fact("doc-pi2", "payment_instruction", "payee_account", [ROUTED_PAY2], counterparty="PAYREF-0102",
+                 value="ACCT-777", label="Beneficiary account", quote="Beneficiary account: ACCT-777")
+    facts += [invoice, order]  # held documents of the entries themselves, outside the evidence
+    return case, facts, around
+
+
+def test_t22b_entry_lines_say_what_the_entry_is_from_the_ledger_and_cite_its_own_document():
+    case, facts, around = routed_with_entry_documents()
+    text = accuse.write_reasoning(case, people(), facts=facts, around=around, ledger=accuse.ListLedger(ROUTED_LEDGER))
+    entries = text.split("Entries:", 1)[1].split("Not to blame:", 1)[0]
+    assert "- AP-0101: the invoice INV-77 of Brackwell Tools Ltd for 500.00 [doc-inv]." in entries
+    assert "- AP-0102: the payment of 1200.00 to Brackwell Tools Ltd on 1 Mar 2025 [doc-pi2]." in entries
+    assert "doc-pi]" not in entries  # the payment instruction of another entry is never this entry's document
+
+
+def test_t22b_an_entry_of_unknown_kind_is_called_the_entry():
+    entries = routed_reasoning().split("Entries:", 1)[1].split("Not to blame:", 1)[0]
+    assert "- AP-0101: the entry for Brackwell Tools Ltd [doc-pi]." in entries
+    assert "the payment for" not in entries
+
+
+UNLISTED_ACCT = "ACCT-888"
+
+
+def unlisted_case():
+    """Lior S. Benwick prepared a wire to 'Larkspur Counsel', a payee on no list, into his own payroll account."""
+    prepared = fact("doc-wire", "wire_instruction", "prepared_by", [GHOST_PAY], CULPRIT, counterparty="WIRE-10",
+                    label="Prepared by", quote="Prepared by: Lior S. Benwick (p-90001)")
+    wire = fact("doc-wire", "wire_instruction", "payee_account", [GHOST_PAY], counterparty="WIRE-10",
+                value=UNLISTED_ACCT, label="Beneficiary account", quote=f"Beneficiary account: {UNLISTED_ACCT}")
+    named = fact("doc-wire", "wire_instruction", "beneficiary", [GHOST_PAY], counterparty="WIRE-10",
+                 label="Beneficiary name", quote="Beneficiary name: Larkspur Counsel")
+    own = fact("doc-slip", "payslip", "payee_account", [OWN_PAY], CULPRIT, counterparty="PAYSLIP-2025-01-1",
+               value=UNLISTED_ACCT, label="Paid to account", quote=f"Paid to account: {UNLISTED_ACCT}")
+    setup = [fact("doc-setup", "payee_setup", "payee_name", [GHOST_PAY, OWN_PAY], counterparty=UNLISTED_ACCT,
+                  label="Payee name as keyed", quote="Payee name as keyed: Larkspur Counsel"),
+             fact("doc-setup", "payee_setup", "field", [GHOST_PAY, OWN_PAY], counterparty=UNLISTED_ACCT,
+                  value="payee setup form", label="Set up from", quote="Set up from: payee setup form"),
+             fact("doc-setup", "payee_setup", "date", [GHOST_PAY, OWN_PAY], counterparty=UNLISTED_ACCT,
+                  value="2025-01-27", label="First paid on", quote="First paid on: 2025-01-27"),
+             fact("doc-setup", "payee_setup", "field", [GHOST_PAY, OWN_PAY], counterparty=UNLISTED_ACCT,
+                  value=OWN_PAY, label="First payment", quote=f"First payment: {OWN_PAY}")]
+    facts = [prepared, wire, named, own, *setup]
+    hyp = Hypothesis(hypothesis_id="H-unlisted", subject_id="Larkspur Counsel", subject_kind="unknown",
+                     subject_name="Larkspur Counsel", scheme="unregistered_payee", lead_ids=["l-1"],
+                     entry_ids=[GHOST_PAY], candidate_person_ids=[CULPRIT])
+    comps = [comp("contradiction", "payments owed to larkspur counsel went to their own account",
+                  [wire.fact_id, own.fact_id], ["doc-wire", "doc-slip"], [GHOST_PAY], route="routed_account"),
+             comp("own_benefit", "prepared it", [prepared.fact_id, own.fact_id], ["doc-wire", "doc-slip"], [GHOST_PAY],
+                  route="arranged_routing")]
+    case = CaseFile(person_id=CULPRIT, hypothesis_id="H-unlisted", lead_id="l-1", hypothesis=hyp, status="ready",
+                    components=comps, component_facts=[prepared, wire, named, own], person_name="Lior S. Benwick",
+                    title="HR business partner", received=sorted({f.document_id for f in facts}))
+    case.scheme_entry_ids = [GHOST_PAY]
+    case.scheme_entry_reasons = {GHOST_PAY: f"wire_instruction doc-wire pays {UNLISTED_ACCT.lower()} for larkspur counsel"}
+    return case, facts
+
+
+def test_t22b_a_payee_on_no_list_is_not_owed_money():
+    case, facts = unlisted_case()
+    text = accuse.write_reasoning(case, people(), facts=facts)
+    opening = text.split("\n", 1)[0]
+    assert opening == ("Lior S. Benwick (p-90001), HR business partner, paid company money to a payee named Larkspur "
+                       "Counsel whose bank account was their own payroll account.")
+    assert "owed to" not in text
+    assert ("The payee setup record for ACCT-888 gives no address and was set up from a payee setup form; the first "
+            "payment into the account, on 27 Jan 2025, was Lior S. Benwick's own payslip PAYSLIP-2025-01-1 "
+            "[doc-setup, doc-slip].") in text
+
+
+def test_t22b_a_listed_payee_is_still_owed_the_money():
+    opening = routed_reasoning().split("\n", 1)[0]
+    assert "had payments owed to Brackwell Tools Ltd (supplier-90010) paid into" in opening
+
+
+def test_t22b_the_whole_message_body_is_quoted():
+    case, facts, clerk = ghost_case()
+    body = "Delivered direct to the line. I signed the receipts myself."
+    said = fact("doc-mail", "entry_correspondence", "statement", [GHOST_PAY], CULPRIT, quote="I signed the receipts myself.",
+                counterparty="Odo T. Marrick (p-90002)", date="2025-04-27", value="says she signed")
+    sent = fact("doc-mail", "entry_correspondence", "sent_message", [GHOST_PAY], CULPRIT, quote=body,
+                counterparty="Odo T. Marrick (p-90002)", value="Re: Deliveries", label="From", date="2025-04-27")
+    sent.details = {"Subject": "Re: Deliveries", "At": "2025-04-27T10:18", "From": "Lior S. Benwick (p-90001)",
+                    "To": "Odo T. Marrick (p-90002)"}
+    facts += [said, sent]  # only the shorter statement is part of the evidence
+    case.components.append(comp("knowledge", "told", [said.fact_id], ["doc-mail"], [GHOST_PAY], route="told_or_asserted"))
+    case.received.append("doc-mail")
+    _, text = built(case, facts, clerk)
+    assert f'"{body}"' in text and text.count("I signed the receipts myself.") == 1
