@@ -19,7 +19,7 @@ import hashlib
 import json
 import os
 import shutil
-import subprocess
+import subprocess  # nosec B404 - runs this same script with sys.executable
 import sys
 import tempfile
 from pathlib import Path
@@ -90,7 +90,7 @@ def worker_practice(data_dir: Path, out: Path) -> None:
     from auditclue.loop import Investigation
     from auditclue.run import ready_payloads
 
-    settings = Settings(token="", gemini_keys=[], base_url="https://offline.invalid")
+    settings = Settings(token="", gemini_keys=[], base_url="https://offline.invalid")  # nosec B106 - empty: offline run
     inv = Investigation("practice", settings, unit_cap=0, dry_run=True, transport=httpx.MockTransport(_refuse_all))
     try:
         inv.prepare()
@@ -146,7 +146,7 @@ def _subprocess(args: list[str], seed: str, log: Path) -> None:
     env = {**os.environ, "PYTHONHASHSEED": seed}
     env.pop("AUDIT_CLUE_DATA_DIR", None)
     with log.open("w", encoding="utf-8") as f:
-        done = subprocess.run([sys.executable, str(Path(__file__).resolve()), *args], cwd=REPO, env=env,
+        done = subprocess.run([sys.executable, str(Path(__file__).resolve()), *args], cwd=REPO, env=env,  # nosec B603
                               stdout=f, stderr=subprocess.STDOUT)
     if done.returncode:
         raise SystemExit(f"worker failed (PYTHONHASHSEED={seed}); see {log}:\n{log.read_text()[-3000:]}")

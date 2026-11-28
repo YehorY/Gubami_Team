@@ -227,7 +227,7 @@ def _parse_us(text: str) -> date:
 
 
 def build(out_root: Path, dataset: str, copies: int, variant: str, documents: int, seed: int) -> dict:
-    rng = random.Random(seed)
+    rng = random.Random(seed)  # nosec B311 - reproducible test data, not security
     case = out_root / dataset
     if case.exists():
         shutil.rmtree(case)

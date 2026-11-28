@@ -188,7 +188,7 @@ class _Page:
         self.carried, self.break_noted = False, True
 
     def _add_row(self, values: list[str], number: int, filled: int, uncertain: bool) -> None:
-        assert self.table is not None
+        assert self.table is not None  # nosec B101 - type narrowing; callers check self.table first
         if self.carried:
             uncertain = True
             if not self.break_noted:
@@ -201,7 +201,7 @@ class _Page:
 
     def table_line(self, number: int, segs: list[tuple[int, str]]) -> bool:
         """Place a line in the open table; False when the line does not belong to it."""
-        assert self.table is not None
+        assert self.table is not None  # nosec B101 - type narrowing; callers check self.table first
         if number - max(self.last_row_line, self.header_line) > _TABLE_GAP:
             return False  # a wide vertical gap ends the table
         if len(segs) == 1 and sum(1 for span in self.spans if _distance(span, segs[0][0], segs[0][0]

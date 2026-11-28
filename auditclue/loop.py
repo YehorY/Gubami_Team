@@ -427,7 +427,7 @@ class Investigation:
         """Held entry -> documents a charged request listed that are not on disk."""
         from auditclue.pbc import PbcGateway
 
-        probe = PbcGateway(self.dataset, Settings(token="", gemini_keys=[]), unit_cap=0, dry_run=True)
+        probe = PbcGateway(self.dataset, Settings(token="", gemini_keys=[]), unit_cap=0, dry_run=True)  # nosec B106
         missing: dict[str, list[str]] = {}
         for entry in dict.fromkeys(e for record in probe.log() for e in record.get("entry_ids") or []):
             gone = [d.document_id for d in probe.documents_for(entry) if not d.path.exists()]

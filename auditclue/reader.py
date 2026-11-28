@@ -447,7 +447,7 @@ def held_documents(dataset: str) -> list[Document]:
     """Every document in the PBC log (entry_ids merged over requests), without any API call."""
     from auditclue.pbc import PbcGateway
 
-    gateway = PbcGateway(dataset, Settings(token="", gemini_keys=[]), unit_cap=0, dry_run=True)
+    gateway = PbcGateway(dataset, Settings(token="", gemini_keys=[]), unit_cap=0, dry_run=True)  # nosec B106
     documents: dict[str, Document] = {}
     for entry in gateway.log():
         for entry_id in entry["entry_ids"]:

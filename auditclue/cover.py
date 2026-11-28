@@ -147,7 +147,7 @@ class _Ledger:
             try:
                 for e, party in books.party_matches(db, table, column).items():
                     self.parties.setdefault(e, party)
-            except Exception:  # noqa: BLE001 - no party table: memos decide
+            except Exception:  # noqa: BLE001 - no party table: memos decide  # nosec B110
                 pass
 
     def accounts(self, r, side: str | None = None) -> list[str]:

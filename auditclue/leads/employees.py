@@ -35,7 +35,7 @@ EMPLOYEE_REQUIRES = [
     "entries.entry_number", "entries.posting_date", "entries.source", "entries.memo", "entries.amount",
     "staff.person_id", "staff.employee_no",
 ]
-TOKEN_SPLIT = "splitByRegexp('[^A-Za-z0-9]+', memo)"
+TOKEN_SPLIT = "splitByRegexp('[^A-Za-z0-9]+', memo)"  # nosec B105 - SQL for memo tokens, not a password
 
 
 def _employee_cte_text(db: chs.Session) -> str:

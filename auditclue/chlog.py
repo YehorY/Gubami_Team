@@ -107,7 +107,7 @@ class JournaledSession:
                 pass
             with open(self._journal, "a", encoding="utf-8") as f:
                 f.write(line)
-        except Exception:  # noqa: BLE001 - the journal must never break a query
+        except Exception:  # noqa: BLE001 - the journal must never break a query  # nosec B110
             pass
 
     def close(self) -> None:
