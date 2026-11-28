@@ -5,7 +5,7 @@ import type { Backend } from "@/data/backend";
 import type { Candidate, Snapshot } from "@/domain/contract";
 import { REASON_LIMITS, REASON_RULES, reasonProblems } from "@/domain/promotion";
 import { findNode } from "@/domain/view";
-import { Caps } from "./ui";
+import { Caps, SeverityLine } from "./ui";
 
 interface Props {
   snapshot: Snapshot;
@@ -46,6 +46,7 @@ export function CandidateCard({ snapshot, candidate: c, backend, run }: Props) {
           <span className="rounded-sm border border-ink px-1.5 text-2xs font-semibold uppercase">promoted</span>
         )}
       </div>
+      {c.severity && <SeverityLine severity={c.severity} />}
       <div className="flex flex-col gap-0.5">
         <span className="text-sm font-semibold">No document shows</span>
         <ul className="list-disc pl-5 text-sm">

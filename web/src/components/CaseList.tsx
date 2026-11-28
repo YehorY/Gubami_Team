@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import type { Hypothesis, Snapshot } from "@/domain/contract";
-import { caseGroup, CASE_GROUPS, matchesSearch, type CaseGroupId } from "@/domain/cases";
+import { caseGroup, CASE_GROUPS, matchesSearch, orderBySeriousness, severityOf, type CaseGroupId } from "@/domain/cases";
 import { findNode, humanize, money } from "@/domain/view";
-import { Caps, StateChip } from "./ui";
+import { BandChip, Caps, StateChip } from "./ui";
 
 interface Props {
   snapshot: Snapshot;
@@ -31,6 +31,7 @@ export function CaseList({ snapshot, hypotheses, selectedId, onSelect }: Props) 
   const currency = snapshot.labels.currency;
   const [filter, setFilter] = useState<CaseGroupId | "all">("all");
   const [query, setQuery] = useState("");
+  const [serious, setSerious] = useState(false);
 
   // `hypotheses` arrive in display order (orderCases); each is grouped once per render.
   const groupOf = new Map(hypotheses.map((h) => [h.hypothesis_id, caseGroup(snapshot, h)]));
@@ -39,10 +40,20 @@ export function CaseList({ snapshot, hypotheses, selectedId, onSelect }: Props) 
   const visible = hypotheses.filter(
     (h) => (filter === "all" || groupOf.get(h.hypothesis_id) === filter) && matchesSearch(snapshot, h, query),
   );
-  const groups = CASE_GROUPS.map((g) => ({
-    ...g,
-    items: visible.filter((h) => groupOf.get(h.hypothesis_id) === g.id),
-  })).filter((g) => g.items.length > 0);
+  const groups = serious
+    ? [
+        {
+          id: "serious",
+          title: "Most serious first",
+          hint: "by band, then documented amount",
+          items: orderBySeriousness(snapshot, visible),
+        },
+      ]
+    : CASE_GROUPS.map((g) => ({
+        ...g,
+        items: visible.filter((h) => groupOf.get(h.hypothesis_id) === g.id),
+      })).filter((g) => g.items.length > 0);
+  const anySeverity = hypotheses.some((h) => severityOf(snapshot, h));
 
   const chip = (id: CaseGroupId | "all", label: string, n: number) => (
     <button
@@ -76,6 +87,12 @@ export function CaseList({ snapshot, hypotheses, selectedId, onSelect }: Props) 
           {chip("all", "All", hypotheses.length)}
           {CASE_GROUPS.filter((g) => counts.get(g.id)).map((g) => chip(g.id, g.filter, counts.get(g.id) ?? 0))}
         </div>
+        {anySeverity && (
+          <label className="flex cursor-pointer items-center gap-1.5 text-xs text-ink2">
+            <input type="checkbox" checked={serious} onChange={(e) => setSerious(e.target.checked)} className="accent-ink" />
+            Most serious first
+          </label>
+        )}
       </div>
       <div className="min-h-0 flex-1 overflow-auto">
       {groups.length === 0 && <div className="px-5 py-4 text-sm text-ink3">No case matches.</div>}
@@ -89,6 +106,7 @@ export function CaseList({ snapshot, hypotheses, selectedId, onSelect }: Props) 
           {group.items.map((h) => {
             const subject = findNode(snapshot, h.subject_id);
             const selected = h.hypothesis_id === selectedId;
+            const severity = severityOf(snapshot, h);
             const people = snapshot.findings
               .filter((f) => f.hypothesis_id === h.hypothesis_id)
               .map((f) => f.accusation.name)
@@ -121,7 +139,10 @@ export function CaseList({ snapshot, hypotheses, selectedId, onSelect }: Props) 
                 </span>
                 <span className="line-clamp-2 text-sm text-pretty text-ink2">{strongestReason(h)}</span>
                 <span className="mt-0.5 flex items-center justify-between gap-3">
-                  <StateChip state={h.state} />
+                  <span className="flex items-center gap-1.5">
+                    <StateChip state={h.state} />
+                    {severity && <BandChip band={severity.band} basis={severity.sentence} />}
+                  </span>
                   <span className="font-mono text-xs text-ink3">{h.evidence_points} evidence pts</span>
                 </span>
               </button>

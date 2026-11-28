@@ -16,7 +16,7 @@ import {
 } from "@/domain/view";
 import { CandidateCard } from "./Candidates";
 import { LookupBox, SchemeBriefDrawer } from "./Research";
-import { Caps, docStatus, HintMark, SectionTitle, StateChip, type ViewerTarget } from "./ui";
+import { Caps, docStatus, HintMark, SectionTitle, SeverityLine, StateChip, type ViewerTarget } from "./ui";
 
 export interface PanelActions {
   review: (
@@ -710,6 +710,11 @@ function Decision(props: {
               {passed ? "✓ " : f.verification_status === "failed" ? "✕ " : ""}verification {humanize(f.verification_status)}
             </span>
           </div>
+          {f.severity && (
+            <div className="mt-1">
+              <SeverityLine severity={f.severity} />
+            </div>
+          )}
         </div>
         {done ? (
           <div className="flex items-center gap-2.5">

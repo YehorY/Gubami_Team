@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { createMockSnapshot } from "../data/mock";
-import { caseGroup, CASE_GROUPS, matchesSearch } from "./cases";
+import { caseGroup, CASE_GROUPS, matchesSearch, orderBySeriousness, orderCases, severityOf } from "./cases";
 import type { Snapshot } from "./contract";
 
 const golden = JSON.parse(
@@ -34,6 +34,22 @@ describe("case groups", () => {
     const mock = createMockSnapshot();
     const h = mock.hypotheses.find((x) => x.hypothesis_id === "H-008")!;
     expect(caseGroup(mock, h)).toBe("strong");
+  });
+});
+
+describe("display order and seriousness (task 25)", () => {
+  it("follows the backend's display_order inside a group", () => {
+    const mock = createMockSnapshot();
+    const open = mock.hypotheses.filter((h) => caseGroup(mock, h) === "open");
+    open.forEach((h, i) => (h.display_order = open.length - i));
+    const shown = orderCases(mock, mock.hypotheses).filter((h) => caseGroup(mock, h) === "open");
+    expect(shown.map((h) => h.hypothesis_id)).toEqual([...open].reverse().map((h) => h.hypothesis_id));
+  });
+
+  it("puts the case with a higher band first when sorted by seriousness", () => {
+    const mock = createMockSnapshot();
+    expect(severityOf(mock, mock.hypotheses.find((h) => h.hypothesis_id === "H-021")!)?.band).toBe("high");
+    expect(orderBySeriousness(mock, mock.hypotheses)[0].hypothesis_id).toBe("H-021");
   });
 });
 
