@@ -493,7 +493,9 @@ def test_a_promoted_strong_candidate_becomes_a_flagged_finding_and_lapses_with_i
     assert CULPRIT not in {f["person_id"] for f in data["findings"]}  # never a finding by itself
     cand = next(c for c in data["candidates"] if c["person_id"] == CULPRIT and c["hypothesis_id"] == case.hypothesis_id)
     assert cand["promotable"] and not cand["refusals"] and not cand["promoted"]
-    assert cand["missing_elements"] == ["knowledge not shown"] and cand["checks"] == accuse.promotion_checks(case)
+    assert cand["missing_elements"] == accuse.missing_elements(case) and len(cand["missing_elements"]) == 1
+    assert cand["missing_elements"][0].endswith("knew the entries were wrong")
+    assert cand["checks"] == accuse.promotion_checks(case)
     assert cand["case_fingerprint"] == accuse.case_fingerprint(case)
 
     client = client_for(out)
@@ -505,9 +507,9 @@ def test_a_promoted_strong_candidate_becomes_a_flagged_finding_and_lapses_with_i
     adapter.export(inv, out)
     data = snapshot_of(out)
     f = next(x for x in data["findings"] if x["person_id"] == CULPRIT)
-    assert f["promoted"] is True and f["missing_elements"] == ["knowledge not shown"]
+    assert f["promoted"] is True and f["missing_elements"] == accuse.missing_elements(case)
     assert f["promotion"]["reason"] == PROMOTION_REASON and f["promotion"]["promoted_by"] == "Avery Q. Ledgerwood"
-    assert f["hypothesis_id"] == case.hypothesis_id and f"\"{PROMOTION_REASON}\"" in f["accusation"]["reasoning"]
+    assert f["hypothesis_id"] == case.hypothesis_id and f["accusation"]["reasoning"].endswith(PROMOTION_REASON)
     assert not accuse.FORBIDDEN.search(f["accusation"]["reasoning"])
     hyp = next(h for h in data["hypotheses"] if h["hypothesis_id"] == case.hypothesis_id)
     assert hyp["state"] == "READY_FOR_REVIEW"

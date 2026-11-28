@@ -526,7 +526,7 @@ def cmd_cases_promote(args: argparse.Namespace) -> None:
             _refuse(f"{args.person} has no case on {args.hypothesis}")
         print("\n".join(_case_lines(case)))
         print("missing elements (the gate did not find them; with a promotion they rest on your judgement):")
-        for label in accuse.missing_elements(case) or ["(none named)"]:
+        for label in accuse.missing_elements(case, inv.people) or ["(none named)"]:
             print(f"  - {label}")
         checks = accuse.promotion_checks(case)
         print("open checks and counter-facts you confirm having read (--ack-all):")
@@ -544,6 +544,10 @@ def cmd_cases_promote(args: argparse.Namespace) -> None:
             print(f"never promotable as it stands: {text}")
         if refusals:
             _refuse("this case cannot be promoted")
+        problem = accuse.reason_problem(args.reason, staff={p.person_id: p.name for p in inv.people.persons()},
+                                        person_id=case.person_id)
+        if problem:
+            _refuse(problem)
         if not args.ack_all:
             _refuse("confirm with --ack-all that you read every check above")
         person = inv.people.by_id(case.person_id)
@@ -597,12 +601,18 @@ def cmd_cases_revoke_promotion(args: argparse.Namespace) -> None:
         state = api._State(s.rows, run_id)
         if (args.hypothesis, args.person) not in state.promotions:
             _refuse(f"{args.person} has no standing promotion on {args.hypothesis}")
+        # void every pending authorisation of the person's finding from the approvals rows alone (the adapter's
+        # finding id is F-<person>), plus the snapshot's promoted finding when the snapshot validates
+        finding_ids = {f"F-{args.person}"}
         for f in (snap.findings if snap is not None and snap.run_id == run_id else []):
-            auth = state.authorization(f)
-            if f.promoted and f.hypothesis_id == args.hypothesis and f.person_id == args.person and auth is not None:
+            if f.promoted and f.hypothesis_id == args.hypothesis and f.person_id == args.person:
+                finding_ids.add(f.finding_id)
+        for fid in sorted(finding_ids):
+            auth = state.auth.get(fid)
+            if auth is not None:
                 s.append(api.AuthorizationRevokedRow(v=1, at=api._iso(time.time()), run_id=run_id,
-                                                     type="authorization_revoked", finding_id=f.finding_id,
-                                                     fingerprint=api.fingerprint(f), batch_id=auth.batch_id,
+                                                     type="authorization_revoked", finding_id=fid,
+                                                     fingerprint=auth.fingerprints[fid], batch_id=auth.batch_id,
                                                      reason=f"promotion revoked: {reason}"))
         s.append(api.CandidatePromotionRevokedRow(v=1, at=api._iso(time.time()), run_id=run_id,
                                                   type="candidate_promotion_revoked", hypothesis_id=args.hypothesis,

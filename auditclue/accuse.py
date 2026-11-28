@@ -641,8 +641,7 @@ def write_reasoning(case: CaseFile, people: PeopleGraph, llm=None, *, facts: Ite
         received |= set(c.received)
     judgement = ""
     if promotion is not None:
-        person = people.by_id(case.person_id)
-        judgement = judgement_sentence(case, promotion, person.name if person else case.person_name or case.person_id)
+        judgement = judgement_sentence(case, promotion, _name(case, people))
         llm = None
     limit = MAX_REASONING - (len(judgement) + 1 if judgement else 0)
     entries = select_entries(case, by_id, people, also=also, ledger=ledger)
@@ -689,8 +688,8 @@ def build_payload(case: CaseFile, people: PeopleGraph, reasoning: str, *, facts:
         if promotion_for(case, {(promotion.hypothesis_id, promotion.person_id): promotion}, people) is not promotion:
             raise ValueError(f"the promotion of {case.person_id}/{case.hypothesis_id} does not hold (other case, "
                              "changed evidence, unacknowledged checks, or a case that can never be promoted)")
-        if f'"{promotion.reason.strip()}' not in (reasoning or ""):
-            raise ValueError("the reasoning of a promoted case must quote the auditor's reason verbatim")
+        if not (reasoning or "").strip().endswith(own_words(promotion.reason)):
+            raise ValueError("the reasoning of a promoted case must end with the auditor's reason, verbatim")
     for c in [case, *also]:
         if c.status != "ready" and not (promotion is not None and c is case):
             raise ValueError(f"case {c.person_id}/{c.hypothesis_id} is {c.status}, not ready")
@@ -829,6 +828,7 @@ class Approval:
     person_id: str = ""
     finding_id: str = ""
     profile: str = ""  # the server's profile ("practice"/"final") for server approvals
+    row: int = -1  # position of the authorising row in the server's approvals file (-1: not from that file)
 
 
 class ApprovalsDamaged(RuntimeError):
@@ -924,7 +924,7 @@ def load_approvals(*, approvals_path: Path | None = None, approved_file: Path | 
             verified = (row["twofa_mode"] == "vonage" and row["twofa_verified"] is True
                         and isinstance(row["challenge_id"], str) and row["challenge_id"] in verified_codes)
             out.append(Approval(fingerprint=str(row["fingerprints"][fid]), source="server", offline=not verified,
-                                finding_id=fid, profile=row["profile"]))
+                                finding_id=fid, profile=row["profile"], row=index))
     if approved_file is not None:
         for item in json.loads(Path(approved_file).read_text(encoding="utf-8")):
             # a preview file the tool wrote is not a second factor: on final it counts as an offline approval
@@ -993,19 +993,29 @@ class ApprovalSource:
 # Review, second factor, authorisation and the sender's checks then apply exactly as for any finding.
 
 PROMOTABLE = "strong_candidate"
-REASON_MIN, REASON_MAX = 30, 600
+REASON_MIN, REASON_MAX = 30, 400
 PROMOTED_BY_MAX = 80
-MISSING = {  # gate element -> (label shown to the auditor, what no document shows, as the reasoning says it)
-    "contradiction": ("contradiction not shown", "that the booking is wrong in substance"),
-    "own_benefit": ("benefit not shown", "a personal gain for {name}"),
-    "motive": ("no documented target", "a target these entries were needed to reach"),
-    "decision": ("decision not shown", "that {name} made or instructed the booking"),
-    "knowledge": ("knowledge not shown", "that {name} knew"),
-    "second_document": ("only one document", "a second document backing these points"),
-    "reviewed_method": ("method for this kind of misstatement not yet reviewed",
-                        "a reviewed method confirming this kind of misstatement"),
+# What no document shows, in the auditor's plain words (fix round 1, I2). `element_wording` is the only mapping from
+# the gate's elements to text; an element it does not know gets a neutral wording, never its internal name.
+ELEMENT_WORDING = {
+    "contradiction": "that the booking is wrong",
+    "own_benefit": "a personal gain for {name}",
+    "motive": "a documented target that depended on these entries",
+    "decision": "that {name} made or instructed the booking",
+    "knowledge": "that {name} knew the entries were wrong",
+    "second_document": "only one document supports these points",
+    "reviewed_method": "this type of misstatement is not accused automatically",
 }
-CONTROL_CHARS = re.compile(r"[\x00-\x1f\x7f]")
+NEUTRAL_WORDING = "a point of the accusation that no document shows"
+ELEMENTS = ("contradiction", "own_benefit", "motive", "decision", "knowledge")
+CONTROL_CHARS = re.compile(r"[\x00-\x1f\x7f\x85  ​-‏⁠﻿]")
+# fix round 1, I3: the reason is shown as the auditor's own words and must not be able to look like a document
+REASON_CHARS = re.compile(r"[A-Za-z0-9 .,;:()\-'/%]+")
+HEDGES = re.compile(r"\b(probabl|suspect|guess|assum|think|maybe|possibl|perhaps|seem|believe|might|presumabl|"
+                    r"apparent|likel|unsure|not sure|i feel|in my view|in my opinion|could have|may have)",
+                    re.IGNORECASE)
+LONG_NUMBER = re.compile(r"\d{5,}")
+OWN_WORDS = "The auditor's stated reason, in the auditor's own words: "
 
 
 class Promotion(BaseModel):
@@ -1018,29 +1028,32 @@ class Promotion(BaseModel):
     reason: str
     acknowledged_checks: list[str] = Field(default_factory=list)
     at: str = ""
+    row: int = -1  # position in the server's approvals file; an authorisation counts only when it is later
 
 
 def case_fingerprint(case: CaseFile) -> str:
-    """SHA-256 of what the promotion rests on: status, components, counter-facts and answers, scheme entries and
-    their reasons, open checks, the held documents and the component facts. Any change lapses the promotion."""
+    """SHA-256 of what the promotion rests on: status, scheme and lead patterns, components, counter-facts and answers,
+    scheme entries and their reasons, open checks, document requests, the held documents and the component facts.
+    Any change lapses the promotion."""
     facts = {f.fact_id: {"fact_id": f.fact_id, "document_id": f.document_id, "kind": f.kind, "quote": f.quote,
                          "value": f.value, "person_id": f.person_id, "resolution": f.resolution,
                          "established": established(f)}
              for f in [*case.component_facts, *case.supporting]}
     docs = {d for c in case.components for d in c.document_ids}
     data = {"hypothesis_id": case.hypothesis_id, "person_id": case.person_id, "status": case.status,
+            "scheme": case.hypothesis.scheme, "patterns": sorted({lr.pattern for lr in case.hypothesis.leads}),
             "components": sorted((c.model_dump(mode="json") for c in case.components),
                                  key=lambda d: json.dumps(d, sort_keys=True)),
             "counter": sorted((c.model_dump(mode="json") for c in case.counter), key=lambda d: d["counter_id"]),
             "answers": dict(sorted(case.answers.items())), "scheme_entry_ids": sorted(case.scheme_entry_ids),
             "scheme_entry_reasons": dict(sorted(case.scheme_entry_reasons.items())),
-            "open_checks": list(case.open_checks), "received": sorted(set(case.received) & docs),
-            "facts": [facts[k] for k in sorted(facts)]}
+            "open_checks": list(case.open_checks), "document_requests": list(case.document_requests),
+            "received": sorted(set(case.received) & docs), "facts": [facts[k] for k in sorted(facts)]}
     return hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()
 
 
 def _missing_keys(case: CaseFile) -> list[str]:
-    """The elements the gate did not find (keys of MISSING), read with the gate's own rules."""
+    """The elements the gate did not find (keys of ELEMENT_WORDING), read with the gate's own rules."""
     from auditclue.gate import CORE, ROUTE_B, ROUTE_B_MAX_STATUS, present, route_a_complete
 
     have = present(case)
@@ -1061,9 +1074,20 @@ def _missing_keys(case: CaseFile) -> list[str]:
     return keys
 
 
-def missing_elements(case: CaseFile) -> list[str]:
-    """What the gate did not find, in short labels (e.g. "no documented target", "benefit not shown")."""
-    return [MISSING[k][0] for k in _missing_keys(case)]
+def _name(case: CaseFile, people: PeopleGraph | None = None) -> str:
+    person = people.by_id(case.person_id) if people is not None else None
+    return (person.name if person else "") or case.person_name or case.person_id
+
+
+def element_wording(key: str, name: str) -> str:
+    """Plain wording for one element the gate did not find; a neutral wording for one it does not know."""
+    return ELEMENT_WORDING.get(key, NEUTRAL_WORDING).format(name=name)
+
+
+def missing_elements(case: CaseFile, people: PeopleGraph | None = None) -> list[str]:
+    """What the gate did not find, in plain auditor language (e.g. "a personal gain for <name>")."""
+    name = _name(case, people)
+    return list(dict.fromkeys(element_wording(k, name) for k in _missing_keys(case)))
 
 
 def promotion_checks(case: CaseFile) -> list[str]:
@@ -1071,8 +1095,18 @@ def promotion_checks(case: CaseFile) -> list[str]:
     return list(dict.fromkeys([*case.open_checks, *(c.question for c in case.counter)]))
 
 
-def reason_problem(text) -> str | None:
-    """Why `text` cannot be a promotion reason (None when it can). It is quoted verbatim in the reasoning."""
+def _name_tokens(name: str) -> set[str]:
+    return {w for w in re.findall(r"[A-Za-z][A-Za-z'-]+", name or "") if len(w) >= 3}
+
+
+def reason_problem(text, *, staff: dict[str, str] | None = None, person_id: str | None = None) -> str | None:
+    """Why `text` cannot be a promotion reason (None when it can). The reason ends the reasoning as the auditor's own
+    words, so it is refused (never cleaned) when it could read like a documented fact: only ASCII letters, digits,
+    spaces and . , ; : ( ) - ' / %; no quotation marks, separators, zero-width or control characters; no document,
+    entry, account or person ids; no staff member other than the accused (`staff`: person id -> name); no hedge and no
+    word the reasoning forbids, also once punctuation between letters is removed (after NFKC)."""
+    import unicodedata
+
     if not isinstance(text, str):
         return "the reason must be text"
     t = text.strip()
@@ -1080,14 +1114,30 @@ def reason_problem(text) -> str | None:
         return f"the reason must be at least {REASON_MIN} characters, in the auditor's own words"
     if len(t) > REASON_MAX:
         return f"the reason must be at most {REASON_MAX} characters"
-    if CONTROL_CHARS.search(t):
-        return "the reason must be one line without control characters"
-    if '"' in t:
-        return "the reason must not contain double quotes (the reasoning quotes it)"
-    m = FORBIDDEN.search(t)
-    if m:
-        return f"the reason uses a word that does not belong in an accusation ({m.group(0)!r})"
+    if not REASON_CHARS.fullmatch(t):
+        return ("the reason may use only letters, digits, spaces and . , ; : ( ) - ' / % (no quotation marks, line "
+                "breaks or special characters)")
+    folded = unicodedata.normalize("NFKC", t)
+    joined = re.sub(r"(?<=[A-Za-z])[^A-Za-z\s]+(?=[A-Za-z])", "", folded)
+    for candidate in (folded, joined):
+        m = FORBIDDEN.search(candidate) or HEDGES.search(candidate)
+        if m:
+            return f"the reason uses a word that does not belong in an accusation ({m.group(0)!r}); state what you found"
+    if ID_TOKEN.search(t) or LONG_NUMBER.search(t):
+        return "the reason must not cite document, entry, account or person numbers; the reasoning cites the documents"
+    if staff:
+        own = _name_tokens(staff.get(person_id or "", ""))
+        for pid, name in staff.items():
+            if pid == person_id or not name:
+                continue
+            words = _name_tokens(name) - own
+            if name.lower() in t.lower() or any(re.search(rf"\b{re.escape(w)}\b", t) for w in words):
+                return "the reason must not name a staff member other than the person accused"
     return None
+
+
+def _staff(people: PeopleGraph | None) -> dict[str, str] | None:
+    return {p.person_id: p.name for p in people.persons()} if people is not None else None
 
 
 def promotion_refusals(case: CaseFile, people: PeopleGraph | None = None) -> list[str]:
@@ -1101,10 +1151,11 @@ def promotion_refusals(case: CaseFile, people: PeopleGraph | None = None) -> lis
     for c in unanswered(case):
         out.append(f"blocking counter-fact ({c.kind}): {c.question}")
     by_id = {f.fact_id: f for f in case.component_facts}
-    if not any(i in by_id and established(by_id[i]) for c in case.components for i in c.fact_ids):
+    cited = {i for c in case.components for i in c.fact_ids}
+    if not any(i in by_id and established(by_id[i]) for i in cited):
         out.append("no evidence component rests on an established fact")
-    if not any(resolved(f) and f.person_id == case.person_id for f in [*case.component_facts, *case.supporting]):
-        out.append("no established fact links this person by ID or exact staff name")
+    if not any(resolved(by_id[i]) and by_id[i].person_id == case.person_id for i in cited if i in by_id):
+        out.append("no established fact of the evidence links this person by ID or exact staff name")
     if not case.scheme_entry_ids:
         out.append("no ledger entry is tied to the scheme by a document")
     if not {d for c in case.components for d in c.document_ids} & set(case.received):
@@ -1128,20 +1179,40 @@ def promotion_for(case: CaseFile, promotions: dict | None, people: PeopleGraph |
         return None
     if p.case_fingerprint != case_fingerprint(case) or sorted(p.acknowledged_checks) != sorted(promotion_checks(case)):
         return None
-    if reason_problem(p.reason) or p.reason != p.reason.strip() or not p.promoted_by.strip():
+    if reason_problem(p.reason, staff=_staff(people), person_id=case.person_id) or p.reason != p.reason.strip() \
+            or not p.promoted_by.strip():
         return None
     if promotion_refusals(case, people):
         return None
     return p
 
 
+def own_words(reason: str) -> str:
+    """How the reasoning ends: the auditor's reason, introduced as their own words, as the very last element."""
+    reason = reason.strip()
+    return OWN_WORDS + reason + ("" if reason.endswith(".") else ".")
+
+
 def judgement_sentence(case: CaseFile, promotion: Promotion, name: str) -> str:
-    """One sentence: which element rests on the auditor's judgement, with their reason quoted verbatim."""
-    phrases = [MISSING[k][1].format(name=name) for k in _missing_keys(case)]
-    joined = phrases[0] if len(phrases) == 1 else ", ".join(phrases[:-1]) + " or " + phrases[-1]
-    reason = promotion.reason.strip()
-    return (f"No document shows {joined}; the auditor concluded, on their own judgement and not on a document, that "
-            f"{name} is responsible, because: \"{reason}\"" + ("" if reason[-1] in ".!?" else "."))
+    """The closing part: what rests on the auditor's judgement, in plain words, then their reason as the last element."""
+    keys = _missing_keys(case)
+    parts = []
+    if "second_document" in keys:
+        parts.append(element_wording("second_document", name)[0].upper() + element_wording("second_document", name)[1:]
+                     + ".")
+    if "reviewed_method" in keys:  # every element documented; this type is never accused automatically
+        parts.append(f"The documents show the misstatement, the target, the decision and that {name} knew; no document "
+                     f"shows a payment to {name}.")
+        parts.append("This type of misstatement is not accused automatically; an auditor reviewed the documents above "
+                     f"and concluded that {name} is responsible.")
+    else:
+        phrases = list(dict.fromkeys(element_wording(k, name) for k in keys if k != "second_document"))
+        if phrases:
+            joined = phrases[0] if len(phrases) == 1 else ", ".join(phrases[:-1]) + " or " + phrases[-1]
+            parts.append(f"No document shows {joined}.")
+        parts.append(f"That {name} is responsible therefore rests on the auditor's judgement.")
+    parts.append(own_words(promotion.reason))
+    return " ".join(parts)
 
 
 def load_promotions(path: Path, run_id: str | None) -> dict[tuple[str, str], Promotion]:
@@ -1152,7 +1223,7 @@ def load_promotions(path: Path, run_id: str | None) -> dict[tuple[str, str], Pro
     if not Path(path).exists():
         return {}
     out: dict[tuple[str, str], Promotion] = {}
-    for row in read_server_approvals(Path(path)):
+    for index, row in enumerate(read_server_approvals(Path(path))):
         if row["run_id"] != run_id or row["type"] not in PROMOTION_STRINGS:
             continue
         key = (row["hypothesis_id"], row["person_id"])
@@ -1160,7 +1231,7 @@ def load_promotions(path: Path, run_id: str | None) -> dict[tuple[str, str], Pro
             out[key] = Promotion(hypothesis_id=row["hypothesis_id"], person_id=row["person_id"],
                                  case_fingerprint=row["case_fingerprint"], promoted_by=row["promoted_by"],
                                  reason=row["reason"], acknowledged_checks=list(row["acknowledged_checks"]),
-                                 at=row["at"])
+                                 at=row["at"], row=index)
         else:
             out.pop(key, None)
     return out
@@ -1209,9 +1280,18 @@ def check_send(dataset: str, payload: dict, case: CaseFile, *, also: Iterable[Ca
             if promoted is None:
                 raise AccuseRefused(f"case {c.person_id}/{c.hypothesis_id} is a strong candidate with no standing "
                                     "promotion for its current evidence (never promoted, revoked or lapsed)")
-            if f'"{promoted.reason.strip()}' not in (payload.get("reasoning") or ""):
-                raise AccuseRefused(f"case {c.person_id}/{c.hypothesis_id}: the reasoning does not quote the auditor's "
-                                    "promotion reason")
+            if not (payload.get("reasoning") or "").strip().endswith(own_words(promoted.reason)):
+                raise AccuseRefused(f"case {c.person_id}/{c.hypothesis_id}: the reasoning does not end with the "
+                                    "auditor's promotion reason")
+            # fix round 1, I1 + I4: only a server authorisation recorded after this very promotion, verified on final
+            approvals = [a for a in approvals if a.source == "server" and a.row > promoted.row]
+            if approved_for(payload, case, also, approvals) is None:
+                raise AccuseRefused(f"{payload.get('name')}: a promoted case is sent only on a server authorisation "
+                                    "recorded after its promotion (a preview file or an older authorisation never "
+                                    "counts)")
+            if dataset == "final" and approved_for(payload, case, also, approvals).offline:
+                raise AccuseRefused(f"{payload.get('name')}: on final a promoted case needs an authorisation with a "
+                                    "real second factor (offline is never accepted for it)")
             continue
         raise AccuseRefused(f"case {c.person_id}/{c.hypothesis_id} is {c.status}; only a ready case is accused")
     if dataset == "final" and not (allow_final and confirm):

@@ -510,9 +510,11 @@ class _State:
         self.challenge: OtpIssuedRow | None = None
         self.attempts = 0
         self.consumed = False
-        for row in rows:
+        self.position: dict[int, int] = {}  # id(row) -> line order, to bind decisions to the promotion they follow
+        for index, row in enumerate(rows):
             if row.run_id != run_id:
                 continue
+            self.position[id(row)] = index
             if isinstance(row, ReviewRow):
                 self.reviews[row.finding_id] = row
             elif isinstance(row, AccusationAuthorizedRow):
@@ -536,7 +538,17 @@ class _State:
 
     def authorization(self, f: Finding) -> AccusationAuthorizedRow | None:
         row = self.auth.get(f.finding_id)
-        return row if row is not None and row.fingerprints.get(f.finding_id) == fingerprint(f) else None
+        if row is None or row.fingerprints.get(f.finding_id) != fingerprint(f) or not self.after_promotion(f, row):
+            return None
+        return row
+
+    def after_promotion(self, f: Finding, row: Any) -> bool:
+        """For a promoted finding, a review or authorisation counts only when recorded after its standing promotion
+        (fix round 1, I4): one made before it, or before a newer promotion, is void."""
+        if not f.promoted:
+            return True
+        promoted = self.promotions.get((f.hypothesis_id, f.person_id))
+        return promoted is not None and self.position.get(id(row), -1) > self.position.get(id(promoted), -1)
 
     def promotion_holds(self, f: Finding) -> bool:
         """A finding the gate made ready, or a promoted one whose promotion still stands as recorded."""
@@ -817,7 +829,7 @@ def create_app(
                 or f.external_status != "not_accused":
             return f.review
         row = state.reviews.get(f.finding_id)
-        if row is None or row.fingerprint != fingerprint(f):
+        if row is None or row.fingerprint != fingerprint(f) or not state.after_promotion(f, row):
             return f.review
         return Review(decision=row.decision, reason=row.reason, at=row.at)
 
@@ -1138,7 +1150,8 @@ def create_app(
             by = body.promoted_by.strip()
             if not by or CONTROL_CHARS.search(by):
                 raise ApiError(400, "promoted_by_required", "Name the auditor who promotes (one line).")
-            problem = reason_problem(body.reason)
+            staff = {n.person_id: n.label for n in snap.nodes if n.kind == "person" and n.person_id}
+            problem = reason_problem(body.reason, staff=staff, person_id=body.person_id)
             if problem:
                 raise ApiError(400, "reason_invalid", problem[0].upper() + problem[1:] + ".")
             standing = state.promotions.get((hypothesis_id, body.person_id))
@@ -1155,10 +1168,11 @@ def create_app(
             log.info("candidate promoted (nothing sent): %s on %s", body.person_id, hypothesis_id)
             return JSONResponse({
                 "hypothesis_id": hypothesis_id, "person_id": body.person_id, "status": "promoted", "at": row.at,
-                "case_fingerprint": row.case_fingerprint,
-                "notice": "Promotion recorded. Nothing was sent or authorised. The finding appears, flagged as "
-                          "promoted, after the next export; it then needs review, the second factor and "
-                          "authorisation like any finding."})
+                "case_fingerprint": row.case_fingerprint, "provisional": True,
+                "notice": "Promotion recorded, provisionally: the server cannot re-check the case itself, so the next "
+                          "export re-checks it against the live evidence. Nothing was sent or authorised. The finding "
+                          "appears, flagged as promoted, after the next export; it then needs review, the second "
+                          "factor and authorisation like any finding."})
 
     @app.post("/candidates/{hypothesis_id}/promotion/revoke")
     def post_revoke_promotion(hypothesis_id: str, body: RevokePromotionBody) -> JSONResponse:

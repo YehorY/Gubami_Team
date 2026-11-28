@@ -812,7 +812,7 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
         if primary.status != "ready":  # a strong candidate an auditor promoted (ready_payloads checked it holds)
             holds = promotions[(primary.hypothesis_id, pid)]
             promoted_keys.add((primary.hypothesis_id, pid))
-            finding |= {"promoted": True, "missing_elements": accuse.missing_elements(primary),
+            finding |= {"promoted": True, "missing_elements": accuse.missing_elements(primary, people),
                         "promotion": {"promoted_by": holds.promoted_by, "reason": holds.reason, "at": _ts(holds.at),
                                       "case_fingerprint": holds.case_fingerprint}}
         findings.append(finding)
@@ -844,7 +844,8 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
             notes.append(f"{c.person_id} on {c.hypothesis_id}: promoted, but no accusation could be built for it")
         candidates.append({"hypothesis_id": c.hypothesis_id, "person_id": c.person_id,
                            "employee_no": person.employee_no if person else "", "status": c.status,
-                           "case_fingerprint": accuse.case_fingerprint(c), "missing_elements": accuse.missing_elements(c),
+                           "case_fingerprint": accuse.case_fingerprint(c),
+                           "missing_elements": accuse.missing_elements(c, people),
                            "checks": accuse.promotion_checks(c), "refusals": refusals, "promotable": not refusals,
                            "promoted": key in promoted_keys and not refusals})
 

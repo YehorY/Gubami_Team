@@ -21,6 +21,8 @@ from auditclue.models import Person
 from auditclue.people import PeopleGraph
 
 RUN = "run-1"
+KNEW = "that Lior S. Benwick knew the entries were wrong"
+TARGET = "a documented target that depended on these entries"
 REASON = "The payroll lead confirmed in our interview that only Lior keyed these records and kept the new account."
 
 
@@ -123,9 +125,9 @@ def test_case_fingerprint_is_stable_and_changes_with_the_evidence():
 
 def test_missing_elements_name_what_the_gate_did_not_find():
     case, _, _ = strong_case()
-    assert accuse.missing_elements(case) == ["knowledge not shown"]
+    assert accuse.missing_elements(case) == ["that Lior S. Benwick knew the entries were wrong"]
     route_b, _, _ = strong_case(scheme="period_shift")
-    assert accuse.missing_elements(route_b) == ["no documented target"]
+    assert accuse.missing_elements(route_b) == ["a documented target that depended on these entries"]
 
 
 def test_the_checks_to_acknowledge_are_the_open_checks_and_counter_texts():
@@ -144,10 +146,10 @@ def test_a_promoted_strong_candidate_gets_a_payload_whose_reasoning_names_the_ju
     payload, reasoning = promoted_built(case, facts, clerk)
     assert case.status == "strong_candidate"  # the gate's status never changes
     assert payload["transaction_ids"] == [ta.GHOST_PAY, ta.GHOST_PAY2] and payload["document_ids"]
-    assert f'"{REASON}"' in reasoning  # verbatim
-    judgement = [s for s in accuse._sentences(reasoning) if "judgement" in s]
-    assert len(judgement) == 1 and judgement[0].startswith("No document shows that Lior S. Benwick knew")
-    assert "the auditor concluded" in judgement[0] and REASON in judgement[0]
+    assert reasoning.endswith(f"The auditor's stated reason, in the auditor's own words: {REASON}")  # verbatim, last
+    assert f"No document shows {KNEW}. That Lior S. Benwick is responsible therefore rests on the auditor's " \
+           "judgement." in reasoning
+    assert reasoning.count("judgement") == 1
     assert not accuse.FORBIDDEN.search(reasoning)
     assert "_" not in re.sub(r"[\w.-]*\d[\w.-]*", "", reasoning)  # no internal names
     assert "Avery" not in reasoning  # the auditor's own name is not sent
@@ -159,8 +161,8 @@ def test_a_promoted_strong_candidate_gets_a_payload_whose_reasoning_names_the_ju
 def test_route_b_says_no_document_shows_the_target():
     case, facts, clerk = strong_case(scheme="period_shift")
     _, reasoning = promoted_built(case, facts, clerk)
-    judgement = next(s for s in accuse._sentences(reasoning) if "judgement" in s)
-    assert judgement.startswith("No document shows a target these entries were needed to reach")
+    assert "No document shows a documented target that depended on these entries. That Lior S. Benwick is responsible therefore rests on the auditor's " \
+           "judgement." in reasoning
 
 
 def test_without_a_promotion_a_strong_candidate_gets_no_payload():
@@ -392,7 +394,7 @@ def test_on_final_a_promoted_finding_needs_the_same_approval_and_second_factor(t
                            transport=ta.transport(calls), **kw)
 
     only_promoted = write(tmp_path, [promo_row(case)])
-    with pytest.raises(accuse.AccuseRefused, match="no approval"):
+    with pytest.raises(accuse.AccuseRefused, match="server authorisation"):
         final(only_promoted)
     offline = authorised_file(tmp_path, case, payload, mode="offline", verified=False, profile="final")
     with pytest.raises(accuse.AccuseRefused, match="second factor"):
@@ -458,7 +460,7 @@ def test_cli_promote_prints_every_check_and_records_one_row(cli_env, monkeypatch
     cli.main(promote_argv(case, run_dir, "--ack-all"))
     out = capsys.readouterr().out
     assert "Was the record change requested in writing by the payroll lead?" in out
-    assert "knowledge not shown" in out and "nothing was sent" in out.lower()
+    assert "that Lior S. Benwick knew the entries were wrong" in out and "nothing was sent" in out.lower()
     rows = rows_of(run_dir)
     assert len(rows) == 1 and rows[0]["type"] == "candidate_promoted" and rows[0]["run_id"] == RUN
     assert rows[0]["reason"] == REASON and rows[0]["case_fingerprint"] == accuse.case_fingerprint(case)
@@ -514,3 +516,211 @@ def test_the_plain_cases_command_still_parses(monkeypatch, capsys):
     monkeypatch.setattr(cli, "cmd_cases", lambda args: seen.update(dataset=args.dataset, status=args.status))
     cli.main(["cases", "practice", "--status", "strong_candidate"])
     assert seen == {"dataset": "practice", "status": "strong_candidate"}
+
+
+# ------------------------------------------------------------------ fix round 1 (review 1: I1-I4, minors)
+
+
+def auth_rows(case, payload, *, profile="final", fid="F-1", mode="vonage", verified=True):
+    fp = accuse.approval_fingerprint(case.hypothesis_id, case.person_id, payload)
+    rows = [{"v": 1, "type": "otp_consumed", "run_id": RUN, "at": "2026-11-29T09:05:00Z", "challenge_id": "c-1",
+             "reason": "verified"}] if verified else []
+    return rows + [{"v": 1, "type": "accusation_authorized", "run_id": RUN, "at": "2026-11-29T09:06:00Z",
+                    "batch_id": "B-1", "profile": profile, "twofa_mode": mode, "twofa_verified": verified,
+                    "challenge_id": "c-1" if verified else None, "finding_ids": [fid], "fingerprints": {fid: fp}}]
+
+
+def try_send(tmp_path, case, payload, rows, *, dataset="final", preview=False, **kw):
+    path = write(tmp_path, rows)
+    approved = None
+    if preview:
+        approved = tmp_path / "preview.json"
+        approved.write_text(json.dumps([accuse.preview_record(case, payload)]), encoding="utf-8")
+    calls = []
+    try:
+        accuse.send(dataset, payload, ta.SETTINGS, case=case, allow_final=True, confirm=True, transport=ta.transport(calls),
+                    approvals=accuse.ApprovalSource(approvals_path=path, approved_file=approved, run_id=RUN), **kw)
+        return "sent", calls
+    except accuse.AccuseRefused as exc:
+        return str(exc), calls
+
+
+@pytest.mark.parametrize("dataset, kw", [("practice", {}), ("final", {}), ("final", {"accept_offline_approval": True})])
+def test_i1_a_preview_file_never_approves_a_promoted_case(tmp_path, dataset, kw):
+    case, facts, clerk = strong_case()
+    payload, _ = promoted_built(case, facts, clerk)
+    outcome, calls = try_send(tmp_path, case, payload, [promo_row(case)], dataset=dataset, preview=True, **kw)
+    assert outcome != "sent" and "server authorisation" in outcome and calls == []
+
+
+def test_i1_a_list_approval_from_a_preview_never_approves_a_promoted_case():
+    case, facts, clerk = strong_case()
+    payload, _ = promoted_built(case, facts, clerk)
+    promo = promotion(case)
+    cli_approval = [accuse.Approval(fingerprint=accuse.approval_fingerprint(case.hypothesis_id, case.person_id, payload),
+                                    source="cli", offline=True)]
+    calls = []
+    with pytest.raises(accuse.AccuseRefused, match="server authorisation"):
+        accuse.send("practice", payload, ta.SETTINGS, case=case, approvals=cli_approval, transport=ta.transport(calls),
+                    promotions={(case.hypothesis_id, case.person_id): promo})
+    assert calls == []
+
+
+def test_i1_on_final_an_offline_server_authorisation_never_sends_a_promoted_case(tmp_path):
+    case, facts, clerk = strong_case()
+    payload, _ = promoted_built(case, facts, clerk)
+    rows = [promo_row(case), *auth_rows(case, payload, mode="offline", verified=False)]
+    outcome, calls = try_send(tmp_path, case, payload, rows, accept_offline_approval=True)
+    assert outcome != "sent" and "second factor" in outcome and calls == []
+    outcome, calls = try_send(tmp_path, case, payload, [promo_row(case), *auth_rows(case, payload)])
+    assert outcome == "sent" and len(calls) == 1
+
+
+def full_route_b(single_document=False):
+    case, facts, clerk = strong_case(scheme="period_shift")
+    case.components.append(ta.comp("motive", "a bonus plan pays on the quarter's revenue", [facts[0].fact_id],
+                                   ["doc-ch1"], [ta.GHOST_PAY], route="target_motive"))
+    if single_document:
+        for c in case.components:
+            c.document_ids = ["doc-ch1"]
+    cited = {i for c in case.components for i in c.fact_ids}
+    case.component_facts = [f for f in facts if f.fact_id in cited]
+    return case, facts, clerk
+
+
+INTERNAL = re.compile(r"reviewed method|second document backing|route|target_motive|statement-scheme|capped|gate|"
+                      r"\bB[123]\b|held_true|self_dealing|own_benefit|cross", re.IGNORECASE)
+
+
+def test_i2_route_b_with_every_element_says_plainly_what_rests_on_judgement():
+    case, facts, clerk = full_route_b()
+    assert not accuse.promotion_refusals(case, ta.people())
+    labels = accuse.missing_elements(case)
+    assert labels and not any(INTERNAL.search(x) for x in labels)
+    _, reasoning = promoted_built(case, facts, clerk)
+    tail = reasoning[reasoning.index("The documents show the misstatement"):]
+    assert tail.startswith("The documents show the misstatement, the target, the decision and that Lior S. Benwick knew; "
+                           "no document shows a payment to Lior S. Benwick. This type of misstatement is not accused "
+                           "automatically; an auditor reviewed the documents above and concluded that Lior S. Benwick "
+                           "is responsible.")
+    assert tail.endswith(f"The auditor's stated reason, in the auditor's own words: {REASON}")
+    assert not INTERNAL.search(tail) and not accuse.FORBIDDEN.search(reasoning)
+
+
+def test_i2_a_single_document_is_said_plainly():
+    case, facts, clerk = full_route_b(single_document=True)
+    _, reasoning = promoted_built(case, facts, clerk)
+    assert "Only one document supports these points." in reasoning
+    assert not INTERNAL.search(reasoning[reasoning.index("Only one document"):])
+    assert "only one document supports these points" in accuse.missing_elements(case)
+
+
+def test_i2_every_element_has_plain_wording_and_unknown_ones_a_neutral_sentence():
+    for key in ("contradiction", "own_benefit", "motive", "decision", "knowledge", "second_document",
+                "reviewed_method", "something_new"):
+        text = accuse.element_wording(key, "Lior S. Benwick")
+        assert text and not INTERNAL.search(text) and "something_new" not in text and "_" not in text
+    assert accuse.element_wording("own_benefit", "Lior S. Benwick") == "a personal gain for Lior S. Benwick"
+
+
+@pytest.mark.parametrize("reason", [
+    "she told me so.” The bank statement doc-ps2 shows the money reached her own account. “End",
+    "it is obvious from the file. (payslip doc-ps1 shows a receipt of 9,999.00 on PR-0002)",
+    "first line of the reason is here Second paragraph: the documents show a transfer.",
+    "a line paragraph separator inside the reason text here.",
+    "a next-line\u0085character inside the reason text right here.",
+    "Odo T. Marrick is the one who really did this in my view, not Lior.",
+    "Marrick is the one who really did this in my view, not the accused.",
+    "I am con​fident she knew of the account change at the time it was made.",
+    "I am con.fident she knew of the account change at the time it was made.",
+    "She probably knew of the change, given her role in the payroll team.",
+    "I suspect she knew of the change, given her role in the payroll team.",
+    "My guess is that nobody else could have changed the record that day.",
+    "Maybe she knew; she was the only one with access to the record that day.",
+    "She possibly knew; she was the only one with access to the record that day.",
+    "The interview with person p-90002 confirmed the change was not requested.",
+    "The ledger entry 2025000123 was keyed by her alone after the meeting.",
+    "She said ‘yes’ in the interview with the payroll lead last week.",
+    "She said «yes» in the interview with the payroll lead last week.",
+    "The payroll lead confirmed in our interview — only she keyed the records.",
+    "x" * 401,
+])
+def test_i3_a_reason_that_could_imitate_a_documented_fact_is_refused(reason):
+    staff = {p.person_id: p.name for p in ta.people().persons()}
+    assert accuse.reason_problem(reason, staff=staff, person_id=ta.CULPRIT), reason
+    case, _, _ = strong_case()
+    assert accuse.promotion_for(case, {(case.hypothesis_id, case.person_id): promotion(case, reason=reason)},
+                                ta.people()) is None
+
+
+def test_i3_a_plain_reason_naming_the_accused_is_accepted():
+    staff = {p.person_id: p.name for p in ta.people().persons()}
+    for reason in (REASON, "Lior S. Benwick admitted in the interview of 12/11 that the account is his (100% sure).",
+                   "The payroll lead's written statement: only Lior keyed these records; nobody else had access."):
+        assert accuse.reason_problem(reason, staff=staff, person_id=ta.CULPRIT) is None, reason
+
+
+def test_i3_the_reason_is_the_last_element_of_the_reasoning():
+    case, facts, clerk = strong_case()
+    payload, reasoning = promoted_built(case, facts, clerk)
+    assert reasoning.endswith(f"The auditor's stated reason, in the auditor's own words: {REASON}")
+    tampered = {**payload, "reasoning": reasoning + " The bank statement shows more."}
+    with pytest.raises(accuse.AccuseRefused, match="promot"):
+        accuse.check_send("practice", tampered, case, approvals=ta.approve(case, tampered),
+                          promotions={(case.hypothesis_id, case.person_id): promotion(case)})
+
+
+def later(row, **kw):
+    return {**row, "at": "2026-11-29T11:00:00Z", **kw}
+
+
+@pytest.mark.parametrize("name", ["authorisation before the promotion", "promoted again by another auditor",
+                                  "revoked and promoted again with the same words", "a later row with the same words"])
+def test_i4_an_authorisation_is_bound_to_the_promotion_it_was_given_for(tmp_path, name):
+    case, facts, clerk = strong_case()
+    payload, _ = promoted_built(case, facts, clerk)
+    good, auth = promo_row(case), auth_rows(case, payload)
+    rows = {"authorisation before the promotion": [*auth, good],
+            "promoted again by another auditor": [good, *auth, later(good, promoted_by="Somebody Else")],
+            "revoked and promoted again with the same words": [good, *auth, revoke_row(case), later(good)],
+            "a later row with the same words": [good, *auth, later(good)]}[name]
+    outcome, calls = try_send(tmp_path, case, payload, rows)
+    assert outcome != "sent" and calls == []
+    outcome, calls = try_send(tmp_path, case, payload, [*rows, *auth])  # a new authorisation after it: sendable
+    assert outcome == "sent" and len(calls) == 1
+
+
+def test_i4_cli_revoke_without_a_valid_snapshot_voids_the_authorisation(tmp_path, monkeypatch):
+    case, facts, clerk = strong_case()
+    payload, _ = promoted_built(case, facts, clerk)
+    run_dir = tmp_path / "out" / "final"
+    run_dir.mkdir(parents=True)
+    (run_dir / "snapshot.json").write_text(json.dumps({"run_id": RUN, "note": "not a full snapshot"}))
+    path = write(run_dir, [promo_row(case), *auth_rows(case, payload, fid=f"F-{case.person_id}")])
+    cli.main(["cases", "revoke-promotion", "final", "--hypothesis", case.hypothesis_id, "--person", case.person_id,
+              "--by", "Avery Q. Ledgerwood", "--reason", "withdrawn", "--run-dir", str(run_dir)])
+    types = [json.loads(x)["type"] for x in path.read_text().splitlines()]
+    assert types[-2:] == ["authorization_revoked", "candidate_promotion_revoked"]
+    with path.open("a", encoding="utf-8") as handle:  # promoted again, no new review, code or authorisation
+        handle.write(json.dumps(later(promo_row(case), promoted_by="Somebody Else")) + "\n")
+    calls = []
+    with pytest.raises(accuse.AccuseRefused):
+        accuse.send("final", payload, ta.SETTINGS, case=case, allow_final=True, confirm=True,
+                    approvals=accuse.ApprovalSource(approvals_path=path, run_id=RUN), transport=ta.transport(calls))
+    assert calls == []
+
+
+def test_m1_the_scheme_is_part_of_the_case_fingerprint():
+    case, _, _ = strong_case()
+    before = accuse.case_fingerprint(case)
+    case.hypothesis.scheme = "period_shift"
+    assert accuse.case_fingerprint(case) != before
+
+
+def test_m2_the_person_link_must_be_a_component_fact():
+    case, _, _ = strong_case()
+    linked = [f for f in case.component_facts if f.person_id == case.person_id]
+    case.supporting = [f.model_copy() for f in linked]
+    case.component_facts = [f.model_copy(update={"resolution": "id_unknown"}) if f.person_id == case.person_id else f
+                            for f in case.component_facts]
+    assert any("links this person" in r for r in accuse.promotion_refusals(case, ta.people()))

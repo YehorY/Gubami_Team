@@ -1259,7 +1259,7 @@ def test_snapshot_approval_on_unverified_finding_is_refused(client, run_dir):
 CASE_FP = "c" * 64
 PROMO_REASON = "The quarter-end customer confirmed in writing that no such order was ever placed with us."
 CANDIDATE = {"hypothesis_id": "H-040", "person_id": "p-99906", "employee_no": "900006", "status": "strong_candidate",
-             "case_fingerprint": CASE_FP, "missing_elements": ["no documented target"],
+             "case_fingerprint": CASE_FP, "missing_elements": ["a documented target that depended on these entries"],
              "checks": ["Was the quarter-end sale returned in January?", "Is the customer a related party?"],
              "refusals": [], "promotable": True, "promoted": False}
 
@@ -1271,7 +1271,7 @@ def with_candidates(run_dir, *extra, promoted_finding=False, profile="practice")
     if promoted_finding:
         f = json.loads(json.dumps(finding_of(data, "F-004")))
         f.update(finding_id="F-p-99906", hypothesis_id="H-040", person_id="p-99906", promoted=True,
-                 missing_elements=["no documented target"],
+                 missing_elements=["a documented target that depended on these entries"],
                  promotion={"promoted_by": "Avery Q. Ledgerwood", "reason": PROMO_REASON,
                             "at": "2026-11-29T09:00:00Z", "case_fingerprint": CASE_FP})
         f["accusation"]["reasoning"] += f' No document shows a target; the auditor concluded, because: "{PROMO_REASON}"'
@@ -1445,3 +1445,49 @@ def test_promotion_routes_keep_the_guards(client, run_dir):
     (run_dir / "approvals.jsonl").write_text('{"v": 1\n')
     assert_error(promote(client), 503, "approvals_corrupt")
     assert (run_dir / "approvals.jsonl").read_text() == '{"v": 1\n'
+
+
+# --- task 19a fix round 1 ---------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("reason", [
+    "Dana Q. Mockford arranged the quarter-end orders, the customer confirmed it.",
+    "The customer confirmed it in writing “no such order” to the finance team.",
+    "The customer confirmed it in writing and the finance team kept the letter.",
+    "The customer letter doc-99990000000000000a01 says no such order was placed.",
+    "The customer probably never placed such an order with the finance team.",
+    "The customer con.fidently denied the order in writing to the finance team.",
+    "x" * 401,
+])
+def test_promote_refuses_a_reason_that_could_imitate_a_documented_fact(client, run_dir, reason):
+    with_candidates(run_dir)
+    assert_error(promote(client, reason=reason), 400, "reason_invalid")
+    assert approvals(run_dir) == []
+
+
+def test_promote_says_it_is_provisional_until_the_next_export(client, run_dir):
+    with_candidates(run_dir)
+    body = promote(client).json()
+    assert body["provisional"] is True and "next export" in body["notice"]
+
+
+def test_a_review_or_authorisation_recorded_before_the_promotion_is_void(client, run_dir):
+    data = with_candidates(run_dir, promoted_finding=True)
+    f = finding_of(data, "F-p-99906")
+    fp = documented_fingerprint(f)
+    run_id = data["run_id"]
+    rows = [{"v": 1, "type": "review", "run_id": run_id, "at": "2026-11-29T08:00:00Z", "finding_id": "F-p-99906",
+             "hypothesis_id": "H-040", "person_id": "p-99906", "decision": "approved", "reason": None, "fingerprint": fp},
+            {"v": 1, "type": "accusation_authorized", "run_id": run_id, "at": "2026-11-29T08:01:00Z", "batch_id": "B-0",
+             "profile": "practice", "twofa_mode": "offline", "twofa_verified": False, "challenge_id": None,
+             "finding_ids": ["F-p-99906"], "fingerprints": {"F-p-99906": fp}},
+            {"v": 1, "type": "candidate_promoted", "run_id": run_id, "at": "2026-11-29T09:00:00Z",
+             "hypothesis_id": "H-040", "person_id": "p-99906", "case_fingerprint": CASE_FP,
+             "promoted_by": "Avery Q. Ledgerwood", "reason": PROMO_REASON, "acknowledged_checks": CANDIDATE["checks"]}]
+    (run_dir / "approvals.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    served = finding_of(client.get("/snapshot").json(), "F-p-99906")
+    assert served["review"]["decision"] is None and "authorization" not in served
+    assert_error(client.post("/accusations", json={"finding_ids": ["F-p-99906"], "otp_code": None}), 409, "not_approved")
+    approve(client, "F-p-99906")  # a review after the promotion counts, then a new authorisation
+    assert client.post("/accusations", json={"finding_ids": ["F-p-99906"], "otp_code": None}).status_code == 202
+    assert finding_of(client.get("/snapshot").json(), "F-p-99906")["authorization"]["batch_id"] != "B-0"
