@@ -90,11 +90,27 @@ def _db_key(db: chs.Session) -> tuple:
     cols = tuple(sorted((t, tuple(sorted(c))) for t, c in columns.items()))
     check = ()
     if {"entry_number", "debit", "posting_date"} <= columns.get("ledger_lines", set()):
-        r = query_rows(db, "SELECT count() AS n, toString(sum(debit)) AS s, max(entry_number) AS e, "
-                           "toString(min(posting_date)) AS a, toString(max(posting_date)) AS b, "
-                           "toString(sum(cityHash64(account, memo))) AS h FROM ledger_lines")[0]
-        check = tuple(r.values())
+        # the checksum reads the whole ledger; parts are immutable (an insert or mutation makes new ones, at new
+        # paths), so the same active parts are the same data and their checksum is computed once per process
+        parts = tuple((p["path"], p["m"]) for p in query_rows(
+            db, "SELECT path, toString(modification_time) AS m FROM system.parts WHERE database = currentDatabase() "
+                "AND table = 'ledger_lines' AND active ORDER BY path"))
+        memo = (shape, cols, parts) if parts else None
+        if memo is not None and memo in _CHECKS:
+            check = _CHECKS[memo]
+        else:
+            r = query_rows(db, "SELECT count() AS n, toString(sum(debit)) AS s, max(entry_number) AS e, "
+                               "toString(min(posting_date)) AS a, toString(max(posting_date)) AS b, "
+                               "toString(sum(cityHash64(account, memo))) AS h FROM ledger_lines")[0]
+            check = tuple(r.values())
+            if memo is not None:
+                if len(_CHECKS) > 16:
+                    _CHECKS.clear()
+                _CHECKS[memo] = check
     return (shape, cols, check)
+
+
+_CHECKS: dict[tuple, tuple] = {}  # (shape, columns, ledger parts) -> ledger checksum
 
 
 _CACHE: dict[tuple, dict] = {}
