@@ -677,4 +677,6 @@ def counterparty_label(supplier_id: str, supplier_name: str) -> str:
 
 
 # Register the finders (imported last: they use the helpers above).
-from auditclue.leads import duplicate_payment, fast_payment, split_under_limit  # noqa: E402,F401
+from auditclue.leads import (  # noqa: E402,F401
+    duplicate_payment, expense_claims, fast_payment, payroll_outliers, split_under_limit,
+)

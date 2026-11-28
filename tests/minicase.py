@@ -24,6 +24,13 @@ STAFF = [
     ("p-004", "1004", "Dev T. Money", "Treasury manager", "Finance", "HQ", ""),
     ("p-005", "1005", "Yuki Y. Blackford", "Buyer", "Procurement", "HQ", "p-004"),
     ("p-006", "1006", "Eve U. Boss", "Chief financial officer", "Finance", "HQ", ""),
+    # payroll and expense population
+    *[(f"p-1{i:02d}", f"21{i:02d}", f"Op {i} Machinist", "Machine operator", "Production", "Plant", "p-003")
+      for i in range(1, 9)],
+    *[(f"p-1{i:02d}", f"21{i:02d}", f"Tech {i} Builder", "Production technician", "Production", "Plant", "p-003")
+      for i in range(11, 16)],
+    ("p-120", "2120", "Gus T. Ghostly", "Machine operator", "Production", "Plant", "p-003"),       # ghost
+    ("p-121", "2121", "Hal U. Ghostly", "Production technician", "Production", "Plant", "p-003"),  # ghost
 ]
 
 SUPPLIERS = [
@@ -61,6 +68,14 @@ DELEGATIONS = [
     ("Eve U. Boss (p-006)", "Dev T. Money (p-004)", "2025-03-01", "2025-03-31", "standing journal approval"),
 ]
 
+# Payroll: (employee no, net pay, first month index 0..7, flat?) - see build_payroll.
+PAYROLL_PLANTED = ["2120", "2121"]          # ghosts: far above title median, flat, both start in month 4
+PAYROLL_REHIRE = "2107"                      # final pay in month 2, paid again from month 4 (decoy)
+PAYROLL_SEVERANCE = "2108"                   # single severance payslip in month 3, then nothing (decoy)
+EXPENSE_PLANTED = "2113"                     # non-round claims hugging the 500 line
+EXPENSE_ALLOWANCE = "2114"                   # round allowances just under 500 (decoy)
+EXPENSE_HEAVY = "2115"                       # many ordinary claims, none structured (look-alike)
+
 PLANTED = {
     "fast_payment": ["AP-0105", "CD-0105"],
     "duplicate_payment": ["AP-0301", "CD-0301", "CD-0302"],
@@ -82,6 +97,14 @@ LOOK_ALIKES = [
 ]
 
 
+def _lcg(seed: int):
+    """Deterministic pseudo-random numbers in [0, 1)."""
+    state = seed
+    while True:
+        state = (state * 1103515245 + 12345) % (2 ** 31)
+        yield state / 2 ** 31
+
+
 class Ledger:
     def __init__(self):
         self.rows: list[dict[str, str]] = []
@@ -100,6 +123,29 @@ class Ledger:
                 "Debit": debit, "Credit": credit, "Preparer": "", "Approver": "", "Status": "posted",
                 "Company": "Mini Co", "Company code": "MC1", "Preparer ID": preparer, "Approver ID": approver,
             })
+
+    def multi(self, number, day, source, doc, memo, lines, preparer="", approver=""):
+        """An entry with several (account, debit, credit) lines."""
+        for line, (account, debit, credit) in enumerate(lines, start=1):
+            self.line_no += 1
+            self.rows.append({
+                "Entry number": number, "Line": str(line), "Line ID": f"L-{self.line_no:05d}",
+                "Parent line ID": f"L-{self.line_no:05d}", "Posting date": (D0 + timedelta(days=day)).isoformat(),
+                "Source": source, "Document number": doc, "Memo": memo, "Account": account,
+                "Debit": debit, "Credit": credit, "Preparer": "", "Approver": "", "Status": "posted",
+                "Company": "Mini Co", "Company code": "MC1", "Preparer ID": preparer, "Approver ID": approver,
+            })
+
+    def payslip(self, number, month, employee_no, net, note=""):
+        gross, withheld = round(net * 1.3, 2), round(net * 0.3, 2)
+        memo = f"Payroll 2025-{month + 1:02d} employee {employee_no}" + (f" {note}" if note else "")
+        self.multi(number, 25 + 30 * month, "Payroll", f"PAYSLIP-2025-{month + 1:02d}-{employee_no}", memo, [
+            ("WAGES 001 Wages", f"{gross:.2f}", "0"), ("WH PAYABLE 001 Withholdings", "0", f"{withheld:.2f}"),
+            ("CASH 002 Payroll bank", "0", f"{gross - withheld:.2f}")])
+
+    def claim(self, number, day, employee_no, person_id, amount):
+        self.entry(number, day, "Expense Claims", f"EC-{number}", f"Expense claim EC-{number} employee {employee_no}",
+                   f"{amount:.2f}", "TRAVEL 001 Travel", "CASH 001 Cash", preparer=person_id, approver="p-004")
 
     def invoice(self, number, day, supplier, inv, amount, approver="", account="EXP 001 Expenses"):
         self.entry(number, day, "Accounts Payable", inv, f"{supplier} inv {inv}", amount,
@@ -177,9 +223,52 @@ def build_ledger() -> Ledger:
     led.invoice("AP-1401", 170, "Larch Media Inc", "L-1", "9300.00", approver="p-006")
     led.invoice("AP-1402", 172, "Larch Media Inc", "L-2", "9600.00", approver="p-006")
     # Payroll line naming an employee number (coverage report).
+    build_payroll(led)
+    build_expenses(led)
     led.entry("PR-0001", 31, "Payroll", "PAYSLIP-1001", "Payroll 2025-01 employee 1001", "2500.00",
               "WAGES 001 Wages", "CASH 001 Cash")
     return led
+
+
+def build_payroll(led: Ledger) -> None:
+    rnd = _lcg(7)
+    for i in list(range(1, 9)) + list(range(11, 16)):
+        no, base = f"21{i:02d}", (3000.0 if i < 11 else 3500.0)
+        for month in range(8):
+            if no == PAYROLL_SEVERANCE and month > 3:
+                break
+            if no == PAYROLL_REHIRE and month == 3:
+                continue
+            note = ("final pay" if no == PAYROLL_REHIRE and month == 2 else
+                    "severance" if no == PAYROLL_SEVERANCE and month == 3 else "")
+            led.payslip(f"PR-{no}-{month}", month, no, round(base * (0.95 + 0.1 * next(rnd)), 2), note)
+    for no, net in (("2120", 7500.0), ("2121", 6000.0)):
+        for month in range(4, 8):
+            led.payslip(f"PR-{no}-{month}", month, no, net)
+
+
+def build_expenses(led: Ledger) -> None:
+    rnd = _lcg(11)
+    number = 70000
+    claimants = [(f"21{i:02d}", f"p-1{i:02d}") for i in list(range(1, 9)) + [11, 12]]
+    for no, pid in claimants:  # ordinary claims spread over 15..1200
+        for _ in range(25):
+            number += 1
+            led.claim(str(number), int(next(rnd) * 230), no, pid, round(15 + next(rnd) * 1185, 2))
+    for _ in range(14):  # planted: non-round claims hugging the line
+        number += 1
+        led.claim(str(number), int(next(rnd) * 230), EXPENSE_PLANTED, "p-113", round(470 + next(rnd) * 29.5, 2))
+    for _ in range(10):
+        number += 1
+        led.claim(str(number), int(next(rnd) * 230), EXPENSE_PLANTED, "p-113", round(20 + next(rnd) * 300, 2))
+    for k in range(20):  # decoy: round receipt-free allowances just under the line
+        number += 1
+        led.claim(str(number), int(next(rnd) * 230), EXPENSE_ALLOWANCE, "p-114", float((480, 490, 495)[k % 3]))
+    for _ in range(40):  # heavy but ordinary claimant
+        number += 1
+        led.claim(str(number), int(next(rnd) * 230), EXPENSE_HEAVY, "p-115", round(15 + next(rnd) * 400, 2))
+    led.entry("EC-R1", 120, "Expense Claims", "EC-R1", "Repayment of overclaimed amount EC-R1 employee 2112",
+              "60.00", "CASH 001 Cash", "TRAVEL 001 Travel", preparer="p-112", approver="p-004")
 
 
 def _write_csv(path: Path, header: list[str], rows) -> None:

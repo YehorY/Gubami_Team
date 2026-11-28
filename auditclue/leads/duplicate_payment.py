@@ -88,10 +88,63 @@ def same_invoice(a: str, b: str) -> bool:
     return all(len(run) < main or len(run) <= SUFFIX_DIGITS for run in long_[len(short):])
 
 
+def near_variant(a: str, b: str) -> str | None:
+    """'transposed' when two references are identical except two ADJACENT digits swapped
+    (IN131063 / IN131036), 'digit' when exactly one digit differs and the number it belongs to changes
+    by at least 10 (so consecutive or nearby numbering - INV-1063 / INV-1064 - never matches),
+    otherwise None. Letters and punctuation must be identical. On its own this is not enough: the
+    finder also requires the same supplier, the same amount and close dates (`close_days`)."""
+    a, b = (a or "").upper(), (b or "").upper()
+    if len(a) != len(b) or a == b:
+        return None
+    diffs = [i for i in range(len(a)) if a[i] != b[i]]
+    if not all(a[i].isdigit() and b[i].isdigit() for i in diffs):
+        return None
+    if len(diffs) == 2 and diffs[1] == diffs[0] + 1 and a[diffs[0]] == b[diffs[1]] and a[diffs[1]] == b[diffs[0]]:
+        return "transposed"
+    if len(diffs) == 1:
+        i = diffs[0]
+        start, end = i, i + 1
+        while start > 0 and a[start - 1].isdigit():
+            start -= 1
+        while end < len(a) and a[end].isdigit():
+            end += 1
+        if abs(int(a[start:end]) - int(b[start:end])) >= 10:
+            return "digit"
+    return None
+
+
+def _related(p: dict, q: dict) -> bool:
+    """Same invoice by number, or a near variant (transposed / changed digit) posted close in time."""
+    if same_invoice(p["ref"], q["ref"]):
+        return True
+    if near_variant(p["ref"], q["ref"]) is None:
+        return False
+    return abs(_day(p["posting_date"]) - _day(q["posting_date"])) <= p.get("close_days", 0)
+
+
+def _day(iso: str) -> int:
+    from datetime import date
+    return date.fromisoformat(iso[:10]).toordinal()
+
+
+def rekey_kind(cluster: list[dict]) -> str:
+    """exact | suffix (letters or numeric suffix added) | digit | transposed, the strongest found."""
+    refs = list(dict.fromkeys(p["ref"] for p in cluster))
+    kinds = {"exact"} if len(refs) == 1 else set()
+    for i, a in enumerate(refs):
+        for b in refs[i + 1:]:
+            kinds.add(near_variant(a, b) or "suffix")
+    for kind in ("transposed", "digit", "suffix", "exact"):
+        if kind in kinds:
+            return kind
+    return "exact"
+
+
 def _compatible(p: dict, q: dict) -> bool:
     if p["invoice_entry"] and q["invoice_entry"] and p["invoice_entry"] != q["invoice_entry"]:
         return False
-    return same_invoice(p["ref"], q["ref"])
+    return _related(p, q)
 
 
 def _cash_accounts(db, roles) -> list[str]:
@@ -139,6 +192,39 @@ ORDER BY supplier_id, amount, posting_date, entry_number
 """
 
 
+def close_days(db, roles, supplier_ids: set[str]) -> dict[str, float]:
+    """How close in time two near-variant references must be to count as one invoice, per supplier.
+
+    0.75 x the supplier's median interval between invoices of an identical amount (a recurring fee:
+    monthly rent copies are a month apart, a re-posted copy is not), when the supplier has an amount
+    invoiced at least three times; otherwise the company's median invoice-to-payment gap (a copy is
+    posted while the original is still in the payment cycle). The supplier's overall invoice spacing
+    is not used: it measures volume, not the repeat cycle.
+    """
+    if not supplier_ids:
+        return {}
+    ids = sql_list(sorted(supplier_ids))
+    rows = query_rows(db, f"""
+WITH {counterparty_cte(db)}, {links_cte(roles.invoice_sources, roles.payment_sources, db)},
+rec AS (
+    SELECT supplier_id, arraySort(groupArray(toInt64(toUInt32(posting_date)))) AS ds
+    FROM cp_entries WHERE source IN {sql_list(roles.invoice_sources)} AND supplier_id IN {ids}
+    GROUP BY supplier_id, amount HAVING length(ds) >= 3
+),
+gaps AS (SELECT supplier_id, arrayJoin(arrayPopFront(arrayDifference(ds))) AS g FROM rec)
+SELECT supplier_id, toFloat64(medianExact(g)) AS recurrence,
+       (SELECT toFloat64(medianExact(dateDiff('day', l.invoice_date, c.posting_date)))
+        FROM cp_links AS l INNER JOIN cp_entries AS c ON c.entry_number = l.entry_number) AS company_gap
+FROM gaps GROUP BY supplier_id
+UNION ALL
+SELECT '' AS supplier_id, 0 AS recurrence,
+       (SELECT toFloat64(medianExact(dateDiff('day', l.invoice_date, c.posting_date)))
+        FROM cp_links AS l INNER JOIN cp_entries AS c ON c.entry_number = l.entry_number) AS company_gap""")
+    company = next((float(r["company_gap"]) for r in rows if r["supplier_id"] == ""), 0.0)
+    recurring = {r["supplier_id"]: 0.75 * float(r["recurrence"]) for r in rows if r["supplier_id"]}
+    return {sid: recurring.get(sid, company) for sid in supplier_ids}
+
+
 def _invoice_numbers(db, roles, supplier_ids: set[str]) -> dict[str, list[str]]:
     """Invoice document numbers of the given suppliers (only those whose payments lack a reference)."""
     if not supplier_ids:
@@ -164,12 +250,12 @@ def _resolve_ref(row: dict, numbers: list[str]) -> str:
 
 
 def _families(payments: list[dict]) -> list[list[dict]]:
-    """Connected components of payments with a reference under `same_invoice` (transitive)."""
+    """Connected components of payments with a reference under `_related` (transitive)."""
     families: list[list[dict]] = []
     for p in payments:
         if not p["ref"]:
             continue
-        joined = [f for f in families if any(same_invoice(p["ref"], q["ref"]) for q in f)]
+        joined = [f for f in families if any(_related(p, q) for q in f)]
         families = [f for f in families if not any(f is j for j in joined)] + [[p] + [q for f in joined for q in f]]
     return families
 
@@ -227,7 +313,8 @@ def _duplicates(rows: list[dict]) -> list[dict]:
             continue
         first = cluster[0]["posting_date"]
         used = [r for r in reversals if r["posting_date"] >= first
-                and (not r["ref"] or any(same_invoice(r["ref"], p["ref"]) for p in cluster))]
+                and (not r["ref"] or any(same_invoice(r["ref"], p["ref"]) or near_variant(r["ref"], p["ref"])
+                                         for p in cluster))]
         used = used[:len(cluster) - 1]
         reversals = [r for r in reversals if r not in used]
         net = len(cluster) - 1 - len(used)
@@ -237,13 +324,23 @@ def _duplicates(rows: list[dict]) -> list[dict]:
     return found
 
 
-def _lead(clusters: list[dict], typical: float, people: PeopleGraph) -> Lead:
-    """extremity = 1.0 if any duplicate used a re-keyed invoice number, else 0.8;
-    money = total of unreversed duplicate payments; count = unreversed duplicate payments."""
+EXTREMITY = {"exact": 0.7, "suffix": 0.85, "digit": 0.95, "transposed": 1.0}
+PAYEE_NOTE = ("the ledger cannot show whether the second payment went to the supplier's own account; "
+              "the payee account on the payment documents decides")
+
+
+def _lead(clusters: list[dict], typical: float, people: PeopleGraph, spread: dict) -> Lead:
+    """strength(extremity, total of unreversed duplicates, median payment, unreversed duplicates), where
+    extremity is the strongest re-key kind found: exact number 0.7, added letters or numeric suffix
+    0.85, one changed digit 0.95, adjacent digits transposed 1.0 (a transposed copy passes an exact-match
+    duplicate check without an override, an exact repeat cannot)."""
     first = clusters[0]["payments"][0]
     total = sum(c["duplicates"] * c["amount"] for c in clusters)
     count = sum(c["duplicates"] for c in clusters)
-    rekeyed = any(len({p["ref"] for p in c["payments"]}) > 1 for c in clusters)
+    for c in clusters:
+        c["kind"] = rekey_kind(c["payments"])
+    kinds = sorted({c["kind"] for c in clusters}, key=lambda k: -EXTREMITY[k])
+    rekeyed = any(k != "exact" for k in kinds)
     pays = [p for c in clusters for p in c["payments"]]
     ids, hint = candidate_hints(people, first["supplier_id"], first["supplier_name"], {
         "prepared the payments": [p["preparer_id"] for p in pays],
@@ -252,23 +349,28 @@ def _lead(clusters: list[dict], typical: float, people: PeopleGraph) -> Lead:
         "approved the invoices": [p["invoice_approver"] for p in pays],
     })
     listed = "; ".join(
-        f"{money(c['amount'])} paid {len(c['payments'])}x as "
+        f"{money(c['amount'])} paid {len(c['payments'])}x ({c['kind']}) as "
         + ", ".join(f"{p['entry_number']} ({p['posting_date']}, inv {p['ref']})" for p in c["payments"])
         + (f", {c['reversed']} reversed" if c["reversed"] else "")
         for c in clusters
     )
     reposted = sum(1 for c in clusters if len({p["invoice_entry"] for p in c["payments"] if p["invoice_entry"]}) > 1)
+    pairs = spread["pairs"].get(first["supplier_id"], 0)
     summary = (
         f"{first['supplier_name']} ({first['supplier_id']}): {count} unreversed duplicate payment(s) "
-        f"across {len(clusters)} invoice(s), total {money(total)}"
-        f"{' (invoice numbers re-keyed between payments)' if rekeyed else ''}"
+        f"across {len(clusters)} invoice(s), total {money(total)}; re-key kinds: {', '.join(kinds)}"
         f"{f'; in {reposted} case(s) the invoice itself was also posted twice' if reposted else ''}. "
-        f"{listed}. {hint}"
+        f"{listed}. Across the ledger {spread['total']} duplicate pair(s) sit at {spread['suppliers']} "
+        f"supplier(s); this supplier has {pairs} ({pairs / max(1, spread['total']):.0%}), and the top three "
+        f"suppliers hold {spread['top3']:.0%}. Honest re-keyed duplicates and diverted ones look the same "
+        f"here: {PAYEE_NOTE}. {hint}"
     )
-    biggest = max(clusters, key=lambda c: c["duplicates"] * c["amount"])
-    invoice_entries = list(dict.fromkeys(p["invoice_entry"] for p in biggest["payments"] if p["invoice_entry"]))
-    invoice_entry = invoice_entries[-1] if invoice_entries else None  # the re-posted invoice if any
-    request = invoice_entry or biggest["payments"][1]["entry_number"]
+    focus = max(clusters, key=lambda c: (EXTREMITY[c["kind"]], c["duplicates"] * c["amount"]))
+    invoice_entries = list(dict.fromkeys(p["invoice_entry"] for p in focus["payments"] if p["invoice_entry"]))
+    if len(invoice_entries) > 1:
+        request = invoice_entries[-1]  # the re-posted / re-keyed invoice entry
+    else:
+        request = invoice_entries[0] if invoice_entries else focus["payments"][1]["entry_number"]
     entry_ids = []
     for c in clusters:
         entry_ids += [p["invoice_entry"] for p in c["payments"]] + [p["entry_number"] for p in c["payments"]]
@@ -276,8 +378,8 @@ def _lead(clusters: list[dict], typical: float, people: PeopleGraph) -> Lead:
         PATTERN, entry_ids, request_entry_id=request,
         counterparties=[counterparty_label(first["supplier_id"], first["supplier_name"])],
         candidate_person_ids=ids, proving_document_kinds=PROVING,
-        strength=strength(1.0 if rekeyed else 0.8, total, typical, count),
-        innocent_checks=INNOCENT, summary=summary,
+        strength=strength(EXTREMITY[kinds[0]], total, typical, count),
+        innocent_checks=INNOCENT, summary=summary, tags=[f"rekey: {k}" for k in kinds],
     )
 
 
@@ -294,12 +396,19 @@ def find(db, people: PeopleGraph) -> list[Lead]:
     groups: dict[tuple[str, float], list[dict]] = {}
     rows = query_rows(db, _sql(db, roles, cash))
     numbers = _invoice_numbers(db, roles, {r["supplier_id"] for r in rows if not r["ref"]})
+    close = close_days(db, roles, {r["supplier_id"] for r in rows})
     for row in rows:
         row["ref"] = _resolve_ref(row, numbers.get(row["supplier_id"], []))
+        row["close_days"] = close.get(row["supplier_id"], 0.0)
         groups.setdefault((row["supplier_id"], row["amount"]), []).append(row)
     by_supplier: dict[str, list[dict]] = {}
     typical = 0.0
     for (supplier_id, _), rows in groups.items():
         typical = float(rows[0]["typical_amount"])
         by_supplier.setdefault(supplier_id, []).extend(_duplicates(rows))
-    return [_lead(clusters, typical, people) for clusters in by_supplier.values() if clusters]
+    by_supplier = {k: v for k, v in by_supplier.items() if v}
+    pairs = {k: sum(c["duplicates"] for c in v) for k, v in by_supplier.items()}
+    total = sum(pairs.values())
+    spread = {"pairs": pairs, "total": total, "suppliers": len(pairs),
+              "top3": sum(sorted(pairs.values(), reverse=True)[:3]) / total if total else 0.0}
+    return [_lead(clusters, typical, people, spread) for clusters in by_supplier.values()]
