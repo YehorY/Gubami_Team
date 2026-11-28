@@ -903,3 +903,63 @@ def test_no_practice_invoice_numbers_in_code():
     for number in (str(131000 + 63), str(131000 + 36), "6280." + "82", str(473000 + 73), str(767000 + 662),
                    str(848000 + 623)):
         assert number not in text
+
+
+# ---------------------------------------------------------------- manual_approval_band
+
+GOODS = [(f"supplier-3{i:02d}", f"Goods Maker {chr(65 + i)} Ltd") for i in range(16)]
+SERVICE = ("supplier-399", "Service Hall Partners")
+GOODS_ACCOUNT, SERVICE_ACCOUNT = "STOCK 001 Inventory", "SERV 001 Services"
+
+
+def manual_band_case(planted=6, one_offs=0, service=True):
+    """16 goods suppliers, 10 system-approved stock invoices each; goods supplier 0 has `planted`
+    person-approved ones; `one_offs` other suppliers have one each; a service supplier is always
+    approved by a person."""
+    def build(led):
+        n = 0
+        for i, (_, name) in enumerate(GOODS):
+            for j in range(10):
+                n += 1
+                manual = (i == 0 and j < planted) or (1 <= i <= one_offs and j == 0)
+                led.invoice(f"MB-{n:04d}", 5 + 3 * j + i, name, f"G{i:02d}-{j:03d}", f"{700 + 37 * j + 11 * i}.25",
+                            approver="p-003" if manual else "", account=GOODS_ACCOUNT)
+        if service:
+            for j in range(12):
+                n += 1
+                led.invoice(f"MB-{n:04d}", 4 + 9 * j, SERVICE[1], f"SV-{j:03d}", f"{900 + 13 * j}.40",
+                            approver="p-003", account=SERVICE_ACCOUNT)
+    return [minicase.insert_suppliers(*GOODS, SERVICE), *minicase.insert_entries(build)]
+
+
+def manual_leads(leads):
+    return [lead for lead in leads if lead.pattern == "manual_approval_band"]
+
+
+def test_manual_approval_band_registered():
+    assert "manual_approval_band" in FINDERS
+
+
+def test_manual_exceptions_concentrated_at_one_supplier_lead(tmp_path_factory):
+    leads, _, _ = run(tmp_path_factory, *manual_band_case())
+    found = manual_leads(leads)
+    assert [lead.counterparties for lead in found] == [[f"{GOODS[0][1]} ({GOODS[0][0]})"]]
+    lead = found[0]
+    assert len(lead.entry_ids) == 6 and lead.strength >= 0.5
+    assert lead.request_entry_id == lead.entry_ids[0]
+
+
+def test_always_manual_service_supplier_and_spread_one_offs_do_not_lead(tmp_path_factory):
+    leads, _, _ = run(tmp_path_factory, *manual_band_case(planted=0, one_offs=8))
+    assert manual_leads(leads) == []
+
+
+def test_no_system_dominated_band_gives_a_note(tmp_path_factory):
+    leads, skipped, _ = run(tmp_path_factory)  # the mini case alone has too few invoices per cell
+    assert manual_leads(leads) == []
+    assert any(s.startswith("manual_approval_band: note") and "overwhelmingly" in s for s in skipped)
+
+
+def test_manual_approval_band_skips_without_approver_column(tmp_path_factory):
+    _, skipped, _ = run(tmp_path_factory, "ALTER TABLE entries DROP COLUMN approver_id")
+    assert "manual_approval_band" in skipped

@@ -725,3 +725,5 @@ from auditclue.leads import (  # noqa: E402,F401
 from auditclue.leads import (  # noqa: E402,F401
     costs_as_assets, manual_topside, period_shift, self_funded_customer, writeoffs,
 )
+# Person-approved invoices where the system normally approves (from the practice coverage sweep).
+from auditclue.leads import manual_approval_band  # noqa: E402,F401
