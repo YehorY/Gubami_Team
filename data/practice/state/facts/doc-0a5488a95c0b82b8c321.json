@@ -10,7 +10,6 @@
  ],
  "llm_error": null,
  "parse_warnings": [
-  "review: Gemini did not give the issuer 'Dunmore Credit Bank' with registry number None",
   "review: Gemini read 2 other fact(s) the parser did not"
  ],
  "facts": [
@@ -34,7 +33,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-6331a22881dcfb1a",
@@ -205,7 +204,7 @@
    "counterparty": "PAYREF-0334-00081",
    "value": "23240.60",
    "date": null,
-   "quote": "USD 23,240.60 Amount debited",
+   "quote": "USD 23,240.60\nAmount debited",
    "locator": "llm Amount debited",
    "details": {},
    "source": "llm",
@@ -213,22 +212,22 @@
    "needs_review": true
   },
   {
-   "fact_id": "fact-17626ce17250f67b",
+   "fact_id": "fact-5eb76a1e949a3be2",
    "document_id": "doc-0a5488a95c0b82b8c321",
    "doc_kind": "payment_confirmation",
    "entry_ids": [
     "GJ-2025-0002936"
    ],
    "kind": "address",
-   "label": null,
+   "label": "Account holder",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
    "counterparty": "PAYREF-0334-00081",
    "value": "7751 Birch Road Wexcombe",
    "date": null,
-   "quote": "7751 Birch Road Wexcombe",
-   "locator": "llm address",
+   "quote": "Account holder Anron Manufacturing, Inc.\n7751 Birch Road\nWexcombe",
+   "locator": "llm Account holder",
    "details": {},
    "source": "llm",
    "unverified_quote": false,
@@ -238,10 +237,21 @@
  "llm_reading": {
   "document": {
    "model": "gemini-3.1-pro-preview",
-   "read_at": "2026-11-28T14:13:52Z",
+   "read_at": "2026-11-28T15:15:24Z",
    "sha256": "9bddc1e3324a4565823327eab5bb1fe7d5e81619aeec63b06d059e955df48a6a",
    "sent": "pdf bytes",
+   "prompt": "document-2",
    "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Dunmore Credit Bank",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Dunmore Credit Bank",
+     "message_index": null
+    },
     {
      "kind": "amount",
      "subject_name": null,
@@ -249,7 +259,7 @@
      "value": "USD 23,240.60",
      "counterparty": null,
      "date": null,
-     "quote": "USD 23,240.60 Amount debited",
+     "quote": "USD 23,240.60\nAmount debited",
      "message_index": null
     },
     {
@@ -285,11 +295,11 @@
     {
      "kind": "address",
      "subject_name": null,
-     "label": null,
-     "value": "7751 Birch Road Wexcombe",
+     "label": "Account holder",
+     "value": "7751 Birch Road\nWexcombe",
      "counterparty": null,
      "date": null,
-     "quote": "7751 Birch Road Wexcombe",
+     "quote": "Account holder Anron Manufacturing, Inc.\n7751 Birch Road\nWexcombe",
      "message_index": null
     },
     {

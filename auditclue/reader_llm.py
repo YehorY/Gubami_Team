@@ -49,15 +49,25 @@ class LlmExtraction(BaseModel):
 
 DOCUMENT_TASK = """Document kind: {kind}. File name: {filename}.
 List the facts this document states. Allowed kinds:
+- issuer: the company or person that issued or sent this document (its letterhead or sender block).
+  Give it as ONE fact: subject_name = the name exactly as written, value = its registry ID exactly as
+  written (e.g. a registration or company number printed in the sender's own block), or null when the
+  document prints none for the sender. Never take a number from the addressee's block.
 - requested_by, received_by (accepted or signed for goods), approved_by, prepared_by, released_by,
   counted_by, changed_by, onboarded_by, entered_by (keyed a bank account), claimed_by, employee:
   subject_name = the person exactly as written.
 - owner_of (shareholder, member, partner; value = holding), director (value = role), account_holder,
   payee_name, beneficiary, payer, party (any company or person in a role; label = the role).
+- the registered entity of a registry extract: ONE fact of kind party, label "Entity", subject_name =
+  the entity's name exactly as written, value = its registry ID exactly as written.
 - bank_account, payee_account, address, payment_terms, amount, date: value as written, label as written.
 - statement: something a person says in free text (value = one neutral sentence).
 - field: any other labelled value (label = the label as written).
 quote = the exact passage the fact comes from."""
+
+# Changes when DOCUMENT_TASK changes; stored with each new reading (`prompt`). Older readings have no
+# such key and stay valid: a reading is reused for the bytes it was made of, whatever prompt it had.
+PROMPT_VERSION = "document-2"
 
 MESSAGES_TASK = """These messages come from a company mail archive. For each message, extract the
 statements its sender makes about actions or requests: who ordered, signed for, received, approved,
@@ -91,12 +101,13 @@ def _mime(doc: Document) -> str:
     return known.get(doc.path.suffix.lower()) or (doc.content_type or "application/octet-stream")
 
 
-def _reading(llm, result: "LlmExtraction", data: bytes, sent: str) -> dict:
+def _reading(llm, result: "LlmExtraction", data: bytes, sent: str, prompt: str | None = None) -> dict:
     """Gemini's whole reading as stored in the cache: the model, when, a hash of the bytes the reading
     is of (the document file), what was sent, and every fact Gemini returned (before any filtering)."""
     return {"model": str(getattr(llm, "model", None) or type(llm).__name__),
             "read_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "sha256": hashlib.sha256(data).hexdigest(), "sent": sent,
+            **({"prompt": prompt} if prompt else {}),
             "facts": [item.model_dump(mode="json") for item in result.facts]}
 
 
@@ -111,7 +122,8 @@ def read_document_step(doc, parsed, llm) -> dict:
         content = data.decode("utf-8", errors="replace")
     task = DOCUMENT_TASK.format(kind=_Builder(doc, parsed or Parsed()).kind, filename=doc.filename)
     result = llm.extract([task, content], LlmExtraction)
-    return _reading(llm, result, data, f"{fmt} bytes" if fmt in ("pdf", "image") else "document text")
+    return _reading(llm, result, data, f"{fmt} bytes" if fmt in ("pdf", "image") else "document text",
+                    prompt=PROMPT_VERSION)
 
 
 def document_reading_facts(doc, parsed, reading: dict, *, verify: bool = True) -> list[Fact]:

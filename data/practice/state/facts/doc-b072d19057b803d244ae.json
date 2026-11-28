@@ -11,9 +11,8 @@
  "llm_error": null,
  "parse_warnings": [
   "page 1 line 17: joined a wrapped cell into the row above in table None",
-  "review: Gemini did not give the issuer 'Corbridge Actuators Co' with registry number 'REG-31070918'",
   "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 4-5; Gemini did not confirm it",
-  "review: Gemini read 3 other fact(s) the parser did not"
+  "review: Gemini read 1 other fact(s) the parser did not"
  ],
  "facts": [
   {
@@ -36,7 +35,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-f77938e3f94bc2b7",
@@ -332,50 +331,6 @@
    "needs_review": true
   },
   {
-   "fact_id": "fact-69aa36d129d15e57",
-   "document_id": "doc-b072d19057b803d244ae",
-   "doc_kind": "supplier_invoice",
-   "entry_ids": [
-    "GJ-2025-0014650"
-   ],
-   "kind": "field",
-   "label": "REG",
-   "subject_name": null,
-   "person_id": null,
-   "resolution": null,
-   "counterparty": "697613",
-   "value": "REG-13394393",
-   "date": null,
-   "quote": "REG-13394393",
-   "locator": "llm REG",
-   "details": {},
-   "source": "llm",
-   "unverified_quote": false,
-   "needs_review": true
-  },
-  {
-   "fact_id": "fact-8e3c5490c1fbcdc8",
-   "document_id": "doc-b072d19057b803d244ae",
-   "doc_kind": "supplier_invoice",
-   "entry_ids": [
-    "GJ-2025-0014650"
-   ],
-   "kind": "field",
-   "label": "REG",
-   "subject_name": null,
-   "person_id": null,
-   "resolution": null,
-   "counterparty": "697613",
-   "value": "REG-31070918",
-   "date": null,
-   "quote": "REG-31070918",
-   "locator": "llm REG",
-   "details": {},
-   "source": "llm",
-   "unverified_quote": false,
-   "needs_review": true
-  },
-  {
    "fact_id": "fact-2ad2d53f09a81128",
    "document_id": "doc-b072d19057b803d244ae",
    "doc_kind": "supplier_invoice",
@@ -390,7 +345,7 @@
    "counterparty": "697613",
    "value": "PO-62595",
    "date": null,
-   "quote": "PURCHASE ORDER PO-62595",
+   "quote": "PURCHASE ORDER\nPO-62595",
    "locator": "llm PURCHASE ORDER",
    "details": {},
    "source": "llm",
@@ -401,10 +356,21 @@
  "llm_reading": {
   "document": {
    "model": "gemini-3.1-pro-preview",
-   "read_at": "2026-11-28T14:13:13Z",
+   "read_at": "2026-11-28T15:15:06Z",
    "sha256": "b1eb6b6b6237167b70520b9a7c6576eded85f7415ad66e20d5720a17baf4514b",
    "sent": "pdf bytes",
+   "prompt": "document-2",
    "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Corbridge Actuators\nCo",
+     "label": null,
+     "value": "REG-31070918",
+     "counterparty": null,
+     "date": null,
+     "quote": "Corbridge Actuators\nCo\n1878 Weaver Avenue\nMarlow Heights\nREG-31070918",
+     "message_index": null
+    },
     {
      "kind": "field",
      "subject_name": null,
@@ -427,32 +393,22 @@
     },
     {
      "kind": "party",
-     "subject_name": "Anron Manufacturing, Inc.",
+     "subject_name": null,
      "label": "BILL TO",
      "value": null,
      "counterparty": null,
      "date": null,
-     "quote": "BILL TO Anron Manufacturing, Inc.",
+     "quote": "BILL TO\nAnron Manufacturing, Inc.",
      "message_index": null
     },
     {
      "kind": "address",
      "subject_name": null,
      "label": null,
-     "value": "7751 Birch Road Wexcombe",
+     "value": "7751 Birch Road\nWexcombe",
      "counterparty": null,
      "date": null,
-     "quote": "7751 Birch Road Wexcombe",
-     "message_index": null
-    },
-    {
-     "kind": "field",
-     "subject_name": null,
-     "label": "REG",
-     "value": "REG-13394393",
-     "counterparty": null,
-     "date": null,
-     "quote": "REG-13394393",
+     "quote": "7751 Birch Road\nWexcombe",
      "message_index": null
     },
     {
@@ -466,33 +422,13 @@
      "message_index": null
     },
     {
-     "kind": "party",
-     "subject_name": "Corbridge Actuators Co",
-     "label": "supplier",
-     "value": null,
-     "counterparty": null,
-     "date": null,
-     "quote": "Corbridge Actuators Co",
-     "message_index": null
-    },
-    {
      "kind": "address",
      "subject_name": null,
      "label": null,
-     "value": "1878 Weaver Avenue Marlow Heights",
+     "value": "1878 Weaver Avenue\nMarlow Heights",
      "counterparty": null,
      "date": null,
-     "quote": "1878 Weaver Avenue Marlow Heights",
-     "message_index": null
-    },
-    {
-     "kind": "field",
-     "subject_name": null,
-     "label": "REG",
-     "value": "REG-31070918",
-     "counterparty": null,
-     "date": null,
-     "quote": "REG-31070918",
+     "quote": "1878 Weaver Avenue\nMarlow Heights",
      "message_index": null
     },
     {
@@ -502,7 +438,7 @@
      "value": "PO-62595",
      "counterparty": null,
      "date": null,
-     "quote": "PURCHASE ORDER PO-62595",
+     "quote": "PURCHASE ORDER\nPO-62595",
      "message_index": null
     },
     {
@@ -512,7 +448,7 @@
      "value": "30 days",
      "counterparty": null,
      "date": null,
-     "quote": "PAYMENT TERMS 30 days",
+     "quote": "PAYMENT TERMS\n30 days",
      "message_index": null
     }
    ]

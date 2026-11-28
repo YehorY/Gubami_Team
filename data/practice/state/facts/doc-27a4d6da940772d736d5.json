@@ -10,9 +10,7 @@
  ],
  "llm_error": null,
  "parse_warnings": [
-  "review: Gemini did not give the issuer 'Anron Manufacturing, Inc.' with registry number 'REG-13394393'",
-  "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 8 party 1; Gemini did not confirm it",
-  "review: Gemini read 2 other fact(s) the parser did not"
+  "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 8 party 1; Gemini did not confirm it"
  ],
  "facts": [
   {
@@ -36,7 +34,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-81f2f19c0ca2a51a",
@@ -416,61 +414,26 @@
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
-  },
-  {
-   "fact_id": "fact-405cc05263fe03b7",
-   "document_id": "doc-27a4d6da940772d736d5",
-   "doc_kind": "contract_file",
-   "entry_ids": [
-    "GJ-2025-0041419",
-    "GJ-2025-0037940"
-   ],
-   "kind": "address",
-   "label": null,
-   "subject_name": null,
-   "person_id": null,
-   "resolution": null,
-   "counterparty": "customer-000389",
-   "value": "7751 Birch Road Wexcombe",
-   "date": null,
-   "quote": "7751 Birch Road\nWexcombe",
-   "locator": "llm address",
-   "details": {},
-   "source": "llm",
-   "unverified_quote": false,
-   "needs_review": true
-  },
-  {
-   "fact_id": "fact-f8416ff827b39f60",
-   "document_id": "doc-27a4d6da940772d736d5",
-   "doc_kind": "contract_file",
-   "entry_ids": [
-    "GJ-2025-0041419",
-    "GJ-2025-0037940"
-   ],
-   "kind": "field",
-   "label": "REG",
-   "subject_name": null,
-   "person_id": null,
-   "resolution": null,
-   "counterparty": "customer-000389",
-   "value": "13394393",
-   "date": null,
-   "quote": "REG-13394393",
-   "locator": "llm REG",
-   "details": {},
-   "source": "llm",
-   "unverified_quote": false,
-   "needs_review": true
   }
  ],
  "llm_reading": {
   "document": {
    "model": "gemini-3.1-pro-preview",
-   "read_at": "2026-11-28T14:13:49Z",
+   "read_at": "2026-11-28T15:15:10Z",
    "sha256": "b7de284435c20a0e4dbd437c5c737063ba29ccbd44903bede767930f20d8ad33",
    "sent": "pdf bytes",
+   "prompt": "document-2",
    "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": "REG-13394393",
+     "counterparty": null,
+     "date": null,
+     "quote": "Anron Manufacturing, Inc.\n7751 Birch Road\nWexcombe\nREG-13394393",
+     "message_index": null
+    },
     {
      "kind": "field",
      "subject_name": null,
@@ -482,33 +445,13 @@
      "message_index": null
     },
     {
-     "kind": "party",
-     "subject_name": "Anron Manufacturing, Inc.",
-     "label": null,
-     "value": null,
-     "counterparty": null,
-     "date": null,
-     "quote": "Anron Manufacturing, Inc.\n7751 Birch Road",
-     "message_index": null
-    },
-    {
      "kind": "address",
      "subject_name": null,
      "label": null,
      "value": "7751 Birch Road\nWexcombe",
      "counterparty": null,
      "date": null,
-     "quote": "7751 Birch Road\nWexcombe",
-     "message_index": null
-    },
-    {
-     "kind": "field",
-     "subject_name": null,
-     "label": "REG",
-     "value": "13394393",
-     "counterparty": null,
-     "date": null,
-     "quote": "REG-13394393",
+     "quote": "Anron Manufacturing, Inc.\n7751 Birch Road\nWexcombe\nREG-13394393",
      "message_index": null
     },
     {

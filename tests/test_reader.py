@@ -1709,3 +1709,52 @@ def test_a_document_that_raises_is_reported_as_failed(tmp_path, monkeypatch, cap
     reader.main(["practice", "--no-llm"])
     out = capsys.readouterr().out
     assert "documents that failed to read: 1" in out and "registry_extract-REG-12480740.pdf" in out
+
+
+# --- task 6c: issuer and registry entity asked for as ONE fact with name and registry ID ----------
+
+
+def test_prompt_asks_for_the_issuer_and_the_entity_as_one_fact_with_their_registry_id():
+    task = reader_llm_module().DOCUMENT_TASK.lower()
+    assert "issuer" in task and "one fact" in task and "registry id" in task
+    assert "entity" in task
+
+
+def reader_llm_module():
+    from auditclue import reader_llm
+
+    return reader_llm
+
+
+def test_one_gemini_issuer_fact_with_name_and_number_establishes_the_issuer(tmp_path, monkeypatch):
+    doc = fake_pdf(tmp_path, monkeypatch, "supplier_invoice-90.pdf", INVENTED_INVOICE)
+    issuer_fact = {"kind": "issuer", "subject_name": "Sellco Gear Works Ltd", "value": "REG-11111111",
+                   "quote": "Sellco Gear Works Ltd"}
+    facts, cached = facts_and_cache(tmp_path, doc, FakeLlm([issuer_fact]))
+    assert [(f.source, f.needs_review) for f in facts if f.kind == "issuer"] == [("parser", False)]
+    assert cached["llm_reading"]["document"]["prompt"] == reader_llm_module().PROMPT_VERSION
+    buyer_number = {**issuer_fact, "value": "REG-99999999"}
+    facts = read_document(doc, STAFF, FakeLlm([buyer_number]), cache_dir=tmp_path / "b")
+    assert all(f.needs_review for f in facts if f.kind == "issuer")
+
+
+def test_one_gemini_entity_fact_with_name_and_number_confirms_the_entity(tmp_path, monkeypatch):
+    doc = fake_pdf(tmp_path, monkeypatch, "registry_extract-REG-70000001.pdf", MARKED_REGISTRY)
+    entity = {"kind": "party", "label": "Entity", "subject_name": "Quillon Rivet Works Ltd", "value": "REG-70000001",
+              "quote": "Quillon Rivet Works Ltd"}
+    facts = read_document(doc, STAFF, FakeLlm(ANN_ROWS + [entity]), cache_dir=tmp_path / "a")
+    links = [f for f in facts if f.kind in ("owner_of", "director") and f.source == "parser"]
+    assert len(links) == 2 and all(established(f) for f in links)
+
+
+def test_a_stored_reading_without_the_prompt_key_stays_valid(tmp_path, monkeypatch):
+    doc = fixture_doc("registry_extract-REG-12480740")
+    llm = FakeLlm([{"kind": "owner_of", "subject_name": n, "quote": n} for n in REG_NAMES] + [WEXLEY_ENTITY])
+    first, _ = facts_and_cache(tmp_path, doc, llm)
+    path = tmp_path / "facts" / f"{doc.document_id}.json"
+    cached = json.loads(path.read_text())
+    cached["llm_reading"]["document"].pop("prompt")
+    cached["reader_version"] = 1
+    path.write_text(json.dumps(cached))
+    again, cached = facts_and_cache(tmp_path, doc, ExplodingLlm())
+    assert again == first and not cached["llm_pending"]

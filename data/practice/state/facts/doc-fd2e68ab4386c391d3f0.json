@@ -10,7 +10,6 @@
  ],
  "llm_error": null,
  "parse_warnings": [
-  "review: Gemini did not give the issuer 'Anron Manufacturing, Inc.' with registry number 'REG-13394393'",
   "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 8 party 1; Gemini did not confirm it",
   "review: Gemini read 2 other fact(s) the parser did not"
  ],
@@ -35,7 +34,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-0c2306834ce6c440",
@@ -448,28 +447,19 @@
  "llm_reading": {
   "document": {
    "model": "gemini-3.1-pro-preview",
-   "read_at": "2026-11-28T14:14:48Z",
+   "read_at": "2026-11-28T15:15:29Z",
    "sha256": "644edf134aa0c7acfac51f9acb94b42c5f29c04cb88a81440b991eb3ac337c61",
    "sent": "pdf bytes",
+   "prompt": "document-2",
    "facts": [
     {
-     "kind": "party",
+     "kind": "issuer",
      "subject_name": "Anron Manufacturing, Inc.",
      "label": null,
-     "value": null,
+     "value": "REG-13394393",
      "counterparty": null,
      "date": null,
-     "quote": "Anron Manufacturing, Inc.\n7751 Birch Road",
-     "message_index": null
-    },
-    {
-     "kind": "party",
-     "subject_name": "Varbrook Test Rigs LLC",
-     "label": null,
-     "value": null,
-     "counterparty": null,
-     "date": null,
-     "quote": "Varbrook Test Rigs LLC",
+     "quote": "Anron Manufacturing, Inc.\n7751 Birch Road\nWexcombe\nREG-13394393",
      "message_index": null
     },
     {
@@ -479,7 +469,7 @@
      "value": "supplier-00035",
      "counterparty": null,
      "date": null,
-     "quote": "Party ID supplier-00035",
+     "quote": "Anron Manufacturing, Inc. Party ID supplier-00035",
      "message_index": null
     },
     {
@@ -490,6 +480,16 @@
      "counterparty": null,
      "date": null,
      "quote": "7751 Birch Road\nWexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Varbrook Test Rigs LLC",
+     "label": "Party",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Varbrook Test Rigs LLC",
      "message_index": null
     },
     {

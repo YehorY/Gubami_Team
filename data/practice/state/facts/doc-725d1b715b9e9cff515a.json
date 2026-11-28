@@ -10,7 +10,6 @@
  ],
  "llm_error": null,
  "parse_warnings": [
-  "review: Gemini did not give the issuer 'Paxbridge Legal Services Co' with registry number 'REG-33565915'",
   "review: the parser read party '1577 Station Street' at page 1 line 9-10; Gemini did not confirm it",
   "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 9-10; Gemini did not confirm it"
  ],
@@ -35,7 +34,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-0a90004fbd51acb0",
@@ -251,58 +250,29 @@
  "llm_reading": {
   "document": {
    "model": "gemini-3.1-pro-preview",
-   "read_at": "2026-11-28T14:13:04Z",
+   "read_at": "2026-11-28T15:15:06Z",
    "sha256": "2269901f49ada162cb77e822c488715874d1890006908e904ab013887cbe43d2",
    "sent": "pdf bytes",
+   "prompt": "document-2",
    "facts": [
     {
-     "kind": "party",
+     "kind": "issuer",
      "subject_name": "Paxbridge Legal Services Co",
-     "label": "vendor",
-     "value": null,
+     "label": null,
+     "value": "REG-33565915",
      "counterparty": null,
      "date": null,
-     "quote": "Paxbridge Legal Services Co I N V O I C E",
-     "message_index": null
-    },
-    {
-     "kind": "field",
-     "subject_name": null,
-     "label": "I N V O I C E",
-     "value": "R-INV-747501",
-     "counterparty": null,
-     "date": null,
-     "quote": "I N V O I C E\nR-INV-747501",
-     "message_index": null
-    },
-    {
-     "kind": "address",
-     "subject_name": null,
-     "label": "FROM",
-     "value": "1577 Station Street\nTolland",
-     "counterparty": null,
-     "date": null,
-     "quote": "FROM\n1577 Station Street\nTolland",
+     "quote": "Paxbridge Legal Services Co I N V O I C E R-INV-747501 FROM 1577 Station Street Tolland REG-33565915",
      "message_index": null
     },
     {
      "kind": "party",
-     "subject_name": "Anron Manufacturing, Inc.",
+     "subject_name": null,
      "label": "BILL TO",
      "value": null,
      "counterparty": null,
      "date": null,
-     "quote": "BILL TO\nAnron Manufacturing, Inc.",
-     "message_index": null
-    },
-    {
-     "kind": "address",
-     "subject_name": null,
-     "label": "BILL TO",
-     "value": "7751 Birch Road\nWexcombe",
-     "counterparty": null,
-     "date": null,
-     "quote": "BILL TO\nAnron Manufacturing, Inc.\n7751 Birch Road\nWexcombe",
+     "quote": "BILL TO Anron Manufacturing, Inc.",
      "message_index": null
     },
     {
