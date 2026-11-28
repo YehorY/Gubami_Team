@@ -118,6 +118,8 @@ class PbcGateway:
         self.dry_run = dry_run
         self.allow_final = allow_final
         self.would_send: list[str] = []  # IDs a dry run would have requested
+        self.would_replay: list[str] = []  # IDs of open intents a real run would replay first
+        self._ambiguous: set[str] = set()  # keys with an attempt whose outcome is unknown
         self._settings = settings
         self._transport = transport
         self._client: httpx.Client | None = None
@@ -149,6 +151,7 @@ class PbcGateway:
             elif op == "torn":
                 torn_lines[record["line"]] = record["key"]
         self._open = {k: ids for k, ids in intents.items() if k not in resolved and k not in logged_keys}
+        self._ambiguous |= set(self._open)  # an intent found open on disk may have been served
 
         self._problem: str | None = None
         self._torn_tail: tuple[int, str] | None = None
@@ -180,12 +183,15 @@ class PbcGateway:
         if self._torn_tail is None:
             return
         number, key = self._torn_tail
+        _append_line(self._pending_path, {"op": "torn", "line": number, "key": key})  # record first
+        self._terminate_log_tail()
+        self._torn_tail = None
+
+    def _terminate_log_tail(self) -> None:
         with self._log_path.open("a", encoding="utf-8") as handle:
             handle.write("\n")
             handle.flush()
             os.fsync(handle.fileno())
-        _append_line(self._pending_path, {"op": "torn", "line": number, "key": key})
-        self._torn_tail = None
 
     @contextmanager
     def _locked(self) -> Iterator[None]:
@@ -266,6 +272,8 @@ class PbcGateway:
         return list(documents.values())
 
     def _plan(self, wanted: list[str], *, batch: bool = False) -> None:
+        if self.dry_run:
+            self.would_replay = list(dict.fromkeys(entry_id for ids in self._open.values() for entry_id in ids))
         new = [entry_id for entry_id in wanted if not self.held(entry_id)]
         if not new:
             return
@@ -300,18 +308,27 @@ class PbcGateway:
 
     def _send(self, key: str, entry_ids: list[str]) -> None:
         """POST one intent. The intent stays open unless the answer is logged or a free rejection."""
-        response = self._http(
-            "POST", f"/api/{self.dataset}/pbc", json={"transaction_ids": entry_ids}, headers={"Idempotency-Key": key}
-        )
+        try:
+            response, retried = self._http_with_retries(
+                "POST",
+                f"/api/{self.dataset}/pbc",
+                json={"transaction_ids": entry_ids},
+                headers={"Idempotency-Key": key},
+            )
+        except PbcError:
+            self._ambiguous.add(key)
+            raise
+        if retried or self._retryable(response):
+            self._ambiguous.add(key)
         if response.status_code == 200:
             body = self._error(response)
             if not isinstance(body.get("documents"), list) or not isinstance(body.get("unavailable"), list):
+                self._ambiguous.add(key)
                 raise PbcError(
                     f"malformed 200 from POST /api/{self.dataset}/pbc for {', '.join(entry_ids)}; "
                     "the intent stays pending and will be replayed with the same key"
                 )
-            metered = body.get("metered") if isinstance(body.get("metered"), dict) else {}
-            units = metered.get("transaction_units", len(entry_ids))
+            units = self._units(body, entry_ids)
             self._append_log(
                 self._log_entry(entry_ids, key, "ready", units, body, body["documents"], body["unavailable"])
             )
@@ -331,11 +348,28 @@ class PbcGateway:
                 self._append_log(self._log_entry(entry_ids, key, "no_evidence", 0, error, [], []))
                 self._resolve(key, "logged")
                 return
+        if response.status_code == 422 and error.get("code") == "UNKNOWN_TRANSACTION":
+            self._resolve(key, "rejected 422 UNKNOWN_TRANSACTION")  # the stored answer for this key
+            raise UnknownTransaction(entry_ids, error.get("message", ""))
         if 400 <= response.status_code < 500 and not self._retryable(response):
-            self._resolve(key, f"rejected {response.status_code}")
-            if response.status_code == 422 and error.get("code") == "UNKNOWN_TRANSACTION":
-                raise UnknownTransaction(entry_ids, error.get("message", ""))
+            if key not in self._ambiguous:  # first answer for this key: a free, definitive rejection
+                self._resolve(key, f"rejected {response.status_code}")
+            else:
+                raise PbcError(
+                    f"{self._describe(response, error)}; an earlier attempt with this Idempotency-Key may have "
+                    f"been served, so the intent for {', '.join(entry_ids)} stays pending and will be replayed "
+                    "with the same key"
+                )
         raise PbcError(self._describe(response, error))
+
+    @staticmethod
+    def _units(body: dict, entry_ids: list[str]) -> int:
+        """One unit per ID at least; trust a larger integer `metered.transaction_units`."""
+        metered = body.get("metered") if isinstance(body.get("metered"), dict) else {}
+        reported = metered.get("transaction_units")
+        if isinstance(reported, int) and not isinstance(reported, bool) and reported >= len(entry_ids):
+            return reported
+        return len(entry_ids)
 
     def _log_entry(
         self, entry_ids: list[str], key: str, status: str, units: int, body: dict, documents: list, unavailable: list
@@ -378,8 +412,11 @@ class PbcGateway:
             raise FinalNotAllowed("calls to dataset 'final' require allow_final=True")
 
     def _http(self, method: str, path: str, **kwargs) -> httpx.Response:
+        return self._http_with_retries(method, path, **kwargs)[0]
+
+    def _http_with_retries(self, method: str, path: str, **kwargs) -> tuple[httpx.Response, bool]:
         """One logical call, retried (same headers, so same Idempotency-Key) on transport errors,
-        timeouts, 5xx, 429 and retryable 409."""
+        timeouts, 5xx, 429 and retryable 409. Also returns whether any earlier attempt was retried."""
         self._check_final()
         if self.dry_run:
             raise PbcError("dry run: no HTTP calls are made")
@@ -399,7 +436,7 @@ class PbcGateway:
                 time.sleep(min(2**attempt, MAX_RETRY_SLEEP))
                 continue
             if not self._retryable(response) or attempt == MAX_ATTEMPTS:
-                return response
+                return response, attempt > 1
             time.sleep(self._retry_after(response, attempt))
         raise AssertionError("unreachable")
 

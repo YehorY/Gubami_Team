@@ -23,6 +23,8 @@ def cmd_pbc(args: argparse.Namespace) -> None:
     )
     try:
         gateway.request(args.entry_ids)  # checks the cap for all new IDs, then sends one ID per call
+        for entry_id in gateway.would_replay:
+            print(entry_id, "would replay (pending)")
         for entry_id in gateway.would_send:
             print(entry_id, "would request")
         for entry_id in args.entry_ids:

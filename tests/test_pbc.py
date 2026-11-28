@@ -4,6 +4,7 @@ import json
 import httpx
 import pytest
 
+from auditclue import pbc as pbc_module
 from auditclue.config import Settings
 from auditclue.pbc import FinalNotAllowed, PbcError, PbcGateway, UnitCapExceeded, UnknownTransaction
 
@@ -606,3 +607,221 @@ def test_cli_errors_exit_nonzero_without_traceback(monkeypatch, capsys):
     err = capsys.readouterr().err
     assert "unit cap" in err.lower() and "Traceback" not in err
     assert api.calls == []
+
+
+# --- fix round 2 -------------------------------------------------------------------------------
+
+
+def unauthorized() -> httpx.Response:
+    return httpx.Response(401, json={"code": "UNAUTHORIZED", "message": "expired", "retryable": False})
+
+
+def kill_append(monkeypatch, gw: PbcGateway) -> None:
+    def killed(entry):
+        raise KeyboardInterrupt("killed after the server served the POST")
+
+    monkeypatch.setattr(gw, "_append_log", killed)
+
+
+def test_ambiguous_intent_then_401_on_replay_stays_open(data_dir):
+    api = FakeApi()
+    api.pbc_responses = [retryable(503)] * 5 + [unauthorized()]
+    with pytest.raises(PbcError):
+        gateway(api).request(["GJ-1"])
+
+    with pytest.raises(PbcError, match="401"):
+        gateway(api).request(["GJ-1"])  # the replay is refused; the outcome of the 503s is still unknown
+
+    assert "rejected" not in state_file(data_dir, "pbc.pending.jsonl")
+    reborn = gateway(api)
+    assert len(reborn.request(["GJ-1"])) == 2
+    keys = pbc_keys(api)
+    assert len(keys) == 7 and len(set(keys)) == 1
+    assert reborn.units_used() == 1
+
+
+@pytest.mark.parametrize(
+    "refusal",
+    [
+        unauthorized(),
+        httpx.Response(403, json={"code": "TEAM_DISABLED", "message": "no", "retryable": False}),
+        httpx.Response(409, content=b"conflict"),
+    ],
+)
+def test_retry_then_4xx_in_same_call_keeps_intent_open(refusal):
+    api = FakeApi()
+    api.pbc_responses = [retryable(503), refusal]
+    with pytest.raises(PbcError):
+        gateway(api).request(["GJ-1"])
+
+    gateway(api).request(["GJ-1"])
+
+    keys = pbc_keys(api)
+    assert len(keys) == 3 and len(set(keys)) == 1
+
+
+def test_killed_intent_then_401_on_replay_stays_open(monkeypatch):
+    api = FakeApi()
+    gw = gateway(api)
+    kill_append(monkeypatch, gw)
+    with pytest.raises(KeyboardInterrupt):
+        gw.request(["GJ-1"])
+    api.pbc_responses = [unauthorized()]
+    with pytest.raises(PbcError):
+        gateway(api).request(["GJ-1"])
+
+    gateway(api).request(["GJ-1"])
+
+    assert len(set(pbc_keys(api))) == 1
+
+
+def test_unknown_transaction_on_replay_is_definitive(data_dir):
+    api = FakeApi()
+    api.pbc_responses = [retryable(503)] * 5 + [
+        httpx.Response(422, json={"code": "UNKNOWN_TRANSACTION", "message": "not in ledger", "retryable": False})
+    ]
+    with pytest.raises(PbcError):
+        gateway(api).request(["JEL-9"])
+    with pytest.raises(UnknownTransaction):
+        gateway(api, unit_cap=1).request(["JEL-9"])
+
+    gateway(api, unit_cap=1).request(["GJ-1"])
+    assert api.pbc_calls()[-1] == ["GJ-1"]
+
+
+def test_crash_while_recording_torn_line_still_recovers(data_dir, monkeypatch):
+    api = FakeApi()
+    gw = gateway(api)
+
+    def torn(entry):
+        line = json.dumps(entry)
+        with (data_dir / "practice" / "state" / "pbc.jsonl").open("a") as handle:
+            handle.write(line[: len(line) // 2])
+        raise KeyboardInterrupt("power cut mid-write")
+
+    monkeypatch.setattr(gw, "_append_log", torn)
+    with pytest.raises(KeyboardInterrupt):
+        gw.request(["GJ-C"])
+
+    real = pbc_module._append_line
+
+    def crash_on_torn_record(path, record):
+        if record.get("op") == "torn":
+            raise KeyboardInterrupt("power cut while repairing")
+        real(path, record)
+
+    monkeypatch.setattr(pbc_module, "_append_line", crash_on_torn_record)
+    with pytest.raises(KeyboardInterrupt):
+        gateway(api).request(["GJ-C"])
+    monkeypatch.setattr(pbc_module, "_append_line", real)
+
+    reborn = gateway(api)
+    reborn.request(["GJ-C"])
+    assert reborn.held("GJ-C") and gateway(api).units_used() == 1
+
+
+def test_crash_after_torn_record_before_newline_still_recovers(data_dir, monkeypatch):
+    api = FakeApi()
+    gw = gateway(api)
+    kill_append(monkeypatch, gw)
+    with pytest.raises(KeyboardInterrupt):
+        gw.request(["GJ-C"])
+    with (data_dir / "practice" / "state" / "pbc.jsonl").open("a") as handle:
+        handle.write('{"idem')  # torn before the key: reconciled via the single open intent
+
+    middle = gateway(api)
+    monkeypatch.setattr(middle, "_terminate_log_tail", lambda: (_ for _ in ()).throw(KeyboardInterrupt()))
+    with pytest.raises(KeyboardInterrupt):
+        middle.request(["GJ-C"])
+
+    reborn = gateway(api)
+    reborn.request(["GJ-C"])
+    again = gateway(api)
+    assert again.held("GJ-C") and again.units_used() == 1
+    api.calls.clear()
+    again.request(["GJ-D"])
+    assert api.pbc_calls() == [["GJ-D"]]
+
+
+def test_keyless_torn_fragment_with_one_open_intent_is_reconciled(data_dir, monkeypatch):
+    api = FakeApi()
+    gw = gateway(api)
+    kill_append(monkeypatch, gw)
+    with pytest.raises(KeyboardInterrupt):
+        gw.request(["GJ-1"])
+    with (data_dir / "practice" / "state" / "pbc.jsonl").open("a") as handle:
+        handle.write('{"entr')
+
+    reborn = gateway(api)
+    reborn.request(["GJ-1"])
+
+    assert reborn.held("GJ-1") and gateway(api).units_used() == 1
+    keys = pbc_keys(api)
+    assert keys[0] == keys[1]
+
+
+def test_keyless_torn_fragment_with_two_open_intents_refuses(data_dir):
+    state = data_dir / "practice" / "state"
+    gateway(FakeApi())  # creates the state dir
+    with (state / "pbc.pending.jsonl").open("w") as handle:
+        for key, entry in (("k-1", "GJ-1"), ("k-2", "GJ-2")):
+            handle.write(json.dumps({"op": "intent", "key": key, "entry_ids": [entry], "at": "now"}) + "\n")
+    (state / "pbc.jsonl").write_text('{"entr')
+    api = FakeApi()
+
+    with pytest.raises(PbcError, match="pbc.jsonl"):
+        gateway(api).request(["GJ-1"])
+    assert api.calls == []
+
+
+@pytest.mark.parametrize(("reported", "expected"), [(None, 1), ("3", 1), (0, 1), (True, 1), (2, 2)])
+def test_units_are_at_least_one_per_id(reported, expected):
+    api = FakeApi()
+
+    def answer(ids):
+        body = api.default_pbc(ids).json()
+        body["metered"]["transaction_units"] = reported
+        return httpx.Response(200, json=body)
+
+    api.pbc_responses = [answer]
+    gw = gateway(api)
+    gw.request(["GJ-1"])
+
+    assert gw.units_used() == expected
+    assert gateway(api).units_used() == expected
+
+
+def test_dry_run_reports_pending_intents(monkeypatch):
+    api = FakeApi()
+    gw = gateway(api)
+    kill_append(monkeypatch, gw)
+    with pytest.raises(KeyboardInterrupt):
+        gw.request(["GJ-1"])
+    api.calls.clear()
+
+    dry = gateway(api, dry_run=True, unit_cap=2)
+    dry.request(["GJ-2"])
+    assert dry.would_replay == ["GJ-1"] and dry.would_send == ["GJ-2"]
+
+    with pytest.raises(UnitCapExceeded, match="pending 1"):
+        gateway(api, dry_run=True, unit_cap=1).request(["GJ-2"])
+    assert api.calls == []
+
+
+def test_cli_dry_run_prints_pending(monkeypatch, capsys):
+    import functools
+
+    from auditclue import run
+
+    api = FakeApi()
+    gw = gateway(api)
+    kill_append(monkeypatch, gw)
+    with pytest.raises(KeyboardInterrupt):
+        gw.request(["GJ-1"])
+    monkeypatch.setattr(run, "load_settings", lambda: SETTINGS)
+    monkeypatch.setattr(run, "PbcGateway", functools.partial(PbcGateway, transport=httpx.MockTransport(api)))
+
+    run.main(["pbc", "practice", "GJ-2", "--unit-cap", "5", "--dry-run"])
+
+    out = capsys.readouterr().out.splitlines()
+    assert "GJ-1 would replay (pending)" in out and "GJ-2 would request" in out
