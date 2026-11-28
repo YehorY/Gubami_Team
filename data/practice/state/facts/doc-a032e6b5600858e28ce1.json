@@ -1,0 +1,312 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-a032e6b5600858e28ce1",
+ "filename": "registry_extract-REG-29788489.html",
+ "sha256": "31b30b41cd927fe3c9f551bdf9b528da2344841070d0e095c786639436a6305c",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-c90c21bab65705b7",
+   "document_id": "doc-a032e6b5600858e28ce1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Ardoch",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-29788489",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Ardoch",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7d792ade044e04e1",
+   "document_id": "doc-a032e6b5600858e28ce1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-29788489",
+   "value": "REG-29788489",
+   "date": null,
+   "quote": "Registration number: REG-29788489",
+   "locator": "inline \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-17eda50a4f2bbd33",
+   "document_id": "doc-a032e6b5600858e28ce1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Selwell Composites Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-29788489",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Selwell Composites Co",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7e0ac6cbc5cb5bc0",
+   "document_id": "doc-a032e6b5600858e28ce1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-29788489",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a7e60602974ef1c4",
+   "document_id": "doc-a032e6b5600858e28ce1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-29788489",
+   "value": "State of Ardoch",
+   "date": null,
+   "quote": "Jurisdiction: State of Ardoch",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bf557f5b4b2f5e13",
+   "document_id": "doc-a032e6b5600858e28ce1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-29788489",
+   "value": "2004-09-12",
+   "date": "2004-09-12",
+   "quote": "Incorporated on: September 12, 2004",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ac6fc021433c9b42",
+   "document_id": "doc-a032e6b5600858e28ce1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-29788489",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4ad9ad87ad8eea1b",
+   "document_id": "doc-a032e6b5600858e28ce1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-29788489",
+   "value": "3804 Chapel Avenue; Harlow Bay",
+   "date": null,
+   "quote": "Registered address: 3804 Chapel Avenue; Harlow Bay",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6e3043bed3a570d0",
+   "document_id": "doc-a032e6b5600858e28ce1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Nico W. Ashwell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Selwell Composites Co",
+   "value": "100 percent",
+   "date": "2004-09-12",
+   "quote": "Nico W. Ashwell | 100 percent | September 12, 2004",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Nico W. Ashwell",
+    "Holding": "100 percent",
+    "Since": "2004-09-12"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ff82a99a82e15b38",
+   "document_id": "doc-a032e6b5600858e28ce1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-29788489",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Shareholders\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f6f7e5c3be47186d",
+   "document_id": "doc-a032e6b5600858e28ce1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-29788489",
+   "value": "2004-09-12",
+   "date": "2004-09-12",
+   "quote": "Since: September 12, 2004",
+   "locator": "lines \"Shareholders\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b0ee0123eac95da7",
+   "document_id": "doc-a032e6b5600858e28ce1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Nico W. Ashwell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Selwell Composites Co",
+   "value": "director",
+   "date": "2004-09-12",
+   "quote": "Nico W. Ashwell | director | September 12, 2004",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Nico W. Ashwell",
+    "Role": "director",
+    "Appointed on": "2004-09-12"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-48a7010d7529e1ad",
+   "document_id": "doc-a032e6b5600858e28ce1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Hannah K. Elmstead",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Selwell Composites Co",
+   "value": "secretary",
+   "date": "2004-09-12",
+   "quote": "Hannah K. Elmstead | secretary | September 12, 2004",
+   "locator": "lines \"Directors and officers\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Hannah K. Elmstead",
+    "Role": "secretary",
+    "Appointed on": "2004-09-12"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

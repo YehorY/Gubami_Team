@@ -1,0 +1,155 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-c96a826ac5c42c01a8c4",
+ "filename": "approval_record-6882.html",
+ "sha256": "0c629b8c54fb4836c56ee5b58cc949936248d947bfa86e37f022ea78d97f705b",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-fc46dc4800ea4411",
+   "document_id": "doc-c96a826ac5c42c01a8c4",
+   "doc_kind": "approval_record",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0006882",
+   "value": "GJ-2025-0006882",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0006882",
+   "locator": "ref \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c241066ecccd4264",
+   "document_id": "doc-c96a826ac5c42c01a8c4",
+   "doc_kind": "approval_record",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "date",
+   "label": "Decided on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0006882",
+   "value": "2025-03-07",
+   "date": "2025-03-07",
+   "quote": "Decided on: 2025-03-07",
+   "locator": "cell \"Decided on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-152a9c0b9df9d866",
+   "document_id": "doc-c96a826ac5c42c01a8c4",
+   "doc_kind": "approval_record",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Jordan G. Thornbrook",
+   "person_id": "p-00209",
+   "resolution": "id",
+   "counterparty": "GJ-2025-0006882",
+   "value": null,
+   "date": null,
+   "quote": "Approved by: Jordan G. Thornbrook (p-00209)",
+   "locator": "div \"Approved by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e554d7e6ed545106",
+   "document_id": "doc-c96a826ac5c42c01a8c4",
+   "doc_kind": "approval_record",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0006882",
+   "value": "1",
+   "date": null,
+   "quote": "1 | journal request WIRE-3698",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "1",
+    "Shown to the approver": "journal request WIRE-3698"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4c28cca69ac8de3a",
+   "document_id": "doc-c96a826ac5c42c01a8c4",
+   "doc_kind": "approval_record",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0006882",
+   "value": "2",
+   "date": null,
+   "quote": "2 | supporting schedule",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "2",
+    "Shown to the approver": "supporting schedule"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4591cc31858e5b90",
+   "document_id": "doc-c96a826ac5c42c01a8c4",
+   "doc_kind": "approval_record",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0006882",
+   "value": "3",
+   "date": null,
+   "quote": "3 | preparer p-00197",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "3",
+    "Shown to the approver": "preparer p-00197"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

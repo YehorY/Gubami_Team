@@ -1,0 +1,494 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-340aa3468f28b852b338",
+ "filename": "stock_count_sheet-SC-2025-Q3-SITE-03.html",
+ "sha256": "3663e95147833d1959d54e458a39777561914e35ed75a0db831f52d45edfd76c",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-069e0608e3dbfd0d",
+   "document_id": "doc-340aa3468f28b852b338",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030682"
+   ],
+   "kind": "field",
+   "label": "Count",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-03",
+   "value": "SC-2025-Q3-SITE-03",
+   "date": null,
+   "quote": "Count: SC-2025-Q3-SITE-03",
+   "locator": "ref \"Count\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c2d335f74f675aca",
+   "document_id": "doc-340aa3468f28b852b338",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030682"
+   ],
+   "kind": "date",
+   "label": "Counted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-03",
+   "value": "2025-09-30",
+   "date": "2025-09-30",
+   "quote": "Counted on: 2025-09-30",
+   "locator": "cell \"Counted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-acc9946b540edee4",
+   "document_id": "doc-340aa3468f28b852b338",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030682"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-03",
+   "value": "Final assembly plant (SITE-03), 8876 Cooper Street, Kettering Falls",
+   "date": null,
+   "quote": "Site: Final assembly plant (SITE-03), 8876 Cooper Street, Kettering Falls",
+   "locator": "cell \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-59a0f94821a7399f",
+   "document_id": "doc-340aa3468f28b852b338",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030682"
+   ],
+   "kind": "counted_by",
+   "label": "Counted by",
+   "subject_name": "Fatima W. Winwick",
+   "person_id": "p-00265",
+   "resolution": "id",
+   "counterparty": "SC-2025-Q3-SITE-03",
+   "value": null,
+   "date": null,
+   "quote": "Counted by: Fatima W. Winwick (p-00265)",
+   "locator": "cell \"Counted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3edb2b207575ba4a",
+   "document_id": "doc-340aa3468f28b852b338",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030682"
+   ],
+   "kind": "field",
+   "label": "Adjustment journal",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-03",
+   "value": "GJ-2025-0030682",
+   "date": null,
+   "quote": "Adjustment journal: GJ-2025-0030682",
+   "locator": "cell \"Adjustment journal\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-09790d1c266b1a2c",
+   "document_id": "doc-340aa3468f28b852b338",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030682"
+   ],
+   "kind": "amount",
+   "label": "Net variance",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-03",
+   "value": "-2899.24",
+   "date": null,
+   "quote": "Net variance: USD -2,899.24",
+   "locator": "table.totals row \"Net variance\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bf6c011246e5b4e0",
+   "document_id": "doc-340aa3468f28b852b338",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030682"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-03",
+   "value": "P-12",
+   "date": null,
+   "quote": "P-12 | Spare parts kit Mk II | 774 | 774 | 89.67 | 0.00",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "P-12",
+    "Description": "Spare parts kit Mk II",
+    "Book quantity": "774",
+    "Counted quantity": "774",
+    "Unit cost": "89.67",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3b2e4498fdcc8dba",
+   "document_id": "doc-340aa3468f28b852b338",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030682"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-03",
+   "value": "S00002-03",
+   "date": null,
+   "quote": "S00002-03 | Dry-film lubricant kit Type A | 179 | 179 | 6.59 | 0.00",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00002-03",
+    "Description": "Dry-film lubricant kit Type A",
+    "Book quantity": "179",
+    "Counted quantity": "179",
+    "Unit cost": "6.59",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3bebfbca82fbf83e",
+   "document_id": "doc-340aa3468f28b852b338",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030682"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-03",
+   "value": "S00003-04",
+   "date": null,
+   "quote": "S00003-04 | Aluminium-lithium sheet Grade 5 | 3343 | 3308 | 46.34 | -1,621.90",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00003-04",
+    "Description": "Aluminium-lithium sheet Grade 5",
+    "Book quantity": "3343",
+    "Counted quantity": "3308",
+    "Unit cost": "46.34",
+    "Variance": "-1621.90"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b91ff9888972e915",
+   "document_id": "doc-340aa3468f28b852b338",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030682"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-03",
+   "value": "S00013-03",
+   "date": null,
+   "quote": "S00013-03 | Carbon fibre panel Series 2 | 3113 | 3095 | 12.62 | -227.16",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "S00013-03",
+    "Description": "Carbon fibre panel Series 2",
+    "Book quantity": "3113",
+    "Counted quantity": "3095",
+    "Unit cost": "12.62",
+    "Variance": "-227.16"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-982f5e813e59643f",
+   "document_id": "doc-340aa3468f28b852b338",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030682"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-03",
+   "value": "S00041-02",
+   "date": null,
+   "quote": "S00041-02 | Titanium alloy plate Grade 5 | 3098 | 3056 | 31.98 | -1,343.16",
+   "locator": "lines 1 row 5",
+   "details": {
+    "Item": "S00041-02",
+    "Description": "Titanium alloy plate Grade 5",
+    "Book quantity": "3098",
+    "Counted quantity": "3056",
+    "Unit cost": "31.98",
+    "Variance": "-1343.16"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-45732e4ef5604cc2",
+   "document_id": "doc-340aa3468f28b852b338",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030682"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-03",
+   "value": "S00054-03",
+   "date": null,
+   "quote": "S00054-03 | Survey camera lens Type A | 2598 | 2598 | 53.04 | 0.00",
+   "locator": "lines 1 row 6",
+   "details": {
+    "Item": "S00054-03",
+    "Description": "Survey camera lens Type A",
+    "Book quantity": "2598",
+    "Counted quantity": "2598",
+    "Unit cost": "53.04",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9af9485f867475a1",
+   "document_id": "doc-340aa3468f28b852b338",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030682"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-03",
+   "value": "S00055-03",
+   "date": null,
+   "quote": "S00055-03 | Battery cell pack Series 4 | 1922 | 1935 | 41.67 | 541.71",
+   "locator": "lines 1 row 7",
+   "details": {
+    "Item": "S00055-03",
+    "Description": "Battery cell pack Series 4",
+    "Book quantity": "1922",
+    "Counted quantity": "1935",
+    "Unit cost": "41.67",
+    "Variance": "541.71"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-246d9cda9afc2184",
+   "document_id": "doc-340aa3468f28b852b338",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030682"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-03",
+   "value": "S00057-04",
+   "date": null,
+   "quote": "S00057-04 | Carbon fibre panel Heavy duty | 2509 | 2509 | 27.88 | 0.00",
+   "locator": "lines 1 row 8",
+   "details": {
+    "Item": "S00057-04",
+    "Description": "Carbon fibre panel Heavy duty",
+    "Book quantity": "2509",
+    "Counted quantity": "2509",
+    "Unit cost": "27.88",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f20c6b6ce47b6455",
+   "document_id": "doc-340aa3468f28b852b338",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030682"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-03",
+   "value": "S00057-05",
+   "date": null,
+   "quote": "S00057-05 | Honeycomb core Grade 2 | 1052 | 1052 | 43.26 | 0.00",
+   "locator": "lines 1 row 9",
+   "details": {
+    "Item": "S00057-05",
+    "Description": "Honeycomb core Grade 2",
+    "Book quantity": "1052",
+    "Counted quantity": "1052",
+    "Unit cost": "43.26",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e1a42b54730ed8d7",
+   "document_id": "doc-340aa3468f28b852b338",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030682"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-03",
+   "value": "S00108-04",
+   "date": null,
+   "quote": "S00108-04 | Machined housing blank Heavy duty | 2702 | 2699 | 82.91 | -248.73",
+   "locator": "lines 1 row 10",
+   "details": {
+    "Item": "S00108-04",
+    "Description": "Machined housing blank Heavy duty",
+    "Book quantity": "2702",
+    "Counted quantity": "2699",
+    "Unit cost": "82.91",
+    "Variance": "-248.73"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a8ae1c72b6364715",
+   "document_id": "doc-340aa3468f28b852b338",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030682"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-03",
+   "value": "S00139-05",
+   "date": null,
+   "quote": "S00139-05 | Lidar window Series 2 | 1092 | 1092 | 128.32 | 0.00",
+   "locator": "lines 1 row 11",
+   "details": {
+    "Item": "S00139-05",
+    "Description": "Lidar window Series 2",
+    "Book quantity": "1092",
+    "Counted quantity": "1092",
+    "Unit cost": "128.32",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a4f9a4f5741b0faa",
+   "document_id": "doc-340aa3468f28b852b338",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030682"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-03",
+   "value": "S00144-02",
+   "date": null,
+   "quote": "S00144-02 | Roller bearing Series 4 | 2498 | 2498 | 98.44 | 0.00",
+   "locator": "lines 1 row 12",
+   "details": {
+    "Item": "S00144-02",
+    "Description": "Roller bearing Series 4",
+    "Book quantity": "2498",
+    "Counted quantity": "2498",
+    "Unit cost": "98.44",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

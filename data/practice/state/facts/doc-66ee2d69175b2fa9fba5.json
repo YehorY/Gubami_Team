@@ -1,0 +1,177 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-66ee2d69175b2fa9fba5",
+ "filename": "entry_correspondence-23971.html",
+ "sha256": "e8ab7aed09c2d9f41b087274e5d3d5cfc62f6cb0ec457d65c1384b4a3ea517c3",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-6d2b746b61e584e2",
+   "document_id": "doc-66ee2d69175b2fa9fba5",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0023971",
+   "value": "GJ-2025-0023971, EC-6297, p-00257",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0023971, EC-6297, p-00257",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-30fa905a3fa72c79",
+   "document_id": "doc-66ee2d69175b2fa9fba5",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0023971",
+   "value": "1",
+   "date": null,
+   "quote": "Messages found: 1",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-42c33674c3b84bc7",
+   "document_id": "doc-66ee2d69175b2fa9fba5",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0023971",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fbf8b1208ed6859d",
+   "document_id": "doc-66ee2d69175b2fa9fba5",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Esme D. Northwell (p-00257)",
+   "value": "Claim EC-6415",
+   "date": "2025-08-25",
+   "quote": "Claim EC-6415 is approved and will be reimbursed in the next run.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Claim EC-6415",
+    "At": "2025-08-25T10:35",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Esme D. Northwell (p-00257)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-07df32bdb84b9685",
+   "document_id": "doc-66ee2d69175b2fa9fba5",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Esme D. Northwell",
+   "person_id": "p-00257",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Claim EC-6415",
+   "date": "2025-08-25",
+   "quote": "Claim EC-6415 is approved and will be reimbursed in the next run.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Claim EC-6415",
+    "At": "2025-08-25T10:35",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Esme D. Northwell (p-00257)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-193abd2ec6a7782d",
+   "document_id": "doc-66ee2d69175b2fa9fba5",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Esme D. Northwell (p-00257)",
+   "value": "States that claim EC-6415 is approved and will be reimbursed.",
+   "date": "2025-08-25",
+   "quote": "Claim EC-6415 is approved and will be reimbursed in the next run.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:14:55Z",
+   "sha256": "e8ab7aed09c2d9f41b087274e5d3d5cfc62f6cb0ec457d65c1384b4a3ea517c3",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick (p-00159)",
+     "label": null,
+     "value": "States that claim EC-6415 is approved and will be reimbursed.",
+     "counterparty": null,
+     "date": "2025-08-25",
+     "quote": "Claim EC-6415 is approved and will be reimbursed in the next run.",
+     "message_index": 1
+    }
+   ]
+  }
+ }
+}

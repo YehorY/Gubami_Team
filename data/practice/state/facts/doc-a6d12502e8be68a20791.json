@@ -1,0 +1,252 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-a6d12502e8be68a20791",
+ "filename": "supplier_invoice-20653.html",
+ "sha256": "ba944fc46cb83b6ecbc1df45a103e1f4bea91dd3dfc9bb649609766c2381a3e9",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-1c430bafb7fe758a",
+   "document_id": "doc-a6d12502e8be68a20791",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0020653"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Zenmont Actuators LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A553122",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Zenmont Actuators LLC",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f48ebff537ac9be7",
+   "document_id": "doc-a6d12502e8be68a20791",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0020653"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A553122",
+   "value": "A553122",
+   "date": null,
+   "quote": "No.: A553122",
+   "locator": "inline \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-077613fc8d6309cd",
+   "document_id": "doc-a6d12502e8be68a20791",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0020653"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A553122",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1ae660c97e872318",
+   "document_id": "doc-a6d12502e8be68a20791",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0020653"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A553122",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9436a5121ff36046",
+   "document_id": "doc-a6d12502e8be68a20791",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0020653"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A553122",
+   "value": "PO-63539",
+   "date": null,
+   "quote": "Purchase order: PO-63539",
+   "locator": "table.kv row \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b9ac73633f716a37",
+   "document_id": "doc-a6d12502e8be68a20791",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0020653"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A553122",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bfe88bdf99e6c2e1",
+   "document_id": "doc-a6d12502e8be68a20791",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0020653"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A553122",
+   "value": "2440.98",
+   "date": null,
+   "quote": "Total due: USD 2,440.98",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-956e30cbe7c247de",
+   "document_id": "doc-a6d12502e8be68a20791",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0020653"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A553122",
+   "value": "S00113-01",
+   "date": null,
+   "quote": "S00113-01 | Rotary actuator Standard | 42 each | 19.63 | 824.46",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00113-01",
+    "Description": "Rotary actuator Standard",
+    "Quantity": "42 each",
+    "Unit price": "19.63",
+    "Amount": "824.46"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-24e9dd3398a20438",
+   "document_id": "doc-a6d12502e8be68a20791",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0020653"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A553122",
+   "value": "S00113-02",
+   "date": null,
+   "quote": "S00113-02 | Linear actuator Series 4 | 599 each | 2.51 | 1,503.49",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00113-02",
+    "Description": "Linear actuator Series 4",
+    "Quantity": "599 each",
+    "Unit price": "2.51",
+    "Amount": "1503.49"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f820eb0a85d9fd2b",
+   "document_id": "doc-a6d12502e8be68a20791",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0020653"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A553122",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 113.03 | 113.03",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "113.03",
+    "Amount": "113.03"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

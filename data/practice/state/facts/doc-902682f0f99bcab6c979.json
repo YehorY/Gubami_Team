@@ -1,0 +1,504 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-902682f0f99bcab6c979",
+ "filename": "registry_extract-REG-63039561.pdf",
+ "sha256": "4fbfd0c6c477591593a99cd284bc104f744ebb5447907b51ecd184b3d033480f",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Varcrest Research' at page 1 line 10; Gemini did not confirm it",
+  "review: Gemini read the entity 'REG-63039561' that the parser did not ('Varcrest Research'); owner/director links need review",
+  "review: owner_of 'Susan K. Carrridge' is attached to 'Varcrest Research', an entity Gemini did not confirm",
+  "review: director 'Susan K. Carrridge' is attached to 'Varcrest Research', an entity Gemini did not confirm",
+  "review: Gemini read 2 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-9fc4661cb6bc74da",
+   "document_id": "doc-902682f0f99bcab6c979",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0008027"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Wenlow",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63039561",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Wenlow",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1e8726b0772c9c95",
+   "document_id": "doc-902682f0f99bcab6c979",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0008027"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63039561",
+   "value": "REG-63039561",
+   "date": null,
+   "quote": "Registration number: REG-63039561",
+   "locator": "page 1 line 4",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b4e26614aae788a2",
+   "document_id": "doc-902682f0f99bcab6c979",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0008027"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Varcrest Research",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63039561",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Varcrest Research",
+   "locator": "page 1 line 10",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-e9e8f64e055b5358",
+   "document_id": "doc-902682f0f99bcab6c979",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0008027"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63039561",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "page 1 line 13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9f04b08807fb63d1",
+   "document_id": "doc-902682f0f99bcab6c979",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0008027"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63039561",
+   "value": "State of Wenlow",
+   "date": null,
+   "quote": "Jurisdiction: State of Wenlow",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-28afd3378e95cecb",
+   "document_id": "doc-902682f0f99bcab6c979",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0008027"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63039561",
+   "value": "2009-07-10",
+   "date": "2009-07-10",
+   "quote": "Incorporated on: 2009-07-10",
+   "locator": "page 1 line 19",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5d53c5825778c2f8",
+   "document_id": "doc-902682f0f99bcab6c979",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0008027"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63039561",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "page 1 line 22",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f0aff7df0bf8314d",
+   "document_id": "doc-902682f0f99bcab6c979",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0008027"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63039561",
+   "value": "3011 Canal Lane; Port Sorrel",
+   "date": null,
+   "quote": "Registered address: 3011 Canal Lane; Port Sorrel",
+   "locator": "page 1 line 25",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a5ea27df28fb8172",
+   "document_id": "doc-902682f0f99bcab6c979",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0008027"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63039561",
+   "value": "REG-63039561",
+   "date": null,
+   "quote": "Registration number: REG-63039561",
+   "locator": "page 1 line 56",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-93a3de499249c8ab",
+   "document_id": "doc-902682f0f99bcab6c979",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0008027"
+   ],
+   "kind": "owner_of",
+   "label": "NAME",
+   "subject_name": "Susan K. Carrridge",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Varcrest Research",
+   "value": "100 percent",
+   "date": "2009-07-10",
+   "quote": "Susan K. Carrridge | 100 percent | 2009-07-10",
+   "locator": "page 1 table \"Members\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Susan K. Carrridge",
+    "HOLDING": "100 percent",
+    "SINCE": "2009-07-10"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-b994e3626290a817",
+   "document_id": "doc-902682f0f99bcab6c979",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0008027"
+   ],
+   "kind": "field",
+   "label": "HOLDING",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63039561",
+   "value": "100 percent",
+   "date": null,
+   "quote": "HOLDING: 100 percent",
+   "locator": "page 1 table \"Members\" row 1 col \"HOLDING\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-133ecf799d86a437",
+   "document_id": "doc-902682f0f99bcab6c979",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0008027"
+   ],
+   "kind": "date",
+   "label": "SINCE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63039561",
+   "value": "2009-07-10",
+   "date": "2009-07-10",
+   "quote": "SINCE: 2009-07-10",
+   "locator": "page 1 table \"Members\" row 1 col \"SINCE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5c9fd4b8ee98ab97",
+   "document_id": "doc-902682f0f99bcab6c979",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0008027"
+   ],
+   "kind": "director",
+   "label": "NAME",
+   "subject_name": "Susan K. Carrridge",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Varcrest Research",
+   "value": "manager",
+   "date": "2009-07-10",
+   "quote": "Susan K. Carrridge | manager | 2009-07-10",
+   "locator": "page 1 table \"Managers and officers\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Susan K. Carrridge",
+    "ROLE": "manager",
+    "APPOINTED ON": "2009-07-10"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-2e8360bdae9adb84",
+   "document_id": "doc-902682f0f99bcab6c979",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0008027"
+   ],
+   "kind": "field",
+   "label": "ROLE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63039561",
+   "value": "manager",
+   "date": null,
+   "quote": "ROLE: manager",
+   "locator": "page 1 table \"Managers and officers\" row 1 col \"ROLE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-882adece918d9293",
+   "document_id": "doc-902682f0f99bcab6c979",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0008027"
+   ],
+   "kind": "date",
+   "label": "APPOINTED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63039561",
+   "value": "2009-07-10",
+   "date": "2009-07-10",
+   "quote": "APPOINTED ON: 2009-07-10",
+   "locator": "page 1 table \"Managers and officers\" row 1 col \"APPOINTED ON\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0c2917039d44a62c",
+   "document_id": "doc-902682f0f99bcab6c979",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0008027"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63039561",
+   "value": "REG-63039561",
+   "date": null,
+   "quote": "Company registry extract Registration number REG-63039561 Entity Varcrest Research",
+   "locator": "llm Entity",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-abba931ac2ab49b0",
+   "document_id": "doc-902682f0f99bcab6c979",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0008027"
+   ],
+   "kind": "field",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63039561",
+   "value": "2009-07-10",
+   "date": null,
+   "quote": "Incorporated on 2009-07-10",
+   "locator": "llm Incorporated on",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:19:16Z",
+   "sha256": "4fbfd0c6c477591593a99cd284bc104f744ebb5447907b51ecd184b3d033480f",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Registrar of Companies, State of Wenlow",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Registrar of Companies, State of Wenlow",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "Entity",
+     "value": "REG-63039561",
+     "counterparty": null,
+     "date": null,
+     "quote": "Company registry extract Registration number REG-63039561 Entity Varcrest Research",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Legal form",
+     "value": "Limited liability company",
+     "counterparty": null,
+     "date": null,
+     "quote": "Legal form Limited liability company",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Jurisdiction",
+     "value": "State of Wenlow",
+     "counterparty": null,
+     "date": null,
+     "quote": "Jurisdiction State of Wenlow",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Incorporated on",
+     "value": "2009-07-10",
+     "counterparty": null,
+     "date": null,
+     "quote": "Incorporated on 2009-07-10",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Status",
+     "value": "active",
+     "counterparty": null,
+     "date": null,
+     "quote": "Status active",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "Registered address",
+     "value": "3011 Canal Lane; Port Sorrel",
+     "counterparty": null,
+     "date": null,
+     "quote": "Registered address 3011 Canal Lane; Port Sorrel",
+     "message_index": null
+    },
+    {
+     "kind": "owner_of",
+     "subject_name": "Susan K. Carrridge",
+     "label": null,
+     "value": "100 percent",
+     "counterparty": null,
+     "date": "2009-07-10",
+     "quote": "Susan K. Carrridge 100 percent 2009-07-10",
+     "message_index": null
+    },
+    {
+     "kind": "director",
+     "subject_name": "Susan K. Carrridge",
+     "label": null,
+     "value": "manager",
+     "counterparty": null,
+     "date": "2009-07-10",
+     "quote": "Susan K. Carrridge manager 2009-07-10",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

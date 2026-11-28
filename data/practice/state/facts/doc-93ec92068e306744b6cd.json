@@ -1,0 +1,435 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-93ec92068e306744b6cd",
+ "filename": "entry_correspondence-34363.html",
+ "sha256": "f6ca96d1dbdff8850b0f037b1bb72767715f718d1b5981233d02fde19196e7fa",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-e28ee802324cf22b",
+   "document_id": "doc-93ec92068e306744b6cd",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0034363",
+   "value": "GJ-2025-0034363, GJ-2025-0036599, SI-794286, PO-65746, supplier-00013",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0034363, GJ-2025-0036599, SI-794286, PO-65746, supplier-00013",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-11b4afddbbddd0b9",
+   "document_id": "doc-93ec92068e306744b6cd",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0034363",
+   "value": "4",
+   "date": null,
+   "quote": "Messages found: 4",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3159ef82d0c5d46e",
+   "document_id": "doc-93ec92068e306744b6cd",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0034363",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aa895c7d4ed87beb",
+   "document_id": "doc-93ec92068e306744b6cd",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Nico D. Garfield",
+   "person_id": "p-00202",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Payment status SI-661104",
+   "date": "2025-06-03",
+   "quote": "The supplier is asking when SI-661104 will be paid. Which run is it in?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Payment status SI-661104",
+    "At": "2025-06-03T14:00",
+    "From": "Nico D. Garfield (p-00202)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a701ac995a1ce4aa",
+   "document_id": "doc-93ec92068e306744b6cd",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Nico D. Garfield (p-00202)",
+   "value": "Payment status SI-661104",
+   "date": "2025-06-03",
+   "quote": "The supplier is asking when SI-661104 will be paid. Which run is it in?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Payment status SI-661104",
+    "At": "2025-06-03T14:00",
+    "From": "Nico D. Garfield (p-00202)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6ec03c024f9afff2",
+   "document_id": "doc-93ec92068e306744b6cd",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Nico D. Garfield (p-00202)",
+   "value": "Deliveries Selwell Composites Co",
+   "date": "2025-10-30",
+   "quote": "No delivery from Selwell Composites Co has been booked through stores this month. Where is it being received?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Deliveries Selwell Composites Co",
+    "At": "2025-10-30T09:17",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Nico D. Garfield (p-00202)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aec0475939a008ca",
+   "document_id": "doc-93ec92068e306744b6cd",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Nico D. Garfield",
+   "person_id": "p-00202",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Deliveries Selwell Composites Co",
+   "date": "2025-10-30",
+   "quote": "No delivery from Selwell Composites Co has been booked through stores this month. Where is it being received?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Deliveries Selwell Composites Co",
+    "At": "2025-10-30T09:17",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Nico D. Garfield (p-00202)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4eed244a696a4cbd",
+   "document_id": "doc-93ec92068e306744b6cd",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Nico D. Garfield (p-00202)",
+   "value": "Please prioritise PO-65768",
+   "date": "2025-10-30",
+   "quote": "Please prioritise PO-65768 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Please prioritise PO-65768",
+    "At": "2025-10-30T10:44",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Nico D. Garfield (p-00202)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-afaadee04549ded7",
+   "document_id": "doc-93ec92068e306744b6cd",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Nico D. Garfield",
+   "person_id": "p-00202",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Please prioritise PO-65768",
+   "date": "2025-10-30",
+   "quote": "Please prioritise PO-65768 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Please prioritise PO-65768",
+    "At": "2025-10-30T10:44",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Nico D. Garfield (p-00202)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d18680e1369b898d",
+   "document_id": "doc-93ec92068e306744b6cd",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Nico D. Garfield",
+   "person_id": "p-00202",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Re: Deliveries Selwell Composites Co",
+   "date": "2025-10-30",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 4",
+   "details": {
+    "Subject": "Re: Deliveries Selwell Composites Co",
+    "At": "2025-10-30T15:17",
+    "From": "Nico D. Garfield (p-00202)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e53711bb88e6ecb9",
+   "document_id": "doc-93ec92068e306744b6cd",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Nico D. Garfield (p-00202)",
+   "value": "Re: Deliveries Selwell Composites Co",
+   "date": "2025-10-30",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 4",
+   "details": {
+    "Subject": "Re: Deliveries Selwell Composites Co",
+    "At": "2025-10-30T15:17",
+    "From": "Nico D. Garfield (p-00202)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a90a6e988ae9bade",
+   "document_id": "doc-93ec92068e306744b6cd",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Nico D. Garfield",
+   "person_id": "p-00202",
+   "resolution": "id",
+   "counterparty": "The supplier",
+   "value": "States that the supplier is asking when SI-661104 will be paid.",
+   "date": "2025-06-03",
+   "quote": "The supplier is asking when SI-661104 will be paid.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7a0721ecb087dcda",
+   "document_id": "doc-93ec92068e306744b6cd",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Selwell Composites Co",
+   "value": "States that no delivery from Selwell Composites Co has been booked through stores this month.",
+   "date": "2025-10-30",
+   "quote": "No delivery from Selwell Composites Co has been booked through stores this month.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6a491cd5bf1472fa",
+   "document_id": "doc-93ec92068e306744b6cd",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "the supplier",
+   "value": "Requests to prioritise PO-65768 in the next run because the supplier is holding a delivery.",
+   "date": "2025-10-30",
+   "quote": "Please prioritise PO-65768 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 3 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2c3f36a7a2b94290",
+   "document_id": "doc-93ec92068e306744b6cd",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Nico D. Garfield",
+   "person_id": "p-00202",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "States that the delivery was made direct to site and the receipt is signed and attached to the order.",
+   "date": "2025-10-30",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 4 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:18:47Z",
+   "sha256": "f6ca96d1dbdff8850b0f037b1bb72767715f718d1b5981233d02fde19196e7fa",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Nico D. Garfield (p-00202)",
+     "label": null,
+     "value": "States that the supplier is asking when SI-661104 will be paid.",
+     "counterparty": "The supplier",
+     "date": null,
+     "quote": "The supplier is asking when SI-661104 will be paid.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar S. Stockwick (p-00012)",
+     "label": null,
+     "value": "States that no delivery from Selwell Composites Co has been booked through stores this month.",
+     "counterparty": "Selwell Composites Co",
+     "date": null,
+     "quote": "No delivery from Selwell Composites Co has been booked through stores this month.",
+     "message_index": 2
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick (p-00159)",
+     "label": null,
+     "value": "Requests to prioritise PO-65768 in the next run because the supplier is holding a delivery.",
+     "counterparty": "the supplier",
+     "date": null,
+     "quote": "Please prioritise PO-65768 in the next run; the supplier is holding the following delivery.",
+     "message_index": 3
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Nico D. Garfield (p-00202)",
+     "label": null,
+     "value": "States that the delivery was made direct to site and the receipt is signed and attached to the order.",
+     "counterparty": null,
+     "date": null,
+     "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+     "message_index": 4
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,332 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-2fbada377f6820dbcfe5",
+ "filename": "goods_receipt-40032.html",
+ "sha256": "7f412dade535771b5f3146ad801da7a35226e8ed320494c0e2ee15975ad38efb",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-0fbd6d20c0fa696f",
+   "document_id": "doc-2fbada377f6820dbcfe5",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66613",
+   "value": "PO-66613",
+   "date": null,
+   "quote": "Purchase order: PO-66613",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-de31e97b179f7c32",
+   "document_id": "doc-2fbada377f6820dbcfe5",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66613",
+   "value": "2025-12-16",
+   "date": "2025-12-16",
+   "quote": "Accepted on: 2025-12-16",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bf0b9d1c29ecf81b",
+   "document_id": "doc-2fbada377f6820dbcfe5",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Zenmont Actuators LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66613",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Zenmont Actuators LLC",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c0abe0e9780d7682",
+   "document_id": "doc-2fbada377f6820dbcfe5",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66613",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-486749bded07760e",
+   "document_id": "doc-2fbada377f6820dbcfe5",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "PO-66613",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Tara C. Hartwood (p-00155)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2f90ce9c26a7248d",
+   "document_id": "doc-2fbada377f6820dbcfe5",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "date",
+   "label": "Stores log entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66613",
+   "value": "2025-12-16",
+   "date": "2025-12-16",
+   "quote": "Stores log entry: 2025-12-16",
+   "locator": "lines 1 row 1 col \"Stores log entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-76fcc3ce67849d5e",
+   "document_id": "doc-2fbada377f6820dbcfe5",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "logged_by",
+   "label": "Logged by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "PO-66613",
+   "value": null,
+   "date": "2025-12-16",
+   "quote": "2025-12-16 | Tara C. Hartwood (p-00155) | BAY-12 | Collect | Fabrication plant",
+   "locator": "lines 1 row 1 col \"Logged by\"",
+   "details": {
+    "Stores log entry": "2025-12-16",
+    "Logged by": "Tara C. Hartwood (p-00155)",
+    "Bay": "BAY-12",
+    "Carrier": "Collect",
+    "Site": "Fabrication plant"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-127a24710c4db239",
+   "document_id": "doc-2fbada377f6820dbcfe5",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "field",
+   "label": "Bay",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66613",
+   "value": "BAY-12",
+   "date": null,
+   "quote": "Bay: BAY-12",
+   "locator": "lines 1 row 1 col \"Bay\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-475ee0700256a5b9",
+   "document_id": "doc-2fbada377f6820dbcfe5",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "field",
+   "label": "Carrier",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66613",
+   "value": "Collect",
+   "date": null,
+   "quote": "Carrier: Collect",
+   "locator": "lines 1 row 1 col \"Carrier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a89fd64728c6bb28",
+   "document_id": "doc-2fbada377f6820dbcfe5",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66613",
+   "value": "Fabrication plant",
+   "date": null,
+   "quote": "Site: Fabrication plant",
+   "locator": "lines 1 row 1 col \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-577cf3c58f9ce352",
+   "document_id": "doc-2fbada377f6820dbcfe5",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "field",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66613",
+   "value": "S00113-04",
+   "date": null,
+   "quote": "Item: S00113-04",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Item\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bb3132a7367c7837",
+   "document_id": "doc-2fbada377f6820dbcfe5",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "field",
+   "label": "Description",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66613",
+   "value": "Harmonic drive Heavy duty",
+   "date": null,
+   "quote": "Description: Harmonic drive Heavy duty",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Description\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ae48ca5cc02798c2",
+   "document_id": "doc-2fbada377f6820dbcfe5",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "field",
+   "label": "Quantity",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66613",
+   "value": "80 each",
+   "date": null,
+   "quote": "Quantity: 80 each",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Quantity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cdfc32cb97c23bd2",
+   "document_id": "doc-2fbada377f6820dbcfe5",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66613",
+   "value": "S00113-04",
+   "date": null,
+   "quote": "S00113-04 | Harmonic drive Heavy duty | 80 each",
+   "locator": "lines \"Items logged by stores\" row 1",
+   "details": {
+    "Item": "S00113-04",
+    "Description": "Harmonic drive Heavy duty",
+    "Quantity": "80 each"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

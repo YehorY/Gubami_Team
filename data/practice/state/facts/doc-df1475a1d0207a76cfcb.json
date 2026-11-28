@@ -1,0 +1,497 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-df1475a1d0207a76cfcb",
+ "filename": "registry_extract-REG-85440780.pdf",
+ "sha256": "3e7eb2f0a012b96790a514fdc10864dd0d50182428b20021322de2606e1e23ff",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Estshire Composites Ltd' at page 1 line 11; Gemini did not confirm it",
+  "review: Gemini read the entity 'REG-85440780' that the parser did not ('Estshire Composites Ltd'); owner/director links need review",
+  "review: owner_of 'Lucas T. Halby' is attached to 'Estshire Composites Ltd', an entity Gemini did not confirm",
+  "review: director 'Lucas T. Halby' is attached to 'Estshire Composites Ltd', an entity Gemini did not confirm",
+  "review: director 'Susan P. Aldley' is attached to 'Estshire Composites Ltd', an entity Gemini did not confirm",
+  "review: Gemini read 2 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-7aa5c82fc13b4b43",
+   "document_id": "doc-df1475a1d0207a76cfcb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "REGISTRAR OF COMPANIES, STATE OF MERROW",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-85440780",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: REGISTRAR OF COMPANIES, STATE OF MERROW",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a1d439b0a36f03a5",
+   "document_id": "doc-df1475a1d0207a76cfcb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-85440780",
+   "value": "REG-85440780",
+   "date": null,
+   "quote": "Registration number: REG-85440780",
+   "locator": "page 1 line 5",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-16b5fcfc000070a8",
+   "document_id": "doc-df1475a1d0207a76cfcb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "party",
+   "label": "ENTITY",
+   "subject_name": "Estshire Composites Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-85440780",
+   "value": null,
+   "date": null,
+   "quote": "ENTITY: Estshire Composites Ltd",
+   "locator": "page 1 line 11",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-3cc59b082ffcf3c6",
+   "document_id": "doc-df1475a1d0207a76cfcb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "field",
+   "label": "LEGAL FORM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-85440780",
+   "value": "Corporation",
+   "date": null,
+   "quote": "LEGAL FORM: Corporation",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e85c6f97b0f21c6c",
+   "document_id": "doc-df1475a1d0207a76cfcb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "field",
+   "label": "JURISDICTION",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-85440780",
+   "value": "State of Merrow",
+   "date": null,
+   "quote": "JURISDICTION: State of Merrow",
+   "locator": "page 1 line 17",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-04805ec4ead93cca",
+   "document_id": "doc-df1475a1d0207a76cfcb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "date",
+   "label": "INCORPORATED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-85440780",
+   "value": "2024-01-04",
+   "date": "2024-01-04",
+   "quote": "INCORPORATED ON: 04 Jan 2024",
+   "locator": "page 1 line 20",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2812d9fa59875e66",
+   "document_id": "doc-df1475a1d0207a76cfcb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "field",
+   "label": "STATUS",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-85440780",
+   "value": "active",
+   "date": null,
+   "quote": "STATUS: active",
+   "locator": "page 1 line 23",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b6c2d89bceaf0dc5",
+   "document_id": "doc-df1475a1d0207a76cfcb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "address",
+   "label": "REGISTERED ADDRESS",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-85440780",
+   "value": "7122 Chapel Street; Eastmere",
+   "date": null,
+   "quote": "REGISTERED ADDRESS: 7122 Chapel Street; Eastmere",
+   "locator": "page 1 line 26",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c7343d26349acd9c",
+   "document_id": "doc-df1475a1d0207a76cfcb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-85440780",
+   "value": "REG-85440780",
+   "date": null,
+   "quote": "Registration number: REG-85440780",
+   "locator": "page 1 line 58",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d8743103b15d55b9",
+   "document_id": "doc-df1475a1d0207a76cfcb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "owner_of",
+   "label": "NAME",
+   "subject_name": "Lucas T. Halby",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Estshire Composites Ltd",
+   "value": "100 percent",
+   "date": "2024-01-04",
+   "quote": "Lucas T. Halby | 100 percent | 04 Jan 2024",
+   "locator": "page 1 table \"SHAREHOLDERS\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Lucas T. Halby",
+    "HOLDING": "100 percent",
+    "SINCE": "2024-01-04"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-84f826409fa7299a",
+   "document_id": "doc-df1475a1d0207a76cfcb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "field",
+   "label": "HOLDING",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-85440780",
+   "value": "100 percent",
+   "date": null,
+   "quote": "HOLDING: 100 percent",
+   "locator": "page 1 table \"SHAREHOLDERS\" row 1 col \"HOLDING\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5577f5b96b998407",
+   "document_id": "doc-df1475a1d0207a76cfcb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "date",
+   "label": "SINCE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-85440780",
+   "value": "2024-01-04",
+   "date": "2024-01-04",
+   "quote": "SINCE: 04 Jan 2024",
+   "locator": "page 1 table \"SHAREHOLDERS\" row 1 col \"SINCE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-899b0917adc10ea6",
+   "document_id": "doc-df1475a1d0207a76cfcb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "director",
+   "label": "NAME",
+   "subject_name": "Lucas T. Halby",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Estshire Composites Ltd",
+   "value": "director",
+   "date": "2024-01-04",
+   "quote": "Lucas T. Halby | director | 04 Jan 2024",
+   "locator": "page 1 table \"DIRECTORS AND OFFICERS\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Lucas T. Halby",
+    "ROLE": "director",
+    "APPOINTED ON": "2024-01-04"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-4df946cb99095d99",
+   "document_id": "doc-df1475a1d0207a76cfcb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "director",
+   "label": "NAME",
+   "subject_name": "Susan P. Aldley",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Estshire Composites Ltd",
+   "value": "secretary",
+   "date": "2024-01-04",
+   "quote": "Susan P. Aldley | secretary | 04 Jan 2024",
+   "locator": "page 1 table \"DIRECTORS AND OFFICERS\" row 2 col \"NAME\"",
+   "details": {
+    "NAME": "Susan P. Aldley",
+    "ROLE": "secretary",
+    "APPOINTED ON": "2024-01-04"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-5447b453ec15e800",
+   "document_id": "doc-df1475a1d0207a76cfcb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-85440780",
+   "value": "REG-85440780",
+   "date": null,
+   "quote": "Registration number REG-85440780 ENTITY Estshire Composites Ltd",
+   "locator": "llm Entity",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-8aa17cbbefeb3132",
+   "document_id": "doc-df1475a1d0207a76cfcb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "field",
+   "label": "INCORPORATED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-85440780",
+   "value": "2024-01-04",
+   "date": null,
+   "quote": "INCORPORATED ON 04 Jan 2024",
+   "locator": "llm INCORPORATED ON",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:16:21Z",
+   "sha256": "3e7eb2f0a012b96790a514fdc10864dd0d50182428b20021322de2606e1e23ff",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "REGISTRAR OF COMPANIES, STATE OF MERROW",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "R E G I S T R A R O F C O M PA N I E S , S TAT E O F M E R ROW",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "Entity",
+     "value": "REG-85440780",
+     "counterparty": null,
+     "date": null,
+     "quote": "Registration number REG-85440780 ENTITY Estshire Composites Ltd",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "LEGAL FORM",
+     "value": "Corporation",
+     "counterparty": null,
+     "date": null,
+     "quote": "LEGAL FORM Corporation",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "JURISDICTION",
+     "value": "State of Merrow",
+     "counterparty": null,
+     "date": null,
+     "quote": "JURISDICTION State of Merrow",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "INCORPORATED ON",
+     "value": "04 Jan 2024",
+     "counterparty": null,
+     "date": null,
+     "quote": "INCORPORATED ON 04 Jan 2024",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "STATUS",
+     "value": "active",
+     "counterparty": null,
+     "date": null,
+     "quote": "STATUS active",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "REGISTERED ADDRESS",
+     "value": "7122 Chapel Street; Eastmere",
+     "counterparty": null,
+     "date": null,
+     "quote": "REGISTERED ADDRESS 7122 Chapel Street; Eastmere",
+     "message_index": null
+    },
+    {
+     "kind": "owner_of",
+     "subject_name": "Lucas T. Halby",
+     "label": null,
+     "value": "100 percent",
+     "counterparty": null,
+     "date": null,
+     "quote": "Lucas T. Halby 100 percent 04 Jan 2024",
+     "message_index": null
+    },
+    {
+     "kind": "director",
+     "subject_name": "Lucas T. Halby",
+     "label": null,
+     "value": "director",
+     "counterparty": null,
+     "date": null,
+     "quote": "Lucas T. Halby director 04 Jan 2024",
+     "message_index": null
+    },
+    {
+     "kind": "director",
+     "subject_name": "Susan P. Aldley",
+     "label": null,
+     "value": "secretary",
+     "counterparty": null,
+     "date": null,
+     "quote": "Susan P. Aldley secretary 04 Jan 2024",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

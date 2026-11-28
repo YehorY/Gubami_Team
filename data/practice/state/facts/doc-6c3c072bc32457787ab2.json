@@ -1,0 +1,538 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-6c3c072bc32457787ab2",
+ "filename": "purchase_order-20461.pdf",
+ "sha256": "3052f4ba990647c30ee136f7515b54c5e405702c7fd8b88be1c8932d0dea6cbf",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Braxley Bearings Co' at page 1 line 12-13; Gemini did not confirm it",
+  "review: the parser read party 'Spares depot' at page 1 line 12-13; Gemini did not confirm it",
+  "review: the parser read requested_by 'Nora L. Oakford' at page 1 line 14; Gemini did not confirm it",
+  "review: the parser read person_mention 'Nora L. Oakford Eastmere Wexcombe REG-45624884' at text p-00245 #1; Gemini did not confirm it",
+  "review: Gemini read 2 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-3b765a5adb0739e3",
+   "document_id": "doc-6c3c072bc32457787ab2",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63492",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc. (REG-13394393)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f1470bf5e6da0ea8",
+   "document_id": "doc-6c3c072bc32457787ab2",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63492",
+   "value": "PO-63492",
+   "date": null,
+   "quote": "No.: PO-63492",
+   "locator": "page 1 line 4",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d22b4a88b9cb1086",
+   "document_id": "doc-6c3c072bc32457787ab2",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "date",
+   "label": "Order date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63492",
+   "value": "2025-06-15",
+   "date": "2025-06-15",
+   "quote": "Order date: 2025-06-15",
+   "locator": "page 1 line 5",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6a7bcaed327781af",
+   "document_id": "doc-6c3c072bc32457787ab2",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63492",
+   "value": "supplier-00083",
+   "date": null,
+   "quote": "Supplier ID: supplier-00083",
+   "locator": "page 1 line 12",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-25339f46749a5adf",
+   "document_id": "doc-6c3c072bc32457787ab2",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "party",
+   "label": "SUPPLIER",
+   "subject_name": "Braxley Bearings Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63492",
+   "value": null,
+   "date": null,
+   "quote": "SUPPLIER: Braxley Bearings Co",
+   "locator": "page 1 line 12-13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-243b375e339053a2",
+   "document_id": "doc-6c3c072bc32457787ab2",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "party",
+   "label": "SHIP TO",
+   "subject_name": "Spares depot",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63492",
+   "value": null,
+   "date": null,
+   "quote": "SHIP TO: Spares depot",
+   "locator": "page 1 line 12-13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-e51c1805bd23ec3e",
+   "document_id": "doc-6c3c072bc32457787ab2",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63492",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "page 1 line 13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-84407f9503ee23eb",
+   "document_id": "doc-6c3c072bc32457787ab2",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "requested_by",
+   "label": "Requested by",
+   "subject_name": "Nora L. Oakford",
+   "person_id": "p-00245",
+   "resolution": "name",
+   "counterparty": "PO-63492",
+   "value": null,
+   "date": null,
+   "quote": "Requested by: Nora L. Oakford",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-81bfd982ee7ef6a6",
+   "document_id": "doc-6c3c072bc32457787ab2",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63492",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "page 1 line 17",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-98746ba2fb85a463",
+   "document_id": "doc-6c3c072bc32457787ab2",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "field",
+   "label": "Delivery terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63492",
+   "value": "DDP buyer site",
+   "date": null,
+   "quote": "Delivery terms: DDP buyer site",
+   "locator": "page 1 line 18",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f88ec2d5150d90c8",
+   "document_id": "doc-6c3c072bc32457787ab2",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "amount",
+   "label": "Order total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63492",
+   "value": "5267.24",
+   "date": null,
+   "quote": "Order total: USD 5,267.24",
+   "locator": "page 1 line 31",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-48ad87271b188586",
+   "document_id": "doc-6c3c072bc32457787ab2",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63492",
+   "value": "S00083-03",
+   "date": null,
+   "quote": "S00083-03 | Bearing housing Series 4 | 71 each | 53.34 | 3,787.14",
+   "locator": "page 1 table 22 row 1",
+   "details": {
+    "ITEM": "S00083-03",
+    "DESCRIPTION": "Bearing housing Series 4",
+    "QUANTITY": "71 each",
+    "UNIT PRICE": "53.34",
+    "AMOUNT": "3787.14"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-da06a1d12540f478",
+   "document_id": "doc-6c3c072bc32457787ab2",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63492",
+   "value": "S00083-02",
+   "date": null,
+   "quote": "S00083-02 | Vacuum-rated ball bearing Series 2 | 36 each | 40.07 | 1,442.52",
+   "locator": "page 1 table 22 row 2",
+   "details": {
+    "ITEM": "S00083-02",
+    "DESCRIPTION": "Vacuum-rated ball bearing Series 2",
+    "QUANTITY": "36 each",
+    "UNIT PRICE": "40.07",
+    "AMOUNT": "1442.52"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a3a4a4ce966531cc",
+   "document_id": "doc-6c3c072bc32457787ab2",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63492",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 37.58 | 37.58",
+   "locator": "page 1 table 22 row 3",
+   "details": {
+    "ITEM": "FRT",
+    "DESCRIPTION": "Freight and handling",
+    "QUANTITY": "1 lot",
+    "UNIT PRICE": "37.58",
+    "AMOUNT": "37.58"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ec33074db87698fc",
+   "document_id": "doc-6c3c072bc32457787ab2",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "person_mention",
+   "label": null,
+   "subject_name": "Nora L. Oakford Eastmere Wexcombe REG-45624884",
+   "person_id": "p-00245",
+   "resolution": "id_name_mismatch",
+   "counterparty": "PO-63492",
+   "value": null,
+   "date": null,
+   "quote": "Nora L. Oakford Eastmere Wexcombe REG-45624884 (p-00245)",
+   "locator": "text p-00245 #1",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-7c40b8df1e582f47",
+   "document_id": "doc-6c3c072bc32457787ab2",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "party",
+   "label": "SUPPLIER",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63492",
+   "value": null,
+   "date": null,
+   "quote": "SUPPLIER\nBraxley Bearings Co",
+   "locator": "llm SUPPLIER",
+   "details": {
+    "quote_match": "pair"
+   },
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-16e70a0ca332523d",
+   "document_id": "doc-6c3c072bc32457787ab2",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "party",
+   "label": "SHIP TO",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63492",
+   "value": null,
+   "date": null,
+   "quote": "SHIP TO\nSpares depot",
+   "locator": "llm SHIP TO",
+   "details": {
+    "quote_match": "pair"
+   },
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:15:50Z",
+   "sha256": "3052f4ba990647c30ee136f7515b54c5e405702c7fd8b88be1c8932d0dea6cbf",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": "REG-13394393",
+     "counterparty": null,
+     "date": null,
+     "quote": "Anron Manufacturing, Inc.\n7751 Birch Road\nWexcombe\nREG-13394393",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "No.",
+     "value": "PO-63492",
+     "counterparty": null,
+     "date": null,
+     "quote": "No. PO-63492",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Order date",
+     "value": "2025-06-15",
+     "counterparty": null,
+     "date": null,
+     "quote": "Order date 2025-06-15",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "SUPPLIER",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "SUPPLIER\nBraxley Bearings Co",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "SHIP TO",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "SHIP TO\nSpares depot",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Supplier ID",
+     "value": "supplier-00083",
+     "counterparty": null,
+     "date": null,
+     "quote": "Supplier ID supplier-00083",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Category",
+     "value": "goods",
+     "counterparty": null,
+     "date": null,
+     "quote": "Category goods",
+     "message_index": null
+    },
+    {
+     "kind": "requested_by",
+     "subject_name": "Nora L. Oakford (p-00245)",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Requested by Nora L. Oakford\n(p-00245)",
+     "message_index": null
+    },
+    {
+     "kind": "payment_terms",
+     "subject_name": null,
+     "label": "Payment terms",
+     "value": "30 days",
+     "counterparty": null,
+     "date": null,
+     "quote": "Payment terms 30 days",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Delivery terms",
+     "value": "DDP buyer site",
+     "counterparty": null,
+     "date": null,
+     "quote": "Delivery terms DDP buyer site",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Order total",
+     "value": "USD 5,267.24",
+     "counterparty": null,
+     "date": null,
+     "quote": "Order total USD 5,267.24",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

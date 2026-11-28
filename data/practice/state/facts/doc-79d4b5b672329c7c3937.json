@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-79d4b5b672329c7c3937",
+ "filename": "account_holder-ACCT-729121992105.html",
+ "sha256": "69ae361410b225242a441cfeead990d12f973c6e57769e46271353dd8609cacc",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-6a3d294f4f19a4a4",
+   "document_id": "doc-79d4b5b672329c7c3937",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-729121992105",
+   "value": "ACCT-729121992105",
+   "date": null,
+   "quote": "Account: ACCT-729121992105",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-814d2c02550752ce",
+   "document_id": "doc-79d4b5b672329c7c3937",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Northmill Seals LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-729121992105",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Northmill Seals LLC",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f13e7a523c3162ee",
+   "document_id": "doc-79d4b5b672329c7c3937",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-729121992105",
+   "value": "5624 Rowan Avenue; Port Sorrel",
+   "date": null,
+   "quote": "Holder address: 5624 Rowan Avenue; Port Sorrel",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-44c6c76b0b9cb104",
+   "document_id": "doc-79d4b5b672329c7c3937",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-729121992105",
+   "value": "Harlow Commercial Bank",
+   "date": null,
+   "quote": "Bank: Harlow Commercial Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

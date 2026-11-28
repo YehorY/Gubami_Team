@@ -1,0 +1,312 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-98a54a16fbd3fa0a8d05",
+ "filename": "registry_extract-REG-71420837.html",
+ "sha256": "3ca6efea4be146feb5160a18135a5185233e1d0953328d8defed13856dec814f",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-280d9d975b7b5ba7",
+   "document_id": "doc-98a54a16fbd3fa0a8d05",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Brannock",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71420837",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Brannock",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-119996ac2cb74ae7",
+   "document_id": "doc-98a54a16fbd3fa0a8d05",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71420837",
+   "value": "REG-71420837",
+   "date": null,
+   "quote": "Registration number: REG-71420837",
+   "locator": "div \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-341511817ea625a3",
+   "document_id": "doc-98a54a16fbd3fa0a8d05",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Ravridge Propellant Systems Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71420837",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Ravridge Propellant Systems Ltd",
+   "locator": "cell \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-84153bf3526e4869",
+   "document_id": "doc-98a54a16fbd3fa0a8d05",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71420837",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "cell \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b28a5a2abd4c4da4",
+   "document_id": "doc-98a54a16fbd3fa0a8d05",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71420837",
+   "value": "State of Brannock",
+   "date": null,
+   "quote": "Jurisdiction: State of Brannock",
+   "locator": "cell \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f79510a8e6f3dace",
+   "document_id": "doc-98a54a16fbd3fa0a8d05",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71420837",
+   "value": "2004-08-08",
+   "date": "2004-08-08",
+   "quote": "Incorporated on: 08 Aug 2004",
+   "locator": "cell \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5330b8f36ea30a1b",
+   "document_id": "doc-98a54a16fbd3fa0a8d05",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71420837",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "cell \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4ec11441835cbe46",
+   "document_id": "doc-98a54a16fbd3fa0a8d05",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71420837",
+   "value": "685 Rowan Street; Dunmore",
+   "date": null,
+   "quote": "Registered address: 685 Rowan Street; Dunmore",
+   "locator": "cell \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-41a199aaffaabc4f",
+   "document_id": "doc-98a54a16fbd3fa0a8d05",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Rafael P. Aldmore",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Ravridge Propellant Systems Ltd",
+   "value": "100 percent",
+   "date": "2004-08-08",
+   "quote": "Rafael P. Aldmore | 100 percent | 08 Aug 2004",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Rafael P. Aldmore",
+    "Holding": "100 percent",
+    "Since": "2004-08-08"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-35dc794f58ad3123",
+   "document_id": "doc-98a54a16fbd3fa0a8d05",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71420837",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Shareholders\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8b00daa84cb44d3a",
+   "document_id": "doc-98a54a16fbd3fa0a8d05",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71420837",
+   "value": "2004-08-08",
+   "date": "2004-08-08",
+   "quote": "Since: 08 Aug 2004",
+   "locator": "lines \"Shareholders\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a85ec89b9d6eef1f",
+   "document_id": "doc-98a54a16fbd3fa0a8d05",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Rafael P. Aldmore",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Ravridge Propellant Systems Ltd",
+   "value": "director",
+   "date": "2004-08-08",
+   "quote": "Rafael P. Aldmore | director | 08 Aug 2004",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Rafael P. Aldmore",
+    "Role": "director",
+    "Appointed on": "2004-08-08"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b9425576ce8d50a5",
+   "document_id": "doc-98a54a16fbd3fa0a8d05",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Pavel Y. Wesmore",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Ravridge Propellant Systems Ltd",
+   "value": "secretary",
+   "date": "2004-08-08",
+   "quote": "Pavel Y. Wesmore | secretary | 08 Aug 2004",
+   "locator": "lines \"Directors and officers\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Pavel Y. Wesmore",
+    "Role": "secretary",
+    "Appointed on": "2004-08-08"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

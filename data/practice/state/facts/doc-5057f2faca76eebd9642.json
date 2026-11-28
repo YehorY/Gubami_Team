@@ -1,0 +1,236 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-5057f2faca76eebd9642",
+ "filename": "bank_change_history-p-00084.csv",
+ "sha256": "de8110d9075da3698cdc0cc1071e691fc6d1212dc7d29b3a497d6c185c1c959c",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-44f678e8f08a74ab",
+   "document_id": "doc-5057f2faca76eebd9642",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002334",
+    "GJ-2025-0005584"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00084",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7cfe8d2450ba538d",
+   "document_id": "doc-5057f2faca76eebd9642",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002334",
+    "GJ-2025-0005584"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": "926389",
+   "date": null,
+   "quote": "Employee number: 926389",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f875c90e3ee35c49",
+   "document_id": "doc-5057f2faca76eebd9642",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002334",
+    "GJ-2025-0005584"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": null,
+   "date": null,
+   "quote": "Name: Esme Y. Hartman",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f95e83153c080d2b",
+   "document_id": "doc-5057f2faca76eebd9642",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002334",
+    "GJ-2025-0005584"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": "p-00084",
+   "date": null,
+   "quote": "Person ID: p-00084",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fc9996f1f0dbc38d",
+   "document_id": "doc-5057f2faca76eebd9642",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002334",
+    "GJ-2025-0005584"
+   ],
+   "kind": "date",
+   "label": "Changed on",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": "2025-01-31",
+   "date": "2025-01-31",
+   "quote": "Changed on: 2025-01-31",
+   "locator": "table 1 row 1 col \"Changed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a9ff3291c4cb2a5a",
+   "document_id": "doc-5057f2faca76eebd9642",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002334",
+    "GJ-2025-0005584"
+   ],
+   "kind": "bank_account",
+   "label": "Old account",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": "ACCT-840269827777",
+   "date": null,
+   "quote": "2025-01-31 | ACCT-840269827777 | ACCT-104085855717 | BCR-50809",
+   "locator": "table 1 row 1 col \"Old account\"",
+   "details": {
+    "Changed on": "2025-01-31",
+    "Old account": "ACCT-840269827777",
+    "New account": "ACCT-104085855717",
+    "Request": "BCR-50809"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0353a8207fddad67",
+   "document_id": "doc-5057f2faca76eebd9642",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002334",
+    "GJ-2025-0005584"
+   ],
+   "kind": "payee_account",
+   "label": "New account",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": "ACCT-104085855717",
+   "date": null,
+   "quote": "2025-01-31 | ACCT-840269827777 | ACCT-104085855717 | BCR-50809",
+   "locator": "table 1 row 1 col \"New account\"",
+   "details": {
+    "Changed on": "2025-01-31",
+    "Old account": "ACCT-840269827777",
+    "New account": "ACCT-104085855717",
+    "Request": "BCR-50809"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3ed797adb2f0f8f3",
+   "document_id": "doc-5057f2faca76eebd9642",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002334",
+    "GJ-2025-0005584"
+   ],
+   "kind": "field",
+   "label": "Request",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": "BCR-50809",
+   "date": null,
+   "quote": "Request: BCR-50809",
+   "locator": "table 1 row 1 col \"Request\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-00e342a7006720f5",
+   "document_id": "doc-5057f2faca76eebd9642",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002334",
+    "GJ-2025-0005584"
+   ],
+   "kind": "line",
+   "label": "Changed on",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": "2025-01-31",
+   "date": "2025-01-31",
+   "quote": "2025-01-31 | ACCT-840269827777 | ACCT-104085855717 | BCR-50809",
+   "locator": "table 1 row 1",
+   "details": {
+    "Changed on": "2025-01-31",
+    "Old account": "ACCT-840269827777",
+    "New account": "ACCT-104085855717",
+    "Request": "BCR-50809"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

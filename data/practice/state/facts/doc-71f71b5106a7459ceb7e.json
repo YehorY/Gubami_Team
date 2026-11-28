@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-71f71b5106a7459ceb7e",
+ "filename": "payee_setup-ACCT-965908590196.html",
+ "sha256": "36dcac25eaee0d3ac5e306d2d1b81d96644e38aaaaf36906d912f0b27b597428",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-d5a97407ef1e4d60",
+   "document_id": "doc-71f71b5106a7459ceb7e",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-965908590196",
+   "value": "ACCT-965908590196",
+   "date": null,
+   "quote": "Account: ACCT-965908590196",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-20ea54501292051f",
+   "document_id": "doc-71f71b5106a7459ceb7e",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Rinhaven Castings Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-965908590196",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Rinhaven Castings Corp",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-373a20ce0f9a8083",
+   "document_id": "doc-71f71b5106a7459ceb7e",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-965908590196",
+   "value": "3834 Cooper Street; Brightwater",
+   "date": null,
+   "quote": "Address as keyed: 3834 Cooper Street; Brightwater",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e3b36307eed2e4a6",
+   "document_id": "doc-71f71b5106a7459ceb7e",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-965908590196",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-54fa57da6ceed18e",
+   "document_id": "doc-71f71b5106a7459ceb7e",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-965908590196",
+   "value": "2025-02-11",
+   "date": "2025-02-11",
+   "quote": "First paid on: 2025-02-11",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-785d0e2c717a900d",
+   "document_id": "doc-71f71b5106a7459ceb7e",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-965908590196",
+   "value": "GJ-2025-0004102",
+   "date": null,
+   "quote": "First payment: GJ-2025-0004102",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,124 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-f694e75c4e7f225c9ca6",
+ "filename": "goods_receipt-446.html",
+ "sha256": "0e053f293e76a8fa55846968322e8ca8240511c3a052668d0feb890d039d515d",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-f8c0cdf1c26692fe",
+   "document_id": "doc-f694e75c4e7f225c9ca6",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60263",
+   "value": "PO-60263",
+   "date": null,
+   "quote": "Purchase order: PO-60263",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9bf093fed85510e7",
+   "document_id": "doc-f694e75c4e7f225c9ca6",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60263",
+   "value": "2025-01-04",
+   "date": "2025-01-04",
+   "quote": "Accepted on: 2025-01-04",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d2c1d784f52838d6",
+   "document_id": "doc-f694e75c4e7f225c9ca6",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Galmark Freight Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60263",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Galmark Freight Ltd",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-29717c89a4b21ef4",
+   "document_id": "doc-f694e75c4e7f225c9ca6",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60263",
+   "value": "services",
+   "date": null,
+   "quote": "Category: services",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-393a174bfb11e036",
+   "document_id": "doc-f694e75c4e7f225c9ca6",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "PO-60263",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Omar S. Stockwick (p-00012)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

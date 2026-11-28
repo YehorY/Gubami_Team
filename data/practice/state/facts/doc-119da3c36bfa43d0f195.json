@@ -1,0 +1,312 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-119da3c36bfa43d0f195",
+ "filename": "registry_extract-REG-97787695.html",
+ "sha256": "107ccbd176c25bf777f06f13ec18dc0d508fecaa76aca472c92506f2beaf1105",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-20cf5f198bad750f",
+   "document_id": "doc-119da3c36bfa43d0f195",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017192"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Wenlow",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-97787695",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Wenlow",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-caae4a0fe0c8b897",
+   "document_id": "doc-119da3c36bfa43d0f195",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017192"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-97787695",
+   "value": "REG-97787695",
+   "date": null,
+   "quote": "Registration number: REG-97787695",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bdb663908e509c8d",
+   "document_id": "doc-119da3c36bfa43d0f195",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017192"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Orliton Mining Consortium Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-97787695",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Orliton Mining Consortium Corp",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a87d49d8e8761c9f",
+   "document_id": "doc-119da3c36bfa43d0f195",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017192"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-97787695",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9dfbf6da2cf063f9",
+   "document_id": "doc-119da3c36bfa43d0f195",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017192"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-97787695",
+   "value": "State of Wenlow",
+   "date": null,
+   "quote": "Jurisdiction: State of Wenlow",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2b85d3c2e092f58a",
+   "document_id": "doc-119da3c36bfa43d0f195",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017192"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-97787695",
+   "value": "2014-03-03",
+   "date": "2014-03-03",
+   "quote": "Incorporated on: 2014-03-03",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2b1dfde71ec83763",
+   "document_id": "doc-119da3c36bfa43d0f195",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017192"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-97787695",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2a2b60acdeb8c70c",
+   "document_id": "doc-119da3c36bfa43d0f195",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017192"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-97787695",
+   "value": "8247 Canal Street; Dunmore",
+   "date": null,
+   "quote": "Registered address: 8247 Canal Street; Dunmore",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-78adcbf3fa89e994",
+   "document_id": "doc-119da3c36bfa43d0f195",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017192"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Felix N. Cromman",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Orliton Mining Consortium Corp",
+   "value": "50 percent",
+   "date": "2014-03-03",
+   "quote": "Felix N. Cromman | 50 percent | 2014-03-03",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Felix N. Cromman",
+    "Holding": "50 percent",
+    "Since": "2014-03-03"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-af978e21d859312d",
+   "document_id": "doc-119da3c36bfa43d0f195",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017192"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Freya W. Marlmore",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Orliton Mining Consortium Corp",
+   "value": "50 percent",
+   "date": "2014-03-03",
+   "quote": "Freya W. Marlmore | 50 percent | 2014-03-03",
+   "locator": "lines \"Shareholders\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Freya W. Marlmore",
+    "Holding": "50 percent",
+    "Since": "2014-03-03"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-06b55472d600ccbf",
+   "document_id": "doc-119da3c36bfa43d0f195",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017192"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Freya W. Marlmore",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Orliton Mining Consortium Corp",
+   "value": "director",
+   "date": "2014-03-03",
+   "quote": "Freya W. Marlmore | director | 2014-03-03",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Freya W. Marlmore",
+    "Role": "director",
+    "Appointed on": "2014-03-03"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-50ad7204eadd575f",
+   "document_id": "doc-119da3c36bfa43d0f195",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017192"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-97787695",
+   "value": "director",
+   "date": null,
+   "quote": "Role: director",
+   "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d3255adf3c13431c",
+   "document_id": "doc-119da3c36bfa43d0f195",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017192"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-97787695",
+   "value": "2014-03-03",
+   "date": "2014-03-03",
+   "quote": "Appointed on: 2014-03-03",
+   "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,318 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-61ee8066308ac1c7ae35",
+ "filename": "goods_receipt-16655.html",
+ "sha256": "c7ea3883fa0e5c4b3e7fdec859c32399d96feaddb4b77af5631be501965323d0",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-defc1da598bd6295",
+   "document_id": "doc-61ee8066308ac1c7ae35",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": "PO-62885",
+   "date": null,
+   "quote": "Purchase order: PO-62885",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d880b879431394bd",
+   "document_id": "doc-61ee8066308ac1c7ae35",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": "2025-05-30",
+   "date": "2025-05-30",
+   "quote": "Accepted on: 2025-05-30",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d80f8d1b14f92f62",
+   "document_id": "doc-61ee8066308ac1c7ae35",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Ulwell Castings Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Ulwell Castings Corp",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-159e27351c08e520",
+   "document_id": "doc-61ee8066308ac1c7ae35",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ff90142da846bffa",
+   "document_id": "doc-61ee8066308ac1c7ae35",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Dana H. Radton",
+   "person_id": "p-00192",
+   "resolution": "id",
+   "counterparty": "PO-62885",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Dana H. Radton (p-00192)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7c5f0e5373831cc2",
+   "document_id": "doc-61ee8066308ac1c7ae35",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "date",
+   "label": "Stores log entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": "2025-05-30",
+   "date": "2025-05-30",
+   "quote": "Stores log entry: 2025-05-30",
+   "locator": "lines 1 row 1 col \"Stores log entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4eecde4079588c7d",
+   "document_id": "doc-61ee8066308ac1c7ae35",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "logged_by",
+   "label": "Logged by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "PO-62885",
+   "value": null,
+   "date": "2025-05-30",
+   "quote": "2025-05-30 | Tara C. Hartwood (p-00155) | BAY-08 | Road | Fabrication plant",
+   "locator": "lines 1 row 1 col \"Logged by\"",
+   "details": {
+    "Stores log entry": "2025-05-30",
+    "Logged by": "Tara C. Hartwood (p-00155)",
+    "Bay": "BAY-08",
+    "Carrier": "Road",
+    "Site": "Fabrication plant"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fa79ea57b406a39f",
+   "document_id": "doc-61ee8066308ac1c7ae35",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "field",
+   "label": "Bay",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": "BAY-08",
+   "date": null,
+   "quote": "Bay: BAY-08",
+   "locator": "lines 1 row 1 col \"Bay\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c74a31a110a1524a",
+   "document_id": "doc-61ee8066308ac1c7ae35",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "field",
+   "label": "Carrier",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": "Road",
+   "date": null,
+   "quote": "Carrier: Road",
+   "locator": "lines 1 row 1 col \"Carrier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-252379a515e53f58",
+   "document_id": "doc-61ee8066308ac1c7ae35",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": "Fabrication plant",
+   "date": null,
+   "quote": "Site: Fabrication plant",
+   "locator": "lines 1 row 1 col \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d5214f7f97649b6f",
+   "document_id": "doc-61ee8066308ac1c7ae35",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": "S00175-04",
+   "date": null,
+   "quote": "S00175-04 | Drill head casting Type A | 36 each",
+   "locator": "lines \"Items logged by stores\" row 1",
+   "details": {
+    "Item": "S00175-04",
+    "Description": "Drill head casting Type A",
+    "Quantity": "36 each"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1349349323026759",
+   "document_id": "doc-61ee8066308ac1c7ae35",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": "S00175-03",
+   "date": null,
+   "quote": "S00175-03 | Machined housing blank Series 4 | 21 each",
+   "locator": "lines \"Items logged by stores\" row 2",
+   "details": {
+    "Item": "S00175-03",
+    "Description": "Machined housing blank Series 4",
+    "Quantity": "21 each"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-52fcc9307d2835bc",
+   "document_id": "doc-61ee8066308ac1c7ae35",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": "S00175-05",
+   "date": null,
+   "quote": "S00175-05 | Crusher jaw casting Series 2 | 63 each",
+   "locator": "lines \"Items logged by stores\" row 3",
+   "details": {
+    "Item": "S00175-05",
+    "Description": "Crusher jaw casting Series 2",
+    "Quantity": "63 each"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

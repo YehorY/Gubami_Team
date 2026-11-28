@@ -1,0 +1,258 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-62007e0b8e10df00cf4f",
+ "filename": "supplier_invoice-14075.html",
+ "sha256": "af7e9b88fbe12f81d8cf0a13db2df6a3f361966149b8b5c3af8b80313799d195",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-309bdf7395a96266",
+   "document_id": "doc-62007e0b8e10df00cf4f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62494",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1375576cc9964e2b",
+   "document_id": "doc-62007e0b8e10df00cf4f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62494",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-de67dd8bfcc00982",
+   "document_id": "doc-62007e0b8e10df00cf4f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62494",
+   "value": "2025-05-07",
+   "date": "2025-05-07",
+   "quote": "Date: 2025-05-07",
+   "locator": "table.kv row \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-16489b3266bf0762",
+   "document_id": "doc-62007e0b8e10df00cf4f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62494",
+   "value": "PO-62494",
+   "date": null,
+   "quote": "Purchase order: PO-62494",
+   "locator": "table.kv row \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-77a086f4a5c5fb06",
+   "document_id": "doc-62007e0b8e10df00cf4f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62494",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e54d3eda83556873",
+   "document_id": "doc-62007e0b8e10df00cf4f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62494",
+   "value": "1486.54",
+   "date": null,
+   "quote": "Total due: USD 1,486.54",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ab2823683eae7003",
+   "document_id": "doc-62007e0b8e10df00cf4f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62494",
+   "value": "S00073-01",
+   "date": null,
+   "quote": "S00073-01 | Charge controller Grade 1 | 6 kg | 97.30 | 583.80",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00073-01",
+    "Description": "Charge controller Grade 1",
+    "Quantity": "6 kg",
+    "Unit price": "97.30",
+    "Amount": "583.80"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-109a52b73d41d622",
+   "document_id": "doc-62007e0b8e10df00cf4f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62494",
+   "value": "S00073-05",
+   "date": null,
+   "quote": "S00073-05 | Battery cell pack Series 4 | 17 each | 38.31 | 651.27",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00073-05",
+    "Description": "Battery cell pack Series 4",
+    "Quantity": "17 each",
+    "Unit price": "38.31",
+    "Amount": "651.27"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-81b34ccdcdef4232",
+   "document_id": "doc-62007e0b8e10df00cf4f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62494",
+   "value": "S00073-06",
+   "date": null,
+   "quote": "S00073-06 | Solar array panel Heavy duty | 8 each | 24.21 | 193.68",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00073-06",
+    "Description": "Solar array panel Heavy duty",
+    "Quantity": "8 each",
+    "Unit price": "24.21",
+    "Amount": "193.68"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-168a6130a407a416",
+   "document_id": "doc-62007e0b8e10df00cf4f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62494",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 57.79 | 57.79",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "57.79",
+    "Amount": "57.79"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

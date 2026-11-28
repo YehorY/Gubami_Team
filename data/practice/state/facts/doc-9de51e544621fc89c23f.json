@@ -1,0 +1,212 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-9de51e544621fc89c23f",
+ "filename": "contract_file-customer-000339.pdf",
+ "sha256": "f5f148a913d818a157dfc1067bb228fa0747337db41bb82cbd351694016eefe2",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 8 party 1; Gemini did not confirm it",
+  "review: the parser read party 'Ixstone Mining Consortium LLC' at page 1 line 8 party 2; Gemini did not confirm it",
+  "review: Gemini read 2 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-64005c2024178d1e",
+   "document_id": "doc-9de51e544621fc89c23f",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0009195"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000339",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc. (REG-13394393)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a516b75bdfab1559",
+   "document_id": "doc-9de51e544621fc89c23f",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0009195"
+   ],
+   "kind": "field",
+   "label": "Party ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000339",
+   "value": "customer-000339",
+   "date": null,
+   "quote": "Party ID: customer-000339",
+   "locator": "page 1 line 1",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cb77167728b68094",
+   "document_id": "doc-9de51e544621fc89c23f",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0009195"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000339",
+   "value": null,
+   "date": null,
+   "quote": "Party: Anron Manufacturing, Inc.",
+   "locator": "page 1 line 8 party 1",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-6f3738a8c8bef30a",
+   "document_id": "doc-9de51e544621fc89c23f",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0009195"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Ixstone Mining Consortium LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000339",
+   "value": null,
+   "date": null,
+   "quote": "Party: Ixstone Mining Consortium LLC",
+   "locator": "page 1 line 8 party 2",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-056e709581a0b9e4",
+   "document_id": "doc-9de51e544621fc89c23f",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0009195"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000339",
+   "value": "7751 Birch Road Wexcombe",
+   "date": null,
+   "quote": "7751 Birch Road\nWexcombe",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-31a49a385ee6d61e",
+   "document_id": "doc-9de51e544621fc89c23f",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0009195"
+   ],
+   "kind": "field",
+   "label": "REFERENCE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000339",
+   "value": "None recorded",
+   "date": null,
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nNone recorded - - - - -",
+   "locator": "llm REFERENCE",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:15:18Z",
+   "sha256": "f5f148a913d818a157dfc1067bb228fa0747337db41bb82cbd351694016eefe2",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": "REG-13394393",
+     "counterparty": null,
+     "date": null,
+     "quote": "Anron Manufacturing, Inc.\n7751 Birch Road\nWexcombe\nREG-13394393",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Party ID",
+     "value": "customer-000339",
+     "counterparty": null,
+     "date": null,
+     "quote": "Party ID customer-000339",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Ixstone Mining Consortium LLC",
+     "label": "Customer",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Customer contract file\nAnron Manufacturing, Inc.\n7751 Birch Road\nWexcombe\nREG-13394393\nIxstone Mining Consortium LLC",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "7751 Birch Road\nWexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "7751 Birch Road\nWexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "REFERENCE",
+     "value": "None recorded",
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nNone recorded - - - - -",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

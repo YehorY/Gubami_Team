@@ -1,0 +1,263 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-4fd3a387a67ac91c38ef",
+ "filename": "entry_correspondence-40078.html",
+ "sha256": "408f4e669bfe7685a4122e3a5c4446b90d4236c073720d4491a97b82fee314c2",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-5ba8e114a07b2a85",
+   "document_id": "doc-4fd3a387a67ac91c38ef",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0040078",
+   "value": "GJ-2025-0040078, INV-540309, PO-66621, supplier-00082",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0040078, INV-540309, PO-66621, supplier-00082",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-656e2b3d7c5b8c4e",
+   "document_id": "doc-4fd3a387a67ac91c38ef",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0040078",
+   "value": "2",
+   "date": null,
+   "quote": "Messages found: 2",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fdf31e5c67c9964a",
+   "document_id": "doc-4fd3a387a67ac91c38ef",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0040078",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0fad4960cf5e5c71",
+   "document_id": "doc-4fd3a387a67ac91c38ef",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Bruno L. Caldworth (p-00294)",
+   "value": "Deliveries Junington Castings Ltd",
+   "date": "2025-09-15",
+   "quote": "No delivery from Junington Castings Ltd has been booked through stores this month. Where is it being received?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Deliveries Junington Castings Ltd",
+    "At": "2025-09-15T10:12",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Bruno L. Caldworth (p-00294)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c46f6646bd64e727",
+   "document_id": "doc-4fd3a387a67ac91c38ef",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Bruno L. Caldworth",
+   "person_id": "p-00294",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Deliveries Junington Castings Ltd",
+   "date": "2025-09-15",
+   "quote": "No delivery from Junington Castings Ltd has been booked through stores this month. Where is it being received?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Deliveries Junington Castings Ltd",
+    "At": "2025-09-15T10:12",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Bruno L. Caldworth (p-00294)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-662639ab62b22e05",
+   "document_id": "doc-4fd3a387a67ac91c38ef",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Bruno L. Caldworth",
+   "person_id": "p-00294",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Re: Deliveries Junington Castings Ltd",
+   "date": "2025-09-15",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Re: Deliveries Junington Castings Ltd",
+    "At": "2025-09-15T14:06",
+    "From": "Bruno L. Caldworth (p-00294)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c891a7d52f5a97af",
+   "document_id": "doc-4fd3a387a67ac91c38ef",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Bruno L. Caldworth (p-00294)",
+   "value": "Re: Deliveries Junington Castings Ltd",
+   "date": "2025-09-15",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Re: Deliveries Junington Castings Ltd",
+    "At": "2025-09-15T14:06",
+    "From": "Bruno L. Caldworth (p-00294)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3f2459e931764adc",
+   "document_id": "doc-4fd3a387a67ac91c38ef",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Junington Castings Ltd",
+   "value": "States that no delivery from Junington Castings Ltd has been booked through stores this month.",
+   "date": "2025-09-15",
+   "quote": "No delivery from Junington Castings Ltd has been booked through stores this month.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b87ed4f4f354ec3c",
+   "document_id": "doc-4fd3a387a67ac91c38ef",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Bruno L. Caldworth",
+   "person_id": "p-00294",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "States that the delivery was made direct to site and the receipt is signed and attached to the order.",
+   "date": "2025-09-15",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:16:31Z",
+   "sha256": "408f4e669bfe7685a4122e3a5c4446b90d4236c073720d4491a97b82fee314c2",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Omar S. Stockwick (p-00012)",
+     "label": null,
+     "value": "States that no delivery from Junington Castings Ltd has been booked through stores this month.",
+     "counterparty": "Junington Castings Ltd",
+     "date": "2025-09-15 10:12",
+     "quote": "No delivery from Junington Castings Ltd has been booked through stores this month.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Bruno L. Caldworth (p-00294)",
+     "label": null,
+     "value": "States that the delivery was made direct to site and the receipt is signed and attached to the order.",
+     "counterparty": null,
+     "date": "2025-09-15 14:06",
+     "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+     "message_index": 2
+    }
+   ]
+  }
+ }
+}

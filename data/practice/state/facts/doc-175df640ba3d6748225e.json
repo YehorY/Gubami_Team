@@ -1,0 +1,607 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-175df640ba3d6748225e",
+ "filename": "entry_correspondence-20588.html",
+ "sha256": "3f28dc0ef1d1e6d30ca2bd37e229d14e23acd8b5526811efb203ebf4b8748bc5",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-31312fe7e0234754",
+   "document_id": "doc-175df640ba3d6748225e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0020588",
+   "value": "GJ-2025-0020588, GJ-2025-0024190, INV-431009, PO-63525, supplier-00007",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0020588, GJ-2025-0024190, INV-431009, PO-63525, supplier-00007",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d9ce0245083e8d18",
+   "document_id": "doc-175df640ba3d6748225e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0020588",
+   "value": "6",
+   "date": null,
+   "quote": "Messages found: 6",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4aefbdce04b0b741",
+   "document_id": "doc-175df640ba3d6748225e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0020588",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-95d245e3f609644d",
+   "document_id": "doc-175df640ba3d6748225e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Please prioritise Ostmark Actuators Inc",
+   "date": "2025-04-25",
+   "quote": "Please prioritise Ostmark Actuators Inc in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Please prioritise Ostmark Actuators Inc",
+    "At": "2025-04-25T15:24",
+    "From": "Nora S. Keston (p-00105)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3e6857ae452195de",
+   "document_id": "doc-175df640ba3d6748225e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Nora S. Keston (p-00105)",
+   "value": "Please prioritise Ostmark Actuators Inc",
+   "date": "2025-04-25",
+   "quote": "Please prioritise Ostmark Actuators Inc in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Please prioritise Ostmark Actuators Inc",
+    "At": "2025-04-25T15:24",
+    "From": "Nora S. Keston (p-00105)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fe60e9558114567d",
+   "document_id": "doc-175df640ba3d6748225e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Nora S. Keston (p-00105)",
+   "value": "Deliveries Ostmark Actuators Inc",
+   "date": "2025-04-26",
+   "quote": "No delivery from Ostmark Actuators Inc has been booked through stores this month. Where is it being received?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Deliveries Ostmark Actuators Inc",
+    "At": "2025-04-26T15:33",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Nora S. Keston (p-00105)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-96b5b26592a9051e",
+   "document_id": "doc-175df640ba3d6748225e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Deliveries Ostmark Actuators Inc",
+   "date": "2025-04-26",
+   "quote": "No delivery from Ostmark Actuators Inc has been booked through stores this month. Where is it being received?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Deliveries Ostmark Actuators Inc",
+    "At": "2025-04-26T15:33",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Nora S. Keston (p-00105)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-836f5ec758f8c65d",
+   "document_id": "doc-175df640ba3d6748225e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Re: Deliveries Ostmark Actuators Inc",
+   "date": "2025-04-27",
+   "quote": "Delivered direct to the line. I signed the receipts myself.",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Re: Deliveries Ostmark Actuators Inc",
+    "At": "2025-04-27T10:18",
+    "From": "Nora S. Keston (p-00105)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dba21a1f37c0b357",
+   "document_id": "doc-175df640ba3d6748225e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Nora S. Keston (p-00105)",
+   "value": "Re: Deliveries Ostmark Actuators Inc",
+   "date": "2025-04-27",
+   "quote": "Delivered direct to the line. I signed the receipts myself.",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Re: Deliveries Ostmark Actuators Inc",
+    "At": "2025-04-27T10:18",
+    "From": "Nora S. Keston (p-00105)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f6a70e51fe5a8950",
+   "document_id": "doc-175df640ba3d6748225e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Payment status INV-504891",
+   "date": "2025-05-20",
+   "quote": "The supplier is asking when INV-504891 will be paid. Which run is it in?",
+   "locator": "msg 4",
+   "details": {
+    "Subject": "Payment status INV-504891",
+    "At": "2025-05-20T15:29",
+    "From": "Nora S. Keston (p-00105)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0176773f008c177e",
+   "document_id": "doc-175df640ba3d6748225e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Nora S. Keston (p-00105)",
+   "value": "Payment status INV-504891",
+   "date": "2025-05-20",
+   "quote": "The supplier is asking when INV-504891 will be paid. Which run is it in?",
+   "locator": "msg 4",
+   "details": {
+    "Subject": "Payment status INV-504891",
+    "At": "2025-05-20T15:29",
+    "From": "Nora S. Keston (p-00105)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2ccab8074941569b",
+   "document_id": "doc-175df640ba3d6748225e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Please prioritise Ostmark Actuators Inc",
+   "date": "2025-07-07",
+   "quote": "Please prioritise Ostmark Actuators Inc in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 5",
+   "details": {
+    "Subject": "Please prioritise Ostmark Actuators Inc",
+    "At": "2025-07-07T08:45",
+    "From": "Nora S. Keston (p-00105)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b3dcf375bb132726",
+   "document_id": "doc-175df640ba3d6748225e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Nora S. Keston (p-00105)",
+   "value": "Please prioritise Ostmark Actuators Inc",
+   "date": "2025-07-07",
+   "quote": "Please prioritise Ostmark Actuators Inc in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 5",
+   "details": {
+    "Subject": "Please prioritise Ostmark Actuators Inc",
+    "At": "2025-07-07T08:45",
+    "From": "Nora S. Keston (p-00105)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a45dd0365fbc6d87",
+   "document_id": "doc-175df640ba3d6748225e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Nora S. Keston (p-00105)",
+   "value": "Payment status PO-66345",
+   "date": "2025-12-01",
+   "quote": "The supplier is asking when PO-66345 will be paid. Which run is it in?",
+   "locator": "msg 6",
+   "details": {
+    "Subject": "Payment status PO-66345",
+    "At": "2025-12-01T11:59",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Nora S. Keston (p-00105)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c16a922571aa9bec",
+   "document_id": "doc-175df640ba3d6748225e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Payment status PO-66345",
+   "date": "2025-12-01",
+   "quote": "The supplier is asking when PO-66345 will be paid. Which run is it in?",
+   "locator": "msg 6",
+   "details": {
+    "Subject": "Payment status PO-66345",
+    "At": "2025-12-01T11:59",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Nora S. Keston (p-00105)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-48a7602a30f72df4",
+   "document_id": "doc-175df640ba3d6748225e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "Ostmark Actuators Inc",
+   "value": "Asks to prioritise Ostmark Actuators Inc in the next run.",
+   "date": "2025-04-25",
+   "quote": "Please prioritise Ostmark Actuators Inc in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a02aaafa8d1b075c",
+   "document_id": "doc-175df640ba3d6748225e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Ostmark Actuators Inc",
+   "value": "States that no delivery from Ostmark Actuators Inc has been booked through stores this month.",
+   "date": "2025-04-26",
+   "quote": "No delivery from Ostmark Actuators Inc has been booked through stores this month.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-70a4f5a560b7b77b",
+   "document_id": "doc-175df640ba3d6748225e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "States that she signed the receipts herself.",
+   "date": "2025-04-27",
+   "quote": "I signed the receipts myself.",
+   "locator": "msg 3 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a66ade5a2b97db3c",
+   "document_id": "doc-175df640ba3d6748225e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "The supplier",
+   "value": "States that the supplier is asking when INV-504891 will be paid.",
+   "date": "2025-05-20",
+   "quote": "The supplier is asking when INV-504891 will be paid.",
+   "locator": "msg 4 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fc79577bcf6ace32",
+   "document_id": "doc-175df640ba3d6748225e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "Ostmark Actuators Inc",
+   "value": "Asks to prioritise Ostmark Actuators Inc in the next run.",
+   "date": "2025-07-07",
+   "quote": "Please prioritise Ostmark Actuators Inc in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 5 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4ffa8ba518447cd6",
+   "document_id": "doc-175df640ba3d6748225e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "The supplier",
+   "value": "States that the supplier is asking when PO-66345 will be paid.",
+   "date": "2025-12-01",
+   "quote": "The supplier is asking when PO-66345 will be paid.",
+   "locator": "msg 6 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:18:04Z",
+   "sha256": "3f28dc0ef1d1e6d30ca2bd37e229d14e23acd8b5526811efb203ebf4b8748bc5",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Nora S. Keston (p-00105)",
+     "label": null,
+     "value": "Asks to prioritise Ostmark Actuators Inc in the next run.",
+     "counterparty": "Ostmark Actuators Inc",
+     "date": "2025-04-25",
+     "quote": "Please prioritise Ostmark Actuators Inc in the next run; the supplier is holding the following delivery.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar S. Stockwick (p-00012)",
+     "label": null,
+     "value": "States that no delivery from Ostmark Actuators Inc has been booked through stores this month.",
+     "counterparty": "Ostmark Actuators Inc",
+     "date": "2025-04-26",
+     "quote": "No delivery from Ostmark Actuators Inc has been booked through stores this month.",
+     "message_index": 2
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Nora S. Keston (p-00105)",
+     "label": null,
+     "value": "States that she signed the receipts herself.",
+     "counterparty": null,
+     "date": "2025-04-27",
+     "quote": "I signed the receipts myself.",
+     "message_index": 3
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Nora S. Keston (p-00105)",
+     "label": null,
+     "value": "States that the supplier is asking when INV-504891 will be paid.",
+     "counterparty": "The supplier",
+     "date": "2025-05-20",
+     "quote": "The supplier is asking when INV-504891 will be paid.",
+     "message_index": 4
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Nora S. Keston (p-00105)",
+     "label": null,
+     "value": "Asks to prioritise Ostmark Actuators Inc in the next run.",
+     "counterparty": "Ostmark Actuators Inc",
+     "date": "2025-07-07",
+     "quote": "Please prioritise Ostmark Actuators Inc in the next run; the supplier is holding the following delivery.",
+     "message_index": 5
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick (p-00159)",
+     "label": null,
+     "value": "States that the supplier is asking when PO-66345 will be paid.",
+     "counterparty": "The supplier",
+     "date": "2025-12-01",
+     "quote": "The supplier is asking when PO-66345 will be paid.",
+     "message_index": 6
+    }
+   ]
+  }
+ }
+}

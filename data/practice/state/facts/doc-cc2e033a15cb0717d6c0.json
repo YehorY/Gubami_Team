@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-cc2e033a15cb0717d6c0",
+ "filename": "account_holder-ACCT-890604989439.html",
+ "sha256": "182deaa2267d76c8692e5b396c123de15e25ec7f27dae41997e4a06f6ded1ec7",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-b9e3ce8425080db5",
+   "document_id": "doc-cc2e033a15cb0717d6c0",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-890604989439",
+   "value": "ACCT-890604989439",
+   "date": null,
+   "quote": "Account: ACCT-890604989439",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-27a8af95770a6856",
+   "document_id": "doc-cc2e033a15cb0717d6c0",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Belwell Seals Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-890604989439",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Belwell Seals Co",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d5fd6b4320942893",
+   "document_id": "doc-cc2e033a15cb0717d6c0",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-890604989439",
+   "value": "5067 Cooper Street; Marlow Heights",
+   "date": null,
+   "quote": "Holder address: 5067 Cooper Street; Marlow Heights",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dece8af1be150035",
+   "document_id": "doc-cc2e033a15cb0717d6c0",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-890604989439",
+   "value": "Marlow National Bank",
+   "date": null,
+   "quote": "Bank: Marlow National Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

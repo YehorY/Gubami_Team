@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-59b84088c64600cd8be9",
+ "filename": "payee_setup-ACCT-193189071055.html",
+ "sha256": "2b3e29d75a2f22947fa27959034f363a1ec325b9595446e1d2e70a533f3e5b9d",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-b462f36731d9b78f",
+   "document_id": "doc-59b84088c64600cd8be9",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-193189071055",
+   "value": "ACCT-193189071055",
+   "date": null,
+   "quote": "Account: ACCT-193189071055",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cd849df3f26cdb5c",
+   "document_id": "doc-59b84088c64600cd8be9",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Jorbar Power Systems Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-193189071055",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Jorbar Power Systems Co",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b767baa8250f2f25",
+   "document_id": "doc-59b84088c64600cd8be9",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-193189071055",
+   "value": "6101 Quarry Road; Kettering Falls",
+   "date": null,
+   "quote": "Address as keyed: 6101 Quarry Road; Kettering Falls",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4312a5809c32569b",
+   "document_id": "doc-59b84088c64600cd8be9",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-193189071055",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-57da489ef155e918",
+   "document_id": "doc-59b84088c64600cd8be9",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-193189071055",
+   "value": "2025-03-25",
+   "date": "2025-03-25",
+   "quote": "First paid on: 2025-03-25",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cd41717d189a24ad",
+   "document_id": "doc-59b84088c64600cd8be9",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-193189071055",
+   "value": "GJ-2025-0008870",
+   "date": null,
+   "quote": "First payment: GJ-2025-0008870",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-f78f762a429fcf285465",
+ "filename": "account_holder-ACCT-270889538579.html",
+ "sha256": "20e66651bcab4d6bf1b16db6940a0364d7b7c3c9f14d4fe094320207c4705ebf",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-8aa92fa9df542473",
+   "document_id": "doc-f78f762a429fcf285465",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-270889538579",
+   "value": "ACCT-270889538579",
+   "date": null,
+   "quote": "Account: ACCT-270889538579",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-da45f5b09a223747",
+   "document_id": "doc-f78f762a429fcf285465",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Cammill Seals Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-270889538579",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Cammill Seals Co",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e3a2df0eef59446f",
+   "document_id": "doc-f78f762a429fcf285465",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-270889538579",
+   "value": "1287 Granary Street; Dunmore",
+   "date": null,
+   "quote": "Holder address: 1287 Granary Street; Dunmore",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3cc2302f0961cc74",
+   "document_id": "doc-f78f762a429fcf285465",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-270889538579",
+   "value": "Port Sorrel Trust",
+   "date": null,
+   "quote": "Bank: Port Sorrel Trust",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

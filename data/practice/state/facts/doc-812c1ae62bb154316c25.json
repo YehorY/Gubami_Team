@@ -1,0 +1,349 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-812c1ae62bb154316c25",
+ "filename": "entry_correspondence-7773.html",
+ "sha256": "5135e829df65a9a265ae40afdafc8c996d6583eb01a49138e1bb631c75da153c",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-ca43fede5d098170",
+   "document_id": "doc-812c1ae62bb154316c25",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0007773",
+   "value": "GJ-2025-0007773, GJ-2025-0011380, A104833, PO-61486, supplier-00019",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0007773, GJ-2025-0011380, A104833, PO-61486, supplier-00019",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e278737288ffd5c2",
+   "document_id": "doc-812c1ae62bb154316c25",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0007773",
+   "value": "3",
+   "date": null,
+   "quote": "Messages found: 3",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f4440cb89dd7d8d3",
+   "document_id": "doc-812c1ae62bb154316c25",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0007773",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-93cc67e186db0fee",
+   "document_id": "doc-812c1ae62bb154316c25",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Nora S. Keston (p-00105)",
+   "value": "Receipt confirmation PO-61444",
+   "date": "2025-03-14",
+   "quote": "Please confirm the goods or services for PO-61444 were received so the invoice can be released.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Receipt confirmation PO-61444",
+    "At": "2025-03-14T17:13",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Nora S. Keston (p-00105)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d80a1ce7a752e91f",
+   "document_id": "doc-812c1ae62bb154316c25",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Receipt confirmation PO-61444",
+   "date": "2025-03-14",
+   "quote": "Please confirm the goods or services for PO-61444 were received so the invoice can be released.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Receipt confirmation PO-61444",
+    "At": "2025-03-14T17:13",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Nora S. Keston (p-00105)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-62a699ee568dfbf4",
+   "document_id": "doc-812c1ae62bb154316c25",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Nora S. Keston (p-00105)",
+   "value": "Receipt confirmation PO-65464",
+   "date": "2025-10-16",
+   "quote": "Please confirm the goods or services for PO-65464 were received so the invoice can be released.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Receipt confirmation PO-65464",
+    "At": "2025-10-16T14:15",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Nora S. Keston (p-00105)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6b4f6b55deb3f2ce",
+   "document_id": "doc-812c1ae62bb154316c25",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Receipt confirmation PO-65464",
+   "date": "2025-10-16",
+   "quote": "Please confirm the goods or services for PO-65464 were received so the invoice can be released.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Receipt confirmation PO-65464",
+    "At": "2025-10-16T14:15",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Nora S. Keston (p-00105)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c8e9d21698e81e50",
+   "document_id": "doc-812c1ae62bb154316c25",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Please prioritise A191290",
+   "date": "2025-12-04",
+   "quote": "Please prioritise A191290 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Please prioritise A191290",
+    "At": "2025-12-04T10:44",
+    "From": "Nora S. Keston (p-00105)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c3d56d647278293e",
+   "document_id": "doc-812c1ae62bb154316c25",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Nora S. Keston (p-00105)",
+   "value": "Please prioritise A191290",
+   "date": "2025-12-04",
+   "quote": "Please prioritise A191290 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Please prioritise A191290",
+    "At": "2025-12-04T10:44",
+    "From": "Nora S. Keston (p-00105)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2648107cfe8b457b",
+   "document_id": "doc-812c1ae62bb154316c25",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Nora S. Keston (p-00105)",
+   "value": "Requests confirmation that the goods or services for PO-61444 were received.",
+   "date": "2025-03-14",
+   "quote": "Please confirm the goods or services for PO-61444 were received so the invoice can be released.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-96ea035a4a702f64",
+   "document_id": "doc-812c1ae62bb154316c25",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Nora S. Keston (p-00105)",
+   "value": "Requests confirmation that the goods or services for PO-65464 were received.",
+   "date": "2025-10-16",
+   "quote": "Please confirm the goods or services for PO-65464 were received so the invoice can be released.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0cfd4919cfaede4d",
+   "document_id": "doc-812c1ae62bb154316c25",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Requests to prioritise A191290 in the next run because the supplier is holding the delivery.",
+   "date": "2025-12-04",
+   "quote": "Please prioritise A191290 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 3 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:19:07Z",
+   "sha256": "5135e829df65a9a265ae40afdafc8c996d6583eb01a49138e1bb631c75da153c",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Mei P. Hartson (p-00169)",
+     "label": null,
+     "value": "Requests confirmation that the goods or services for PO-61444 were received.",
+     "counterparty": "Nora S. Keston (p-00105)",
+     "date": "2025-03-14 17:13",
+     "quote": "Please confirm the goods or services for PO-61444 were received so the invoice can be released.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Mei P. Hartson (p-00169)",
+     "label": null,
+     "value": "Requests confirmation that the goods or services for PO-65464 were received.",
+     "counterparty": "Nora S. Keston (p-00105)",
+     "date": "2025-10-16 14:15",
+     "quote": "Please confirm the goods or services for PO-65464 were received so the invoice can be released.",
+     "message_index": 2
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Nora S. Keston (p-00105)",
+     "label": null,
+     "value": "Requests to prioritise A191290 in the next run because the supplier is holding the delivery.",
+     "counterparty": "Mei P. Hartson (p-00169)",
+     "date": "2025-12-04 10:44",
+     "quote": "Please prioritise A191290 in the next run; the supplier is holding the following delivery.",
+     "message_index": 3
+    }
+   ]
+  }
+ }
+}

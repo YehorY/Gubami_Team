@@ -1,0 +1,338 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-00cbea60c94519b47554",
+ "filename": "registry_extract-REG-79508046.html",
+ "sha256": "2984a1f612250826c62e300b0880c606a88df278cad5897e758cff8dd007b781",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-a1d4631c17680d26",
+   "document_id": "doc-00cbea60c94519b47554",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Calder",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-79508046",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Calder",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b08f9aaa2afa3837",
+   "document_id": "doc-00cbea60c94519b47554",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-79508046",
+   "value": "REG-79508046",
+   "date": null,
+   "quote": "Registration number: REG-79508046",
+   "locator": "inline \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c4852e1340010394",
+   "document_id": "doc-00cbea60c94519b47554",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Camdale Composites LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-79508046",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Camdale Composites LLC",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b9a883a835662dd3",
+   "document_id": "doc-00cbea60c94519b47554",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-79508046",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ca7ba8170b23621e",
+   "document_id": "doc-00cbea60c94519b47554",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-79508046",
+   "value": "State of Calder",
+   "date": null,
+   "quote": "Jurisdiction: State of Calder",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c5c716d9d0ba6652",
+   "document_id": "doc-00cbea60c94519b47554",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-79508046",
+   "value": "2009-06-22",
+   "date": "2009-06-22",
+   "quote": "Incorporated on: 06/22/2009",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-050738d7aa79f902",
+   "document_id": "doc-00cbea60c94519b47554",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-79508046",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-93828c95cfbf9b91",
+   "document_id": "doc-00cbea60c94519b47554",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-79508046",
+   "value": "6546 Juniper Lane; Dunmore",
+   "date": null,
+   "quote": "Registered address: 6546 Juniper Lane; Dunmore",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-be0e8326557a137c",
+   "document_id": "doc-00cbea60c94519b47554",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Priya W. Carrby",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Camdale Composites LLC",
+   "value": "34 percent",
+   "date": "2009-06-22",
+   "quote": "Priya W. Carrby | 34 percent | 06/22/2009",
+   "locator": "lines \"Members\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Priya W. Carrby",
+    "Holding": "34 percent",
+    "Since": "2009-06-22"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bd0f463aa8a15812",
+   "document_id": "doc-00cbea60c94519b47554",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Tara Y. Wincombe",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Camdale Composites LLC",
+   "value": "33 percent",
+   "date": "2009-06-22",
+   "quote": "Tara Y. Wincombe | 33 percent | 06/22/2009",
+   "locator": "lines \"Members\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Tara Y. Wincombe",
+    "Holding": "33 percent",
+    "Since": "2009-06-22"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4db958c2c73b3f3b",
+   "document_id": "doc-00cbea60c94519b47554",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Wei B. Dunbrook",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Camdale Composites LLC",
+   "value": "33 percent",
+   "date": "2009-06-22",
+   "quote": "Wei B. Dunbrook | 33 percent | 06/22/2009",
+   "locator": "lines \"Members\" row 3 col \"Name\"",
+   "details": {
+    "Name": "Wei B. Dunbrook",
+    "Holding": "33 percent",
+    "Since": "2009-06-22"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7abc3a102dd76700",
+   "document_id": "doc-00cbea60c94519b47554",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Wei B. Dunbrook",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Camdale Composites LLC",
+   "value": "manager",
+   "date": "2009-06-22",
+   "quote": "Wei B. Dunbrook | manager | 06/22/2009",
+   "locator": "lines \"Managers and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Wei B. Dunbrook",
+    "Role": "manager",
+    "Appointed on": "2009-06-22"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7a94779902dbb04b",
+   "document_id": "doc-00cbea60c94519b47554",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-79508046",
+   "value": "manager",
+   "date": null,
+   "quote": "Role: manager",
+   "locator": "lines \"Managers and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-143cdf712fdfaafa",
+   "document_id": "doc-00cbea60c94519b47554",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-79508046",
+   "value": "2009-06-22",
+   "date": "2009-06-22",
+   "quote": "Appointed on: 06/22/2009",
+   "locator": "lines \"Managers and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

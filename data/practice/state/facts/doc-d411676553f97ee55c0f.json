@@ -1,0 +1,372 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-d411676553f97ee55c0f",
+ "filename": "supplier_contract_file-supplier-00019.pdf",
+ "sha256": "ff8dc96afb856be831e9d76cfd084f1670e7cee0b3fb2e937c97e68e4040e539",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 8 party 1; Gemini did not confirm it",
+  "review: the parser read party 'Zimiton Bearings Ltd' at page 1 line 8 party 2; Gemini did not confirm it",
+  "review: Gemini read 7 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-0133875c5d3cc7b8",
+   "document_id": "doc-d411676553f97ee55c0f",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00019",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc. (REG-13394393)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a10345a973c0400a",
+   "document_id": "doc-d411676553f97ee55c0f",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "field",
+   "label": "Party ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00019",
+   "value": "supplier-00019",
+   "date": null,
+   "quote": "Party ID: supplier-00019",
+   "locator": "page 1 line 1",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-99300e84b739ef7c",
+   "document_id": "doc-d411676553f97ee55c0f",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00019",
+   "value": null,
+   "date": null,
+   "quote": "Party: Anron Manufacturing, Inc.",
+   "locator": "page 1 line 8 party 1",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-7fddfff660a72785",
+   "document_id": "doc-d411676553f97ee55c0f",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Zimiton Bearings Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00019",
+   "value": null,
+   "date": null,
+   "quote": "Party: Zimiton Bearings Ltd",
+   "locator": "page 1 line 8 party 2",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-ec5b4a0c818b45ac",
+   "document_id": "doc-d411676553f97ee55c0f",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00019",
+   "value": "7751 Birch Road Wexcombe",
+   "date": null,
+   "quote": "7751 Birch Road Wexcombe",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-7c45d14596199407",
+   "document_id": "doc-d411676553f97ee55c0f",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "field",
+   "label": "REFERENCE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00019",
+   "value": "None recorded",
+   "date": null,
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded - - - - -",
+   "locator": "llm REFERENCE",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-33dc3bbeeacbe8fa",
+   "document_id": "doc-d411676553f97ee55c0f",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "field",
+   "label": "CONTRACT TYPE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00019",
+   "value": "-",
+   "date": null,
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded - - - - -",
+   "locator": "llm CONTRACT TYPE",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-c21f3a8b069624e2",
+   "document_id": "doc-d411676553f97ee55c0f",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "field",
+   "label": "SIGNED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00019",
+   "value": "-",
+   "date": null,
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded - - - - -",
+   "locator": "llm SIGNED ON",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-acbd298fd8e1fe51",
+   "document_id": "doc-d411676553f97ee55c0f",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "field",
+   "label": "TERM START",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00019",
+   "value": "-",
+   "date": null,
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded - - - - -",
+   "locator": "llm TERM START",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-f175bd88a371a899",
+   "document_id": "doc-d411676553f97ee55c0f",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "field",
+   "label": "TERM END",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00019",
+   "value": "-",
+   "date": null,
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded - - - - -",
+   "locator": "llm TERM END",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-164ac75e0757652f",
+   "document_id": "doc-d411676553f97ee55c0f",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "field",
+   "label": "CONTRACT VALUE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00019",
+   "value": "-",
+   "date": null,
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded - - - - -",
+   "locator": "llm CONTRACT VALUE",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:19:21Z",
+   "sha256": "ff8dc96afb856be831e9d76cfd084f1670e7cee0b3fb2e937c97e68e4040e539",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": "REG-13394393",
+     "counterparty": null,
+     "date": null,
+     "quote": "Anron Manufacturing, Inc. 7751 Birch Road Wexcombe REG-13394393",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Party ID",
+     "value": "supplier-00019",
+     "counterparty": null,
+     "date": null,
+     "quote": "Party ID supplier-00019",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Zimiton Bearings Ltd",
+     "label": "Supplier",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Supplier contract file Anron Manufacturing, Inc. 7751 Birch Road Wexcombe REG-13394393 Zimiton Bearings Ltd",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "7751 Birch Road Wexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "7751 Birch Road Wexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "REFERENCE",
+     "value": "None recorded",
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded - - - - -",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "CONTRACT TYPE",
+     "value": "-",
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded - - - - -",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "SIGNED ON",
+     "value": "-",
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded - - - - -",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "TERM START",
+     "value": "-",
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded - - - - -",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "TERM END",
+     "value": "-",
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded - - - - -",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "CONTRACT VALUE",
+     "value": "-",
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded - - - - -",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

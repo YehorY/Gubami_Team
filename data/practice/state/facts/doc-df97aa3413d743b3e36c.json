@@ -1,0 +1,177 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-df97aa3413d743b3e36c",
+ "filename": "entry_correspondence-3147.html",
+ "sha256": "742ab06ca5bf3b0a7b210e6239df2a8397668ea08860a0879c0a4abf64523c7b",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-0a30459d6fc7b95f",
+   "document_id": "doc-df97aa3413d743b3e36c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0003147",
+   "value": "GJ-2025-0003147, GJ-2025-0004749, 2025-216359, PO-60698, supplier-00080",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0003147, GJ-2025-0004749, 2025-216359, PO-60698, supplier-00080",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bc42d22192c41f1f",
+   "document_id": "doc-df97aa3413d743b3e36c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0003147",
+   "value": "1",
+   "date": null,
+   "quote": "Messages found: 1",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-75f7cd8e376f260d",
+   "document_id": "doc-df97aa3413d743b3e36c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0003147",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6cba672d64593d1e",
+   "document_id": "doc-df97aa3413d743b3e36c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Callum E. Northwood (p-00019)",
+   "value": "Please prioritise PO-67176",
+   "date": "2026-01-20",
+   "quote": "Please prioritise PO-67176 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Please prioritise PO-67176",
+    "At": "2026-01-20T10:35",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Callum E. Northwood (p-00019)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8076b5a1171a3d71",
+   "document_id": "doc-df97aa3413d743b3e36c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Please prioritise PO-67176",
+   "date": "2026-01-20",
+   "quote": "Please prioritise PO-67176 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Please prioritise PO-67176",
+    "At": "2026-01-20T10:35",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Callum E. Northwood (p-00019)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9896cce0c0f2906c",
+   "document_id": "doc-df97aa3413d743b3e36c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Callum E. Northwood (p-00019)",
+   "value": "asks to prioritise PO-67176 in the next run",
+   "date": "2026-01-20",
+   "quote": "Please prioritise PO-67176 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:18:57Z",
+   "sha256": "742ab06ca5bf3b0a7b210e6239df2a8397668ea08860a0879c0a4abf64523c7b",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick (p-00159)",
+     "label": null,
+     "value": "asks to prioritise PO-67176 in the next run",
+     "counterparty": "Callum E. Northwood (p-00019)",
+     "date": "2026-01-20 10:35",
+     "quote": "Please prioritise PO-67176 in the next run; the supplier is holding the following delivery.",
+     "message_index": 1
+    }
+   ]
+  }
+ }
+}

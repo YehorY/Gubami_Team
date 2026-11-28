@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-7a52b2dfc79fe6b1de20",
+ "filename": "vendor_change_history-supplier-00215.csv",
+ "sha256": "8c2f54a1833e27ca8cabfe485cfd7329bec1c37b5e19c78b8a5ec99a853f481d",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-2d5b5fe209b898ac",
+   "document_id": "doc-7a52b2dfc79fe6b1de20",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00215",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4205ccdf7d37f3cb",
+   "document_id": "doc-7a52b2dfc79fe6b1de20",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00215",
+   "value": "supplier-00215",
+   "date": null,
+   "quote": "Supplier ID: supplier-00215",
+   "locator": "header \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-22009566b0eee855",
+   "document_id": "doc-7a52b2dfc79fe6b1de20",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Cammill Seals Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00215",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Cammill Seals Co",
+   "locator": "header \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ff5ec9f44bf08195",
+   "document_id": "doc-7a52b2dfc79fe6b1de20",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "date",
+   "label": "Onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00215",
+   "value": "2024-08-17",
+   "date": "2024-08-17",
+   "quote": "Onboarded on: 2024-08-17",
+   "locator": "header \"Onboarded on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

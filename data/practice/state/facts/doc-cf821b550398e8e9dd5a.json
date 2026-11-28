@@ -1,0 +1,312 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-cf821b550398e8e9dd5a",
+ "filename": "registry_extract-REG-18407455.html",
+ "sha256": "55b9f2264fb5dac8d29402e257674985016db551a75a20f186915afbe49942f1",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-27ae9fe6dd37e0ee",
+   "document_id": "doc-cf821b550398e8e9dd5a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Merrow",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18407455",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Merrow",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-143ca85aea4aca7b",
+   "document_id": "doc-cf821b550398e8e9dd5a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18407455",
+   "value": "REG-18407455",
+   "date": null,
+   "quote": "Registration number: REG-18407455",
+   "locator": "inline \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d2385d2eafde80de",
+   "document_id": "doc-cf821b550398e8e9dd5a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Grenbridge Thermal Materials Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18407455",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Grenbridge Thermal Materials Ltd",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-167702aeaee6105b",
+   "document_id": "doc-cf821b550398e8e9dd5a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18407455",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8723125def2aa948",
+   "document_id": "doc-cf821b550398e8e9dd5a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18407455",
+   "value": "State of Merrow",
+   "date": null,
+   "quote": "Jurisdiction: State of Merrow",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d866833d9d930c84",
+   "document_id": "doc-cf821b550398e8e9dd5a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18407455",
+   "value": "2003-08-11",
+   "date": "2003-08-11",
+   "quote": "Incorporated on: 11 Aug 2003",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ed245a7c23edde81",
+   "document_id": "doc-cf821b550398e8e9dd5a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18407455",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e4b6906b83dc6533",
+   "document_id": "doc-cf821b550398e8e9dd5a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18407455",
+   "value": "4150 Larch Street; Dunmore",
+   "date": null,
+   "quote": "Registered address: 4150 Larch Street; Dunmore",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a7942fcf839ae30d",
+   "document_id": "doc-cf821b550398e8e9dd5a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Avery J. Pemman",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Grenbridge Thermal Materials Ltd",
+   "value": "100 percent",
+   "date": "2003-08-11",
+   "quote": "Avery J. Pemman | 100 percent | 11 Aug 2003",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Avery J. Pemman",
+    "Holding": "100 percent",
+    "Since": "2003-08-11"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a73e1d8324fca925",
+   "document_id": "doc-cf821b550398e8e9dd5a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18407455",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Shareholders\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-60268e03fee4c9d2",
+   "document_id": "doc-cf821b550398e8e9dd5a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18407455",
+   "value": "2003-08-11",
+   "date": "2003-08-11",
+   "quote": "Since: 11 Aug 2003",
+   "locator": "lines \"Shareholders\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b6f1204a8b7aefca",
+   "document_id": "doc-cf821b550398e8e9dd5a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Avery J. Pemman",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Grenbridge Thermal Materials Ltd",
+   "value": "director",
+   "date": "2003-08-11",
+   "quote": "Avery J. Pemman | director | 11 Aug 2003",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Avery J. Pemman",
+    "Role": "director",
+    "Appointed on": "2003-08-11"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6bb68f70b2331525",
+   "document_id": "doc-cf821b550398e8e9dd5a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Susan C. Wesbrook",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Grenbridge Thermal Materials Ltd",
+   "value": "secretary",
+   "date": "2003-08-11",
+   "quote": "Susan C. Wesbrook | secretary | 11 Aug 2003",
+   "locator": "lines \"Directors and officers\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Susan C. Wesbrook",
+    "Role": "secretary",
+    "Appointed on": "2003-08-11"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

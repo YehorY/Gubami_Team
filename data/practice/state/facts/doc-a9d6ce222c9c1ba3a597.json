@@ -1,0 +1,312 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-a9d6ce222c9c1ba3a597",
+ "filename": "registry_extract-REG-38475756.html",
+ "sha256": "71090aac24d4ba503bc0fb08fac3449b9f807eccf3bb163a4bb11f42d0b96ae9",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-5f8301922378ed07",
+   "document_id": "doc-a9d6ce222c9c1ba3a597",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Brannock",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-38475756",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Brannock",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0eca81838aacbc3a",
+   "document_id": "doc-a9d6ce222c9c1ba3a597",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-38475756",
+   "value": "REG-38475756",
+   "date": null,
+   "quote": "Registration number: REG-38475756",
+   "locator": "div \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3a12a85c6f8ac873",
+   "document_id": "doc-a9d6ce222c9c1ba3a597",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Ulmark Seals Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-38475756",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Ulmark Seals Co",
+   "locator": "cell \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b079e943d5210c84",
+   "document_id": "doc-a9d6ce222c9c1ba3a597",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-38475756",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "cell \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b427a9c52b4d1cb6",
+   "document_id": "doc-a9d6ce222c9c1ba3a597",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-38475756",
+   "value": "State of Brannock",
+   "date": null,
+   "quote": "Jurisdiction: State of Brannock",
+   "locator": "cell \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cc0e91c6d8e9cfd5",
+   "document_id": "doc-a9d6ce222c9c1ba3a597",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-38475756",
+   "value": "2004-04-11",
+   "date": "2004-04-11",
+   "quote": "Incorporated on: 11 Apr 2004",
+   "locator": "cell \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8492f33154f5ae68",
+   "document_id": "doc-a9d6ce222c9c1ba3a597",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-38475756",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "cell \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e5bf468394624320",
+   "document_id": "doc-a9d6ce222c9c1ba3a597",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-38475756",
+   "value": "9750 Orchard Street; Ashby Cross",
+   "date": null,
+   "quote": "Registered address: 9750 Orchard Street; Ashby Cross",
+   "locator": "cell \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-12ed1c1f2242a0d5",
+   "document_id": "doc-a9d6ce222c9c1ba3a597",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Robin B. Stockley",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Ulmark Seals Co",
+   "value": "100 percent",
+   "date": "2004-04-11",
+   "quote": "Robin B. Stockley | 100 percent | 11 Apr 2004",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Robin B. Stockley",
+    "Holding": "100 percent",
+    "Since": "2004-04-11"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-72768d03fdaf5fe1",
+   "document_id": "doc-a9d6ce222c9c1ba3a597",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-38475756",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Shareholders\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5865cfe8fcf7bd54",
+   "document_id": "doc-a9d6ce222c9c1ba3a597",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-38475756",
+   "value": "2004-04-11",
+   "date": "2004-04-11",
+   "quote": "Since: 11 Apr 2004",
+   "locator": "lines \"Shareholders\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-710bcb60b816b2d8",
+   "document_id": "doc-a9d6ce222c9c1ba3a597",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Robin B. Stockley",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Ulmark Seals Co",
+   "value": "director",
+   "date": "2004-04-11",
+   "quote": "Robin B. Stockley | director | 11 Apr 2004",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Robin B. Stockley",
+    "Role": "director",
+    "Appointed on": "2004-04-11"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-89ad198e1c9d9e80",
+   "document_id": "doc-a9d6ce222c9c1ba3a597",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Morgan D. Langwell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Ulmark Seals Co",
+   "value": "secretary",
+   "date": "2004-04-11",
+   "quote": "Morgan D. Langwell | secretary | 11 Apr 2004",
+   "locator": "lines \"Directors and officers\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Morgan D. Langwell",
+    "Role": "secretary",
+    "Appointed on": "2004-04-11"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

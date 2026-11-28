@@ -1,0 +1,236 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-816bb83f8b07fe6a334c",
+ "filename": "receipt_advice-5090.html",
+ "sha256": "5f8137d226e4489beabf2197c79533ad0848b95fd99c5834ef1e7012df52a356",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-e02dd5fe2f4aba35",
+   "document_id": "doc-816bb83f8b07fe6a334c",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2025-0005090"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Dunmore Credit Bank",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-23037",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Dunmore Credit Bank",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fca8642e822403e3",
+   "document_id": "doc-816bb83f8b07fe6a334c",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2025-0005090"
+   ],
+   "kind": "amount",
+   "label": "Amount credited",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-23037",
+   "value": "110920.66",
+   "date": null,
+   "quote": "Amount credited: USD 110,920.66",
+   "locator": "big \"Amount credited\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bdb86b61c4538366",
+   "document_id": "doc-816bb83f8b07fe6a334c",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2025-0005090"
+   ],
+   "kind": "field",
+   "label": "Reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-23037",
+   "value": "RCPT-23037",
+   "date": null,
+   "quote": "Reference: RCPT-23037",
+   "locator": "table.kv row \"Reference\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a38345cc10419e5c",
+   "document_id": "doc-816bb83f8b07fe6a334c",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2025-0005090"
+   ],
+   "kind": "date",
+   "label": "Value date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-23037",
+   "value": "2025-02-21",
+   "date": "2025-02-21",
+   "quote": "Value date: February 21, 2025",
+   "locator": "table.kv row \"Value date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e40a2c0d9d7329a4",
+   "document_id": "doc-816bb83f8b07fe6a334c",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2025-0005090"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-23037",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Anron Manufacturing, Inc.; 7751 Birch Road; Wexcombe",
+   "locator": "table.kv row \"Account holder\"",
+   "details": {
+    "Lines": "Anron Manufacturing, Inc.; 7751 Birch Road; Wexcombe"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-534b1d09a9aa43b0",
+   "document_id": "doc-816bb83f8b07fe6a334c",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2025-0005090"
+   ],
+   "kind": "bank_account",
+   "label": "Credited account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-23037",
+   "value": "ACCT-124220711502",
+   "date": null,
+   "quote": "Credited account: ACCT-124220711502",
+   "locator": "table.kv row \"Credited account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5317aacfb45901f3",
+   "document_id": "doc-816bb83f8b07fe6a334c",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2025-0005090"
+   ],
+   "kind": "payer",
+   "label": "Payer",
+   "subject_name": "Torview Deep Space Mining LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-23037",
+   "value": "customer-000287",
+   "date": null,
+   "quote": "Payer: Torview Deep Space Mining LLC (customer-000287)",
+   "locator": "table.kv row \"Payer\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-101b8c0eee4ef85f",
+   "document_id": "doc-816bb83f8b07fe6a334c",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2025-0005090"
+   ],
+   "kind": "bank_account",
+   "label": "Payer account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-23037",
+   "value": "ACCT-534742025819",
+   "date": null,
+   "quote": "Payer account: ACCT-534742025819",
+   "locator": "table.kv row \"Payer account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e6c5ad9052ee84a4",
+   "document_id": "doc-816bb83f8b07fe6a334c",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2025-0005090"
+   ],
+   "kind": "field",
+   "label": "Payer bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-23037",
+   "value": "Port Sorrel Trust",
+   "date": null,
+   "quote": "Payer bank: Port Sorrel Trust",
+   "locator": "table.kv row \"Payer bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-04994e5c8e9e50d8",
+   "document_id": "doc-816bb83f8b07fe6a334c",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2025-0005090"
+   ],
+   "kind": "field",
+   "label": "Customer invoice",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-23037",
+   "value": "INV-33462 (opening item dated 2024-12-28)",
+   "date": null,
+   "quote": "Customer invoice: INV-33462 (opening item dated 2024-12-28)",
+   "locator": "table.kv row \"Customer invoice\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

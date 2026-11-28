@@ -1,0 +1,494 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-726b56600e328f498bdd",
+ "filename": "stock_count_sheet-SC-2025-Q1-SITE-06.html",
+ "sha256": "9a70e2d4696e242b9a7f105be5a4bd0f81fd7d3fdd8ed83d84223921e557cc7d",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-d18852dbf1f53bab",
+   "document_id": "doc-726b56600e328f498bdd",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009502"
+   ],
+   "kind": "field",
+   "label": "Count",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-06",
+   "value": "SC-2025-Q1-SITE-06",
+   "date": null,
+   "quote": "Count: SC-2025-Q1-SITE-06",
+   "locator": "ref \"Count\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c3ae75145f2c59b1",
+   "document_id": "doc-726b56600e328f498bdd",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009502"
+   ],
+   "kind": "date",
+   "label": "Counted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-06",
+   "value": "2025-03-31",
+   "date": "2025-03-31",
+   "quote": "Counted on: 2025-03-31",
+   "locator": "cell \"Counted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1487dcef5c0f5e6b",
+   "document_id": "doc-726b56600e328f498bdd",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009502"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-06",
+   "value": "Spares depot (SITE-06), 2933 Granary Avenue, Wexcombe",
+   "date": null,
+   "quote": "Site: Spares depot (SITE-06), 2933 Granary Avenue, Wexcombe",
+   "locator": "cell \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3853473202aa9b85",
+   "document_id": "doc-726b56600e328f498bdd",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009502"
+   ],
+   "kind": "counted_by",
+   "label": "Counted by",
+   "subject_name": "Fatima W. Winwick",
+   "person_id": "p-00265",
+   "resolution": "id",
+   "counterparty": "SC-2025-Q1-SITE-06",
+   "value": null,
+   "date": null,
+   "quote": "Counted by: Fatima W. Winwick (p-00265)",
+   "locator": "cell \"Counted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-90b6c0452780ed71",
+   "document_id": "doc-726b56600e328f498bdd",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009502"
+   ],
+   "kind": "field",
+   "label": "Adjustment journal",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-06",
+   "value": "GJ-2025-0009502",
+   "date": null,
+   "quote": "Adjustment journal: GJ-2025-0009502",
+   "locator": "cell \"Adjustment journal\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f083b7cfce868053",
+   "document_id": "doc-726b56600e328f498bdd",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009502"
+   ],
+   "kind": "amount",
+   "label": "Net variance",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-06",
+   "value": "-8902.77",
+   "date": null,
+   "quote": "Net variance: USD -8,902.77",
+   "locator": "table.totals row \"Net variance\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8e38eaa695d5cbf8",
+   "document_id": "doc-726b56600e328f498bdd",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009502"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-06",
+   "value": "S00002-04",
+   "date": null,
+   "quote": "S00002-04 | Roller bearing Series 4 | 1332 | 1307 | 20.86 | -521.50",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00002-04",
+    "Description": "Roller bearing Series 4",
+    "Book quantity": "1332",
+    "Counted quantity": "1307",
+    "Unit cost": "20.86",
+    "Variance": "-521.50"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-240a713c418e1e06",
+   "document_id": "doc-726b56600e328f498bdd",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009502"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-06",
+   "value": "S00014-03",
+   "date": null,
+   "quote": "S00014-03 | Bellows seal Series 2 | 588 | 588 | 197.21 | 0.00",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00014-03",
+    "Description": "Bellows seal Series 2",
+    "Book quantity": "588",
+    "Counted quantity": "588",
+    "Unit cost": "197.21",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f29ed64ec4e61ec6",
+   "document_id": "doc-726b56600e328f498bdd",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009502"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-06",
+   "value": "S00019-02",
+   "date": null,
+   "quote": "S00019-02 | Roller bearing Heavy duty | 1878 | 1895 | 8.45 | 143.65",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00019-02",
+    "Description": "Roller bearing Heavy duty",
+    "Book quantity": "1878",
+    "Counted quantity": "1895",
+    "Unit cost": "8.45",
+    "Variance": "143.65"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-58f367d0297669f9",
+   "document_id": "doc-726b56600e328f498bdd",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009502"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-06",
+   "value": "S00057-01",
+   "date": null,
+   "quote": "S00057-01 | Honeycomb core Grade 1 | 2944 | 2944 | 20.34 | 0.00",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "S00057-01",
+    "Description": "Honeycomb core Grade 1",
+    "Book quantity": "2944",
+    "Counted quantity": "2944",
+    "Unit cost": "20.34",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0831f1867a828efc",
+   "document_id": "doc-726b56600e328f498bdd",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009502"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-06",
+   "value": "S00060-03",
+   "date": null,
+   "quote": "S00060-03 | Titanium alloy plate Grade 5 | 715 | 715 | 7.22 | 0.00",
+   "locator": "lines 1 row 5",
+   "details": {
+    "Item": "S00060-03",
+    "Description": "Titanium alloy plate Grade 5",
+    "Book quantity": "715",
+    "Counted quantity": "715",
+    "Unit cost": "7.22",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0c1b9647e468b3e9",
+   "document_id": "doc-726b56600e328f498bdd",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009502"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-06",
+   "value": "S00066-01",
+   "date": null,
+   "quote": "S00066-01 | Tether fibre spool Grade 2 | 198 | 198 | 17.17 | 0.00",
+   "locator": "lines 1 row 6",
+   "details": {
+    "Item": "S00066-01",
+    "Description": "Tether fibre spool Grade 2",
+    "Book quantity": "198",
+    "Counted quantity": "198",
+    "Unit cost": "17.17",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-679d98e0b057eff2",
+   "document_id": "doc-726b56600e328f498bdd",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009502"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-06",
+   "value": "S00067-03",
+   "date": null,
+   "quote": "S00067-03 | Bellows seal Type A | 1203 | 1195 | 50.88 | -407.04",
+   "locator": "lines 1 row 7",
+   "details": {
+    "Item": "S00067-03",
+    "Description": "Bellows seal Type A",
+    "Book quantity": "1203",
+    "Counted quantity": "1195",
+    "Unit cost": "50.88",
+    "Variance": "-407.04"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ce740641be32daa4",
+   "document_id": "doc-726b56600e328f498bdd",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009502"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-06",
+   "value": "S00072-04",
+   "date": null,
+   "quote": "S00072-04 | Rotary actuator Standard | 2413 | 2413 | 39.32 | 0.00",
+   "locator": "lines 1 row 8",
+   "details": {
+    "Item": "S00072-04",
+    "Description": "Rotary actuator Standard",
+    "Book quantity": "2413",
+    "Counted quantity": "2413",
+    "Unit cost": "39.32",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-119028d19f8f5805",
+   "document_id": "doc-726b56600e328f498bdd",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009502"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-06",
+   "value": "S00073-01",
+   "date": null,
+   "quote": "S00073-01 | Charge controller Grade 1 | 2913 | 2844 | 97.30 | -6,713.70",
+   "locator": "lines 1 row 9",
+   "details": {
+    "Item": "S00073-01",
+    "Description": "Charge controller Grade 1",
+    "Book quantity": "2913",
+    "Counted quantity": "2844",
+    "Unit cost": "97.30",
+    "Variance": "-6713.70"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5e930b0e5a6f7ceb",
+   "document_id": "doc-726b56600e328f498bdd",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009502"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-06",
+   "value": "S00073-06",
+   "date": null,
+   "quote": "S00073-06 | Solar array panel Heavy duty | 2642 | 2584 | 24.21 | -1,404.18",
+   "locator": "lines 1 row 10",
+   "details": {
+    "Item": "S00073-06",
+    "Description": "Solar array panel Heavy duty",
+    "Book quantity": "2642",
+    "Counted quantity": "2584",
+    "Unit cost": "24.21",
+    "Variance": "-1404.18"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-82e06447c1bdc28f",
+   "document_id": "doc-726b56600e328f498bdd",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009502"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-06",
+   "value": "S00076-03",
+   "date": null,
+   "quote": "S00076-03 | Lidar window Type B | 3059 | 3059 | 35.94 | 0.00",
+   "locator": "lines 1 row 11",
+   "details": {
+    "Item": "S00076-03",
+    "Description": "Lidar window Type B",
+    "Book quantity": "3059",
+    "Counted quantity": "3059",
+    "Unit cost": "35.94",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8e85668b7a2bde6c",
+   "document_id": "doc-726b56600e328f498bdd",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009502"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-06",
+   "value": "S00090-02",
+   "date": null,
+   "quote": "S00090-02 | Elastomer O-ring set Type A | 2401 | 2401 | 43.27 | 0.00",
+   "locator": "lines 1 row 12",
+   "details": {
+    "Item": "S00090-02",
+    "Description": "Elastomer O-ring set Type A",
+    "Book quantity": "2401",
+    "Counted quantity": "2401",
+    "Unit cost": "43.27",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

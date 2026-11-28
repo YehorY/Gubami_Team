@@ -1,0 +1,124 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-bb700c134e47818e8f11",
+ "filename": "goods_receipt-37994.html",
+ "sha256": "16a05ffae3c682d53d2b8a1b53db5f1312ef5e15bdf06ad6bd8429865eb8dc0d",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-c6f3206b811c5357",
+   "document_id": "doc-bb700c134e47818e8f11",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66302",
+   "value": "PO-66302",
+   "date": null,
+   "quote": "Purchase order: PO-66302",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8de1c6e9cae63116",
+   "document_id": "doc-bb700c134e47818e8f11",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66302",
+   "value": "2025-11-26",
+   "date": "2025-11-26",
+   "quote": "Accepted on: 2025-11-26",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aa39ddb2919f1a90",
+   "document_id": "doc-bb700c134e47818e8f11",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Braxhaven Thermal Materials Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66302",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Braxhaven Thermal Materials Inc",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-964ddc06fd9573db",
+   "document_id": "doc-bb700c134e47818e8f11",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66302",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-378b524872fe9621",
+   "document_id": "doc-bb700c134e47818e8f11",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "PO-66302",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Lena T. Winley (p-00349)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

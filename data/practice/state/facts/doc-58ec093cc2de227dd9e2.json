@@ -1,0 +1,370 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-58ec093cc2de227dd9e2",
+ "filename": "payment_confirmation-4243.pdf",
+ "sha256": "3f0baf520c1af7c5978b9b7f4274d21865a2a6d5c8700f3954657eaab2e3197b",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: Gemini read 3 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-f054ae9832c28ffc",
+   "document_id": "doc-58ec093cc2de227dd9e2",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Dunmore Credit Bank",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0329-00006",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Dunmore Credit Bank",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9b2b872e32c325cc",
+   "document_id": "doc-58ec093cc2de227dd9e2",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "field",
+   "label": "Reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0329-00006",
+   "value": "PAYREF-0329-00006",
+   "date": null,
+   "quote": "Reference: PAYREF-0329-00006",
+   "locator": "page 1 line 12",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d9d13ac778df3770",
+   "document_id": "doc-58ec093cc2de227dd9e2",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "date",
+   "label": "Value date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0329-00006",
+   "value": "2025-02-13",
+   "date": "2025-02-13",
+   "quote": "Value date: February 13, 2025",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2e5a973eb9bbb4f0",
+   "document_id": "doc-58ec093cc2de227dd9e2",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0329-00006",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Anron Manufacturing, Inc.",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b8291c079817090d",
+   "document_id": "doc-58ec093cc2de227dd9e2",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "bank_account",
+   "label": "Debited account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0329-00006",
+   "value": "ACCT-124220711502",
+   "date": null,
+   "quote": "Debited account: ACCT-124220711502",
+   "locator": "page 1 line 20",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1951d95e325021a0",
+   "document_id": "doc-58ec093cc2de227dd9e2",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "beneficiary",
+   "label": "Beneficiary name",
+   "subject_name": "Rinport Fasteners LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0329-00006",
+   "value": null,
+   "date": null,
+   "quote": "Beneficiary name: Rinport Fasteners LLC",
+   "locator": "page 1 line 22",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-637aa4093e5b3efb",
+   "document_id": "doc-58ec093cc2de227dd9e2",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "payee_account",
+   "label": "Beneficiary account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0329-00006",
+   "value": "ACCT-191945161650",
+   "date": null,
+   "quote": "Beneficiary account: ACCT-191945161650",
+   "locator": "page 1 line 24",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-46a1539488c08452",
+   "document_id": "doc-58ec093cc2de227dd9e2",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "field",
+   "label": "Beneficiary bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0329-00006",
+   "value": "Eastmere Savings Bank",
+   "date": null,
+   "quote": "Beneficiary bank: Eastmere Savings Bank",
+   "locator": "page 1 line 26",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-341edb155798422c",
+   "document_id": "doc-58ec093cc2de227dd9e2",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "amount",
+   "label": "Amount debited",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0329-00006",
+   "value": "8289.69",
+   "date": null,
+   "quote": "USD 8,289.69\nAmount debited",
+   "locator": "llm Amount debited",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-09c80c82db1c45c1",
+   "document_id": "doc-58ec093cc2de227dd9e2",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0329-00006",
+   "value": "7751 Birch Road Wexcombe",
+   "date": null,
+   "quote": "7751 Birch Road\nWexcombe",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-f0587002461e0b5b",
+   "document_id": "doc-58ec093cc2de227dd9e2",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "party",
+   "label": "Beneficiary bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0329-00006",
+   "value": null,
+   "date": null,
+   "quote": "Beneficiary bank Eastmere Savings Bank",
+   "locator": "llm Beneficiary bank",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:15:27Z",
+   "sha256": "3f0baf520c1af7c5978b9b7f4274d21865a2a6d5c8700f3954657eaab2e3197b",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Dunmore Credit Bank",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Dunmore Credit Bank",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Amount debited",
+     "value": "USD 8,289.69",
+     "counterparty": null,
+     "date": null,
+     "quote": "USD 8,289.69\nAmount debited",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Reference",
+     "value": "PAYREF-0329-00006",
+     "counterparty": null,
+     "date": null,
+     "quote": "Reference PAYREF-0329-00006",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Value date",
+     "value": "February 13, 2025",
+     "counterparty": null,
+     "date": null,
+     "quote": "Value date February 13, 2025",
+     "message_index": null
+    },
+    {
+     "kind": "account_holder",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Account holder Anron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "7751 Birch Road\nWexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "7751 Birch Road\nWexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "bank_account",
+     "subject_name": null,
+     "label": "Debited account",
+     "value": "ACCT-124220711502",
+     "counterparty": null,
+     "date": null,
+     "quote": "Debited account ACCT-124220711502",
+     "message_index": null
+    },
+    {
+     "kind": "beneficiary",
+     "subject_name": "Rinport Fasteners LLC",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Beneficiary name Rinport Fasteners LLC",
+     "message_index": null
+    },
+    {
+     "kind": "payee_account",
+     "subject_name": null,
+     "label": "Beneficiary account",
+     "value": "ACCT-191945161650",
+     "counterparty": null,
+     "date": null,
+     "quote": "Beneficiary account ACCT-191945161650",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "Beneficiary bank",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Beneficiary bank Eastmere Savings Bank",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

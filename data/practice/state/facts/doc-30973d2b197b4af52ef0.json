@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-30973d2b197b4af52ef0",
+ "filename": "payee_setup-ACCT-738785088323.html",
+ "sha256": "c6a95aaf8655a04b16af23ad500d7bae6a0415380a01d1ffcd2cc21ee4769b3b",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-35ab22ddf2f795ad",
+   "document_id": "doc-30973d2b197b4af52ef0",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-738785088323",
+   "value": "ACCT-738785088323",
+   "date": null,
+   "quote": "Account: ACCT-738785088323",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7311cd32c061e627",
+   "document_id": "doc-30973d2b197b4af52ef0",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Varburn Alloys LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-738785088323",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Varburn Alloys LLC",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-97e19e6d466430d6",
+   "document_id": "doc-30973d2b197b4af52ef0",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-738785088323",
+   "value": "4224 Harbor Lane; Wexcombe",
+   "date": null,
+   "quote": "Address as keyed: 4224 Harbor Lane; Wexcombe",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a1dabb2d4a1258a1",
+   "document_id": "doc-30973d2b197b4af52ef0",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-738785088323",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-de9d20b7b1931f39",
+   "document_id": "doc-30973d2b197b4af52ef0",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-738785088323",
+   "value": "2025-01-07",
+   "date": "2025-01-07",
+   "quote": "First paid on: 2025-01-07",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-40d6fbdfdfc971d8",
+   "document_id": "doc-30973d2b197b4af52ef0",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-738785088323",
+   "value": "GJ-2025-0000342",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000342",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

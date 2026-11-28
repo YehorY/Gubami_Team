@@ -1,0 +1,312 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-e141b8dee34aa304d72a",
+ "filename": "registry_extract-REG-90166041.html",
+ "sha256": "6fcbb47e8a10d3f8ac5cd177504738ce4170faa845c6d9f92d0a29ebad81d08c",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-bf97977aabf44988",
+   "document_id": "doc-e141b8dee34aa304d72a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Brannock",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-90166041",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Brannock",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c356653d01e066e9",
+   "document_id": "doc-e141b8dee34aa304d72a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-90166041",
+   "value": "REG-90166041",
+   "date": null,
+   "quote": "Registration number: REG-90166041",
+   "locator": "div \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-63c04d2b00b51d46",
+   "document_id": "doc-e141b8dee34aa304d72a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Rinport Fasteners LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-90166041",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Rinport Fasteners LLC",
+   "locator": "cell \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e9d868d5aefd85b0",
+   "document_id": "doc-e141b8dee34aa304d72a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-90166041",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "cell \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3a7bb89b0528d567",
+   "document_id": "doc-e141b8dee34aa304d72a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-90166041",
+   "value": "State of Brannock",
+   "date": null,
+   "quote": "Jurisdiction: State of Brannock",
+   "locator": "cell \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5229b0addca2c243",
+   "document_id": "doc-e141b8dee34aa304d72a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-90166041",
+   "value": "2016-08-05",
+   "date": "2016-08-05",
+   "quote": "Incorporated on: 05 Aug 2016",
+   "locator": "cell \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1f7317e4020b1c9f",
+   "document_id": "doc-e141b8dee34aa304d72a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-90166041",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "cell \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e573335b3b2e6dd2",
+   "document_id": "doc-e141b8dee34aa304d72a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-90166041",
+   "value": "422 Orchard Lane; Wexcombe",
+   "date": null,
+   "quote": "Registered address: 422 Orchard Lane; Wexcombe",
+   "locator": "cell \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-463d098a3f0f3951",
+   "document_id": "doc-e141b8dee34aa304d72a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Kofi S. Marlton",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Rinport Fasteners LLC",
+   "value": "50 percent",
+   "date": "2016-08-05",
+   "quote": "Kofi S. Marlton | 50 percent | 05 Aug 2016",
+   "locator": "lines \"Members\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Kofi S. Marlton",
+    "Holding": "50 percent",
+    "Since": "2016-08-05"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cbbf4f3bcc4b98ec",
+   "document_id": "doc-e141b8dee34aa304d72a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Tara V. Marlman",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Rinport Fasteners LLC",
+   "value": "50 percent",
+   "date": "2016-08-05",
+   "quote": "Tara V. Marlman | 50 percent | 05 Aug 2016",
+   "locator": "lines \"Members\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Tara V. Marlman",
+    "Holding": "50 percent",
+    "Since": "2016-08-05"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2ec555e10fd04b1a",
+   "document_id": "doc-e141b8dee34aa304d72a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Tara V. Marlman",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Rinport Fasteners LLC",
+   "value": "manager",
+   "date": "2016-08-05",
+   "quote": "Tara V. Marlman | manager | 05 Aug 2016",
+   "locator": "lines \"Managers and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Tara V. Marlman",
+    "Role": "manager",
+    "Appointed on": "2016-08-05"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c806e8d0aa97f272",
+   "document_id": "doc-e141b8dee34aa304d72a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-90166041",
+   "value": "manager",
+   "date": null,
+   "quote": "Role: manager",
+   "locator": "lines \"Managers and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e012078de6992ee2",
+   "document_id": "doc-e141b8dee34aa304d72a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-90166041",
+   "value": "2016-08-05",
+   "date": "2016-08-05",
+   "quote": "Appointed on: 05 Aug 2016",
+   "locator": "lines \"Managers and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

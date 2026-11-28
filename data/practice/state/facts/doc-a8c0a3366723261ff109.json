@@ -1,0 +1,124 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-a8c0a3366723261ff109",
+ "filename": "goods_receipt-11893.html",
+ "sha256": "605b553a7a8e2ebe27ed96a639f42d3010ac7604f0a31489f8ed67af2968a9f8",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-136b3c6c8193b630",
+   "document_id": "doc-a8c0a3366723261ff109",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62161",
+   "value": "PO-62161",
+   "date": null,
+   "quote": "Purchase order: PO-62161",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5fcddcda1eebfb4b",
+   "document_id": "doc-a8c0a3366723261ff109",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62161",
+   "value": "2025-04-17",
+   "date": "2025-04-17",
+   "quote": "Accepted on: 2025-04-17",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-66865970b558e8c7",
+   "document_id": "doc-a8c0a3366723261ff109",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Lorland Castings LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62161",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Lorland Castings LLC",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2698b604211b7b0b",
+   "document_id": "doc-a8c0a3366723261ff109",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62161",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8cc7e220d9a1fc33",
+   "document_id": "doc-a8c0a3366723261ff109",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Fatima W. Winwick",
+   "person_id": "p-00265",
+   "resolution": "id",
+   "counterparty": "PO-62161",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Fatima W. Winwick (p-00265)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

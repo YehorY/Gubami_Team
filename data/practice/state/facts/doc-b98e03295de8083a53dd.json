@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-b98e03295de8083a53dd",
+ "filename": "account_holder-ACCT-817602380612.html",
+ "sha256": "8a0d9e7594e2031a9b67426e9a3cf7875f9175a2a6948901aa19cea46f4e53bb",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-8f4863c990c387bd",
+   "document_id": "doc-b98e03295de8083a53dd",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0011992"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-817602380612",
+   "value": "ACCT-817602380612",
+   "date": null,
+   "quote": "Account: ACCT-817602380612",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-61ddd04ada4c2935",
+   "document_id": "doc-b98e03295de8083a53dd",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0011992"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Merrmark Security Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-817602380612",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Merrmark Security Co",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9454d6854b5c1b3a",
+   "document_id": "doc-b98e03295de8083a53dd",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0011992"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-817602380612",
+   "value": "102 Rowan Road; Wexcombe",
+   "date": null,
+   "quote": "Holder address: 102 Rowan Road; Wexcombe",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3d5704fdec61a663",
+   "document_id": "doc-b98e03295de8083a53dd",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0011992"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-817602380612",
+   "value": "Brightwater Mutual",
+   "date": null,
+   "quote": "Bank: Brightwater Mutual",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

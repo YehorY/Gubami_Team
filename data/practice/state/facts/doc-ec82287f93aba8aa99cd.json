@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-ec82287f93aba8aa99cd",
+ "filename": "payee_setup-ACCT-582403231471.html",
+ "sha256": "8c26416be57a69b5d8ec1ea6140efe68f0048d8892145d7ebf7aa308c30cd567",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-4c6fd77b2f90b084",
+   "document_id": "doc-ec82287f93aba8aa99cd",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-582403231471",
+   "value": "ACCT-582403231471",
+   "date": null,
+   "quote": "Account: ACCT-582403231471",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0023b333f03dd238",
+   "document_id": "doc-ec82287f93aba8aa99cd",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Ravridge Propellant Systems Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-582403231471",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Ravridge Propellant Systems Ltd",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c0f7d42e46b27f79",
+   "document_id": "doc-ec82287f93aba8aa99cd",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-582403231471",
+   "value": "685 Rowan Street; Dunmore",
+   "date": null,
+   "quote": "Address as keyed: 685 Rowan Street; Dunmore",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-afcb1f6ec07ef43e",
+   "document_id": "doc-ec82287f93aba8aa99cd",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-582403231471",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e5e0113d5db36eba",
+   "document_id": "doc-ec82287f93aba8aa99cd",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-582403231471",
+   "value": "2025-01-28",
+   "date": "2025-01-28",
+   "quote": "First paid on: 2025-01-28",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4d7e8794a110c7b4",
+   "document_id": "doc-ec82287f93aba8aa99cd",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-582403231471",
+   "value": "GJ-2025-0002489",
+   "date": null,
+   "quote": "First payment: GJ-2025-0002489",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

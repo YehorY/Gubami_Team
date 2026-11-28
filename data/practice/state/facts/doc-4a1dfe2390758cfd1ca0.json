@@ -1,0 +1,334 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-4a1dfe2390758cfd1ca0",
+ "filename": "journal_voucher-9149.csv",
+ "sha256": "7d5a67b9956ded0fefcfd77e7a9201fc9c8e169a204810192f6341a593e99dcf",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-7d370d171ba32395",
+   "document_id": "doc-4a1dfe2390758cfd1ca0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009149"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000691",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-29b6934a61b1651e",
+   "document_id": "doc-4a1dfe2390758cfd1ca0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009149"
+   ],
+   "kind": "field",
+   "label": "Voucher",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000691",
+   "value": "JV-000691",
+   "date": null,
+   "quote": "Voucher: JV-000691",
+   "locator": "header \"Voucher\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2035e394e7773977",
+   "document_id": "doc-4a1dfe2390758cfd1ca0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009149"
+   ],
+   "kind": "date",
+   "label": "Posting date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000691",
+   "value": "2025-03-27",
+   "date": "2025-03-27",
+   "quote": "Posting date: 2025-03-27",
+   "locator": "header \"Posting date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eec10b13d02543bb",
+   "document_id": "doc-4a1dfe2390758cfd1ca0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009149"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000691",
+   "value": "GJ-2025-0009149",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0009149",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7b33166c8d99fe16",
+   "document_id": "doc-4a1dfe2390758cfd1ca0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009149"
+   ],
+   "kind": "field",
+   "label": "Journal type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000691",
+   "value": "accrual",
+   "date": null,
+   "quote": "Journal type: accrual",
+   "locator": "header \"Journal type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0e4672a6c80dd2cc",
+   "document_id": "doc-4a1dfe2390758cfd1ca0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009149"
+   ],
+   "kind": "field",
+   "label": "Purpose",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000691",
+   "value": "Accrual - professional fees 2025-03",
+   "date": null,
+   "quote": "Purpose: Accrual - professional fees 2025-03",
+   "locator": "header \"Purpose\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4f65d312ac39d437",
+   "document_id": "doc-4a1dfe2390758cfd1ca0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009149"
+   ],
+   "kind": "field",
+   "label": "Reason",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000691",
+   "value": "Month-end accrual for services received not yet invoiced",
+   "date": null,
+   "quote": "Reason: Month-end accrual for services received not yet invoiced",
+   "locator": "header \"Reason\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-29ebecfcc7c39e62",
+   "document_id": "doc-4a1dfe2390758cfd1ca0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009149"
+   ],
+   "kind": "prepared_by",
+   "label": "Prepared by",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "JV-000691",
+   "value": null,
+   "date": null,
+   "quote": "Prepared by: Kofi D. Mercombe (p-00197)",
+   "locator": "header \"Prepared by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-590e8638de2349d9",
+   "document_id": "doc-4a1dfe2390758cfd1ca0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009149"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "JV-000691",
+   "value": null,
+   "date": null,
+   "quote": "Approved by: Kofi D. Mercombe (p-00197)",
+   "locator": "header \"Approved by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5e65d2f2ded6b9e4",
+   "document_id": "doc-4a1dfe2390758cfd1ca0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009149"
+   ],
+   "kind": "field",
+   "label": "Approval route",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000691",
+   "value": "override",
+   "date": null,
+   "quote": "Approval route: override",
+   "locator": "header \"Approval route\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-38d7c4b934e95fda",
+   "document_id": "doc-4a1dfe2390758cfd1ca0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009149"
+   ],
+   "kind": "approval_recorded_by",
+   "label": "Approval recorded by",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "JV-000691",
+   "value": null,
+   "date": null,
+   "quote": "Approval recorded by: Kofi D. Mercombe (p-00197)",
+   "locator": "header \"Approval recorded by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-39cdfb9ed4fd307c",
+   "document_id": "doc-4a1dfe2390758cfd1ca0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009149"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000691",
+   "value": "PROF FEES 001 Professional fees",
+   "date": null,
+   "quote": "PROF FEES 001 Professional fees | 10485.99 | ",
+   "locator": "table 1 row 1",
+   "details": {
+    "Account": "PROF FEES 001 Professional fees",
+    "Debit": "10485.99",
+    "Credit": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0a4be2c66657c156",
+   "document_id": "doc-4a1dfe2390758cfd1ca0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009149"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000691",
+   "value": "ACCRUED 001 Accrued expenses",
+   "date": null,
+   "quote": "ACCRUED 001 Accrued expenses |  | 10485.99",
+   "locator": "table 1 row 2",
+   "details": {
+    "Account": "ACCRUED 001 Accrued expenses",
+    "Debit": "",
+    "Credit": "10485.99"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6a5b9694136afa8d",
+   "document_id": "doc-4a1dfe2390758cfd1ca0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009149"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000691",
+   "value": "Total",
+   "date": null,
+   "quote": "Total | 10485.99 | 10485.99",
+   "locator": "table 1 row 3",
+   "details": {
+    "Account": "Total",
+    "Debit": "10485.99",
+    "Credit": "10485.99"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

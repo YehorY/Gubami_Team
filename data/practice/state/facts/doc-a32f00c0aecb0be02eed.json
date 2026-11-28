@@ -1,0 +1,348 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-a32f00c0aecb0be02eed",
+ "filename": "payment_confirmation-36644.pdf",
+ "sha256": "1f9764f8660be3e9ddf04154a9877e73f5c3f2dd4c3f26d632f540184e8f2c05",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: Gemini read 2 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-41f15305ab182f17",
+   "document_id": "doc-a32f00c0aecb0be02eed",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Dunmore Credit Bank",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0408-00066",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Dunmore Credit Bank",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d318350bbb608a52",
+   "document_id": "doc-a32f00c0aecb0be02eed",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "field",
+   "label": "Reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0408-00066",
+   "value": "PAYREF-0408-00066",
+   "date": null,
+   "quote": "Reference: PAYREF-0408-00066",
+   "locator": "page 1 line 12",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-30fc443bd9029f10",
+   "document_id": "doc-a32f00c0aecb0be02eed",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "date",
+   "label": "Value date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0408-00066",
+   "value": "2025-11-18",
+   "date": "2025-11-18",
+   "quote": "Value date: November 18, 2025",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-99895c32321c44e8",
+   "document_id": "doc-a32f00c0aecb0be02eed",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0408-00066",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Anron Manufacturing, Inc.",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-62444723d519c3b6",
+   "document_id": "doc-a32f00c0aecb0be02eed",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "bank_account",
+   "label": "Debited account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0408-00066",
+   "value": "ACCT-124220711502",
+   "date": null,
+   "quote": "Debited account: ACCT-124220711502",
+   "locator": "page 1 line 20",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-92122b67fec41cce",
+   "document_id": "doc-a32f00c0aecb0be02eed",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "beneficiary",
+   "label": "Beneficiary name",
+   "subject_name": "Merrshire Radiation Electronics Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0408-00066",
+   "value": null,
+   "date": null,
+   "quote": "Beneficiary name: Merrshire Radiation Electronics Co",
+   "locator": "page 1 line 22",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f6ae7d045d102f90",
+   "document_id": "doc-a32f00c0aecb0be02eed",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "payee_account",
+   "label": "Beneficiary account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0408-00066",
+   "value": "ACCT-556921963798",
+   "date": null,
+   "quote": "Beneficiary account: ACCT-556921963798",
+   "locator": "page 1 line 24",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9ba4de9b5082ebb5",
+   "document_id": "doc-a32f00c0aecb0be02eed",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "field",
+   "label": "Beneficiary bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0408-00066",
+   "value": "Dunmore Credit Bank",
+   "date": null,
+   "quote": "Beneficiary bank: Dunmore Credit Bank",
+   "locator": "page 1 line 26",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-14b286d5d1f1d583",
+   "document_id": "doc-a32f00c0aecb0be02eed",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "amount",
+   "label": "Amount debited",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0408-00066",
+   "value": "2711.69",
+   "date": null,
+   "quote": "USD 2,711.69\nAmount debited",
+   "locator": "llm Amount debited",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-2547de033b512df8",
+   "document_id": "doc-a32f00c0aecb0be02eed",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0408-00066",
+   "value": "7751 Birch Road Wexcombe",
+   "date": null,
+   "quote": "Account holder Anron Manufacturing, Inc.\n7751 Birch Road\nWexcombe",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:18:15Z",
+   "sha256": "1f9764f8660be3e9ddf04154a9877e73f5c3f2dd4c3f26d632f540184e8f2c05",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Dunmore Credit Bank",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Dunmore Credit Bank",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Amount debited",
+     "value": "USD 2,711.69",
+     "counterparty": null,
+     "date": null,
+     "quote": "USD 2,711.69\nAmount debited",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Reference",
+     "value": "PAYREF-0408-00066",
+     "counterparty": null,
+     "date": null,
+     "quote": "Reference PAYREF-0408-00066",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Value date",
+     "value": "November 18, 2025",
+     "counterparty": null,
+     "date": null,
+     "quote": "Value date November 18, 2025",
+     "message_index": null
+    },
+    {
+     "kind": "account_holder",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Account holder Anron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "7751 Birch Road\nWexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "Account holder Anron Manufacturing, Inc.\n7751 Birch Road\nWexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "bank_account",
+     "subject_name": null,
+     "label": "Debited account",
+     "value": "ACCT-124220711502",
+     "counterparty": null,
+     "date": null,
+     "quote": "Debited account ACCT-124220711502",
+     "message_index": null
+    },
+    {
+     "kind": "beneficiary",
+     "subject_name": "Merrshire Radiation Electronics Co",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Beneficiary name Merrshire Radiation Electronics Co",
+     "message_index": null
+    },
+    {
+     "kind": "payee_account",
+     "subject_name": null,
+     "label": "Beneficiary account",
+     "value": "ACCT-556921963798",
+     "counterparty": null,
+     "date": null,
+     "quote": "Beneficiary account ACCT-556921963798",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Beneficiary bank",
+     "value": "Dunmore Credit Bank",
+     "counterparty": null,
+     "date": null,
+     "quote": "Beneficiary bank Dunmore Credit Bank",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

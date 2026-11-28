@@ -1,0 +1,328 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-3c181325dde0b3fe9c56",
+ "filename": "expense_receipt-34500.1.pdf",
+ "sha256": "82e17d5ddbbe3ed0196b23a7a3d80a2aafe2a7dec7360a2e98b2c102b9911171",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: Gemini read 4 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-6e985d90d21edd65",
+   "document_id": "doc-3c181325dde0b3fe9c56",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "field",
+   "label": "Receipt No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R8462969",
+   "value": "R8462969",
+   "date": null,
+   "quote": "Receipt No.: R8462969",
+   "locator": "page 1 line 6",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eb9fe02f90d0f7d7",
+   "document_id": "doc-3c181325dde0b3fe9c56",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R8462969",
+   "value": "2025-10-25",
+   "date": "2025-10-25",
+   "quote": "Date: October 25, 2025",
+   "locator": "page 1 line 7",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4d1ea6034f476607",
+   "document_id": "doc-3c181325dde0b3fe9c56",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "field",
+   "label": "Paid by",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R8462969",
+   "value": "personal card",
+   "date": null,
+   "quote": "Paid by: personal card",
+   "locator": "page 1 line 8",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-21ec56e104449c8a",
+   "document_id": "doc-3c181325dde0b3fe9c56",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "amount",
+   "label": "Travel",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R8462969",
+   "value": "409.81",
+   "date": null,
+   "quote": "Travel: 409.81",
+   "locator": "page 1 line 11",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ed456028bdb32194",
+   "document_id": "doc-3c181325dde0b3fe9c56",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "amount",
+   "label": "Tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R8462969",
+   "value": "24.58",
+   "date": null,
+   "quote": "Tax: 24.58",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-726969e444e27191",
+   "document_id": "doc-3c181325dde0b3fe9c56",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R8462969",
+   "value": "434.39",
+   "date": null,
+   "quote": "Total: USD 434.39",
+   "locator": "page 1 line 15",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9c5ff240fb6aa813",
+   "document_id": "doc-3c181325dde0b3fe9c56",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "issuer",
+   "label": null,
+   "subject_name": "DRIVEWELL CAR RENTAL",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R8462969",
+   "value": null,
+   "date": null,
+   "quote": "DRIVEWELL CAR RENTAL",
+   "locator": "llm issuer",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-ba047456bcd47856",
+   "document_id": "doc-3c181325dde0b3fe9c56",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R8462969",
+   "value": "89 Bridge Street Dunmore",
+   "date": null,
+   "quote": "89 Bridge Street Dunmore",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-c65e0e1a3c72e5e0",
+   "document_id": "doc-3c181325dde0b3fe9c56",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "field",
+   "label": "Travel",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R8462969",
+   "value": "409.81",
+   "date": null,
+   "quote": "Travel 409.81",
+   "locator": "llm Travel",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-5cca80861ab8492d",
+   "document_id": "doc-3c181325dde0b3fe9c56",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "field",
+   "label": "Tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R8462969",
+   "value": "24.58",
+   "date": null,
+   "quote": "Tax 24.58",
+   "locator": "llm Tax",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:15:03Z",
+   "sha256": "82e17d5ddbbe3ed0196b23a7a3d80a2aafe2a7dec7360a2e98b2c102b9911171",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "DRIVEWELL CAR RENTAL",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "DRIVEWELL CAR RENTAL",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "89 Bridge Street Dunmore",
+     "counterparty": null,
+     "date": null,
+     "quote": "89 Bridge Street Dunmore",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Receipt No.",
+     "value": "R8462969",
+     "counterparty": null,
+     "date": null,
+     "quote": "Receipt No. R8462969",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Date",
+     "value": "October 25, 2025",
+     "counterparty": null,
+     "date": null,
+     "quote": "Date October 25, 2025",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Paid by",
+     "value": "personal card",
+     "counterparty": null,
+     "date": null,
+     "quote": "Paid by personal card",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Travel",
+     "value": "409.81",
+     "counterparty": null,
+     "date": null,
+     "quote": "Travel 409.81",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Tax",
+     "value": "24.58",
+     "counterparty": null,
+     "date": null,
+     "quote": "Tax 24.58",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total",
+     "value": "USD 434.39",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total USD 434.39",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

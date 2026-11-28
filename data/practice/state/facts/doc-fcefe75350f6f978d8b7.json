@@ -1,0 +1,224 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-fcefe75350f6f978d8b7",
+ "filename": "supplier_invoice-9250.html",
+ "sha256": "8ba3063e36aa33ef47a1e6cd1d88ade989ffd1afe8954bd4a5523d88d78f3f6a",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-8943ed718fa1687d",
+   "document_id": "doc-fcefe75350f6f978d8b7",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Ravridge Propellant Systems Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-961984",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Ravridge Propellant Systems Ltd",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d14ff32b82e7505c",
+   "document_id": "doc-fcefe75350f6f978d8b7",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-961984",
+   "value": "2025-961984",
+   "date": null,
+   "quote": "No.: 2025-961984",
+   "locator": "inline \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ddb28e1179fa60d3",
+   "document_id": "doc-fcefe75350f6f978d8b7",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-961984",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fe567ea0dfda7c5e",
+   "document_id": "doc-fcefe75350f6f978d8b7",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-961984",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2c63452830be7d01",
+   "document_id": "doc-fcefe75350f6f978d8b7",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-961984",
+   "value": "PO-61692",
+   "date": null,
+   "quote": "Purchase order: PO-61692",
+   "locator": "table.kv row \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1b8e475cb61b0f23",
+   "document_id": "doc-fcefe75350f6f978d8b7",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-961984",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ebdcddc49c4b8ac7",
+   "document_id": "doc-fcefe75350f6f978d8b7",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-961984",
+   "value": "520.67",
+   "date": null,
+   "quote": "Total due: USD 520.67",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ab23a4aa4f8bec8b",
+   "document_id": "doc-fcefe75350f6f978d8b7",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-961984",
+   "value": "S00164-04",
+   "date": null,
+   "quote": "S00164-04 | Feed line assembly Series 4 | 9 each | 56.13 | 505.17",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00164-04",
+    "Description": "Feed line assembly Series 4",
+    "Quantity": "9 each",
+    "Unit price": "56.13",
+    "Amount": "505.17"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dfb6c75f376b6b59",
+   "document_id": "doc-fcefe75350f6f978d8b7",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-961984",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 15.50 | 15.50",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "15.50",
+    "Amount": "15.50"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

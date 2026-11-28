@@ -1,0 +1,504 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-1075dc2122cb1ce1869c",
+ "filename": "registry_extract-REG-46499417.pdf",
+ "sha256": "b69a21202b4afa7adfc5827d57ac0df1372ca83ece1986a49ad686505e088817",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Ravmark Optics Ltd' at page 1 line 11; Gemini did not confirm it",
+  "review: Gemini read the entity 'REG-46499417' that the parser did not ('Ravmark Optics Ltd'); owner/director links need review",
+  "review: owner_of 'Mei Y. Radbrook' is attached to 'Ravmark Optics Ltd', an entity Gemini did not confirm",
+  "review: director 'Mei Y. Radbrook' is attached to 'Ravmark Optics Ltd', an entity Gemini did not confirm",
+  "review: Gemini read 2 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-ef4ecfd55b5a9b08",
+   "document_id": "doc-1075dc2122cb1ce1869c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "REGISTRAR OF COMPANIES, STATE OF CALDER",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-46499417",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: REGISTRAR OF COMPANIES, STATE OF CALDER",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cc40f222a93df78d",
+   "document_id": "doc-1075dc2122cb1ce1869c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-46499417",
+   "value": "REG-46499417",
+   "date": null,
+   "quote": "Registration number: REG-46499417",
+   "locator": "page 1 line 5",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bffc085120d717ee",
+   "document_id": "doc-1075dc2122cb1ce1869c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "party",
+   "label": "ENTITY",
+   "subject_name": "Ravmark Optics Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-46499417",
+   "value": null,
+   "date": null,
+   "quote": "ENTITY: Ravmark Optics Ltd",
+   "locator": "page 1 line 11",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-bac62620a45b5418",
+   "document_id": "doc-1075dc2122cb1ce1869c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "field",
+   "label": "LEGAL FORM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-46499417",
+   "value": "Corporation",
+   "date": null,
+   "quote": "LEGAL FORM: Corporation",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1edaa191c91e5065",
+   "document_id": "doc-1075dc2122cb1ce1869c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "field",
+   "label": "JURISDICTION",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-46499417",
+   "value": "State of Calder",
+   "date": null,
+   "quote": "JURISDICTION: State of Calder",
+   "locator": "page 1 line 17",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-642fcaae173549d1",
+   "document_id": "doc-1075dc2122cb1ce1869c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "date",
+   "label": "INCORPORATED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-46499417",
+   "value": "2017-11-30",
+   "date": "2017-11-30",
+   "quote": "INCORPORATED ON: 11/30/2017",
+   "locator": "page 1 line 20",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7395a274664c1859",
+   "document_id": "doc-1075dc2122cb1ce1869c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "field",
+   "label": "STATUS",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-46499417",
+   "value": "active",
+   "date": null,
+   "quote": "STATUS: active",
+   "locator": "page 1 line 23",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ae04d2e611209149",
+   "document_id": "doc-1075dc2122cb1ce1869c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "address",
+   "label": "REGISTERED ADDRESS",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-46499417",
+   "value": "6772 Linden Avenue; Ashby Cross",
+   "date": null,
+   "quote": "REGISTERED ADDRESS: 6772 Linden Avenue; Ashby Cross",
+   "locator": "page 1 line 26",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-90b9f54dd8e88bd0",
+   "document_id": "doc-1075dc2122cb1ce1869c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-46499417",
+   "value": "REG-46499417",
+   "date": null,
+   "quote": "Registration number: REG-46499417",
+   "locator": "page 1 line 57",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-21c2c2446755095d",
+   "document_id": "doc-1075dc2122cb1ce1869c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "owner_of",
+   "label": "NAME",
+   "subject_name": "Mei Y. Radbrook",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Ravmark Optics Ltd",
+   "value": "100 percent",
+   "date": "2017-11-30",
+   "quote": "Mei Y. Radbrook | 100 percent | 11/30/2017",
+   "locator": "page 1 table \"SHAREHOLDERS\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Mei Y. Radbrook",
+    "HOLDING": "100 percent",
+    "SINCE": "2017-11-30"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-fe474c3131dc3f76",
+   "document_id": "doc-1075dc2122cb1ce1869c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "field",
+   "label": "HOLDING",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-46499417",
+   "value": "100 percent",
+   "date": null,
+   "quote": "HOLDING: 100 percent",
+   "locator": "page 1 table \"SHAREHOLDERS\" row 1 col \"HOLDING\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5b75bdc2fc46e0df",
+   "document_id": "doc-1075dc2122cb1ce1869c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "date",
+   "label": "SINCE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-46499417",
+   "value": "2017-11-30",
+   "date": "2017-11-30",
+   "quote": "SINCE: 11/30/2017",
+   "locator": "page 1 table \"SHAREHOLDERS\" row 1 col \"SINCE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-36299662974915e7",
+   "document_id": "doc-1075dc2122cb1ce1869c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "director",
+   "label": "NAME",
+   "subject_name": "Mei Y. Radbrook",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Ravmark Optics Ltd",
+   "value": "director",
+   "date": "2017-11-30",
+   "quote": "Mei Y. Radbrook | director | 11/30/2017",
+   "locator": "page 1 table \"DIRECTORS AND OFFICERS\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Mei Y. Radbrook",
+    "ROLE": "director",
+    "APPOINTED ON": "2017-11-30"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-3b76fe67f08c2914",
+   "document_id": "doc-1075dc2122cb1ce1869c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "field",
+   "label": "ROLE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-46499417",
+   "value": "director",
+   "date": null,
+   "quote": "ROLE: director",
+   "locator": "page 1 table \"DIRECTORS AND OFFICERS\" row 1 col \"ROLE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-70d2f70daa017030",
+   "document_id": "doc-1075dc2122cb1ce1869c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "date",
+   "label": "APPOINTED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-46499417",
+   "value": "2017-11-30",
+   "date": "2017-11-30",
+   "quote": "APPOINTED ON: 11/30/2017",
+   "locator": "page 1 table \"DIRECTORS AND OFFICERS\" row 1 col \"APPOINTED ON\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9478c6af78121ad8",
+   "document_id": "doc-1075dc2122cb1ce1869c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-46499417",
+   "value": "REG-46499417",
+   "date": null,
+   "quote": "Registration number REG-46499417\nENTITY Ravmark Optics Ltd",
+   "locator": "llm Entity",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-2cc8c1dd3ee95de7",
+   "document_id": "doc-1075dc2122cb1ce1869c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "field",
+   "label": "INCORPORATED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-46499417",
+   "value": "2017-11-30",
+   "date": null,
+   "quote": "INCORPORATED ON 11/30/2017",
+   "locator": "llm INCORPORATED ON",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:18:40Z",
+   "sha256": "b69a21202b4afa7adfc5827d57ac0df1372ca83ece1986a49ad686505e088817",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "REGISTRAR OF COMPANIES, STATE OF CALDER",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "REGISTRAR OF COMPANIES, STATE OF CALDER\nRegistration number REG-46499417",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "Entity",
+     "value": "REG-46499417",
+     "counterparty": null,
+     "date": null,
+     "quote": "Registration number REG-46499417\nENTITY Ravmark Optics Ltd",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "LEGAL FORM",
+     "value": "Corporation",
+     "counterparty": null,
+     "date": null,
+     "quote": "LEGAL FORM Corporation",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "JURISDICTION",
+     "value": "State of Calder",
+     "counterparty": null,
+     "date": null,
+     "quote": "JURISDICTION State of Calder",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "INCORPORATED ON",
+     "value": "11/30/2017",
+     "counterparty": null,
+     "date": null,
+     "quote": "INCORPORATED ON 11/30/2017",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "STATUS",
+     "value": "active",
+     "counterparty": null,
+     "date": null,
+     "quote": "STATUS active",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "REGISTERED ADDRESS",
+     "value": "6772 Linden Avenue; Ashby Cross",
+     "counterparty": null,
+     "date": null,
+     "quote": "REGISTERED ADDRESS 6772 Linden Avenue; Ashby Cross",
+     "message_index": null
+    },
+    {
+     "kind": "owner_of",
+     "subject_name": "Mei Y. Radbrook",
+     "label": null,
+     "value": "100 percent",
+     "counterparty": null,
+     "date": "11/30/2017",
+     "quote": "Mei Y. Radbrook 100 percent 11/30/2017",
+     "message_index": null
+    },
+    {
+     "kind": "director",
+     "subject_name": "Mei Y. Radbrook",
+     "label": null,
+     "value": "director",
+     "counterparty": null,
+     "date": "11/30/2017",
+     "quote": "Mei Y. Radbrook director 11/30/2017",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

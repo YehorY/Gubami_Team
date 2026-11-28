@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-8b1b5c1b9fcfdd0bb0df",
+ "filename": "account_holder-ACCT-738785088323.html",
+ "sha256": "eb379b08221ebfeeefecb813b926423b3531329fa0e4e45897d07fffd9ff3540",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-59d3b6d1b5e71a2c",
+   "document_id": "doc-8b1b5c1b9fcfdd0bb0df",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-738785088323",
+   "value": "ACCT-738785088323",
+   "date": null,
+   "quote": "Account: ACCT-738785088323",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a9c82a6f226229a8",
+   "document_id": "doc-8b1b5c1b9fcfdd0bb0df",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Varburn Alloys LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-738785088323",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Varburn Alloys LLC",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-97e59ca7df943508",
+   "document_id": "doc-8b1b5c1b9fcfdd0bb0df",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-738785088323",
+   "value": "4224 Harbor Lane; Wexcombe",
+   "date": null,
+   "quote": "Holder address: 4224 Harbor Lane; Wexcombe",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f7d75a73f60b10a9",
+   "document_id": "doc-8b1b5c1b9fcfdd0bb0df",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-738785088323",
+   "value": "Port Sorrel Trust",
+   "date": null,
+   "quote": "Bank: Port Sorrel Trust",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

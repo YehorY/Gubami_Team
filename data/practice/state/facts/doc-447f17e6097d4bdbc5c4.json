@@ -1,0 +1,110 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-447f17e6097d4bdbc5c4",
+ "filename": "vendor_change_history-supplier-00175.csv",
+ "sha256": "09a268fb790d39af07a5a5e1140ce0cfe7608ffef41f00f24cad734dcc07b052",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-fa04bc5c8fffd34f",
+   "document_id": "doc-447f17e6097d4bdbc5c4",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000527",
+    "GJ-2025-0016655",
+    "GJ-2025-0039015"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00175",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fbd9855316383e78",
+   "document_id": "doc-447f17e6097d4bdbc5c4",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000527",
+    "GJ-2025-0016655",
+    "GJ-2025-0039015"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00175",
+   "value": "supplier-00175",
+   "date": null,
+   "quote": "Supplier ID: supplier-00175",
+   "locator": "header \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-454d417d7a24cd7d",
+   "document_id": "doc-447f17e6097d4bdbc5c4",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000527",
+    "GJ-2025-0016655",
+    "GJ-2025-0039015"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Ulwell Castings Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00175",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Ulwell Castings Corp",
+   "locator": "header \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a6d85831b3844227",
+   "document_id": "doc-447f17e6097d4bdbc5c4",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000527",
+    "GJ-2025-0016655",
+    "GJ-2025-0039015"
+   ],
+   "kind": "date",
+   "label": "Onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00175",
+   "value": "2022-09-17",
+   "date": "2022-09-17",
+   "quote": "Onboarded on: 2022-09-17",
+   "locator": "header \"Onboarded on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

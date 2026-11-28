@@ -1,0 +1,214 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-ec0f591a1b98c041a509",
+ "filename": "payment_confirmation-40299.html",
+ "sha256": "7016a753278312e117e8d1f1bade4e0b744748c165bcd5269650320d65b067f9",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-2130d08894f7f614",
+   "document_id": "doc-ec0f591a1b98c041a509",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Dunmore Credit Bank",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0416-00045",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Dunmore Credit Bank",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b23bab90d54d3dc2",
+   "document_id": "doc-ec0f591a1b98c041a509",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "amount",
+   "label": "Amount debited",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0416-00045",
+   "value": "2213.55",
+   "date": null,
+   "quote": "Amount debited: USD 2,213.55",
+   "locator": "big \"Amount debited\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-19e11f7e747ea817",
+   "document_id": "doc-ec0f591a1b98c041a509",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "field",
+   "label": "Reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0416-00045",
+   "value": "PAYREF-0416-00045",
+   "date": null,
+   "quote": "Reference: PAYREF-0416-00045",
+   "locator": "table.kv row \"Reference\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7f9fc4aff17ba3d1",
+   "document_id": "doc-ec0f591a1b98c041a509",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "date",
+   "label": "Value date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0416-00045",
+   "value": "2025-12-18",
+   "date": "2025-12-18",
+   "quote": "Value date: December 18, 2025",
+   "locator": "table.kv row \"Value date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bfb788eaecbec7b6",
+   "document_id": "doc-ec0f591a1b98c041a509",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0416-00045",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Anron Manufacturing, Inc.; 7751 Birch Road; Wexcombe",
+   "locator": "table.kv row \"Account holder\"",
+   "details": {
+    "Lines": "Anron Manufacturing, Inc.; 7751 Birch Road; Wexcombe"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-34e4b59368bd48c9",
+   "document_id": "doc-ec0f591a1b98c041a509",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "bank_account",
+   "label": "Debited account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0416-00045",
+   "value": "ACCT-124220711502",
+   "date": null,
+   "quote": "Debited account: ACCT-124220711502",
+   "locator": "table.kv row \"Debited account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d582e75de195acd3",
+   "document_id": "doc-ec0f591a1b98c041a509",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "beneficiary",
+   "label": "Beneficiary name",
+   "subject_name": "Monwell Optics Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0416-00045",
+   "value": null,
+   "date": null,
+   "quote": "Beneficiary name: Monwell Optics Co",
+   "locator": "table.kv row \"Beneficiary name\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ed93cc6daad8c640",
+   "document_id": "doc-ec0f591a1b98c041a509",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "payee_account",
+   "label": "Beneficiary account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0416-00045",
+   "value": "ACCT-597502904288",
+   "date": null,
+   "quote": "Beneficiary account: ACCT-597502904288",
+   "locator": "table.kv row \"Beneficiary account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b926dc5965af08de",
+   "document_id": "doc-ec0f591a1b98c041a509",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "field",
+   "label": "Beneficiary bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0416-00045",
+   "value": "Vexington Bank",
+   "date": null,
+   "quote": "Beneficiary bank: Vexington Bank",
+   "locator": "table.kv row \"Beneficiary bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

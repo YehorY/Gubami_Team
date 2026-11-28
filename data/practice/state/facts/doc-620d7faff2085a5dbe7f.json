@@ -1,0 +1,312 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-620d7faff2085a5dbe7f",
+ "filename": "registry_extract-REG-18472740.html",
+ "sha256": "9e9a7bad44ee2e27e109b2aa05dd319a9bfd303ebeb8e3d854471703d02d7ae9",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-d323c2ce38f037aa",
+   "document_id": "doc-620d7faff2085a5dbe7f",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Merrow",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18472740",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Merrow",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-474bb011d7e5df4e",
+   "document_id": "doc-620d7faff2085a5dbe7f",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18472740",
+   "value": "REG-18472740",
+   "date": null,
+   "quote": "Registration number: REG-18472740",
+   "locator": "inline \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a9e831d573188b31",
+   "document_id": "doc-620d7faff2085a5dbe7f",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Elkham Castings LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18472740",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Elkham Castings LLC",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1620d6de972f09e7",
+   "document_id": "doc-620d7faff2085a5dbe7f",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18472740",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-20807647230a4ca6",
+   "document_id": "doc-620d7faff2085a5dbe7f",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18472740",
+   "value": "State of Merrow",
+   "date": null,
+   "quote": "Jurisdiction: State of Merrow",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6d4e5673b71d535c",
+   "document_id": "doc-620d7faff2085a5dbe7f",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18472740",
+   "value": "2014-04-19",
+   "date": "2014-04-19",
+   "quote": "Incorporated on: 19 Apr 2014",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0d738a29680c58b6",
+   "document_id": "doc-620d7faff2085a5dbe7f",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18472740",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9b142ed92d5a2d58",
+   "document_id": "doc-620d7faff2085a5dbe7f",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18472740",
+   "value": "2452 Tannery Street; Tolland",
+   "date": null,
+   "quote": "Registered address: 2452 Tannery Street; Tolland",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5117c38d2898beac",
+   "document_id": "doc-620d7faff2085a5dbe7f",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Dev G. Aldwood",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Elkham Castings LLC",
+   "value": "50 percent",
+   "date": "2014-04-19",
+   "quote": "Dev G. Aldwood | 50 percent | 19 Apr 2014",
+   "locator": "lines \"Members\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Dev G. Aldwood",
+    "Holding": "50 percent",
+    "Since": "2014-04-19"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e93165c6dceee833",
+   "document_id": "doc-620d7faff2085a5dbe7f",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Felix N. Elmridge",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Elkham Castings LLC",
+   "value": "50 percent",
+   "date": "2014-04-19",
+   "quote": "Felix N. Elmridge | 50 percent | 19 Apr 2014",
+   "locator": "lines \"Members\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Felix N. Elmridge",
+    "Holding": "50 percent",
+    "Since": "2014-04-19"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3ae886a0017771c3",
+   "document_id": "doc-620d7faff2085a5dbe7f",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Dev G. Aldwood",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Elkham Castings LLC",
+   "value": "manager",
+   "date": "2014-04-19",
+   "quote": "Dev G. Aldwood | manager | 19 Apr 2014",
+   "locator": "lines \"Managers and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Dev G. Aldwood",
+    "Role": "manager",
+    "Appointed on": "2014-04-19"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7b917a4a5f7722f4",
+   "document_id": "doc-620d7faff2085a5dbe7f",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18472740",
+   "value": "manager",
+   "date": null,
+   "quote": "Role: manager",
+   "locator": "lines \"Managers and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-99f86ef2c24afd76",
+   "document_id": "doc-620d7faff2085a5dbe7f",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18472740",
+   "value": "2014-04-19",
+   "date": "2014-04-19",
+   "quote": "Appointed on: 19 Apr 2014",
+   "locator": "lines \"Managers and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

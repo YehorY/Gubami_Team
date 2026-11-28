@@ -1,0 +1,168 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-dfbd521127115b2f2118",
+ "filename": "expense_receipt-5916.3.html",
+ "sha256": "47cb26aa1186bfb96b5e918ba4dae88becb1f8b8673ca80bc3995031f887c105",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-f605e0be76054463",
+   "document_id": "doc-dfbd521127115b2f2118",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Conference Registration Desk",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R3705575",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Conference Registration Desk",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c6f141308689b047",
+   "document_id": "doc-dfbd521127115b2f2118",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "field",
+   "label": "Receipt No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R3705575",
+   "value": "R3705575",
+   "date": null,
+   "quote": "Receipt No.: R3705575",
+   "locator": "table row \"Receipt No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-869f4496957efec0",
+   "document_id": "doc-dfbd521127115b2f2118",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R3705575",
+   "value": "2025-02-09",
+   "date": "2025-02-09",
+   "quote": "Date: 09 Feb 2025",
+   "locator": "table row \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6589639cb1a3409f",
+   "document_id": "doc-dfbd521127115b2f2118",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "field",
+   "label": "Paid by",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R3705575",
+   "value": "personal card",
+   "date": null,
+   "quote": "Paid by: personal card",
+   "locator": "table row \"Paid by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-975452eed32e2ac5",
+   "document_id": "doc-dfbd521127115b2f2118",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "amount",
+   "label": "Office and supplies",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R3705575",
+   "value": "309.54",
+   "date": null,
+   "quote": "Office and supplies: 309.54",
+   "locator": "table row \"Office and supplies\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5939d133eb6b47bc",
+   "document_id": "doc-dfbd521127115b2f2118",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "amount",
+   "label": "Tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R3705575",
+   "value": "18.57",
+   "date": null,
+   "quote": "Tax: 18.57",
+   "locator": "table row \"Tax\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a7eabde3a14e2f47",
+   "document_id": "doc-dfbd521127115b2f2118",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R3705575",
+   "value": "328.11",
+   "date": null,
+   "quote": "Total: USD 328.11",
+   "locator": "table row \"Total\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

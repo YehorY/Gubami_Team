@@ -1,0 +1,330 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-9cae4d8d5b9182d5c5fa",
+ "filename": "registry_extract-REG-98615631.html",
+ "sha256": "b283603bbecd1f98f4c2fd4fbc8e46bf74bc041e8c035b21c39cc86aaa763455",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-e873c65dd770cf1a",
+   "document_id": "doc-9cae4d8d5b9182d5c5fa",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0010294"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Calder",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-98615631",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Calder",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-78b6e9d45d6a51ee",
+   "document_id": "doc-9cae4d8d5b9182d5c5fa",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0010294"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-98615631",
+   "value": "REG-98615631",
+   "date": null,
+   "quote": "Registration number: REG-98615631",
+   "locator": "inline \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eb1754c176fc171e",
+   "document_id": "doc-9cae4d8d5b9182d5c5fa",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0010294"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Varcrest Extraction Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-98615631",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Varcrest Extraction Inc",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5e922d1d40be6d0e",
+   "document_id": "doc-9cae4d8d5b9182d5c5fa",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0010294"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-98615631",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5dfb26d7ef689cc8",
+   "document_id": "doc-9cae4d8d5b9182d5c5fa",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0010294"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-98615631",
+   "value": "State of Calder",
+   "date": null,
+   "quote": "Jurisdiction: State of Calder",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e588b602f6df9b77",
+   "document_id": "doc-9cae4d8d5b9182d5c5fa",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0010294"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-98615631",
+   "value": "2014-03-05",
+   "date": "2014-03-05",
+   "quote": "Incorporated on: 03/05/2014",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d1f3bf8dba156a9b",
+   "document_id": "doc-9cae4d8d5b9182d5c5fa",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0010294"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-98615631",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9d473b88e5629a2b",
+   "document_id": "doc-9cae4d8d5b9182d5c5fa",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0010294"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-98615631",
+   "value": "4327 Station Street; Ashby Cross",
+   "date": null,
+   "quote": "Registered address: 4327 Station Street; Ashby Cross",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-48f69b53d0bdb3d2",
+   "document_id": "doc-9cae4d8d5b9182d5c5fa",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0010294"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Samuel V. Northman",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Varcrest Extraction Inc",
+   "value": "100 percent",
+   "date": "2014-03-05",
+   "quote": "Samuel V. Northman | 100 percent | 03/05/2014",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Samuel V. Northman",
+    "Holding": "100 percent",
+    "Since": "2014-03-05"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-447812b777d7edd1",
+   "document_id": "doc-9cae4d8d5b9182d5c5fa",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0010294"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-98615631",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Shareholders\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b14ce98a0c8f7c02",
+   "document_id": "doc-9cae4d8d5b9182d5c5fa",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0010294"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-98615631",
+   "value": "2014-03-05",
+   "date": "2014-03-05",
+   "quote": "Since: 03/05/2014",
+   "locator": "lines \"Shareholders\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-843029b020ca2b74",
+   "document_id": "doc-9cae4d8d5b9182d5c5fa",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0010294"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Samuel V. Northman",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Varcrest Extraction Inc",
+   "value": "director",
+   "date": "2014-03-05",
+   "quote": "Samuel V. Northman | director | 03/05/2014",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Samuel V. Northman",
+    "Role": "director",
+    "Appointed on": "2014-03-05"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2dbdb8d0cc7f493e",
+   "document_id": "doc-9cae4d8d5b9182d5c5fa",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0010294"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-98615631",
+   "value": "director",
+   "date": null,
+   "quote": "Role: director",
+   "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-948b466558cd46fc",
+   "document_id": "doc-9cae4d8d5b9182d5c5fa",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0010294"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-98615631",
+   "value": "2014-03-05",
+   "date": "2014-03-05",
+   "quote": "Appointed on: 03/05/2014",
+   "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

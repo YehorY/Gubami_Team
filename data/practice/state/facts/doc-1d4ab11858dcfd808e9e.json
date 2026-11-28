@@ -1,0 +1,124 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-1d4ab11858dcfd808e9e",
+ "filename": "goods_receipt-557.html",
+ "sha256": "bbcd39e84418444fcb5d43704079eef6fb2531011ad76874d5d29f85a863c7a9",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-ff6efcda0b37939b",
+   "document_id": "doc-1d4ab11858dcfd808e9e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60299",
+   "value": "PO-60299",
+   "date": null,
+   "quote": "Purchase order: PO-60299",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6b125cadbbd1a06f",
+   "document_id": "doc-1d4ab11858dcfd808e9e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60299",
+   "value": "2025-01-09",
+   "date": "2025-01-09",
+   "quote": "Accepted on: 2025-01-09",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-27e95105cd0e4f70",
+   "document_id": "doc-1d4ab11858dcfd808e9e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Lumway Cleaning LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60299",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Lumway Cleaning LLC",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9236f260959f9d78",
+   "document_id": "doc-1d4ab11858dcfd808e9e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60299",
+   "value": "services",
+   "date": null,
+   "quote": "Category: services",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-703d0c6743683d16",
+   "document_id": "doc-1d4ab11858dcfd808e9e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "PO-60299",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Omar S. Stockwick (p-00012)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

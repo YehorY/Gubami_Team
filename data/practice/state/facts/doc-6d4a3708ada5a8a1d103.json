@@ -1,0 +1,110 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-6d4a3708ada5a8a1d103",
+ "filename": "account_holder-ACCT-945263948669.html",
+ "sha256": "8babdc50660f9de98e6dd95be3a0cbc436f5a74d329307125edc05693527348e",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-fea3f4a43ca3284e",
+   "document_id": "doc-6d4a3708ada5a8a1d103",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0003726",
+    "GJ-2025-0020653",
+    "GJ-2025-0040032"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-945263948669",
+   "value": "ACCT-945263948669",
+   "date": null,
+   "quote": "Account: ACCT-945263948669",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e0d2897d954fb1e6",
+   "document_id": "doc-6d4a3708ada5a8a1d103",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0003726",
+    "GJ-2025-0020653",
+    "GJ-2025-0040032"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Zenmont Actuators LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-945263948669",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Zenmont Actuators LLC",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4f87c82baee4753c",
+   "document_id": "doc-6d4a3708ada5a8a1d103",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0003726",
+    "GJ-2025-0020653",
+    "GJ-2025-0040032"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-945263948669",
+   "value": "4500 Weaver Street; Wexcombe",
+   "date": null,
+   "quote": "Holder address: 4500 Weaver Street; Wexcombe",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4e1b40525601adef",
+   "document_id": "doc-6d4a3708ada5a8a1d103",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0003726",
+    "GJ-2025-0020653",
+    "GJ-2025-0040032"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-945263948669",
+   "value": "Kettering Union Bank",
+   "date": null,
+   "quote": "Bank: Kettering Union Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

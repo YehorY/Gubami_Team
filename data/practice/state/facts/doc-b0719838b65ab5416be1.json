@@ -1,0 +1,330 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-b0719838b65ab5416be1",
+ "filename": "registry_extract-REG-64113212.html",
+ "sha256": "15640a5c77cf66ddf7ca4a2643a5acc6792fda9f294f935768f459f738868af9",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-e9dec5eaf2196227",
+   "document_id": "doc-b0719838b65ab5416be1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Ardoch",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-64113212",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Ardoch",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f1fb760de5ce68c8",
+   "document_id": "doc-b0719838b65ab5416be1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-64113212",
+   "value": "REG-64113212",
+   "date": null,
+   "quote": "Registration number: REG-64113212",
+   "locator": "inline \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3eedce24df6dcbe9",
+   "document_id": "doc-b0719838b65ab5416be1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Greniton Counsel",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-64113212",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Greniton Counsel",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4af93a601124f1c2",
+   "document_id": "doc-b0719838b65ab5416be1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-64113212",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-20832019cff289ec",
+   "document_id": "doc-b0719838b65ab5416be1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-64113212",
+   "value": "State of Ardoch",
+   "date": null,
+   "quote": "Jurisdiction: State of Ardoch",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-33a44a71968d86a4",
+   "document_id": "doc-b0719838b65ab5416be1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-64113212",
+   "value": "2018-06-10",
+   "date": "2018-06-10",
+   "quote": "Incorporated on: June 10, 2018",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-320e7bf510a5aaf5",
+   "document_id": "doc-b0719838b65ab5416be1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-64113212",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-538fa22f6e6e0317",
+   "document_id": "doc-b0719838b65ab5416be1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-64113212",
+   "value": "6767 Larch Street; Kettering Falls",
+   "date": null,
+   "quote": "Registered address: 6767 Larch Street; Kettering Falls",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-84618cc085f69c01",
+   "document_id": "doc-b0719838b65ab5416be1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Grace W. Dunwell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Greniton Counsel",
+   "value": "100 percent",
+   "date": "2018-06-10",
+   "quote": "Grace W. Dunwell | 100 percent | June 10, 2018",
+   "locator": "lines \"Members\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Grace W. Dunwell",
+    "Holding": "100 percent",
+    "Since": "2018-06-10"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3b765a0549f35920",
+   "document_id": "doc-b0719838b65ab5416be1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-64113212",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Members\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-14a9888ef8a8de20",
+   "document_id": "doc-b0719838b65ab5416be1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-64113212",
+   "value": "2018-06-10",
+   "date": "2018-06-10",
+   "quote": "Since: June 10, 2018",
+   "locator": "lines \"Members\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-26003e641e31a98c",
+   "document_id": "doc-b0719838b65ab5416be1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Grace W. Dunwell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Greniton Counsel",
+   "value": "manager",
+   "date": "2018-06-10",
+   "quote": "Grace W. Dunwell | manager | June 10, 2018",
+   "locator": "lines \"Managers and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Grace W. Dunwell",
+    "Role": "manager",
+    "Appointed on": "2018-06-10"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8483ec5a1dd39e18",
+   "document_id": "doc-b0719838b65ab5416be1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-64113212",
+   "value": "manager",
+   "date": null,
+   "quote": "Role: manager",
+   "locator": "lines \"Managers and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-86da49ce411790d8",
+   "document_id": "doc-b0719838b65ab5416be1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-64113212",
+   "value": "2018-06-10",
+   "date": "2018-06-10",
+   "quote": "Appointed on: June 10, 2018",
+   "locator": "lines \"Managers and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,110 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-829845bd02c617d43d14",
+ "filename": "account_holder-ACCT-915893394672.html",
+ "sha256": "73829edf8fb461382abfa64385f92de66150d4bbd6537fb7008c048d702fa6a1",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-221c247abc505d55",
+   "document_id": "doc-829845bd02c617d43d14",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000527",
+    "GJ-2025-0016655",
+    "GJ-2025-0039015"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-915893394672",
+   "value": "ACCT-915893394672",
+   "date": null,
+   "quote": "Account: ACCT-915893394672",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6ac2ddb65ee1b823",
+   "document_id": "doc-829845bd02c617d43d14",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000527",
+    "GJ-2025-0016655",
+    "GJ-2025-0039015"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Ulwell Castings Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-915893394672",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Ulwell Castings Corp",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-29a0cb4937598e33",
+   "document_id": "doc-829845bd02c617d43d14",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000527",
+    "GJ-2025-0016655",
+    "GJ-2025-0039015"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-915893394672",
+   "value": "7718 Orchard Avenue; Brightwater",
+   "date": null,
+   "quote": "Holder address: 7718 Orchard Avenue; Brightwater",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fd95c27f593fb8d6",
+   "document_id": "doc-829845bd02c617d43d14",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000527",
+    "GJ-2025-0016655",
+    "GJ-2025-0039015"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-915893394672",
+   "value": "Vexington Bank",
+   "date": null,
+   "quote": "Bank: Vexington Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

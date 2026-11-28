@@ -1,0 +1,209 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-ec8a80c82922937779d6",
+ "filename": "entry_correspondence-9002.html",
+ "sha256": "e5d2afb514415f78332211991d400e5ac5309c898369c407c4cdafd6d1f5c84d",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-5f6924d13926bdfb",
+   "document_id": "doc-ec8a80c82922937779d6",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0009002"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0009002",
+   "value": "GJ-2025-0009002, INV-35214, SO-631219, customer-000539",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0009002, INV-35214, SO-631219, customer-000539",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f8023f5136b901d0",
+   "document_id": "doc-ec8a80c82922937779d6",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0009002"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0009002",
+   "value": "1",
+   "date": null,
+   "quote": "Messages found: 1",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b89ac41890f1b742",
+   "document_id": "doc-ec8a80c82922937779d6",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0009002"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0009002",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7fd927855e4635de",
+   "document_id": "doc-ec8a80c82922937779d6",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0009002"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Dev K. Mercombe (p-00278)",
+   "value": "Invoice date INV-35214",
+   "date": "2025-03-26",
+   "quote": "The customer asks for INV-35214 to be dated this month. Please release it when you can.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Invoice date INV-35214",
+    "At": "2025-03-26T15:17",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Dev K. Mercombe (p-00278)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-18915f7d25b9d20e",
+   "document_id": "doc-ec8a80c82922937779d6",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0009002"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Dev K. Mercombe",
+   "person_id": "p-00278",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "Invoice date INV-35214",
+   "date": "2025-03-26",
+   "quote": "The customer asks for INV-35214 to be dated this month. Please release it when you can.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Invoice date INV-35214",
+    "At": "2025-03-26T15:17",
+    "From": "Omar F. Carrman (p-00053)",
+    "To": "Dev K. Mercombe (p-00278)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6211a2b0d7589a1f",
+   "document_id": "doc-ec8a80c82922937779d6",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0009002"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "The customer",
+   "value": "States that the customer asks for invoice INV-35214 to be dated this month.",
+   "date": "2025-03-26",
+   "quote": "The customer asks for INV-35214 to be dated this month.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6d2f8d2809431999",
+   "document_id": "doc-ec8a80c82922937779d6",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0009002"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Dev K. Mercombe (p-00278)",
+   "value": "Asks to release the invoice.",
+   "date": "2025-03-26",
+   "quote": "Please release it when you can.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:18:04Z",
+   "sha256": "e5d2afb514415f78332211991d400e5ac5309c898369c407c4cdafd6d1f5c84d",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Omar F. Carrman (p-00053)",
+     "label": null,
+     "value": "States that the customer asks for invoice INV-35214 to be dated this month.",
+     "counterparty": "The customer",
+     "date": null,
+     "quote": "The customer asks for INV-35214 to be dated this month.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar F. Carrman (p-00053)",
+     "label": null,
+     "value": "Asks to release the invoice.",
+     "counterparty": "Dev K. Mercombe (p-00278)",
+     "date": null,
+     "quote": "Please release it when you can.",
+     "message_index": 1
+    }
+   ]
+  }
+ }
+}

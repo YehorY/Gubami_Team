@@ -1,0 +1,494 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-92a20be137779dd086ec",
+ "filename": "stock_count_sheet-SC-2025-Q2-SITE-06.html",
+ "sha256": "78457b4a9a3f686e4e2dda846f833f8af85bff77e7cb83370281c40c44936c94",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-b57910feab7a8926",
+   "document_id": "doc-92a20be137779dd086ec",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020076"
+   ],
+   "kind": "field",
+   "label": "Count",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-06",
+   "value": "SC-2025-Q2-SITE-06",
+   "date": null,
+   "quote": "Count: SC-2025-Q2-SITE-06",
+   "locator": "ref \"Count\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-991ba43c2d74b2c7",
+   "document_id": "doc-92a20be137779dd086ec",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020076"
+   ],
+   "kind": "date",
+   "label": "Counted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-06",
+   "value": "2025-06-30",
+   "date": "2025-06-30",
+   "quote": "Counted on: 2025-06-30",
+   "locator": "cell \"Counted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-da94d7ea8ac611fe",
+   "document_id": "doc-92a20be137779dd086ec",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020076"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-06",
+   "value": "Spares depot (SITE-06), 2933 Granary Avenue, Wexcombe",
+   "date": null,
+   "quote": "Site: Spares depot (SITE-06), 2933 Granary Avenue, Wexcombe",
+   "locator": "cell \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c8901bc840a36ec6",
+   "document_id": "doc-92a20be137779dd086ec",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020076"
+   ],
+   "kind": "counted_by",
+   "label": "Counted by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "SC-2025-Q2-SITE-06",
+   "value": null,
+   "date": null,
+   "quote": "Counted by: Tara C. Hartwood (p-00155)",
+   "locator": "cell \"Counted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a5fd23149f2f9ffe",
+   "document_id": "doc-92a20be137779dd086ec",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020076"
+   ],
+   "kind": "field",
+   "label": "Adjustment journal",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-06",
+   "value": "GJ-2025-0020076",
+   "date": null,
+   "quote": "Adjustment journal: GJ-2025-0020076",
+   "locator": "cell \"Adjustment journal\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f122e92389982d89",
+   "document_id": "doc-92a20be137779dd086ec",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020076"
+   ],
+   "kind": "amount",
+   "label": "Net variance",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-06",
+   "value": "-2033.96",
+   "date": null,
+   "quote": "Net variance: USD -2,033.96",
+   "locator": "table.totals row \"Net variance\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f9848c0a62e2073c",
+   "document_id": "doc-92a20be137779dd086ec",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020076"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-06",
+   "value": "S00007-04",
+   "date": null,
+   "quote": "S00007-04 | Stepper motor Heavy duty | 2349 | 2349 | 21.85 | 0.00",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00007-04",
+    "Description": "Stepper motor Heavy duty",
+    "Book quantity": "2349",
+    "Counted quantity": "2349",
+    "Unit cost": "21.85",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c410731f759f1bb1",
+   "document_id": "doc-92a20be137779dd086ec",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020076"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-06",
+   "value": "S00017-01",
+   "date": null,
+   "quote": "S00017-01 | Flange gasket Series 4 | 636 | 636 | 58.05 | 0.00",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00017-01",
+    "Description": "Flange gasket Series 4",
+    "Book quantity": "636",
+    "Counted quantity": "636",
+    "Unit cost": "58.05",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-47ab7021e6bbb370",
+   "document_id": "doc-92a20be137779dd086ec",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020076"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-06",
+   "value": "S00026-04",
+   "date": null,
+   "quote": "S00026-04 | Titanium alloy plate Grade 2 | 1495 | 1467 | 3.95 | -110.60",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00026-04",
+    "Description": "Titanium alloy plate Grade 2",
+    "Book quantity": "1495",
+    "Counted quantity": "1467",
+    "Unit cost": "3.95",
+    "Variance": "-110.60"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-30457a42a1a69c97",
+   "document_id": "doc-92a20be137779dd086ec",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020076"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-06",
+   "value": "S00083-02",
+   "date": null,
+   "quote": "S00083-02 | Vacuum-rated ball bearing Series 2 | 2559 | 2511 | 40.07 | -1,923.36",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "S00083-02",
+    "Description": "Vacuum-rated ball bearing Series 2",
+    "Book quantity": "2559",
+    "Counted quantity": "2511",
+    "Unit cost": "40.07",
+    "Variance": "-1923.36"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-12e54fdb3bb6d650",
+   "document_id": "doc-92a20be137779dd086ec",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020076"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-06",
+   "value": "S00097-04",
+   "date": null,
+   "quote": "S00097-04 | Drill head casting Type A | 2534 | 2534 | 160.25 | 0.00",
+   "locator": "lines 1 row 5",
+   "details": {
+    "Item": "S00097-04",
+    "Description": "Drill head casting Type A",
+    "Book quantity": "2534",
+    "Counted quantity": "2534",
+    "Unit cost": "160.25",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-12eefbd97ec97d32",
+   "document_id": "doc-92a20be137779dd086ec",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020076"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-06",
+   "value": "S00119-06",
+   "date": null,
+   "quote": "S00119-06 | Radiation-tolerant controller Grade 5 | 1621 | 1621 | 58.64 | 0.00",
+   "locator": "lines 1 row 6",
+   "details": {
+    "Item": "S00119-06",
+    "Description": "Radiation-tolerant controller Grade 5",
+    "Book quantity": "1621",
+    "Counted quantity": "1621",
+    "Unit cost": "58.64",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0726b5c867980f19",
+   "document_id": "doc-92a20be137779dd086ec",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020076"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-06",
+   "value": "S00123-03",
+   "date": null,
+   "quote": "S00123-03 | Tungsten rod Grade 2 | 479 | 479 | 25.96 | 0.00",
+   "locator": "lines 1 row 7",
+   "details": {
+    "Item": "S00123-03",
+    "Description": "Tungsten rod Grade 2",
+    "Book quantity": "479",
+    "Counted quantity": "479",
+    "Unit cost": "25.96",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0d68024844bc15d5",
+   "document_id": "doc-92a20be137779dd086ec",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020076"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-06",
+   "value": "S00127-02",
+   "date": null,
+   "quote": "S00127-02 | Anchor fluke forging Type A | 1948 | 1948 | 53.82 | 0.00",
+   "locator": "lines 1 row 8",
+   "details": {
+    "Item": "S00127-02",
+    "Description": "Anchor fluke forging Type A",
+    "Book quantity": "1948",
+    "Counted quantity": "1948",
+    "Unit cost": "53.82",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-18851b67b9f53372",
+   "document_id": "doc-92a20be137779dd086ec",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020076"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-06",
+   "value": "S00129-03",
+   "date": null,
+   "quote": "S00129-03 | Rotary actuator Type A | 216 | 216 | 11.47 | 0.00",
+   "locator": "lines 1 row 9",
+   "details": {
+    "Item": "S00129-03",
+    "Description": "Rotary actuator Type A",
+    "Book quantity": "216",
+    "Counted quantity": "216",
+    "Unit cost": "11.47",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-901abcad10ccbd41",
+   "document_id": "doc-92a20be137779dd086ec",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020076"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-06",
+   "value": "S00140-04",
+   "date": null,
+   "quote": "S00140-04 | Radiation-tolerant controller Grade 1 | 3575 | 3575 | 71.84 | 0.00",
+   "locator": "lines 1 row 10",
+   "details": {
+    "Item": "S00140-04",
+    "Description": "Radiation-tolerant controller Grade 1",
+    "Book quantity": "3575",
+    "Counted quantity": "3575",
+    "Unit cost": "71.84",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-617445f1f0e6014e",
+   "document_id": "doc-92a20be137779dd086ec",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020076"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-06",
+   "value": "S00141-03",
+   "date": null,
+   "quote": "S00141-03 | Thermal strap Type A | 3887 | 3887 | 17.03 | 0.00",
+   "locator": "lines 1 row 11",
+   "details": {
+    "Item": "S00141-03",
+    "Description": "Thermal strap Type A",
+    "Book quantity": "3887",
+    "Counted quantity": "3887",
+    "Unit cost": "17.03",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bb6ca303322be73e",
+   "document_id": "doc-92a20be137779dd086ec",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020076"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-06",
+   "value": "S00238-06",
+   "date": null,
+   "quote": "S00238-06 | Metal C-seal Standard | 2652 | 2652 | 82.00 | 0.00",
+   "locator": "lines 1 row 12",
+   "details": {
+    "Item": "S00238-06",
+    "Description": "Metal C-seal Standard",
+    "Book quantity": "2652",
+    "Counted quantity": "2652",
+    "Unit cost": "82.00",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

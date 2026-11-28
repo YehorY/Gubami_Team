@@ -1,0 +1,339 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-59b2e480464c95885b43",
+ "filename": "supplier_contract_file-supplier-00207.pdf",
+ "sha256": "c8c7e60503549e68d6a83c52fa8cc1441db4a5f5efd3ad527581ecd7d1eafa3d",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 8 party 1; Gemini did not confirm it",
+  "review: Gemini read 6 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-41146ed307c881db",
+   "document_id": "doc-59b2e480464c95885b43",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00207",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc. (REG-13394393)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c3d221b1d9775678",
+   "document_id": "doc-59b2e480464c95885b43",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "Party ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00207",
+   "value": "supplier-00207",
+   "date": null,
+   "quote": "Party ID: supplier-00207",
+   "locator": "page 1 line 1",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-40133ee4db1579a8",
+   "document_id": "doc-59b2e480464c95885b43",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00207",
+   "value": null,
+   "date": null,
+   "quote": "Party: Anron Manufacturing, Inc.",
+   "locator": "page 1 line 8 party 1",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-a11583993facfa4e",
+   "document_id": "doc-59b2e480464c95885b43",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Rinhaven Castings Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00207",
+   "value": null,
+   "date": null,
+   "quote": "Party: Rinhaven Castings Corp",
+   "locator": "page 1 line 8 party 2",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6f92026fef6f3144",
+   "document_id": "doc-59b2e480464c95885b43",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "REFERENCE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00207",
+   "value": "None recorded",
+   "date": null,
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded - - - - -",
+   "locator": "llm REFERENCE",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-d61d3be03ab2ae72",
+   "document_id": "doc-59b2e480464c95885b43",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "CONTRACT TYPE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00207",
+   "value": "",
+   "date": null,
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded - - - - -",
+   "locator": "llm CONTRACT TYPE",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-c71fadd6e8c3ea60",
+   "document_id": "doc-59b2e480464c95885b43",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "SIGNED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00207",
+   "value": "",
+   "date": null,
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded - - - - -",
+   "locator": "llm SIGNED ON",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-b123780d44370dc0",
+   "document_id": "doc-59b2e480464c95885b43",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "TERM START",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00207",
+   "value": "",
+   "date": null,
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded - - - - -",
+   "locator": "llm TERM START",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-5ff55180cbb13b91",
+   "document_id": "doc-59b2e480464c95885b43",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "TERM END",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00207",
+   "value": "",
+   "date": null,
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded - - - - -",
+   "locator": "llm TERM END",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-2e4629eaa49f4e54",
+   "document_id": "doc-59b2e480464c95885b43",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "CONTRACT VALUE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00207",
+   "value": "",
+   "date": null,
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded - - - - -",
+   "locator": "llm CONTRACT VALUE",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:17:47Z",
+   "sha256": "c8c7e60503549e68d6a83c52fa8cc1441db4a5f5efd3ad527581ecd7d1eafa3d",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": "REG-13394393",
+     "counterparty": null,
+     "date": null,
+     "quote": "Anron Manufacturing, Inc. 7751 Birch Road Wexcombe REG-13394393",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Party ID",
+     "value": "supplier-00207",
+     "counterparty": null,
+     "date": null,
+     "quote": "Party ID supplier-00207",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Rinhaven Castings Corp",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Rinhaven Castings Corp",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "REFERENCE",
+     "value": "None recorded",
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded - - - - -",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "CONTRACT TYPE",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded - - - - -",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "SIGNED ON",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded - - - - -",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "TERM START",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded - - - - -",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "TERM END",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded - - - - -",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "CONTRACT VALUE",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded - - - - -",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

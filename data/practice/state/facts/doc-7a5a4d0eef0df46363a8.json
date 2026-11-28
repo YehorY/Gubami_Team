@@ -1,0 +1,521 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-7a5a4d0eef0df46363a8",
+ "filename": "entry_correspondence-5007.html",
+ "sha256": "216e8922dffe059c59db57c00ee4571490d3754619ddb51c403574b6089f4195",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-2b6c7597f1e9c1cc",
+   "document_id": "doc-7a5a4d0eef0df46363a8",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0005007",
+   "value": "GJ-2025-0005007, GJ-2025-0005668, 2025-767841, PO-60998, supplier-00008",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0005007, GJ-2025-0005668, 2025-767841, PO-60998, supplier-00008",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5458f40b580dbea5",
+   "document_id": "doc-7a5a4d0eef0df46363a8",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0005007",
+   "value": "5",
+   "date": null,
+   "quote": "Messages found: 5",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9cd65664f1bda914",
+   "document_id": "doc-7a5a4d0eef0df46363a8",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0005007",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7793d6efd3b3658c",
+   "document_id": "doc-7a5a4d0eef0df46363a8",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Peter T. Greenmore",
+   "person_id": "p-00060",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Payment status 2025-634243",
+   "date": "2025-03-31",
+   "quote": "The supplier is asking when 2025-634243 will be paid. Which run is it in?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Payment status 2025-634243",
+    "At": "2025-03-31T15:42",
+    "From": "Peter T. Greenmore (p-00060)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0ccc7cb54131d8bc",
+   "document_id": "doc-7a5a4d0eef0df46363a8",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Peter T. Greenmore (p-00060)",
+   "value": "Payment status 2025-634243",
+   "date": "2025-03-31",
+   "quote": "The supplier is asking when 2025-634243 will be paid. Which run is it in?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Payment status 2025-634243",
+    "At": "2025-03-31T15:42",
+    "From": "Peter T. Greenmore (p-00060)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-81bf774646c6742a",
+   "document_id": "doc-7a5a4d0eef0df46363a8",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Peter T. Greenmore",
+   "person_id": "p-00060",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Receipt confirmation 2025-421032",
+   "date": "2025-05-21",
+   "quote": "Please confirm the goods or services for 2025-421032 were received so the invoice can be released.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Receipt confirmation 2025-421032",
+    "At": "2025-05-21T10:42",
+    "From": "Peter T. Greenmore (p-00060)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c6f8785b19d0cc24",
+   "document_id": "doc-7a5a4d0eef0df46363a8",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Peter T. Greenmore (p-00060)",
+   "value": "Receipt confirmation 2025-421032",
+   "date": "2025-05-21",
+   "quote": "Please confirm the goods or services for 2025-421032 were received so the invoice can be released.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Receipt confirmation 2025-421032",
+    "At": "2025-05-21T10:42",
+    "From": "Peter T. Greenmore (p-00060)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b2f6505e6495a9f7",
+   "document_id": "doc-7a5a4d0eef0df46363a8",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Peter T. Greenmore",
+   "person_id": "p-00060",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Receipt confirmation 2025-678177",
+   "date": "2025-07-17",
+   "quote": "Please confirm the goods or services for 2025-678177 were received so the invoice can be released.",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Receipt confirmation 2025-678177",
+    "At": "2025-07-17T11:15",
+    "From": "Peter T. Greenmore (p-00060)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-46afd8a8252f61f8",
+   "document_id": "doc-7a5a4d0eef0df46363a8",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Peter T. Greenmore (p-00060)",
+   "value": "Receipt confirmation 2025-678177",
+   "date": "2025-07-17",
+   "quote": "Please confirm the goods or services for 2025-678177 were received so the invoice can be released.",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Receipt confirmation 2025-678177",
+    "At": "2025-07-17T11:15",
+    "From": "Peter T. Greenmore (p-00060)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bcd9df6616bbe8fb",
+   "document_id": "doc-7a5a4d0eef0df46363a8",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Peter T. Greenmore (p-00060)",
+   "value": "Please prioritise PO-64265",
+   "date": "2025-08-15",
+   "quote": "Please prioritise PO-64265 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 4",
+   "details": {
+    "Subject": "Please prioritise PO-64265",
+    "At": "2025-08-15T16:36",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Peter T. Greenmore (p-00060)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-17b39f07e2a02ced",
+   "document_id": "doc-7a5a4d0eef0df46363a8",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Peter T. Greenmore",
+   "person_id": "p-00060",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Please prioritise PO-64265",
+   "date": "2025-08-15",
+   "quote": "Please prioritise PO-64265 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 4",
+   "details": {
+    "Subject": "Please prioritise PO-64265",
+    "At": "2025-08-15T16:36",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Peter T. Greenmore (p-00060)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8dd149413d7386a7",
+   "document_id": "doc-7a5a4d0eef0df46363a8",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Peter T. Greenmore",
+   "person_id": "p-00060",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Please prioritise 2025-157863",
+   "date": "2025-12-03",
+   "quote": "Please prioritise 2025-157863 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 5",
+   "details": {
+    "Subject": "Please prioritise 2025-157863",
+    "At": "2025-12-03T13:04",
+    "From": "Peter T. Greenmore (p-00060)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f65f6fe34c4bb73a",
+   "document_id": "doc-7a5a4d0eef0df46363a8",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Peter T. Greenmore (p-00060)",
+   "value": "Please prioritise 2025-157863",
+   "date": "2025-12-03",
+   "quote": "Please prioritise 2025-157863 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 5",
+   "details": {
+    "Subject": "Please prioritise 2025-157863",
+    "At": "2025-12-03T13:04",
+    "From": "Peter T. Greenmore (p-00060)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6569604655fa4951",
+   "document_id": "doc-7a5a4d0eef0df46363a8",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Peter T. Greenmore",
+   "person_id": "p-00060",
+   "resolution": "id",
+   "counterparty": "The supplier",
+   "value": "States that the supplier is asking when 2025-634243 will be paid.",
+   "date": "2025-03-31",
+   "quote": "The supplier is asking when 2025-634243 will be paid.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bdbc8c76c91dfe6a",
+   "document_id": "doc-7a5a4d0eef0df46363a8",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Peter T. Greenmore",
+   "person_id": "p-00060",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Requests confirmation that the goods or services for 2025-421032 were received.",
+   "date": "2025-05-21",
+   "quote": "Please confirm the goods or services for 2025-421032 were received so the invoice can be released.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5dcc37e62111957d",
+   "document_id": "doc-7a5a4d0eef0df46363a8",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Peter T. Greenmore",
+   "person_id": "p-00060",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Requests confirmation that the goods or services for 2025-678177 were received.",
+   "date": "2025-07-17",
+   "quote": "Please confirm the goods or services for 2025-678177 were received so the invoice can be released.",
+   "locator": "msg 3 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f925a745e5bfbeb0",
+   "document_id": "doc-7a5a4d0eef0df46363a8",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "the supplier",
+   "value": "Requests to prioritise PO-64265 in the next run because the supplier is holding a delivery.",
+   "date": "2025-08-15",
+   "quote": "Please prioritise PO-64265 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 4 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-02c33bb1914db9bb",
+   "document_id": "doc-7a5a4d0eef0df46363a8",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Peter T. Greenmore",
+   "person_id": "p-00060",
+   "resolution": "id",
+   "counterparty": "the supplier",
+   "value": "Requests to prioritise 2025-157863 in the next run because the supplier is holding a delivery.",
+   "date": "2025-12-03",
+   "quote": "Please prioritise 2025-157863 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 5 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:16:51Z",
+   "sha256": "216e8922dffe059c59db57c00ee4571490d3754619ddb51c403574b6089f4195",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Peter T. Greenmore (p-00060)",
+     "label": null,
+     "value": "States that the supplier is asking when 2025-634243 will be paid.",
+     "counterparty": "The supplier",
+     "date": "2025-03-31",
+     "quote": "The supplier is asking when 2025-634243 will be paid.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Peter T. Greenmore (p-00060)",
+     "label": null,
+     "value": "Requests confirmation that the goods or services for 2025-421032 were received.",
+     "counterparty": null,
+     "date": "2025-05-21",
+     "quote": "Please confirm the goods or services for 2025-421032 were received so the invoice can be released.",
+     "message_index": 2
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Peter T. Greenmore (p-00060)",
+     "label": null,
+     "value": "Requests confirmation that the goods or services for 2025-678177 were received.",
+     "counterparty": null,
+     "date": "2025-07-17",
+     "quote": "Please confirm the goods or services for 2025-678177 were received so the invoice can be released.",
+     "message_index": 3
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick (p-00159)",
+     "label": null,
+     "value": "Requests to prioritise PO-64265 in the next run because the supplier is holding a delivery.",
+     "counterparty": "the supplier",
+     "date": "2025-08-15",
+     "quote": "Please prioritise PO-64265 in the next run; the supplier is holding the following delivery.",
+     "message_index": 4
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Peter T. Greenmore (p-00060)",
+     "label": null,
+     "value": "Requests to prioritise 2025-157863 in the next run because the supplier is holding a delivery.",
+     "counterparty": "the supplier",
+     "date": "2025-12-03",
+     "quote": "Please prioritise 2025-157863 in the next run; the supplier is holding the following delivery.",
+     "message_index": 5
+    }
+   ]
+  }
+ }
+}

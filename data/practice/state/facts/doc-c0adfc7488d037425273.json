@@ -1,0 +1,274 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-c0adfc7488d037425273",
+ "filename": "supplier_invoice-40499.html",
+ "sha256": "ec0dc932751887a74ddaa2580d570bae09fdaee568ae5048575e85892b0797d5",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-c75b6b328f07f54c",
+   "document_id": "doc-c0adfc7488d037425273",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Belwell Seals Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-161610",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Belwell Seals Co",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1c9bf2af30bb8202",
+   "document_id": "doc-c0adfc7488d037425273",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-161610",
+   "value": "SI-161610",
+   "date": null,
+   "quote": "No.: SI-161610",
+   "locator": "table.kv row \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d78c1fb2aa78ec55",
+   "document_id": "doc-c0adfc7488d037425273",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-161610",
+   "value": "2025-12-17",
+   "date": "2025-12-17",
+   "quote": "Date: December 17, 2025",
+   "locator": "table.kv row \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e2570ad4ef3dd25e",
+   "document_id": "doc-c0adfc7488d037425273",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-161610",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7ad8ef4e58ecff95",
+   "document_id": "doc-c0adfc7488d037425273",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-161610",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6c32907e934b01e3",
+   "document_id": "doc-c0adfc7488d037425273",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-161610",
+   "value": "PO-66696",
+   "date": null,
+   "quote": "Purchase order: PO-66696",
+   "locator": "table.kv row \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9a980b59ce205e63",
+   "document_id": "doc-c0adfc7488d037425273",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-161610",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-258dd8e96f6f2d79",
+   "document_id": "doc-c0adfc7488d037425273",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-161610",
+   "value": "1999.10",
+   "date": null,
+   "quote": "Total due: USD 1,999.10",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5d7d0316ed2850b1",
+   "document_id": "doc-c0adfc7488d037425273",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-161610",
+   "value": "S00122-03",
+   "date": null,
+   "quote": "S00122-03 | Flange gasket Type B | 33 box | 44.44 | 1,466.52",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00122-03",
+    "Description": "Flange gasket Type B",
+    "Quantity": "33 box",
+    "Unit price": "44.44",
+    "Amount": "1466.52"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b90676ac84b2c588",
+   "document_id": "doc-c0adfc7488d037425273",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-161610",
+   "value": "S00122-02",
+   "date": null,
+   "quote": "S00122-02 | Metal C-seal Heavy duty | 41 each | 12.19 | 499.79",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00122-02",
+    "Description": "Metal C-seal Heavy duty",
+    "Quantity": "41 each",
+    "Unit price": "12.19",
+    "Amount": "499.79"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b39188ef0d209102",
+   "document_id": "doc-c0adfc7488d037425273",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-161610",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 32.79 | 32.79",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "32.79",
+    "Amount": "32.79"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

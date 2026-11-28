@@ -1,0 +1,494 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-2954ad903fd57fc7647d",
+ "filename": "stock_count_sheet-SC-2025-Q3-SITE-05.html",
+ "sha256": "089490049372bf7fc017f904092dffdf3d6f55d1bddeaaa1f109835f3f5a2f21",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-c1db868519f7b09b",
+   "document_id": "doc-2954ad903fd57fc7647d",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030641"
+   ],
+   "kind": "field",
+   "label": "Count",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-05",
+   "value": "SC-2025-Q3-SITE-05",
+   "date": null,
+   "quote": "Count: SC-2025-Q3-SITE-05",
+   "locator": "ref \"Count\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7348376cd2abcc9e",
+   "document_id": "doc-2954ad903fd57fc7647d",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030641"
+   ],
+   "kind": "date",
+   "label": "Counted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-05",
+   "value": "2025-09-30",
+   "date": "2025-09-30",
+   "quote": "Counted on: 2025-09-30",
+   "locator": "cell \"Counted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-76aaf5d91335eb36",
+   "document_id": "doc-2954ad903fd57fc7647d",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030641"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-05",
+   "value": "Launch-site integration bay (SITE-05), 8180 Larch Street, Dunmore",
+   "date": null,
+   "quote": "Site: Launch-site integration bay (SITE-05), 8180 Larch Street, Dunmore",
+   "locator": "cell \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-258cdcd496690d23",
+   "document_id": "doc-2954ad903fd57fc7647d",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030641"
+   ],
+   "kind": "counted_by",
+   "label": "Counted by",
+   "subject_name": "Fatima W. Winwick",
+   "person_id": "p-00265",
+   "resolution": "id",
+   "counterparty": "SC-2025-Q3-SITE-05",
+   "value": null,
+   "date": null,
+   "quote": "Counted by: Fatima W. Winwick (p-00265)",
+   "locator": "cell \"Counted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d20208862be83119",
+   "document_id": "doc-2954ad903fd57fc7647d",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030641"
+   ],
+   "kind": "field",
+   "label": "Adjustment journal",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-05",
+   "value": "GJ-2025-0030641",
+   "date": null,
+   "quote": "Adjustment journal: GJ-2025-0030641",
+   "locator": "cell \"Adjustment journal\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7a1bed67366193a4",
+   "document_id": "doc-2954ad903fd57fc7647d",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030641"
+   ],
+   "kind": "amount",
+   "label": "Net variance",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-05",
+   "value": "1948.84",
+   "date": null,
+   "quote": "Net variance: USD 1,948.84",
+   "locator": "table.totals row \"Net variance\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a07941f7e004e015",
+   "document_id": "doc-2954ad903fd57fc7647d",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030641"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-05",
+   "value": "S00007-04",
+   "date": null,
+   "quote": "S00007-04 | Stepper motor Heavy duty | 147 | 148 | 21.85 | 21.85",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00007-04",
+    "Description": "Stepper motor Heavy duty",
+    "Book quantity": "147",
+    "Counted quantity": "148",
+    "Unit cost": "21.85",
+    "Variance": "21.85"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f49a20f51d1472ae",
+   "document_id": "doc-2954ad903fd57fc7647d",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030641"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-05",
+   "value": "S00013-02",
+   "date": null,
+   "quote": "S00013-02 | Honeycomb core Grade 5 | 192 | 191 | 7.01 | -7.01",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00013-02",
+    "Description": "Honeycomb core Grade 5",
+    "Book quantity": "192",
+    "Counted quantity": "191",
+    "Unit cost": "7.01",
+    "Variance": "-7.01"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5d4f0caf36807a3d",
+   "document_id": "doc-2954ad903fd57fc7647d",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030641"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-05",
+   "value": "S00026-04",
+   "date": null,
+   "quote": "S00026-04 | Titanium alloy plate Grade 2 | 2530 | 2530 | 3.95 | 0.00",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00026-04",
+    "Description": "Titanium alloy plate Grade 2",
+    "Book quantity": "2530",
+    "Counted quantity": "2530",
+    "Unit cost": "3.95",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3adf8e123088c47e",
+   "document_id": "doc-2954ad903fd57fc7647d",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030641"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-05",
+   "value": "S00057-03",
+   "date": null,
+   "quote": "S00057-03 | Tether fibre spool Grade 1 | 3981 | 4017 | 90.85 | 3,270.60",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "S00057-03",
+    "Description": "Tether fibre spool Grade 1",
+    "Book quantity": "3981",
+    "Counted quantity": "4017",
+    "Unit cost": "90.85",
+    "Variance": "3270.60"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c8f87b984450ed67",
+   "document_id": "doc-2954ad903fd57fc7647d",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030641"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-05",
+   "value": "S00095-04",
+   "date": null,
+   "quote": "S00095-04 | Bellows seal Type A | 2017 | 2017 | 11.65 | 0.00",
+   "locator": "lines 1 row 5",
+   "details": {
+    "Item": "S00095-04",
+    "Description": "Bellows seal Type A",
+    "Book quantity": "2017",
+    "Counted quantity": "2017",
+    "Unit cost": "11.65",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2d43f6b5478b7298",
+   "document_id": "doc-2954ad903fd57fc7647d",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030641"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-05",
+   "value": "S00097-04",
+   "date": null,
+   "quote": "S00097-04 | Drill head casting Type A | 65 | 65 | 160.25 | 0.00",
+   "locator": "lines 1 row 6",
+   "details": {
+    "Item": "S00097-04",
+    "Description": "Drill head casting Type A",
+    "Book quantity": "65",
+    "Counted quantity": "65",
+    "Unit cost": "160.25",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3b99a5afe87e409d",
+   "document_id": "doc-2954ad903fd57fc7647d",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030641"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-05",
+   "value": "S00105-04",
+   "date": null,
+   "quote": "S00105-04 | Star tracker baffle Type A | 3558 | 3480 | 20.77 | -1,620.06",
+   "locator": "lines 1 row 7",
+   "details": {
+    "Item": "S00105-04",
+    "Description": "Star tracker baffle Type A",
+    "Book quantity": "3558",
+    "Counted quantity": "3480",
+    "Unit cost": "20.77",
+    "Variance": "-1620.06"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1164cca898ac9842",
+   "document_id": "doc-2954ad903fd57fc7647d",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030641"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-05",
+   "value": "S00111-04",
+   "date": null,
+   "quote": "S00111-04 | Spectrometer grating Type B | 371 | 373 | 145.89 | 291.78",
+   "locator": "lines 1 row 8",
+   "details": {
+    "Item": "S00111-04",
+    "Description": "Spectrometer grating Type B",
+    "Book quantity": "371",
+    "Counted quantity": "373",
+    "Unit cost": "145.89",
+    "Variance": "291.78"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-baae660095ab2758",
+   "document_id": "doc-2954ad903fd57fc7647d",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030641"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-05",
+   "value": "S00136-04",
+   "date": null,
+   "quote": "S00136-04 | Hex bolt M8 | 569 | 571 | 12.87 | 25.74",
+   "locator": "lines 1 row 9",
+   "details": {
+    "Item": "S00136-04",
+    "Description": "Hex bolt M8",
+    "Book quantity": "569",
+    "Counted quantity": "571",
+    "Unit cost": "12.87",
+    "Variance": "25.74"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ffbd135fa75a7919",
+   "document_id": "doc-2954ad903fd57fc7647d",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030641"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-05",
+   "value": "S00140-01",
+   "date": null,
+   "quote": "S00140-01 | Wiring harness Series 2 | 1779 | 1779 | 64.93 | 0.00",
+   "locator": "lines 1 row 10",
+   "details": {
+    "Item": "S00140-01",
+    "Description": "Wiring harness Series 2",
+    "Book quantity": "1779",
+    "Counted quantity": "1779",
+    "Unit cost": "64.93",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3c82563924d6319d",
+   "document_id": "doc-2954ad903fd57fc7647d",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030641"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-05",
+   "value": "S00141-03",
+   "date": null,
+   "quote": "S00141-03 | Thermal strap Type A | 178 | 176 | 17.03 | -34.06",
+   "locator": "lines 1 row 11",
+   "details": {
+    "Item": "S00141-03",
+    "Description": "Thermal strap Type A",
+    "Book quantity": "178",
+    "Counted quantity": "176",
+    "Unit cost": "17.03",
+    "Variance": "-34.06"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e88086b1dcddfa93",
+   "document_id": "doc-2954ad903fd57fc7647d",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030641"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-05",
+   "value": "S00238-06",
+   "date": null,
+   "quote": "S00238-06 | Metal C-seal Standard | 3515 | 3515 | 82.00 | 0.00",
+   "locator": "lines 1 row 12",
+   "details": {
+    "Item": "S00238-06",
+    "Description": "Metal C-seal Standard",
+    "Book quantity": "3515",
+    "Counted quantity": "3515",
+    "Unit cost": "82.00",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

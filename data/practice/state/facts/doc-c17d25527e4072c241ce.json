@@ -1,0 +1,504 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-c17d25527e4072c241ce",
+ "filename": "registry_extract-REG-59701851.pdf",
+ "sha256": "df70bcb84e73bf446db1933865974c5ed5c418cb2dfbe11876a8fe5a3ff2f1c4",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Junington Castings Ltd' at page 1 line 10; Gemini did not confirm it",
+  "review: Gemini read the entity 'REG-59701851' that the parser did not ('Junington Castings Ltd'); owner/director links need review",
+  "review: owner_of 'Robert M. Langson' is attached to 'Junington Castings Ltd', an entity Gemini did not confirm",
+  "review: director 'Robert M. Langson' is attached to 'Junington Castings Ltd', an entity Gemini did not confirm",
+  "review: Gemini read 2 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-c5ecba5cbb9c1c4b",
+   "document_id": "doc-c17d25527e4072c241ce",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Tessaly",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-59701851",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Tessaly",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1409a36fc6eec39d",
+   "document_id": "doc-c17d25527e4072c241ce",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-59701851",
+   "value": "REG-59701851",
+   "date": null,
+   "quote": "Registration number: REG-59701851",
+   "locator": "page 1 line 4",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d2e2584301576fb0",
+   "document_id": "doc-c17d25527e4072c241ce",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Junington Castings Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-59701851",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Junington Castings Ltd",
+   "locator": "page 1 line 10",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-92db71d583675392",
+   "document_id": "doc-c17d25527e4072c241ce",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-59701851",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "page 1 line 13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2bfb2385dc55696e",
+   "document_id": "doc-c17d25527e4072c241ce",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-59701851",
+   "value": "State of Tessaly",
+   "date": null,
+   "quote": "Jurisdiction: State of Tessaly",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-552b5aa09dcf0d7b",
+   "document_id": "doc-c17d25527e4072c241ce",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-59701851",
+   "value": "1999-12-28",
+   "date": "1999-12-28",
+   "quote": "Incorporated on: 28 Dec 1999",
+   "locator": "page 1 line 19",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-98e36e7d4a2ef1bb",
+   "document_id": "doc-c17d25527e4072c241ce",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-59701851",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "page 1 line 22",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-92ef870335480a1a",
+   "document_id": "doc-c17d25527e4072c241ce",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-59701851",
+   "value": "1031 Larch Road; Ashby Cross",
+   "date": null,
+   "quote": "Registered address: 1031 Larch Road; Ashby Cross",
+   "locator": "page 1 line 25",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-821ad4c844daaac8",
+   "document_id": "doc-c17d25527e4072c241ce",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-59701851",
+   "value": "REG-59701851",
+   "date": null,
+   "quote": "Registration number: REG-59701851",
+   "locator": "page 1 line 56",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c6e91449b2d0af7c",
+   "document_id": "doc-c17d25527e4072c241ce",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "owner_of",
+   "label": "NAME",
+   "subject_name": "Robert M. Langson",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Junington Castings Ltd",
+   "value": "100 percent",
+   "date": "1999-12-28",
+   "quote": "Robert M. Langson | 100 percent | 28 Dec 1999",
+   "locator": "page 1 table \"Shareholders\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Robert M. Langson",
+    "HOLDING": "100 percent",
+    "SINCE": "1999-12-28"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-bc93dc0d01d62de1",
+   "document_id": "doc-c17d25527e4072c241ce",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "field",
+   "label": "HOLDING",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-59701851",
+   "value": "100 percent",
+   "date": null,
+   "quote": "HOLDING: 100 percent",
+   "locator": "page 1 table \"Shareholders\" row 1 col \"HOLDING\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eabd1139668f7fee",
+   "document_id": "doc-c17d25527e4072c241ce",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "date",
+   "label": "SINCE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-59701851",
+   "value": "1999-12-28",
+   "date": "1999-12-28",
+   "quote": "SINCE: 28 Dec 1999",
+   "locator": "page 1 table \"Shareholders\" row 1 col \"SINCE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4161dda559c6e50b",
+   "document_id": "doc-c17d25527e4072c241ce",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "director",
+   "label": "NAME",
+   "subject_name": "Robert M. Langson",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Junington Castings Ltd",
+   "value": "director",
+   "date": "1999-12-28",
+   "quote": "Robert M. Langson | director | 28 Dec 1999",
+   "locator": "page 1 table \"Directors and officers\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Robert M. Langson",
+    "ROLE": "director",
+    "APPOINTED ON": "1999-12-28"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-b2d596d97bcb109f",
+   "document_id": "doc-c17d25527e4072c241ce",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "field",
+   "label": "ROLE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-59701851",
+   "value": "director",
+   "date": null,
+   "quote": "ROLE: director",
+   "locator": "page 1 table \"Directors and officers\" row 1 col \"ROLE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b0cbd88a25fef67f",
+   "document_id": "doc-c17d25527e4072c241ce",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "date",
+   "label": "APPOINTED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-59701851",
+   "value": "1999-12-28",
+   "date": "1999-12-28",
+   "quote": "APPOINTED ON: 28 Dec 1999",
+   "locator": "page 1 table \"Directors and officers\" row 1 col \"APPOINTED ON\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4f3109a87b22b6ad",
+   "document_id": "doc-c17d25527e4072c241ce",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-59701851",
+   "value": "REG-59701851",
+   "date": null,
+   "quote": "Company registry extract Registration number REG-59701851\nEntity Junington Castings Ltd",
+   "locator": "llm Entity",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-0ec802a145dc8b27",
+   "document_id": "doc-c17d25527e4072c241ce",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "field",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-59701851",
+   "value": "1999-12-28",
+   "date": null,
+   "quote": "Incorporated on 28 Dec 1999",
+   "locator": "llm Incorporated on",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:16:35Z",
+   "sha256": "df70bcb84e73bf446db1933865974c5ed5c418cb2dfbe11876a8fe5a3ff2f1c4",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Registrar of Companies, State of Tessaly",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Registrar of Companies, State of Tessaly",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "Entity",
+     "value": "REG-59701851",
+     "counterparty": null,
+     "date": null,
+     "quote": "Company registry extract Registration number REG-59701851\nEntity Junington Castings Ltd",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Legal form",
+     "value": "Corporation",
+     "counterparty": null,
+     "date": null,
+     "quote": "Legal form Corporation",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Jurisdiction",
+     "value": "State of Tessaly",
+     "counterparty": null,
+     "date": null,
+     "quote": "Jurisdiction State of Tessaly",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Incorporated on",
+     "value": "28 Dec 1999",
+     "counterparty": null,
+     "date": null,
+     "quote": "Incorporated on 28 Dec 1999",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Status",
+     "value": "active",
+     "counterparty": null,
+     "date": null,
+     "quote": "Status active",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "Registered address",
+     "value": "1031 Larch Road; Ashby Cross",
+     "counterparty": null,
+     "date": null,
+     "quote": "Registered address 1031 Larch Road; Ashby Cross",
+     "message_index": null
+    },
+    {
+     "kind": "owner_of",
+     "subject_name": "Robert M. Langson",
+     "label": null,
+     "value": "100 percent",
+     "counterparty": null,
+     "date": null,
+     "quote": "Robert M. Langson 100 percent 28 Dec 1999",
+     "message_index": null
+    },
+    {
+     "kind": "director",
+     "subject_name": "Robert M. Langson",
+     "label": null,
+     "value": "director",
+     "counterparty": null,
+     "date": null,
+     "quote": "Robert M. Langson director 28 Dec 1999",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

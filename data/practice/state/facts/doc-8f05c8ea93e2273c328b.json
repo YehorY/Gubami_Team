@@ -1,0 +1,124 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-8f05c8ea93e2273c328b",
+ "filename": "goods_receipt-21151.html",
+ "sha256": "a7c074c3ac554ace3f8313d9912737aadcedacac17026c9d11a6af0f78971603",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-c8c9f789764ca379",
+   "document_id": "doc-8f05c8ea93e2273c328b",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63611",
+   "value": "PO-63611",
+   "date": null,
+   "quote": "Purchase order: PO-63611",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dc86649c3afcafc4",
+   "document_id": "doc-8f05c8ea93e2273c328b",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63611",
+   "value": "2025-07-09",
+   "date": "2025-07-09",
+   "quote": "Accepted on: 2025-07-09",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1440537da106b14a",
+   "document_id": "doc-8f05c8ea93e2273c328b",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Jorbar Power Systems Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63611",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Jorbar Power Systems Co",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fa7a0a668e21cd4f",
+   "document_id": "doc-8f05c8ea93e2273c328b",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63611",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-486b9d9efdb55d7b",
+   "document_id": "doc-8f05c8ea93e2273c328b",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "PO-63611",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Tara C. Hartwood (p-00155)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

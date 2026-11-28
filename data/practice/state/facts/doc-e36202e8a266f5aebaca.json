@@ -1,0 +1,312 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-e36202e8a266f5aebaca",
+ "filename": "journal_voucher-16789.csv",
+ "sha256": "e3260c8846c28bf150abf2abb3ea6add5b2856da6bcea65458a1a05088012b30",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-9b81a00242da8566",
+   "document_id": "doc-e36202e8a266f5aebaca",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0016789"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001247",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ac641278ced41603",
+   "document_id": "doc-e36202e8a266f5aebaca",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0016789"
+   ],
+   "kind": "field",
+   "label": "Voucher",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001247",
+   "value": "JV-001247",
+   "date": null,
+   "quote": "Voucher: JV-001247",
+   "locator": "header \"Voucher\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e428ee06cbc3b020",
+   "document_id": "doc-e36202e8a266f5aebaca",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0016789"
+   ],
+   "kind": "date",
+   "label": "Posting date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001247",
+   "value": "2025-06-02",
+   "date": "2025-06-02",
+   "quote": "Posting date: 2025-06-02",
+   "locator": "header \"Posting date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a4c2165577bbfdfc",
+   "document_id": "doc-e36202e8a266f5aebaca",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0016789"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001247",
+   "value": "GJ-2025-0016789",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0016789",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3b17e81b90a790a0",
+   "document_id": "doc-e36202e8a266f5aebaca",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0016789"
+   ],
+   "kind": "field",
+   "label": "Journal type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001247",
+   "value": "reclass",
+   "date": null,
+   "quote": "Journal type: reclass",
+   "locator": "header \"Journal type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4fb86ea3e2ddee70",
+   "document_id": "doc-e36202e8a266f5aebaca",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0016789"
+   ],
+   "kind": "field",
+   "label": "Purpose",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001247",
+   "value": "Reclass marketing per account review",
+   "date": null,
+   "quote": "Purpose: Reclass marketing per account review",
+   "locator": "header \"Purpose\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e7cbb5ce8a958d58",
+   "document_id": "doc-e36202e8a266f5aebaca",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0016789"
+   ],
+   "kind": "field",
+   "label": "Reason",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001247",
+   "value": "Reclassification between expense accounts after review",
+   "date": null,
+   "quote": "Reason: Reclassification between expense accounts after review",
+   "locator": "header \"Reason\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-48e8b76bcf95dc77",
+   "document_id": "doc-e36202e8a266f5aebaca",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0016789"
+   ],
+   "kind": "prepared_by",
+   "label": "Prepared by",
+   "subject_name": "Clara N. Merwell",
+   "person_id": "p-00293",
+   "resolution": "id",
+   "counterparty": "JV-001247",
+   "value": null,
+   "date": null,
+   "quote": "Prepared by: Clara N. Merwell (p-00293)",
+   "locator": "header \"Prepared by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5b169218da2b4c1b",
+   "document_id": "doc-e36202e8a266f5aebaca",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0016789"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "JV-001247",
+   "value": null,
+   "date": null,
+   "quote": "Approved by: Kofi D. Mercombe (p-00197)",
+   "locator": "header \"Approved by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5c3535f2aa7a6c8a",
+   "document_id": "doc-e36202e8a266f5aebaca",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0016789"
+   ],
+   "kind": "field",
+   "label": "Approval route",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001247",
+   "value": "workflow",
+   "date": null,
+   "quote": "Approval route: workflow",
+   "locator": "header \"Approval route\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c34b0e935a134132",
+   "document_id": "doc-e36202e8a266f5aebaca",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0016789"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001247",
+   "value": "MARKETING 001 Marketing",
+   "date": null,
+   "quote": "MARKETING 001 Marketing | 536.17 | ",
+   "locator": "table 1 row 1",
+   "details": {
+    "Account": "MARKETING 001 Marketing",
+    "Debit": "536.17",
+    "Credit": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1723d11ea46bab61",
+   "document_id": "doc-e36202e8a266f5aebaca",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0016789"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001247",
+   "value": "UTILITIES 001 Utilities",
+   "date": null,
+   "quote": "UTILITIES 001 Utilities |  | 536.17",
+   "locator": "table 1 row 2",
+   "details": {
+    "Account": "UTILITIES 001 Utilities",
+    "Debit": "",
+    "Credit": "536.17"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9fafcc843f9da812",
+   "document_id": "doc-e36202e8a266f5aebaca",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0016789"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001247",
+   "value": "Total",
+   "date": null,
+   "quote": "Total | 536.17 | 536.17",
+   "locator": "table 1 row 3",
+   "details": {
+    "Account": "Total",
+    "Debit": "536.17",
+    "Credit": "536.17"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

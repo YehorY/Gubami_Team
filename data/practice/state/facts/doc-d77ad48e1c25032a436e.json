@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-d77ad48e1c25032a436e",
+ "filename": "payee_setup-ACCT-789078501595.html",
+ "sha256": "517f5b3680c785256137efe2a9689deb35240c979898d5254aa9e6bc4394fc43",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-f28e3c1740d3b1d9",
+   "document_id": "doc-d77ad48e1c25032a436e",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-789078501595",
+   "value": "ACCT-789078501595",
+   "date": null,
+   "quote": "Account: ACCT-789078501595",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e68968f381af9df4",
+   "document_id": "doc-d77ad48e1c25032a436e",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Ravmark Optics Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-789078501595",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Ravmark Optics Ltd",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-20394e20d079e2ef",
+   "document_id": "doc-d77ad48e1c25032a436e",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-789078501595",
+   "value": "6772 Linden Avenue; Ashby Cross",
+   "date": null,
+   "quote": "Address as keyed: 6772 Linden Avenue; Ashby Cross",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2ed96cbb620cdb96",
+   "document_id": "doc-d77ad48e1c25032a436e",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-789078501595",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9bf71f070683d6d8",
+   "document_id": "doc-d77ad48e1c25032a436e",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-789078501595",
+   "value": "2025-01-21",
+   "date": "2025-01-21",
+   "quote": "First paid on: 2025-01-21",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c13acad45576bdcd",
+   "document_id": "doc-d77ad48e1c25032a436e",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-789078501595",
+   "value": "GJ-2025-0001598",
+   "date": null,
+   "quote": "First payment: GJ-2025-0001598",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

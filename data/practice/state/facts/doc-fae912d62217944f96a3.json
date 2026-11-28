@@ -1,0 +1,177 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-fae912d62217944f96a3",
+ "filename": "entry_correspondence-2100.html",
+ "sha256": "df6ee26f13981e70e6efb46c8f94631dd94c1d190d435f1ca89170b19479177e",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-12533df9e8a963ee",
+   "document_id": "doc-fae912d62217944f96a3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002100"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0002100",
+   "value": "GJ-2025-0002100, p-00293",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0002100, p-00293",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c46eb132efa8a155",
+   "document_id": "doc-fae912d62217944f96a3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002100"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0002100",
+   "value": "1",
+   "date": null,
+   "quote": "Messages found: 1",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-68ffccd299d73daa",
+   "document_id": "doc-fae912d62217944f96a3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002100"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0002100",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e10487d624f164a9",
+   "document_id": "doc-fae912d62217944f96a3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002100"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Clara N. Merwell",
+   "person_id": "p-00293",
+   "resolution": "id",
+   "counterparty": "Riley A. Whitton (p-00302)",
+   "value": "Bank details",
+   "date": "2025-02-28",
+   "quote": "My bank details have changed. The signed form is attached.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Bank details",
+    "At": "2025-02-28T08:38",
+    "From": "Clara N. Merwell (p-00293)",
+    "To": "Riley A. Whitton (p-00302)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-539f5d66675034e6",
+   "document_id": "doc-fae912d62217944f96a3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002100"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Riley A. Whitton",
+   "person_id": "p-00302",
+   "resolution": "id",
+   "counterparty": "Clara N. Merwell (p-00293)",
+   "value": "Bank details",
+   "date": "2025-02-28",
+   "quote": "My bank details have changed. The signed form is attached.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Bank details",
+    "At": "2025-02-28T08:38",
+    "From": "Clara N. Merwell (p-00293)",
+    "To": "Riley A. Whitton (p-00302)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9567f3ff61fd200f",
+   "document_id": "doc-fae912d62217944f96a3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002100"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Clara N. Merwell",
+   "person_id": "p-00293",
+   "resolution": "id",
+   "counterparty": "Riley A. Whitton (p-00302)",
+   "value": "States that her bank details have changed and a signed form is attached.",
+   "date": "2025-02-28",
+   "quote": "My bank details have changed. The signed form is attached.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:19:09Z",
+   "sha256": "df6ee26f13981e70e6efb46c8f94631dd94c1d190d435f1ca89170b19479177e",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Clara N. Merwell (p-00293)",
+     "label": null,
+     "value": "States that her bank details have changed and a signed form is attached.",
+     "counterparty": null,
+     "date": null,
+     "quote": "My bank details have changed. The signed form is attached.",
+     "message_index": 1
+    }
+   ]
+  }
+ }
+}

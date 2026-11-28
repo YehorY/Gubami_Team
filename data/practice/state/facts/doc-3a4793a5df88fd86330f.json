@@ -1,0 +1,258 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-3a4793a5df88fd86330f",
+ "filename": "sales_order-9002.html",
+ "sha256": "1d1101be2f2f3595833612026f0e85754263e8298ff439a639864a183c2866e1",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-9ebb647c4bed78fb",
+   "document_id": "doc-3a4793a5df88fd86330f",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0009002"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-631219",
+   "value": "SO-631219",
+   "date": null,
+   "quote": "Sales order: SO-631219",
+   "locator": "ref \"Sales order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b2f6b6174debeabc",
+   "document_id": "doc-3a4793a5df88fd86330f",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0009002"
+   ],
+   "kind": "party",
+   "label": "Customer",
+   "subject_name": "Paxland Extraction LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-631219",
+   "value": "customer-000539",
+   "date": null,
+   "quote": "Customer: Paxland Extraction LLC (customer-000539)",
+   "locator": "cell \"Customer\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6d31b694c1af261d",
+   "document_id": "doc-3a4793a5df88fd86330f",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0009002"
+   ],
+   "kind": "field",
+   "label": "Customer order reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-631219",
+   "value": "CPO-400687",
+   "date": null,
+   "quote": "Customer order reference: CPO-400687",
+   "locator": "cell \"Customer order reference\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9bac483558f8944c",
+   "document_id": "doc-3a4793a5df88fd86330f",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0009002"
+   ],
+   "kind": "field",
+   "label": "Order type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-631219",
+   "value": "goods",
+   "date": null,
+   "quote": "Order type: goods",
+   "locator": "cell \"Order type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a1dc0f330282f14e",
+   "document_id": "doc-3a4793a5df88fd86330f",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0009002"
+   ],
+   "kind": "sales_rep",
+   "label": "Sales representative",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "SO-631219",
+   "value": null,
+   "date": null,
+   "quote": "Sales representative: Omar F. Carrman (p-00053)",
+   "locator": "cell \"Sales representative\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4a16337078bf25d4",
+   "document_id": "doc-3a4793a5df88fd86330f",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0009002"
+   ],
+   "kind": "amount",
+   "label": "Net order value",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-631219",
+   "value": "45009.96",
+   "date": null,
+   "quote": "Net order value: USD 45,009.96",
+   "locator": "table.totals row \"Net order value\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0d3fa5d4791bcb30",
+   "document_id": "doc-3a4793a5df88fd86330f",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0009002"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-631219",
+   "value": "P-01",
+   "date": null,
+   "quote": "P-01 | Vacuum-rated housing Mk I | 85 each | 364.40 | 30,974.00",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "P-01",
+    "Description": "Vacuum-rated housing Mk I",
+    "Quantity": "85 each",
+    "Unit price": "364.40",
+    "Amount": "30974.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d3c947d6b15747e1",
+   "document_id": "doc-3a4793a5df88fd86330f",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0009002"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-631219",
+   "value": "P-03",
+   "date": null,
+   "quote": "P-03 | Thruster assembly Mk IV | 25 each | 287.70 | 7,192.50",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "P-03",
+    "Description": "Thruster assembly Mk IV",
+    "Quantity": "25 each",
+    "Unit price": "287.70",
+    "Amount": "7192.50"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f3bf3bacbee21178",
+   "document_id": "doc-3a4793a5df88fd86330f",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0009002"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-631219",
+   "value": "P-02",
+   "date": null,
+   "quote": "P-02 | Anchoring system Mk IV | 43 each | 156.05 | 6,710.15",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "P-02",
+    "Description": "Anchoring system Mk IV",
+    "Quantity": "43 each",
+    "Unit price": "156.05",
+    "Amount": "6710.15"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-516e3a26007398fe",
+   "document_id": "doc-3a4793a5df88fd86330f",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0009002"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-631219",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 133.31 | 133.31",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "133.31",
+    "Amount": "133.31"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

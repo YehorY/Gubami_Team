@@ -1,0 +1,497 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-6d54380852519d3ca508",
+ "filename": "registry_extract-REG-29266763.pdf",
+ "sha256": "b47213ea891d035f53385abc01d51bcb515078fbac058e4fbdd90c0894d4b70c",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Torway Bearings LLC' at page 1 line 10; Gemini did not confirm it",
+  "review: Gemini read the entity 'REG-29266763' that the parser did not ('Torway Bearings LLC'); owner/director links need review",
+  "review: owner_of 'Esme T. Elmwick' is attached to 'Torway Bearings LLC', an entity Gemini did not confirm",
+  "review: owner_of 'Odile R. Hartfield' is attached to 'Torway Bearings LLC', an entity Gemini did not confirm",
+  "review: director 'Odile R. Hartfield' is attached to 'Torway Bearings LLC', an entity Gemini did not confirm",
+  "review: Gemini read 2 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-b559cb2b9457f343",
+   "document_id": "doc-6d54380852519d3ca508",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Tessaly",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-29266763",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Tessaly",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-40fc13166594c432",
+   "document_id": "doc-6d54380852519d3ca508",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-29266763",
+   "value": "REG-29266763",
+   "date": null,
+   "quote": "Registration number: REG-29266763",
+   "locator": "page 1 line 4",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0607bb317df2e0cb",
+   "document_id": "doc-6d54380852519d3ca508",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Torway Bearings LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-29266763",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Torway Bearings LLC",
+   "locator": "page 1 line 10",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-0e1cb41b9b182f58",
+   "document_id": "doc-6d54380852519d3ca508",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-29266763",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "page 1 line 13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d8a68eb377590206",
+   "document_id": "doc-6d54380852519d3ca508",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-29266763",
+   "value": "State of Tessaly",
+   "date": null,
+   "quote": "Jurisdiction: State of Tessaly",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7a6558aa3a3433b0",
+   "document_id": "doc-6d54380852519d3ca508",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-29266763",
+   "value": "2005-05-24",
+   "date": "2005-05-24",
+   "quote": "Incorporated on: 24 May 2005",
+   "locator": "page 1 line 19",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e41227e181692d99",
+   "document_id": "doc-6d54380852519d3ca508",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-29266763",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "page 1 line 22",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5057574b0ab32a9c",
+   "document_id": "doc-6d54380852519d3ca508",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-29266763",
+   "value": "1871 Cedar Lane; Marlow Heights",
+   "date": null,
+   "quote": "Registered address: 1871 Cedar Lane; Marlow Heights",
+   "locator": "page 1 line 25",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5cd4881b4678fa59",
+   "document_id": "doc-6d54380852519d3ca508",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-29266763",
+   "value": "REG-29266763",
+   "date": null,
+   "quote": "Registration number: REG-29266763",
+   "locator": "page 1 line 58",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-99621f10bbe6afab",
+   "document_id": "doc-6d54380852519d3ca508",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "owner_of",
+   "label": "NAME",
+   "subject_name": "Esme T. Elmwick",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Torway Bearings LLC",
+   "value": "50 percent",
+   "date": "2005-05-24",
+   "quote": "Esme T. Elmwick | 50 percent | 24 May 2005",
+   "locator": "page 1 table \"Members\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Esme T. Elmwick",
+    "HOLDING": "50 percent",
+    "SINCE": "2005-05-24"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-5a2a1bedff394652",
+   "document_id": "doc-6d54380852519d3ca508",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "owner_of",
+   "label": "NAME",
+   "subject_name": "Odile R. Hartfield",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Torway Bearings LLC",
+   "value": "50 percent",
+   "date": "2005-05-24",
+   "quote": "Odile R. Hartfield | 50 percent | 24 May 2005",
+   "locator": "page 1 table \"Members\" row 2 col \"NAME\"",
+   "details": {
+    "NAME": "Odile R. Hartfield",
+    "HOLDING": "50 percent",
+    "SINCE": "2005-05-24"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-24db65248b553a90",
+   "document_id": "doc-6d54380852519d3ca508",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "director",
+   "label": "NAME",
+   "subject_name": "Odile R. Hartfield",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Torway Bearings LLC",
+   "value": "manager",
+   "date": "2005-05-24",
+   "quote": "Odile R. Hartfield | manager | 24 May 2005",
+   "locator": "page 1 table \"Managers and officers\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Odile R. Hartfield",
+    "ROLE": "manager",
+    "APPOINTED ON": "2005-05-24"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-072c3dbf5f3fc828",
+   "document_id": "doc-6d54380852519d3ca508",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "field",
+   "label": "ROLE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-29266763",
+   "value": "manager",
+   "date": null,
+   "quote": "ROLE: manager",
+   "locator": "page 1 table \"Managers and officers\" row 1 col \"ROLE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ca72a2e739eb43cd",
+   "document_id": "doc-6d54380852519d3ca508",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "date",
+   "label": "APPOINTED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-29266763",
+   "value": "2005-05-24",
+   "date": "2005-05-24",
+   "quote": "APPOINTED ON: 24 May 2005",
+   "locator": "page 1 table \"Managers and officers\" row 1 col \"APPOINTED ON\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fb06f24888f381de",
+   "document_id": "doc-6d54380852519d3ca508",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-29266763",
+   "value": "REG-29266763",
+   "date": null,
+   "quote": "Company registry extract Registration number REG-29266763 Entity Torway Bearings LLC",
+   "locator": "llm Entity",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-18ef2b36ae685d05",
+   "document_id": "doc-6d54380852519d3ca508",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "field",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-29266763",
+   "value": "2005-05-24",
+   "date": null,
+   "quote": "Incorporated on 24 May 2005",
+   "locator": "llm Incorporated on",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:18:57Z",
+   "sha256": "b47213ea891d035f53385abc01d51bcb515078fbac058e4fbdd90c0894d4b70c",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Registrar of Companies, State of Tessaly",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Registrar of Companies, State of Tessaly",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "Entity",
+     "value": "REG-29266763",
+     "counterparty": null,
+     "date": null,
+     "quote": "Company registry extract Registration number REG-29266763 Entity Torway Bearings LLC",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Legal form",
+     "value": "Limited liability company",
+     "counterparty": null,
+     "date": null,
+     "quote": "Legal form Limited liability company",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Jurisdiction",
+     "value": "State of Tessaly",
+     "counterparty": null,
+     "date": null,
+     "quote": "Jurisdiction State of Tessaly",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Incorporated on",
+     "value": "24 May 2005",
+     "counterparty": null,
+     "date": null,
+     "quote": "Incorporated on 24 May 2005",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Status",
+     "value": "active",
+     "counterparty": null,
+     "date": null,
+     "quote": "Status active",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "Registered address",
+     "value": "1871 Cedar Lane; Marlow Heights",
+     "counterparty": null,
+     "date": null,
+     "quote": "Registered address 1871 Cedar Lane; Marlow Heights",
+     "message_index": null
+    },
+    {
+     "kind": "owner_of",
+     "subject_name": "Esme T. Elmwick",
+     "label": null,
+     "value": "50 percent",
+     "counterparty": null,
+     "date": "24 May 2005",
+     "quote": "Esme T. Elmwick 50 percent 24 May 2005",
+     "message_index": null
+    },
+    {
+     "kind": "owner_of",
+     "subject_name": "Odile R. Hartfield",
+     "label": null,
+     "value": "50 percent",
+     "counterparty": null,
+     "date": "24 May 2005",
+     "quote": "Odile R. Hartfield 50 percent 24 May 2005",
+     "message_index": null
+    },
+    {
+     "kind": "director",
+     "subject_name": "Odile R. Hartfield",
+     "label": null,
+     "value": "manager",
+     "counterparty": null,
+     "date": "24 May 2005",
+     "quote": "Odile R. Hartfield manager 24 May 2005",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

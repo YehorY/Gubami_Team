@@ -1,0 +1,504 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-d52d3db98048ea663596",
+ "filename": "registry_extract-REG-53189598.pdf",
+ "sha256": "c461dacecb0ca68fcce72e417661c98b094d9d565e2459eb812cb374b8dff60b",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Northmill Seals LLC' at page 1 line 11; Gemini did not confirm it",
+  "review: Gemini read the entity 'REG-53189598' that the parser did not ('Northmill Seals LLC'); owner/director links need review",
+  "review: owner_of 'Robin S. Hartmore' is attached to 'Northmill Seals LLC', an entity Gemini did not confirm",
+  "review: director 'Robin S. Hartmore' is attached to 'Northmill Seals LLC', an entity Gemini did not confirm",
+  "review: Gemini read 2 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-f6949ec4d021c482",
+   "document_id": "doc-d52d3db98048ea663596",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "REGISTRAR OF COMPANIES, STATE OF MERROW",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-53189598",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: REGISTRAR OF COMPANIES, STATE OF MERROW",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-459f28f11cca314c",
+   "document_id": "doc-d52d3db98048ea663596",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-53189598",
+   "value": "REG-53189598",
+   "date": null,
+   "quote": "Registration number: REG-53189598",
+   "locator": "page 1 line 5",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-99c3f0fb32ec841d",
+   "document_id": "doc-d52d3db98048ea663596",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "party",
+   "label": "ENTITY",
+   "subject_name": "Northmill Seals LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-53189598",
+   "value": null,
+   "date": null,
+   "quote": "ENTITY: Northmill Seals LLC",
+   "locator": "page 1 line 11",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-77cc9ed671e076ab",
+   "document_id": "doc-d52d3db98048ea663596",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "field",
+   "label": "LEGAL FORM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-53189598",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "LEGAL FORM: Limited liability company",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a6a8e5eae118b08f",
+   "document_id": "doc-d52d3db98048ea663596",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "field",
+   "label": "JURISDICTION",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-53189598",
+   "value": "State of Merrow",
+   "date": null,
+   "quote": "JURISDICTION: State of Merrow",
+   "locator": "page 1 line 17",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-12340269bbc32870",
+   "document_id": "doc-d52d3db98048ea663596",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "date",
+   "label": "INCORPORATED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-53189598",
+   "value": "2018-04-17",
+   "date": "2018-04-17",
+   "quote": "INCORPORATED ON: 17 Apr 2018",
+   "locator": "page 1 line 20",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f18d5f19d291ca4e",
+   "document_id": "doc-d52d3db98048ea663596",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "field",
+   "label": "STATUS",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-53189598",
+   "value": "active",
+   "date": null,
+   "quote": "STATUS: active",
+   "locator": "page 1 line 23",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-135870815e5479ee",
+   "document_id": "doc-d52d3db98048ea663596",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "address",
+   "label": "REGISTERED ADDRESS",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-53189598",
+   "value": "5624 Rowan Avenue; Port Sorrel",
+   "date": null,
+   "quote": "REGISTERED ADDRESS: 5624 Rowan Avenue; Port Sorrel",
+   "locator": "page 1 line 26",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-96cc5303bd43771a",
+   "document_id": "doc-d52d3db98048ea663596",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-53189598",
+   "value": "REG-53189598",
+   "date": null,
+   "quote": "Registration number: REG-53189598",
+   "locator": "page 1 line 57",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eef2ec9a88c1196a",
+   "document_id": "doc-d52d3db98048ea663596",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "owner_of",
+   "label": "NAME",
+   "subject_name": "Robin S. Hartmore",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Northmill Seals LLC",
+   "value": "100 percent",
+   "date": "2018-04-17",
+   "quote": "Robin S. Hartmore | 100 percent | 17 Apr 2018",
+   "locator": "page 1 table \"MEMBERS\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Robin S. Hartmore",
+    "HOLDING": "100 percent",
+    "SINCE": "2018-04-17"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-74520a602597b658",
+   "document_id": "doc-d52d3db98048ea663596",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "field",
+   "label": "HOLDING",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-53189598",
+   "value": "100 percent",
+   "date": null,
+   "quote": "HOLDING: 100 percent",
+   "locator": "page 1 table \"MEMBERS\" row 1 col \"HOLDING\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7221773c22c4d74c",
+   "document_id": "doc-d52d3db98048ea663596",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "date",
+   "label": "SINCE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-53189598",
+   "value": "2018-04-17",
+   "date": "2018-04-17",
+   "quote": "SINCE: 17 Apr 2018",
+   "locator": "page 1 table \"MEMBERS\" row 1 col \"SINCE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-44bba840c8156299",
+   "document_id": "doc-d52d3db98048ea663596",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "director",
+   "label": "NAME",
+   "subject_name": "Robin S. Hartmore",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Northmill Seals LLC",
+   "value": "manager",
+   "date": "2018-04-17",
+   "quote": "Robin S. Hartmore | manager | 17 Apr 2018",
+   "locator": "page 1 table \"MANAGERS AND OFFICERS\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Robin S. Hartmore",
+    "ROLE": "manager",
+    "APPOINTED ON": "2018-04-17"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-e5cff91403ff04d7",
+   "document_id": "doc-d52d3db98048ea663596",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "field",
+   "label": "ROLE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-53189598",
+   "value": "manager",
+   "date": null,
+   "quote": "ROLE: manager",
+   "locator": "page 1 table \"MANAGERS AND OFFICERS\" row 1 col \"ROLE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-382351d026036293",
+   "document_id": "doc-d52d3db98048ea663596",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "date",
+   "label": "APPOINTED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-53189598",
+   "value": "2018-04-17",
+   "date": "2018-04-17",
+   "quote": "APPOINTED ON: 17 Apr 2018",
+   "locator": "page 1 table \"MANAGERS AND OFFICERS\" row 1 col \"APPOINTED ON\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8ce1ee56c16eed31",
+   "document_id": "doc-d52d3db98048ea663596",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-53189598",
+   "value": "REG-53189598",
+   "date": null,
+   "quote": "Registration number REG-53189598 ENTITY Northmill Seals LLC",
+   "locator": "llm Entity",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-71ecdacfcd4b9339",
+   "document_id": "doc-d52d3db98048ea663596",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "field",
+   "label": "INCORPORATED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-53189598",
+   "value": "2018-04-17",
+   "date": null,
+   "quote": "INCORPORATED ON 17 Apr 2018",
+   "locator": "llm INCORPORATED ON",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:18:42Z",
+   "sha256": "c461dacecb0ca68fcce72e417661c98b094d9d565e2459eb812cb374b8dff60b",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "REGISTRAR OF COMPANIES, STATE OF MERROW",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "REGISTRAR OF COMPANIES, STATE OF MERROW",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "Entity",
+     "value": "REG-53189598",
+     "counterparty": null,
+     "date": null,
+     "quote": "Registration number REG-53189598 ENTITY Northmill Seals LLC",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "LEGAL FORM",
+     "value": "Limited liability company",
+     "counterparty": null,
+     "date": null,
+     "quote": "LEGAL FORM Limited liability company",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "JURISDICTION",
+     "value": "State of Merrow",
+     "counterparty": null,
+     "date": null,
+     "quote": "JURISDICTION State of Merrow",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "INCORPORATED ON",
+     "value": "17 Apr 2018",
+     "counterparty": null,
+     "date": null,
+     "quote": "INCORPORATED ON 17 Apr 2018",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "STATUS",
+     "value": "active",
+     "counterparty": null,
+     "date": null,
+     "quote": "STATUS active",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "REGISTERED ADDRESS",
+     "value": "5624 Rowan Avenue; Port Sorrel",
+     "counterparty": null,
+     "date": null,
+     "quote": "REGISTERED ADDRESS 5624 Rowan Avenue; Port Sorrel",
+     "message_index": null
+    },
+    {
+     "kind": "owner_of",
+     "subject_name": "Robin S. Hartmore",
+     "label": null,
+     "value": "100 percent",
+     "counterparty": null,
+     "date": "17 Apr 2018",
+     "quote": "Robin S. Hartmore 100 percent 17 Apr 2018",
+     "message_index": null
+    },
+    {
+     "kind": "director",
+     "subject_name": "Robin S. Hartmore",
+     "label": null,
+     "value": "manager",
+     "counterparty": null,
+     "date": "17 Apr 2018",
+     "quote": "Robin S. Hartmore manager 17 Apr 2018",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

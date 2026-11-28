@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-895cf23400cf01d77a2f",
+ "filename": "payee_setup-ACCT-191945161650.html",
+ "sha256": "f78a090fe6e8738fb0e06442437c003bad738d3d9ae50fe5733d403ea336fde4",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-90da1f572dd419b0",
+   "document_id": "doc-895cf23400cf01d77a2f",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-191945161650",
+   "value": "ACCT-191945161650",
+   "date": null,
+   "quote": "Account: ACCT-191945161650",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-94092797f60c0ffc",
+   "document_id": "doc-895cf23400cf01d77a2f",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Rinport Fasteners LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-191945161650",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Rinport Fasteners LLC",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b521a1b2f024fc7c",
+   "document_id": "doc-895cf23400cf01d77a2f",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-191945161650",
+   "value": "422 Orchard Lane; Wexcombe",
+   "date": null,
+   "quote": "Address as keyed: 422 Orchard Lane; Wexcombe",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-664fc318f2143a50",
+   "document_id": "doc-895cf23400cf01d77a2f",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-191945161650",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3b25672487e2bc3e",
+   "document_id": "doc-895cf23400cf01d77a2f",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-191945161650",
+   "value": "2025-01-07",
+   "date": "2025-01-07",
+   "quote": "First paid on: 2025-01-07",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ae663a2453fb47cb",
+   "document_id": "doc-895cf23400cf01d77a2f",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-191945161650",
+   "value": "GJ-2025-0000343",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000343",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,177 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-fd3e058b57935d4dfbbb",
+ "filename": "entry_correspondence-20461.html",
+ "sha256": "c00c7aefaa4584c25135256a6f44448aa0b95f9da9418d4046f2b15db2866914",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-a83e370257c17f98",
+   "document_id": "doc-fd3e058b57935d4dfbbb",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0020461",
+   "value": "GJ-2025-0020461, GJ-2025-0023736, A649801, PO-63492, supplier-00083",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0020461, GJ-2025-0023736, A649801, PO-63492, supplier-00083",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9f8c0d7cc22bebfc",
+   "document_id": "doc-fd3e058b57935d4dfbbb",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0020461",
+   "value": "1",
+   "date": null,
+   "quote": "Messages found: 1",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a73394de02bd798a",
+   "document_id": "doc-fd3e058b57935d4dfbbb",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0020461",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aab4300f0b8baadf",
+   "document_id": "doc-fd3e058b57935d4dfbbb",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Nora L. Oakford",
+   "person_id": "p-00245",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Please prioritise A649801",
+   "date": "2025-07-01",
+   "quote": "Please prioritise A649801 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Please prioritise A649801",
+    "At": "2025-07-01T17:34",
+    "From": "Nora L. Oakford (p-00245)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c6e1faf451ae7955",
+   "document_id": "doc-fd3e058b57935d4dfbbb",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Nora L. Oakford (p-00245)",
+   "value": "Please prioritise A649801",
+   "date": "2025-07-01",
+   "quote": "Please prioritise A649801 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Please prioritise A649801",
+    "At": "2025-07-01T17:34",
+    "From": "Nora L. Oakford (p-00245)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-da48ea9044197255",
+   "document_id": "doc-fd3e058b57935d4dfbbb",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Nora L. Oakford",
+   "person_id": "p-00245",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Requests to prioritise A649801 in the next run.",
+   "date": "2025-07-01",
+   "quote": "Please prioritise A649801 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:15:56Z",
+   "sha256": "c00c7aefaa4584c25135256a6f44448aa0b95f9da9418d4046f2b15db2866914",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Nora L. Oakford (p-00245)",
+     "label": null,
+     "value": "Requests to prioritise A649801 in the next run.",
+     "counterparty": "Aisha V. Blackwick (p-00159)",
+     "date": "2025-07-01",
+     "quote": "Please prioritise A649801 in the next run; the supplier is holding the following delivery.",
+     "message_index": 1
+    }
+   ]
+  }
+ }
+}

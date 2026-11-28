@@ -1,0 +1,372 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-5d4cc7c9c9951777a937",
+ "filename": "claim_form-23971.html",
+ "sha256": "c6d8a470add430c8f0758f9851517cfea4fdd6c7b11330c694c7f3d0e02ea5b8",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-6563bd3c07da0ae9",
+   "document_id": "doc-5d4cc7c9c9951777a937",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "EC-6297",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-744bb406e35ba097",
+   "document_id": "doc-5d4cc7c9c9951777a937",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "field",
+   "label": "Claim",
+   "subject_name": "Esme D. Northwell",
+   "person_id": "p-00257",
+   "resolution": "id",
+   "counterparty": "EC-6297",
+   "value": "EC-6297",
+   "date": null,
+   "quote": "Claim: EC-6297",
+   "locator": "table.kv row \"Claim\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ce3e3d7e0ab4bc54",
+   "document_id": "doc-5d4cc7c9c9951777a937",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "date",
+   "label": "Submitted on",
+   "subject_name": "Esme D. Northwell",
+   "person_id": "p-00257",
+   "resolution": "id",
+   "counterparty": "EC-6297",
+   "value": "2025-07-29",
+   "date": "2025-07-29",
+   "quote": "Submitted on: 2025-07-29",
+   "locator": "table.kv row \"Submitted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-987642fdf9ecd419",
+   "document_id": "doc-5d4cc7c9c9951777a937",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "claimed_by",
+   "label": "Claimant",
+   "subject_name": "Esme D. Northwell",
+   "person_id": "p-00257",
+   "resolution": "id",
+   "counterparty": "EC-6297",
+   "value": null,
+   "date": null,
+   "quote": "Claimant: Esme D. Northwell",
+   "locator": "table.kv row \"Claimant\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e859e5bd288b7dfa",
+   "document_id": "doc-5d4cc7c9c9951777a937",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Esme D. Northwell",
+   "person_id": "p-00257",
+   "resolution": "id",
+   "counterparty": "EC-6297",
+   "value": "620901",
+   "date": null,
+   "quote": "Employee number: 620901",
+   "locator": "table.kv row \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-070b9b28524a0c3c",
+   "document_id": "doc-5d4cc7c9c9951777a937",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Esme D. Northwell",
+   "person_id": "p-00257",
+   "resolution": "id",
+   "counterparty": "EC-6297",
+   "value": "p-00257",
+   "date": null,
+   "quote": "Person ID: p-00257",
+   "locator": "table.kv row \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-597c316a700c27e1",
+   "document_id": "doc-5d4cc7c9c9951777a937",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "field",
+   "label": "Department",
+   "subject_name": "Esme D. Northwell",
+   "person_id": "p-00257",
+   "resolution": "id",
+   "counterparty": "EC-6297",
+   "value": "Field service",
+   "date": null,
+   "quote": "Department: Field service",
+   "locator": "table.kv row \"Department\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8976dd4d3700ac7f",
+   "document_id": "doc-5d4cc7c9c9951777a937",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-6297",
+   "value": null,
+   "date": null,
+   "quote": "Approved by: Emil K. Merwood (p-00339)",
+   "locator": "table.kv row \"Approved by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b3246f5af83e64cb",
+   "document_id": "doc-5d4cc7c9c9951777a937",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "date",
+   "label": "Reimbursed on",
+   "subject_name": "Esme D. Northwell",
+   "person_id": "p-00257",
+   "resolution": "id",
+   "counterparty": "EC-6297",
+   "value": "2025-08-04",
+   "date": "2025-08-04",
+   "quote": "Reimbursed on: 2025-08-04",
+   "locator": "table.kv row \"Reimbursed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f345fa16484bbfe6",
+   "document_id": "doc-5d4cc7c9c9951777a937",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "payee_account",
+   "label": "Reimbursed to account",
+   "subject_name": "Esme D. Northwell",
+   "person_id": "p-00257",
+   "resolution": "id",
+   "counterparty": "EC-6297",
+   "value": "ACCT-444550069290",
+   "date": null,
+   "quote": "Reimbursed to account: ACCT-444550069290",
+   "locator": "table.kv row \"Reimbursed to account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eac40d587ac6611d",
+   "document_id": "doc-5d4cc7c9c9951777a937",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "amount",
+   "label": "Total claimed",
+   "subject_name": "Esme D. Northwell",
+   "person_id": "p-00257",
+   "resolution": "id",
+   "counterparty": "EC-6297",
+   "value": "469.15",
+   "date": null,
+   "quote": "Total claimed: USD 469.15",
+   "locator": "table.totals row \"Total claimed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0cf112993a7df1ff",
+   "document_id": "doc-5d4cc7c9c9951777a937",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "amount",
+   "label": "Claimed",
+   "subject_name": "Esme D. Northwell",
+   "person_id": "p-00257",
+   "resolution": "id",
+   "counterparty": "Skyline Air",
+   "value": "450.65",
+   "date": "2025-07-10",
+   "quote": "1 | Travel | Skyline Air | 2025-07-10 | 450.65 | -",
+   "locator": "lines 1 row 1 col \"Claimed\"",
+   "details": {
+    "Line": "1",
+    "Category": "Travel",
+    "Merchant": "Skyline Air",
+    "Expense date": "2025-07-10",
+    "Claimed": "450.65",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a1e42bb44aae4e62",
+   "document_id": "doc-5d4cc7c9c9951777a937",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "line",
+   "label": "Line",
+   "subject_name": "Esme D. Northwell",
+   "person_id": "p-00257",
+   "resolution": "id",
+   "counterparty": "EC-6297",
+   "value": "1",
+   "date": "2025-07-10",
+   "quote": "1 | Travel | Skyline Air | 2025-07-10 | 450.65 | -",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Line": "1",
+    "Category": "Travel",
+    "Merchant": "Skyline Air",
+    "Expense date": "2025-07-10",
+    "Claimed": "450.65",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-feae5334138cc742",
+   "document_id": "doc-5d4cc7c9c9951777a937",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "amount",
+   "label": "Claimed",
+   "subject_name": "Esme D. Northwell",
+   "person_id": "p-00257",
+   "resolution": "id",
+   "counterparty": "Station Cafe",
+   "value": "18.50",
+   "date": "2025-07-27",
+   "quote": "2 | Meals and entertainment | Station Cafe | 2025-07-27 | 18.50 | -",
+   "locator": "lines 1 row 2 col \"Claimed\"",
+   "details": {
+    "Line": "2",
+    "Category": "Meals and entertainment",
+    "Merchant": "Station Cafe",
+    "Expense date": "2025-07-27",
+    "Claimed": "18.50",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-284dfad7a320effb",
+   "document_id": "doc-5d4cc7c9c9951777a937",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "line",
+   "label": "Line",
+   "subject_name": "Esme D. Northwell",
+   "person_id": "p-00257",
+   "resolution": "id",
+   "counterparty": "EC-6297",
+   "value": "2",
+   "date": "2025-07-27",
+   "quote": "2 | Meals and entertainment | Station Cafe | 2025-07-27 | 18.50 | -",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Line": "2",
+    "Category": "Meals and entertainment",
+    "Merchant": "Station Cafe",
+    "Expense date": "2025-07-27",
+    "Claimed": "18.50",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

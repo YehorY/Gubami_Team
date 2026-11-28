@@ -1,0 +1,312 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-5445c21ef84734ad9551",
+ "filename": "registry_extract-REG-74963666.html",
+ "sha256": "7bb4ed89ad0cefd57a1d79af95a15a62ea09bfe0edc427bc32a3cefcdd41caf9",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-6b2e64044ac1b80d",
+   "document_id": "doc-5445c21ef84734ad9551",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Brannock",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-74963666",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Brannock",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e1093ad47c0eb905",
+   "document_id": "doc-5445c21ef84734ad9551",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-74963666",
+   "value": "REG-74963666",
+   "date": null,
+   "quote": "Registration number: REG-74963666",
+   "locator": "div \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6ffe31fee5cb1cff",
+   "document_id": "doc-5445c21ef84734ad9551",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Galmark Freight Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-74963666",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Galmark Freight Ltd",
+   "locator": "cell \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6c92a9561996cc76",
+   "document_id": "doc-5445c21ef84734ad9551",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-74963666",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "cell \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-90f5ceac73969d04",
+   "document_id": "doc-5445c21ef84734ad9551",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-74963666",
+   "value": "State of Brannock",
+   "date": null,
+   "quote": "Jurisdiction: State of Brannock",
+   "locator": "cell \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c22faeb89c1316fa",
+   "document_id": "doc-5445c21ef84734ad9551",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-74963666",
+   "value": "2020-01-02",
+   "date": "2020-01-02",
+   "quote": "Incorporated on: 02 Jan 2020",
+   "locator": "cell \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ba88f2298ada1237",
+   "document_id": "doc-5445c21ef84734ad9551",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-74963666",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "cell \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-85c67edad5295f08",
+   "document_id": "doc-5445c21ef84734ad9551",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-74963666",
+   "value": "1903 Quarry Avenue; Kettering Falls",
+   "date": null,
+   "quote": "Registered address: 1903 Quarry Avenue; Kettering Falls",
+   "locator": "cell \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-32b83d45b9a8409b",
+   "document_id": "doc-5445c21ef84734ad9551",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Leslie L. Draywood",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Galmark Freight Ltd",
+   "value": "50 percent",
+   "date": "2020-01-02",
+   "quote": "Leslie L. Draywood | 50 percent | 02 Jan 2020",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Leslie L. Draywood",
+    "Holding": "50 percent",
+    "Since": "2020-01-02"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f41b902ce846c818",
+   "document_id": "doc-5445c21ef84734ad9551",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Mei P. Garford",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Galmark Freight Ltd",
+   "value": "50 percent",
+   "date": "2020-01-02",
+   "quote": "Mei P. Garford | 50 percent | 02 Jan 2020",
+   "locator": "lines \"Shareholders\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Mei P. Garford",
+    "Holding": "50 percent",
+    "Since": "2020-01-02"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a28ced941bcfaa03",
+   "document_id": "doc-5445c21ef84734ad9551",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Leslie L. Draywood",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Galmark Freight Ltd",
+   "value": "director",
+   "date": "2020-01-02",
+   "quote": "Leslie L. Draywood | director | 02 Jan 2020",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Leslie L. Draywood",
+    "Role": "director",
+    "Appointed on": "2020-01-02"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d5b0b0b0cb586a89",
+   "document_id": "doc-5445c21ef84734ad9551",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-74963666",
+   "value": "director",
+   "date": null,
+   "quote": "Role: director",
+   "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f6226539d7a7c615",
+   "document_id": "doc-5445c21ef84734ad9551",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-74963666",
+   "value": "2020-01-02",
+   "date": "2020-01-02",
+   "quote": "Appointed on: 02 Jan 2020",
+   "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

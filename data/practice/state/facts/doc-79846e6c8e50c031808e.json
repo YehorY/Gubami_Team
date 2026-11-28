@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-79846e6c8e50c031808e",
+ "filename": "vendor_change_history-supplier-00082.csv",
+ "sha256": "027a69e421adca521e3e6f871616b26ab57ad8c44b101279d25e23546a8ea110",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-790c16953fd2eb70",
+   "document_id": "doc-79846e6c8e50c031808e",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00082",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-82c7dbeff92ceaa9",
+   "document_id": "doc-79846e6c8e50c031808e",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00082",
+   "value": "supplier-00082",
+   "date": null,
+   "quote": "Supplier ID: supplier-00082",
+   "locator": "header \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cd7d0dec6a0d1225",
+   "document_id": "doc-79846e6c8e50c031808e",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Junington Castings Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00082",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Junington Castings Ltd",
+   "locator": "header \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-77561ad11f1ecff4",
+   "document_id": "doc-79846e6c8e50c031808e",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "date",
+   "label": "Onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00082",
+   "value": "2024-01-21",
+   "date": "2024-01-21",
+   "quote": "Onboarded on: 2024-01-21",
+   "locator": "header \"Onboarded on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

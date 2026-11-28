@@ -1,0 +1,330 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-530e2fade1e1698110c1",
+ "filename": "registry_extract-REG-79660088.html",
+ "sha256": "62a3108f29717e0b95a53ca4a3c733f9c0f06f0999b02a293b263bf279938699",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-0788bbc83a29fd53",
+   "document_id": "doc-530e2fade1e1698110c1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0032296"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Merrow",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-79660088",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Merrow",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c25532a16330034f",
+   "document_id": "doc-530e2fade1e1698110c1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0032296"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-79660088",
+   "value": "REG-79660088",
+   "date": null,
+   "quote": "Registration number: REG-79660088",
+   "locator": "inline \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8865a54dc9609a31",
+   "document_id": "doc-530e2fade1e1698110c1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0032296"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Marpoint Metals LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-79660088",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Marpoint Metals LLC",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9ad4148162a8f206",
+   "document_id": "doc-530e2fade1e1698110c1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0032296"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-79660088",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cab71cf37797d7ed",
+   "document_id": "doc-530e2fade1e1698110c1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0032296"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-79660088",
+   "value": "State of Merrow",
+   "date": null,
+   "quote": "Jurisdiction: State of Merrow",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ce5243615ba6d05c",
+   "document_id": "doc-530e2fade1e1698110c1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0032296"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-79660088",
+   "value": "1998-10-11",
+   "date": "1998-10-11",
+   "quote": "Incorporated on: 11 Oct 1998",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-651ff0eb5a9365aa",
+   "document_id": "doc-530e2fade1e1698110c1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0032296"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-79660088",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-190fd939ab514bcf",
+   "document_id": "doc-530e2fade1e1698110c1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0032296"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-79660088",
+   "value": "6029 Orchard Road; Ashby Cross",
+   "date": null,
+   "quote": "Registered address: 6029 Orchard Road; Ashby Cross",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-034e721fa517e281",
+   "document_id": "doc-530e2fade1e1698110c1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0032296"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Lena L. Carrcombe",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Marpoint Metals LLC",
+   "value": "100 percent",
+   "date": "1998-10-11",
+   "quote": "Lena L. Carrcombe | 100 percent | 11 Oct 1998",
+   "locator": "lines \"Members\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Lena L. Carrcombe",
+    "Holding": "100 percent",
+    "Since": "1998-10-11"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-adac82d627021d3b",
+   "document_id": "doc-530e2fade1e1698110c1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0032296"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-79660088",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Members\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7a6dcf91011de485",
+   "document_id": "doc-530e2fade1e1698110c1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0032296"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-79660088",
+   "value": "1998-10-11",
+   "date": "1998-10-11",
+   "quote": "Since: 11 Oct 1998",
+   "locator": "lines \"Members\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-60fff1c24c33c21c",
+   "document_id": "doc-530e2fade1e1698110c1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0032296"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Lena L. Carrcombe",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Marpoint Metals LLC",
+   "value": "manager",
+   "date": "1998-10-11",
+   "quote": "Lena L. Carrcombe | manager | 11 Oct 1998",
+   "locator": "lines \"Managers and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Lena L. Carrcombe",
+    "Role": "manager",
+    "Appointed on": "1998-10-11"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-66b7678419ec8de1",
+   "document_id": "doc-530e2fade1e1698110c1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0032296"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-79660088",
+   "value": "manager",
+   "date": null,
+   "quote": "Role: manager",
+   "locator": "lines \"Managers and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f61c6def7ed6051c",
+   "document_id": "doc-530e2fade1e1698110c1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0032296"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-79660088",
+   "value": "1998-10-11",
+   "date": "1998-10-11",
+   "quote": "Appointed on: 11 Oct 1998",
+   "locator": "lines \"Managers and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

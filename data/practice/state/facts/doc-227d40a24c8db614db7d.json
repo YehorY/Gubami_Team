@@ -1,0 +1,381 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-227d40a24c8db614db7d",
+ "filename": "supplier_invoice-40078.pdf",
+ "sha256": "0adc447886fa6c7f393c4b9301d57d7c712e7a04c9a137536e23469d644ce95a",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 15-16; Gemini did not confirm it",
+  "review: Gemini read 2 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-19cbc1ef2e753daf",
+   "document_id": "doc-227d40a24c8db614db7d",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Junington Castings Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66621",
+   "value": "REG-59701851",
+   "date": null,
+   "quote": "Issuer: Junington Castings Ltd (REG-59701851)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ace818da2d3b089c",
+   "document_id": "doc-227d40a24c8db614db7d",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "date",
+   "label": "Ashby Cross",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66621",
+   "value": "2025-12-13",
+   "date": "2025-12-13",
+   "quote": "Ashby Cross: 13 December 2025",
+   "locator": "page 1 line 9",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-642edd948129406d",
+   "document_id": "doc-227d40a24c8db614db7d",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66621",
+   "value": "PO-66621",
+   "date": null,
+   "quote": "Purchase order: PO-66621",
+   "locator": "page 1 line 15",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2c010237971dce72",
+   "document_id": "doc-227d40a24c8db614db7d",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "party",
+   "label": "BILL TO",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66621",
+   "value": null,
+   "date": null,
+   "quote": "BILL TO: Anron Manufacturing, Inc.",
+   "locator": "page 1 line 15-16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-f88d7056cbe73de8",
+   "document_id": "doc-227d40a24c8db614db7d",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66621",
+   "value": "45 days",
+   "date": null,
+   "quote": "Payment terms: 45 days",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-43f89a21f7158e1b",
+   "document_id": "doc-227d40a24c8db614db7d",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66621",
+   "value": "2000.45",
+   "date": null,
+   "quote": "Total due: USD 2,000.45",
+   "locator": "page 1 line 33",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d8e3979b13427079",
+   "document_id": "doc-227d40a24c8db614db7d",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66621",
+   "value": "S00082-04",
+   "date": null,
+   "quote": "S00082-04 | Crusher jaw casting Type B | 6 each | 190.20 | 1,141.20",
+   "locator": "page 1 table 24 row 1",
+   "details": {
+    "ITEM": "S00082-04",
+    "DESCRIPTION": "Crusher jaw casting Type B",
+    "QUANTITY": "6 each",
+    "UNIT PRICE": "190.20",
+    "AMOUNT": "1141.20"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ca8fa4257abd0d27",
+   "document_id": "doc-227d40a24c8db614db7d",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66621",
+   "value": "S00082-01",
+   "date": null,
+   "quote": "S00082-01 | Machined housing blank Series 2 | 70 each | 12.24 | 856.80",
+   "locator": "page 1 table 24 row 2",
+   "details": {
+    "ITEM": "S00082-01",
+    "DESCRIPTION": "Machined housing blank Series 2",
+    "QUANTITY": "70 each",
+    "UNIT PRICE": "12.24",
+    "AMOUNT": "856.80"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3682bc0239f634d6",
+   "document_id": "doc-227d40a24c8db614db7d",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66621",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 2.45 | 2.45",
+   "locator": "page 1 table 24 row 3",
+   "details": {
+    "ITEM": "FRT",
+    "DESCRIPTION": "Freight and handling",
+    "QUANTITY": "1 lot",
+    "UNIT PRICE": "2.45",
+    "AMOUNT": "2.45"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8019b049f0c3aba2",
+   "document_id": "doc-227d40a24c8db614db7d",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "party",
+   "label": "BILL TO",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66621",
+   "value": null,
+   "date": null,
+   "quote": "BILL TO\nAnron Manufacturing, Inc.",
+   "locator": "llm BILL TO",
+   "details": {
+    "quote_match": "pair"
+   },
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-2e2021e592d8a757",
+   "document_id": "doc-227d40a24c8db614db7d",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66621",
+   "value": "7751 Birch Road Wexcombe",
+   "date": null,
+   "quote": "7751 Birch Road\nWexcombe",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:16:41Z",
+   "sha256": "0adc447886fa6c7f393c4b9301d57d7c712e7a04c9a137536e23469d644ce95a",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Junington Castings Ltd",
+     "label": null,
+     "value": "REG-59701851",
+     "counterparty": null,
+     "date": null,
+     "quote": "Junington Castings Ltd I N VO I C E\n1031 Larch Road\nAshby Cross\nREG-59701851",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "1031 Larch Road\nAshby Cross",
+     "counterparty": null,
+     "date": null,
+     "quote": "1031 Larch Road\nAshby Cross",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "DATE",
+     "value": "13 December 2025",
+     "counterparty": null,
+     "date": null,
+     "quote": "DATE\n13 December 2025",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "BILL TO",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "BILL TO\nAnron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "7751 Birch Road\nWexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "7751 Birch Road\nWexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Purchase order",
+     "value": "PO-66621",
+     "counterparty": null,
+     "date": null,
+     "quote": "Purchase order PO-66621",
+     "message_index": null
+    },
+    {
+     "kind": "payment_terms",
+     "subject_name": null,
+     "label": "Payment terms",
+     "value": "45 days",
+     "counterparty": null,
+     "date": null,
+     "quote": "Payment terms 45 days",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total due",
+     "value": "USD 2,000.45",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total due USD 2,000.45",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "No.",
+     "value": "INV-540309",
+     "counterparty": null,
+     "date": null,
+     "quote": "No. INV-540309",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

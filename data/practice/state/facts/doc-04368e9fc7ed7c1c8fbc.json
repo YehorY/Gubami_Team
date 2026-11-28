@@ -1,0 +1,412 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-04368e9fc7ed7c1c8fbc",
+ "filename": "purchase_order-15273.html",
+ "sha256": "ba0c6eb1a12de9c41b33c173903648bbeaf2b0abb2d31905dc5fe7c1de26a22f",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-d74250b9eb0ccc9b",
+   "document_id": "doc-04368e9fc7ed7c1c8fbc",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62691",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3cc69deb3856c1f2",
+   "document_id": "doc-04368e9fc7ed7c1c8fbc",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62691",
+   "value": "PO-62691",
+   "date": null,
+   "quote": "No.: PO-62691",
+   "locator": "table.kv row \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-67815f27eeb3de37",
+   "document_id": "doc-04368e9fc7ed7c1c8fbc",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "date",
+   "label": "Order date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62691",
+   "value": "2025-05-10",
+   "date": "2025-05-10",
+   "quote": "Order date: 2025-05-10",
+   "locator": "table.kv row \"Order date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dc16e4d49623ef8d",
+   "document_id": "doc-04368e9fc7ed7c1c8fbc",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Yarington Bearings Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62691",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Yarington Bearings Co",
+   "locator": "party \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-08e19fea2a303f8e",
+   "document_id": "doc-04368e9fc7ed7c1c8fbc",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "address",
+   "label": "Supplier address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62691",
+   "value": "6006 Foundry Avenue; Ashby Cross; REG-86897936",
+   "date": null,
+   "quote": "Supplier address: 6006 Foundry Avenue; Ashby Cross; REG-86897936",
+   "locator": "party \"Supplier\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cd926d58de4fc832",
+   "document_id": "doc-04368e9fc7ed7c1c8fbc",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "party",
+   "label": "Ship to",
+   "subject_name": "Spares depot",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62691",
+   "value": null,
+   "date": null,
+   "quote": "Ship to: Spares depot",
+   "locator": "party \"Ship to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ce51bb4d1986c5b0",
+   "document_id": "doc-04368e9fc7ed7c1c8fbc",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "address",
+   "label": "Ship to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62691",
+   "value": "2933 Granary Avenue; Wexcombe",
+   "date": null,
+   "quote": "Ship to address: 2933 Granary Avenue; Wexcombe",
+   "locator": "party \"Ship to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4af6d252d6e335c0",
+   "document_id": "doc-04368e9fc7ed7c1c8fbc",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62691",
+   "value": "supplier-00086",
+   "date": null,
+   "quote": "Supplier ID: supplier-00086",
+   "locator": "table.kv row \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7f63af1c8ee77353",
+   "document_id": "doc-04368e9fc7ed7c1c8fbc",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62691",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "table.kv row \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cc2c28fa52cf00b7",
+   "document_id": "doc-04368e9fc7ed7c1c8fbc",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "requested_by",
+   "label": "Requested by",
+   "subject_name": "Peter T. Greenmore",
+   "person_id": "p-00060",
+   "resolution": "id",
+   "counterparty": "PO-62691",
+   "value": null,
+   "date": null,
+   "quote": "Requested by: Peter T. Greenmore (p-00060)",
+   "locator": "table.kv row \"Requested by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d50009263729cf58",
+   "document_id": "doc-04368e9fc7ed7c1c8fbc",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62691",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a2ecb5d39e27b5c8",
+   "document_id": "doc-04368e9fc7ed7c1c8fbc",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "field",
+   "label": "Delivery terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62691",
+   "value": "DDP buyer site",
+   "date": null,
+   "quote": "Delivery terms: DDP buyer site",
+   "locator": "table.kv row \"Delivery terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-32e2818c2509fde2",
+   "document_id": "doc-04368e9fc7ed7c1c8fbc",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "amount",
+   "label": "Order total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62691",
+   "value": "2590.87",
+   "date": null,
+   "quote": "Order total: USD 2,590.87",
+   "locator": "table.totals row \"Order total\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d88d168e02cc23f9",
+   "document_id": "doc-04368e9fc7ed7c1c8fbc",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62691",
+   "value": "S00086-04",
+   "date": null,
+   "quote": "S00086-04 | Vacuum-rated ball bearing Type B | 21 each | 78.47 | 1,647.87",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00086-04",
+    "Description": "Vacuum-rated ball bearing Type B",
+    "Quantity": "21 each",
+    "Unit price": "78.47",
+    "Amount": "1647.87"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d2d304b7eb46bfc1",
+   "document_id": "doc-04368e9fc7ed7c1c8fbc",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62691",
+   "value": "S00086-05",
+   "date": null,
+   "quote": "S00086-05 | Roller bearing Type A | 13 each | 22.74 | 295.62",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00086-05",
+    "Description": "Roller bearing Type A",
+    "Quantity": "13 each",
+    "Unit price": "22.74",
+    "Amount": "295.62"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1329364e427e7662",
+   "document_id": "doc-04368e9fc7ed7c1c8fbc",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62691",
+   "value": "S00086-06",
+   "date": null,
+   "quote": "S00086-06 | Dry-film lubricant kit Standard | 87 each | 6.76 | 588.12",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00086-06",
+    "Description": "Dry-film lubricant kit Standard",
+    "Quantity": "87 each",
+    "Unit price": "6.76",
+    "Amount": "588.12"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6a5194ca484c5b93",
+   "document_id": "doc-04368e9fc7ed7c1c8fbc",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62691",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 59.26 | 59.26",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "59.26",
+    "Amount": "59.26"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

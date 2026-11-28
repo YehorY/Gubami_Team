@@ -1,0 +1,530 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-d7bccf49c5811b0c7859",
+ "filename": "registry_extract-REG-60411786.pdf",
+ "sha256": "4db3b0c6ea45cda43f4952fe3212be2031cb75fef7b8c533c2a6db9db5f0fe22",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: Gemini did not give the issuer 'REGISTRAR OF COMPANIES, STATE OF' with registry number None",
+  "review: the parser read party 'Varpoint Radiation Electronics Inc' at page 1 line 8-9; Gemini did not confirm it",
+  "review: the parser read director 'Elena J. Cromley' at page 1 table \"DIRECTORS AND OFFICERS\" row 2 col \"NAME\"; Gemini did not confirm it",
+  "review: Gemini read the entity 'REG-60411786' that the parser did not ('Varpoint Radiation Electronics Inc'); owner/director links need review",
+  "review: owner_of 'Anton D. Carrwood' is attached to 'Varpoint Radiation Electronics Inc', an entity Gemini did not confirm",
+  "review: owner_of 'Avery J. Pemman' is attached to 'Varpoint Radiation Electronics Inc', an entity Gemini did not confirm",
+  "review: owner_of 'Lena T. Langstead' is attached to 'Varpoint Radiation Electronics Inc', an entity Gemini did not confirm",
+  "review: director 'Lena T. Langstead' is attached to 'Varpoint Radiation Electronics Inc', an entity Gemini did not confirm",
+  "review: Gemini read 3 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-8a8d728493072857",
+   "document_id": "doc-d7bccf49c5811b0c7859",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "REGISTRAR OF COMPANIES, STATE OF",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-60411786",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: REGISTRAR OF COMPANIES, STATE OF",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-e0a0c65aa2dc6c18",
+   "document_id": "doc-d7bccf49c5811b0c7859",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "party",
+   "label": "ENTITY",
+   "subject_name": "Varpoint Radiation Electronics Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-60411786",
+   "value": null,
+   "date": null,
+   "quote": "ENTITY: Varpoint Radiation Electronics Inc",
+   "locator": "page 1 line 8-9",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-d1b97b65db1cbc97",
+   "document_id": "doc-d7bccf49c5811b0c7859",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "field",
+   "label": "LEGAL FORM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-60411786",
+   "value": "Corporation",
+   "date": null,
+   "quote": "LEGAL FORM: Corporation",
+   "locator": "page 1 line 8-9",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c6c7dcc6cec51fa2",
+   "document_id": "doc-d7bccf49c5811b0c7859",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "field",
+   "label": "JURISDICTION",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-60411786",
+   "value": "State of Brannock",
+   "date": null,
+   "quote": "JURISDICTION: State of Brannock",
+   "locator": "page 1 line 12-13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7e56d5529dd3070d",
+   "document_id": "doc-d7bccf49c5811b0c7859",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "date",
+   "label": "INCORPORATED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-60411786",
+   "value": "2019-08-31",
+   "date": "2019-08-31",
+   "quote": "INCORPORATED ON: 31 Aug 2019",
+   "locator": "page 1 line 12-13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eb00a7ea5b90a829",
+   "document_id": "doc-d7bccf49c5811b0c7859",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "field",
+   "label": "STATUS",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-60411786",
+   "value": "active",
+   "date": null,
+   "quote": "STATUS: active",
+   "locator": "page 1 line 16-17",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c1f3f5a4863cb488",
+   "document_id": "doc-d7bccf49c5811b0c7859",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "address",
+   "label": "REGISTERED ADDRESS",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-60411786",
+   "value": "8037 Mill Avenue; Harlow Bay",
+   "date": null,
+   "quote": "REGISTERED ADDRESS: 8037 Mill Avenue; Harlow Bay",
+   "locator": "page 1 line 16-17",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-382a6da27ea580e5",
+   "document_id": "doc-d7bccf49c5811b0c7859",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-60411786",
+   "value": "REG-60411786",
+   "date": null,
+   "quote": "Registration number: REG-60411786",
+   "locator": "page 1 line 53",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2dcabe6fd61da897",
+   "document_id": "doc-d7bccf49c5811b0c7859",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "owner_of",
+   "label": "NAME",
+   "subject_name": "Anton D. Carrwood",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Varpoint Radiation Electronics Inc",
+   "value": "33 percent",
+   "date": "2019-08-31",
+   "quote": "Anton D. Carrwood | 33 percent | 31 Aug 2019",
+   "locator": "page 1 table \"SHAREHOLDERS\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Anton D. Carrwood",
+    "HOLDING": "33 percent",
+    "SINCE": "2019-08-31"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-1d3d57d8201371f7",
+   "document_id": "doc-d7bccf49c5811b0c7859",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "owner_of",
+   "label": "NAME",
+   "subject_name": "Avery J. Pemman",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Varpoint Radiation Electronics Inc",
+   "value": "34 percent",
+   "date": "2019-08-31",
+   "quote": "Avery J. Pemman | 34 percent | 31 Aug 2019",
+   "locator": "page 1 table \"SHAREHOLDERS\" row 2 col \"NAME\"",
+   "details": {
+    "NAME": "Avery J. Pemman",
+    "HOLDING": "34 percent",
+    "SINCE": "2019-08-31"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-7a4a294907e6f9be",
+   "document_id": "doc-d7bccf49c5811b0c7859",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "owner_of",
+   "label": "NAME",
+   "subject_name": "Lena T. Langstead",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Varpoint Radiation Electronics Inc",
+   "value": "33 percent",
+   "date": "2019-08-31",
+   "quote": "Lena T. Langstead | 33 percent | 31 Aug 2019",
+   "locator": "page 1 table \"SHAREHOLDERS\" row 3 col \"NAME\"",
+   "details": {
+    "NAME": "Lena T. Langstead",
+    "HOLDING": "33 percent",
+    "SINCE": "2019-08-31"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-69e3575d51f7ad66",
+   "document_id": "doc-d7bccf49c5811b0c7859",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "director",
+   "label": "NAME",
+   "subject_name": "Lena T. Langstead",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Varpoint Radiation Electronics Inc",
+   "value": "director",
+   "date": "2019-08-31",
+   "quote": "Lena T. Langstead | director | 31 Aug 2019",
+   "locator": "page 1 table \"DIRECTORS AND OFFICERS\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Lena T. Langstead",
+    "ROLE": "director",
+    "APPOINTED ON": "2019-08-31"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-17a8ac4551dd4478",
+   "document_id": "doc-d7bccf49c5811b0c7859",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "director",
+   "label": "NAME",
+   "subject_name": "Elena J. Cromley",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Varpoint Radiation Electronics Inc",
+   "value": "secretary",
+   "date": "2019-08-31",
+   "quote": "Elena J. Cromley | secretary | 31 Aug 2019",
+   "locator": "page 1 table \"DIRECTORS AND OFFICERS\" row 2 col \"NAME\"",
+   "details": {
+    "NAME": "Elena J. Cromley",
+    "ROLE": "secretary",
+    "APPOINTED ON": "2019-08-31"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-4215d542c40dcd28",
+   "document_id": "doc-d7bccf49c5811b0c7859",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "issuer",
+   "label": null,
+   "subject_name": "REGISTRAR OF COMPANIES, STATE OF BRANNOCK",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-60411786",
+   "value": null,
+   "date": null,
+   "quote": "REGISTRAR OF COMPANIES, STATE OF BRANNOCK",
+   "locator": "llm issuer",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-421e00936fc70f9e",
+   "document_id": "doc-d7bccf49c5811b0c7859",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "field",
+   "label": "INCORPORATED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-60411786",
+   "value": "2019-08-31",
+   "date": null,
+   "quote": "INCORPORATED ON 31 Aug 2019",
+   "locator": "llm INCORPORATED ON",
+   "details": {
+    "quote_match": "pair"
+   },
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-d4b465dc84326019",
+   "document_id": "doc-d7bccf49c5811b0c7859",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "party",
+   "label": "secretary",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-60411786",
+   "value": null,
+   "date": "2019-08-31",
+   "quote": "Elena J. Cromley secretary 31 Aug 2019",
+   "locator": "llm secretary",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:15:55Z",
+   "sha256": "4db3b0c6ea45cda43f4952fe3212be2031cb75fef7b8c533c2a6db9db5f0fe22",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "REGISTRAR OF COMPANIES, STATE OF BRANNOCK",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "REGISTRAR OF COMPANIES, STATE OF BRANNOCK",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "Entity",
+     "value": "REG-60411786",
+     "counterparty": null,
+     "date": null,
+     "quote": "REGISTRATION NUMBER REG-60411786 Company registry extract ENTITY Varpoint Radiation Electronics Inc",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "LEGAL FORM",
+     "value": "Corporation",
+     "counterparty": null,
+     "date": null,
+     "quote": "LEGAL FORM Corporation",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "JURISDICTION",
+     "value": "State of Brannock",
+     "counterparty": null,
+     "date": null,
+     "quote": "JURISDICTION State of Brannock",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "INCORPORATED ON",
+     "value": "31 Aug 2019",
+     "counterparty": null,
+     "date": null,
+     "quote": "INCORPORATED ON 31 Aug 2019",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "STATUS",
+     "value": "active",
+     "counterparty": null,
+     "date": null,
+     "quote": "STATUS active",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "REGISTERED ADDRESS",
+     "value": "8037 Mill Avenue; Harlow Bay",
+     "counterparty": null,
+     "date": null,
+     "quote": "REGISTERED ADDRESS 8037 Mill Avenue; Harlow Bay",
+     "message_index": null
+    },
+    {
+     "kind": "owner_of",
+     "subject_name": "Anton D. Carrwood",
+     "label": null,
+     "value": "33 percent",
+     "counterparty": null,
+     "date": "31 Aug 2019",
+     "quote": "Anton D. Carrwood 33 percent 31 Aug 2019",
+     "message_index": null
+    },
+    {
+     "kind": "owner_of",
+     "subject_name": "Avery J. Pemman",
+     "label": null,
+     "value": "34 percent",
+     "counterparty": null,
+     "date": "31 Aug 2019",
+     "quote": "Avery J. Pemman 34 percent 31 Aug 2019",
+     "message_index": null
+    },
+    {
+     "kind": "owner_of",
+     "subject_name": "Lena T. Langstead",
+     "label": null,
+     "value": "33 percent",
+     "counterparty": null,
+     "date": "31 Aug 2019",
+     "quote": "Lena T. Langstead 33 percent 31 Aug 2019",
+     "message_index": null
+    },
+    {
+     "kind": "director",
+     "subject_name": "Lena T. Langstead",
+     "label": null,
+     "value": "director",
+     "counterparty": null,
+     "date": "31 Aug 2019",
+     "quote": "Lena T. Langstead director 31 Aug 2019",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "secretary",
+     "value": null,
+     "counterparty": null,
+     "date": "31 Aug 2019",
+     "quote": "Elena J. Cromley secretary 31 Aug 2019",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

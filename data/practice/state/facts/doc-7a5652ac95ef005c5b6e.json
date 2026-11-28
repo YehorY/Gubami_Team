@@ -1,0 +1,282 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-7a5652ac95ef005c5b6e",
+ "filename": "expense_receipt-1340.1.jpg",
+ "sha256": "c8af503b773be31a29a6d4039160361609abcf3dda9ff635d45ad36082eced85",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-535ea994ba84c7cb",
+   "document_id": "doc-7a5652ac95ef005c5b6e",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "issuer",
+   "label": null,
+   "subject_name": "GRANARY KITCHEN",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "1340.1",
+   "value": null,
+   "date": null,
+   "quote": "GRANARY KITCHEN",
+   "locator": "llm issuer",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b90fb47913934610",
+   "document_id": "doc-7a5652ac95ef005c5b6e",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "1340.1",
+   "value": "102 Foundry Street Brightwater",
+   "date": null,
+   "quote": "102 Foundry Street Brightwater",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d375441fae05b513",
+   "document_id": "doc-7a5652ac95ef005c5b6e",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "field",
+   "label": "Receipt No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "1340.1",
+   "value": "R8578126",
+   "date": null,
+   "quote": "Receipt No. R8578126",
+   "locator": "llm Receipt No.",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-495830d5a94d1fa9",
+   "document_id": "doc-7a5652ac95ef005c5b6e",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "1340.1",
+   "value": "2025-01-07",
+   "date": "2025-01-07",
+   "quote": "Date January 7, 2025",
+   "locator": "llm Date",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-779f865f92805915",
+   "document_id": "doc-7a5652ac95ef005c5b6e",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "field",
+   "label": "Paid by",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "1340.1",
+   "value": "personal card",
+   "date": null,
+   "quote": "Paid by personal card",
+   "locator": "llm Paid by",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f1683594faeda191",
+   "document_id": "doc-7a5652ac95ef005c5b6e",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "field",
+   "label": "Meals and entertainment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "1340.1",
+   "value": "24.53",
+   "date": null,
+   "quote": "Meals and entertainment 24.53",
+   "locator": "llm Meals and entertainment",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d6a5218bf63aa780",
+   "document_id": "doc-7a5652ac95ef005c5b6e",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "field",
+   "label": "Tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "1340.1",
+   "value": "1.47",
+   "date": null,
+   "quote": "Tax 1.47",
+   "locator": "llm Tax",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7103ad6d8e40d194",
+   "document_id": "doc-7a5652ac95ef005c5b6e",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "1340.1",
+   "value": "26.00",
+   "date": null,
+   "quote": "Total USD 26.00",
+   "locator": "llm Total",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:16:40Z",
+   "sha256": "c8af503b773be31a29a6d4039160361609abcf3dda9ff635d45ad36082eced85",
+   "sent": "image bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "GRANARY KITCHEN",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "GRANARY KITCHEN",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "102 Foundry Street Brightwater",
+     "counterparty": null,
+     "date": null,
+     "quote": "102 Foundry Street Brightwater",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Receipt No.",
+     "value": "R8578126",
+     "counterparty": null,
+     "date": null,
+     "quote": "Receipt No. R8578126",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Date",
+     "value": "January 7, 2025",
+     "counterparty": null,
+     "date": null,
+     "quote": "Date January 7, 2025",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Paid by",
+     "value": "personal card",
+     "counterparty": null,
+     "date": null,
+     "quote": "Paid by personal card",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Meals and entertainment",
+     "value": "24.53",
+     "counterparty": null,
+     "date": null,
+     "quote": "Meals and entertainment 24.53",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Tax",
+     "value": "1.47",
+     "counterparty": null,
+     "date": null,
+     "quote": "Tax 1.47",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total",
+     "value": "USD 26.00",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total USD 26.00",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

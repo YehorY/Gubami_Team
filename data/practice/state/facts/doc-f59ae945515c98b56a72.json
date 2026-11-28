@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-f59ae945515c98b56a72",
+ "filename": "account_holder-ACCT-342331104199.html",
+ "sha256": "4e8f219c07b22c85e98a21bda5a01aa56dcbf828960b34d29412fec2fe869443",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-5a9488ce97d92625",
+   "document_id": "doc-f59ae945515c98b56a72",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-342331104199",
+   "value": "ACCT-342331104199",
+   "date": null,
+   "quote": "Account: ACCT-342331104199",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-68b35be8cc821d84",
+   "document_id": "doc-f59ae945515c98b56a72",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Galmark Freight Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-342331104199",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Galmark Freight Ltd",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-42e0f3cceb4e59e9",
+   "document_id": "doc-f59ae945515c98b56a72",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-342331104199",
+   "value": "1903 Quarry Avenue; Kettering Falls",
+   "date": null,
+   "quote": "Holder address: 1903 Quarry Avenue; Kettering Falls",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ab5e921f1f7bd8c8",
+   "document_id": "doc-f59ae945515c98b56a72",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-342331104199",
+   "value": "Marlow National Bank",
+   "date": null,
+   "quote": "Bank: Marlow National Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

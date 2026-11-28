@@ -1,0 +1,294 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-6b8b253464ae580a85f1",
+ "filename": "registry_extract-REG-95997360.html",
+ "sha256": "918c0efd94d4c962d19193578bb3c4c970a1dd7db54928d276d540072a6543d1",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-7fafc4f54fe1afb7",
+   "document_id": "doc-6b8b253464ae580a85f1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0005090"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Ardoch",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-95997360",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Ardoch",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d1300e4c3f215b5e",
+   "document_id": "doc-6b8b253464ae580a85f1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0005090"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-95997360",
+   "value": "REG-95997360",
+   "date": null,
+   "quote": "Registration number: REG-95997360",
+   "locator": "inline \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d220ee62e3e24d02",
+   "document_id": "doc-6b8b253464ae580a85f1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0005090"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Torview Deep Space Mining LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-95997360",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Torview Deep Space Mining LLC",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ac7a59b39ec35929",
+   "document_id": "doc-6b8b253464ae580a85f1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0005090"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-95997360",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9875a2e30e051528",
+   "document_id": "doc-6b8b253464ae580a85f1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0005090"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-95997360",
+   "value": "State of Ardoch",
+   "date": null,
+   "quote": "Jurisdiction: State of Ardoch",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9466e0180b48bcd0",
+   "document_id": "doc-6b8b253464ae580a85f1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0005090"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-95997360",
+   "value": "2010-09-24",
+   "date": "2010-09-24",
+   "quote": "Incorporated on: September 24, 2010",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1a5b2189ec64f8b2",
+   "document_id": "doc-6b8b253464ae580a85f1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0005090"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-95997360",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1eca42e57c8a0e5c",
+   "document_id": "doc-6b8b253464ae580a85f1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0005090"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-95997360",
+   "value": "5109 Weaver Road; Port Sorrel",
+   "date": null,
+   "quote": "Registered address: 5109 Weaver Road; Port Sorrel",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6b8c3a3886f3f50a",
+   "document_id": "doc-6b8b253464ae580a85f1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0005090"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Peter V. Winwick",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Torview Deep Space Mining LLC",
+   "value": "50 percent",
+   "date": "2010-09-24",
+   "quote": "Peter V. Winwick | 50 percent | September 24, 2010",
+   "locator": "lines \"Members\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Peter V. Winwick",
+    "Holding": "50 percent",
+    "Since": "2010-09-24"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6b6dd955668f9f8e",
+   "document_id": "doc-6b8b253464ae580a85f1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0005090"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Priya F. Blackman",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Torview Deep Space Mining LLC",
+   "value": "50 percent",
+   "date": "2010-09-24",
+   "quote": "Priya F. Blackman | 50 percent | September 24, 2010",
+   "locator": "lines \"Members\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Priya F. Blackman",
+    "Holding": "50 percent",
+    "Since": "2010-09-24"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-775f3de33526d80a",
+   "document_id": "doc-6b8b253464ae580a85f1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0005090"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Peter V. Winwick",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Torview Deep Space Mining LLC",
+   "value": "manager",
+   "date": "2010-09-24",
+   "quote": "Peter V. Winwick | manager | September 24, 2010",
+   "locator": "lines \"Managers and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Peter V. Winwick",
+    "Role": "manager",
+    "Appointed on": "2010-09-24"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7a15bffcdbaa5ca3",
+   "document_id": "doc-6b8b253464ae580a85f1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0005090"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Laura W. Cromcombe",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Torview Deep Space Mining LLC",
+   "value": "secretary",
+   "date": "2010-09-24",
+   "quote": "Laura W. Cromcombe | secretary | September 24, 2010",
+   "locator": "lines \"Managers and officers\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Laura W. Cromcombe",
+    "Role": "secretary",
+    "Appointed on": "2010-09-24"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-98b43dcf5ab760c03c38",
+ "filename": "account_holder-ACCT-775380345333.html",
+ "sha256": "3f4e350b66bac2555516f0c9ce3465549101775f5de3c2dd2ae616858082f631",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-34949cb7a3db0236",
+   "document_id": "doc-98b43dcf5ab760c03c38",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-775380345333",
+   "value": "ACCT-775380345333",
+   "date": null,
+   "quote": "Account: ACCT-775380345333",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-19454f7b87f76e23",
+   "document_id": "doc-98b43dcf5ab760c03c38",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Selwell Composites Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-775380345333",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Selwell Composites Co",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ba4823e7bec794b8",
+   "document_id": "doc-98b43dcf5ab760c03c38",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-775380345333",
+   "value": "3804 Chapel Avenue; Harlow Bay",
+   "date": null,
+   "quote": "Holder address: 3804 Chapel Avenue; Harlow Bay",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-712569cf300b3ee6",
+   "document_id": "doc-98b43dcf5ab760c03c38",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-775380345333",
+   "value": "Kettering Union Bank",
+   "date": null,
+   "quote": "Bank: Kettering Union Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

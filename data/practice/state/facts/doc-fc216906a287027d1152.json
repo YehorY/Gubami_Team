@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-fc216906a287027d1152",
+ "filename": "payee_setup-ACCT-885535753564.html",
+ "sha256": "41b5f63b8619b0fd2bb95233036127213a013593036c3d5fefeafcbb60cca966",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-4365d06e1f44b745",
+   "document_id": "doc-fc216906a287027d1152",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-885535753564",
+   "value": "ACCT-885535753564",
+   "date": null,
+   "quote": "Account: ACCT-885535753564",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cb09bbbfbd504776",
+   "document_id": "doc-fc216906a287027d1152",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Yarington Bearings Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-885535753564",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Yarington Bearings Co",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b63825351a71ae3a",
+   "document_id": "doc-fc216906a287027d1152",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-885535753564",
+   "value": "6006 Foundry Avenue; Ashby Cross",
+   "date": null,
+   "quote": "Address as keyed: 6006 Foundry Avenue; Ashby Cross",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-119deced680a99e5",
+   "document_id": "doc-fc216906a287027d1152",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-885535753564",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cc4adaa3b830d2df",
+   "document_id": "doc-fc216906a287027d1152",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-885535753564",
+   "value": "2025-01-07",
+   "date": "2025-01-07",
+   "quote": "First paid on: 2025-01-07",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e9871aa0d19980a8",
+   "document_id": "doc-fc216906a287027d1152",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-885535753564",
+   "value": "GJ-2025-0000378",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000378",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

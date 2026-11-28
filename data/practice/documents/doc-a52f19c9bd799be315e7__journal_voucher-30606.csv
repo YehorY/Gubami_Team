@@ -1,0 +1,18 @@
+Record,Journal voucher
+Source,"Anron Manufacturing, Inc."
+Voucher,JV-002237
+Posting date,2025-09-30
+Journal entry,GJ-2025-0030606
+Journal type,stock_count_adjustment
+Purpose,Stock count adjustment SC-2025-Q3-SITE-04
+Reason,Book stock adjusted to quarterly physical count
+Prepared by,Clara N. Merwell (p-00293)
+Approved by,Kofi D. Mercombe (p-00197)
+Approval route,workflow
+Approval recorded by,None recorded
+Reverses entry,None recorded
+
+Account,Debit,Credit
+INVENTORY 001 Inventory,1183.65,
+INVENTORY ADJ 001 Stock count variance,,1183.65
+Total,1183.65,1183.65

@@ -1,0 +1,314 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-1c7f4a77fd8317d250a9",
+ "filename": "supplier_invoice-42922.html",
+ "sha256": "d92c3cea8438fea6076725c7d76002f13e9e8392a0d71c9d0d5ddb0623f8439c",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-3512b5c848a439df",
+   "document_id": "doc-1c7f4a77fd8317d250a9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-34b8ccd8b568ef41",
+   "document_id": "doc-1c7f4a77fd8317d250a9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6ddb78f8dc49649b",
+   "document_id": "doc-1c7f4a77fd8317d250a9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": "2026-01-12",
+   "date": "2026-01-12",
+   "quote": "Date: 01/12/2026",
+   "locator": "table.kv row \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-905b910b8bc0bd63",
+   "document_id": "doc-1c7f4a77fd8317d250a9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": "PO-67075",
+   "date": null,
+   "quote": "Purchase order: PO-67075",
+   "locator": "table.kv row \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b57189d63e5ef90b",
+   "document_id": "doc-1c7f4a77fd8317d250a9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": "45 days",
+   "date": null,
+   "quote": "Payment terms: 45 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fccff131ed4e3b6b",
+   "document_id": "doc-1c7f4a77fd8317d250a9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": "2630.19",
+   "date": null,
+   "quote": "Total due: USD 2,630.19",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-59010fe92ee8cbcd",
+   "document_id": "doc-1c7f4a77fd8317d250a9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": "S00066-05",
+   "date": null,
+   "quote": "S00066-05 | Honeycomb core Grade 1 | 30 kg | 46.37 | 1,391.10",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00066-05",
+    "Description": "Honeycomb core Grade 1",
+    "Quantity": "30 kg",
+    "Unit price": "46.37",
+    "Amount": "1391.10"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f495323937d4d204",
+   "document_id": "doc-1c7f4a77fd8317d250a9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": "S00066-02",
+   "date": null,
+   "quote": "S00066-02 | Prepreg roll Grade 5 | 29 kg | 29.30 | 849.70",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00066-02",
+    "Description": "Prepreg roll Grade 5",
+    "Quantity": "29 kg",
+    "Unit price": "29.30",
+    "Amount": "849.70"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d19d4e9e3ce8deda",
+   "document_id": "doc-1c7f4a77fd8317d250a9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": "S00066-04",
+   "date": null,
+   "quote": "S00066-04 | Carbon fibre panel Series 2 | 8 each | 22.78 | 182.24",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00066-04",
+    "Description": "Carbon fibre panel Series 2",
+    "Quantity": "8 each",
+    "Unit price": "22.78",
+    "Amount": "182.24"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4902515a99d838a3",
+   "document_id": "doc-1c7f4a77fd8317d250a9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": "S00066-03",
+   "date": null,
+   "quote": "S00066-03 | Tether fibre spool Grade 5 | 7 kg | 17.64 | 123.48",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "S00066-03",
+    "Description": "Tether fibre spool Grade 5",
+    "Quantity": "7 kg",
+    "Unit price": "17.64",
+    "Amount": "123.48"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-42d5c4f6dc85cebc",
+   "document_id": "doc-1c7f4a77fd8317d250a9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": "S00066-01",
+   "date": null,
+   "quote": "S00066-01 | Tether fibre spool Grade 2 | 4 kg | 17.17 | 68.68",
+   "locator": "lines 1 row 5",
+   "details": {
+    "Item": "S00066-01",
+    "Description": "Tether fibre spool Grade 2",
+    "Quantity": "4 kg",
+    "Unit price": "17.17",
+    "Amount": "68.68"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3badf98c68cde703",
+   "document_id": "doc-1c7f4a77fd8317d250a9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 14.99 | 14.99",
+   "locator": "lines 1 row 6",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "14.99",
+    "Amount": "14.99"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

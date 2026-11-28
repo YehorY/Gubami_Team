@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-ff7c2dfe39c24a899e7a",
+ "filename": "account_holder-ACCT-556921963798.html",
+ "sha256": "7a651bd11580c3976b2b04339074acd7ee576e41e6d627d8c014118e63712262",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-9109882d1af26f6c",
+   "document_id": "doc-ff7c2dfe39c24a899e7a",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-556921963798",
+   "value": "ACCT-556921963798",
+   "date": null,
+   "quote": "Account: ACCT-556921963798",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3aadf0ddc28b5412",
+   "document_id": "doc-ff7c2dfe39c24a899e7a",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Merrshire Radiation Electronics Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-556921963798",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Merrshire Radiation Electronics Co",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-67bb89101f930462",
+   "document_id": "doc-ff7c2dfe39c24a899e7a",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-556921963798",
+   "value": "4676 Bridge Lane; Dunmore",
+   "date": null,
+   "quote": "Holder address: 4676 Bridge Lane; Dunmore",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ea871329702a92d0",
+   "document_id": "doc-ff7c2dfe39c24a899e7a",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-556921963798",
+   "value": "Dunmore Credit Bank",
+   "date": null,
+   "quote": "Bank: Dunmore Credit Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

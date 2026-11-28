@@ -1,0 +1,274 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-a8c007155ec730033ce2",
+ "filename": "supplier_invoice-2614.html",
+ "sha256": "66c051ac6464266bb394bbbe61e1ae0b8a8a727bd5db89494b54fabb99c848e0",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-9afbacab124d3d88",
+   "document_id": "doc-a8c007155ec730033ce2",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Kilview Radiation Electronics Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "331902",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Kilview Radiation Electronics Co",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-47d0a0eee2480c8d",
+   "document_id": "doc-a8c007155ec730033ce2",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "331902",
+   "value": "PO-60592",
+   "date": null,
+   "quote": "Purchase order: PO-60592",
+   "locator": "cell \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c8a2a0d79c49a09a",
+   "document_id": "doc-a8c007155ec730033ce2",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "331902",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "cell \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6418cc4a90ddce27",
+   "document_id": "doc-a8c007155ec730033ce2",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "331902",
+   "value": "331902",
+   "date": null,
+   "quote": "No.: 331902",
+   "locator": "inline \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-baa072fba7a6d0e9",
+   "document_id": "doc-a8c007155ec730033ce2",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "331902",
+   "value": "2025-01-23",
+   "date": "2025-01-23",
+   "quote": "Date: January 23, 2025",
+   "locator": "inline \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ea9a3f674bac0b7a",
+   "document_id": "doc-a8c007155ec730033ce2",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "331902",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a4b9f94ed46fe4a6",
+   "document_id": "doc-a8c007155ec730033ce2",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "331902",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5b0df1c8e5083e33",
+   "document_id": "doc-a8c007155ec730033ce2",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "331902",
+   "value": "4077.19",
+   "date": null,
+   "quote": "Total due: USD 4,077.19",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a60c770917d54688",
+   "document_id": "doc-a8c007155ec730033ce2",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "331902",
+   "value": "S00189-02",
+   "date": null,
+   "quote": "S00189-02 | Wiring harness Type A | 17 each | 159.66 | 2,714.22",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00189-02",
+    "Description": "Wiring harness Type A",
+    "Quantity": "17 each",
+    "Unit price": "159.66",
+    "Amount": "2714.22"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-78fb0c582c76c8ad",
+   "document_id": "doc-a8c007155ec730033ce2",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "331902",
+   "value": "S00189-01",
+   "date": null,
+   "quote": "S00189-01 | Sensor interface board Standard | 40 box | 29.21 | 1,168.40",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00189-01",
+    "Description": "Sensor interface board Standard",
+    "Quantity": "40 box",
+    "Unit price": "29.21",
+    "Amount": "1168.40"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bdd7b4ae4b15fb74",
+   "document_id": "doc-a8c007155ec730033ce2",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "331902",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 194.57 | 194.57",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "194.57",
+    "Amount": "194.57"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

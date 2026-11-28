@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-812789808bdd69fb49cf",
+ "filename": "account_holder-ACCT-965908590196.html",
+ "sha256": "0b7bb63b44350753ab08bf58473ae122d486ceec48134a99343f621a899a54e8",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-4bb278c53d353118",
+   "document_id": "doc-812789808bdd69fb49cf",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-965908590196",
+   "value": "ACCT-965908590196",
+   "date": null,
+   "quote": "Account: ACCT-965908590196",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-594678a3e6053c42",
+   "document_id": "doc-812789808bdd69fb49cf",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Rinhaven Castings Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-965908590196",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Rinhaven Castings Corp",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6e1f62fdcc3450f7",
+   "document_id": "doc-812789808bdd69fb49cf",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-965908590196",
+   "value": "3834 Cooper Street; Brightwater",
+   "date": null,
+   "quote": "Holder address: 3834 Cooper Street; Brightwater",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fd61ebc635af2ef8",
+   "document_id": "doc-812789808bdd69fb49cf",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-965908590196",
+   "value": "Brightwater Mutual",
+   "date": null,
+   "quote": "Bank: Brightwater Mutual",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

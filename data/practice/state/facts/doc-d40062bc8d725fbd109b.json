@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-d40062bc8d725fbd109b",
+ "filename": "payee_setup-ACCT-869315415952.html",
+ "sha256": "dde95b3ed12e22c4473492074771f399e8dde5982244b211d88724646aa46c00",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-e427b0fc227400e9",
+   "document_id": "doc-d40062bc8d725fbd109b",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-869315415952",
+   "value": "ACCT-869315415952",
+   "date": null,
+   "quote": "Account: ACCT-869315415952",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d28dac6b0e911507",
+   "document_id": "doc-d40062bc8d725fbd109b",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Braxley Bearings Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-869315415952",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Braxley Bearings Co",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e9387161dafca3c6",
+   "document_id": "doc-d40062bc8d725fbd109b",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-869315415952",
+   "value": "8047 Station Road; Eastmere",
+   "date": null,
+   "quote": "Address as keyed: 8047 Station Road; Eastmere",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-01d9bb59b7f95828",
+   "document_id": "doc-d40062bc8d725fbd109b",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-869315415952",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4fc9db4e7e27c009",
+   "document_id": "doc-d40062bc8d725fbd109b",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-869315415952",
+   "value": "2025-01-07",
+   "date": "2025-01-07",
+   "quote": "First paid on: 2025-01-07",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1701b754c6f05d2b",
+   "document_id": "doc-d40062bc8d725fbd109b",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-869315415952",
+   "value": "GJ-2025-0000376",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000376",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

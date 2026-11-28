@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-c7c01a98480c51821d96",
+ "filename": "payee_setup-ACCT-428877598927.html",
+ "sha256": "4ae4aa448db25d809e68f88c7fc109d5fd18bf47fef2734578d08c186d5f0e56",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-631c15a42e9902ff",
+   "document_id": "doc-c7c01a98480c51821d96",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-428877598927",
+   "value": "ACCT-428877598927",
+   "date": null,
+   "quote": "Account: ACCT-428877598927",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c20ef3b18e88053a",
+   "document_id": "doc-c7c01a98480c51821d96",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Camdale Composites LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-428877598927",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Camdale Composites LLC",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f4e5f7a35e8e69a0",
+   "document_id": "doc-c7c01a98480c51821d96",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-428877598927",
+   "value": "6546 Juniper Lane; Dunmore",
+   "date": null,
+   "quote": "Address as keyed: 6546 Juniper Lane; Dunmore",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-12dfecfb84346be3",
+   "document_id": "doc-c7c01a98480c51821d96",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-428877598927",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ba131637b8ca3697",
+   "document_id": "doc-c7c01a98480c51821d96",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-428877598927",
+   "value": "2025-01-14",
+   "date": "2025-01-14",
+   "quote": "First paid on: 2025-01-14",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d1a901519e2a7e3e",
+   "document_id": "doc-c7c01a98480c51821d96",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-428877598927",
+   "value": "GJ-2025-0000973",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000973",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

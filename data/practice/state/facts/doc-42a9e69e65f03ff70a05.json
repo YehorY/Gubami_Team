@@ -1,0 +1,263 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-42a9e69e65f03ff70a05",
+ "filename": "entry_correspondence-1340.html",
+ "sha256": "b1f25bd21299e6b8c29b9429cc9527c816f752962decfeb25b500317ad316f55",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-07e02dd62454c604",
+   "document_id": "doc-42a9e69e65f03ff70a05",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0001340",
+   "value": "GJ-2025-0001340, EC-5255, p-00060",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0001340, EC-5255, p-00060",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f75dc96405314a54",
+   "document_id": "doc-42a9e69e65f03ff70a05",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0001340",
+   "value": "2",
+   "date": null,
+   "quote": "Messages found: 2",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c608adb54be8be5d",
+   "document_id": "doc-42a9e69e65f03ff70a05",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0001340",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7cc7828af27de9f9",
+   "document_id": "doc-42a9e69e65f03ff70a05",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Peter T. Greenmore (p-00060)",
+   "value": "Claim EC-5824",
+   "date": "2025-05-15",
+   "quote": "Claim EC-5824 is approved and will be reimbursed in the next run.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Claim EC-5824",
+    "At": "2025-05-15T17:30",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Peter T. Greenmore (p-00060)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c95a34d41a3249e4",
+   "document_id": "doc-42a9e69e65f03ff70a05",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Peter T. Greenmore",
+   "person_id": "p-00060",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Claim EC-5824",
+   "date": "2025-05-15",
+   "quote": "Claim EC-5824 is approved and will be reimbursed in the next run.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Claim EC-5824",
+    "At": "2025-05-15T17:30",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Peter T. Greenmore (p-00060)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-05783d0734305f91",
+   "document_id": "doc-42a9e69e65f03ff70a05",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Peter T. Greenmore (p-00060)",
+   "value": "Claim EC-6950",
+   "date": "2025-11-19",
+   "quote": "Claim EC-6950 is approved and will be reimbursed in the next run.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Claim EC-6950",
+    "At": "2025-11-19T17:36",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Peter T. Greenmore (p-00060)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dc7b243df4fc0e9a",
+   "document_id": "doc-42a9e69e65f03ff70a05",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Peter T. Greenmore",
+   "person_id": "p-00060",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Claim EC-6950",
+   "date": "2025-11-19",
+   "quote": "Claim EC-6950 is approved and will be reimbursed in the next run.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Claim EC-6950",
+    "At": "2025-11-19T17:36",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Peter T. Greenmore (p-00060)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-14290171662ec485",
+   "document_id": "doc-42a9e69e65f03ff70a05",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Peter T. Greenmore (p-00060)",
+   "value": "States that claim EC-5824 is approved and will be reimbursed in the next run.",
+   "date": "2025-05-15",
+   "quote": "Claim EC-5824 is approved and will be reimbursed in the next run.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-251ad99340801bf1",
+   "document_id": "doc-42a9e69e65f03ff70a05",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Peter T. Greenmore (p-00060)",
+   "value": "States that claim EC-6950 is approved and will be reimbursed in the next run.",
+   "date": "2025-11-19",
+   "quote": "Claim EC-6950 is approved and will be reimbursed in the next run.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:16:40Z",
+   "sha256": "b1f25bd21299e6b8c29b9429cc9527c816f752962decfeb25b500317ad316f55",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick (p-00159)",
+     "label": null,
+     "value": "States that claim EC-5824 is approved and will be reimbursed in the next run.",
+     "counterparty": null,
+     "date": "2025-05-15 17:30",
+     "quote": "Claim EC-5824 is approved and will be reimbursed in the next run.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick (p-00159)",
+     "label": null,
+     "value": "States that claim EC-6950 is approved and will be reimbursed in the next run.",
+     "counterparty": null,
+     "date": "2025-11-19 17:36",
+     "quote": "Claim EC-6950 is approved and will be reimbursed in the next run.",
+     "message_index": 2
+    }
+   ]
+  }
+ }
+}

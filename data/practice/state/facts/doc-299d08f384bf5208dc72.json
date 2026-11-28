@@ -1,0 +1,349 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-299d08f384bf5208dc72",
+ "filename": "entry_correspondence-38572.html",
+ "sha256": "5f541c231e0540065bede98e5e01470e8c1e7afa6fa4cb61d9c605595fe9f433",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-850589857168f8c1",
+   "document_id": "doc-299d08f384bf5208dc72",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0038572",
+   "value": "GJ-2025-0038572, GJ-2025-0040299, 453079, PO-66376, supplier-00152",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0038572, GJ-2025-0040299, 453079, PO-66376, supplier-00152",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c2294246a91af60a",
+   "document_id": "doc-299d08f384bf5208dc72",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0038572",
+   "value": "3",
+   "date": null,
+   "quote": "Messages found: 3",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-df4b903ae55b51eb",
+   "document_id": "doc-299d08f384bf5208dc72",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0038572",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a0a9d5293a0e2139",
+   "document_id": "doc-299d08f384bf5208dc72",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Nora S. Keston (p-00105)",
+   "value": "Receipt confirmation PO-64972",
+   "date": "2025-09-23",
+   "quote": "Please confirm the goods or services for PO-64972 were received so the invoice can be released.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Receipt confirmation PO-64972",
+    "At": "2025-09-23T17:03",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Nora S. Keston (p-00105)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1cf44a4ad61c4092",
+   "document_id": "doc-299d08f384bf5208dc72",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Receipt confirmation PO-64972",
+   "date": "2025-09-23",
+   "quote": "Please confirm the goods or services for PO-64972 were received so the invoice can be released.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Receipt confirmation PO-64972",
+    "At": "2025-09-23T17:03",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Nora S. Keston (p-00105)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ef608c6445e92c83",
+   "document_id": "doc-299d08f384bf5208dc72",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Nora S. Keston (p-00105)",
+   "value": "Deliveries Monwell Optics Co",
+   "date": "2025-10-17",
+   "quote": "No delivery from Monwell Optics Co has been booked through stores this month. Where is it being received?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Deliveries Monwell Optics Co",
+    "At": "2025-10-17T16:40",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Nora S. Keston (p-00105)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-57cb3f443ee88345",
+   "document_id": "doc-299d08f384bf5208dc72",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Deliveries Monwell Optics Co",
+   "date": "2025-10-17",
+   "quote": "No delivery from Monwell Optics Co has been booked through stores this month. Where is it being received?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Deliveries Monwell Optics Co",
+    "At": "2025-10-17T16:40",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Nora S. Keston (p-00105)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1be0beb85ce1696b",
+   "document_id": "doc-299d08f384bf5208dc72",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Re: Deliveries Monwell Optics Co",
+   "date": "2025-10-17",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Re: Deliveries Monwell Optics Co",
+    "At": "2025-10-17T17:05",
+    "From": "Nora S. Keston (p-00105)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aac3ca640e08f610",
+   "document_id": "doc-299d08f384bf5208dc72",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Nora S. Keston (p-00105)",
+   "value": "Re: Deliveries Monwell Optics Co",
+   "date": "2025-10-17",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Re: Deliveries Monwell Optics Co",
+    "At": "2025-10-17T17:05",
+    "From": "Nora S. Keston (p-00105)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d87f4d0b4f105b5c",
+   "document_id": "doc-299d08f384bf5208dc72",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Nora S. Keston (p-00105)",
+   "value": "Requests confirmation that goods or services for PO-64972 were received.",
+   "date": "2025-09-23",
+   "quote": "Please confirm the goods or services for PO-64972 were received so the invoice can be released.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-923e5005b2a823e6",
+   "document_id": "doc-299d08f384bf5208dc72",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Monwell Optics Co",
+   "value": "States that no delivery from Monwell Optics Co has been booked through stores this month.",
+   "date": "2025-10-17",
+   "quote": "No delivery from Monwell Optics Co has been booked through stores this month.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-489e8d03e39d540c",
+   "document_id": "doc-299d08f384bf5208dc72",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "States that the delivery was made direct to site and the receipt is signed and attached to the order.",
+   "date": "2025-10-17",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 3 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:18:20Z",
+   "sha256": "5f541c231e0540065bede98e5e01470e8c1e7afa6fa4cb61d9c605595fe9f433",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Mei P. Hartson (p-00169)",
+     "label": null,
+     "value": "Requests confirmation that goods or services for PO-64972 were received.",
+     "counterparty": "Nora S. Keston (p-00105)",
+     "date": "2025-09-23 17:03",
+     "quote": "Please confirm the goods or services for PO-64972 were received so the invoice can be released.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar S. Stockwick (p-00012)",
+     "label": null,
+     "value": "States that no delivery from Monwell Optics Co has been booked through stores this month.",
+     "counterparty": "Monwell Optics Co",
+     "date": "2025-10-17 16:40",
+     "quote": "No delivery from Monwell Optics Co has been booked through stores this month.",
+     "message_index": 2
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Nora S. Keston (p-00105)",
+     "label": null,
+     "value": "States that the delivery was made direct to site and the receipt is signed and attached to the order.",
+     "counterparty": null,
+     "date": "2025-10-17 17:05",
+     "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+     "message_index": 3
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,510 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-fbd1936e02615e10ee03",
+ "filename": "purchase_order-446.pdf",
+ "sha256": "8c513744ee40931539be8bb07dbbfbd6f77794a71e80339d9177815bd9f62140",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Galmark Freight Ltd' at page 1 line 12-13; Gemini did not confirm it",
+  "review: the parser read party 'Spares depot' at page 1 line 12-13; Gemini did not confirm it",
+  "review: the parser read requested_by 'Omar S. Stockwick' at page 1 line 14; Gemini did not confirm it",
+  "review: the parser read person_mention 'Omar S. Stockwick Port Sorrel Wexcombe REG-74963666' at text p-00012 #1; Gemini did not confirm it",
+  "review: Gemini read 3 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-4193a2709b1e2e2a",
+   "document_id": "doc-fbd1936e02615e10ee03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60263",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc. (REG-13394393)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-62a7bdd5e149e72d",
+   "document_id": "doc-fbd1936e02615e10ee03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60263",
+   "value": "PO-60263",
+   "date": null,
+   "quote": "No.: PO-60263",
+   "locator": "page 1 line 4",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5c8bd7b3112ad4d6",
+   "document_id": "doc-fbd1936e02615e10ee03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "date",
+   "label": "Order date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60263",
+   "value": "2024-12-22",
+   "date": "2024-12-22",
+   "quote": "Order date: 2024-12-22",
+   "locator": "page 1 line 5",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8bfbfdb076ba303a",
+   "document_id": "doc-fbd1936e02615e10ee03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60263",
+   "value": "supplier-00180",
+   "date": null,
+   "quote": "Supplier ID: supplier-00180",
+   "locator": "page 1 line 12",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-062c975ac2d9f4a1",
+   "document_id": "doc-fbd1936e02615e10ee03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "party",
+   "label": "SUPPLIER",
+   "subject_name": "Galmark Freight Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60263",
+   "value": null,
+   "date": null,
+   "quote": "SUPPLIER: Galmark Freight Ltd",
+   "locator": "page 1 line 12-13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-0afc7a1478d76a76",
+   "document_id": "doc-fbd1936e02615e10ee03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "party",
+   "label": "SHIP TO",
+   "subject_name": "Spares depot",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60263",
+   "value": null,
+   "date": null,
+   "quote": "SHIP TO: Spares depot",
+   "locator": "page 1 line 12-13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-73b6e8fe6e1b2646",
+   "document_id": "doc-fbd1936e02615e10ee03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60263",
+   "value": "services",
+   "date": null,
+   "quote": "Category: services",
+   "locator": "page 1 line 13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a710a18557668d92",
+   "document_id": "doc-fbd1936e02615e10ee03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "requested_by",
+   "label": "Requested by",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "name",
+   "counterparty": "PO-60263",
+   "value": null,
+   "date": null,
+   "quote": "Requested by: Omar S. Stockwick",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-6eb68bc3e330d83e",
+   "document_id": "doc-fbd1936e02615e10ee03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60263",
+   "value": "15 days",
+   "date": null,
+   "quote": "Payment terms: 15 days",
+   "locator": "page 1 line 17",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2e1edea54496929b",
+   "document_id": "doc-fbd1936e02615e10ee03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "amount",
+   "label": "Order total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60263",
+   "value": "4258.57",
+   "date": null,
+   "quote": "Order total: USD 4,258.57",
+   "locator": "page 1 line 29",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1ba561a860ab2da7",
+   "document_id": "doc-fbd1936e02615e10ee03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60263",
+   "value": "S00180-01",
+   "date": null,
+   "quote": "S00180-01 | Oversize transport | 5 job | 851.71 | 4,258.55",
+   "locator": "page 1 table 22 row 1",
+   "details": {
+    "ITEM": "S00180-01",
+    "DESCRIPTION": "Oversize transport",
+    "QUANTITY": "5 job",
+    "UNIT PRICE": "851.71",
+    "AMOUNT": "4258.55"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2ce5381db07bc919",
+   "document_id": "doc-fbd1936e02615e10ee03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60263",
+   "value": "EXP",
+   "date": null,
+   "quote": "EXP | Expenses recharged | 1 lot | 0.02 | 0.02",
+   "locator": "page 1 table 22 row 2",
+   "details": {
+    "ITEM": "EXP",
+    "DESCRIPTION": "Expenses recharged",
+    "QUANTITY": "1 lot",
+    "UNIT PRICE": "0.02",
+    "AMOUNT": "0.02"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9647dfa7b97a4c8d",
+   "document_id": "doc-fbd1936e02615e10ee03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "person_mention",
+   "label": null,
+   "subject_name": "Omar S. Stockwick Port Sorrel Wexcombe REG-74963666",
+   "person_id": "p-00012",
+   "resolution": "id_name_mismatch",
+   "counterparty": "PO-60263",
+   "value": null,
+   "date": null,
+   "quote": "Omar S. Stockwick Port Sorrel Wexcombe REG-74963666 (p-00012)",
+   "locator": "text p-00012 #1",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-2b8cc8e4104533d7",
+   "document_id": "doc-fbd1936e02615e10ee03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "party",
+   "label": "SUPPLIER",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60263",
+   "value": null,
+   "date": null,
+   "quote": "SUPPLIER Galmark Freight Ltd",
+   "locator": "llm SUPPLIER",
+   "details": {
+    "quote_match": "pair"
+   },
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-ee87358f3f4ea336",
+   "document_id": "doc-fbd1936e02615e10ee03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "party",
+   "label": "SHIP TO",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60263",
+   "value": null,
+   "date": null,
+   "quote": "SHIP TO Spares depot",
+   "locator": "llm SHIP TO",
+   "details": {
+    "quote_match": "pair"
+   },
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-4c72c9c8b9a71e2e",
+   "document_id": "doc-fbd1936e02615e10ee03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "field",
+   "label": "Delivery terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60263",
+   "value": "None recorded",
+   "date": null,
+   "quote": "Delivery terms None recorded",
+   "locator": "llm Delivery terms",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:17:24Z",
+   "sha256": "8c513744ee40931539be8bb07dbbfbd6f77794a71e80339d9177815bd9f62140",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": "REG-13394393",
+     "counterparty": null,
+     "date": null,
+     "quote": "Anron Manufacturing, Inc. 7751 Birch Road Wexcombe REG-13394393",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "No.",
+     "value": "PO-60263",
+     "counterparty": null,
+     "date": null,
+     "quote": "No. PO-60263",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Order date",
+     "value": "2024-12-22",
+     "counterparty": null,
+     "date": null,
+     "quote": "Order date 2024-12-22",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "SUPPLIER",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "SUPPLIER Galmark Freight Ltd",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "SHIP TO",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "SHIP TO Spares depot",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Supplier ID",
+     "value": "supplier-00180",
+     "counterparty": null,
+     "date": null,
+     "quote": "Supplier ID supplier-00180",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Category",
+     "value": "services",
+     "counterparty": null,
+     "date": null,
+     "quote": "Category services",
+     "message_index": null
+    },
+    {
+     "kind": "requested_by",
+     "subject_name": "Omar S. Stockwick (p-00012)",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Requested by Omar S. Stockwick (p-00012)",
+     "message_index": null
+    },
+    {
+     "kind": "payment_terms",
+     "subject_name": null,
+     "label": "Payment terms",
+     "value": "15 days",
+     "counterparty": null,
+     "date": null,
+     "quote": "Payment terms 15 days",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Delivery terms",
+     "value": "None recorded",
+     "counterparty": null,
+     "date": null,
+     "quote": "Delivery terms None recorded",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Order total",
+     "value": "USD 4,258.57",
+     "counterparty": null,
+     "date": null,
+     "quote": "Order total USD 4,258.57",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

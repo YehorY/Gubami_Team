@@ -1,0 +1,124 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-f67824cb50270f55ac0f",
+ "filename": "goods_receipt-24040.html",
+ "sha256": "e02c40510e736593cb1221063a35b13fcc30fe4e9d552f29f9d5f0e584a292e8",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-94c9cc2f145857e3",
+   "document_id": "doc-f67824cb50270f55ac0f",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64060",
+   "value": "PO-64060",
+   "date": null,
+   "quote": "Purchase order: PO-64060",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-222f4d6c901de220",
+   "document_id": "doc-f67824cb50270f55ac0f",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64060",
+   "value": "2025-08-03",
+   "date": "2025-08-03",
+   "quote": "Accepted on: 2025-08-03",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-12ea4714ad94de05",
+   "document_id": "doc-f67824cb50270f55ac0f",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Ravmark Optics Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64060",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Ravmark Optics Ltd",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6c10f7b4870f8315",
+   "document_id": "doc-f67824cb50270f55ac0f",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64060",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bfb6b9547760c0f5",
+   "document_id": "doc-f67824cb50270f55ac0f",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "PO-64060",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Tara C. Hartwood (p-00155)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

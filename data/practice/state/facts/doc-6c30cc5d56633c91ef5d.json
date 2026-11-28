@@ -1,0 +1,177 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-6c30cc5d56633c91ef5d",
+ "filename": "entry_correspondence-30675.html",
+ "sha256": "a997257028a99d5554cc58e05dd03f28a0e392b8eb51fcecd1fc369051f407e7",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-a930cb53076b7e4a",
+   "document_id": "doc-6c30cc5d56633c91ef5d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0030675",
+   "value": "GJ-2025-0030675, GJ-2025-0036644, SI-586075, PO-65146, supplier-00119",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0030675, GJ-2025-0036644, SI-586075, PO-65146, supplier-00119",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b0a16a86b89d3b91",
+   "document_id": "doc-6c30cc5d56633c91ef5d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0030675",
+   "value": "1",
+   "date": null,
+   "quote": "Messages found: 1",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a6aa02ecd6dd5ec3",
+   "document_id": "doc-6c30cc5d56633c91ef5d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0030675",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b38b192575def25b",
+   "document_id": "doc-6c30cc5d56633c91ef5d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Peter T. Greenmore (p-00060)",
+   "value": "Receipt confirmation PO-61952",
+   "date": "2025-04-10",
+   "quote": "Please confirm the goods or services for PO-61952 were received so the invoice can be released.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Receipt confirmation PO-61952",
+    "At": "2025-04-10T14:31",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Peter T. Greenmore (p-00060)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6464b28b610f9a46",
+   "document_id": "doc-6c30cc5d56633c91ef5d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Peter T. Greenmore",
+   "person_id": "p-00060",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Receipt confirmation PO-61952",
+   "date": "2025-04-10",
+   "quote": "Please confirm the goods or services for PO-61952 were received so the invoice can be released.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Receipt confirmation PO-61952",
+    "At": "2025-04-10T14:31",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Peter T. Greenmore (p-00060)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-402fcd0a2d5fd922",
+   "document_id": "doc-6c30cc5d56633c91ef5d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Peter T. Greenmore (p-00060)",
+   "value": "Requests confirmation that the goods or services for PO-61952 were received.",
+   "date": "2025-04-10",
+   "quote": "Please confirm the goods or services for PO-61952 were received so the invoice can be released.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:18:10Z",
+   "sha256": "a997257028a99d5554cc58e05dd03f28a0e392b8eb51fcecd1fc369051f407e7",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Mei P. Hartson (p-00169)",
+     "label": null,
+     "value": "Requests confirmation that the goods or services for PO-61952 were received.",
+     "counterparty": "Peter T. Greenmore (p-00060)",
+     "date": "2025-04-10",
+     "quote": "Please confirm the goods or services for PO-61952 were received so the invoice can be released.",
+     "message_index": 1
+    }
+   ]
+  }
+ }
+}

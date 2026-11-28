@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-655ac5dcc69b28a017dd",
+ "filename": "payee_setup-ACCT-552762372352.html",
+ "sha256": "24d0748abb23b106454e68b00b225d3c188bd150a3be09d635a5fec261054285",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-a64ac4ed7af517b2",
+   "document_id": "doc-655ac5dcc69b28a017dd",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-552762372352",
+   "value": "ACCT-552762372352",
+   "date": null,
+   "quote": "Account: ACCT-552762372352",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0ee058c2aec2666a",
+   "document_id": "doc-655ac5dcc69b28a017dd",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Ulmark Seals Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-552762372352",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Ulmark Seals Co",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-889016d8788bc5c1",
+   "document_id": "doc-655ac5dcc69b28a017dd",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-552762372352",
+   "value": "9750 Orchard Street; Ashby Cross",
+   "date": null,
+   "quote": "Address as keyed: 9750 Orchard Street; Ashby Cross",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e44f630f6ccdaf97",
+   "document_id": "doc-655ac5dcc69b28a017dd",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-552762372352",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-844626576af7d273",
+   "document_id": "doc-655ac5dcc69b28a017dd",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-552762372352",
+   "value": "2025-01-07",
+   "date": "2025-01-07",
+   "quote": "First paid on: 2025-01-07",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-09963c011d9d2b41",
+   "document_id": "doc-655ac5dcc69b28a017dd",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-552762372352",
+   "value": "GJ-2025-0000374",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000374",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

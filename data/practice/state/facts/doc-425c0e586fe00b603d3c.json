@@ -1,0 +1,124 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-425c0e586fe00b603d3c",
+ "filename": "goods_receipt-26059.html",
+ "sha256": "402273b3b393dbed12dae9bbe1c054d64f7bf899cf5393809fcc64f3eaf581ad",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-609be805397a11fb",
+   "document_id": "doc-425c0e586fe00b603d3c",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64411",
+   "value": "PO-64411",
+   "date": null,
+   "quote": "Purchase order: PO-64411",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f33686256110de4f",
+   "document_id": "doc-425c0e586fe00b603d3c",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64411",
+   "value": "2025-07-02",
+   "date": "2025-07-02",
+   "quote": "Accepted on: 2025-07-02",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ff8e4f577f7e5c6f",
+   "document_id": "doc-425c0e586fe00b603d3c",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Ravmill Composites LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64411",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Ravmill Composites LLC",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e024a3bd709d3580",
+   "document_id": "doc-425c0e586fe00b603d3c",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64411",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6c94e8045453bbef",
+   "document_id": "doc-425c0e586fe00b603d3c",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Nora L. Oakford",
+   "person_id": "p-00245",
+   "resolution": "id",
+   "counterparty": "PO-64411",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Nora L. Oakford (p-00245)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

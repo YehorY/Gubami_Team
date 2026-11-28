@@ -1,0 +1,371 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-3e68d925926f9b40fb0b",
+ "filename": "supplier_contract_file-supplier-00071.pdf",
+ "sha256": "d1557d07faef1f1abf9b77c4d5fbbcef6e46d687716c9188cbbecc150c4b673a",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 8 party 1; Gemini did not confirm it",
+  "review: Gemini read 7 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-1b1c66b1bc4db3f0",
+   "document_id": "doc-3e68d925926f9b40fb0b",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00071",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc. (REG-13394393)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cfa1ebf361bb1060",
+   "document_id": "doc-3e68d925926f9b40fb0b",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "field",
+   "label": "Party ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00071",
+   "value": "supplier-00071",
+   "date": null,
+   "quote": "Party ID: supplier-00071",
+   "locator": "page 1 line 1",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8db07b8bf4d9602d",
+   "document_id": "doc-3e68d925926f9b40fb0b",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00071",
+   "value": null,
+   "date": null,
+   "quote": "Party: Anron Manufacturing, Inc.",
+   "locator": "page 1 line 8 party 1",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-24e7c2983636e954",
+   "document_id": "doc-3e68d925926f9b40fb0b",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Selridge Energy Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00071",
+   "value": null,
+   "date": null,
+   "quote": "Party: Selridge Energy Corp",
+   "locator": "page 1 line 8 party 2",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-02fb36afcae9920c",
+   "document_id": "doc-3e68d925926f9b40fb0b",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00071",
+   "value": "7751 Birch Road Wexcombe",
+   "date": null,
+   "quote": "7751 Birch Road Wexcombe",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-177ae653862c9cbe",
+   "document_id": "doc-3e68d925926f9b40fb0b",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "field",
+   "label": "REFERENCE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00071",
+   "value": "None recorded",
+   "date": null,
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded",
+   "locator": "llm REFERENCE",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-d8a2c04a8159dc1a",
+   "document_id": "doc-3e68d925926f9b40fb0b",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "field",
+   "label": "CONTRACT TYPE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00071",
+   "value": "",
+   "date": null,
+   "quote": "CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded -",
+   "locator": "llm CONTRACT TYPE",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-495d6f234640d98c",
+   "document_id": "doc-3e68d925926f9b40fb0b",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "field",
+   "label": "SIGNED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00071",
+   "value": "",
+   "date": null,
+   "quote": "SIGNED ON TERM START TERM END CONTRACT VALUE None recorded - -",
+   "locator": "llm SIGNED ON",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-91de079b3d530d4a",
+   "document_id": "doc-3e68d925926f9b40fb0b",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "field",
+   "label": "TERM START",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00071",
+   "value": "",
+   "date": null,
+   "quote": "TERM START TERM END CONTRACT VALUE None recorded - - -",
+   "locator": "llm TERM START",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-92f7a3908f759097",
+   "document_id": "doc-3e68d925926f9b40fb0b",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "field",
+   "label": "TERM END",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00071",
+   "value": "",
+   "date": null,
+   "quote": "TERM END CONTRACT VALUE None recorded - - - -",
+   "locator": "llm TERM END",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-73680f35b324efb3",
+   "document_id": "doc-3e68d925926f9b40fb0b",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "field",
+   "label": "CONTRACT VALUE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00071",
+   "value": "",
+   "date": null,
+   "quote": "CONTRACT VALUE None recorded - - - - -",
+   "locator": "llm CONTRACT VALUE",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:17:28Z",
+   "sha256": "d1557d07faef1f1abf9b77c4d5fbbcef6e46d687716c9188cbbecc150c4b673a",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": "REG-13394393",
+     "counterparty": null,
+     "date": null,
+     "quote": "Anron Manufacturing, Inc. 7751 Birch Road Wexcombe REG-13394393",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Party ID",
+     "value": "supplier-00071",
+     "counterparty": null,
+     "date": null,
+     "quote": "Party ID supplier-00071",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "7751 Birch Road Wexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "7751 Birch Road Wexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Selridge Energy Corp",
+     "label": "Supplier",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Selridge Energy Corp",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "REFERENCE",
+     "value": "None recorded",
+     "counterparty": null,
+     "date": null,
+     "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "CONTRACT TYPE",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE None recorded -",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "SIGNED ON",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "SIGNED ON TERM START TERM END CONTRACT VALUE None recorded - -",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "TERM START",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "TERM START TERM END CONTRACT VALUE None recorded - - -",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "TERM END",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "TERM END CONTRACT VALUE None recorded - - - -",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "CONTRACT VALUE",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "CONTRACT VALUE None recorded - - - - -",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

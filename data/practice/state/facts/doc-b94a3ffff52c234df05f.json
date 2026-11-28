@@ -1,0 +1,316 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-b94a3ffff52c234df05f",
+ "filename": "supplier_invoice-1641.pdf",
+ "sha256": "3727ccb9999ef2143e16fec0abbc6eaeadb8e44c212836b2c5ebd8255e24ca09",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-e2fcdd3edb54902e",
+   "document_id": "doc-b94a3ffff52c234df05f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Selridge Energy Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "718077",
+   "value": "REG-93501609",
+   "date": null,
+   "quote": "Issuer: Selridge Energy Corp (REG-93501609)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e858af0c06138003",
+   "document_id": "doc-b94a3ffff52c234df05f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "718077",
+   "value": "718077",
+   "date": null,
+   "quote": "No.: 718077",
+   "locator": "page 1 line 4",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d168fcfc0e0b1a10",
+   "document_id": "doc-b94a3ffff52c234df05f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "718077",
+   "value": "2025-01-22",
+   "date": "2025-01-22",
+   "quote": "Date: 2025-01-22",
+   "locator": "page 1 line 5",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-119992b9062d32fd",
+   "document_id": "doc-b94a3ffff52c234df05f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "718077",
+   "value": "PO-60491",
+   "date": null,
+   "quote": "Purchase order: PO-60491",
+   "locator": "page 1 line 12",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-41d0d1be05a1c67d",
+   "document_id": "doc-b94a3ffff52c234df05f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "party",
+   "label": "BILL TO",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "718077",
+   "value": null,
+   "date": null,
+   "quote": "BILL TO: Anron Manufacturing, Inc.",
+   "locator": "page 1 line 12-13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d7307c53d8964aa4",
+   "document_id": "doc-b94a3ffff52c234df05f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "718077",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "page 1 line 13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d6c4e4ea366d9fd5",
+   "document_id": "doc-b94a3ffff52c234df05f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "718077",
+   "value": "2146.12",
+   "date": null,
+   "quote": "Total due: USD 2,146.12",
+   "locator": "page 1 line 27",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0a607b1bf60c8478",
+   "document_id": "doc-b94a3ffff52c234df05f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "718077",
+   "value": "S00071-01",
+   "date": null,
+   "quote": "S00071-01 | Meter service | 3 job | 715.37 | 2,146.11",
+   "locator": "page 1 table 20 row 1",
+   "details": {
+    "ITEM": "S00071-01",
+    "DESCRIPTION": "Meter service",
+    "QUANTITY": "3 job",
+    "UNIT PRICE": "715.37",
+    "AMOUNT": "2146.11"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3d4f3d0fc2478f6c",
+   "document_id": "doc-b94a3ffff52c234df05f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "718077",
+   "value": "EXP",
+   "date": null,
+   "quote": "EXP | Expenses recharged | 1 lot | 0.01 | 0.01",
+   "locator": "page 1 table 20 row 2",
+   "details": {
+    "ITEM": "EXP",
+    "DESCRIPTION": "Expenses recharged",
+    "QUANTITY": "1 lot",
+    "UNIT PRICE": "0.01",
+    "AMOUNT": "0.01"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:17:16Z",
+   "sha256": "3727ccb9999ef2143e16fec0abbc6eaeadb8e44c212836b2c5ebd8255e24ca09",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Selridge Energy Corp",
+     "label": null,
+     "value": "REG-93501609",
+     "counterparty": null,
+     "date": null,
+     "quote": "Selridge Energy Corp\n8693 Chapel Road\nKettering Falls\nREG-93501609",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "No.",
+     "value": "718077",
+     "counterparty": null,
+     "date": null,
+     "quote": "No. 718077",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Date",
+     "value": "2025-01-22",
+     "counterparty": null,
+     "date": null,
+     "quote": "Date 2025-01-22",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": "BILL TO",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "BILL TO\nAnron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "BILL TO",
+     "value": "7751 Birch Road\nWexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "BILL TO\nAnron Manufacturing, Inc.\n7751 Birch Road\nWexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Purchase order",
+     "value": "PO-60491",
+     "counterparty": null,
+     "date": null,
+     "quote": "Purchase order PO-60491",
+     "message_index": null
+    },
+    {
+     "kind": "payment_terms",
+     "subject_name": null,
+     "label": "Payment terms",
+     "value": "30 days",
+     "counterparty": null,
+     "date": null,
+     "quote": "Payment terms 30 days",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total due",
+     "value": "USD 2,146.12",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total due USD 2,146.12",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

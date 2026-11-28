@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-6bb924f351aa916ac321",
+ "filename": "account_holder-ACCT-314115309119.html",
+ "sha256": "12bd5f345622152646452dbc1d62a1aaa02800273151f845e70d28616cf92a1f",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-fc86ed8e62ec8ed3",
+   "document_id": "doc-6bb924f351aa916ac321",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-314115309119",
+   "value": "ACCT-314115309119",
+   "date": null,
+   "quote": "Account: ACCT-314115309119",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-643299dac659f0a3",
+   "document_id": "doc-6bb924f351aa916ac321",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Falvard Propellant Systems Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-314115309119",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Falvard Propellant Systems Inc",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-30f9a8f0e0f781e7",
+   "document_id": "doc-6bb924f351aa916ac321",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-314115309119",
+   "value": "691 Larch Avenue; Eastmere",
+   "date": null,
+   "quote": "Holder address: 691 Larch Avenue; Eastmere",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2ad26b4ff7575bb4",
+   "document_id": "doc-6bb924f351aa916ac321",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-314115309119",
+   "value": "Marlow National Bank",
+   "date": null,
+   "quote": "Bank: Marlow National Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

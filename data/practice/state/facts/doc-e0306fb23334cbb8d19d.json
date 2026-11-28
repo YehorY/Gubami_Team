@@ -1,0 +1,242 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-e0306fb23334cbb8d19d",
+ "filename": "registry_extract-REG-78405387.html",
+ "sha256": "3a59451b02ee9d35ebc5237be8fc74fba4e30a7fd0d8f33af9530831dbf50caf",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-50ae5c7a0f7dadd7",
+   "document_id": "doc-e0306fb23334cbb8d19d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Calder",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-78405387",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Calder",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c6a0bbaf4fa1ea51",
+   "document_id": "doc-e0306fb23334cbb8d19d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-78405387",
+   "value": "REG-78405387",
+   "date": null,
+   "quote": "Registration number: REG-78405387",
+   "locator": "inline \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-21aba854413dea4a",
+   "document_id": "doc-e0306fb23334cbb8d19d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Merrshire Radiation Electronics Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-78405387",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Merrshire Radiation Electronics Co",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-06a7458d1d1c4584",
+   "document_id": "doc-e0306fb23334cbb8d19d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-78405387",
+   "value": "General partnership",
+   "date": null,
+   "quote": "Legal form: General partnership",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9eebeccdef3f0a28",
+   "document_id": "doc-e0306fb23334cbb8d19d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-78405387",
+   "value": "State of Calder",
+   "date": null,
+   "quote": "Jurisdiction: State of Calder",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fe4d571ca0419c0f",
+   "document_id": "doc-e0306fb23334cbb8d19d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-78405387",
+   "value": "1997-12-17",
+   "date": "1997-12-17",
+   "quote": "Incorporated on: 12/17/1997",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9f2db04cf8eaea34",
+   "document_id": "doc-e0306fb23334cbb8d19d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-78405387",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7daf45050a812ccc",
+   "document_id": "doc-e0306fb23334cbb8d19d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-78405387",
+   "value": "4676 Bridge Lane; Dunmore",
+   "date": null,
+   "quote": "Registered address: 4676 Bridge Lane; Dunmore",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-439e6df501b197d1",
+   "document_id": "doc-e0306fb23334cbb8d19d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Clara C. Evercombe",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Merrshire Radiation Electronics Co",
+   "value": "50 percent",
+   "date": "1997-12-17",
+   "quote": "Clara C. Evercombe | 50 percent | 12/17/1997",
+   "locator": "lines \"Partners\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Clara C. Evercombe",
+    "Holding": "50 percent",
+    "Since": "1997-12-17"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5cddfc99e5a6a3be",
+   "document_id": "doc-e0306fb23334cbb8d19d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Jonas R. Bexwell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Merrshire Radiation Electronics Co",
+   "value": "50 percent",
+   "date": "1997-12-17",
+   "quote": "Jonas R. Bexwell | 50 percent | 12/17/1997",
+   "locator": "lines \"Partners\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Jonas R. Bexwell",
+    "Holding": "50 percent",
+    "Since": "1997-12-17"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

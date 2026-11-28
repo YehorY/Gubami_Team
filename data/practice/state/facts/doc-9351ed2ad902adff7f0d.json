@@ -1,0 +1,198 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-9351ed2ad902adff7f0d",
+ "filename": "vendor_change_history-supplier-00201.csv",
+ "sha256": "bcb6fa96ec0145f0cc26649deb701b01b7bed0783e7555ce3811cc263c469ab6",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-7f724a558279f093",
+   "document_id": "doc-9351ed2ad902adff7f0d",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00201",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b7caa79964820409",
+   "document_id": "doc-9351ed2ad902adff7f0d",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00201",
+   "value": "supplier-00201",
+   "date": null,
+   "quote": "Supplier ID: supplier-00201",
+   "locator": "header \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0b6ac5d25b1da8c3",
+   "document_id": "doc-9351ed2ad902adff7f0d",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Wexfield Actuators Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00201",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Wexfield Actuators Corp",
+   "locator": "header \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2275610e30bbeabf",
+   "document_id": "doc-9351ed2ad902adff7f0d",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "date",
+   "label": "Onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00201",
+   "value": "2023-10-18",
+   "date": "2023-10-18",
+   "quote": "Onboarded on: 2023-10-18",
+   "locator": "header \"Onboarded on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-077034a4bfbd6202",
+   "document_id": "doc-9351ed2ad902adff7f0d",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "date",
+   "label": "Effective on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00201",
+   "value": "2025-02-05",
+   "date": "2025-02-05",
+   "quote": "Effective on: 2025-02-05",
+   "locator": "table 1 row 1 col \"Effective on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-419398c788b51d48",
+   "document_id": "doc-9351ed2ad902adff7f0d",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "payee_account",
+   "label": "New remittance account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00201",
+   "value": "ACCT-935961600317",
+   "date": null,
+   "quote": "2025-02-05 | ACCT-935961600317 | receivables assigned to a factoring bank; remit to assignee",
+   "locator": "table 1 row 1 col \"New remittance account\"",
+   "details": {
+    "Effective on": "2025-02-05",
+    "New remittance account": "ACCT-935961600317",
+    "Reason given": "receivables assigned to a factoring bank; remit to assignee"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1909786e3f80c253",
+   "document_id": "doc-9351ed2ad902adff7f0d",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "field",
+   "label": "Reason given",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00201",
+   "value": "receivables assigned to a factoring bank; remit to assignee",
+   "date": null,
+   "quote": "Reason given: receivables assigned to a factoring bank; remit to assignee",
+   "locator": "table 1 row 1 col \"Reason given\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-153698a598ec3427",
+   "document_id": "doc-9351ed2ad902adff7f0d",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "line",
+   "label": "Effective on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00201",
+   "value": "2025-02-05",
+   "date": "2025-02-05",
+   "quote": "2025-02-05 | ACCT-935961600317 | receivables assigned to a factoring bank; remit to assignee",
+   "locator": "table 1 row 1",
+   "details": {
+    "Effective on": "2025-02-05",
+    "New remittance account": "ACCT-935961600317",
+    "Reason given": "receivables assigned to a factoring bank; remit to assignee"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

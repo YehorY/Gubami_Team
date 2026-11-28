@@ -1,0 +1,290 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-ebc75cb8ae112958f9c8",
+ "filename": "journal_voucher-44179.csv",
+ "sha256": "e9fe31bcf6aa929cfc0c03b8f5ad5d97dfecba67b77e08b2302921c7be9b8c2a",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-e068d50974b5e978",
+   "document_id": "doc-ebc75cb8ae112958f9c8",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2026-0044179"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-003238",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5ee4b2c53a47b00f",
+   "document_id": "doc-ebc75cb8ae112958f9c8",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2026-0044179"
+   ],
+   "kind": "field",
+   "label": "Voucher",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-003238",
+   "value": "JV-003238",
+   "date": null,
+   "quote": "Voucher: JV-003238",
+   "locator": "header \"Voucher\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-05c7803fdbc0d9c8",
+   "document_id": "doc-ebc75cb8ae112958f9c8",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2026-0044179"
+   ],
+   "kind": "date",
+   "label": "Posting date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-003238",
+   "value": "2026-01-26",
+   "date": "2026-01-26",
+   "quote": "Posting date: 2026-01-26",
+   "locator": "header \"Posting date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8b6f1f5c3929d066",
+   "document_id": "doc-ebc75cb8ae112958f9c8",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2026-0044179"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-003238",
+   "value": "GJ-2026-0044179",
+   "date": null,
+   "quote": "Journal entry: GJ-2026-0044179",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0d56f41385ddcfb6",
+   "document_id": "doc-ebc75cb8ae112958f9c8",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2026-0044179"
+   ],
+   "kind": "field",
+   "label": "Journal type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-003238",
+   "value": "transfer",
+   "date": null,
+   "quote": "Journal type: transfer",
+   "locator": "header \"Journal type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-58be333924bd50db",
+   "document_id": "doc-ebc75cb8ae112958f9c8",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2026-0044179"
+   ],
+   "kind": "field",
+   "label": "Purpose",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-003238",
+   "value": "Fund payroll account for 2026-01",
+   "date": null,
+   "quote": "Purpose: Fund payroll account for 2026-01",
+   "locator": "header \"Purpose\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-300cc747ad2d2988",
+   "document_id": "doc-ebc75cb8ae112958f9c8",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2026-0044179"
+   ],
+   "kind": "field",
+   "label": "Reason",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-003238",
+   "value": "Fund payroll account for 2026-01",
+   "date": null,
+   "quote": "Reason: Fund payroll account for 2026-01",
+   "locator": "header \"Reason\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-96732c5e1142248b",
+   "document_id": "doc-ebc75cb8ae112958f9c8",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2026-0044179"
+   ],
+   "kind": "prepared_by",
+   "label": "Prepared by",
+   "subject_name": "SYSTEM",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-003238",
+   "value": null,
+   "date": null,
+   "quote": "Prepared by: SYSTEM",
+   "locator": "header \"Prepared by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6d5fe0f1c2883218",
+   "document_id": "doc-ebc75cb8ae112958f9c8",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2026-0044179"
+   ],
+   "kind": "field",
+   "label": "Approval route",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-003238",
+   "value": "workflow",
+   "date": null,
+   "quote": "Approval route: workflow",
+   "locator": "header \"Approval route\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8fc5eb490305055a",
+   "document_id": "doc-ebc75cb8ae112958f9c8",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2026-0044179"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-003238",
+   "value": "CASH 002 Payroll bank account",
+   "date": null,
+   "quote": "CASH 002 Payroll bank account | 1785198.69 | ",
+   "locator": "table 1 row 1",
+   "details": {
+    "Account": "CASH 002 Payroll bank account",
+    "Debit": "1785198.69",
+    "Credit": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bc89f8d282092376",
+   "document_id": "doc-ebc75cb8ae112958f9c8",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2026-0044179"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-003238",
+   "value": "CASH 001 Cash",
+   "date": null,
+   "quote": "CASH 001 Cash |  | 1785198.69",
+   "locator": "table 1 row 2",
+   "details": {
+    "Account": "CASH 001 Cash",
+    "Debit": "",
+    "Credit": "1785198.69"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-454a496c89984ac0",
+   "document_id": "doc-ebc75cb8ae112958f9c8",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2026-0044179"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-003238",
+   "value": "Total",
+   "date": null,
+   "quote": "Total | 1785198.69 | 1785198.69",
+   "locator": "table 1 row 3",
+   "details": {
+    "Account": "Total",
+    "Debit": "1785198.69",
+    "Credit": "1785198.69"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

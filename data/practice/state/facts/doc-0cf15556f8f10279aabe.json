@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-0cf15556f8f10279aabe",
+ "filename": "account_holder-ACCT-653214753505.html",
+ "sha256": "ebce0377b3a32f6088398a22a439c56e4f68a7d6f3e4065a2994fd9f650c6a52",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-149e45bf2a873711",
+   "document_id": "doc-0cf15556f8f10279aabe",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-653214753505",
+   "value": "ACCT-653214753505",
+   "date": null,
+   "quote": "Account: ACCT-653214753505",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e1be074726b4ac08",
+   "document_id": "doc-0cf15556f8f10279aabe",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Pellbar Power Systems Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-653214753505",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Pellbar Power Systems Ltd",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-714f5a28f936c2c3",
+   "document_id": "doc-0cf15556f8f10279aabe",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-653214753505",
+   "value": "9721 Weaver Road; Harlow Bay",
+   "date": null,
+   "quote": "Holder address: 9721 Weaver Road; Harlow Bay",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ea60c55ccd1ec86d",
+   "document_id": "doc-0cf15556f8f10279aabe",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-653214753505",
+   "value": "Harlow Commercial Bank",
+   "date": null,
+   "quote": "Bank: Harlow Commercial Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

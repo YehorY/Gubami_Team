@@ -1,0 +1,412 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-a58384fff99b6c1f45d5",
+ "filename": "purchase_order-16655.html",
+ "sha256": "45ef9ac6a35cd31ef93d489aa306db21daec935a8a1de94bf1119e5473c4d61a",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-77cd92181362005a",
+   "document_id": "doc-a58384fff99b6c1f45d5",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c8b7dc00368e80b5",
+   "document_id": "doc-a58384fff99b6c1f45d5",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": "PO-62885",
+   "date": null,
+   "quote": "No.: PO-62885",
+   "locator": "table.kv row \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-719ebae3f8f5f6a6",
+   "document_id": "doc-a58384fff99b6c1f45d5",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "date",
+   "label": "Order date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": "2025-05-21",
+   "date": "2025-05-21",
+   "quote": "Order date: 2025-05-21",
+   "locator": "table.kv row \"Order date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-60a5085a76c79fc0",
+   "document_id": "doc-a58384fff99b6c1f45d5",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Ulwell Castings Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Ulwell Castings Corp",
+   "locator": "party \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3e0a7e2ab33ba3de",
+   "document_id": "doc-a58384fff99b6c1f45d5",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "address",
+   "label": "Supplier address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": "7718 Orchard Avenue; Brightwater; REG-66944717",
+   "date": null,
+   "quote": "Supplier address: 7718 Orchard Avenue; Brightwater; REG-66944717",
+   "locator": "party \"Supplier\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-80d76d7a5c9ddfb0",
+   "document_id": "doc-a58384fff99b6c1f45d5",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "party",
+   "label": "Ship to",
+   "subject_name": "Fabrication plant",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": null,
+   "date": null,
+   "quote": "Ship to: Fabrication plant",
+   "locator": "party \"Ship to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3a8610d7a9891218",
+   "document_id": "doc-a58384fff99b6c1f45d5",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "address",
+   "label": "Ship to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": "3768 Meadow Lane; Eastmere",
+   "date": null,
+   "quote": "Ship to address: 3768 Meadow Lane; Eastmere",
+   "locator": "party \"Ship to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-242eb0f4407bfa18",
+   "document_id": "doc-a58384fff99b6c1f45d5",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": "supplier-00175",
+   "date": null,
+   "quote": "Supplier ID: supplier-00175",
+   "locator": "table.kv row \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f2dc51234bc699d9",
+   "document_id": "doc-a58384fff99b6c1f45d5",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "table.kv row \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-23f0da0c4cd89e76",
+   "document_id": "doc-a58384fff99b6c1f45d5",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "requested_by",
+   "label": "Requested by",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "PO-62885",
+   "value": null,
+   "date": null,
+   "quote": "Requested by: Omar S. Stockwick (p-00012)",
+   "locator": "table.kv row \"Requested by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5f0b623b69c8c2dd",
+   "document_id": "doc-a58384fff99b6c1f45d5",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": "45 days",
+   "date": null,
+   "quote": "Payment terms: 45 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9ae7f71614d2ec1e",
+   "document_id": "doc-a58384fff99b6c1f45d5",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "field",
+   "label": "Delivery terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": "DAP buyer site",
+   "date": null,
+   "quote": "Delivery terms: DAP buyer site",
+   "locator": "table.kv row \"Delivery terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7e060cbcbfc7d972",
+   "document_id": "doc-a58384fff99b6c1f45d5",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "amount",
+   "label": "Order total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": "11988.06",
+   "date": null,
+   "quote": "Order total: USD 11,988.06",
+   "locator": "table.totals row \"Order total\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fc50244c0d173011",
+   "document_id": "doc-a58384fff99b6c1f45d5",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": "S00175-04",
+   "date": null,
+   "quote": "S00175-04 | Drill head casting Type A | 36 each | 224.83 | 8,093.88",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00175-04",
+    "Description": "Drill head casting Type A",
+    "Quantity": "36 each",
+    "Unit price": "224.83",
+    "Amount": "8093.88"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-216e07a1915c125b",
+   "document_id": "doc-a58384fff99b6c1f45d5",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": "S00175-03",
+   "date": null,
+   "quote": "S00175-03 | Machined housing blank Series 4 | 21 each | 133.41 | 2,801.61",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00175-03",
+    "Description": "Machined housing blank Series 4",
+    "Quantity": "21 each",
+    "Unit price": "133.41",
+    "Amount": "2801.61"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-48c6c9b99b5df7af",
+   "document_id": "doc-a58384fff99b6c1f45d5",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": "S00175-05",
+   "date": null,
+   "quote": "S00175-05 | Crusher jaw casting Series 2 | 63 each | 17.23 | 1,085.49",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00175-05",
+    "Description": "Crusher jaw casting Series 2",
+    "Quantity": "63 each",
+    "Unit price": "17.23",
+    "Amount": "1085.49"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-07f7a77542e83ef3",
+   "document_id": "doc-a58384fff99b6c1f45d5",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0016655"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62885",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 7.08 | 7.08",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "7.08",
+    "Amount": "7.08"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

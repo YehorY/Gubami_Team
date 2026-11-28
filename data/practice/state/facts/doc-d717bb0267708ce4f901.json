@@ -1,0 +1,435 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-d717bb0267708ce4f901",
+ "filename": "entry_correspondence-14075.html",
+ "sha256": "d65c0dfce024256c8f880504d3df811444747e8a71119217928de7034624a02b",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-b30a80defbec2e52",
+   "document_id": "doc-d717bb0267708ce4f901",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0014075",
+   "value": "GJ-2025-0014075, GJ-2025-0017762, 2025-835732, PO-62494, supplier-00073",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0014075, GJ-2025-0017762, 2025-835732, PO-62494, supplier-00073",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c73b032e70bce9cd",
+   "document_id": "doc-d717bb0267708ce4f901",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0014075",
+   "value": "4",
+   "date": null,
+   "quote": "Messages found: 4",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3f9f9541f4cebd0c",
+   "document_id": "doc-d717bb0267708ce4f901",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0014075",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a3f8c847074d1849",
+   "document_id": "doc-d717bb0267708ce4f901",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Peter T. Greenmore",
+   "person_id": "p-00060",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Payment status 2025-552172",
+   "date": "2025-03-11",
+   "quote": "The supplier is asking when 2025-552172 will be paid. Which run is it in?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Payment status 2025-552172",
+    "At": "2025-03-11T14:36",
+    "From": "Peter T. Greenmore (p-00060)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-44687ae9150ff246",
+   "document_id": "doc-d717bb0267708ce4f901",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Peter T. Greenmore (p-00060)",
+   "value": "Payment status 2025-552172",
+   "date": "2025-03-11",
+   "quote": "The supplier is asking when 2025-552172 will be paid. Which run is it in?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Payment status 2025-552172",
+    "At": "2025-03-11T14:36",
+    "From": "Peter T. Greenmore (p-00060)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ae4e9d65e66eb8c9",
+   "document_id": "doc-d717bb0267708ce4f901",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Peter T. Greenmore",
+   "person_id": "p-00060",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Re: Deliveries Pellbar Power Systems Ltd",
+   "date": "2025-05-09",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Re: Deliveries Pellbar Power Systems Ltd",
+    "At": "2025-05-09T08:16",
+    "From": "Peter T. Greenmore (p-00060)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-410ad9d0f1d17bf1",
+   "document_id": "doc-d717bb0267708ce4f901",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Peter T. Greenmore (p-00060)",
+   "value": "Re: Deliveries Pellbar Power Systems Ltd",
+   "date": "2025-05-09",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Re: Deliveries Pellbar Power Systems Ltd",
+    "At": "2025-05-09T08:16",
+    "From": "Peter T. Greenmore (p-00060)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3bb7a2e89c6cd802",
+   "document_id": "doc-d717bb0267708ce4f901",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Peter T. Greenmore (p-00060)",
+   "value": "Deliveries Pellbar Power Systems Ltd",
+   "date": "2025-05-09",
+   "quote": "No delivery from Pellbar Power Systems Ltd has been booked through stores this month. Where is it being received?",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Deliveries Pellbar Power Systems Ltd",
+    "At": "2025-05-09T15:38",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Peter T. Greenmore (p-00060)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3593e7f08260180e",
+   "document_id": "doc-d717bb0267708ce4f901",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Peter T. Greenmore",
+   "person_id": "p-00060",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Deliveries Pellbar Power Systems Ltd",
+   "date": "2025-05-09",
+   "quote": "No delivery from Pellbar Power Systems Ltd has been booked through stores this month. Where is it being received?",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Deliveries Pellbar Power Systems Ltd",
+    "At": "2025-05-09T15:38",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Peter T. Greenmore (p-00060)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-674f670d0c218dd3",
+   "document_id": "doc-d717bb0267708ce4f901",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Peter T. Greenmore",
+   "person_id": "p-00060",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Receipt confirmation 2025-255088",
+   "date": "2025-08-15",
+   "quote": "Please confirm the goods or services for 2025-255088 were received so the invoice can be released.",
+   "locator": "msg 4",
+   "details": {
+    "Subject": "Receipt confirmation 2025-255088",
+    "At": "2025-08-15T08:24",
+    "From": "Peter T. Greenmore (p-00060)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7912964af73f8ec3",
+   "document_id": "doc-d717bb0267708ce4f901",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Peter T. Greenmore (p-00060)",
+   "value": "Receipt confirmation 2025-255088",
+   "date": "2025-08-15",
+   "quote": "Please confirm the goods or services for 2025-255088 were received so the invoice can be released.",
+   "locator": "msg 4",
+   "details": {
+    "Subject": "Receipt confirmation 2025-255088",
+    "At": "2025-08-15T08:24",
+    "From": "Peter T. Greenmore (p-00060)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2c242b8c0c5b58d6",
+   "document_id": "doc-d717bb0267708ce4f901",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Peter T. Greenmore",
+   "person_id": "p-00060",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "States that the supplier is asking when 2025-552172 will be paid.",
+   "date": "2025-03-11",
+   "quote": "The supplier is asking when 2025-552172 will be paid.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-870c0744fcb35258",
+   "document_id": "doc-d717bb0267708ce4f901",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Peter T. Greenmore",
+   "person_id": "p-00060",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "States that the receipt is signed and attached to the order.",
+   "date": "2025-05-09",
+   "quote": "The receipt is signed and attached to the order.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1312c12ab7cbee20",
+   "document_id": "doc-d717bb0267708ce4f901",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Pellbar Power Systems Ltd",
+   "value": "States that no delivery from Pellbar Power Systems Ltd has been booked through stores this month.",
+   "date": "2025-05-09",
+   "quote": "No delivery from Pellbar Power Systems Ltd has been booked through stores this month.",
+   "locator": "msg 3 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b09f6439b163ad75",
+   "document_id": "doc-d717bb0267708ce4f901",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Peter T. Greenmore",
+   "person_id": "p-00060",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Requests confirmation that the goods or services for 2025-255088 were received.",
+   "date": "2025-08-15",
+   "quote": "Please confirm the goods or services for 2025-255088 were received so the invoice can be released.",
+   "locator": "msg 4 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:18:28Z",
+   "sha256": "d65c0dfce024256c8f880504d3df811444747e8a71119217928de7034624a02b",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Peter T. Greenmore (p-00060)",
+     "label": null,
+     "value": "States that the supplier is asking when 2025-552172 will be paid.",
+     "counterparty": null,
+     "date": "2025-03-11",
+     "quote": "The supplier is asking when 2025-552172 will be paid.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Peter T. Greenmore (p-00060)",
+     "label": null,
+     "value": "States that the receipt is signed and attached to the order.",
+     "counterparty": null,
+     "date": "2025-05-09",
+     "quote": "The receipt is signed and attached to the order.",
+     "message_index": 2
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar S. Stockwick (p-00012)",
+     "label": null,
+     "value": "States that no delivery from Pellbar Power Systems Ltd has been booked through stores this month.",
+     "counterparty": "Pellbar Power Systems Ltd",
+     "date": "2025-05-09",
+     "quote": "No delivery from Pellbar Power Systems Ltd has been booked through stores this month.",
+     "message_index": 3
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Peter T. Greenmore (p-00060)",
+     "label": null,
+     "value": "Requests confirmation that the goods or services for 2025-255088 were received.",
+     "counterparty": null,
+     "date": "2025-08-15",
+     "quote": "Please confirm the goods or services for 2025-255088 were received so the invoice can be released.",
+     "message_index": 4
+    }
+   ]
+  }
+ }
+}

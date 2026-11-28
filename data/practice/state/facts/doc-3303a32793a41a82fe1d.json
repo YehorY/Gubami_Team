@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-3303a32793a41a82fe1d",
+ "filename": "account_holder-ACCT-338318648628.html",
+ "sha256": "18ddaa52338f02ef254ddd302aab1ebdfb34317e53e140e1ba7e7fcfbdcfbb5d",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-77a3d3bc4ad4644a",
+   "document_id": "doc-3303a32793a41a82fe1d",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-338318648628",
+   "value": "ACCT-338318648628",
+   "date": null,
+   "quote": "Account: ACCT-338318648628",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-29dc30d0f3b9a1e3",
+   "document_id": "doc-3303a32793a41a82fe1d",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Torway Bearings LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-338318648628",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Torway Bearings LLC",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-903948b15fe47b89",
+   "document_id": "doc-3303a32793a41a82fe1d",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-338318648628",
+   "value": "1871 Cedar Lane; Marlow Heights",
+   "date": null,
+   "quote": "Holder address: 1871 Cedar Lane; Marlow Heights",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7e55377fea706b6b",
+   "document_id": "doc-3303a32793a41a82fe1d",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-338318648628",
+   "value": "Brightwater Mutual",
+   "date": null,
+   "quote": "Bank: Brightwater Mutual",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

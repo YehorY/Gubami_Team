@@ -1,0 +1,312 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-5b02c7364b7d9a28479d",
+ "filename": "registry_extract-REG-64884068.html",
+ "sha256": "cb99f441b2b409dd8109cea9fadeb836ef6402dcd7bc2ede99f8af1651c7b671",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-c9ef1e2b916ac430",
+   "document_id": "doc-5b02c7364b7d9a28479d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009195"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Tessaly",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-64884068",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Tessaly",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7d8e0f005b5db8b0",
+   "document_id": "doc-5b02c7364b7d9a28479d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009195"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-64884068",
+   "value": "REG-64884068",
+   "date": null,
+   "quote": "Registration number: REG-64884068",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-74d40d9ae5570f2b",
+   "document_id": "doc-5b02c7364b7d9a28479d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009195"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Ixstone Mining Consortium LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-64884068",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Ixstone Mining Consortium LLC",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-03d3dfb33d14d923",
+   "document_id": "doc-5b02c7364b7d9a28479d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009195"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-64884068",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b5dcd2945180f9b0",
+   "document_id": "doc-5b02c7364b7d9a28479d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009195"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-64884068",
+   "value": "State of Tessaly",
+   "date": null,
+   "quote": "Jurisdiction: State of Tessaly",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1bd0a7f0f017fa98",
+   "document_id": "doc-5b02c7364b7d9a28479d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009195"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-64884068",
+   "value": "2007-06-06",
+   "date": "2007-06-06",
+   "quote": "Incorporated on: 06 Jun 2007",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-218c7f133da593bc",
+   "document_id": "doc-5b02c7364b7d9a28479d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009195"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-64884068",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6873944c5652b485",
+   "document_id": "doc-5b02c7364b7d9a28479d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009195"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-64884068",
+   "value": "9622 Larch Street; Marlow Heights",
+   "date": null,
+   "quote": "Registered address: 9622 Larch Street; Marlow Heights",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bd4df39b795bbef7",
+   "document_id": "doc-5b02c7364b7d9a28479d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009195"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Hannah E. Garwood",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Ixstone Mining Consortium LLC",
+   "value": "50 percent",
+   "date": "2007-06-06",
+   "quote": "Hannah E. Garwood | 50 percent | 06 Jun 2007",
+   "locator": "lines \"Members\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Hannah E. Garwood",
+    "Holding": "50 percent",
+    "Since": "2007-06-06"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a1dd817677838a3c",
+   "document_id": "doc-5b02c7364b7d9a28479d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009195"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Sofia R. Pemford",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Ixstone Mining Consortium LLC",
+   "value": "50 percent",
+   "date": "2007-06-06",
+   "quote": "Sofia R. Pemford | 50 percent | 06 Jun 2007",
+   "locator": "lines \"Members\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Sofia R. Pemford",
+    "Holding": "50 percent",
+    "Since": "2007-06-06"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-42f96c47a8ef6dd7",
+   "document_id": "doc-5b02c7364b7d9a28479d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009195"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Sofia R. Pemford",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Ixstone Mining Consortium LLC",
+   "value": "manager",
+   "date": "2007-06-06",
+   "quote": "Sofia R. Pemford | manager | 06 Jun 2007",
+   "locator": "lines \"Managers and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Sofia R. Pemford",
+    "Role": "manager",
+    "Appointed on": "2007-06-06"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b363acef1c18343c",
+   "document_id": "doc-5b02c7364b7d9a28479d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009195"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-64884068",
+   "value": "manager",
+   "date": null,
+   "quote": "Role: manager",
+   "locator": "lines \"Managers and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6479177ccb69e757",
+   "document_id": "doc-5b02c7364b7d9a28479d",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009195"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-64884068",
+   "value": "2007-06-06",
+   "date": "2007-06-06",
+   "quote": "Appointed on: 06 Jun 2007",
+   "locator": "lines \"Managers and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-1c7acb29ed5bd3a6b39f",
+ "filename": "account_holder-ACCT-885535753564.html",
+ "sha256": "f2518d8f32971da894061d8af3e645e5fc7f9809a5249bbad6a5d2a9ee77b996",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-9886c6ccefe05b14",
+   "document_id": "doc-1c7acb29ed5bd3a6b39f",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-885535753564",
+   "value": "ACCT-885535753564",
+   "date": null,
+   "quote": "Account: ACCT-885535753564",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ad6388c25d3339cd",
+   "document_id": "doc-1c7acb29ed5bd3a6b39f",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Yarington Bearings Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-885535753564",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Yarington Bearings Co",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e510e82741c5ee83",
+   "document_id": "doc-1c7acb29ed5bd3a6b39f",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-885535753564",
+   "value": "6006 Foundry Avenue; Ashby Cross",
+   "date": null,
+   "quote": "Holder address: 6006 Foundry Avenue; Ashby Cross",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-53d00a4ad95c6e76",
+   "document_id": "doc-1c7acb29ed5bd3a6b39f",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-885535753564",
+   "value": "Brightwater Mutual",
+   "date": null,
+   "quote": "Bank: Brightwater Mutual",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

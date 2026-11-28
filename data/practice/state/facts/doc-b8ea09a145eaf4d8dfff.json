@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-b8ea09a145eaf4d8dfff",
+ "filename": "account_holder-ACCT-457801822120.html",
+ "sha256": "62e7f4218e9568ca383a011d15e29861d1aef1f318e9a69968ee76212453259b",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-903204c36d7149bf",
+   "document_id": "doc-b8ea09a145eaf4d8dfff",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-457801822120",
+   "value": "ACCT-457801822120",
+   "date": null,
+   "quote": "Account: ACCT-457801822120",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-091e2f9f81bb8a79",
+   "document_id": "doc-b8ea09a145eaf4d8dfff",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Ravmill Composites LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-457801822120",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Ravmill Composites LLC",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3b61fb3212f739e9",
+   "document_id": "doc-b8ea09a145eaf4d8dfff",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-457801822120",
+   "value": "5731 Linden Street; Marlow Heights",
+   "date": null,
+   "quote": "Holder address: 5731 Linden Street; Marlow Heights",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5194863c33c2dbbd",
+   "document_id": "doc-b8ea09a145eaf4d8dfff",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-457801822120",
+   "value": "Vexington Bank",
+   "date": null,
+   "quote": "Bank: Vexington Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

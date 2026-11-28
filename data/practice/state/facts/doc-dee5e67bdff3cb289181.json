@@ -1,0 +1,504 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-dee5e67bdff3cb289181",
+ "filename": "registry_extract-REG-52201833.pdf",
+ "sha256": "73eeac311325095998431ab50d550ac301e6de44f2be6aa242260be734b878ce",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Dorway Propellant Systems Inc' at page 1 line 10; Gemini did not confirm it",
+  "review: Gemini read the entity 'REG-52201833' that the parser did not ('Dorway Propellant Systems Inc'); owner/director links need review",
+  "review: owner_of 'Freya P. Stockford' is attached to 'Dorway Propellant Systems Inc', an entity Gemini did not confirm",
+  "review: director 'Freya P. Stockford' is attached to 'Dorway Propellant Systems Inc', an entity Gemini did not confirm",
+  "review: Gemini read 2 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-2574eac2085d370f",
+   "document_id": "doc-dee5e67bdff3cb289181",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Tessaly",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52201833",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Tessaly",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-78223edef30fa905",
+   "document_id": "doc-dee5e67bdff3cb289181",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52201833",
+   "value": "REG-52201833",
+   "date": null,
+   "quote": "Registration number: REG-52201833",
+   "locator": "page 1 line 4",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-54072ba2e9cf997d",
+   "document_id": "doc-dee5e67bdff3cb289181",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Dorway Propellant Systems Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52201833",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Dorway Propellant Systems Inc",
+   "locator": "page 1 line 10",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-543f9be25b9dbe97",
+   "document_id": "doc-dee5e67bdff3cb289181",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52201833",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "page 1 line 13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a1483cae100a80a1",
+   "document_id": "doc-dee5e67bdff3cb289181",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52201833",
+   "value": "State of Tessaly",
+   "date": null,
+   "quote": "Jurisdiction: State of Tessaly",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6e749797e16b76bf",
+   "document_id": "doc-dee5e67bdff3cb289181",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52201833",
+   "value": "2016-01-15",
+   "date": "2016-01-15",
+   "quote": "Incorporated on: 15 Jan 2016",
+   "locator": "page 1 line 19",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-791010677e042ff8",
+   "document_id": "doc-dee5e67bdff3cb289181",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52201833",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "page 1 line 22",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f5d3fd723fa3c42d",
+   "document_id": "doc-dee5e67bdff3cb289181",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52201833",
+   "value": "7347 Foundry Street; Harlow Bay",
+   "date": null,
+   "quote": "Registered address: 7347 Foundry Street; Harlow Bay",
+   "locator": "page 1 line 25",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cbe0c344e3844fa7",
+   "document_id": "doc-dee5e67bdff3cb289181",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52201833",
+   "value": "REG-52201833",
+   "date": null,
+   "quote": "Registration number: REG-52201833",
+   "locator": "page 1 line 56",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-53d99575a62154be",
+   "document_id": "doc-dee5e67bdff3cb289181",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "owner_of",
+   "label": "NAME",
+   "subject_name": "Freya P. Stockford",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Dorway Propellant Systems Inc",
+   "value": "100 percent",
+   "date": "2016-01-15",
+   "quote": "Freya P. Stockford | 100 percent | 15 Jan 2016",
+   "locator": "page 1 table \"Shareholders\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Freya P. Stockford",
+    "HOLDING": "100 percent",
+    "SINCE": "2016-01-15"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-2295c12bc19e9abc",
+   "document_id": "doc-dee5e67bdff3cb289181",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "field",
+   "label": "HOLDING",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52201833",
+   "value": "100 percent",
+   "date": null,
+   "quote": "HOLDING: 100 percent",
+   "locator": "page 1 table \"Shareholders\" row 1 col \"HOLDING\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b3bc4f779412f450",
+   "document_id": "doc-dee5e67bdff3cb289181",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "date",
+   "label": "SINCE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52201833",
+   "value": "2016-01-15",
+   "date": "2016-01-15",
+   "quote": "SINCE: 15 Jan 2016",
+   "locator": "page 1 table \"Shareholders\" row 1 col \"SINCE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8e68704a0f2bfc0b",
+   "document_id": "doc-dee5e67bdff3cb289181",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "director",
+   "label": "NAME",
+   "subject_name": "Freya P. Stockford",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Dorway Propellant Systems Inc",
+   "value": "director",
+   "date": "2016-01-15",
+   "quote": "Freya P. Stockford | director | 15 Jan 2016",
+   "locator": "page 1 table \"Directors and officers\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Freya P. Stockford",
+    "ROLE": "director",
+    "APPOINTED ON": "2016-01-15"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-11ae512da76d0b8a",
+   "document_id": "doc-dee5e67bdff3cb289181",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "field",
+   "label": "ROLE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52201833",
+   "value": "director",
+   "date": null,
+   "quote": "ROLE: director",
+   "locator": "page 1 table \"Directors and officers\" row 1 col \"ROLE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c7525c61e891a62e",
+   "document_id": "doc-dee5e67bdff3cb289181",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "date",
+   "label": "APPOINTED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52201833",
+   "value": "2016-01-15",
+   "date": "2016-01-15",
+   "quote": "APPOINTED ON: 15 Jan 2016",
+   "locator": "page 1 table \"Directors and officers\" row 1 col \"APPOINTED ON\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-13ae9d216827e165",
+   "document_id": "doc-dee5e67bdff3cb289181",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52201833",
+   "value": "REG-52201833",
+   "date": null,
+   "quote": "Company registry extract Registration number REG-52201833\nEntity Dorway Propellant Systems Inc",
+   "locator": "llm Entity",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-be2589318cf6e533",
+   "document_id": "doc-dee5e67bdff3cb289181",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "field",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52201833",
+   "value": "2016-01-15",
+   "date": null,
+   "quote": "Incorporated on 15 Jan 2016",
+   "locator": "llm Incorporated on",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:17:02Z",
+   "sha256": "73eeac311325095998431ab50d550ac301e6de44f2be6aa242260be734b878ce",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Registrar of Companies, State of Tessaly",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Registrar of Companies, State of Tessaly",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "Entity",
+     "value": "REG-52201833",
+     "counterparty": null,
+     "date": null,
+     "quote": "Company registry extract Registration number REG-52201833\nEntity Dorway Propellant Systems Inc",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Legal form",
+     "value": "Corporation",
+     "counterparty": null,
+     "date": null,
+     "quote": "Legal form Corporation",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Jurisdiction",
+     "value": "State of Tessaly",
+     "counterparty": null,
+     "date": null,
+     "quote": "Jurisdiction State of Tessaly",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Incorporated on",
+     "value": "15 Jan 2016",
+     "counterparty": null,
+     "date": null,
+     "quote": "Incorporated on 15 Jan 2016",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Status",
+     "value": "active",
+     "counterparty": null,
+     "date": null,
+     "quote": "Status active",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "Registered address",
+     "value": "7347 Foundry Street; Harlow Bay",
+     "counterparty": null,
+     "date": null,
+     "quote": "Registered address 7347 Foundry Street; Harlow Bay",
+     "message_index": null
+    },
+    {
+     "kind": "owner_of",
+     "subject_name": "Freya P. Stockford",
+     "label": null,
+     "value": "100 percent",
+     "counterparty": null,
+     "date": "15 Jan 2016",
+     "quote": "Freya P. Stockford 100 percent 15 Jan 2016",
+     "message_index": null
+    },
+    {
+     "kind": "director",
+     "subject_name": "Freya P. Stockford",
+     "label": null,
+     "value": "director",
+     "counterparty": null,
+     "date": "15 Jan 2016",
+     "quote": "Freya P. Stockford director 15 Jan 2016",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

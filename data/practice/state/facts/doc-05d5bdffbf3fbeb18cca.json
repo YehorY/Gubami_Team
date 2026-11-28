@@ -1,0 +1,312 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-05d5bdffbf3fbeb18cca",
+ "filename": "registry_extract-REG-18639682.html",
+ "sha256": "3d21a60f758451eb5c08ac5c94c9d084e7f053fbd94d7e0c046748e36c218393",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-ccb0a0183ce2d2ff",
+   "document_id": "doc-05d5bdffbf3fbeb18cca",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009045"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Calder",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18639682",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Calder",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a633b6cb50de7fa6",
+   "document_id": "doc-05d5bdffbf3fbeb18cca",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009045"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18639682",
+   "value": "REG-18639682",
+   "date": null,
+   "quote": "Registration number: REG-18639682",
+   "locator": "inline \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-756c032fe19d8dbd",
+   "document_id": "doc-05d5bdffbf3fbeb18cca",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009045"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Norridge Resources LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18639682",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Norridge Resources LLC",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d1abfa7987df8ded",
+   "document_id": "doc-05d5bdffbf3fbeb18cca",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009045"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18639682",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1bde4786d33063e6",
+   "document_id": "doc-05d5bdffbf3fbeb18cca",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009045"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18639682",
+   "value": "State of Calder",
+   "date": null,
+   "quote": "Jurisdiction: State of Calder",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9b66a9aebde71917",
+   "document_id": "doc-05d5bdffbf3fbeb18cca",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009045"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18639682",
+   "value": "2008-08-06",
+   "date": "2008-08-06",
+   "quote": "Incorporated on: 08/06/2008",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b7023e972bd3f961",
+   "document_id": "doc-05d5bdffbf3fbeb18cca",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009045"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18639682",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-025ba30e9d9b2bb5",
+   "document_id": "doc-05d5bdffbf3fbeb18cca",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009045"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18639682",
+   "value": "6205 Station Avenue; Port Sorrel",
+   "date": null,
+   "quote": "Registered address: 6205 Station Avenue; Port Sorrel",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e699775a2883de74",
+   "document_id": "doc-05d5bdffbf3fbeb18cca",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009045"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Arjun M. Stanton",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Norridge Resources LLC",
+   "value": "50 percent",
+   "date": "2008-08-06",
+   "quote": "Arjun M. Stanton | 50 percent | 08/06/2008",
+   "locator": "lines \"Members\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Arjun M. Stanton",
+    "Holding": "50 percent",
+    "Since": "2008-08-06"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-800df040cc661379",
+   "document_id": "doc-05d5bdffbf3fbeb18cca",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009045"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Tara N. Radstead",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Norridge Resources LLC",
+   "value": "50 percent",
+   "date": "2008-08-06",
+   "quote": "Tara N. Radstead | 50 percent | 08/06/2008",
+   "locator": "lines \"Members\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Tara N. Radstead",
+    "Holding": "50 percent",
+    "Since": "2008-08-06"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5465c40b750f3965",
+   "document_id": "doc-05d5bdffbf3fbeb18cca",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009045"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Arjun M. Stanton",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Norridge Resources LLC",
+   "value": "manager",
+   "date": "2008-08-06",
+   "quote": "Arjun M. Stanton | manager | 08/06/2008",
+   "locator": "lines \"Managers and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Arjun M. Stanton",
+    "Role": "manager",
+    "Appointed on": "2008-08-06"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cb369fe31c376a87",
+   "document_id": "doc-05d5bdffbf3fbeb18cca",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009045"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18639682",
+   "value": "manager",
+   "date": null,
+   "quote": "Role: manager",
+   "locator": "lines \"Managers and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b4988bf89e233b37",
+   "document_id": "doc-05d5bdffbf3fbeb18cca",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0009045"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18639682",
+   "value": "2008-08-06",
+   "date": "2008-08-06",
+   "quote": "Appointed on: 08/06/2008",
+   "locator": "lines \"Managers and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

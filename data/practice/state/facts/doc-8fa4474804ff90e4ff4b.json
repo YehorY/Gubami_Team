@@ -1,0 +1,258 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-8fa4474804ff90e4ff4b",
+ "filename": "supplier_invoice-14046.html",
+ "sha256": "31fcd480b584afbd7786d48b57bb4ad17f9ff097fce518136dcc4f0f97cd955e",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-fe58cb0814289db4",
+   "document_id": "doc-8fa4474804ff90e4ff4b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62485",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cad78720b7ed5c49",
+   "document_id": "doc-8fa4474804ff90e4ff4b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62485",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fe12aace30ed0c92",
+   "document_id": "doc-8fa4474804ff90e4ff4b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62485",
+   "value": "2025-05-07",
+   "date": "2025-05-07",
+   "quote": "Date: 2025-05-07",
+   "locator": "table.kv row \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d4d95ed5049c2294",
+   "document_id": "doc-8fa4474804ff90e4ff4b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62485",
+   "value": "PO-62485",
+   "date": null,
+   "quote": "Purchase order: PO-62485",
+   "locator": "table.kv row \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8442d4ec01b57725",
+   "document_id": "doc-8fa4474804ff90e4ff4b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62485",
+   "value": "15 days",
+   "date": null,
+   "quote": "Payment terms: 15 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7bc15c4800591560",
+   "document_id": "doc-8fa4474804ff90e4ff4b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62485",
+   "value": "1732.84",
+   "date": null,
+   "quote": "Total due: USD 1,732.84",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a735681b8301b993",
+   "document_id": "doc-8fa4474804ff90e4ff4b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62485",
+   "value": "S00183-01",
+   "date": null,
+   "quote": "S00183-01 | Honeycomb core Grade 2 | 17 kg | 53.20 | 904.40",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00183-01",
+    "Description": "Honeycomb core Grade 2",
+    "Quantity": "17 kg",
+    "Unit price": "53.20",
+    "Amount": "904.40"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-76641366443b70c3",
+   "document_id": "doc-8fa4474804ff90e4ff4b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62485",
+   "value": "S00183-02",
+   "date": null,
+   "quote": "S00183-02 | Tether fibre spool Grade 2 | 27 kg | 18.02 | 486.54",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00183-02",
+    "Description": "Tether fibre spool Grade 2",
+    "Quantity": "27 kg",
+    "Unit price": "18.02",
+    "Amount": "486.54"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-94c2de5761edbcec",
+   "document_id": "doc-8fa4474804ff90e4ff4b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62485",
+   "value": "S00183-03",
+   "date": null,
+   "quote": "S00183-03 | Tether fibre spool Grade 1 | 20 kg | 14.04 | 280.80",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00183-03",
+    "Description": "Tether fibre spool Grade 1",
+    "Quantity": "20 kg",
+    "Unit price": "14.04",
+    "Amount": "280.80"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8ea2a8d0252ab17c",
+   "document_id": "doc-8fa4474804ff90e4ff4b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62485",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 61.10 | 61.10",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "61.10",
+    "Amount": "61.10"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-109783e9b6cfb86fdd38",
+ "filename": "payee_setup-ACCT-457801822120.html",
+ "sha256": "f424539b5e32617bd3898d2d97d651968825e4281564f954f5d6dc5e7fdd2814",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-e1ad72c6d72967d0",
+   "document_id": "doc-109783e9b6cfb86fdd38",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-457801822120",
+   "value": "ACCT-457801822120",
+   "date": null,
+   "quote": "Account: ACCT-457801822120",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e663936c15cb94b1",
+   "document_id": "doc-109783e9b6cfb86fdd38",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Ravmill Composites LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-457801822120",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Ravmill Composites LLC",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7d49e7766204eb29",
+   "document_id": "doc-109783e9b6cfb86fdd38",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-457801822120",
+   "value": "5731 Linden Street; Marlow Heights",
+   "date": null,
+   "quote": "Address as keyed: 5731 Linden Street; Marlow Heights",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-573ed4f5235b39fe",
+   "document_id": "doc-109783e9b6cfb86fdd38",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-457801822120",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7701e87ff98ed1c2",
+   "document_id": "doc-109783e9b6cfb86fdd38",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-457801822120",
+   "value": "2025-01-07",
+   "date": "2025-01-07",
+   "quote": "First paid on: 2025-01-07",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4a806ce5d8719661",
+   "document_id": "doc-109783e9b6cfb86fdd38",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-457801822120",
+   "value": "GJ-2025-0000362",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000362",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

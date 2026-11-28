@@ -1,0 +1,312 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-30241164cb14742e9df8",
+ "filename": "journal_voucher-11992.csv",
+ "sha256": "1e7313fb6fb2e355af5cb6e38bfc95584d353769e665e055c58878c293f1edd4",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-360613f747e4694d",
+   "document_id": "doc-30241164cb14742e9df8",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0011992"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000930",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fdc9bdd7582edb30",
+   "document_id": "doc-30241164cb14742e9df8",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0011992"
+   ],
+   "kind": "field",
+   "label": "Voucher",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000930",
+   "value": "JV-000930",
+   "date": null,
+   "quote": "Voucher: JV-000930",
+   "locator": "header \"Voucher\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2dfd6efdcca3c34e",
+   "document_id": "doc-30241164cb14742e9df8",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0011992"
+   ],
+   "kind": "date",
+   "label": "Posting date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000930",
+   "value": "2025-04-24",
+   "date": "2025-04-24",
+   "quote": "Posting date: 2025-04-24",
+   "locator": "header \"Posting date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-09fe7f2ddaea1819",
+   "document_id": "doc-30241164cb14742e9df8",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0011992"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000930",
+   "value": "GJ-2025-0011992",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0011992",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2532ed00039ff7ae",
+   "document_id": "doc-30241164cb14742e9df8",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0011992"
+   ],
+   "kind": "field",
+   "label": "Journal type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000930",
+   "value": "payment",
+   "date": null,
+   "quote": "Journal type: payment",
+   "locator": "header \"Journal type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c5db0b2f01489dad",
+   "document_id": "doc-30241164cb14742e9df8",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0011992"
+   ],
+   "kind": "field",
+   "label": "Purpose",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000930",
+   "value": "Wire payment - Merrmark Security Co settlement of account",
+   "date": null,
+   "quote": "Purpose: Wire payment - Merrmark Security Co settlement of account",
+   "locator": "header \"Purpose\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-82df72a3bb156587",
+   "document_id": "doc-30241164cb14742e9df8",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0011992"
+   ],
+   "kind": "field",
+   "label": "Reason",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000930",
+   "value": "settlement of account - Merrmark Security Co",
+   "date": null,
+   "quote": "Reason: settlement of account - Merrmark Security Co",
+   "locator": "header \"Reason\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-602554f773ca513b",
+   "document_id": "doc-30241164cb14742e9df8",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0011992"
+   ],
+   "kind": "prepared_by",
+   "label": "Prepared by",
+   "subject_name": "Cyrus C. Halworth",
+   "person_id": "p-00326",
+   "resolution": "id",
+   "counterparty": "JV-000930",
+   "value": null,
+   "date": null,
+   "quote": "Prepared by: Cyrus C. Halworth (p-00326)",
+   "locator": "header \"Prepared by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4c2bc998d25595a7",
+   "document_id": "doc-30241164cb14742e9df8",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0011992"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Mateo Y. Thornley",
+   "person_id": "p-00262",
+   "resolution": "id",
+   "counterparty": "JV-000930",
+   "value": null,
+   "date": null,
+   "quote": "Approved by: Mateo Y. Thornley (p-00262)",
+   "locator": "header \"Approved by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8c47264df18d36f3",
+   "document_id": "doc-30241164cb14742e9df8",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0011992"
+   ],
+   "kind": "field",
+   "label": "Approval route",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000930",
+   "value": "workflow",
+   "date": null,
+   "quote": "Approval route: workflow",
+   "locator": "header \"Approval route\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-551b6c3ed939fc6d",
+   "document_id": "doc-30241164cb14742e9df8",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0011992"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000930",
+   "value": "REPAIRS 001 Repairs and maintenance",
+   "date": null,
+   "quote": "REPAIRS 001 Repairs and maintenance | 349283.37 | ",
+   "locator": "table 1 row 1",
+   "details": {
+    "Account": "REPAIRS 001 Repairs and maintenance",
+    "Debit": "349283.37",
+    "Credit": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-55f173bb3b998520",
+   "document_id": "doc-30241164cb14742e9df8",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0011992"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000930",
+   "value": "CASH 001 Cash",
+   "date": null,
+   "quote": "CASH 001 Cash |  | 349283.37",
+   "locator": "table 1 row 2",
+   "details": {
+    "Account": "CASH 001 Cash",
+    "Debit": "",
+    "Credit": "349283.37"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-06279d14450779f0",
+   "document_id": "doc-30241164cb14742e9df8",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0011992"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000930",
+   "value": "Total",
+   "date": null,
+   "quote": "Total | 349283.37 | 349283.37",
+   "locator": "table 1 row 3",
+   "details": {
+    "Account": "Total",
+    "Debit": "349283.37",
+    "Credit": "349283.37"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

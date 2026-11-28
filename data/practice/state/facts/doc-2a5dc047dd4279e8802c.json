@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-2a5dc047dd4279e8802c",
+ "filename": "account_holder-ACCT-234511612554.html",
+ "sha256": "098fb992d2d2289b2dfe005823ec5c0cfbf1d022ad2aff6ce92ad325d419a231",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-3817d6488c06e7dc",
+   "document_id": "doc-2a5dc047dd4279e8802c",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-234511612554",
+   "value": "ACCT-234511612554",
+   "date": null,
+   "quote": "Account: ACCT-234511612554",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-571808612b3a2fc6",
+   "document_id": "doc-2a5dc047dd4279e8802c",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Kilview Radiation Electronics Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-234511612554",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Kilview Radiation Electronics Co",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1e2f30e420fe173c",
+   "document_id": "doc-2a5dc047dd4279e8802c",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-234511612554",
+   "value": "4857 Foundry Avenue; Brightwater",
+   "date": null,
+   "quote": "Holder address: 4857 Foundry Avenue; Brightwater",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-124ddccf690cd076",
+   "document_id": "doc-2a5dc047dd4279e8802c",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-234511612554",
+   "value": "Eastmere Savings Bank",
+   "date": null,
+   "quote": "Bank: Eastmere Savings Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

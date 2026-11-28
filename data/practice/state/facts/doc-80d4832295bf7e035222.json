@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-80d4832295bf7e035222",
+ "filename": "payee_setup-ACCT-766100778808.html",
+ "sha256": "cd747194c03cb47a913380ee35a86235cb80a903d61a87d5aae6a70d0aa31cc8",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-e8308149f3c0a43d",
+   "document_id": "doc-80d4832295bf7e035222",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-766100778808",
+   "value": "ACCT-766100778808",
+   "date": null,
+   "quote": "Account: ACCT-766100778808",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d8b6b78fcc69a02f",
+   "document_id": "doc-80d4832295bf7e035222",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Varpoint Radiation Electronics Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-766100778808",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Varpoint Radiation Electronics Inc",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-88ca2ff8e1171a23",
+   "document_id": "doc-80d4832295bf7e035222",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-766100778808",
+   "value": "8037 Mill Avenue; Harlow Bay",
+   "date": null,
+   "quote": "Address as keyed: 8037 Mill Avenue; Harlow Bay",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a3c3ade950749bfe",
+   "document_id": "doc-80d4832295bf7e035222",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-766100778808",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7675805cbd0f177a",
+   "document_id": "doc-80d4832295bf7e035222",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-766100778808",
+   "value": "2025-01-16",
+   "date": "2025-01-16",
+   "quote": "First paid on: 2025-01-16",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-99dde39165a1193a",
+   "document_id": "doc-80d4832295bf7e035222",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-766100778808",
+   "value": "GJ-2025-0001169",
+   "date": null,
+   "quote": "First payment: GJ-2025-0001169",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

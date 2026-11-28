@@ -1,0 +1,435 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-85cbeb6778822c84991c",
+ "filename": "entry_correspondence-748.html",
+ "sha256": "ec96e115efaafb54912d8155300381409b4566db7cec045ed50f7f092866236f",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-4015a0daaeda5fe3",
+   "document_id": "doc-85cbeb6778822c84991c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0000748",
+   "value": "GJ-2025-0000748, GJ-2025-0004243, 572156, PO-60343, supplier-00005",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0000748, GJ-2025-0004243, 572156, PO-60343, supplier-00005",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bce7a184197b0797",
+   "document_id": "doc-85cbeb6778822c84991c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0000748",
+   "value": "4",
+   "date": null,
+   "quote": "Messages found: 4",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c7f8928919e39718",
+   "document_id": "doc-85cbeb6778822c84991c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0000748",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d38b4fc8244f1710",
+   "document_id": "doc-85cbeb6778822c84991c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Nico D. Garfield (p-00202)",
+   "value": "Receipt confirmation PO-60524",
+   "date": "2025-01-23",
+   "quote": "Please confirm the goods or services for PO-60524 were received so the invoice can be released.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Receipt confirmation PO-60524",
+    "At": "2025-01-23T12:40",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Nico D. Garfield (p-00202)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-982269d2ed5eec72",
+   "document_id": "doc-85cbeb6778822c84991c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Nico D. Garfield",
+   "person_id": "p-00202",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Receipt confirmation PO-60524",
+   "date": "2025-01-23",
+   "quote": "Please confirm the goods or services for PO-60524 were received so the invoice can be released.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Receipt confirmation PO-60524",
+    "At": "2025-01-23T12:40",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Nico D. Garfield (p-00202)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3dc71a8d02288871",
+   "document_id": "doc-85cbeb6778822c84991c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Nico D. Garfield",
+   "person_id": "p-00202",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Receipt confirmation 799487",
+   "date": "2025-08-14",
+   "quote": "Please confirm the goods or services for 799487 were received so the invoice can be released.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Receipt confirmation 799487",
+    "At": "2025-08-14T15:11",
+    "From": "Nico D. Garfield (p-00202)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f83547a5e959febb",
+   "document_id": "doc-85cbeb6778822c84991c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Nico D. Garfield (p-00202)",
+   "value": "Receipt confirmation 799487",
+   "date": "2025-08-14",
+   "quote": "Please confirm the goods or services for 799487 were received so the invoice can be released.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Receipt confirmation 799487",
+    "At": "2025-08-14T15:11",
+    "From": "Nico D. Garfield (p-00202)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6e7dfd9071b70795",
+   "document_id": "doc-85cbeb6778822c84991c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Nico D. Garfield",
+   "person_id": "p-00202",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Please prioritise 209768",
+   "date": "2025-08-19",
+   "quote": "Please prioritise 209768 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Please prioritise 209768",
+    "At": "2025-08-19T12:46",
+    "From": "Nico D. Garfield (p-00202)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1fe8a4e3adbb6802",
+   "document_id": "doc-85cbeb6778822c84991c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Nico D. Garfield (p-00202)",
+   "value": "Please prioritise 209768",
+   "date": "2025-08-19",
+   "quote": "Please prioritise 209768 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Please prioritise 209768",
+    "At": "2025-08-19T12:46",
+    "From": "Nico D. Garfield (p-00202)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2589c11fbc30cb22",
+   "document_id": "doc-85cbeb6778822c84991c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Nico D. Garfield (p-00202)",
+   "value": "Payment status PO-64952",
+   "date": "2025-09-23",
+   "quote": "The supplier is asking when PO-64952 will be paid. Which run is it in?",
+   "locator": "msg 4",
+   "details": {
+    "Subject": "Payment status PO-64952",
+    "At": "2025-09-23T14:43",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Nico D. Garfield (p-00202)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0bfa33460bfafe0e",
+   "document_id": "doc-85cbeb6778822c84991c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Nico D. Garfield",
+   "person_id": "p-00202",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Payment status PO-64952",
+   "date": "2025-09-23",
+   "quote": "The supplier is asking when PO-64952 will be paid. Which run is it in?",
+   "locator": "msg 4",
+   "details": {
+    "Subject": "Payment status PO-64952",
+    "At": "2025-09-23T14:43",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Nico D. Garfield (p-00202)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c33b44b4712cc66f",
+   "document_id": "doc-85cbeb6778822c84991c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Nico D. Garfield (p-00202)",
+   "value": "Asks to confirm if the goods or services for PO-60524 were received.",
+   "date": "2025-01-23",
+   "quote": "Please confirm the goods or services for PO-60524 were received so the invoice can be released.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4816ec5d599d9a70",
+   "document_id": "doc-85cbeb6778822c84991c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Nico D. Garfield",
+   "person_id": "p-00202",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Asks to confirm if the goods or services for 799487 were received.",
+   "date": "2025-08-14",
+   "quote": "Please confirm the goods or services for 799487 were received so the invoice can be released.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6f249592337a42a5",
+   "document_id": "doc-85cbeb6778822c84991c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Nico D. Garfield",
+   "person_id": "p-00202",
+   "resolution": "id",
+   "counterparty": "the supplier",
+   "value": "Asks to prioritise 209768 in the next run because the supplier is holding a delivery.",
+   "date": "2025-08-19",
+   "quote": "Please prioritise 209768 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 3 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-732a00310aa62fe6",
+   "document_id": "doc-85cbeb6778822c84991c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "The supplier",
+   "value": "States that the supplier is asking when PO-64952 will be paid.",
+   "date": "2025-09-23",
+   "quote": "The supplier is asking when PO-64952 will be paid.",
+   "locator": "msg 4 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:15:26Z",
+   "sha256": "ec96e115efaafb54912d8155300381409b4566db7cec045ed50f7f092866236f",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick (p-00159)",
+     "label": null,
+     "value": "Asks to confirm if the goods or services for PO-60524 were received.",
+     "counterparty": null,
+     "date": "2025-01-23 12:40",
+     "quote": "Please confirm the goods or services for PO-60524 were received so the invoice can be released.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Nico D. Garfield (p-00202)",
+     "label": null,
+     "value": "Asks to confirm if the goods or services for 799487 were received.",
+     "counterparty": null,
+     "date": "2025-08-14 15:11",
+     "quote": "Please confirm the goods or services for 799487 were received so the invoice can be released.",
+     "message_index": 2
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Nico D. Garfield (p-00202)",
+     "label": null,
+     "value": "Asks to prioritise 209768 in the next run because the supplier is holding a delivery.",
+     "counterparty": "the supplier",
+     "date": "2025-08-19 12:46",
+     "quote": "Please prioritise 209768 in the next run; the supplier is holding the following delivery.",
+     "message_index": 3
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick (p-00159)",
+     "label": null,
+     "value": "States that the supplier is asking when PO-64952 will be paid.",
+     "counterparty": "The supplier",
+     "date": "2025-09-23 14:43",
+     "quote": "The supplier is asking when PO-64952 will be paid.",
+     "message_index": 4
+    }
+   ]
+  }
+ }
+}

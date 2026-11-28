@@ -1,0 +1,263 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-fc8f5e5effdc75ed356a",
+ "filename": "entry_correspondence-26059.html",
+ "sha256": "004df497d262027145490339c2bcee064dde450481ba5ece0d6798e2d8977b35",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-7abc94230ba3b6ce",
+   "document_id": "doc-fc8f5e5effdc75ed356a",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0026059",
+   "value": "GJ-2025-0026059, GJ-2025-0028015, SI-295742, PO-64411, supplier-00049",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0026059, GJ-2025-0028015, SI-295742, PO-64411, supplier-00049",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-66a284dac1be65fc",
+   "document_id": "doc-fc8f5e5effdc75ed356a",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0026059",
+   "value": "2",
+   "date": null,
+   "quote": "Messages found: 2",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-628b5aaa38b65ecb",
+   "document_id": "doc-fc8f5e5effdc75ed356a",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0026059",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-daced278df735cb3",
+   "document_id": "doc-fc8f5e5effdc75ed356a",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Nora L. Oakford (p-00245)",
+   "value": "Receipt confirmation PO-62858",
+   "date": "2025-05-29",
+   "quote": "Please confirm the goods or services for PO-62858 were received so the invoice can be released.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Receipt confirmation PO-62858",
+    "At": "2025-05-29T12:14",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Nora L. Oakford (p-00245)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-698c11603fd15246",
+   "document_id": "doc-fc8f5e5effdc75ed356a",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Nora L. Oakford",
+   "person_id": "p-00245",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Receipt confirmation PO-62858",
+   "date": "2025-05-29",
+   "quote": "Please confirm the goods or services for PO-62858 were received so the invoice can be released.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Receipt confirmation PO-62858",
+    "At": "2025-05-29T12:14",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Nora L. Oakford (p-00245)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-444e93a4b159b436",
+   "document_id": "doc-fc8f5e5effdc75ed356a",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Nora L. Oakford",
+   "person_id": "p-00245",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Payment status SI-954885",
+   "date": "2025-07-16",
+   "quote": "The supplier is asking when SI-954885 will be paid. Which run is it in?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Payment status SI-954885",
+    "At": "2025-07-16T10:10",
+    "From": "Nora L. Oakford (p-00245)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-495d2572fce0539c",
+   "document_id": "doc-fc8f5e5effdc75ed356a",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Nora L. Oakford (p-00245)",
+   "value": "Payment status SI-954885",
+   "date": "2025-07-16",
+   "quote": "The supplier is asking when SI-954885 will be paid. Which run is it in?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Payment status SI-954885",
+    "At": "2025-07-16T10:10",
+    "From": "Nora L. Oakford (p-00245)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9bd4192d9c1066c0",
+   "document_id": "doc-fc8f5e5effdc75ed356a",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Nora L. Oakford (p-00245)",
+   "value": "Requests confirmation that the goods or services for PO-62858 were received.",
+   "date": "2025-05-29",
+   "quote": "Please confirm the goods or services for PO-62858 were received so the invoice can be released.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6e864423a026aac1",
+   "document_id": "doc-fc8f5e5effdc75ed356a",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Nora L. Oakford",
+   "person_id": "p-00245",
+   "resolution": "id",
+   "counterparty": "supplier",
+   "value": "States that the supplier is asking when SI-954885 will be paid.",
+   "date": "2025-07-16",
+   "quote": "The supplier is asking when SI-954885 will be paid.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:18:35Z",
+   "sha256": "004df497d262027145490339c2bcee064dde450481ba5ece0d6798e2d8977b35",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Mei P. Hartson (p-00169)",
+     "label": null,
+     "value": "Requests confirmation that the goods or services for PO-62858 were received.",
+     "counterparty": null,
+     "date": "2025-05-29 12:14",
+     "quote": "Please confirm the goods or services for PO-62858 were received so the invoice can be released.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Nora L. Oakford (p-00245)",
+     "label": null,
+     "value": "States that the supplier is asking when SI-954885 will be paid.",
+     "counterparty": "supplier",
+     "date": "2025-07-16 10:10",
+     "quote": "The supplier is asking when SI-954885 will be paid.",
+     "message_index": 2
+    }
+   ]
+  }
+ }
+}

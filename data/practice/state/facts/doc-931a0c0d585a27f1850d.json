@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-931a0c0d585a27f1850d",
+ "filename": "payee_setup-ACCT-241556504485.html",
+ "sha256": "28bb9ee7a486c3dafd95e4ab7331cb0627edd7d4f5630fd996249f447b00fb28",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-a894cc27812b2af2",
+   "document_id": "doc-931a0c0d585a27f1850d",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-241556504485",
+   "value": "ACCT-241556504485",
+   "date": null,
+   "quote": "Account: ACCT-241556504485",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1b956d7d7e95bb2f",
+   "document_id": "doc-931a0c0d585a27f1850d",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Peter T. Greenmore",
+   "person_id": "p-00060",
+   "resolution": "name",
+   "counterparty": "ACCT-241556504485",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Peter T. Greenmore",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4aa80fe81ba6fca0",
+   "document_id": "doc-931a0c0d585a27f1850d",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-241556504485",
+   "value": "3729 Cedar Street; Brightwater",
+   "date": null,
+   "quote": "Address as keyed: 3729 Cedar Street; Brightwater",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a28bc8a45b6c0ff9",
+   "document_id": "doc-931a0c0d585a27f1850d",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-241556504485",
+   "value": "payee setup form",
+   "date": null,
+   "quote": "Set up from: payee setup form",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-edff2a505d4757e1",
+   "document_id": "doc-931a0c0d585a27f1850d",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-241556504485",
+   "value": "2025-01-20",
+   "date": "2025-01-20",
+   "quote": "First paid on: 2025-01-20",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1430bfd18c71b9b7",
+   "document_id": "doc-931a0c0d585a27f1850d",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-241556504485",
+   "value": "GJ-2025-0001340",
+   "date": null,
+   "quote": "First payment: GJ-2025-0001340",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

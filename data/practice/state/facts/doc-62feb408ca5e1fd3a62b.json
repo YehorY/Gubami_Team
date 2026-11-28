@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-62feb408ca5e1fd3a62b",
+ "filename": "entry_change_history-37994.csv",
+ "sha256": "0f34d2f6d7d73c71c33a90ddd0b2a616d1fef77618c0b55d0f5839e670ce8ff9",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-2e3bb6975bc09e95",
+   "document_id": "doc-62feb408ca5e1fd3a62b",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0037994",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c2810c954823aa89",
+   "document_id": "doc-62feb408ca5e1fd3a62b",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0037994",
+   "value": "GJ-2025-0037994",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0037994",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6707d1ef427e6218",
+   "document_id": "doc-62feb408ca5e1fd3a62b",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "field",
+   "label": "Records",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0037994",
+   "value": "GJ-2025-0037994, GJ-2025-0041613, supplier-00106",
+   "date": null,
+   "quote": "Records: GJ-2025-0037994, GJ-2025-0041613, supplier-00106",
+   "locator": "header \"Records\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e2df3bbd036c4fbb",
+   "document_id": "doc-62feb408ca5e1fd3a62b",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "field",
+   "label": "Further changes",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0037994",
+   "value": "no",
+   "date": null,
+   "quote": "Further changes: no",
+   "locator": "header \"Further changes\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6f738a998972ee8c",
+   "document_id": "doc-62feb408ca5e1fd3a62b",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "date",
+   "label": "Supplier onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0037994",
+   "value": "2021-04-22",
+   "date": "2021-04-22",
+   "quote": "Supplier onboarded on: 2021-04-22",
+   "locator": "header \"Supplier onboarded on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eb9a648467297962",
+   "document_id": "doc-62feb408ca5e1fd3a62b",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "onboarded_by",
+   "label": "Supplier onboarded by",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "GJ-2025-0037994",
+   "value": null,
+   "date": null,
+   "quote": "Supplier onboarded by: Lena T. Winley (p-00349)",
+   "locator": "header \"Supplier onboarded by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

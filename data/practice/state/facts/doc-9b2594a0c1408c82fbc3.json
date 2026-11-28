@@ -1,0 +1,865 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-9b2594a0c1408c82fbc3",
+ "filename": "entry_correspondence-31077.html",
+ "sha256": "cbbafd9e0a08ca4768ead4d730efd22059c1b2d6d0787e61277b8f383ba966b1",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-092028d691883976",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0031077",
+   "value": "GJ-2025-0031077, GJ-2025-0036589, 2025-546281, PO-65204, supplier-00003",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0031077, GJ-2025-0036589, 2025-546281, PO-65204, supplier-00003",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-008b8a1907738d6e",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0031077",
+   "value": "9",
+   "date": null,
+   "quote": "Messages found: 9",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9d6e532cdd4c72d3",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0031077",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5e365ea0790f132f",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Quinn K. Pemworth (p-00073)",
+   "value": "Payment status PO-60480",
+   "date": "2025-01-21",
+   "quote": "The supplier is asking when PO-60480 will be paid. Which run is it in?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Payment status PO-60480",
+    "At": "2025-01-21T09:29",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Quinn K. Pemworth (p-00073)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fe72c3f9a8eb2c8e",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Quinn K. Pemworth",
+   "person_id": "p-00073",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Payment status PO-60480",
+   "date": "2025-01-21",
+   "quote": "The supplier is asking when PO-60480 will be paid. Which run is it in?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Payment status PO-60480",
+    "At": "2025-01-21T09:29",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Quinn K. Pemworth (p-00073)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6112ab8177394c94",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Quinn K. Pemworth (p-00073)",
+   "value": "Deliveries Varburn Alloys LLC",
+   "date": "2025-03-17",
+   "quote": "No delivery from Varburn Alloys LLC has been booked through stores this month. Where is it being received?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Deliveries Varburn Alloys LLC",
+    "At": "2025-03-17T08:24",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Quinn K. Pemworth (p-00073)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4ba3dad8505f6015",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Quinn K. Pemworth",
+   "person_id": "p-00073",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Deliveries Varburn Alloys LLC",
+   "date": "2025-03-17",
+   "quote": "No delivery from Varburn Alloys LLC has been booked through stores this month. Where is it being received?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Deliveries Varburn Alloys LLC",
+    "At": "2025-03-17T08:24",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Quinn K. Pemworth (p-00073)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-72ff1e4bea03a273",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Quinn K. Pemworth",
+   "person_id": "p-00073",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Re: Deliveries Varburn Alloys LLC",
+   "date": "2025-03-17",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Re: Deliveries Varburn Alloys LLC",
+    "At": "2025-03-17T11:16",
+    "From": "Quinn K. Pemworth (p-00073)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6968a672331552ec",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Quinn K. Pemworth (p-00073)",
+   "value": "Re: Deliveries Varburn Alloys LLC",
+   "date": "2025-03-17",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Re: Deliveries Varburn Alloys LLC",
+    "At": "2025-03-17T11:16",
+    "From": "Quinn K. Pemworth (p-00073)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8705475853ecce03",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Quinn K. Pemworth (p-00073)",
+   "value": "Please prioritise PO-61714",
+   "date": "2025-03-28",
+   "quote": "Please prioritise PO-61714 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 4",
+   "details": {
+    "Subject": "Please prioritise PO-61714",
+    "At": "2025-03-28T13:00",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Quinn K. Pemworth (p-00073)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a71962f9ae4dd822",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Quinn K. Pemworth",
+   "person_id": "p-00073",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Please prioritise PO-61714",
+   "date": "2025-03-28",
+   "quote": "Please prioritise PO-61714 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 4",
+   "details": {
+    "Subject": "Please prioritise PO-61714",
+    "At": "2025-03-28T13:00",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Quinn K. Pemworth (p-00073)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-47986ec1322ccace",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Quinn K. Pemworth (p-00073)",
+   "value": "Receipt confirmation PO-63147",
+   "date": "2025-06-13",
+   "quote": "Please confirm the goods or services for PO-63147 were received so the invoice can be released.",
+   "locator": "msg 5",
+   "details": {
+    "Subject": "Receipt confirmation PO-63147",
+    "At": "2025-06-13T15:57",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Quinn K. Pemworth (p-00073)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c8589bce01255be6",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Quinn K. Pemworth",
+   "person_id": "p-00073",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Receipt confirmation PO-63147",
+   "date": "2025-06-13",
+   "quote": "Please confirm the goods or services for PO-63147 were received so the invoice can be released.",
+   "locator": "msg 5",
+   "details": {
+    "Subject": "Receipt confirmation PO-63147",
+    "At": "2025-06-13T15:57",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Quinn K. Pemworth (p-00073)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2e5266a1ec28f909",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Quinn K. Pemworth (p-00073)",
+   "value": "Deliveries Varburn Alloys LLC",
+   "date": "2025-06-25",
+   "quote": "No delivery from Varburn Alloys LLC has been booked through stores this month. Where is it being received?",
+   "locator": "msg 6",
+   "details": {
+    "Subject": "Deliveries Varburn Alloys LLC",
+    "At": "2025-06-25T08:53",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Quinn K. Pemworth (p-00073)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5b895548350bf1fc",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Quinn K. Pemworth",
+   "person_id": "p-00073",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Deliveries Varburn Alloys LLC",
+   "date": "2025-06-25",
+   "quote": "No delivery from Varburn Alloys LLC has been booked through stores this month. Where is it being received?",
+   "locator": "msg 6",
+   "details": {
+    "Subject": "Deliveries Varburn Alloys LLC",
+    "At": "2025-06-25T08:53",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Quinn K. Pemworth (p-00073)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eba06046f40932fa",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Quinn K. Pemworth",
+   "person_id": "p-00073",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Re: Deliveries Varburn Alloys LLC",
+   "date": "2025-06-25",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 7",
+   "details": {
+    "Subject": "Re: Deliveries Varburn Alloys LLC",
+    "At": "2025-06-25T09:03",
+    "From": "Quinn K. Pemworth (p-00073)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9a8bc86265b39ab2",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Quinn K. Pemworth (p-00073)",
+   "value": "Re: Deliveries Varburn Alloys LLC",
+   "date": "2025-06-25",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 7",
+   "details": {
+    "Subject": "Re: Deliveries Varburn Alloys LLC",
+    "At": "2025-06-25T09:03",
+    "From": "Quinn K. Pemworth (p-00073)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9daaec649fca1fb5",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Quinn K. Pemworth",
+   "person_id": "p-00073",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Please prioritise 2025-235127",
+   "date": "2025-11-04",
+   "quote": "Please prioritise 2025-235127 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 8",
+   "details": {
+    "Subject": "Please prioritise 2025-235127",
+    "At": "2025-11-04T15:05",
+    "From": "Quinn K. Pemworth (p-00073)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-df9ea7525285c76d",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Quinn K. Pemworth (p-00073)",
+   "value": "Please prioritise 2025-235127",
+   "date": "2025-11-04",
+   "quote": "Please prioritise 2025-235127 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 8",
+   "details": {
+    "Subject": "Please prioritise 2025-235127",
+    "At": "2025-11-04T15:05",
+    "From": "Quinn K. Pemworth (p-00073)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-206d6fcd787394ef",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Quinn K. Pemworth",
+   "person_id": "p-00073",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Please prioritise 2025-893186",
+   "date": "2025-11-21",
+   "quote": "Please prioritise 2025-893186 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 9",
+   "details": {
+    "Subject": "Please prioritise 2025-893186",
+    "At": "2025-11-21T12:31",
+    "From": "Quinn K. Pemworth (p-00073)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9e38bad681fd8b04",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Quinn K. Pemworth (p-00073)",
+   "value": "Please prioritise 2025-893186",
+   "date": "2025-11-21",
+   "quote": "Please prioritise 2025-893186 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 9",
+   "details": {
+    "Subject": "Please prioritise 2025-893186",
+    "At": "2025-11-21T12:31",
+    "From": "Quinn K. Pemworth (p-00073)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-93c372a3de06b2ad",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Quinn K. Pemworth (p-00073)",
+   "value": "States that the supplier is asking when PO-60480 will be paid.",
+   "date": "2025-01-21",
+   "quote": "The supplier is asking when PO-60480 will be paid.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3b6a65618e4c724e",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Varburn Alloys LLC",
+   "value": "States that no delivery from Varburn Alloys LLC has been booked through stores this month.",
+   "date": "2025-03-17",
+   "quote": "No delivery from Varburn Alloys LLC has been booked through stores this month.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-78cc3ff56eb136aa",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Quinn K. Pemworth",
+   "person_id": "p-00073",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "States that the delivery was made direct to site and the receipt is signed and attached to the order.",
+   "date": "2025-03-17",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 3 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8d97a1b49b2c306b",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Quinn K. Pemworth (p-00073)",
+   "value": "Requests to prioritise PO-61714 in the next run because the supplier is holding a delivery.",
+   "date": "2025-03-28",
+   "quote": "Please prioritise PO-61714 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 4 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a90f515bc27f1ed6",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Quinn K. Pemworth (p-00073)",
+   "value": "Requests confirmation that the goods or services for PO-63147 were received.",
+   "date": "2025-06-13",
+   "quote": "Please confirm the goods or services for PO-63147 were received so the invoice can be released.",
+   "locator": "msg 5 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6c0ccbcd8163ba07",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Varburn Alloys LLC",
+   "value": "States that no delivery from Varburn Alloys LLC has been booked through stores this month.",
+   "date": "2025-06-25",
+   "quote": "No delivery from Varburn Alloys LLC has been booked through stores this month.",
+   "locator": "msg 6 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eda68cd5dea019f5",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Quinn K. Pemworth",
+   "person_id": "p-00073",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "States that the delivery was made direct to site and the receipt is signed and attached to the order.",
+   "date": "2025-06-25",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 7 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a6d6a97ae4e34d6a",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Quinn K. Pemworth",
+   "person_id": "p-00073",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Requests to prioritise 2025-235127 in the next run because the supplier is holding a delivery.",
+   "date": "2025-11-04",
+   "quote": "Please prioritise 2025-235127 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 8 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3a4a84ecf423dfa9",
+   "document_id": "doc-9b2594a0c1408c82fbc3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Quinn K. Pemworth",
+   "person_id": "p-00073",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Requests to prioritise 2025-893186 in the next run because the supplier is holding a delivery.",
+   "date": "2025-11-21",
+   "quote": "Please prioritise 2025-893186 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 9 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:15:47Z",
+   "sha256": "cbbafd9e0a08ca4768ead4d730efd22059c1b2d6d0787e61277b8f383ba966b1",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Mei P. Hartson (p-00169)",
+     "label": null,
+     "value": "States that the supplier is asking when PO-60480 will be paid.",
+     "counterparty": null,
+     "date": "2025-01-21 09:29",
+     "quote": "The supplier is asking when PO-60480 will be paid.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar S. Stockwick (p-00012)",
+     "label": null,
+     "value": "States that no delivery from Varburn Alloys LLC has been booked through stores this month.",
+     "counterparty": "Varburn Alloys LLC",
+     "date": "2025-03-17 08:24",
+     "quote": "No delivery from Varburn Alloys LLC has been booked through stores this month.",
+     "message_index": 2
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Quinn K. Pemworth (p-00073)",
+     "label": null,
+     "value": "States that the delivery was made direct to site and the receipt is signed and attached to the order.",
+     "counterparty": null,
+     "date": "2025-03-17 11:16",
+     "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+     "message_index": 3
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Mei P. Hartson (p-00169)",
+     "label": null,
+     "value": "Requests to prioritise PO-61714 in the next run because the supplier is holding a delivery.",
+     "counterparty": null,
+     "date": "2025-03-28 13:00",
+     "quote": "Please prioritise PO-61714 in the next run; the supplier is holding the following delivery.",
+     "message_index": 4
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Mei P. Hartson (p-00169)",
+     "label": null,
+     "value": "Requests confirmation that the goods or services for PO-63147 were received.",
+     "counterparty": null,
+     "date": "2025-06-13 15:57",
+     "quote": "Please confirm the goods or services for PO-63147 were received so the invoice can be released.",
+     "message_index": 5
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar S. Stockwick (p-00012)",
+     "label": null,
+     "value": "States that no delivery from Varburn Alloys LLC has been booked through stores this month.",
+     "counterparty": "Varburn Alloys LLC",
+     "date": "2025-06-25 08:53",
+     "quote": "No delivery from Varburn Alloys LLC has been booked through stores this month.",
+     "message_index": 6
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Quinn K. Pemworth (p-00073)",
+     "label": null,
+     "value": "States that the delivery was made direct to site and the receipt is signed and attached to the order.",
+     "counterparty": null,
+     "date": "2025-06-25 09:03",
+     "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+     "message_index": 7
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Quinn K. Pemworth (p-00073)",
+     "label": null,
+     "value": "Requests to prioritise 2025-235127 in the next run because the supplier is holding a delivery.",
+     "counterparty": null,
+     "date": "2025-11-04 15:05",
+     "quote": "Please prioritise 2025-235127 in the next run; the supplier is holding the following delivery.",
+     "message_index": 8
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Quinn K. Pemworth (p-00073)",
+     "label": null,
+     "value": "Requests to prioritise 2025-893186 in the next run because the supplier is holding a delivery.",
+     "counterparty": null,
+     "date": "2025-11-21 12:31",
+     "quote": "Please prioritise 2025-893186 in the next run; the supplier is holding the following delivery.",
+     "message_index": 9
+    }
+   ]
+  }
+ }
+}

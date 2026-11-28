@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-1808787fcad54710d9db",
+ "filename": "account_holder-ACCT-707004763432.html",
+ "sha256": "ac668399ad95cef2905cc51f30070f6591f29ac6b71b8d71f5387d3e0d318b49",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-0856fd84a8c0b933",
+   "document_id": "doc-1808787fcad54710d9db",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-707004763432",
+   "value": "ACCT-707004763432",
+   "date": null,
+   "quote": "Account: ACCT-707004763432",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-24a894f32d39b87d",
+   "document_id": "doc-1808787fcad54710d9db",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Zimgate Bearings LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-707004763432",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Zimgate Bearings LLC",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b761cd7aadb6ef81",
+   "document_id": "doc-1808787fcad54710d9db",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-707004763432",
+   "value": "2259 Mill Lane; Tolland",
+   "date": null,
+   "quote": "Holder address: 2259 Mill Lane; Tolland",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-997072d1803c0d6a",
+   "document_id": "doc-1808787fcad54710d9db",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-707004763432",
+   "value": "Vexington Bank",
+   "date": null,
+   "quote": "Bank: Vexington Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

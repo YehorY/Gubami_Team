@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-7cc594e0bddab231cb39",
+ "filename": "vendor_change_history-supplier-00180.csv",
+ "sha256": "1f3d2b620d5052aa4d9878fb794fd189d670d7f9a7de4b79fd9439c9bf9b7976",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-f7f34d4a505d15e6",
+   "document_id": "doc-7cc594e0bddab231cb39",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00180",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0d5484093cf47847",
+   "document_id": "doc-7cc594e0bddab231cb39",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00180",
+   "value": "supplier-00180",
+   "date": null,
+   "quote": "Supplier ID: supplier-00180",
+   "locator": "header \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b9c163a305701159",
+   "document_id": "doc-7cc594e0bddab231cb39",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Galmark Freight Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00180",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Galmark Freight Ltd",
+   "locator": "header \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-10a65e314b473a11",
+   "document_id": "doc-7cc594e0bddab231cb39",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "date",
+   "label": "Onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00180",
+   "value": "2022-08-01",
+   "date": "2022-08-01",
+   "quote": "Onboarded on: 2022-08-01",
+   "locator": "header \"Onboarded on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,330 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-94c9aee70de51338f328",
+ "filename": "registry_extract-REG-94952574.html",
+ "sha256": "a90a0fb43c943de3614c1f25ca6180409824bfa9b49b446f22ab2c7d2eaf6b58",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-62fc78f50f1d19d9",
+   "document_id": "doc-94c9aee70de51338f328",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Tessaly",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-94952574",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Tessaly",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-619dbfe9251ceeed",
+   "document_id": "doc-94c9aee70de51338f328",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-94952574",
+   "value": "REG-94952574",
+   "date": null,
+   "quote": "Registration number: REG-94952574",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d21151dffe09cd00",
+   "document_id": "doc-94c9aee70de51338f328",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Jorbar Power Systems Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-94952574",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Jorbar Power Systems Co",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2a4d75cb8969d14e",
+   "document_id": "doc-94c9aee70de51338f328",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-94952574",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7d37f1636b08df4f",
+   "document_id": "doc-94c9aee70de51338f328",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-94952574",
+   "value": "State of Tessaly",
+   "date": null,
+   "quote": "Jurisdiction: State of Tessaly",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f2545aba36ada497",
+   "document_id": "doc-94c9aee70de51338f328",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-94952574",
+   "value": "2006-09-15",
+   "date": "2006-09-15",
+   "quote": "Incorporated on: 15 Sep 2006",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-33e3e5a7a6ba4bad",
+   "document_id": "doc-94c9aee70de51338f328",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-94952574",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-905990e6e6f1c44d",
+   "document_id": "doc-94c9aee70de51338f328",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-94952574",
+   "value": "6101 Quarry Road; Kettering Falls",
+   "date": null,
+   "quote": "Registered address: 6101 Quarry Road; Kettering Falls",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0a09cde1420d71d6",
+   "document_id": "doc-94c9aee70de51338f328",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Braxgate Corporate Nominees Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Jorbar Power Systems Co",
+   "value": "100 percent",
+   "date": "2006-09-15",
+   "quote": "Braxgate Corporate Nominees Ltd | 100 percent | 15 Sep 2006",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Braxgate Corporate Nominees Ltd",
+    "Holding": "100 percent",
+    "Since": "2006-09-15"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8bbf968b11dc1ad1",
+   "document_id": "doc-94c9aee70de51338f328",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-94952574",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Shareholders\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-135008fd6f62e881",
+   "document_id": "doc-94c9aee70de51338f328",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-94952574",
+   "value": "2006-09-15",
+   "date": "2006-09-15",
+   "quote": "Since: 15 Sep 2006",
+   "locator": "lines \"Shareholders\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-874e7a0eaf6f13a4",
+   "document_id": "doc-94c9aee70de51338f328",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Braxgate Corporate Nominees Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Jorbar Power Systems Co",
+   "value": "director",
+   "date": "2006-09-15",
+   "quote": "Braxgate Corporate Nominees Ltd | director | 15 Sep 2006",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Braxgate Corporate Nominees Ltd",
+    "Role": "director",
+    "Appointed on": "2006-09-15"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-59aeab4347178a2c",
+   "document_id": "doc-94c9aee70de51338f328",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-94952574",
+   "value": "director",
+   "date": null,
+   "quote": "Role: director",
+   "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-095e5ee534440dde",
+   "document_id": "doc-94c9aee70de51338f328",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-94952574",
+   "value": "2006-09-15",
+   "date": "2006-09-15",
+   "quote": "Appointed on: 15 Sep 2006",
+   "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,494 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-61f34eb548c384e8ddf4",
+ "filename": "stock_count_sheet-SC-2025-Q1-SITE-07.html",
+ "sha256": "a7bd30fc2e1dd50b1050c91f7fba10d18518ad536a59f5e133b2606a255d7aa9",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-7ef430a17909608f",
+   "document_id": "doc-61f34eb548c384e8ddf4",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009466"
+   ],
+   "kind": "field",
+   "label": "Count",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-07",
+   "value": "SC-2025-Q1-SITE-07",
+   "date": null,
+   "quote": "Count: SC-2025-Q1-SITE-07",
+   "locator": "ref \"Count\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eac24d6778e6cbfa",
+   "document_id": "doc-61f34eb548c384e8ddf4",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009466"
+   ],
+   "kind": "date",
+   "label": "Counted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-07",
+   "value": "2025-03-31",
+   "date": "2025-03-31",
+   "quote": "Counted on: 2025-03-31",
+   "locator": "cell \"Counted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c13211907ce0c8a3",
+   "document_id": "doc-61f34eb548c384e8ddf4",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009466"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-07",
+   "value": "Expansion warehouse (SITE-07), 5626 Station Plaza, Dunmore",
+   "date": null,
+   "quote": "Site: Expansion warehouse (SITE-07), 5626 Station Plaza, Dunmore",
+   "locator": "cell \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0ac8b62c2954af3d",
+   "document_id": "doc-61f34eb548c384e8ddf4",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009466"
+   ],
+   "kind": "counted_by",
+   "label": "Counted by",
+   "subject_name": "Fatima W. Winwick",
+   "person_id": "p-00265",
+   "resolution": "id",
+   "counterparty": "SC-2025-Q1-SITE-07",
+   "value": null,
+   "date": null,
+   "quote": "Counted by: Fatima W. Winwick (p-00265)",
+   "locator": "cell \"Counted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-366293c9842aebe9",
+   "document_id": "doc-61f34eb548c384e8ddf4",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009466"
+   ],
+   "kind": "field",
+   "label": "Adjustment journal",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-07",
+   "value": "GJ-2025-0009466",
+   "date": null,
+   "quote": "Adjustment journal: GJ-2025-0009466",
+   "locator": "cell \"Adjustment journal\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-515b388a3b7b944e",
+   "document_id": "doc-61f34eb548c384e8ddf4",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009466"
+   ],
+   "kind": "amount",
+   "label": "Net variance",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-07",
+   "value": "-1850.24",
+   "date": null,
+   "quote": "Net variance: USD -1,850.24",
+   "locator": "table.totals row \"Net variance\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-899228bd237c17d7",
+   "document_id": "doc-61f34eb548c384e8ddf4",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009466"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-07",
+   "value": "S00003-04",
+   "date": null,
+   "quote": "S00003-04 | Aluminium-lithium sheet Grade 5 | 1331 | 1363 | 46.34 | 1,482.88",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00003-04",
+    "Description": "Aluminium-lithium sheet Grade 5",
+    "Book quantity": "1331",
+    "Counted quantity": "1363",
+    "Unit cost": "46.34",
+    "Variance": "1482.88"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-83d1d3540405592f",
+   "document_id": "doc-61f34eb548c384e8ddf4",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009466"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-07",
+   "value": "S00044-05",
+   "date": null,
+   "quote": "S00044-05 | Radiator panel Standard | 3644 | 3644 | 23.49 | 0.00",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00044-05",
+    "Description": "Radiator panel Standard",
+    "Book quantity": "3644",
+    "Counted quantity": "3644",
+    "Unit cost": "23.49",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4c166b190bfeadeb",
+   "document_id": "doc-61f34eb548c384e8ddf4",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009466"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-07",
+   "value": "S00055-04",
+   "date": null,
+   "quote": "S00055-04 | Charge controller Grade 1 | 94 | 94 | 12.45 | 0.00",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00055-04",
+    "Description": "Charge controller Grade 1",
+    "Book quantity": "94",
+    "Counted quantity": "94",
+    "Unit cost": "12.45",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ccf53243bd6c43fe",
+   "document_id": "doc-61f34eb548c384e8ddf4",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009466"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-07",
+   "value": "S00077-04",
+   "date": null,
+   "quote": "S00077-04 | Thruster nozzle blank Heavy duty | 3490 | 3490 | 22.82 | 0.00",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "S00077-04",
+    "Description": "Thruster nozzle blank Heavy duty",
+    "Book quantity": "3490",
+    "Counted quantity": "3490",
+    "Unit cost": "22.82",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c62598aee072b1a2",
+   "document_id": "doc-61f34eb548c384e8ddf4",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009466"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-07",
+   "value": "S00080-01",
+   "date": null,
+   "quote": "S00080-01 | Flange gasket Heavy duty | 3685 | 3652 | 120.89 | -3,989.37",
+   "locator": "lines 1 row 5",
+   "details": {
+    "Item": "S00080-01",
+    "Description": "Flange gasket Heavy duty",
+    "Book quantity": "3685",
+    "Counted quantity": "3652",
+    "Unit cost": "120.89",
+    "Variance": "-3989.37"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fd252a3a9ff5e2fb",
+   "document_id": "doc-61f34eb548c384e8ddf4",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009466"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-07",
+   "value": "S00088-03",
+   "date": null,
+   "quote": "S00088-03 | Hex bolt M8 | 497 | 497 | 28.28 | 0.00",
+   "locator": "lines 1 row 6",
+   "details": {
+    "Item": "S00088-03",
+    "Description": "Hex bolt M8",
+    "Book quantity": "497",
+    "Counted quantity": "497",
+    "Unit cost": "28.28",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8a05919322d59a37",
+   "document_id": "doc-61f34eb548c384e8ddf4",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009466"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-07",
+   "value": "S00094-01",
+   "date": null,
+   "quote": "S00094-01 | Lidar window Series 2 | 403 | 403 | 46.96 | 0.00",
+   "locator": "lines 1 row 7",
+   "details": {
+    "Item": "S00094-01",
+    "Description": "Lidar window Series 2",
+    "Book quantity": "403",
+    "Counted quantity": "403",
+    "Unit cost": "46.96",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9357875deaf3cd4b",
+   "document_id": "doc-61f34eb548c384e8ddf4",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009466"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-07",
+   "value": "S00097-03",
+   "date": null,
+   "quote": "S00097-03 | Drill head casting Heavy duty | 3510 | 3510 | 12.88 | 0.00",
+   "locator": "lines 1 row 8",
+   "details": {
+    "Item": "S00097-03",
+    "Description": "Drill head casting Heavy duty",
+    "Book quantity": "3510",
+    "Counted quantity": "3510",
+    "Unit cost": "12.88",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d4b98727b2940903",
+   "document_id": "doc-61f34eb548c384e8ddf4",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009466"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-07",
+   "value": "S00107-04",
+   "date": null,
+   "quote": "S00107-04 | Metal C-seal Type A | 2073 | 2073 | 17.37 | 0.00",
+   "locator": "lines 1 row 9",
+   "details": {
+    "Item": "S00107-04",
+    "Description": "Metal C-seal Type A",
+    "Book quantity": "2073",
+    "Counted quantity": "2073",
+    "Unit cost": "17.37",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3da9aba7521bc50c",
+   "document_id": "doc-61f34eb548c384e8ddf4",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009466"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-07",
+   "value": "S00123-01",
+   "date": null,
+   "quote": "S00123-01 | Tungsten rod Grade 5 | 3262 | 3271 | 48.01 | 432.09",
+   "locator": "lines 1 row 10",
+   "details": {
+    "Item": "S00123-01",
+    "Description": "Tungsten rod Grade 5",
+    "Book quantity": "3262",
+    "Counted quantity": "3271",
+    "Unit cost": "48.01",
+    "Variance": "432.09"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ba1f8fa3eae725e0",
+   "document_id": "doc-61f34eb548c384e8ddf4",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009466"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-07",
+   "value": "S00125-02",
+   "date": null,
+   "quote": "S00125-02 | Spectrometer grating Series 2 | 2527 | 2527 | 704.66 | 0.00",
+   "locator": "lines 1 row 11",
+   "details": {
+    "Item": "S00125-02",
+    "Description": "Spectrometer grating Series 2",
+    "Book quantity": "2527",
+    "Counted quantity": "2527",
+    "Unit cost": "704.66",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-14a5e67ec294334b",
+   "document_id": "doc-61f34eb548c384e8ddf4",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0009466"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q1-SITE-07",
+   "value": "S00144-01",
+   "date": null,
+   "quote": "S00144-01 | Dry-film lubricant kit Type A | 542 | 548 | 37.36 | 224.16",
+   "locator": "lines 1 row 12",
+   "details": {
+    "Item": "S00144-01",
+    "Description": "Dry-film lubricant kit Type A",
+    "Book quantity": "542",
+    "Counted quantity": "548",
+    "Unit cost": "37.36",
+    "Variance": "224.16"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

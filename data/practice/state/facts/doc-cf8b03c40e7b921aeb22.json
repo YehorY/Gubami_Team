@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-cf8b03c40e7b921aeb22",
+ "filename": "account_holder-ACCT-193189071055.html",
+ "sha256": "41ab3e10a71650b1bcc14389834070551deb7865f0ef8c41ce90f9577afd1006",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-470ca15e933c6f6d",
+   "document_id": "doc-cf8b03c40e7b921aeb22",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-193189071055",
+   "value": "ACCT-193189071055",
+   "date": null,
+   "quote": "Account: ACCT-193189071055",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-66fdf3f6bc621525",
+   "document_id": "doc-cf8b03c40e7b921aeb22",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Jorbar Power Systems Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-193189071055",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Jorbar Power Systems Co",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2a31527057aa0537",
+   "document_id": "doc-cf8b03c40e7b921aeb22",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-193189071055",
+   "value": "6101 Quarry Road; Kettering Falls",
+   "date": null,
+   "quote": "Holder address: 6101 Quarry Road; Kettering Falls",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-df995eb73551a278",
+   "document_id": "doc-cf8b03c40e7b921aeb22",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-193189071055",
+   "value": "Marlow National Bank",
+   "date": null,
+   "quote": "Bank: Marlow National Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

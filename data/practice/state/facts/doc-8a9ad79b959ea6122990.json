@@ -1,0 +1,124 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-8a9ad79b959ea6122990",
+ "filename": "goods_receipt-16649.html",
+ "sha256": "d5ea7fd2b93e44ddaa9023edc699ebc90f17485b65ceaee753b94ad39c3cec5f",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-f21ea42c71106d5f",
+   "document_id": "doc-8a9ad79b959ea6122990",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62883",
+   "value": "PO-62883",
+   "date": null,
+   "quote": "Purchase order: PO-62883",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dc31f12cb515689e",
+   "document_id": "doc-8a9ad79b959ea6122990",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62883",
+   "value": "2025-05-26",
+   "date": "2025-05-26",
+   "quote": "Accepted on: 2025-05-26",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4e2eb3baf4e4664b",
+   "document_id": "doc-8a9ad79b959ea6122990",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Torway Bearings LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62883",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Torway Bearings LLC",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-edbff2459b378f98",
+   "document_id": "doc-8a9ad79b959ea6122990",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62883",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bc36c11cd98d8dd6",
+   "document_id": "doc-8a9ad79b959ea6122990",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Fatima W. Winwick",
+   "person_id": "p-00265",
+   "resolution": "id",
+   "counterparty": "PO-62883",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Fatima W. Winwick (p-00265)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,320 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-56257bd8804a7d238fd5",
+ "filename": "registry_extract-REG-22334472.html",
+ "sha256": "d7e9ecf14b3f74312dd8e54487e7afa42850794e31a4b488201ae94aa9da7cd8",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-84363a4048723592",
+   "document_id": "doc-56257bd8804a7d238fd5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Merrow",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-22334472",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Merrow",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-512de80a4e4c2a8d",
+   "document_id": "doc-56257bd8804a7d238fd5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-22334472",
+   "value": "REG-22334472",
+   "date": null,
+   "quote": "Registration number: REG-22334472",
+   "locator": "inline \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7e3669e66ad8f91d",
+   "document_id": "doc-56257bd8804a7d238fd5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Ravmill Composites LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-22334472",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Ravmill Composites LLC",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2a59b6fdfd369f67",
+   "document_id": "doc-56257bd8804a7d238fd5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-22334472",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dd7ecfb73a64e57f",
+   "document_id": "doc-56257bd8804a7d238fd5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-22334472",
+   "value": "State of Merrow",
+   "date": null,
+   "quote": "Jurisdiction: State of Merrow",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-683b102491c7e887",
+   "document_id": "doc-56257bd8804a7d238fd5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-22334472",
+   "value": "1999-04-13",
+   "date": "1999-04-13",
+   "quote": "Incorporated on: 13 Apr 1999",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-90a365c31cfabf39",
+   "document_id": "doc-56257bd8804a7d238fd5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-22334472",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d9cde89d9dbbb4e9",
+   "document_id": "doc-56257bd8804a7d238fd5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-22334472",
+   "value": "5731 Linden Street; Marlow Heights",
+   "date": null,
+   "quote": "Registered address: 5731 Linden Street; Marlow Heights",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2a7908cda5a4d9d6",
+   "document_id": "doc-56257bd8804a7d238fd5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Jonas F. Winford",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Ravmill Composites LLC",
+   "value": "34 percent",
+   "date": "1999-04-13",
+   "quote": "Jonas F. Winford | 34 percent | 13 Apr 1999",
+   "locator": "lines \"Members\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Jonas F. Winford",
+    "Holding": "34 percent",
+    "Since": "1999-04-13"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-decc4da199e5412a",
+   "document_id": "doc-56257bd8804a7d238fd5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Jordan A. Thorncombe",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Ravmill Composites LLC",
+   "value": "33 percent",
+   "date": "1999-04-13",
+   "quote": "Jordan A. Thorncombe | 33 percent | 13 Apr 1999",
+   "locator": "lines \"Members\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Jordan A. Thorncombe",
+    "Holding": "33 percent",
+    "Since": "1999-04-13"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2455b98f0b6b19a7",
+   "document_id": "doc-56257bd8804a7d238fd5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Quinn A. Carrton",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Ravmill Composites LLC",
+   "value": "33 percent",
+   "date": "1999-04-13",
+   "quote": "Quinn A. Carrton | 33 percent | 13 Apr 1999",
+   "locator": "lines \"Members\" row 3 col \"Name\"",
+   "details": {
+    "Name": "Quinn A. Carrton",
+    "Holding": "33 percent",
+    "Since": "1999-04-13"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-43f9c7c7677e7694",
+   "document_id": "doc-56257bd8804a7d238fd5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Jordan A. Thorncombe",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Ravmill Composites LLC",
+   "value": "manager",
+   "date": "1999-04-13",
+   "quote": "Jordan A. Thorncombe | manager | 13 Apr 1999",
+   "locator": "lines \"Managers and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Jordan A. Thorncombe",
+    "Role": "manager",
+    "Appointed on": "1999-04-13"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1d7c23b91f4c972c",
+   "document_id": "doc-56257bd8804a7d238fd5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0026059"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Anya N. Cromwood",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Ravmill Composites LLC",
+   "value": "secretary",
+   "date": "1999-04-13",
+   "quote": "Anya N. Cromwood | secretary | 13 Apr 1999",
+   "locator": "lines \"Managers and officers\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Anya N. Cromwood",
+    "Role": "secretary",
+    "Appointed on": "1999-04-13"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

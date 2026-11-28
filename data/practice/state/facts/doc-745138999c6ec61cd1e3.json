@@ -1,0 +1,246 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-745138999c6ec61cd1e3",
+ "filename": "supplier_invoice-11893.html",
+ "sha256": "8dc0c3d85de2930e01ebb9e9cd596c21a40f4d0561f01d5aef17aa191e1bfd0d",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-5e895d3215938c84",
+   "document_id": "doc-745138999c6ec61cd1e3",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Lorland Castings LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A584771",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Lorland Castings LLC",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-df6a27f639be8ed5",
+   "document_id": "doc-745138999c6ec61cd1e3",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A584771",
+   "value": "PO-62161",
+   "date": null,
+   "quote": "Purchase order: PO-62161",
+   "locator": "cell \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-518ecec4e3299a99",
+   "document_id": "doc-745138999c6ec61cd1e3",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A584771",
+   "value": "15 days",
+   "date": null,
+   "quote": "Payment terms: 15 days",
+   "locator": "cell \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-79fc64f22ad4d09c",
+   "document_id": "doc-745138999c6ec61cd1e3",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A584771",
+   "value": "A584771",
+   "date": null,
+   "quote": "No.: A584771",
+   "locator": "inline \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-05c5c7fc36c6864f",
+   "document_id": "doc-745138999c6ec61cd1e3",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A584771",
+   "value": "2025-04-15",
+   "date": "2025-04-15",
+   "quote": "Date: 2025-04-15",
+   "locator": "inline \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f88b99013482ccc2",
+   "document_id": "doc-745138999c6ec61cd1e3",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A584771",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d61d5b3fd5a05146",
+   "document_id": "doc-745138999c6ec61cd1e3",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A584771",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-98613b928d35b836",
+   "document_id": "doc-745138999c6ec61cd1e3",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A584771",
+   "value": "5421.73",
+   "date": null,
+   "quote": "Total due: USD 5,421.73",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d3c3fa98dd4d8393",
+   "document_id": "doc-745138999c6ec61cd1e3",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A584771",
+   "value": "S00195-02",
+   "date": null,
+   "quote": "S00195-02 | Machined housing blank Heavy duty | 699 each | 7.53 | 5,263.47",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00195-02",
+    "Description": "Machined housing blank Heavy duty",
+    "Quantity": "699 each",
+    "Unit price": "7.53",
+    "Amount": "5263.47"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e8bf8d2badb9310f",
+   "document_id": "doc-745138999c6ec61cd1e3",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A584771",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 158.26 | 158.26",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "158.26",
+    "Amount": "158.26"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

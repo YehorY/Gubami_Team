@@ -1,0 +1,268 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-8603d5323fb9432562d0",
+ "filename": "registry_extract-REG-45624884.html",
+ "sha256": "a6b195adf151a80d888f7b9be1d662ea01b8f175cf3ed84127b79a9dc244eae6",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-5809c6037aa0e557",
+   "document_id": "doc-8603d5323fb9432562d0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Brannock",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-45624884",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Brannock",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-db2c1e74434fb0fe",
+   "document_id": "doc-8603d5323fb9432562d0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-45624884",
+   "value": "REG-45624884",
+   "date": null,
+   "quote": "Registration number: REG-45624884",
+   "locator": "div \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-af23fb1d6434241b",
+   "document_id": "doc-8603d5323fb9432562d0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Braxley Bearings Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-45624884",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Braxley Bearings Co",
+   "locator": "cell \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-756174dced535424",
+   "document_id": "doc-8603d5323fb9432562d0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-45624884",
+   "value": "General partnership",
+   "date": null,
+   "quote": "Legal form: General partnership",
+   "locator": "cell \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5ed1a453408cc3ce",
+   "document_id": "doc-8603d5323fb9432562d0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-45624884",
+   "value": "State of Brannock",
+   "date": null,
+   "quote": "Jurisdiction: State of Brannock",
+   "locator": "cell \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cef3990078b99d50",
+   "document_id": "doc-8603d5323fb9432562d0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-45624884",
+   "value": "2006-02-19",
+   "date": "2006-02-19",
+   "quote": "Incorporated on: 19 Feb 2006",
+   "locator": "cell \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d3dcd0bbba45b5a8",
+   "document_id": "doc-8603d5323fb9432562d0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-45624884",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "cell \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-af49417fe8fc24d0",
+   "document_id": "doc-8603d5323fb9432562d0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-45624884",
+   "value": "8047 Station Road; Eastmere",
+   "date": null,
+   "quote": "Registered address: 8047 Station Road; Eastmere",
+   "locator": "cell \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7446fd00452b64a5",
+   "document_id": "doc-8603d5323fb9432562d0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Dana H. Merton",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Braxley Bearings Co",
+   "value": "34 percent",
+   "date": "2006-02-19",
+   "quote": "Dana H. Merton | 34 percent | 19 Feb 2006",
+   "locator": "lines \"Partners\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Dana H. Merton",
+    "Holding": "34 percent",
+    "Since": "2006-02-19"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0b73491496348b14",
+   "document_id": "doc-8603d5323fb9432562d0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Idris P. Aldmore",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Braxley Bearings Co",
+   "value": "33 percent",
+   "date": "2006-02-19",
+   "quote": "Idris P. Aldmore | 33 percent | 19 Feb 2006",
+   "locator": "lines \"Partners\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Idris P. Aldmore",
+    "Holding": "33 percent",
+    "Since": "2006-02-19"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9a786d66a7d7776c",
+   "document_id": "doc-8603d5323fb9432562d0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Morgan D. Langwell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Braxley Bearings Co",
+   "value": "33 percent",
+   "date": "2006-02-19",
+   "quote": "Morgan D. Langwell | 33 percent | 19 Feb 2006",
+   "locator": "lines \"Partners\" row 3 col \"Name\"",
+   "details": {
+    "Name": "Morgan D. Langwell",
+    "Holding": "33 percent",
+    "Since": "2006-02-19"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

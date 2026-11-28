@@ -1,0 +1,263 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-89a4ffe0b76e13a2ef23",
+ "filename": "entry_correspondence-17192.html",
+ "sha256": "edb9579defdb9896763f677967e96ae55224bc3ff028d8de2f0edb5d7e8201c2",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-e3fbd7b3c4532e5f",
+   "document_id": "doc-89a4ffe0b76e13a2ef23",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0017192"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0017192",
+   "value": "GJ-2025-0017192, customer-000210",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0017192, customer-000210",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d3268c6cf451fe82",
+   "document_id": "doc-89a4ffe0b76e13a2ef23",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0017192"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0017192",
+   "value": "2",
+   "date": null,
+   "quote": "Messages found: 2",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ca93b7b4ae1c68d2",
+   "document_id": "doc-89a4ffe0b76e13a2ef23",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0017192"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0017192",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-67b23dca22fda414",
+   "document_id": "doc-89a4ffe0b76e13a2ef23",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0017192"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Grace M. Drayford",
+   "person_id": "p-00161",
+   "resolution": "id",
+   "counterparty": "Dev K. Mercombe (p-00278)",
+   "value": "Invoice copy INV-39653",
+   "date": "2025-11-11",
+   "quote": "The customer has asked for another copy of INV-39653. Please send it to their payables contact.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Invoice copy INV-39653",
+    "At": "2025-11-11T15:19",
+    "From": "Grace M. Drayford (p-00161)",
+    "To": "Dev K. Mercombe (p-00278)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d7938e71413c0dcd",
+   "document_id": "doc-89a4ffe0b76e13a2ef23",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0017192"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Dev K. Mercombe",
+   "person_id": "p-00278",
+   "resolution": "id",
+   "counterparty": "Grace M. Drayford (p-00161)",
+   "value": "Invoice copy INV-39653",
+   "date": "2025-11-11",
+   "quote": "The customer has asked for another copy of INV-39653. Please send it to their payables contact.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Invoice copy INV-39653",
+    "At": "2025-11-11T15:19",
+    "From": "Grace M. Drayford (p-00161)",
+    "To": "Dev K. Mercombe (p-00278)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eb8b67f6e180dc0e",
+   "document_id": "doc-89a4ffe0b76e13a2ef23",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0017192"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Grace M. Drayford",
+   "person_id": "p-00161",
+   "resolution": "id",
+   "counterparty": "Dev K. Mercombe (p-00278)",
+   "value": "Invoice copy INV-41035",
+   "date": "2026-01-22",
+   "quote": "The customer has asked for another copy of INV-41035. Please send it to their payables contact.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Invoice copy INV-41035",
+    "At": "2026-01-22T16:49",
+    "From": "Grace M. Drayford (p-00161)",
+    "To": "Dev K. Mercombe (p-00278)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c63d2c56b94802d7",
+   "document_id": "doc-89a4ffe0b76e13a2ef23",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0017192"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Dev K. Mercombe",
+   "person_id": "p-00278",
+   "resolution": "id",
+   "counterparty": "Grace M. Drayford (p-00161)",
+   "value": "Invoice copy INV-41035",
+   "date": "2026-01-22",
+   "quote": "The customer has asked for another copy of INV-41035. Please send it to their payables contact.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Invoice copy INV-41035",
+    "At": "2026-01-22T16:49",
+    "From": "Grace M. Drayford (p-00161)",
+    "To": "Dev K. Mercombe (p-00278)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ddcf83490211dc8f",
+   "document_id": "doc-89a4ffe0b76e13a2ef23",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0017192"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Grace M. Drayford",
+   "person_id": "p-00161",
+   "resolution": "id",
+   "counterparty": "The customer",
+   "value": "States that the customer asked for another copy of INV-39653 and requests it be sent to their payables contact.",
+   "date": "2025-11-11",
+   "quote": "The customer has asked for another copy of INV-39653. Please send it to their payables contact.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-22646d4fc6963dbe",
+   "document_id": "doc-89a4ffe0b76e13a2ef23",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0017192"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Grace M. Drayford",
+   "person_id": "p-00161",
+   "resolution": "id",
+   "counterparty": "The customer",
+   "value": "States that the customer asked for another copy of INV-41035 and requests it be sent to their payables contact.",
+   "date": "2026-01-22",
+   "quote": "The customer has asked for another copy of INV-41035. Please send it to their payables contact.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:15:19Z",
+   "sha256": "edb9579defdb9896763f677967e96ae55224bc3ff028d8de2f0edb5d7e8201c2",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Grace M. Drayford (p-00161)",
+     "label": null,
+     "value": "States that the customer asked for another copy of INV-39653 and requests it be sent to their payables contact.",
+     "counterparty": "The customer",
+     "date": "2025-11-11",
+     "quote": "The customer has asked for another copy of INV-39653. Please send it to their payables contact.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Grace M. Drayford (p-00161)",
+     "label": null,
+     "value": "States that the customer asked for another copy of INV-41035 and requests it be sent to their payables contact.",
+     "counterparty": "The customer",
+     "date": "2026-01-22",
+     "quote": "The customer has asked for another copy of INV-41035. Please send it to their payables contact.",
+     "message_index": 2
+    }
+   ]
+  }
+ }
+}

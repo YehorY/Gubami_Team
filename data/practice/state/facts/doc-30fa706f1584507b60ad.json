@@ -1,0 +1,212 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-30fa706f1584507b60ad",
+ "filename": "payment_instruction-20924.html",
+ "sha256": "91e03e7315b337164476d4333a8ecc3327239eb3a04bb307f9331e3cdd16a8f5",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-a4c466ad1041d371",
+   "document_id": "doc-30fa706f1584507b60ad",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0020869"
+   ],
+   "kind": "field",
+   "label": "Payment reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0370-00018",
+   "value": "PAYREF-0370-00018",
+   "date": null,
+   "quote": "Payment reference: PAYREF-0370-00018",
+   "locator": "ref \"Payment reference\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-753d68646b2967b0",
+   "document_id": "doc-30fa706f1584507b60ad",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0020869"
+   ],
+   "kind": "date",
+   "label": "Payment date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0370-00018",
+   "value": "2025-07-08",
+   "date": "2025-07-08",
+   "quote": "Payment date: 2025-07-08",
+   "locator": "cell \"Payment date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fb099d0e207e7d09",
+   "document_id": "doc-30fa706f1584507b60ad",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0020869"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0370-00018",
+   "value": "GJ-2025-0020924",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0020924",
+   "locator": "cell \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e74047117b8ef9e3",
+   "document_id": "doc-30fa706f1584507b60ad",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0020869"
+   ],
+   "kind": "field",
+   "label": "Payment run",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0370-00018",
+   "value": "370",
+   "date": null,
+   "quote": "Payment run: 370",
+   "locator": "cell \"Payment run\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-169dec11e5547cb7",
+   "document_id": "doc-30fa706f1584507b60ad",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0020869"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Ostmark Actuators Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0370-00018",
+   "value": "supplier-00007",
+   "date": null,
+   "quote": "Supplier: Ostmark Actuators Inc (supplier-00007)",
+   "locator": "cell \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-413ed30c495c2c04",
+   "document_id": "doc-30fa706f1584507b60ad",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0020869"
+   ],
+   "kind": "field",
+   "label": "Supplier invoice",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0370-00018",
+   "value": "INV-985805",
+   "date": null,
+   "quote": "Supplier invoice: INV-985805",
+   "locator": "cell \"Supplier invoice\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4980ecb4fa0d767e",
+   "document_id": "doc-30fa706f1584507b60ad",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0020869"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0370-00018",
+   "value": "PO-63561",
+   "date": null,
+   "quote": "Purchase order: PO-63561",
+   "locator": "cell \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4be03f73dcf31043",
+   "document_id": "doc-30fa706f1584507b60ad",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0020869"
+   ],
+   "kind": "payee_account",
+   "label": "Beneficiary account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0370-00018",
+   "value": "ACCT-606419815288",
+   "date": null,
+   "quote": "Beneficiary account: ACCT-606419815288",
+   "locator": "cell \"Beneficiary account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-024c8c311c9ab7c5",
+   "document_id": "doc-30fa706f1584507b60ad",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0020869"
+   ],
+   "kind": "amount",
+   "label": "Amount",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0370-00018",
+   "value": "680.65",
+   "date": null,
+   "quote": "Amount: 680.65",
+   "locator": "cell \"Amount\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

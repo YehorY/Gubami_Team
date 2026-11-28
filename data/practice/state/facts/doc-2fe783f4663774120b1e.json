@@ -1,0 +1,106 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-2fe783f4663774120b1e",
+ "filename": "timesheet-p-00293.csv",
+ "sha256": "37a4498bd5ece6d6c7638dda060abad0f24372e873a3c7b7e5088c048ac1bbf3",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-dbb9821c76183631",
+   "document_id": "doc-2fe783f4663774120b1e",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002100",
+    "GJ-2025-0005350"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00293",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7c49541c12287891",
+   "document_id": "doc-2fe783f4663774120b1e",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002100",
+    "GJ-2025-0005350"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Clara N. Merwell",
+   "person_id": "p-00293",
+   "resolution": "id",
+   "counterparty": "p-00293",
+   "value": "286351",
+   "date": null,
+   "quote": "Employee number: 286351",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-48707230b66b1756",
+   "document_id": "doc-2fe783f4663774120b1e",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002100",
+    "GJ-2025-0005350"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Clara N. Merwell",
+   "person_id": "p-00293",
+   "resolution": "id",
+   "counterparty": "p-00293",
+   "value": null,
+   "date": null,
+   "quote": "Name: Clara N. Merwell",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-805293432b6f4ee3",
+   "document_id": "doc-2fe783f4663774120b1e",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002100",
+    "GJ-2025-0005350"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Clara N. Merwell",
+   "person_id": "p-00293",
+   "resolution": "id",
+   "counterparty": "p-00293",
+   "value": "p-00293",
+   "date": null,
+   "quote": "Person ID: p-00293",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

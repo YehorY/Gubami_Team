@@ -1,0 +1,332 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-4c303f48edd97dd289dd",
+ "filename": "goods_receipt-1310.html",
+ "sha256": "4e5ee2299b8032b59b358faa168dfa0914f2173ad882708074346428e2ce72dd",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-786ed21eb565adee",
+   "document_id": "doc-4c303f48edd97dd289dd",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60444",
+   "value": "PO-60444",
+   "date": null,
+   "quote": "Purchase order: PO-60444",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-59fa84c1807392e3",
+   "document_id": "doc-4c303f48edd97dd289dd",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60444",
+   "value": "2025-01-17",
+   "date": "2025-01-17",
+   "quote": "Accepted on: 2025-01-17",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2b050f180a481d44",
+   "document_id": "doc-4c303f48edd97dd289dd",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Cammill Seals Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60444",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Cammill Seals Co",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-21f98e7b3c2ac418",
+   "document_id": "doc-4c303f48edd97dd289dd",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60444",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1dbfcc22d0fc19cf",
+   "document_id": "doc-4c303f48edd97dd289dd",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "PO-60444",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Vera D. Cromton (p-00277)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-48bac30f63dba822",
+   "document_id": "doc-4c303f48edd97dd289dd",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "date",
+   "label": "Stores log entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60444",
+   "value": "2025-01-17",
+   "date": "2025-01-17",
+   "quote": "Stores log entry: 2025-01-17",
+   "locator": "lines 1 row 1 col \"Stores log entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cf4180a2ba3262e0",
+   "document_id": "doc-4c303f48edd97dd289dd",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "logged_by",
+   "label": "Logged by",
+   "subject_name": "Fatima W. Winwick",
+   "person_id": "p-00265",
+   "resolution": "id",
+   "counterparty": "PO-60444",
+   "value": null,
+   "date": "2025-01-17",
+   "quote": "2025-01-17 | Fatima W. Winwick (p-00265) | BAY-20 | Rail | Spares depot",
+   "locator": "lines 1 row 1 col \"Logged by\"",
+   "details": {
+    "Stores log entry": "2025-01-17",
+    "Logged by": "Fatima W. Winwick (p-00265)",
+    "Bay": "BAY-20",
+    "Carrier": "Rail",
+    "Site": "Spares depot"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4e2622b46ccb457b",
+   "document_id": "doc-4c303f48edd97dd289dd",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "field",
+   "label": "Bay",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60444",
+   "value": "BAY-20",
+   "date": null,
+   "quote": "Bay: BAY-20",
+   "locator": "lines 1 row 1 col \"Bay\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ce2ea08eeb0765f4",
+   "document_id": "doc-4c303f48edd97dd289dd",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "field",
+   "label": "Carrier",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60444",
+   "value": "Rail",
+   "date": null,
+   "quote": "Carrier: Rail",
+   "locator": "lines 1 row 1 col \"Carrier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-945bb531dff73011",
+   "document_id": "doc-4c303f48edd97dd289dd",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60444",
+   "value": "Spares depot",
+   "date": null,
+   "quote": "Site: Spares depot",
+   "locator": "lines 1 row 1 col \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-669b36151f9ba076",
+   "document_id": "doc-4c303f48edd97dd289dd",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "field",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60444",
+   "value": "S00215-01",
+   "date": null,
+   "quote": "Item: S00215-01",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Item\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fa86fc83ac16fdc4",
+   "document_id": "doc-4c303f48edd97dd289dd",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "field",
+   "label": "Description",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60444",
+   "value": "Elastomer O-ring set Heavy duty",
+   "date": null,
+   "quote": "Description: Elastomer O-ring set Heavy duty",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Description\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8256ba8825e25040",
+   "document_id": "doc-4c303f48edd97dd289dd",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "field",
+   "label": "Quantity",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60444",
+   "value": "83 box",
+   "date": null,
+   "quote": "Quantity: 83 box",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Quantity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0163d0bb5335d131",
+   "document_id": "doc-4c303f48edd97dd289dd",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60444",
+   "value": "S00215-01",
+   "date": null,
+   "quote": "S00215-01 | Elastomer O-ring set Heavy duty | 83 box",
+   "locator": "lines \"Items logged by stores\" row 1",
+   "details": {
+    "Item": "S00215-01",
+    "Description": "Elastomer O-ring set Heavy duty",
+    "Quantity": "83 box"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

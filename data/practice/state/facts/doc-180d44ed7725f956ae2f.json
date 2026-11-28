@@ -1,0 +1,124 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-180d44ed7725f956ae2f",
+ "filename": "goods_receipt-20461.html",
+ "sha256": "4c0880d1af4800903f83b21739eb8b5e5748db06d4e2cdc9f93861771011a1c0",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-11299270188c1edd",
+   "document_id": "doc-180d44ed7725f956ae2f",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63492",
+   "value": "PO-63492",
+   "date": null,
+   "quote": "Purchase order: PO-63492",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-15737f4659ecbbe5",
+   "document_id": "doc-180d44ed7725f956ae2f",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63492",
+   "value": "2025-06-29",
+   "date": "2025-06-29",
+   "quote": "Accepted on: 2025-06-29",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-222f8718517ade56",
+   "document_id": "doc-180d44ed7725f956ae2f",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Braxley Bearings Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63492",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Braxley Bearings Co",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-730de0212fc4b4db",
+   "document_id": "doc-180d44ed7725f956ae2f",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63492",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-64b3d0633e2cf87c",
+   "document_id": "doc-180d44ed7725f956ae2f",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Nora L. Oakford",
+   "person_id": "p-00245",
+   "resolution": "id",
+   "counterparty": "PO-63492",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Nora L. Oakford (p-00245)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

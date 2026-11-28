@@ -1,0 +1,263 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-79b7bdff594b9236424d",
+ "filename": "entry_correspondence-11175.html",
+ "sha256": "6e9bd6f88bfe26f7013c79c14ba1c6e9e9e92b6d544d0b94c57d09fc981f8f10",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-88be40bb6b3b6f43",
+   "document_id": "doc-79b7bdff594b9236424d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0011175",
+   "value": "GJ-2025-0011175, GJ-2025-0013190, SI-266475, PO-62033, supplier-00171",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0011175, GJ-2025-0013190, SI-266475, PO-62033, supplier-00171",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-921b3637e841013a",
+   "document_id": "doc-79b7bdff594b9236424d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0011175",
+   "value": "2",
+   "date": null,
+   "quote": "Messages found: 2",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c266ad47ff5bf2b0",
+   "document_id": "doc-79b7bdff594b9236424d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0011175",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5208a8ed55c1238e",
+   "document_id": "doc-79b7bdff594b9236424d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Re: Deliveries Elkham Castings LLC",
+   "date": "2025-04-15",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Re: Deliveries Elkham Castings LLC",
+    "At": "2025-04-15T09:11",
+    "From": "Vera D. Cromton (p-00277)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2e285131396c2a2e",
+   "document_id": "doc-79b7bdff594b9236424d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Re: Deliveries Elkham Castings LLC",
+   "date": "2025-04-15",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Re: Deliveries Elkham Castings LLC",
+    "At": "2025-04-15T09:11",
+    "From": "Vera D. Cromton (p-00277)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ec4ff17d4995ef15",
+   "document_id": "doc-79b7bdff594b9236424d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Deliveries Elkham Castings LLC",
+   "date": "2025-04-15",
+   "quote": "No delivery from Elkham Castings LLC has been booked through stores this month. Where is it being received?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Deliveries Elkham Castings LLC",
+    "At": "2025-04-15T17:17",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8b97f40777b2764a",
+   "document_id": "doc-79b7bdff594b9236424d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Deliveries Elkham Castings LLC",
+   "date": "2025-04-15",
+   "quote": "No delivery from Elkham Castings LLC has been booked through stores this month. Where is it being received?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Deliveries Elkham Castings LLC",
+    "At": "2025-04-15T17:17",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6fe93844756bc321",
+   "document_id": "doc-79b7bdff594b9236424d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "States that the delivery was made direct to site and the receipt is signed and attached to the order.",
+   "date": "2025-04-15",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a098a08c0d3231ba",
+   "document_id": "doc-79b7bdff594b9236424d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Elkham Castings LLC",
+   "value": "States that no delivery from Elkham Castings LLC has been booked through stores this month.",
+   "date": "2025-04-15",
+   "quote": "No delivery from Elkham Castings LLC has been booked through stores this month.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:16:00Z",
+   "sha256": "6e9bd6f88bfe26f7013c79c14ba1c6e9e9e92b6d544d0b94c57d09fc981f8f10",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Vera D. Cromton (p-00277)",
+     "label": null,
+     "value": "States that the delivery was made direct to site and the receipt is signed and attached to the order.",
+     "counterparty": null,
+     "date": "2025-04-15 09:11",
+     "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar S. Stockwick (p-00012)",
+     "label": null,
+     "value": "States that no delivery from Elkham Castings LLC has been booked through stores this month.",
+     "counterparty": "Elkham Castings LLC",
+     "date": "2025-04-15 17:17",
+     "quote": "No delivery from Elkham Castings LLC has been booked through stores this month.",
+     "message_index": 2
+    }
+   ]
+  }
+ }
+}

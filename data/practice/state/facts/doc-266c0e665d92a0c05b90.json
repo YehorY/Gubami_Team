@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-266c0e665d92a0c05b90",
+ "filename": "payee_setup-ACCT-907681099634.html",
+ "sha256": "43fd151231c2e5fcac265747d62d18d7258b12d1ced61a5b4533b8d4862c6a2c",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-a1359d0700bb83f4",
+   "document_id": "doc-266c0e665d92a0c05b90",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-907681099634",
+   "value": "ACCT-907681099634",
+   "date": null,
+   "quote": "Account: ACCT-907681099634",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b5d7860993dee822",
+   "document_id": "doc-266c0e665d92a0c05b90",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Grenbridge Thermal Materials Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-907681099634",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Grenbridge Thermal Materials Ltd",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-87d4691a6d1e4e86",
+   "document_id": "doc-266c0e665d92a0c05b90",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-907681099634",
+   "value": "4150 Larch Street; Dunmore",
+   "date": null,
+   "quote": "Address as keyed: 4150 Larch Street; Dunmore",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7402c94b104242c9",
+   "document_id": "doc-266c0e665d92a0c05b90",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-907681099634",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ac19aed18358fbcb",
+   "document_id": "doc-266c0e665d92a0c05b90",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-907681099634",
+   "value": "2025-01-07",
+   "date": "2025-01-07",
+   "quote": "First paid on: 2025-01-07",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-57336bb277bc7557",
+   "document_id": "doc-266c0e665d92a0c05b90",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-907681099634",
+   "value": "GJ-2025-0000349",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000349",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

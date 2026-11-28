@@ -1,0 +1,334 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-27d2a455200ae0964e96",
+ "filename": "journal_voucher-9923.csv",
+ "sha256": "acf0622c99468a81e095d0d1975bc8c7cd9d3d705a4adbe3d96f33933125d1ba",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-c7581f305d258c75",
+   "document_id": "doc-27d2a455200ae0964e96",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009923"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000787",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c48d658b81918965",
+   "document_id": "doc-27d2a455200ae0964e96",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009923"
+   ],
+   "kind": "field",
+   "label": "Voucher",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000787",
+   "value": "JV-000787",
+   "date": null,
+   "quote": "Voucher: JV-000787",
+   "locator": "header \"Voucher\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1e5d26d606a5c6e8",
+   "document_id": "doc-27d2a455200ae0964e96",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009923"
+   ],
+   "kind": "date",
+   "label": "Posting date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000787",
+   "value": "2025-04-02",
+   "date": "2025-04-02",
+   "quote": "Posting date: 2025-04-02",
+   "locator": "header \"Posting date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-10fbde6f7085ed04",
+   "document_id": "doc-27d2a455200ae0964e96",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009923"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000787",
+   "value": "GJ-2025-0009923",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0009923",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2eba526bd3cdb157",
+   "document_id": "doc-27d2a455200ae0964e96",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009923"
+   ],
+   "kind": "field",
+   "label": "Journal type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000787",
+   "value": "payment",
+   "date": null,
+   "quote": "Journal type: payment",
+   "locator": "header \"Journal type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-62744301b3f0174c",
+   "document_id": "doc-27d2a455200ae0964e96",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009923"
+   ],
+   "kind": "field",
+   "label": "Purpose",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000787",
+   "value": "Wire payment - Lorford Counsel monthly retainer",
+   "date": null,
+   "quote": "Purpose: Wire payment - Lorford Counsel monthly retainer",
+   "locator": "header \"Purpose\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c392158c0c6160fb",
+   "document_id": "doc-27d2a455200ae0964e96",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009923"
+   ],
+   "kind": "field",
+   "label": "Reason",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000787",
+   "value": "monthly retainer - Lorford Counsel",
+   "date": null,
+   "quote": "Reason: monthly retainer - Lorford Counsel",
+   "locator": "header \"Reason\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-26d30e3aee4a2441",
+   "document_id": "doc-27d2a455200ae0964e96",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009923"
+   ],
+   "kind": "prepared_by",
+   "label": "Prepared by",
+   "subject_name": "Clara N. Merwell",
+   "person_id": "p-00293",
+   "resolution": "id",
+   "counterparty": "JV-000787",
+   "value": null,
+   "date": null,
+   "quote": "Prepared by: Clara N. Merwell (p-00293)",
+   "locator": "header \"Prepared by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8fc1abbb742cd38f",
+   "document_id": "doc-27d2a455200ae0964e96",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009923"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Clara N. Merwell",
+   "person_id": "p-00293",
+   "resolution": "id",
+   "counterparty": "JV-000787",
+   "value": null,
+   "date": null,
+   "quote": "Approved by: Clara N. Merwell (p-00293)",
+   "locator": "header \"Approved by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5f82a94e40a3492f",
+   "document_id": "doc-27d2a455200ae0964e96",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009923"
+   ],
+   "kind": "field",
+   "label": "Approval route",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000787",
+   "value": "override",
+   "date": null,
+   "quote": "Approval route: override",
+   "locator": "header \"Approval route\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f97e8b153e2a58c4",
+   "document_id": "doc-27d2a455200ae0964e96",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009923"
+   ],
+   "kind": "approval_recorded_by",
+   "label": "Approval recorded by",
+   "subject_name": "Clara N. Merwell",
+   "person_id": "p-00293",
+   "resolution": "id",
+   "counterparty": "JV-000787",
+   "value": null,
+   "date": null,
+   "quote": "Approval recorded by: Clara N. Merwell (p-00293)",
+   "locator": "header \"Approval recorded by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-46dcfae7e6184ed2",
+   "document_id": "doc-27d2a455200ae0964e96",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009923"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000787",
+   "value": "PROF FEES 001 Professional fees",
+   "date": null,
+   "quote": "PROF FEES 001 Professional fees | 898.33 | ",
+   "locator": "table 1 row 1",
+   "details": {
+    "Account": "PROF FEES 001 Professional fees",
+    "Debit": "898.33",
+    "Credit": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ef965ed7a225d110",
+   "document_id": "doc-27d2a455200ae0964e96",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009923"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000787",
+   "value": "CASH 001 Cash",
+   "date": null,
+   "quote": "CASH 001 Cash |  | 898.33",
+   "locator": "table 1 row 2",
+   "details": {
+    "Account": "CASH 001 Cash",
+    "Debit": "",
+    "Credit": "898.33"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d8750cd706df7f35",
+   "document_id": "doc-27d2a455200ae0964e96",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0009923"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000787",
+   "value": "Total",
+   "date": null,
+   "quote": "Total | 898.33 | 898.33",
+   "locator": "table 1 row 3",
+   "details": {
+    "Account": "Total",
+    "Debit": "898.33",
+    "Credit": "898.33"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

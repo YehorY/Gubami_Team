@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-7ed5f6ac20b775879a94",
+ "filename": "payee_setup-ACCT-635220020133.html",
+ "sha256": "84b32077c770cd0cb9ff893c9b6c3720ad1ed8fc279d0842b51f8cbf8845c5e2",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-792fd4dc62bc9716",
+   "document_id": "doc-7ed5f6ac20b775879a94",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-635220020133",
+   "value": "ACCT-635220020133",
+   "date": null,
+   "quote": "Account: ACCT-635220020133",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-139b0ed67bba21fe",
+   "document_id": "doc-7ed5f6ac20b775879a94",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Wexfield Actuators Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-635220020133",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Wexfield Actuators Corp",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f92acea272d6f16a",
+   "document_id": "doc-7ed5f6ac20b775879a94",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-635220020133",
+   "value": "3939 Mill Lane; Dunmore",
+   "date": null,
+   "quote": "Address as keyed: 3939 Mill Lane; Dunmore",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-442cc8b528cdb0ad",
+   "document_id": "doc-7ed5f6ac20b775879a94",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-635220020133",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a66bab2493f0aafc",
+   "document_id": "doc-7ed5f6ac20b775879a94",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-635220020133",
+   "value": "2025-01-21",
+   "date": "2025-01-21",
+   "quote": "First paid on: 2025-01-21",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1f593e13d164829d",
+   "document_id": "doc-7ed5f6ac20b775879a94",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-635220020133",
+   "value": "GJ-2025-0001593",
+   "date": null,
+   "quote": "First payment: GJ-2025-0001593",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

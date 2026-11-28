@@ -1,0 +1,124 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-e3826009f1698925068b",
+ "filename": "goods_receipt-30675.html",
+ "sha256": "16b7f88da54f353ee5a77683e4a5a73e5152d60c87dbd21fd561c2f742330322",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-8730db31817dfa32",
+   "document_id": "doc-e3826009f1698925068b",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65146",
+   "value": "PO-65146",
+   "date": null,
+   "quote": "Purchase order: PO-65146",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7470b03443f95b74",
+   "document_id": "doc-e3826009f1698925068b",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65146",
+   "value": "2025-09-30",
+   "date": "2025-09-30",
+   "quote": "Accepted on: 2025-09-30",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b5cf63059e560067",
+   "document_id": "doc-e3826009f1698925068b",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Merrshire Radiation Electronics Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65146",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Merrshire Radiation Electronics Co",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6b6e1ebfeae4b728",
+   "document_id": "doc-e3826009f1698925068b",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65146",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-19f1b24606cab983",
+   "document_id": "doc-e3826009f1698925068b",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "PO-65146",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Tara C. Hartwood (p-00155)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

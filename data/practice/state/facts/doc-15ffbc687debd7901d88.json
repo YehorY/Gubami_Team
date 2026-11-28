@@ -1,0 +1,124 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-15ffbc687debd7901d88",
+ "filename": "goods_receipt-31077.html",
+ "sha256": "242cf7713ffd3d7a5af00abd8f3603b0f03be93c78d369f170c15827edfb3238",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-2e235e6b04e52dcb",
+   "document_id": "doc-15ffbc687debd7901d88",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65204",
+   "value": "PO-65204",
+   "date": null,
+   "quote": "Purchase order: PO-65204",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1691cd199b1a4c72",
+   "document_id": "doc-15ffbc687debd7901d88",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65204",
+   "value": "2025-10-02",
+   "date": "2025-10-02",
+   "quote": "Accepted on: 2025-10-02",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b4fcf3467f2a3238",
+   "document_id": "doc-15ffbc687debd7901d88",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Varburn Alloys LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65204",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Varburn Alloys LLC",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c31a3f9b6ba42477",
+   "document_id": "doc-15ffbc687debd7901d88",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65204",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7dc49550f9220429",
+   "document_id": "doc-15ffbc687debd7901d88",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Dana H. Radton",
+   "person_id": "p-00192",
+   "resolution": "id",
+   "counterparty": "PO-65204",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Dana H. Radton (p-00192)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

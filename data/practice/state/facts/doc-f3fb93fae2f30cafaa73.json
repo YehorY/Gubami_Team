@@ -1,0 +1,370 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-f3fb93fae2f30cafaa73",
+ "filename": "payment_confirmation-4749.pdf",
+ "sha256": "abc22af9e6270a6c6a99a7057fecae76e2e259dc1c9e2e6d9517ecef24017989",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: Gemini read 3 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-c6e3680dd424a694",
+   "document_id": "doc-f3fb93fae2f30cafaa73",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Dunmore Credit Bank",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0330-00048",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Dunmore Credit Bank",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-740a13df0170221d",
+   "document_id": "doc-f3fb93fae2f30cafaa73",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "field",
+   "label": "Reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0330-00048",
+   "value": "PAYREF-0330-00048",
+   "date": null,
+   "quote": "Reference: PAYREF-0330-00048",
+   "locator": "page 1 line 12",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-491b5d242731da96",
+   "document_id": "doc-f3fb93fae2f30cafaa73",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "date",
+   "label": "Value date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0330-00048",
+   "value": "2025-02-18",
+   "date": "2025-02-18",
+   "quote": "Value date: February 18, 2025",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b44cb406de6df552",
+   "document_id": "doc-f3fb93fae2f30cafaa73",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0330-00048",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Anron Manufacturing, Inc.",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-42a95d4b257e1a28",
+   "document_id": "doc-f3fb93fae2f30cafaa73",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "bank_account",
+   "label": "Debited account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0330-00048",
+   "value": "ACCT-124220711502",
+   "date": null,
+   "quote": "Debited account: ACCT-124220711502",
+   "locator": "page 1 line 20",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e2ce26f8d0620d98",
+   "document_id": "doc-f3fb93fae2f30cafaa73",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "beneficiary",
+   "label": "Beneficiary name",
+   "subject_name": "Ulmark Seals Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0330-00048",
+   "value": null,
+   "date": null,
+   "quote": "Beneficiary name: Ulmark Seals Co",
+   "locator": "page 1 line 22",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-62f9f81f9eab52b8",
+   "document_id": "doc-f3fb93fae2f30cafaa73",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "payee_account",
+   "label": "Beneficiary account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0330-00048",
+   "value": "ACCT-552762372352",
+   "date": null,
+   "quote": "Beneficiary account: ACCT-552762372352",
+   "locator": "page 1 line 24",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4f26baa62809ccf4",
+   "document_id": "doc-f3fb93fae2f30cafaa73",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "field",
+   "label": "Beneficiary bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0330-00048",
+   "value": "Vexington Bank",
+   "date": null,
+   "quote": "Beneficiary bank: Vexington Bank",
+   "locator": "page 1 line 26",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dcf76ec1069d8dff",
+   "document_id": "doc-f3fb93fae2f30cafaa73",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "amount",
+   "label": "Amount debited",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0330-00048",
+   "value": "5214.14",
+   "date": null,
+   "quote": "USD 5,214.14\nAmount debited",
+   "locator": "llm Amount debited",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-455061ea0ba55271",
+   "document_id": "doc-f3fb93fae2f30cafaa73",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0330-00048",
+   "value": "7751 Birch Road Wexcombe",
+   "date": null,
+   "quote": "7751 Birch Road\nWexcombe",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-1b0653067a8fe047",
+   "document_id": "doc-f3fb93fae2f30cafaa73",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "party",
+   "label": "Beneficiary bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0330-00048",
+   "value": null,
+   "date": null,
+   "quote": "Beneficiary bank Vexington Bank",
+   "locator": "llm Beneficiary bank",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:18:56Z",
+   "sha256": "abc22af9e6270a6c6a99a7057fecae76e2e259dc1c9e2e6d9517ecef24017989",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Dunmore Credit Bank",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Dunmore Credit Bank",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Amount debited",
+     "value": "USD 5,214.14",
+     "counterparty": null,
+     "date": null,
+     "quote": "USD 5,214.14\nAmount debited",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Reference",
+     "value": "PAYREF-0330-00048",
+     "counterparty": null,
+     "date": null,
+     "quote": "Reference PAYREF-0330-00048",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Value date",
+     "value": "February 18, 2025",
+     "counterparty": null,
+     "date": null,
+     "quote": "Value date February 18, 2025",
+     "message_index": null
+    },
+    {
+     "kind": "account_holder",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Account holder Anron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "7751 Birch Road\nWexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "7751 Birch Road\nWexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "bank_account",
+     "subject_name": null,
+     "label": "Debited account",
+     "value": "ACCT-124220711502",
+     "counterparty": null,
+     "date": null,
+     "quote": "Debited account ACCT-124220711502",
+     "message_index": null
+    },
+    {
+     "kind": "beneficiary",
+     "subject_name": "Ulmark Seals Co",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Beneficiary name Ulmark Seals Co",
+     "message_index": null
+    },
+    {
+     "kind": "payee_account",
+     "subject_name": null,
+     "label": "Beneficiary account",
+     "value": "ACCT-552762372352",
+     "counterparty": null,
+     "date": null,
+     "quote": "Beneficiary account ACCT-552762372352",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "Beneficiary bank",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Beneficiary bank Vexington Bank",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

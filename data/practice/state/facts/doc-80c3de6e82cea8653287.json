@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-80c3de6e82cea8653287",
+ "filename": "account_holder-ACCT-110365456163.html",
+ "sha256": "2d2a8392628cc2e6e782a0fad6eb8e81860c27ed2ce9e4279182f27f3b008f11",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-be5d1939ea8eb822",
+   "document_id": "doc-80c3de6e82cea8653287",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0025568"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-110365456163",
+   "value": "ACCT-110365456163",
+   "date": null,
+   "quote": "Account: ACCT-110365456163",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9d4b3c982003b818",
+   "document_id": "doc-80c3de6e82cea8653287",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0025568"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Anton E. Stanmore",
+   "person_id": "p-00286",
+   "resolution": "name",
+   "counterparty": "ACCT-110365456163",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Anton E. Stanmore",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ca0646e28ad64d03",
+   "document_id": "doc-80c3de6e82cea8653287",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0025568"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-110365456163",
+   "value": "6561 Foundry Lane; Eastmere",
+   "date": null,
+   "quote": "Holder address: 6561 Foundry Lane; Eastmere",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b67c242cd1e64618",
+   "document_id": "doc-80c3de6e82cea8653287",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0025568"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-110365456163",
+   "value": "Port Sorrel Trust",
+   "date": null,
+   "quote": "Bank: Port Sorrel Trust",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

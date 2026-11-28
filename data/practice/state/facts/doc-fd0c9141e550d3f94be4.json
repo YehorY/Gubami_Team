@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-fd0c9141e550d3f94be4",
+ "filename": "account_holder-ACCT-582403231471.html",
+ "sha256": "9c11a6ac2d1432fb9cedc51528acd0bdd4a90fc154e62a22b108c810f465ab2d",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-fa9d833d8bf19eda",
+   "document_id": "doc-fd0c9141e550d3f94be4",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-582403231471",
+   "value": "ACCT-582403231471",
+   "date": null,
+   "quote": "Account: ACCT-582403231471",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bd9c08b243d08384",
+   "document_id": "doc-fd0c9141e550d3f94be4",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Ravridge Propellant Systems Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-582403231471",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Ravridge Propellant Systems Ltd",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-45262a1b6ac0caed",
+   "document_id": "doc-fd0c9141e550d3f94be4",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-582403231471",
+   "value": "685 Rowan Street; Dunmore",
+   "date": null,
+   "quote": "Holder address: 685 Rowan Street; Dunmore",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b5d4f142b2d09156",
+   "document_id": "doc-fd0c9141e550d3f94be4",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-582403231471",
+   "value": "Marlow National Bank",
+   "date": null,
+   "quote": "Bank: Marlow National Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

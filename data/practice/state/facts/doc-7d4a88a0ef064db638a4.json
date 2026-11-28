@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-7d4a88a0ef064db638a4",
+ "filename": "account_holder-ACCT-789078501595.html",
+ "sha256": "00760d0881f8a110d87e26aeb9d75f20ef49a90d0797118926a095d02f8de7c5",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-8f391971dd1f627d",
+   "document_id": "doc-7d4a88a0ef064db638a4",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-789078501595",
+   "value": "ACCT-789078501595",
+   "date": null,
+   "quote": "Account: ACCT-789078501595",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e9dd6b5e609119f5",
+   "document_id": "doc-7d4a88a0ef064db638a4",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Ravmark Optics Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-789078501595",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Ravmark Optics Ltd",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6fb9f86811af72d1",
+   "document_id": "doc-7d4a88a0ef064db638a4",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-789078501595",
+   "value": "6772 Linden Avenue; Ashby Cross",
+   "date": null,
+   "quote": "Holder address: 6772 Linden Avenue; Ashby Cross",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-91d5052936d1fba0",
+   "document_id": "doc-7d4a88a0ef064db638a4",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-789078501595",
+   "value": "Port Sorrel Trust",
+   "date": null,
+   "quote": "Bank: Port Sorrel Trust",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

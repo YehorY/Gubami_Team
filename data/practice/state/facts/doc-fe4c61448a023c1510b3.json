@@ -1,0 +1,312 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-fe4c61448a023c1510b3",
+ "filename": "journal_voucher-43503.csv",
+ "sha256": "3b913e2278206bc4aa979ccc215156df5c7af1bf6cd2dae2e1d392ca4f8ff4fa",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-32f97bc7170143ec",
+   "document_id": "doc-fe4c61448a023c1510b3",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2026-0043503"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-003195",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-55d186f19948eb34",
+   "document_id": "doc-fe4c61448a023c1510b3",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2026-0043503"
+   ],
+   "kind": "field",
+   "label": "Voucher",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-003195",
+   "value": "JV-003195",
+   "date": null,
+   "quote": "Voucher: JV-003195",
+   "locator": "header \"Voucher\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-044cc700e645fee8",
+   "document_id": "doc-fe4c61448a023c1510b3",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2026-0043503"
+   ],
+   "kind": "date",
+   "label": "Posting date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-003195",
+   "value": "2026-01-19",
+   "date": "2026-01-19",
+   "quote": "Posting date: 2026-01-19",
+   "locator": "header \"Posting date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-62fc46490137d9e4",
+   "document_id": "doc-fe4c61448a023c1510b3",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2026-0043503"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-003195",
+   "value": "GJ-2026-0043503",
+   "date": null,
+   "quote": "Journal entry: GJ-2026-0043503",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1198db7cec049878",
+   "document_id": "doc-fe4c61448a023c1510b3",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2026-0043503"
+   ],
+   "kind": "field",
+   "label": "Journal type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-003195",
+   "value": "accrual",
+   "date": null,
+   "quote": "Journal type: accrual",
+   "locator": "header \"Journal type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-17d1c27bdb890f7c",
+   "document_id": "doc-fe4c61448a023c1510b3",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2026-0043503"
+   ],
+   "kind": "field",
+   "label": "Purpose",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-003195",
+   "value": "Accrual - freight and logistics 2026-01",
+   "date": null,
+   "quote": "Purpose: Accrual - freight and logistics 2026-01",
+   "locator": "header \"Purpose\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cfe1eece2f470692",
+   "document_id": "doc-fe4c61448a023c1510b3",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2026-0043503"
+   ],
+   "kind": "field",
+   "label": "Reason",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-003195",
+   "value": "Month-end accrual for services received not yet invoiced",
+   "date": null,
+   "quote": "Reason: Month-end accrual for services received not yet invoiced",
+   "locator": "header \"Reason\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9823b5190716b045",
+   "document_id": "doc-fe4c61448a023c1510b3",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2026-0043503"
+   ],
+   "kind": "prepared_by",
+   "label": "Prepared by",
+   "subject_name": "Cyrus C. Halworth",
+   "person_id": "p-00326",
+   "resolution": "id",
+   "counterparty": "JV-003195",
+   "value": null,
+   "date": null,
+   "quote": "Prepared by: Cyrus C. Halworth (p-00326)",
+   "locator": "header \"Prepared by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-26aed894c785a075",
+   "document_id": "doc-fe4c61448a023c1510b3",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2026-0043503"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Jordan G. Thornbrook",
+   "person_id": "p-00209",
+   "resolution": "id",
+   "counterparty": "JV-003195",
+   "value": null,
+   "date": null,
+   "quote": "Approved by: Jordan G. Thornbrook (p-00209)",
+   "locator": "header \"Approved by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a7c40e12f97b47f6",
+   "document_id": "doc-fe4c61448a023c1510b3",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2026-0043503"
+   ],
+   "kind": "field",
+   "label": "Approval route",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-003195",
+   "value": "workflow",
+   "date": null,
+   "quote": "Approval route: workflow",
+   "locator": "header \"Approval route\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6de99727618c21d2",
+   "document_id": "doc-fe4c61448a023c1510b3",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2026-0043503"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-003195",
+   "value": "FREIGHT 001 Freight and logistics",
+   "date": null,
+   "quote": "FREIGHT 001 Freight and logistics | 88757.50 | ",
+   "locator": "table 1 row 1",
+   "details": {
+    "Account": "FREIGHT 001 Freight and logistics",
+    "Debit": "88757.50",
+    "Credit": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d50e1a9987239f30",
+   "document_id": "doc-fe4c61448a023c1510b3",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2026-0043503"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-003195",
+   "value": "ACCRUED 001 Accrued expenses",
+   "date": null,
+   "quote": "ACCRUED 001 Accrued expenses |  | 88757.50",
+   "locator": "table 1 row 2",
+   "details": {
+    "Account": "ACCRUED 001 Accrued expenses",
+    "Debit": "",
+    "Credit": "88757.50"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-805df78641dfcee6",
+   "document_id": "doc-fe4c61448a023c1510b3",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2026-0043503"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-003195",
+   "value": "Total",
+   "date": null,
+   "quote": "Total | 88757.50 | 88757.50",
+   "locator": "table 1 row 3",
+   "details": {
+    "Account": "Total",
+    "Debit": "88757.50",
+    "Credit": "88757.50"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

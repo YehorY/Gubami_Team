@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-9c8ec70e8adbc838b459",
+ "filename": "account_holder-ACCT-591799654589.html",
+ "sha256": "b82af6c540e28afa59cb927953a76a0f71cc5b90c301c5fedd3d568414b8f84f",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-3638756b006f2e46",
+   "document_id": "doc-9c8ec70e8adbc838b459",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-591799654589",
+   "value": "ACCT-591799654589",
+   "date": null,
+   "quote": "Account: ACCT-591799654589",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e1697d41a3d47f46",
+   "document_id": "doc-9c8ec70e8adbc838b459",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Selridge Energy Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-591799654589",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Selridge Energy Corp",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9c838040b1e338f5",
+   "document_id": "doc-9c8ec70e8adbc838b459",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-591799654589",
+   "value": "8693 Chapel Road; Kettering Falls",
+   "date": null,
+   "quote": "Holder address: 8693 Chapel Road; Kettering Falls",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f15e8d8366ef8d32",
+   "document_id": "doc-9c8ec70e8adbc838b459",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-591799654589",
+   "value": "Kettering Union Bank",
+   "date": null,
+   "quote": "Bank: Kettering Union Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

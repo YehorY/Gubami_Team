@@ -1,0 +1,202 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-64b85b3d4bb644ce08cc",
+ "filename": "supplier_invoice-38572.html",
+ "sha256": "ba9862c047e75f9a650421e32253c091a14e258cee856be0fbe716eba1283b19",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-bcbfbaa7d389090e",
+   "document_id": "doc-64b85b3d4bb644ce08cc",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66376",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-673f9257bd9e4693",
+   "document_id": "doc-64b85b3d4bb644ce08cc",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66376",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-730e2cfa80388fa9",
+   "document_id": "doc-64b85b3d4bb644ce08cc",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66376",
+   "value": "2025-11-25",
+   "date": "2025-11-25",
+   "quote": "Date: November 25, 2025",
+   "locator": "table.kv row \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6a757b3f22d6da07",
+   "document_id": "doc-64b85b3d4bb644ce08cc",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66376",
+   "value": "PO-66376",
+   "date": null,
+   "quote": "Purchase order: PO-66376",
+   "locator": "table.kv row \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3604907e293b3ca5",
+   "document_id": "doc-64b85b3d4bb644ce08cc",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66376",
+   "value": "15 days",
+   "date": null,
+   "quote": "Payment terms: 15 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d5f18b4af49d489f",
+   "document_id": "doc-64b85b3d4bb644ce08cc",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66376",
+   "value": "2213.55",
+   "date": null,
+   "quote": "Total due: USD 2,213.55",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d54a322c66d54c66",
+   "document_id": "doc-64b85b3d4bb644ce08cc",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66376",
+   "value": "S00152-02",
+   "date": null,
+   "quote": "S00152-02 | Lidar window Standard | 13 each | 165.65 | 2,153.45",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00152-02",
+    "Description": "Lidar window Standard",
+    "Quantity": "13 each",
+    "Unit price": "165.65",
+    "Amount": "2153.45"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-79a0e30643c32dd5",
+   "document_id": "doc-64b85b3d4bb644ce08cc",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66376",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 60.10 | 60.10",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "60.10",
+    "Amount": "60.10"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

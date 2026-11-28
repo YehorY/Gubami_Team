@@ -1,0 +1,124 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-d3d2cca771cc7f5abb63",
+ "filename": "goods_receipt-20869.html",
+ "sha256": "3c6bdfa84e072b744743500db02cf98205a309526860cc2e39553830b1bf44c1",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-b15f2abc431c2997",
+   "document_id": "doc-d3d2cca771cc7f5abb63",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020869"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63561",
+   "value": "PO-63561",
+   "date": null,
+   "quote": "Purchase order: PO-63561",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3e76cfd0a7061fb1",
+   "document_id": "doc-d3d2cca771cc7f5abb63",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020869"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63561",
+   "value": "2025-07-05",
+   "date": "2025-07-05",
+   "quote": "Accepted on: 2025-07-05",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6835be43ea29c3ba",
+   "document_id": "doc-d3d2cca771cc7f5abb63",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020869"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Ostmark Actuators Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63561",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Ostmark Actuators Inc",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-70a41783d43ac189",
+   "document_id": "doc-d3d2cca771cc7f5abb63",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020869"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63561",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2513004e6fe8ba87",
+   "document_id": "doc-d3d2cca771cc7f5abb63",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020869"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "PO-63561",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Nora S. Keston (p-00105)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

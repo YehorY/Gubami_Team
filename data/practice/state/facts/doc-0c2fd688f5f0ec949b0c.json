@@ -1,0 +1,592 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-0c2fd688f5f0ec949b0c",
+ "filename": "purchase_order-557.pdf",
+ "sha256": "1042fda7997c8e265d520284dd889bd7368a10316d10fa8f8484acc52e04d198",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Lumway Cleaning LLC' at page 1 line 12-13; Gemini did not confirm it",
+  "review: the parser read party 'Spares depot' at page 1 line 12-13; Gemini did not confirm it",
+  "review: the parser read requested_by 'Omar S. Stockwick' at page 1 line 14; Gemini did not confirm it",
+  "review: the parser read person_mention 'Omar S. Stockwick Tolland Wexcombe REG-88961022' at text p-00012 #1; Gemini did not confirm it",
+  "review: Gemini read 3 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-92746bd53a9fb62f",
+   "document_id": "doc-0c2fd688f5f0ec949b0c",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60299",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc. (REG-13394393)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fce9ef407e496d00",
+   "document_id": "doc-0c2fd688f5f0ec949b0c",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60299",
+   "value": "PO-60299",
+   "date": null,
+   "quote": "No.: PO-60299",
+   "locator": "page 1 line 4",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-54e4d55522bfe151",
+   "document_id": "doc-0c2fd688f5f0ec949b0c",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "date",
+   "label": "Order date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60299",
+   "value": "2025-01-02",
+   "date": "2025-01-02",
+   "quote": "Order date: 2025-01-02",
+   "locator": "page 1 line 5",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6b34338aaac69019",
+   "document_id": "doc-0c2fd688f5f0ec949b0c",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60299",
+   "value": "supplier-00154",
+   "date": null,
+   "quote": "Supplier ID: supplier-00154",
+   "locator": "page 1 line 12",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5c6fc96c64ba3de0",
+   "document_id": "doc-0c2fd688f5f0ec949b0c",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "party",
+   "label": "SUPPLIER",
+   "subject_name": "Lumway Cleaning LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60299",
+   "value": null,
+   "date": null,
+   "quote": "SUPPLIER: Lumway Cleaning LLC",
+   "locator": "page 1 line 12-13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-ecfee3c9737975bc",
+   "document_id": "doc-0c2fd688f5f0ec949b0c",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "party",
+   "label": "SHIP TO",
+   "subject_name": "Spares depot",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60299",
+   "value": null,
+   "date": null,
+   "quote": "SHIP TO: Spares depot",
+   "locator": "page 1 line 12-13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-f482ce4561fefb33",
+   "document_id": "doc-0c2fd688f5f0ec949b0c",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60299",
+   "value": "services",
+   "date": null,
+   "quote": "Category: services",
+   "locator": "page 1 line 13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-95be18b46016e4b4",
+   "document_id": "doc-0c2fd688f5f0ec949b0c",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "requested_by",
+   "label": "Requested by",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "name",
+   "counterparty": "PO-60299",
+   "value": null,
+   "date": null,
+   "quote": "Requested by: Omar S. Stockwick",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-cbfb0fda27ce982f",
+   "document_id": "doc-0c2fd688f5f0ec949b0c",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60299",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "page 1 line 17",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c342cc3d27c5017f",
+   "document_id": "doc-0c2fd688f5f0ec949b0c",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "amount",
+   "label": "Order total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60299",
+   "value": "887.78",
+   "date": null,
+   "quote": "Order total: USD 887.78",
+   "locator": "page 1 line 27",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-689f79f6510c05ae",
+   "document_id": "doc-0c2fd688f5f0ec949b0c",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "field",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60299",
+   "value": "S00154-02",
+   "date": null,
+   "quote": "ITEM: S00154-02",
+   "locator": "page 1 table 22 row 1 col \"ITEM\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d43c6e1489693aa1",
+   "document_id": "doc-0c2fd688f5f0ec949b0c",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "field",
+   "label": "DESCRIPTION",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60299",
+   "value": "Consumables",
+   "date": null,
+   "quote": "DESCRIPTION: Consumables",
+   "locator": "page 1 table 22 row 1 col \"DESCRIPTION\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bdeee5ba5db3662e",
+   "document_id": "doc-0c2fd688f5f0ec949b0c",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "field",
+   "label": "QUANTITY",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60299",
+   "value": "2 job",
+   "date": null,
+   "quote": "QUANTITY: 2 job",
+   "locator": "page 1 table 22 row 1 col \"QUANTITY\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0b3e88eed9675c54",
+   "document_id": "doc-0c2fd688f5f0ec949b0c",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "amount",
+   "label": "UNIT PRICE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60299",
+   "value": "443.89",
+   "date": null,
+   "quote": "UNIT PRICE: 443.89",
+   "locator": "page 1 table 22 row 1 col \"UNIT PRICE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7fd54344cb642b65",
+   "document_id": "doc-0c2fd688f5f0ec949b0c",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "amount",
+   "label": "AMOUNT",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60299",
+   "value": "887.78",
+   "date": null,
+   "quote": "AMOUNT: 887.78",
+   "locator": "page 1 table 22 row 1 col \"AMOUNT\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8b7b1796739cc6c3",
+   "document_id": "doc-0c2fd688f5f0ec949b0c",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60299",
+   "value": "S00154-02",
+   "date": null,
+   "quote": "S00154-02 | Consumables | 2 job | 443.89 | 887.78",
+   "locator": "page 1 table 22 row 1",
+   "details": {
+    "ITEM": "S00154-02",
+    "DESCRIPTION": "Consumables",
+    "QUANTITY": "2 job",
+    "UNIT PRICE": "443.89",
+    "AMOUNT": "887.78"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-52b081cebe251a8f",
+   "document_id": "doc-0c2fd688f5f0ec949b0c",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "person_mention",
+   "label": null,
+   "subject_name": "Omar S. Stockwick Tolland Wexcombe REG-88961022",
+   "person_id": "p-00012",
+   "resolution": "id_name_mismatch",
+   "counterparty": "PO-60299",
+   "value": null,
+   "date": null,
+   "quote": "Omar S. Stockwick Tolland Wexcombe REG-88961022 (p-00012)",
+   "locator": "text p-00012 #1",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-4868981646705892",
+   "document_id": "doc-0c2fd688f5f0ec949b0c",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "party",
+   "label": "SUPPLIER",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60299",
+   "value": null,
+   "date": null,
+   "quote": "SUPPLIER\nLumway Cleaning LLC",
+   "locator": "llm SUPPLIER",
+   "details": {
+    "quote_match": "pair"
+   },
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-94e44fff9c6b488d",
+   "document_id": "doc-0c2fd688f5f0ec949b0c",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "party",
+   "label": "SHIP TO",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60299",
+   "value": null,
+   "date": null,
+   "quote": "SHIP TO\nSpares depot",
+   "locator": "llm SHIP TO",
+   "details": {
+    "quote_match": "pair"
+   },
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-56b129a25b059936",
+   "document_id": "doc-0c2fd688f5f0ec949b0c",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "field",
+   "label": "Delivery terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60299",
+   "value": "None recorded",
+   "date": null,
+   "quote": "Delivery terms None recorded",
+   "locator": "llm Delivery terms",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:17:24Z",
+   "sha256": "1042fda7997c8e265d520284dd889bd7368a10316d10fa8f8484acc52e04d198",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": "REG-13394393",
+     "counterparty": null,
+     "date": null,
+     "quote": "Anron Manufacturing, Inc.\n7751 Birch Road\nWexcombe\nREG-13394393",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "No.",
+     "value": "PO-60299",
+     "counterparty": null,
+     "date": null,
+     "quote": "No. PO-60299",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Order date",
+     "value": "2025-01-02",
+     "counterparty": null,
+     "date": null,
+     "quote": "Order date 2025-01-02",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "SUPPLIER",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "SUPPLIER\nLumway Cleaning LLC",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "SHIP TO",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "SHIP TO\nSpares depot",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Supplier ID",
+     "value": "supplier-00154",
+     "counterparty": null,
+     "date": null,
+     "quote": "Supplier ID supplier-00154",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Category",
+     "value": "services",
+     "counterparty": null,
+     "date": null,
+     "quote": "Category services",
+     "message_index": null
+    },
+    {
+     "kind": "requested_by",
+     "subject_name": "Omar S. Stockwick (p-00012)",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Requested by Omar S. Stockwick\n(p-00012)",
+     "message_index": null
+    },
+    {
+     "kind": "payment_terms",
+     "subject_name": null,
+     "label": "Payment terms",
+     "value": "30 days",
+     "counterparty": null,
+     "date": null,
+     "quote": "Payment terms 30 days",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Delivery terms",
+     "value": "None recorded",
+     "counterparty": null,
+     "date": null,
+     "quote": "Delivery terms None recorded",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Order total",
+     "value": "USD 887.78",
+     "counterparty": null,
+     "date": null,
+     "quote": "Order total USD 887.78",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

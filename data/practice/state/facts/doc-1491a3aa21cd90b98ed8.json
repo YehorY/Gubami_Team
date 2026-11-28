@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-1491a3aa21cd90b98ed8",
+ "filename": "entry_change_history-40032.csv",
+ "sha256": "dd7372132f3f83ab80b28fbb934269b63ba904264bb5bef344e20af9790e7080",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-c5d0844197f5f2b5",
+   "document_id": "doc-1491a3aa21cd90b98ed8",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0040032",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eab1adb0aad85a51",
+   "document_id": "doc-1491a3aa21cd90b98ed8",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0040032",
+   "value": "GJ-2025-0040032",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0040032",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4423a635cf2d10af",
+   "document_id": "doc-1491a3aa21cd90b98ed8",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "field",
+   "label": "Records",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0040032",
+   "value": "GJ-2025-0040032, GJ-2026-0043271, supplier-00113",
+   "date": null,
+   "quote": "Records: GJ-2025-0040032, GJ-2026-0043271, supplier-00113",
+   "locator": "header \"Records\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-376555ba3d52ff9e",
+   "document_id": "doc-1491a3aa21cd90b98ed8",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "field",
+   "label": "Further changes",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0040032",
+   "value": "no",
+   "date": null,
+   "quote": "Further changes: no",
+   "locator": "header \"Further changes\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-05ed6318c211afeb",
+   "document_id": "doc-1491a3aa21cd90b98ed8",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "date",
+   "label": "Supplier onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0040032",
+   "value": "2024-11-12",
+   "date": "2024-11-12",
+   "quote": "Supplier onboarded on: 2024-11-12",
+   "locator": "header \"Supplier onboarded on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c2efa084b1ec9abb",
+   "document_id": "doc-1491a3aa21cd90b98ed8",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "onboarded_by",
+   "label": "Supplier onboarded by",
+   "subject_name": "Aisha A. Langwell",
+   "person_id": "p-00117",
+   "resolution": "id",
+   "counterparty": "GJ-2025-0040032",
+   "value": null,
+   "date": null,
+   "quote": "Supplier onboarded by: Aisha A. Langwell (p-00117)",
+   "locator": "header \"Supplier onboarded by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

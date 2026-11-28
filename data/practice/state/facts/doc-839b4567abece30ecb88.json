@@ -1,0 +1,426 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-839b4567abece30ecb88",
+ "filename": "receipt_advice-42780.pdf",
+ "sha256": "741461471cbc7f00e79c99563f4b50cd45c8a0260192f54e1a73b0708f7cd8ac",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Payer bank' at page 1 line 26 party 1; Gemini did not confirm it",
+  "review: the parser read party 'Marlow National Bank' at page 1 line 26 party 2; Gemini did not confirm it",
+  "review: Gemini read 3 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-90bddc7920c65355",
+   "document_id": "doc-839b4567abece30ecb88",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Dunmore Credit Bank",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-28831",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Dunmore Credit Bank",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-442c223e2bb1a6e3",
+   "document_id": "doc-839b4567abece30ecb88",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "field",
+   "label": "Reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-28831",
+   "value": "RCPT-28831",
+   "date": null,
+   "quote": "Reference: RCPT-28831",
+   "locator": "page 1 line 12",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8a116d0840e2de91",
+   "document_id": "doc-839b4567abece30ecb88",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "date",
+   "label": "Value date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-28831",
+   "value": "2026-01-12",
+   "date": "2026-01-12",
+   "quote": "Value date: January 12, 2026",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e49bf46f824cb9d7",
+   "document_id": "doc-839b4567abece30ecb88",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-28831",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Anron Manufacturing, Inc.",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a27c036757a82aa8",
+   "document_id": "doc-839b4567abece30ecb88",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "bank_account",
+   "label": "Credited account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-28831",
+   "value": "ACCT-124220711502",
+   "date": null,
+   "quote": "Credited account: ACCT-124220711502",
+   "locator": "page 1 line 20",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-96c9e21bde4a56fd",
+   "document_id": "doc-839b4567abece30ecb88",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "payer",
+   "label": "Payer",
+   "subject_name": "Pellridge Prospecting Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-28831",
+   "value": "customer-000420",
+   "date": null,
+   "quote": "Payer: Pellridge Prospecting Corp (customer-000420)",
+   "locator": "page 1 line 22",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0ca870268f3421f8",
+   "document_id": "doc-839b4567abece30ecb88",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "bank_account",
+   "label": "Payer account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-28831",
+   "value": "ACCT-993885821055",
+   "date": null,
+   "quote": "Payer account: ACCT-993885821055",
+   "locator": "page 1 line 24",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a8a8bb01d20c376e",
+   "document_id": "doc-839b4567abece30ecb88",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Payer bank",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-28831",
+   "value": null,
+   "date": null,
+   "quote": "Party: Payer bank",
+   "locator": "page 1 line 26 party 1",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-2004ac5efc13df2a",
+   "document_id": "doc-839b4567abece30ecb88",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Marlow National Bank",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-28831",
+   "value": null,
+   "date": null,
+   "quote": "Party: Marlow National Bank",
+   "locator": "page 1 line 26 party 2",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-72e5451ee5751a84",
+   "document_id": "doc-839b4567abece30ecb88",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "field",
+   "label": "Customer invoice",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-28831",
+   "value": "INV-40057",
+   "date": null,
+   "quote": "Customer invoice: INV-40057",
+   "locator": "page 1 line 28",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1b13dc63f7100239",
+   "document_id": "doc-839b4567abece30ecb88",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "amount",
+   "label": "Amount credited",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-28831",
+   "value": "331851.29",
+   "date": null,
+   "quote": "USD 331,851.29 Amount credited",
+   "locator": "llm Amount credited",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-fc604b02848bede0",
+   "document_id": "doc-839b4567abece30ecb88",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "address",
+   "label": "Account holder",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-28831",
+   "value": "7751 Birch Road Wexcombe",
+   "date": null,
+   "quote": "Account holder Anron Manufacturing, Inc. 7751 Birch Road Wexcombe",
+   "locator": "llm Account holder",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-44b93ebb2b31aebe",
+   "document_id": "doc-839b4567abece30ecb88",
+   "doc_kind": "receipt_advice",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "party",
+   "label": "Payer bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "RCPT-28831",
+   "value": null,
+   "date": null,
+   "quote": "Payer bank Marlow National Bank",
+   "locator": "llm Payer bank",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:15:11Z",
+   "sha256": "741461471cbc7f00e79c99563f4b50cd45c8a0260192f54e1a73b0708f7cd8ac",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Dunmore Credit Bank",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Dunmore Credit Bank",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Amount credited",
+     "value": "USD 331,851.29",
+     "counterparty": null,
+     "date": null,
+     "quote": "USD 331,851.29 Amount credited",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Reference",
+     "value": "RCPT-28831",
+     "counterparty": null,
+     "date": null,
+     "quote": "Reference RCPT-28831",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Value date",
+     "value": "January 12, 2026",
+     "counterparty": null,
+     "date": null,
+     "quote": "Value date January 12, 2026",
+     "message_index": null
+    },
+    {
+     "kind": "account_holder",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Account holder Anron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "Account holder",
+     "value": "7751 Birch Road Wexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "Account holder Anron Manufacturing, Inc. 7751 Birch Road Wexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "bank_account",
+     "subject_name": null,
+     "label": "Credited account",
+     "value": "ACCT-124220711502",
+     "counterparty": null,
+     "date": null,
+     "quote": "Credited account ACCT-124220711502",
+     "message_index": null
+    },
+    {
+     "kind": "payer",
+     "subject_name": "Pellridge Prospecting Corp (customer-000420)",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Payer Pellridge Prospecting Corp (customer-000420)",
+     "message_index": null
+    },
+    {
+     "kind": "bank_account",
+     "subject_name": null,
+     "label": "Payer account",
+     "value": "ACCT-993885821055",
+     "counterparty": null,
+     "date": null,
+     "quote": "Payer account ACCT-993885821055",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "Payer bank",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Payer bank Marlow National Bank",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Customer invoice",
+     "value": "INV-40057",
+     "counterparty": null,
+     "date": null,
+     "quote": "Customer invoice INV-40057",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,430 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-bba4d779cf079f144528",
+ "filename": "claim_form-5916.html",
+ "sha256": "f94ec8893d796b87a45a66d9e988f1eee71469ea2a1bc61b431367a2c5486c03",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-3bfde50c9f2904f7",
+   "document_id": "doc-bba4d779cf079f144528",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "EC-5433",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5aae3652c2c7e392",
+   "document_id": "doc-bba4d779cf079f144528",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "field",
+   "label": "Claim",
+   "subject_name": "Robin P. Fenfield",
+   "person_id": "p-00255",
+   "resolution": "id",
+   "counterparty": "EC-5433",
+   "value": "EC-5433",
+   "date": null,
+   "quote": "Claim: EC-5433",
+   "locator": "table.kv row \"Claim\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ae3dbf2616503b48",
+   "document_id": "doc-bba4d779cf079f144528",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "date",
+   "label": "Submitted on",
+   "subject_name": "Robin P. Fenfield",
+   "person_id": "p-00255",
+   "resolution": "id",
+   "counterparty": "EC-5433",
+   "value": "2025-02-21",
+   "date": "2025-02-21",
+   "quote": "Submitted on: 2025-02-21",
+   "locator": "table.kv row \"Submitted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a5819ef9d6ad6793",
+   "document_id": "doc-bba4d779cf079f144528",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "claimed_by",
+   "label": "Claimant",
+   "subject_name": "Robin P. Fenfield",
+   "person_id": "p-00255",
+   "resolution": "id",
+   "counterparty": "EC-5433",
+   "value": null,
+   "date": null,
+   "quote": "Claimant: Robin P. Fenfield",
+   "locator": "table.kv row \"Claimant\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4275bd6384315b26",
+   "document_id": "doc-bba4d779cf079f144528",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Robin P. Fenfield",
+   "person_id": "p-00255",
+   "resolution": "id",
+   "counterparty": "EC-5433",
+   "value": "856210",
+   "date": null,
+   "quote": "Employee number: 856210",
+   "locator": "table.kv row \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5be723443fc63afe",
+   "document_id": "doc-bba4d779cf079f144528",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Robin P. Fenfield",
+   "person_id": "p-00255",
+   "resolution": "id",
+   "counterparty": "EC-5433",
+   "value": "p-00255",
+   "date": null,
+   "quote": "Person ID: p-00255",
+   "locator": "table.kv row \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c01f1e87df5077b5",
+   "document_id": "doc-bba4d779cf079f144528",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "field",
+   "label": "Department",
+   "subject_name": "Robin P. Fenfield",
+   "person_id": "p-00255",
+   "resolution": "id",
+   "counterparty": "EC-5433",
+   "value": "Field service",
+   "date": null,
+   "quote": "Department: Field service",
+   "locator": "table.kv row \"Department\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bb3e172c3979006c",
+   "document_id": "doc-bba4d779cf079f144528",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "EC-5433",
+   "value": null,
+   "date": null,
+   "quote": "Approved by: Emil K. Merwood (p-00339)",
+   "locator": "table.kv row \"Approved by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aebe6854e8cee052",
+   "document_id": "doc-bba4d779cf079f144528",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "date",
+   "label": "Reimbursed on",
+   "subject_name": "Robin P. Fenfield",
+   "person_id": "p-00255",
+   "resolution": "id",
+   "counterparty": "EC-5433",
+   "value": "2025-02-27",
+   "date": "2025-02-27",
+   "quote": "Reimbursed on: 2025-02-27",
+   "locator": "table.kv row \"Reimbursed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ff373e56743abca3",
+   "document_id": "doc-bba4d779cf079f144528",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "payee_account",
+   "label": "Reimbursed to account",
+   "subject_name": "Robin P. Fenfield",
+   "person_id": "p-00255",
+   "resolution": "id",
+   "counterparty": "EC-5433",
+   "value": "ACCT-632852612109",
+   "date": null,
+   "quote": "Reimbursed to account: ACCT-632852612109",
+   "locator": "table.kv row \"Reimbursed to account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-56bd05200d44231f",
+   "document_id": "doc-bba4d779cf079f144528",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "amount",
+   "label": "Total claimed",
+   "subject_name": "Robin P. Fenfield",
+   "person_id": "p-00255",
+   "resolution": "id",
+   "counterparty": "EC-5433",
+   "value": "481.06",
+   "date": null,
+   "quote": "Total claimed: USD 481.06",
+   "locator": "table.totals row \"Total claimed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c6a5b9aed583dbb7",
+   "document_id": "doc-bba4d779cf079f144528",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "amount",
+   "label": "Claimed",
+   "subject_name": "Robin P. Fenfield",
+   "person_id": "p-00255",
+   "resolution": "id",
+   "counterparty": "Metro Cab",
+   "value": "36.24",
+   "date": "2025-02-18",
+   "quote": "1 | Travel | Metro Cab | 2025-02-18 | 36.24 | -",
+   "locator": "lines 1 row 1 col \"Claimed\"",
+   "details": {
+    "Line": "1",
+    "Category": "Travel",
+    "Merchant": "Metro Cab",
+    "Expense date": "2025-02-18",
+    "Claimed": "36.24",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-41bd580f08b9e12e",
+   "document_id": "doc-bba4d779cf079f144528",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "line",
+   "label": "Line",
+   "subject_name": "Robin P. Fenfield",
+   "person_id": "p-00255",
+   "resolution": "id",
+   "counterparty": "EC-5433",
+   "value": "1",
+   "date": "2025-02-18",
+   "quote": "1 | Travel | Metro Cab | 2025-02-18 | 36.24 | -",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Line": "1",
+    "Category": "Travel",
+    "Merchant": "Metro Cab",
+    "Expense date": "2025-02-18",
+    "Claimed": "36.24",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f7d106b630116371",
+   "document_id": "doc-bba4d779cf079f144528",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "amount",
+   "label": "Claimed",
+   "subject_name": "Robin P. Fenfield",
+   "person_id": "p-00255",
+   "resolution": "id",
+   "counterparty": "Granary Kitchen",
+   "value": "116.71",
+   "date": "2025-02-09",
+   "quote": "2 | Meals and entertainment | Granary Kitchen | 2025-02-09 | 116.71 | -",
+   "locator": "lines 1 row 2 col \"Claimed\"",
+   "details": {
+    "Line": "2",
+    "Category": "Meals and entertainment",
+    "Merchant": "Granary Kitchen",
+    "Expense date": "2025-02-09",
+    "Claimed": "116.71",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-20750a28bc3747ee",
+   "document_id": "doc-bba4d779cf079f144528",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "line",
+   "label": "Line",
+   "subject_name": "Robin P. Fenfield",
+   "person_id": "p-00255",
+   "resolution": "id",
+   "counterparty": "EC-5433",
+   "value": "2",
+   "date": "2025-02-09",
+   "quote": "2 | Meals and entertainment | Granary Kitchen | 2025-02-09 | 116.71 | -",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Line": "2",
+    "Category": "Meals and entertainment",
+    "Merchant": "Granary Kitchen",
+    "Expense date": "2025-02-09",
+    "Claimed": "116.71",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a84ce834f7d12293",
+   "document_id": "doc-bba4d779cf079f144528",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "amount",
+   "label": "Claimed",
+   "subject_name": "Robin P. Fenfield",
+   "person_id": "p-00255",
+   "resolution": "id",
+   "counterparty": "Conference Registration Desk",
+   "value": "328.11",
+   "date": "2025-02-09",
+   "quote": "3 | Office and supplies | Conference Registration Desk | 2025-02-09 | 328.11 | -",
+   "locator": "lines 1 row 3 col \"Claimed\"",
+   "details": {
+    "Line": "3",
+    "Category": "Office and supplies",
+    "Merchant": "Conference Registration Desk",
+    "Expense date": "2025-02-09",
+    "Claimed": "328.11",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d13d9181db80581a",
+   "document_id": "doc-bba4d779cf079f144528",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "line",
+   "label": "Line",
+   "subject_name": "Robin P. Fenfield",
+   "person_id": "p-00255",
+   "resolution": "id",
+   "counterparty": "EC-5433",
+   "value": "3",
+   "date": "2025-02-09",
+   "quote": "3 | Office and supplies | Conference Registration Desk | 2025-02-09 | 328.11 | -",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Line": "3",
+    "Category": "Office and supplies",
+    "Merchant": "Conference Registration Desk",
+    "Expense date": "2025-02-09",
+    "Claimed": "328.11",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

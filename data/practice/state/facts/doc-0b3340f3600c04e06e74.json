@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-0b3340f3600c04e06e74",
+ "filename": "vendor_change_history-supplier-00005.csv",
+ "sha256": "c1eb97ae861226cc7cae38111e8a3f08044719691d1e02b9fbbcfeee878b6c51",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-f02c1dc7af77a275",
+   "document_id": "doc-0b3340f3600c04e06e74",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00005",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-472f2afbc6ecd4d5",
+   "document_id": "doc-0b3340f3600c04e06e74",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00005",
+   "value": "supplier-00005",
+   "date": null,
+   "quote": "Supplier ID: supplier-00005",
+   "locator": "header \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5e72940b2893b1da",
+   "document_id": "doc-0b3340f3600c04e06e74",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Rinport Fasteners LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00005",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Rinport Fasteners LLC",
+   "locator": "header \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-639e427419bdb2c1",
+   "document_id": "doc-0b3340f3600c04e06e74",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "date",
+   "label": "Onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00005",
+   "value": "2018-09-25",
+   "date": "2018-09-25",
+   "quote": "Onboarded on: 2018-09-25",
+   "locator": "header \"Onboarded on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

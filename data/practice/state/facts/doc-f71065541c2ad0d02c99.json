@@ -1,0 +1,124 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-f71065541c2ad0d02c99",
+ "filename": "goods_receipt-2614.html",
+ "sha256": "c66999377c4242f8fca68bf07edfa30d98b61dd4e70b4b868df9fb4f1d063d17",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-4a36e43489a0e313",
+   "document_id": "doc-f71065541c2ad0d02c99",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60592",
+   "value": "PO-60592",
+   "date": null,
+   "quote": "Purchase order: PO-60592",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2bb7ebf117fa02dc",
+   "document_id": "doc-f71065541c2ad0d02c99",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60592",
+   "value": "2025-01-25",
+   "date": "2025-01-25",
+   "quote": "Accepted on: 2025-01-25",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4d847f1466e9d865",
+   "document_id": "doc-f71065541c2ad0d02c99",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Kilview Radiation Electronics Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60592",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Kilview Radiation Electronics Co",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c1a3f979cc4b7c2e",
+   "document_id": "doc-f71065541c2ad0d02c99",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60592",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2f55baf7abbc713e",
+   "document_id": "doc-f71065541c2ad0d02c99",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Fatima W. Winwick",
+   "person_id": "p-00265",
+   "resolution": "id",
+   "counterparty": "PO-60592",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Fatima W. Winwick (p-00265)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

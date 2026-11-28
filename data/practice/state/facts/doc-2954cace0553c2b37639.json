@@ -1,0 +1,124 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-2954cace0553c2b37639",
+ "filename": "goods_receipt-3726.html",
+ "sha256": "45a4ff3e367141af7590cf92b37d9af45c3c48455e21863120fadf7a1684fe1a",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-2d6750a2a6bbecae",
+   "document_id": "doc-2954cace0553c2b37639",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0003726"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60788",
+   "value": "PO-60788",
+   "date": null,
+   "quote": "Purchase order: PO-60788",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3ba3a51fc068fc9c",
+   "document_id": "doc-2954cace0553c2b37639",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0003726"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60788",
+   "value": "2025-02-06",
+   "date": "2025-02-06",
+   "quote": "Accepted on: 2025-02-06",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b837141ffb0193ca",
+   "document_id": "doc-2954cace0553c2b37639",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0003726"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Zenmont Actuators LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60788",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Zenmont Actuators LLC",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4f3c3baf7bcb7e4a",
+   "document_id": "doc-2954cace0553c2b37639",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0003726"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60788",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-805af2230a6e1369",
+   "document_id": "doc-2954cace0553c2b37639",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0003726"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Aisha A. Langwell",
+   "person_id": "p-00117",
+   "resolution": "id",
+   "counterparty": "PO-60788",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Aisha A. Langwell (p-00117)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

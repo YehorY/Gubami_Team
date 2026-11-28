@@ -1,0 +1,494 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-038686b5d266c2f9cfd9",
+ "filename": "stock_count_sheet-SC-2025-Q2-SITE-07.html",
+ "sha256": "94bec132da9c81cf36f57e682863804a586131411d35f69c54b5b10b16f1adab",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-4fad186d27718d63",
+   "document_id": "doc-038686b5d266c2f9cfd9",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020161"
+   ],
+   "kind": "field",
+   "label": "Count",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-07",
+   "value": "SC-2025-Q2-SITE-07",
+   "date": null,
+   "quote": "Count: SC-2025-Q2-SITE-07",
+   "locator": "ref \"Count\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-064bb10b589db92f",
+   "document_id": "doc-038686b5d266c2f9cfd9",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020161"
+   ],
+   "kind": "date",
+   "label": "Counted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-07",
+   "value": "2025-06-30",
+   "date": "2025-06-30",
+   "quote": "Counted on: 2025-06-30",
+   "locator": "cell \"Counted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3ee1e3cca6d986be",
+   "document_id": "doc-038686b5d266c2f9cfd9",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020161"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-07",
+   "value": "Expansion warehouse (SITE-07), 5626 Station Plaza, Dunmore",
+   "date": null,
+   "quote": "Site: Expansion warehouse (SITE-07), 5626 Station Plaza, Dunmore",
+   "locator": "cell \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d408650269e7f8b4",
+   "document_id": "doc-038686b5d266c2f9cfd9",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020161"
+   ],
+   "kind": "counted_by",
+   "label": "Counted by",
+   "subject_name": "Dana H. Radton",
+   "person_id": "p-00192",
+   "resolution": "id",
+   "counterparty": "SC-2025-Q2-SITE-07",
+   "value": null,
+   "date": null,
+   "quote": "Counted by: Dana H. Radton (p-00192)",
+   "locator": "cell \"Counted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e00fa90e291fc01e",
+   "document_id": "doc-038686b5d266c2f9cfd9",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020161"
+   ],
+   "kind": "field",
+   "label": "Adjustment journal",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-07",
+   "value": "GJ-2025-0020161",
+   "date": null,
+   "quote": "Adjustment journal: GJ-2025-0020161",
+   "locator": "cell \"Adjustment journal\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-79603a42875352a8",
+   "document_id": "doc-038686b5d266c2f9cfd9",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020161"
+   ],
+   "kind": "amount",
+   "label": "Net variance",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-07",
+   "value": "841.56",
+   "date": null,
+   "quote": "Net variance: USD 841.56",
+   "locator": "table.totals row \"Net variance\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-459bb5acb6ad8780",
+   "document_id": "doc-038686b5d266c2f9cfd9",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020161"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-07",
+   "value": "S00002-01",
+   "date": null,
+   "quote": "S00002-01 | Bearing housing Heavy duty | 1333 | 1333 | 9.42 | 0.00",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00002-01",
+    "Description": "Bearing housing Heavy duty",
+    "Book quantity": "1333",
+    "Counted quantity": "1333",
+    "Unit cost": "9.42",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9525d9d1e4d2ad29",
+   "document_id": "doc-038686b5d266c2f9cfd9",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020161"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-07",
+   "value": "S00007-04",
+   "date": null,
+   "quote": "S00007-04 | Stepper motor Heavy duty | 1177 | 1177 | 21.85 | 0.00",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00007-04",
+    "Description": "Stepper motor Heavy duty",
+    "Book quantity": "1177",
+    "Counted quantity": "1177",
+    "Unit cost": "21.85",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-baef4a76a02b72fd",
+   "document_id": "doc-038686b5d266c2f9cfd9",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020161"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-07",
+   "value": "S00014-03",
+   "date": null,
+   "quote": "S00014-03 | Bellows seal Series 2 | 1068 | 1068 | 197.21 | 0.00",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00014-03",
+    "Description": "Bellows seal Series 2",
+    "Book quantity": "1068",
+    "Counted quantity": "1068",
+    "Unit cost": "197.21",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2e80915e70a9e3a2",
+   "document_id": "doc-038686b5d266c2f9cfd9",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020161"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-07",
+   "value": "S00017-01",
+   "date": null,
+   "quote": "S00017-01 | Flange gasket Series 4 | 136 | 136 | 58.05 | 0.00",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "S00017-01",
+    "Description": "Flange gasket Series 4",
+    "Book quantity": "136",
+    "Counted quantity": "136",
+    "Unit cost": "58.05",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f5556b79a3f2e774",
+   "document_id": "doc-038686b5d266c2f9cfd9",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020161"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-07",
+   "value": "S00066-05",
+   "date": null,
+   "quote": "S00066-05 | Honeycomb core Grade 1 | 2276 | 2276 | 46.37 | 0.00",
+   "locator": "lines 1 row 5",
+   "details": {
+    "Item": "S00066-05",
+    "Description": "Honeycomb core Grade 1",
+    "Book quantity": "2276",
+    "Counted quantity": "2276",
+    "Unit cost": "46.37",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cb0601868ea75005",
+   "document_id": "doc-038686b5d266c2f9cfd9",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020161"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-07",
+   "value": "S00099-03",
+   "date": null,
+   "quote": "S00099-03 | Harmonic drive Type B | 106 | 106 | 37.22 | 0.00",
+   "locator": "lines 1 row 6",
+   "details": {
+    "Item": "S00099-03",
+    "Description": "Harmonic drive Type B",
+    "Book quantity": "106",
+    "Counted quantity": "106",
+    "Unit cost": "37.22",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2f14ecf98281733d",
+   "document_id": "doc-038686b5d266c2f9cfd9",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020161"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-07",
+   "value": "S00099-05",
+   "date": null,
+   "quote": "S00099-05 | Linear actuator Series 2 | 3934 | 3934 | 67.07 | 0.00",
+   "locator": "lines 1 row 7",
+   "details": {
+    "Item": "S00099-05",
+    "Description": "Linear actuator Series 2",
+    "Book quantity": "3934",
+    "Counted quantity": "3934",
+    "Unit cost": "67.07",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-70c6ec842bc1758c",
+   "document_id": "doc-038686b5d266c2f9cfd9",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020161"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-07",
+   "value": "S00123-02",
+   "date": null,
+   "quote": "S00123-02 | Titanium alloy plate Grade 5 | 1080 | 1080 | 33.45 | 0.00",
+   "locator": "lines 1 row 8",
+   "details": {
+    "Item": "S00123-02",
+    "Description": "Titanium alloy plate Grade 5",
+    "Book quantity": "1080",
+    "Counted quantity": "1080",
+    "Unit cost": "33.45",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ce0396c229da2c26",
+   "document_id": "doc-038686b5d266c2f9cfd9",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020161"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-07",
+   "value": "S00124-02",
+   "date": null,
+   "quote": "S00124-02 | Stepper motor Standard | 3771 | 3771 | 43.43 | 0.00",
+   "locator": "lines 1 row 9",
+   "details": {
+    "Item": "S00124-02",
+    "Description": "Stepper motor Standard",
+    "Book quantity": "3771",
+    "Counted quantity": "3771",
+    "Unit cost": "43.43",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c23c492cec2398eb",
+   "document_id": "doc-038686b5d266c2f9cfd9",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020161"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-07",
+   "value": "S00133-02",
+   "date": null,
+   "quote": "S00133-02 | Rivet M10 | 3221 | 3221 | 57.07 | 0.00",
+   "locator": "lines 1 row 10",
+   "details": {
+    "Item": "S00133-02",
+    "Description": "Rivet M10",
+    "Book quantity": "3221",
+    "Counted quantity": "3221",
+    "Unit cost": "57.07",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a004e061d17d5fbf",
+   "document_id": "doc-038686b5d266c2f9cfd9",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020161"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-07",
+   "value": "S00134-05",
+   "date": null,
+   "quote": "S00134-05 | Dry-film lubricant kit Type A | 2466 | 2478 | 70.13 | 841.56",
+   "locator": "lines 1 row 11",
+   "details": {
+    "Item": "S00134-05",
+    "Description": "Dry-film lubricant kit Type A",
+    "Book quantity": "2466",
+    "Counted quantity": "2478",
+    "Unit cost": "70.13",
+    "Variance": "841.56"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3aa77b45c12b84ea",
+   "document_id": "doc-038686b5d266c2f9cfd9",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0020161"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q2-SITE-07",
+   "value": "S00139-01",
+   "date": null,
+   "quote": "S00139-01 | Spectrometer grating Type A | 2934 | 2934 | 85.38 | 0.00",
+   "locator": "lines 1 row 12",
+   "details": {
+    "Item": "S00139-01",
+    "Description": "Spectrometer grating Type A",
+    "Book quantity": "2934",
+    "Counted quantity": "2934",
+    "Unit cost": "85.38",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

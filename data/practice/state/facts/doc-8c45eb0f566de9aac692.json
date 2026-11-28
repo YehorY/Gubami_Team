@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-8c45eb0f566de9aac692",
+ "filename": "account_holder-ACCT-766100778808.html",
+ "sha256": "2f2635ae98acc240472f296031093f3784f5554db3725572e4231b973c608929",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-980e0726a7b54459",
+   "document_id": "doc-8c45eb0f566de9aac692",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-766100778808",
+   "value": "ACCT-766100778808",
+   "date": null,
+   "quote": "Account: ACCT-766100778808",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1a5021646c7fc60a",
+   "document_id": "doc-8c45eb0f566de9aac692",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Varpoint Radiation Electronics Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-766100778808",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Varpoint Radiation Electronics Inc",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0742e81c1ce0385e",
+   "document_id": "doc-8c45eb0f566de9aac692",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-766100778808",
+   "value": "8037 Mill Avenue; Harlow Bay",
+   "date": null,
+   "quote": "Holder address: 8037 Mill Avenue; Harlow Bay",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-76a9dbd760c5a98e",
+   "document_id": "doc-8c45eb0f566de9aac692",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-766100778808",
+   "value": "Vexington Bank",
+   "date": null,
+   "quote": "Bank: Vexington Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

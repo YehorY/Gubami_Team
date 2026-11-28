@@ -1,0 +1,338 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-76251df111f3aebe4a08",
+ "filename": "registry_extract-REG-86897936.html",
+ "sha256": "41b8b5a7e49d23f5ee3f891c27e0a26ecd3193151dc03546655cc843c0abd610",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-e9f4f971c8249e3f",
+   "document_id": "doc-76251df111f3aebe4a08",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Wenlow",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-86897936",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Wenlow",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a932a5aa685ce044",
+   "document_id": "doc-76251df111f3aebe4a08",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-86897936",
+   "value": "REG-86897936",
+   "date": null,
+   "quote": "Registration number: REG-86897936",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cb64cc1a766e8e75",
+   "document_id": "doc-76251df111f3aebe4a08",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Yarington Bearings Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-86897936",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Yarington Bearings Co",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-af1a52ab60619fac",
+   "document_id": "doc-76251df111f3aebe4a08",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-86897936",
+   "value": "General partnership",
+   "date": null,
+   "quote": "Legal form: General partnership",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d524665e84670158",
+   "document_id": "doc-76251df111f3aebe4a08",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-86897936",
+   "value": "State of Wenlow",
+   "date": null,
+   "quote": "Jurisdiction: State of Wenlow",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9039be116b9f2e70",
+   "document_id": "doc-76251df111f3aebe4a08",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-86897936",
+   "value": "2015-09-05",
+   "date": "2015-09-05",
+   "quote": "Incorporated on: 2015-09-05",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5cf0773f233201bb",
+   "document_id": "doc-76251df111f3aebe4a08",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-86897936",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a370c3b4b9059f4c",
+   "document_id": "doc-76251df111f3aebe4a08",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-86897936",
+   "value": "6006 Foundry Avenue; Ashby Cross",
+   "date": null,
+   "quote": "Registered address: 6006 Foundry Avenue; Ashby Cross",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2e4d88cc4d693ace",
+   "document_id": "doc-76251df111f3aebe4a08",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Chloe P. Merstead",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Yarington Bearings Co",
+   "value": "33 percent",
+   "date": "2015-09-05",
+   "quote": "Chloe P. Merstead | 33 percent | 2015-09-05",
+   "locator": "lines \"Partners\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Chloe P. Merstead",
+    "Holding": "33 percent",
+    "Since": "2015-09-05"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2dcbd4c3768f68e3",
+   "document_id": "doc-76251df111f3aebe4a08",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Esme R. Dunstead",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Yarington Bearings Co",
+   "value": "33 percent",
+   "date": "2015-09-05",
+   "quote": "Esme R. Dunstead | 33 percent | 2015-09-05",
+   "locator": "lines \"Partners\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Esme R. Dunstead",
+    "Holding": "33 percent",
+    "Since": "2015-09-05"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e68326bea2e11472",
+   "document_id": "doc-76251df111f3aebe4a08",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Lena T. Langstead",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Yarington Bearings Co",
+   "value": "34 percent",
+   "date": "2015-09-05",
+   "quote": "Lena T. Langstead | 34 percent | 2015-09-05",
+   "locator": "lines \"Partners\" row 3 col \"Name\"",
+   "details": {
+    "Name": "Lena T. Langstead",
+    "Holding": "34 percent",
+    "Since": "2015-09-05"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b164412fec81523c",
+   "document_id": "doc-76251df111f3aebe4a08",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Ines N. Oakridge",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Yarington Bearings Co",
+   "value": "secretary",
+   "date": "2015-09-05",
+   "quote": "Ines N. Oakridge | secretary | 2015-09-05",
+   "locator": "lines \"Officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Ines N. Oakridge",
+    "Role": "secretary",
+    "Appointed on": "2015-09-05"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6846618031ee66db",
+   "document_id": "doc-76251df111f3aebe4a08",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-86897936",
+   "value": "secretary",
+   "date": null,
+   "quote": "Role: secretary",
+   "locator": "lines \"Officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-743c9fce202ac589",
+   "document_id": "doc-76251df111f3aebe4a08",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-86897936",
+   "value": "2015-09-05",
+   "date": "2015-09-05",
+   "quote": "Appointed on: 2015-09-05",
+   "locator": "lines \"Officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

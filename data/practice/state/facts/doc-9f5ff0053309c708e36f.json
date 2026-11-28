@@ -1,0 +1,106 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-9f5ff0053309c708e36f",
+ "filename": "account_holder-ACCT-104085855717.html",
+ "sha256": "3205c0acba6ec4d830c04d5d407337bdf958c945b7054a37849b1618947629c2",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-a40b41b2b2201e60",
+   "document_id": "doc-9f5ff0053309c708e36f",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0005584",
+    "GJ-2025-0015343"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-104085855717",
+   "value": "ACCT-104085855717",
+   "date": null,
+   "quote": "Account: ACCT-104085855717",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9bad520a0ade5b76",
+   "document_id": "doc-9f5ff0053309c708e36f",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0005584",
+    "GJ-2025-0015343"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "name",
+   "counterparty": "ACCT-104085855717",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Esme Y. Hartman",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c334f3e61d8d9906",
+   "document_id": "doc-9f5ff0053309c708e36f",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0005584",
+    "GJ-2025-0015343"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-104085855717",
+   "value": "7076 Cedar Street; Port Sorrel",
+   "date": null,
+   "quote": "Holder address: 7076 Cedar Street; Port Sorrel",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-642b59b56e4bb8a1",
+   "document_id": "doc-9f5ff0053309c708e36f",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0005584",
+    "GJ-2025-0015343"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-104085855717",
+   "value": "Kettering Union Bank",
+   "date": null,
+   "quote": "Bank: Kettering Union Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

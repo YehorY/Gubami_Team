@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-9ef85f31a61d8b6ca5df",
+ "filename": "bank_change_history-p-00105.csv",
+ "sha256": "a9c328e4a1e1b58690661cbafd0d985ff52f7c26ac1b535236e4cf856fdd3131",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-6b450ff1227981e9",
+   "document_id": "doc-9ef85f31a61d8b6ca5df",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002325"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00105",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a3351425684e8777",
+   "document_id": "doc-9ef85f31a61d8b6ca5df",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002325"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "p-00105",
+   "value": "903900",
+   "date": null,
+   "quote": "Employee number: 903900",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-01a7bbfa83b50e7c",
+   "document_id": "doc-9ef85f31a61d8b6ca5df",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002325"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "p-00105",
+   "value": null,
+   "date": null,
+   "quote": "Name: Nora S. Keston",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a038ae3c38e4fa38",
+   "document_id": "doc-9ef85f31a61d8b6ca5df",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002325"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "p-00105",
+   "value": "p-00105",
+   "date": null,
+   "quote": "Person ID: p-00105",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

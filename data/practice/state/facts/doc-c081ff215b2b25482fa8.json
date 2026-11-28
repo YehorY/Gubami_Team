@@ -1,0 +1,504 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-c081ff215b2b25482fa8",
+ "filename": "registry_extract-REG-55564667.pdf",
+ "sha256": "d49bc35ac84b3a15e03c696b745fa35573b4ceed0d6af8c37212809b1c23655b",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Ternfield Studio' at page 1 line 10; Gemini did not confirm it",
+  "review: Gemini read the entity 'REG-55564667' that the parser did not ('Ternfield Studio'); owner/director links need review",
+  "review: owner_of 'Tariq E. Northwick' is attached to 'Ternfield Studio', an entity Gemini did not confirm",
+  "review: director 'Tariq E. Northwick' is attached to 'Ternfield Studio', an entity Gemini did not confirm",
+  "review: Gemini read 2 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-15e57bf30a855413",
+   "document_id": "doc-c081ff215b2b25482fa8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Tessaly",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55564667",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Tessaly",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e7944e9c8b78b451",
+   "document_id": "doc-c081ff215b2b25482fa8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55564667",
+   "value": "REG-55564667",
+   "date": null,
+   "quote": "Registration number: REG-55564667",
+   "locator": "page 1 line 4",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-808efe9d71ab0dc0",
+   "document_id": "doc-c081ff215b2b25482fa8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Ternfield Studio",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55564667",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Ternfield Studio",
+   "locator": "page 1 line 10",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-7d34bc8ed622cdce",
+   "document_id": "doc-c081ff215b2b25482fa8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55564667",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "page 1 line 13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1c18c8b984f69e94",
+   "document_id": "doc-c081ff215b2b25482fa8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55564667",
+   "value": "State of Tessaly",
+   "date": null,
+   "quote": "Jurisdiction: State of Tessaly",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-88d4b162e17aa190",
+   "document_id": "doc-c081ff215b2b25482fa8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55564667",
+   "value": "2021-01-28",
+   "date": "2021-01-28",
+   "quote": "Incorporated on: 28 Jan 2021",
+   "locator": "page 1 line 19",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ee433dd590e97790",
+   "document_id": "doc-c081ff215b2b25482fa8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55564667",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "page 1 line 22",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1046c275cf0ba2ee",
+   "document_id": "doc-c081ff215b2b25482fa8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55564667",
+   "value": "250 Cooper Avenue; Dunmore",
+   "date": null,
+   "quote": "Registered address: 250 Cooper Avenue; Dunmore",
+   "locator": "page 1 line 25",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-92cf83de53982d9b",
+   "document_id": "doc-c081ff215b2b25482fa8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55564667",
+   "value": "REG-55564667",
+   "date": null,
+   "quote": "Registration number: REG-55564667",
+   "locator": "page 1 line 56",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-abf6ddf0baf25583",
+   "document_id": "doc-c081ff215b2b25482fa8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "owner_of",
+   "label": "NAME",
+   "subject_name": "Tariq E. Northwick",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Ternfield Studio",
+   "value": "100 percent",
+   "date": "2021-01-28",
+   "quote": "Tariq E. Northwick | 100 percent | 28 Jan 2021",
+   "locator": "page 1 table \"Members\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Tariq E. Northwick",
+    "HOLDING": "100 percent",
+    "SINCE": "2021-01-28"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-31de3cc008f550eb",
+   "document_id": "doc-c081ff215b2b25482fa8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "field",
+   "label": "HOLDING",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55564667",
+   "value": "100 percent",
+   "date": null,
+   "quote": "HOLDING: 100 percent",
+   "locator": "page 1 table \"Members\" row 1 col \"HOLDING\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-606949cf42ea037b",
+   "document_id": "doc-c081ff215b2b25482fa8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "date",
+   "label": "SINCE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55564667",
+   "value": "2021-01-28",
+   "date": "2021-01-28",
+   "quote": "SINCE: 28 Jan 2021",
+   "locator": "page 1 table \"Members\" row 1 col \"SINCE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-39ba7fe3c867befc",
+   "document_id": "doc-c081ff215b2b25482fa8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "director",
+   "label": "NAME",
+   "subject_name": "Tariq E. Northwick",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Ternfield Studio",
+   "value": "manager",
+   "date": "2021-01-28",
+   "quote": "Tariq E. Northwick | manager | 28 Jan 2021",
+   "locator": "page 1 table \"Managers and officers\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Tariq E. Northwick",
+    "ROLE": "manager",
+    "APPOINTED ON": "2021-01-28"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-e44cc2380e16c41a",
+   "document_id": "doc-c081ff215b2b25482fa8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "field",
+   "label": "ROLE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55564667",
+   "value": "manager",
+   "date": null,
+   "quote": "ROLE: manager",
+   "locator": "page 1 table \"Managers and officers\" row 1 col \"ROLE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d1244839a7074205",
+   "document_id": "doc-c081ff215b2b25482fa8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "date",
+   "label": "APPOINTED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55564667",
+   "value": "2021-01-28",
+   "date": "2021-01-28",
+   "quote": "APPOINTED ON: 28 Jan 2021",
+   "locator": "page 1 table \"Managers and officers\" row 1 col \"APPOINTED ON\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-caf7895095291d5c",
+   "document_id": "doc-c081ff215b2b25482fa8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55564667",
+   "value": "REG-55564667",
+   "date": null,
+   "quote": "Company registry extract Registration number REG-55564667\nEntity Ternfield Studio",
+   "locator": "llm Entity",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-d6a7c68db3ab4b61",
+   "document_id": "doc-c081ff215b2b25482fa8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "field",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-55564667",
+   "value": "2021-01-28",
+   "date": null,
+   "quote": "Incorporated on 28 Jan 2021",
+   "locator": "llm Incorporated on",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:19:34Z",
+   "sha256": "d49bc35ac84b3a15e03c696b745fa35573b4ceed0d6af8c37212809b1c23655b",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Registrar of Companies, State of Tessaly",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Registrar of Companies, State of Tessaly",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "Entity",
+     "value": "REG-55564667",
+     "counterparty": null,
+     "date": null,
+     "quote": "Company registry extract Registration number REG-55564667\nEntity Ternfield Studio",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Legal form",
+     "value": "Limited liability company",
+     "counterparty": null,
+     "date": null,
+     "quote": "Legal form Limited liability company",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Jurisdiction",
+     "value": "State of Tessaly",
+     "counterparty": null,
+     "date": null,
+     "quote": "Jurisdiction State of Tessaly",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Incorporated on",
+     "value": "28 Jan 2021",
+     "counterparty": null,
+     "date": null,
+     "quote": "Incorporated on 28 Jan 2021",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Status",
+     "value": "active",
+     "counterparty": null,
+     "date": null,
+     "quote": "Status active",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "Registered address",
+     "value": "250 Cooper Avenue; Dunmore",
+     "counterparty": null,
+     "date": null,
+     "quote": "Registered address 250 Cooper Avenue; Dunmore",
+     "message_index": null
+    },
+    {
+     "kind": "owner_of",
+     "subject_name": "Tariq E. Northwick",
+     "label": null,
+     "value": "100 percent",
+     "counterparty": null,
+     "date": "28 Jan 2021",
+     "quote": "Tariq E. Northwick 100 percent 28 Jan 2021",
+     "message_index": null
+    },
+    {
+     "kind": "director",
+     "subject_name": "Tariq E. Northwick",
+     "label": null,
+     "value": "manager",
+     "counterparty": null,
+     "date": "28 Jan 2021",
+     "quote": "Tariq E. Northwick manager 28 Jan 2021",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

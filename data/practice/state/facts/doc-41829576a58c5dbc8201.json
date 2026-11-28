@@ -1,0 +1,318 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-41829576a58c5dbc8201",
+ "filename": "goods_receipt-5007.html",
+ "sha256": "497d50b48a814fb8f5078e4366afabc19a5e1d4bb4cf547d60ae2bc4c219f3cc",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-0c4d8e17d5403696",
+   "document_id": "doc-41829576a58c5dbc8201",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": "PO-60998",
+   "date": null,
+   "quote": "Purchase order: PO-60998",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-60e0995e1d1589cb",
+   "document_id": "doc-41829576a58c5dbc8201",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": "2025-02-15",
+   "date": "2025-02-15",
+   "quote": "Accepted on: 2025-02-15",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-749157e7efab3fa7",
+   "document_id": "doc-41829576a58c5dbc8201",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Junbar Optics LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Junbar Optics LLC",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b9938f0b1515bcdc",
+   "document_id": "doc-41829576a58c5dbc8201",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-190603d8561c21a9",
+   "document_id": "doc-41829576a58c5dbc8201",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "PO-60998",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Tara C. Hartwood (p-00155)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7255c17760b4aa21",
+   "document_id": "doc-41829576a58c5dbc8201",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "date",
+   "label": "Stores log entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": "2025-02-15",
+   "date": "2025-02-15",
+   "quote": "Stores log entry: 2025-02-15",
+   "locator": "lines 1 row 1 col \"Stores log entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c36e274d2d534ecb",
+   "document_id": "doc-41829576a58c5dbc8201",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "logged_by",
+   "label": "Logged by",
+   "subject_name": "Dana H. Radton",
+   "person_id": "p-00192",
+   "resolution": "id",
+   "counterparty": "PO-60998",
+   "value": null,
+   "date": "2025-02-15",
+   "quote": "2025-02-15 | Dana H. Radton (p-00192) | BAY-21 | Rail | Spares depot",
+   "locator": "lines 1 row 1 col \"Logged by\"",
+   "details": {
+    "Stores log entry": "2025-02-15",
+    "Logged by": "Dana H. Radton (p-00192)",
+    "Bay": "BAY-21",
+    "Carrier": "Rail",
+    "Site": "Spares depot"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4db1a1a2c6a54e47",
+   "document_id": "doc-41829576a58c5dbc8201",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "field",
+   "label": "Bay",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": "BAY-21",
+   "date": null,
+   "quote": "Bay: BAY-21",
+   "locator": "lines 1 row 1 col \"Bay\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4fa4cccb1b569b04",
+   "document_id": "doc-41829576a58c5dbc8201",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "field",
+   "label": "Carrier",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": "Rail",
+   "date": null,
+   "quote": "Carrier: Rail",
+   "locator": "lines 1 row 1 col \"Carrier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-915e9d02636c65bc",
+   "document_id": "doc-41829576a58c5dbc8201",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": "Spares depot",
+   "date": null,
+   "quote": "Site: Spares depot",
+   "locator": "lines 1 row 1 col \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1c41489e11c2e713",
+   "document_id": "doc-41829576a58c5dbc8201",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": "S00008-01",
+   "date": null,
+   "quote": "S00008-01 | Lidar window Type B | 650 each",
+   "locator": "lines \"Items logged by stores\" row 1",
+   "details": {
+    "Item": "S00008-01",
+    "Description": "Lidar window Type B",
+    "Quantity": "650 each"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-358ed1a0d25d8d80",
+   "document_id": "doc-41829576a58c5dbc8201",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": "S00008-05",
+   "date": null,
+   "quote": "S00008-05 | Survey camera lens Type B | 559 each",
+   "locator": "lines \"Items logged by stores\" row 2",
+   "details": {
+    "Item": "S00008-05",
+    "Description": "Survey camera lens Type B",
+    "Quantity": "559 each"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2af9f20dd6ab57b6",
+   "document_id": "doc-41829576a58c5dbc8201",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": "S00008-04",
+   "date": null,
+   "quote": "S00008-04 | Spectrometer grating Type A | 778 each",
+   "locator": "lines \"Items logged by stores\" row 3",
+   "details": {
+    "Item": "S00008-04",
+    "Description": "Spectrometer grating Type A",
+    "Quantity": "778 each"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-de3889ae1f1f9b07e2ae",
+ "filename": "vendor_change_history-supplier-00073.csv",
+ "sha256": "af433446eebb4fea8ffc26830a0fa613c246cc06b8e07e0dccce5897786cbab5",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-97931ac097414401",
+   "document_id": "doc-de3889ae1f1f9b07e2ae",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00073",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d68397cd728e4ebd",
+   "document_id": "doc-de3889ae1f1f9b07e2ae",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00073",
+   "value": "supplier-00073",
+   "date": null,
+   "quote": "Supplier ID: supplier-00073",
+   "locator": "header \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a6a1400ad4d98fff",
+   "document_id": "doc-de3889ae1f1f9b07e2ae",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Pellbar Power Systems Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00073",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Pellbar Power Systems Ltd",
+   "locator": "header \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-01b861cdce014ae9",
+   "document_id": "doc-de3889ae1f1f9b07e2ae",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "date",
+   "label": "Onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00073",
+   "value": "2018-11-29",
+   "date": "2018-11-29",
+   "quote": "Onboarded on: 2018-11-29",
+   "locator": "header \"Onboarded on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

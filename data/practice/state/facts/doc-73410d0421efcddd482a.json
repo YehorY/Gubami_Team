@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-73410d0421efcddd482a",
+ "filename": "payee_setup-ACCT-591799654589.html",
+ "sha256": "320a4e47fd69c3c3afb62c676ea09082d95c6fe1d6a1aa96d1153367d80be24e",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-b6ab7ac4441d78bf",
+   "document_id": "doc-73410d0421efcddd482a",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-591799654589",
+   "value": "ACCT-591799654589",
+   "date": null,
+   "quote": "Account: ACCT-591799654589",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6d3ec11695b95372",
+   "document_id": "doc-73410d0421efcddd482a",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Selridge Energy Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-591799654589",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Selridge Energy Corp",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-10e69231615d4d2a",
+   "document_id": "doc-73410d0421efcddd482a",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-591799654589",
+   "value": "8693 Chapel Road; Kettering Falls",
+   "date": null,
+   "quote": "Address as keyed: 8693 Chapel Road; Kettering Falls",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3d8c9d990aaf5ac5",
+   "document_id": "doc-73410d0421efcddd482a",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-591799654589",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9c0c0cedf976e11c",
+   "document_id": "doc-73410d0421efcddd482a",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-591799654589",
+   "value": "2025-01-28",
+   "date": "2025-01-28",
+   "quote": "First paid on: 2025-01-28",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-30abde1be5714e39",
+   "document_id": "doc-73410d0421efcddd482a",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-591799654589",
+   "value": "GJ-2025-0002465",
+   "date": null,
+   "quote": "First payment: GJ-2025-0002465",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,292 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-3ef6bc3c8053d8dff067",
+ "filename": "goods_receipt-7131.html",
+ "sha256": "dd7787a8a9bf28bed551d6ed5945e76b9a8d11a4c5532dd032ca155d93e34497",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-a2b29039179f8ee1",
+   "document_id": "doc-3ef6bc3c8053d8dff067",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-61348",
+   "value": "PO-61348",
+   "date": null,
+   "quote": "Purchase order: PO-61348",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2d1de20459ab58ee",
+   "document_id": "doc-3ef6bc3c8053d8dff067",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-61348",
+   "value": "2025-03-07",
+   "date": "2025-03-07",
+   "quote": "Accepted on: 2025-03-07",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8d54c4d799b57dcf",
+   "document_id": "doc-3ef6bc3c8053d8dff067",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Dorway Propellant Systems Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-61348",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Dorway Propellant Systems Inc",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7fe5767fa069041d",
+   "document_id": "doc-3ef6bc3c8053d8dff067",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-61348",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cac3f7db8e2b89d9",
+   "document_id": "doc-3ef6bc3c8053d8dff067",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Fatima W. Winwick",
+   "person_id": "p-00265",
+   "resolution": "id",
+   "counterparty": "PO-61348",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Fatima W. Winwick (p-00265)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-49e02dfeede129c1",
+   "document_id": "doc-3ef6bc3c8053d8dff067",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "date",
+   "label": "Stores log entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-61348",
+   "value": "2025-03-07",
+   "date": "2025-03-07",
+   "quote": "Stores log entry: 2025-03-07",
+   "locator": "lines 1 row 1 col \"Stores log entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cbca1a8c1c337525",
+   "document_id": "doc-3ef6bc3c8053d8dff067",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "logged_by",
+   "label": "Logged by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "PO-61348",
+   "value": null,
+   "date": "2025-03-07",
+   "quote": "2025-03-07 | Tara C. Hartwood (p-00155) | BAY-04 | Rail | Fabrication plant",
+   "locator": "lines 1 row 1 col \"Logged by\"",
+   "details": {
+    "Stores log entry": "2025-03-07",
+    "Logged by": "Tara C. Hartwood (p-00155)",
+    "Bay": "BAY-04",
+    "Carrier": "Rail",
+    "Site": "Fabrication plant"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f6fea5b5d9187e1d",
+   "document_id": "doc-3ef6bc3c8053d8dff067",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "field",
+   "label": "Bay",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-61348",
+   "value": "BAY-04",
+   "date": null,
+   "quote": "Bay: BAY-04",
+   "locator": "lines 1 row 1 col \"Bay\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-19a4ac85b7516dc0",
+   "document_id": "doc-3ef6bc3c8053d8dff067",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "field",
+   "label": "Carrier",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-61348",
+   "value": "Rail",
+   "date": null,
+   "quote": "Carrier: Rail",
+   "locator": "lines 1 row 1 col \"Carrier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4f41f423bb060cf2",
+   "document_id": "doc-3ef6bc3c8053d8dff067",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-61348",
+   "value": "Fabrication plant",
+   "date": null,
+   "quote": "Site: Fabrication plant",
+   "locator": "lines 1 row 1 col \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3163cd8a92e398d6",
+   "document_id": "doc-3ef6bc3c8053d8dff067",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-61348",
+   "value": "S00235-03",
+   "date": null,
+   "quote": "S00235-03 | Thruster nozzle blank Type B | 6 each",
+   "locator": "lines \"Items logged by stores\" row 1",
+   "details": {
+    "Item": "S00235-03",
+    "Description": "Thruster nozzle blank Type B",
+    "Quantity": "6 each"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3df952ae2f663620",
+   "document_id": "doc-3ef6bc3c8053d8dff067",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-61348",
+   "value": "S00235-04",
+   "date": null,
+   "quote": "S00235-04 | Propellant valve Heavy duty | 23 each",
+   "locator": "lines \"Items logged by stores\" row 2",
+   "details": {
+    "Item": "S00235-04",
+    "Description": "Propellant valve Heavy duty",
+    "Quantity": "23 each"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,527 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-77e597f34614877697d7",
+ "filename": "purchase_order-744.pdf",
+ "sha256": "b66654c01cc315158e06f0f7de39d4f3eed2e02e2c7dba3cbe056604983053f7",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Varpoint Radiation' at page 1 line 12-13; Gemini did not confirm it",
+  "review: the parser read party 'Fabrication plant' at page 1 line 12-13; Gemini did not confirm it",
+  "review: the parser read requested_by 'Nico D. Garfield' at page 1 line 14; Gemini did not confirm it",
+  "review: Gemini read 1 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-ea182e383230cb64",
+   "document_id": "doc-77e597f34614877697d7",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60341",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc. (REG-13394393)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fb5e8c66abc39a56",
+   "document_id": "doc-77e597f34614877697d7",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60341",
+   "value": "PO-60341",
+   "date": null,
+   "quote": "No.: PO-60341",
+   "locator": "page 1 line 4",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ffedd0e1c23029d9",
+   "document_id": "doc-77e597f34614877697d7",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "date",
+   "label": "Order date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60341",
+   "value": "2025-01-08",
+   "date": "2025-01-08",
+   "quote": "Order date: 2025-01-08",
+   "locator": "page 1 line 5",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d158efd61c4eaab9",
+   "document_id": "doc-77e597f34614877697d7",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60341",
+   "value": "supplier-00065",
+   "date": null,
+   "quote": "Supplier ID: supplier-00065",
+   "locator": "page 1 line 12",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d59c54ad5a1320d7",
+   "document_id": "doc-77e597f34614877697d7",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "party",
+   "label": "SUPPLIER",
+   "subject_name": "Varpoint Radiation",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60341",
+   "value": null,
+   "date": null,
+   "quote": "SUPPLIER: Varpoint Radiation",
+   "locator": "page 1 line 12-13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-c5b9ec2c125e20ef",
+   "document_id": "doc-77e597f34614877697d7",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "party",
+   "label": "SHIP TO",
+   "subject_name": "Fabrication plant",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60341",
+   "value": null,
+   "date": null,
+   "quote": "SHIP TO: Fabrication plant",
+   "locator": "page 1 line 12-13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-17b9ed2f87ed4344",
+   "document_id": "doc-77e597f34614877697d7",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60341",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "page 1 line 13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5767bda67cd45640",
+   "document_id": "doc-77e597f34614877697d7",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "field",
+   "label": "Electronics Inc",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60341",
+   "value": "3768 Meadow Lane",
+   "date": null,
+   "quote": "Electronics Inc: 3768 Meadow Lane",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3ca3ffdd261effe9",
+   "document_id": "doc-77e597f34614877697d7",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "requested_by",
+   "label": "Requested by",
+   "subject_name": "Nico D. Garfield",
+   "person_id": "p-00202",
+   "resolution": "name",
+   "counterparty": "PO-60341",
+   "value": null,
+   "date": null,
+   "quote": "Requested by: Nico D. Garfield",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-9f0014db8ea282e2",
+   "document_id": "doc-77e597f34614877697d7",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "field",
+   "label": "Harlow Bay",
+   "subject_name": null,
+   "person_id": "p-00202",
+   "resolution": "id",
+   "counterparty": "PO-60341",
+   "value": "(p-00202)",
+   "date": null,
+   "quote": "Harlow Bay: (p-00202)",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a042a18e8fbbbd40",
+   "document_id": "doc-77e597f34614877697d7",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60341",
+   "value": "15 days",
+   "date": null,
+   "quote": "Payment terms: 15 days",
+   "locator": "page 1 line 17",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3fcb38db892034d8",
+   "document_id": "doc-77e597f34614877697d7",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "field",
+   "label": "Delivery terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60341",
+   "value": "DDP buyer site",
+   "date": null,
+   "quote": "Delivery terms: DDP buyer site",
+   "locator": "page 1 line 18",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7de3aa43bdf1de77",
+   "document_id": "doc-77e597f34614877697d7",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "amount",
+   "label": "Order total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60341",
+   "value": "4610.39",
+   "date": null,
+   "quote": "Order total: USD 4,610.39",
+   "locator": "page 1 line 29",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-74f50da97e5b25cd",
+   "document_id": "doc-77e597f34614877697d7",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60341",
+   "value": "S00065-03",
+   "date": null,
+   "quote": "S00065-03 | Radiation-tolerant controller Grade 2 | 283 kg | 16.28 | 4,607.24",
+   "locator": "page 1 table 22 row 1",
+   "details": {
+    "ITEM": "S00065-03",
+    "DESCRIPTION": "Radiation-tolerant controller Grade 2",
+    "QUANTITY": "283 kg",
+    "UNIT PRICE": "16.28",
+    "AMOUNT": "4607.24"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c29b8c8dd91b868d",
+   "document_id": "doc-77e597f34614877697d7",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60341",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 3.15 | 3.15",
+   "locator": "page 1 table 22 row 2",
+   "details": {
+    "ITEM": "FRT",
+    "DESCRIPTION": "Freight and handling",
+    "QUANTITY": "1 lot",
+    "UNIT PRICE": "3.15",
+    "AMOUNT": "3.15"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c0df4976595c59cb",
+   "document_id": "doc-77e597f34614877697d7",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000744"
+   ],
+   "kind": "party",
+   "label": "SHIP TO",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60341",
+   "value": null,
+   "date": null,
+   "quote": "SHIP TO Fabrication plant",
+   "locator": "llm SHIP TO",
+   "details": {
+    "quote_match": "pair"
+   },
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:15:44Z",
+   "sha256": "b66654c01cc315158e06f0f7de39d4f3eed2e02e2c7dba3cbe056604983053f7",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": "REG-13394393",
+     "counterparty": null,
+     "date": null,
+     "quote": "Anron Manufacturing, Inc. 7751 Birch Road Wexcombe REG-13394393",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "No.",
+     "value": "PO-60341",
+     "counterparty": null,
+     "date": null,
+     "quote": "No. PO-60341",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Order date",
+     "value": "2025-01-08",
+     "counterparty": null,
+     "date": null,
+     "quote": "Order date 2025-01-08",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "SUPPLIER",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "SUPPLIER Varpoint Radiation Electronics Inc",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "SUPPLIER",
+     "value": "8037 Mill Avenue Harlow Bay",
+     "counterparty": null,
+     "date": null,
+     "quote": "8037 Mill Avenue Harlow Bay",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "SHIP TO",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "SHIP TO Fabrication plant",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "SHIP TO",
+     "value": "3768 Meadow Lane Eastmere",
+     "counterparty": null,
+     "date": null,
+     "quote": "3768 Meadow Lane Eastmere",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Supplier ID",
+     "value": "supplier-00065",
+     "counterparty": null,
+     "date": null,
+     "quote": "Supplier ID supplier-00065",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Category",
+     "value": "goods",
+     "counterparty": null,
+     "date": null,
+     "quote": "Category goods",
+     "message_index": null
+    },
+    {
+     "kind": "requested_by",
+     "subject_name": "Nico D. Garfield (p-00202)",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Requested by Nico D. Garfield (p-00202)",
+     "message_index": null
+    },
+    {
+     "kind": "payment_terms",
+     "subject_name": null,
+     "label": "Payment terms",
+     "value": "15 days",
+     "counterparty": null,
+     "date": null,
+     "quote": "Payment terms 15 days",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Delivery terms",
+     "value": "DDP buyer site",
+     "counterparty": null,
+     "date": null,
+     "quote": "Delivery terms DDP buyer site",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Order total",
+     "value": "USD 4,610.39",
+     "counterparty": null,
+     "date": null,
+     "quote": "Order total USD 4,610.39",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,365 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-a69dd6cfc779572c0e2d",
+ "filename": "supplier_invoice-30034.pdf",
+ "sha256": "0064add4576dd247099466766d886d9fd6f4b36f83516d5490516fca30c9237d",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 12-13; Gemini did not confirm it",
+  "review: Gemini read 1 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-188a51bd5254579e",
+   "document_id": "doc-a69dd6cfc779572c0e2d",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Grenbridge Thermal Materials Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "30034",
+   "value": "REG-18407455",
+   "date": null,
+   "quote": "Issuer: Grenbridge Thermal Materials Ltd (REG-18407455)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-229b8122d0aecff1",
+   "document_id": "doc-a69dd6cfc779572c0e2d",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "date",
+   "label": "DATE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "30034",
+   "value": "2025-09-22",
+   "date": "2025-09-22",
+   "quote": "DATE: 2025-09-22",
+   "locator": "page 1 line 8-9",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a2f5c612e7dedabd",
+   "document_id": "doc-a69dd6cfc779572c0e2d",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "party",
+   "label": "BILL TO",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "30034",
+   "value": null,
+   "date": null,
+   "quote": "BILL TO: Anron Manufacturing, Inc.",
+   "locator": "page 1 line 12-13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-7a0b73fccbb42f35",
+   "document_id": "doc-a69dd6cfc779572c0e2d",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "30034",
+   "value": "3339.65",
+   "date": null,
+   "quote": "Total due: USD 3,339.65",
+   "locator": "page 1 line 32",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7c87a23a84304ada",
+   "document_id": "doc-a69dd6cfc779572c0e2d",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "field",
+   "label": "PURCHASE ORDER",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "30034",
+   "value": "PO-65023",
+   "date": null,
+   "quote": "PURCHASE ORDER: PO-65023",
+   "locator": "page 1 table 19 row 1 col \"PURCHASE ORDER\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-808e1b578c702f59",
+   "document_id": "doc-a69dd6cfc779572c0e2d",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "payment_terms",
+   "label": "PAYMENT TERMS",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65023",
+   "value": "30 days",
+   "date": null,
+   "quote": "PO-65023 | 30 days",
+   "locator": "page 1 table 19 row 1 col \"PAYMENT TERMS\"",
+   "details": {
+    "PURCHASE ORDER": "PO-65023",
+    "PAYMENT TERMS": "30 days"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-58f5218021d9cf5c",
+   "document_id": "doc-a69dd6cfc779572c0e2d",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "line",
+   "label": "PURCHASE ORDER",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "30034",
+   "value": "PO-65023",
+   "date": null,
+   "quote": "PO-65023 | 30 days",
+   "locator": "page 1 table 19 row 1",
+   "details": {
+    "PURCHASE ORDER": "PO-65023",
+    "PAYMENT TERMS": "30 days"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7e0cc364c8d15e77",
+   "document_id": "doc-a69dd6cfc779572c0e2d",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "30034",
+   "value": "S00020-02",
+   "date": null,
+   "quote": "S00020-02 | Thermal strap Heavy duty | 148 each | 15.56 | 2,302.88",
+   "locator": "page 1 table 24 row 1",
+   "details": {
+    "ITEM": "S00020-02",
+    "DESCRIPTION": "Thermal strap Heavy duty",
+    "QUANTITY": "148 each",
+    "UNIT PRICE": "15.56",
+    "AMOUNT": "2302.88"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8f2d9ae973becadb",
+   "document_id": "doc-a69dd6cfc779572c0e2d",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "30034",
+   "value": "S00020-03",
+   "date": null,
+   "quote": "S00020-03 | Radiator panel Standard | 71 each | 14.54 | 1,032.34",
+   "locator": "page 1 table 24 row 2",
+   "details": {
+    "ITEM": "S00020-03",
+    "DESCRIPTION": "Radiator panel Standard",
+    "QUANTITY": "71 each",
+    "UNIT PRICE": "14.54",
+    "AMOUNT": "1032.34"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b8e9446edc1d7624",
+   "document_id": "doc-a69dd6cfc779572c0e2d",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "30034",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 4.43 | 4.43",
+   "locator": "page 1 table 24 row 3",
+   "details": {
+    "ITEM": "FRT",
+    "DESCRIPTION": "Freight and handling",
+    "QUANTITY": "1 lot",
+    "UNIT PRICE": "4.43",
+    "AMOUNT": "4.43"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b3b2830e29101d09",
+   "document_id": "doc-a69dd6cfc779572c0e2d",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "party",
+   "label": "BILL TO",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "30034",
+   "value": null,
+   "date": null,
+   "quote": "BILL TO\nAnron Manufacturing, Inc.",
+   "locator": "llm BILL TO",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:16:22Z",
+   "sha256": "0064add4576dd247099466766d886d9fd6f4b36f83516d5490516fca30c9237d",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Grenbridge Thermal Materials Ltd",
+     "label": null,
+     "value": "REG-18407455",
+     "counterparty": null,
+     "date": null,
+     "quote": "Grenbridge Thermal Materials Ltd\n4150 Larch Street\nDunmore\nREG-18407455",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "NO.",
+     "value": "INV-271245",
+     "counterparty": null,
+     "date": null,
+     "quote": "NO.\nINV-271245",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "DATE",
+     "value": "2025-09-22",
+     "counterparty": null,
+     "date": null,
+     "quote": "DATE\n2025-09-22",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "BILL TO",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "BILL TO\nAnron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "PURCHASE ORDER",
+     "value": "PO-65023",
+     "counterparty": null,
+     "date": null,
+     "quote": "PURCHASE ORDER\nPO-65023",
+     "message_index": null
+    },
+    {
+     "kind": "payment_terms",
+     "subject_name": null,
+     "label": "PAYMENT TERMS",
+     "value": "30 days",
+     "counterparty": null,
+     "date": null,
+     "quote": "PAYMENT TERMS\n30 days",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total due",
+     "value": "USD 3,339.65",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total due USD 3,339.65",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

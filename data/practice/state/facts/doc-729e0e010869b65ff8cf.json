@@ -1,0 +1,372 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-729e0e010869b65ff8cf",
+ "filename": "claim_form-34500.html",
+ "sha256": "d1a6c03b202c5ffb2e500bee3505c7a1b8c42a1e6c72b0f776debbb90c005aad",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-1a6d61467d0ff273",
+   "document_id": "doc-729e0e010869b65ff8cf",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "EC-6833",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8b262531db324b27",
+   "document_id": "doc-729e0e010869b65ff8cf",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "field",
+   "label": "Claim",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "EC-6833",
+   "value": "EC-6833",
+   "date": null,
+   "quote": "Claim: EC-6833",
+   "locator": "table.kv row \"Claim\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-40c90898efa0e4ab",
+   "document_id": "doc-729e0e010869b65ff8cf",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "date",
+   "label": "Submitted on",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "EC-6833",
+   "value": "2025-10-29",
+   "date": "2025-10-29",
+   "quote": "Submitted on: 2025-10-29",
+   "locator": "table.kv row \"Submitted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8af741bd42e6ea30",
+   "document_id": "doc-729e0e010869b65ff8cf",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "claimed_by",
+   "label": "Claimant",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "EC-6833",
+   "value": null,
+   "date": null,
+   "quote": "Claimant: Lena T. Winley",
+   "locator": "table.kv row \"Claimant\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-06fe1e265aebd5e3",
+   "document_id": "doc-729e0e010869b65ff8cf",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "EC-6833",
+   "value": "673733",
+   "date": null,
+   "quote": "Employee number: 673733",
+   "locator": "table.kv row \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-da3ad0581b90f0d5",
+   "document_id": "doc-729e0e010869b65ff8cf",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "EC-6833",
+   "value": "p-00349",
+   "date": null,
+   "quote": "Person ID: p-00349",
+   "locator": "table.kv row \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ec57b121b3be38a4",
+   "document_id": "doc-729e0e010869b65ff8cf",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "field",
+   "label": "Department",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "EC-6833",
+   "value": "Planning",
+   "date": null,
+   "quote": "Department: Planning",
+   "locator": "table.kv row \"Department\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-59d6effd72b91dd0",
+   "document_id": "doc-729e0e010869b65ff8cf",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "EC-6833",
+   "value": null,
+   "date": null,
+   "quote": "Approved by: Peter L. Pemmore (p-00005)",
+   "locator": "table.kv row \"Approved by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a64105b25738e76c",
+   "document_id": "doc-729e0e010869b65ff8cf",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "date",
+   "label": "Reimbursed on",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "EC-6833",
+   "value": "2025-10-31",
+   "date": "2025-10-31",
+   "quote": "Reimbursed on: 2025-10-31",
+   "locator": "table.kv row \"Reimbursed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-654da8ed9844ed00",
+   "document_id": "doc-729e0e010869b65ff8cf",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "payee_account",
+   "label": "Reimbursed to account",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "EC-6833",
+   "value": "ACCT-397463751968",
+   "date": null,
+   "quote": "Reimbursed to account: ACCT-397463751968",
+   "locator": "table.kv row \"Reimbursed to account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9625bf4a4c96979d",
+   "document_id": "doc-729e0e010869b65ff8cf",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "amount",
+   "label": "Total claimed",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "EC-6833",
+   "value": "498.16",
+   "date": null,
+   "quote": "Total claimed: USD 498.16",
+   "locator": "table.totals row \"Total claimed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-193552e90ee6d6e3",
+   "document_id": "doc-729e0e010869b65ff8cf",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "amount",
+   "label": "Claimed",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "Drivewell Car Rental",
+   "value": "434.39",
+   "date": "2025-10-25",
+   "quote": "1 | Travel | Drivewell Car Rental | 2025-10-25 | 434.39 | -",
+   "locator": "lines 1 row 1 col \"Claimed\"",
+   "details": {
+    "Line": "1",
+    "Category": "Travel",
+    "Merchant": "Drivewell Car Rental",
+    "Expense date": "2025-10-25",
+    "Claimed": "434.39",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2842facefccf9e46",
+   "document_id": "doc-729e0e010869b65ff8cf",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "line",
+   "label": "Line",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "EC-6833",
+   "value": "1",
+   "date": "2025-10-25",
+   "quote": "1 | Travel | Drivewell Car Rental | 2025-10-25 | 434.39 | -",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Line": "1",
+    "Category": "Travel",
+    "Merchant": "Drivewell Car Rental",
+    "Expense date": "2025-10-25",
+    "Claimed": "434.39",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ed73e282865c6108",
+   "document_id": "doc-729e0e010869b65ff8cf",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "amount",
+   "label": "Claimed",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "Park and Fly",
+   "value": "63.77",
+   "date": "2025-10-15",
+   "quote": "2 | Travel | Park and Fly | 2025-10-15 | 63.77 | -",
+   "locator": "lines 1 row 2 col \"Claimed\"",
+   "details": {
+    "Line": "2",
+    "Category": "Travel",
+    "Merchant": "Park and Fly",
+    "Expense date": "2025-10-15",
+    "Claimed": "63.77",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7ff04e8cc2aa681b",
+   "document_id": "doc-729e0e010869b65ff8cf",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "line",
+   "label": "Line",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "EC-6833",
+   "value": "2",
+   "date": "2025-10-15",
+   "quote": "2 | Travel | Park and Fly | 2025-10-15 | 63.77 | -",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Line": "2",
+    "Category": "Travel",
+    "Merchant": "Park and Fly",
+    "Expense date": "2025-10-15",
+    "Claimed": "63.77",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

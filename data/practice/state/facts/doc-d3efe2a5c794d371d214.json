@@ -1,0 +1,274 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-d3efe2a5c794d371d214",
+ "filename": "supplier_invoice-11175.html",
+ "sha256": "a602b2cdcccf8346ec94caf5a77bd0023a4a6104b24ab37ea2f1e894ba2d38aa",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-d077d1a52d0bc2b3",
+   "document_id": "doc-d3efe2a5c794d371d214",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Elkham Castings LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-266475",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Elkham Castings LLC",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7477189e721b94e4",
+   "document_id": "doc-d3efe2a5c794d371d214",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-266475",
+   "value": "SI-266475",
+   "date": null,
+   "quote": "No.: SI-266475",
+   "locator": "mcell \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-58274356228820c0",
+   "document_id": "doc-d3efe2a5c794d371d214",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-266475",
+   "value": "2025-04-08",
+   "date": "2025-04-08",
+   "quote": "Date: 08 Apr 2025",
+   "locator": "mcell \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ac73bf238d4fa228",
+   "document_id": "doc-d3efe2a5c794d371d214",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-266475",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e851354be584156b",
+   "document_id": "doc-d3efe2a5c794d371d214",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-266475",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-12d4d258a35c413d",
+   "document_id": "doc-d3efe2a5c794d371d214",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-266475",
+   "value": "PO-62033",
+   "date": null,
+   "quote": "Purchase order: PO-62033",
+   "locator": "cell \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-232a72c38cb43ecc",
+   "document_id": "doc-d3efe2a5c794d371d214",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-266475",
+   "value": "15 days",
+   "date": null,
+   "quote": "Payment terms: 15 days",
+   "locator": "cell \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-91152dde7b7f63d2",
+   "document_id": "doc-d3efe2a5c794d371d214",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-266475",
+   "value": "3000.52",
+   "date": null,
+   "quote": "Total due: USD 3,000.52",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f64b941d3f0725e2",
+   "document_id": "doc-d3efe2a5c794d371d214",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-266475",
+   "value": "S00171-06",
+   "date": null,
+   "quote": "S00171-06 | Machined housing blank Type A | 32 each | 41.46 | 1,326.72",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00171-06",
+    "Description": "Machined housing blank Type A",
+    "Quantity": "32 each",
+    "Unit price": "41.46",
+    "Amount": "1326.72"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2b09de1eecab4c5c",
+   "document_id": "doc-d3efe2a5c794d371d214",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-266475",
+   "value": "S00171-05",
+   "date": null,
+   "quote": "S00171-05 | Anchor fluke forging Series 2 | 59 each | 26.22 | 1,546.98",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00171-05",
+    "Description": "Anchor fluke forging Series 2",
+    "Quantity": "59 each",
+    "Unit price": "26.22",
+    "Amount": "1546.98"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dfcd8c5acb3728e0",
+   "document_id": "doc-d3efe2a5c794d371d214",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-266475",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 126.82 | 126.82",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "126.82",
+    "Amount": "126.82"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-c0c68d1941a8b0485808",
+ "filename": "payee_setup-ACCT-707004763432.html",
+ "sha256": "05902f41e55499c6f55378277c852fb30f9b7744919c97f77a3857f226cecb73",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-db1e6bf230208696",
+   "document_id": "doc-c0c68d1941a8b0485808",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-707004763432",
+   "value": "ACCT-707004763432",
+   "date": null,
+   "quote": "Account: ACCT-707004763432",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3f2b16476a7c0a65",
+   "document_id": "doc-c0c68d1941a8b0485808",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Zimgate Bearings LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-707004763432",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Zimgate Bearings LLC",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-43a45182d54dae7d",
+   "document_id": "doc-c0c68d1941a8b0485808",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-707004763432",
+   "value": "2259 Mill Lane; Tolland",
+   "date": null,
+   "quote": "Address as keyed: 2259 Mill Lane; Tolland",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1f3c334c106c14b2",
+   "document_id": "doc-c0c68d1941a8b0485808",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-707004763432",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-53d32d107138df32",
+   "document_id": "doc-c0c68d1941a8b0485808",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-707004763432",
+   "value": "2025-01-07",
+   "date": "2025-01-07",
+   "quote": "First paid on: 2025-01-07",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4a3ec9c032450a7f",
+   "document_id": "doc-c0c68d1941a8b0485808",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-707004763432",
+   "value": "GJ-2025-0000338",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000338",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

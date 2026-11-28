@@ -1,0 +1,124 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-e10cd23151627f21a634",
+ "filename": "goods_receipt-40499.html",
+ "sha256": "ce232767422c896a775595f19127c05bdace5dfa1e3d8cf86bf6ddae101f3c53",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-4a087e1801815f06",
+   "document_id": "doc-e10cd23151627f21a634",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66696",
+   "value": "PO-66696",
+   "date": null,
+   "quote": "Purchase order: PO-66696",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7e31625814321f51",
+   "document_id": "doc-e10cd23151627f21a634",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66696",
+   "value": "2025-12-19",
+   "date": "2025-12-19",
+   "quote": "Accepted on: 2025-12-19",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e12bc8a8062eb823",
+   "document_id": "doc-e10cd23151627f21a634",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Belwell Seals Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66696",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Belwell Seals Co",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-df59bdca222cf5f6",
+   "document_id": "doc-e10cd23151627f21a634",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66696",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d4afd5dbab190950",
+   "document_id": "doc-e10cd23151627f21a634",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Dana H. Radton",
+   "person_id": "p-00192",
+   "resolution": "id",
+   "counterparty": "PO-66696",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Dana H. Radton (p-00192)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

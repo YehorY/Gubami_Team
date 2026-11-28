@@ -1,0 +1,330 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-0f814269e7900172c278",
+ "filename": "registry_extract-REG-69647446.html",
+ "sha256": "a1ae98672bd059f292622040817246cdba156321ee337e2256189e30059d6bda",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-c0fefe2d2de102f4",
+   "document_id": "doc-0f814269e7900172c278",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Wenlow",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69647446",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Wenlow",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fe7962e6c8e87947",
+   "document_id": "doc-0f814269e7900172c278",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69647446",
+   "value": "REG-69647446",
+   "date": null,
+   "quote": "Registration number: REG-69647446",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bfc552be1bcf8220",
+   "document_id": "doc-0f814269e7900172c278",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Cammill Seals Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69647446",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Cammill Seals Co",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0816363c4f07913d",
+   "document_id": "doc-0f814269e7900172c278",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69647446",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b71cbd784c74920e",
+   "document_id": "doc-0f814269e7900172c278",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69647446",
+   "value": "State of Wenlow",
+   "date": null,
+   "quote": "Jurisdiction: State of Wenlow",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6363f31b526f971b",
+   "document_id": "doc-0f814269e7900172c278",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69647446",
+   "value": "2019-12-31",
+   "date": "2019-12-31",
+   "quote": "Incorporated on: 2019-12-31",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-36fd90da15cc9b43",
+   "document_id": "doc-0f814269e7900172c278",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69647446",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-50c06ea12c9c1b07",
+   "document_id": "doc-0f814269e7900172c278",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69647446",
+   "value": "1287 Granary Street; Dunmore",
+   "date": null,
+   "quote": "Registered address: 1287 Granary Street; Dunmore",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f1bb910f43202fc9",
+   "document_id": "doc-0f814269e7900172c278",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Clara W. Caldman",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Cammill Seals Co",
+   "value": "100 percent",
+   "date": "2019-12-31",
+   "quote": "Clara W. Caldman | 100 percent | 2019-12-31",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Clara W. Caldman",
+    "Holding": "100 percent",
+    "Since": "2019-12-31"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ce2091bf67fcbfce",
+   "document_id": "doc-0f814269e7900172c278",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69647446",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Shareholders\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4eb6354b5cb905e0",
+   "document_id": "doc-0f814269e7900172c278",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69647446",
+   "value": "2019-12-31",
+   "date": "2019-12-31",
+   "quote": "Since: 2019-12-31",
+   "locator": "lines \"Shareholders\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fcfe445dcea8e34b",
+   "document_id": "doc-0f814269e7900172c278",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Clara W. Caldman",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Cammill Seals Co",
+   "value": "director",
+   "date": "2019-12-31",
+   "quote": "Clara W. Caldman | director | 2019-12-31",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Clara W. Caldman",
+    "Role": "director",
+    "Appointed on": "2019-12-31"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0a6d13ab9bbb4d33",
+   "document_id": "doc-0f814269e7900172c278",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69647446",
+   "value": "director",
+   "date": null,
+   "quote": "Role: director",
+   "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8399d6118ed78e73",
+   "document_id": "doc-0f814269e7900172c278",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69647446",
+   "value": "2019-12-31",
+   "date": "2019-12-31",
+   "quote": "Appointed on: 2019-12-31",
+   "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

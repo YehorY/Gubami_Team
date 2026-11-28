@@ -1,0 +1,86 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-7e88a19e347f6ddc47ca",
+ "filename": "account_holder-ACCT-608757243969.html",
+ "sha256": "7b1d74568e1931d8de3c0b96ffcaab3b8210d7ed9a52e6d090e648900f8a8fdb",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-872a87198e928bd7",
+   "document_id": "doc-7e88a19e347f6ddc47ca",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0009923",
+    "GJ-2025-0002100",
+    "GJ-2025-0005350"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-608757243969",
+   "value": "ACCT-608757243969",
+   "date": null,
+   "quote": "Account: ACCT-608757243969",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-29efab866722d2c5",
+   "document_id": "doc-7e88a19e347f6ddc47ca",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0009923",
+    "GJ-2025-0002100",
+    "GJ-2025-0005350"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Lorford Counsel",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-608757243969",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Lorford Counsel",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e48cc4c58b6b51d8",
+   "document_id": "doc-7e88a19e347f6ddc47ca",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0009923",
+    "GJ-2025-0002100",
+    "GJ-2025-0005350"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-608757243969",
+   "value": "Harlow Commercial Bank",
+   "date": null,
+   "quote": "Bank: Harlow Commercial Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

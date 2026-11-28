@@ -1,0 +1,236 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-9ab9f2c1620b74b5dc3f",
+ "filename": "bank_change_history-p-00293.csv",
+ "sha256": "cde81439077dbcefdec66e3c27dc227eeb44f44620d982823e8d90da29794110",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-675104bdf1e543e1",
+   "document_id": "doc-9ab9f2c1620b74b5dc3f",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002100",
+    "GJ-2025-0005350"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00293",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ab1928ada02d5e14",
+   "document_id": "doc-9ab9f2c1620b74b5dc3f",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002100",
+    "GJ-2025-0005350"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Clara N. Merwell",
+   "person_id": "p-00293",
+   "resolution": "id",
+   "counterparty": "p-00293",
+   "value": "286351",
+   "date": null,
+   "quote": "Employee number: 286351",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d11f84fc97d7f4ad",
+   "document_id": "doc-9ab9f2c1620b74b5dc3f",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002100",
+    "GJ-2025-0005350"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Clara N. Merwell",
+   "person_id": "p-00293",
+   "resolution": "id",
+   "counterparty": "p-00293",
+   "value": null,
+   "date": null,
+   "quote": "Name: Clara N. Merwell",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ef62c86215baf29f",
+   "document_id": "doc-9ab9f2c1620b74b5dc3f",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002100",
+    "GJ-2025-0005350"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Clara N. Merwell",
+   "person_id": "p-00293",
+   "resolution": "id",
+   "counterparty": "p-00293",
+   "value": "p-00293",
+   "date": null,
+   "quote": "Person ID: p-00293",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-93e3841644183473",
+   "document_id": "doc-9ab9f2c1620b74b5dc3f",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002100",
+    "GJ-2025-0005350"
+   ],
+   "kind": "date",
+   "label": "Changed on",
+   "subject_name": "Clara N. Merwell",
+   "person_id": "p-00293",
+   "resolution": "id",
+   "counterparty": "p-00293",
+   "value": "2025-03-01",
+   "date": "2025-03-01",
+   "quote": "Changed on: 2025-03-01",
+   "locator": "table 1 row 1 col \"Changed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-40eaa5dba7ee13ab",
+   "document_id": "doc-9ab9f2c1620b74b5dc3f",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002100",
+    "GJ-2025-0005350"
+   ],
+   "kind": "bank_account",
+   "label": "Old account",
+   "subject_name": "Clara N. Merwell",
+   "person_id": "p-00293",
+   "resolution": "id",
+   "counterparty": "p-00293",
+   "value": "ACCT-608757243969",
+   "date": null,
+   "quote": "2025-03-01 | ACCT-608757243969 | ACCT-406773893544 | BCR-43982",
+   "locator": "table 1 row 1 col \"Old account\"",
+   "details": {
+    "Changed on": "2025-03-01",
+    "Old account": "ACCT-608757243969",
+    "New account": "ACCT-406773893544",
+    "Request": "BCR-43982"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b7acb7523a09e135",
+   "document_id": "doc-9ab9f2c1620b74b5dc3f",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002100",
+    "GJ-2025-0005350"
+   ],
+   "kind": "payee_account",
+   "label": "New account",
+   "subject_name": "Clara N. Merwell",
+   "person_id": "p-00293",
+   "resolution": "id",
+   "counterparty": "p-00293",
+   "value": "ACCT-406773893544",
+   "date": null,
+   "quote": "2025-03-01 | ACCT-608757243969 | ACCT-406773893544 | BCR-43982",
+   "locator": "table 1 row 1 col \"New account\"",
+   "details": {
+    "Changed on": "2025-03-01",
+    "Old account": "ACCT-608757243969",
+    "New account": "ACCT-406773893544",
+    "Request": "BCR-43982"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4262cf7b1a286a27",
+   "document_id": "doc-9ab9f2c1620b74b5dc3f",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002100",
+    "GJ-2025-0005350"
+   ],
+   "kind": "field",
+   "label": "Request",
+   "subject_name": "Clara N. Merwell",
+   "person_id": "p-00293",
+   "resolution": "id",
+   "counterparty": "p-00293",
+   "value": "BCR-43982",
+   "date": null,
+   "quote": "Request: BCR-43982",
+   "locator": "table 1 row 1 col \"Request\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a5fc1783200c6a32",
+   "document_id": "doc-9ab9f2c1620b74b5dc3f",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0002100",
+    "GJ-2025-0005350"
+   ],
+   "kind": "line",
+   "label": "Changed on",
+   "subject_name": "Clara N. Merwell",
+   "person_id": "p-00293",
+   "resolution": "id",
+   "counterparty": "p-00293",
+   "value": "2025-03-01",
+   "date": "2025-03-01",
+   "quote": "2025-03-01 | ACCT-608757243969 | ACCT-406773893544 | BCR-43982",
+   "locator": "table 1 row 1",
+   "details": {
+    "Changed on": "2025-03-01",
+    "Old account": "ACCT-608757243969",
+    "New account": "ACCT-406773893544",
+    "Request": "BCR-43982"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

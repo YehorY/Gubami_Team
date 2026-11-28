@@ -1,0 +1,312 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-7354b61e60775fb032e0",
+ "filename": "journal_voucher-6882.csv",
+ "sha256": "5c5d06d684b8feb4351eec3c35dfa003c26782afa3e9c44d4abb27ce51595d21",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-4d4ec8819d60ea05",
+   "document_id": "doc-7354b61e60775fb032e0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000569",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-79f0ed62b79a7d9e",
+   "document_id": "doc-7354b61e60775fb032e0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "field",
+   "label": "Voucher",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000569",
+   "value": "JV-000569",
+   "date": null,
+   "quote": "Voucher: JV-000569",
+   "locator": "header \"Voucher\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5e34931f08a21757",
+   "document_id": "doc-7354b61e60775fb032e0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "date",
+   "label": "Posting date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000569",
+   "value": "2025-03-07",
+   "date": "2025-03-07",
+   "quote": "Posting date: 2025-03-07",
+   "locator": "header \"Posting date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ee578e91035312fd",
+   "document_id": "doc-7354b61e60775fb032e0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000569",
+   "value": "GJ-2025-0006882",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0006882",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d06744f1581d606b",
+   "document_id": "doc-7354b61e60775fb032e0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "field",
+   "label": "Journal type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000569",
+   "value": "payment",
+   "date": null,
+   "quote": "Journal type: payment",
+   "locator": "header \"Journal type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b3bf9821a6bcf728",
+   "document_id": "doc-7354b61e60775fb032e0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "field",
+   "label": "Purpose",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000569",
+   "value": "Wire payment - Ternfield Studio membership dues",
+   "date": null,
+   "quote": "Purpose: Wire payment - Ternfield Studio membership dues",
+   "locator": "header \"Purpose\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-05767a91dfa99d38",
+   "document_id": "doc-7354b61e60775fb032e0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "field",
+   "label": "Reason",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000569",
+   "value": "membership dues - Ternfield Studio",
+   "date": null,
+   "quote": "Reason: membership dues - Ternfield Studio",
+   "locator": "header \"Reason\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-61ea73713ee6771e",
+   "document_id": "doc-7354b61e60775fb032e0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "prepared_by",
+   "label": "Prepared by",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "JV-000569",
+   "value": null,
+   "date": null,
+   "quote": "Prepared by: Kofi D. Mercombe (p-00197)",
+   "locator": "header \"Prepared by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1b0a9047e5d4d5f9",
+   "document_id": "doc-7354b61e60775fb032e0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Jordan G. Thornbrook",
+   "person_id": "p-00209",
+   "resolution": "id",
+   "counterparty": "JV-000569",
+   "value": null,
+   "date": null,
+   "quote": "Approved by: Jordan G. Thornbrook (p-00209)",
+   "locator": "header \"Approved by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7638052a40493978",
+   "document_id": "doc-7354b61e60775fb032e0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "field",
+   "label": "Approval route",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000569",
+   "value": "workflow",
+   "date": null,
+   "quote": "Approval route: workflow",
+   "locator": "header \"Approval route\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dfeb648511b54546",
+   "document_id": "doc-7354b61e60775fb032e0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000569",
+   "value": "FREIGHT 001 Freight and logistics",
+   "date": null,
+   "quote": "FREIGHT 001 Freight and logistics | 81821.24 | ",
+   "locator": "table 1 row 1",
+   "details": {
+    "Account": "FREIGHT 001 Freight and logistics",
+    "Debit": "81821.24",
+    "Credit": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-50ac023e1bd13eaa",
+   "document_id": "doc-7354b61e60775fb032e0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000569",
+   "value": "CASH 001 Cash",
+   "date": null,
+   "quote": "CASH 001 Cash |  | 81821.24",
+   "locator": "table 1 row 2",
+   "details": {
+    "Account": "CASH 001 Cash",
+    "Debit": "",
+    "Credit": "81821.24"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2dc10070c56fea02",
+   "document_id": "doc-7354b61e60775fb032e0",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0006882"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-000569",
+   "value": "Total",
+   "date": null,
+   "quote": "Total | 81821.24 | 81821.24",
+   "locator": "table 1 row 3",
+   "details": {
+    "Account": "Total",
+    "Debit": "81821.24",
+    "Credit": "81821.24"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

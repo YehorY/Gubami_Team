@@ -1,0 +1,312 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-68c91b189186b96a4346",
+ "filename": "registry_extract-REG-32082060.html",
+ "sha256": "5fa3656916b4935023ccaf85c65dd5162e06fbb75e872d938a3eccdd2dee9975",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-23ecb852a6182f9d",
+   "document_id": "doc-68c91b189186b96a4346",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Wenlow",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-32082060",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Wenlow",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b96c94146c8b64b4",
+   "document_id": "doc-68c91b189186b96a4346",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-32082060",
+   "value": "REG-32082060",
+   "date": null,
+   "quote": "Registration number: REG-32082060",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-45aca35e51357072",
+   "document_id": "doc-68c91b189186b96a4346",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Zimgate Bearings LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-32082060",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Zimgate Bearings LLC",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-50e5a797f9fe3991",
+   "document_id": "doc-68c91b189186b96a4346",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-32082060",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a17fcb9814eb5560",
+   "document_id": "doc-68c91b189186b96a4346",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-32082060",
+   "value": "State of Wenlow",
+   "date": null,
+   "quote": "Jurisdiction: State of Wenlow",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1813e4fa57f3e47d",
+   "document_id": "doc-68c91b189186b96a4346",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-32082060",
+   "value": "2015-10-31",
+   "date": "2015-10-31",
+   "quote": "Incorporated on: 2015-10-31",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-184b761371696729",
+   "document_id": "doc-68c91b189186b96a4346",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-32082060",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e76ff647c0b3d9aa",
+   "document_id": "doc-68c91b189186b96a4346",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-32082060",
+   "value": "2259 Mill Lane; Tolland",
+   "date": null,
+   "quote": "Registered address: 2259 Mill Lane; Tolland",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3e8badc44b2053d2",
+   "document_id": "doc-68c91b189186b96a4346",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Grace P. Blackmore",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Zimgate Bearings LLC",
+   "value": "50 percent",
+   "date": "2015-10-31",
+   "quote": "Grace P. Blackmore | 50 percent | 2015-10-31",
+   "locator": "lines \"Members\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Grace P. Blackmore",
+    "Holding": "50 percent",
+    "Since": "2015-10-31"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2e440d4d02d17aeb",
+   "document_id": "doc-68c91b189186b96a4346",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Pavel E. Stanson",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Zimgate Bearings LLC",
+   "value": "50 percent",
+   "date": "2015-10-31",
+   "quote": "Pavel E. Stanson | 50 percent | 2015-10-31",
+   "locator": "lines \"Members\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Pavel E. Stanson",
+    "Holding": "50 percent",
+    "Since": "2015-10-31"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9956d67481cf1149",
+   "document_id": "doc-68c91b189186b96a4346",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Grace P. Blackmore",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Zimgate Bearings LLC",
+   "value": "manager",
+   "date": "2015-10-31",
+   "quote": "Grace P. Blackmore | manager | 2015-10-31",
+   "locator": "lines \"Managers and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Grace P. Blackmore",
+    "Role": "manager",
+    "Appointed on": "2015-10-31"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7ac0599ae7bdd209",
+   "document_id": "doc-68c91b189186b96a4346",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-32082060",
+   "value": "manager",
+   "date": null,
+   "quote": "Role: manager",
+   "locator": "lines \"Managers and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-06fdc3afd9c4ad54",
+   "document_id": "doc-68c91b189186b96a4346",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-32082060",
+   "value": "2015-10-31",
+   "date": "2015-10-31",
+   "quote": "Appointed on: 2015-10-31",
+   "locator": "lines \"Managers and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

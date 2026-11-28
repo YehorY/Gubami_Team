@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-7ffff0642ac583488fe9",
+ "filename": "vendor_change_history-supplier-00077.csv",
+ "sha256": "6c97d99d71e33177077ff74adf397195ca7f432d9f1208baa5015e074d42f6ef",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-9bcd0b5f8439e57d",
+   "document_id": "doc-7ffff0642ac583488fe9",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00077",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-16fc9c44b38ca689",
+   "document_id": "doc-7ffff0642ac583488fe9",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00077",
+   "value": "supplier-00077",
+   "date": null,
+   "quote": "Supplier ID: supplier-00077",
+   "locator": "header \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ddd918662db7831b",
+   "document_id": "doc-7ffff0642ac583488fe9",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Falvard Propellant Systems Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00077",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Falvard Propellant Systems Inc",
+   "locator": "header \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-309158d2cdeb38cf",
+   "document_id": "doc-7ffff0642ac583488fe9",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "date",
+   "label": "Onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00077",
+   "value": "2025-04-15",
+   "date": "2025-04-15",
+   "quote": "Onboarded on: 2025-04-15",
+   "locator": "header \"Onboarded on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

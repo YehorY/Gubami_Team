@@ -1,0 +1,124 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-d2e5573138e08c09b8f3",
+ "filename": "goods_receipt-9250.html",
+ "sha256": "e9309c4cd8ba169fbffb874ec93c540b607f452730dd122f70e67d72db1b5d20",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-a1b827959dcae5ed",
+   "document_id": "doc-d2e5573138e08c09b8f3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-61692",
+   "value": "PO-61692",
+   "date": null,
+   "quote": "Purchase order: PO-61692",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-22624b54e433a636",
+   "document_id": "doc-d2e5573138e08c09b8f3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-61692",
+   "value": "2025-03-28",
+   "date": "2025-03-28",
+   "quote": "Accepted on: 2025-03-28",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4a6092dfd0c8915b",
+   "document_id": "doc-d2e5573138e08c09b8f3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Ravridge Propellant Systems Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-61692",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Ravridge Propellant Systems Ltd",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-127115c8ccbac1af",
+   "document_id": "doc-d2e5573138e08c09b8f3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-61692",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-44a2b0461b3926d3",
+   "document_id": "doc-d2e5573138e08c09b8f3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0009250"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Peter T. Greenmore",
+   "person_id": "p-00060",
+   "resolution": "id",
+   "counterparty": "PO-61692",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Peter T. Greenmore (p-00060)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

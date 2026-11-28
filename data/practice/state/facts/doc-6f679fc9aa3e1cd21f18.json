@@ -1,0 +1,338 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-6f679fc9aa3e1cd21f18",
+ "filename": "registry_extract-REG-72915865.html",
+ "sha256": "cb5e1d4c12df57b204cbb7cbe56fcdcceac78153f9a7bb0f4e205cd5583019d2",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-dd70105caa38528c",
+   "document_id": "doc-6f679fc9aa3e1cd21f18",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Ardoch",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-72915865",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Ardoch",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-67925ad4833e4b97",
+   "document_id": "doc-6f679fc9aa3e1cd21f18",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-72915865",
+   "value": "REG-72915865",
+   "date": null,
+   "quote": "Registration number: REG-72915865",
+   "locator": "inline \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5587932116333fc4",
+   "document_id": "doc-6f679fc9aa3e1cd21f18",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Varburn Alloys LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-72915865",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Varburn Alloys LLC",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9f54d7bbe2edf485",
+   "document_id": "doc-6f679fc9aa3e1cd21f18",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-72915865",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7463bbaedcf36cbe",
+   "document_id": "doc-6f679fc9aa3e1cd21f18",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-72915865",
+   "value": "State of Ardoch",
+   "date": null,
+   "quote": "Jurisdiction: State of Ardoch",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-78dac6d9ccfb1cf8",
+   "document_id": "doc-6f679fc9aa3e1cd21f18",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-72915865",
+   "value": "2006-02-11",
+   "date": "2006-02-11",
+   "quote": "Incorporated on: February 11, 2006",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-04525f62a604971f",
+   "document_id": "doc-6f679fc9aa3e1cd21f18",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-72915865",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b0361d42a3d3dffd",
+   "document_id": "doc-6f679fc9aa3e1cd21f18",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-72915865",
+   "value": "4224 Harbor Lane; Wexcombe",
+   "date": null,
+   "quote": "Registered address: 4224 Harbor Lane; Wexcombe",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-256ac626bfd8fad4",
+   "document_id": "doc-6f679fc9aa3e1cd21f18",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Dev T. Thornfield",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Varburn Alloys LLC",
+   "value": "33 percent",
+   "date": "2006-02-11",
+   "quote": "Dev T. Thornfield | 33 percent | February 11, 2006",
+   "locator": "lines \"Members\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Dev T. Thornfield",
+    "Holding": "33 percent",
+    "Since": "2006-02-11"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1d21cab3c82d879d",
+   "document_id": "doc-6f679fc9aa3e1cd21f18",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Kenji C. Elmman",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Varburn Alloys LLC",
+   "value": "33 percent",
+   "date": "2006-02-11",
+   "quote": "Kenji C. Elmman | 33 percent | February 11, 2006",
+   "locator": "lines \"Members\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Kenji C. Elmman",
+    "Holding": "33 percent",
+    "Since": "2006-02-11"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-397358e85e1266c3",
+   "document_id": "doc-6f679fc9aa3e1cd21f18",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Mei Y. Oakby",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Varburn Alloys LLC",
+   "value": "34 percent",
+   "date": "2006-02-11",
+   "quote": "Mei Y. Oakby | 34 percent | February 11, 2006",
+   "locator": "lines \"Members\" row 3 col \"Name\"",
+   "details": {
+    "Name": "Mei Y. Oakby",
+    "Holding": "34 percent",
+    "Since": "2006-02-11"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bc917ba976cd0942",
+   "document_id": "doc-6f679fc9aa3e1cd21f18",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Kenji C. Elmman",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Varburn Alloys LLC",
+   "value": "manager",
+   "date": "2006-02-11",
+   "quote": "Kenji C. Elmman | manager | February 11, 2006",
+   "locator": "lines \"Managers and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Kenji C. Elmman",
+    "Role": "manager",
+    "Appointed on": "2006-02-11"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3f12d174e8fc63fa",
+   "document_id": "doc-6f679fc9aa3e1cd21f18",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-72915865",
+   "value": "manager",
+   "date": null,
+   "quote": "Role: manager",
+   "locator": "lines \"Managers and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-75f8b53d5de84b92",
+   "document_id": "doc-6f679fc9aa3e1cd21f18",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-72915865",
+   "value": "2006-02-11",
+   "date": "2006-02-11",
+   "quote": "Appointed on: February 11, 2006",
+   "locator": "lines \"Managers and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

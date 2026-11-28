@@ -1,0 +1,124 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-8e4e2b44cf1e193518d2",
+ "filename": "goods_receipt-35469.html",
+ "sha256": "43e210bf0a3b3205b754670f9055901359a01b4d6cd1b7784d6d44cf7946f506",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-30d64f994f72224d",
+   "document_id": "doc-8e4e2b44cf1e193518d2",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0035469"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65937",
+   "value": "PO-65937",
+   "date": null,
+   "quote": "Purchase order: PO-65937",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-301ad6b8671aa225",
+   "document_id": "doc-8e4e2b44cf1e193518d2",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0035469"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65937",
+   "value": "2025-11-04",
+   "date": "2025-11-04",
+   "quote": "Accepted on: 2025-11-04",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fd2dff089623aa8d",
+   "document_id": "doc-8e4e2b44cf1e193518d2",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0035469"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Junbar Optics LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65937",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Junbar Optics LLC",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c3df239800aa0166",
+   "document_id": "doc-8e4e2b44cf1e193518d2",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0035469"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65937",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b5047e4ac728c05d",
+   "document_id": "doc-8e4e2b44cf1e193518d2",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0035469"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Dana H. Radton",
+   "person_id": "p-00192",
+   "resolution": "id",
+   "counterparty": "PO-65937",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Dana H. Radton (p-00192)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-6c95c34928e23840de89",
+ "filename": "payee_setup-ACCT-102549349643.html",
+ "sha256": "bc9bdc1d5e14f99a93a51ed095b8a7a2009aaaa808da4f06b90aa4720a59ba2f",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-47449578f8f529ce",
+   "document_id": "doc-6c95c34928e23840de89",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-102549349643",
+   "value": "ACCT-102549349643",
+   "date": null,
+   "quote": "Account: ACCT-102549349643",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2e72c170dae16c28",
+   "document_id": "doc-6c95c34928e23840de89",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Braxhaven Thermal Materials Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-102549349643",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Braxhaven Thermal Materials Inc",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7a75d2d732cd6168",
+   "document_id": "doc-6c95c34928e23840de89",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-102549349643",
+   "value": "3956 Quarry Avenue; Port Sorrel",
+   "date": null,
+   "quote": "Address as keyed: 3956 Quarry Avenue; Port Sorrel",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-349f2d8dc8275ea5",
+   "document_id": "doc-6c95c34928e23840de89",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-102549349643",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-16dac3e19a981816",
+   "document_id": "doc-6c95c34928e23840de89",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-102549349643",
+   "value": "2025-01-07",
+   "date": "2025-01-07",
+   "quote": "First paid on: 2025-01-07",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-50066fed49e4ff38",
+   "document_id": "doc-6c95c34928e23840de89",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-102549349643",
+   "value": "GJ-2025-0000385",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000385",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

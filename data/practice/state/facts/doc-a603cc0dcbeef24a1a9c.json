@@ -1,0 +1,494 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-a603cc0dcbeef24a1a9c",
+ "filename": "stock_count_sheet-SC-2025-Q4-SITE-06.html",
+ "sha256": "beb0c0490ab69c4aed2daa183db6e2874be18623b4e84452bbeef7d2a877a08f",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-e83658fba34d4967",
+   "document_id": "doc-a603cc0dcbeef24a1a9c",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "field",
+   "label": "Count",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-06",
+   "value": "SC-2025-Q4-SITE-06",
+   "date": null,
+   "quote": "Count: SC-2025-Q4-SITE-06",
+   "locator": "ref \"Count\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bf09138e67522fbf",
+   "document_id": "doc-a603cc0dcbeef24a1a9c",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "date",
+   "label": "Counted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-06",
+   "value": "2025-12-31",
+   "date": "2025-12-31",
+   "quote": "Counted on: 2025-12-31",
+   "locator": "cell \"Counted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b82e70d2910cd435",
+   "document_id": "doc-a603cc0dcbeef24a1a9c",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-06",
+   "value": "Spares depot (SITE-06), 2933 Granary Avenue, Wexcombe",
+   "date": null,
+   "quote": "Site: Spares depot (SITE-06), 2933 Granary Avenue, Wexcombe",
+   "locator": "cell \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4516b9b1887c2839",
+   "document_id": "doc-a603cc0dcbeef24a1a9c",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "counted_by",
+   "label": "Counted by",
+   "subject_name": "Fatima W. Winwick",
+   "person_id": "p-00265",
+   "resolution": "id",
+   "counterparty": "SC-2025-Q4-SITE-06",
+   "value": null,
+   "date": null,
+   "quote": "Counted by: Fatima W. Winwick (p-00265)",
+   "locator": "cell \"Counted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ae1216c62bb1e367",
+   "document_id": "doc-a603cc0dcbeef24a1a9c",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "field",
+   "label": "Adjustment journal",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-06",
+   "value": "GJ-2025-0041824",
+   "date": null,
+   "quote": "Adjustment journal: GJ-2025-0041824",
+   "locator": "cell \"Adjustment journal\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d9b3a1236ecb197f",
+   "document_id": "doc-a603cc0dcbeef24a1a9c",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "amount",
+   "label": "Net variance",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-06",
+   "value": "-274.40",
+   "date": null,
+   "quote": "Net variance: USD -274.40",
+   "locator": "table.totals row \"Net variance\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-945a1ad3987faf25",
+   "document_id": "doc-a603cc0dcbeef24a1a9c",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-06",
+   "value": "S00008-01",
+   "date": null,
+   "quote": "S00008-01 | Lidar window Type B | 2498 | 2498 | 22.47 | 0.00",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00008-01",
+    "Description": "Lidar window Type B",
+    "Book quantity": "2498",
+    "Counted quantity": "2498",
+    "Unit cost": "22.47",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c2811a722e0639ed",
+   "document_id": "doc-a603cc0dcbeef24a1a9c",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-06",
+   "value": "S00019-02",
+   "date": null,
+   "quote": "S00019-02 | Roller bearing Heavy duty | 1471 | 1471 | 8.45 | 0.00",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00019-02",
+    "Description": "Roller bearing Heavy duty",
+    "Book quantity": "1471",
+    "Counted quantity": "1471",
+    "Unit cost": "8.45",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6a6fd56fd0f24d7c",
+   "document_id": "doc-a603cc0dcbeef24a1a9c",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-06",
+   "value": "S00042-02",
+   "date": null,
+   "quote": "S00042-02 | Radiator panel Standard | 2570 | 2570 | 44.91 | 0.00",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00042-02",
+    "Description": "Radiator panel Standard",
+    "Book quantity": "2570",
+    "Counted quantity": "2570",
+    "Unit cost": "44.91",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c4472f9073240974",
+   "document_id": "doc-a603cc0dcbeef24a1a9c",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-06",
+   "value": "S00061-01",
+   "date": null,
+   "quote": "S00061-01 | Tungsten rod Grade 5 | 1049 | 1049 | 60.05 | 0.00",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "S00061-01",
+    "Description": "Tungsten rod Grade 5",
+    "Book quantity": "1049",
+    "Counted quantity": "1049",
+    "Unit cost": "60.05",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e28a43c792f32a4e",
+   "document_id": "doc-a603cc0dcbeef24a1a9c",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-06",
+   "value": "S00061-03",
+   "date": null,
+   "quote": "S00061-03 | Titanium alloy plate Grade 2 | 196 | 194 | 137.20 | -274.40",
+   "locator": "lines 1 row 5",
+   "details": {
+    "Item": "S00061-03",
+    "Description": "Titanium alloy plate Grade 2",
+    "Book quantity": "196",
+    "Counted quantity": "194",
+    "Unit cost": "137.20",
+    "Variance": "-274.40"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e26eeaf81511db04",
+   "document_id": "doc-a603cc0dcbeef24a1a9c",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-06",
+   "value": "S00066-03",
+   "date": null,
+   "quote": "S00066-03 | Tether fibre spool Grade 5 | 3139 | 3139 | 17.64 | 0.00",
+   "locator": "lines 1 row 6",
+   "details": {
+    "Item": "S00066-03",
+    "Description": "Tether fibre spool Grade 5",
+    "Book quantity": "3139",
+    "Counted quantity": "3139",
+    "Unit cost": "17.64",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2f5abf2936521571",
+   "document_id": "doc-a603cc0dcbeef24a1a9c",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-06",
+   "value": "S00080-02",
+   "date": null,
+   "quote": "S00080-02 | Metal C-seal Type A | 1834 | 1834 | 17.12 | 0.00",
+   "locator": "lines 1 row 7",
+   "details": {
+    "Item": "S00080-02",
+    "Description": "Metal C-seal Type A",
+    "Book quantity": "1834",
+    "Counted quantity": "1834",
+    "Unit cost": "17.12",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4ca431ae92d2b277",
+   "document_id": "doc-a603cc0dcbeef24a1a9c",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-06",
+   "value": "S00095-05",
+   "date": null,
+   "quote": "S00095-05 | Metal C-seal Type A | 1094 | 1094 | 19.30 | 0.00",
+   "locator": "lines 1 row 8",
+   "details": {
+    "Item": "S00095-05",
+    "Description": "Metal C-seal Type A",
+    "Book quantity": "1094",
+    "Counted quantity": "1094",
+    "Unit cost": "19.30",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a3318b07b90cb18a",
+   "document_id": "doc-a603cc0dcbeef24a1a9c",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-06",
+   "value": "S00107-05",
+   "date": null,
+   "quote": "S00107-05 | Bellows seal Standard | 1934 | 1934 | 79.89 | 0.00",
+   "locator": "lines 1 row 9",
+   "details": {
+    "Item": "S00107-05",
+    "Description": "Bellows seal Standard",
+    "Book quantity": "1934",
+    "Counted quantity": "1934",
+    "Unit cost": "79.89",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-27c1d6783afc97d2",
+   "document_id": "doc-a603cc0dcbeef24a1a9c",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-06",
+   "value": "S00126-01",
+   "date": null,
+   "quote": "S00126-01 | Lock nut M12 | 412 | 412 | 98.80 | 0.00",
+   "locator": "lines 1 row 10",
+   "details": {
+    "Item": "S00126-01",
+    "Description": "Lock nut M12",
+    "Book quantity": "412",
+    "Counted quantity": "412",
+    "Unit cost": "98.80",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-661a04f7cf45192e",
+   "document_id": "doc-a603cc0dcbeef24a1a9c",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-06",
+   "value": "S00128-04",
+   "date": null,
+   "quote": "S00128-04 | Rotary actuator Heavy duty | 2092 | 2092 | 13.02 | 0.00",
+   "locator": "lines 1 row 11",
+   "details": {
+    "Item": "S00128-04",
+    "Description": "Rotary actuator Heavy duty",
+    "Book quantity": "2092",
+    "Counted quantity": "2092",
+    "Unit cost": "13.02",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5b336895d56f664b",
+   "document_id": "doc-a603cc0dcbeef24a1a9c",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-06",
+   "value": "S00136-04",
+   "date": null,
+   "quote": "S00136-04 | Hex bolt M8 | 3827 | 3827 | 12.87 | 0.00",
+   "locator": "lines 1 row 12",
+   "details": {
+    "Item": "S00136-04",
+    "Description": "Hex bolt M8",
+    "Book quantity": "3827",
+    "Counted quantity": "3827",
+    "Unit cost": "12.87",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

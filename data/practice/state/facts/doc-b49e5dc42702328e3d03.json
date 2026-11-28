@@ -1,0 +1,292 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-b49e5dc42702328e3d03",
+ "filename": "goods_receipt-10770.html",
+ "sha256": "be8ff14980edbb165915e4fcdba8cddbb7b4c30c41824f07038a98812970f23f",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-085aa6d73e70aa26",
+   "document_id": "doc-b49e5dc42702328e3d03",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0010770"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-61967",
+   "value": "PO-61967",
+   "date": null,
+   "quote": "Purchase order: PO-61967",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-867449cd1849ee10",
+   "document_id": "doc-b49e5dc42702328e3d03",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0010770"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-61967",
+   "value": "2025-04-07",
+   "date": "2025-04-07",
+   "quote": "Accepted on: 2025-04-07",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3fdcfe5c54d30aa0",
+   "document_id": "doc-b49e5dc42702328e3d03",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0010770"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Ostmark Actuators Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-61967",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Ostmark Actuators Inc",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8a36a735cd5de4f8",
+   "document_id": "doc-b49e5dc42702328e3d03",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0010770"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-61967",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aac50b4a38ba9eff",
+   "document_id": "doc-b49e5dc42702328e3d03",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0010770"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Dana H. Radton",
+   "person_id": "p-00192",
+   "resolution": "id",
+   "counterparty": "PO-61967",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Dana H. Radton (p-00192)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d34a97238847daa4",
+   "document_id": "doc-b49e5dc42702328e3d03",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0010770"
+   ],
+   "kind": "date",
+   "label": "Stores log entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-61967",
+   "value": "2025-04-07",
+   "date": "2025-04-07",
+   "quote": "Stores log entry: 2025-04-07",
+   "locator": "lines 1 row 1 col \"Stores log entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3fe5a74f1663438e",
+   "document_id": "doc-b49e5dc42702328e3d03",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0010770"
+   ],
+   "kind": "logged_by",
+   "label": "Logged by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "PO-61967",
+   "value": null,
+   "date": "2025-04-07",
+   "quote": "2025-04-07 | Tara C. Hartwood (p-00155) | BAY-10 | Road | Fabrication plant",
+   "locator": "lines 1 row 1 col \"Logged by\"",
+   "details": {
+    "Stores log entry": "2025-04-07",
+    "Logged by": "Tara C. Hartwood (p-00155)",
+    "Bay": "BAY-10",
+    "Carrier": "Road",
+    "Site": "Fabrication plant"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-57af63fc701c225d",
+   "document_id": "doc-b49e5dc42702328e3d03",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0010770"
+   ],
+   "kind": "field",
+   "label": "Bay",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-61967",
+   "value": "BAY-10",
+   "date": null,
+   "quote": "Bay: BAY-10",
+   "locator": "lines 1 row 1 col \"Bay\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9ef20e9fc7ff30ce",
+   "document_id": "doc-b49e5dc42702328e3d03",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0010770"
+   ],
+   "kind": "field",
+   "label": "Carrier",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-61967",
+   "value": "Road",
+   "date": null,
+   "quote": "Carrier: Road",
+   "locator": "lines 1 row 1 col \"Carrier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c0890d64c6f5b4bd",
+   "document_id": "doc-b49e5dc42702328e3d03",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0010770"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-61967",
+   "value": "Fabrication plant",
+   "date": null,
+   "quote": "Site: Fabrication plant",
+   "locator": "lines 1 row 1 col \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2264a53ba054ecd1",
+   "document_id": "doc-b49e5dc42702328e3d03",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0010770"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-61967",
+   "value": "S00007-02",
+   "date": null,
+   "quote": "S00007-02 | Harmonic drive Type B | 47 each",
+   "locator": "lines \"Items logged by stores\" row 1",
+   "details": {
+    "Item": "S00007-02",
+    "Description": "Harmonic drive Type B",
+    "Quantity": "47 each"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-874dd45e81ebdc8d",
+   "document_id": "doc-b49e5dc42702328e3d03",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0010770"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-61967",
+   "value": "S00007-03",
+   "date": null,
+   "quote": "S00007-03 | Linear actuator Heavy duty | 316 each",
+   "locator": "lines \"Items logged by stores\" row 2",
+   "details": {
+    "Item": "S00007-03",
+    "Description": "Linear actuator Heavy duty",
+    "Quantity": "316 each"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

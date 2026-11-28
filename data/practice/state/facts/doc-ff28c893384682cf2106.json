@@ -1,0 +1,246 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-ff28c893384682cf2106",
+ "filename": "supplier_invoice-1310.html",
+ "sha256": "17a3eb7bf16fd2483efb12c101f14c0d5353028504429053c19e9aadb06ef5bc",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-cf681f2659d361ff",
+   "document_id": "doc-ff28c893384682cf2106",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Cammill Seals Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "171761",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Cammill Seals Co",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8603f04ff4911dc3",
+   "document_id": "doc-ff28c893384682cf2106",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "171761",
+   "value": "171761",
+   "date": null,
+   "quote": "No.: 171761",
+   "locator": "table.kv row \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-898932b3ff00ab70",
+   "document_id": "doc-ff28c893384682cf2106",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "171761",
+   "value": "2025-01-15",
+   "date": "2025-01-15",
+   "quote": "Date: 2025-01-15",
+   "locator": "table.kv row \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c77cf2616b2bf96d",
+   "document_id": "doc-ff28c893384682cf2106",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "171761",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f14cd02972b4b918",
+   "document_id": "doc-ff28c893384682cf2106",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "171761",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1cd799563b5b37ab",
+   "document_id": "doc-ff28c893384682cf2106",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "171761",
+   "value": "PO-60444",
+   "date": null,
+   "quote": "Purchase order: PO-60444",
+   "locator": "table.kv row \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-28f9fb9dfa172cf4",
+   "document_id": "doc-ff28c893384682cf2106",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "171761",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-19bbb59b674aa15c",
+   "document_id": "doc-ff28c893384682cf2106",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "171761",
+   "value": "10696.51",
+   "date": null,
+   "quote": "Total due: USD 10,696.51",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e0a38115bebb7d0a",
+   "document_id": "doc-ff28c893384682cf2106",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "171761",
+   "value": "S00215-01",
+   "date": null,
+   "quote": "S00215-01 | Elastomer O-ring set Heavy duty | 83 box | 125.08 | 10,381.64",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00215-01",
+    "Description": "Elastomer O-ring set Heavy duty",
+    "Quantity": "83 box",
+    "Unit price": "125.08",
+    "Amount": "10381.64"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-95c781d914aa0096",
+   "document_id": "doc-ff28c893384682cf2106",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0001310"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "171761",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 314.87 | 314.87",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "314.87",
+    "Amount": "314.87"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

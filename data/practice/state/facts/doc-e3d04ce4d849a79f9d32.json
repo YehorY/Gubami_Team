@@ -1,0 +1,332 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-e3d04ce4d849a79f9d32",
+ "filename": "goods_receipt-20588.html",
+ "sha256": "f7be6d2b6ddecc6c5a9d09be1483b70f1a9cf0714dc5c7998e7e8267fab7a6e2",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-67e6ef8961182153",
+   "document_id": "doc-e3d04ce4d849a79f9d32",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63525",
+   "value": "PO-63525",
+   "date": null,
+   "quote": "Purchase order: PO-63525",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a7da78be9ecd1e68",
+   "document_id": "doc-e3d04ce4d849a79f9d32",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63525",
+   "value": "2025-06-27",
+   "date": "2025-06-27",
+   "quote": "Accepted on: 2025-06-27",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a4e336a2009755b6",
+   "document_id": "doc-e3d04ce4d849a79f9d32",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Ostmark Actuators Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63525",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Ostmark Actuators Inc",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c578e9a0918c5636",
+   "document_id": "doc-e3d04ce4d849a79f9d32",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63525",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-152a5a76dfb4e892",
+   "document_id": "doc-e3d04ce4d849a79f9d32",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Dana H. Radton",
+   "person_id": "p-00192",
+   "resolution": "id",
+   "counterparty": "PO-63525",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Dana H. Radton (p-00192)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6de8d2e416ac26a1",
+   "document_id": "doc-e3d04ce4d849a79f9d32",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "date",
+   "label": "Stores log entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63525",
+   "value": "2025-06-27",
+   "date": "2025-06-27",
+   "quote": "Stores log entry: 2025-06-27",
+   "locator": "lines 1 row 1 col \"Stores log entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-318422376e0c1385",
+   "document_id": "doc-e3d04ce4d849a79f9d32",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "logged_by",
+   "label": "Logged by",
+   "subject_name": "Dana H. Radton",
+   "person_id": "p-00192",
+   "resolution": "id",
+   "counterparty": "PO-63525",
+   "value": null,
+   "date": "2025-06-27",
+   "quote": "2025-06-27 | Dana H. Radton (p-00192) | BAY-14 | Rail | Spares depot",
+   "locator": "lines 1 row 1 col \"Logged by\"",
+   "details": {
+    "Stores log entry": "2025-06-27",
+    "Logged by": "Dana H. Radton (p-00192)",
+    "Bay": "BAY-14",
+    "Carrier": "Rail",
+    "Site": "Spares depot"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8ce8bd384067bb87",
+   "document_id": "doc-e3d04ce4d849a79f9d32",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "field",
+   "label": "Bay",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63525",
+   "value": "BAY-14",
+   "date": null,
+   "quote": "Bay: BAY-14",
+   "locator": "lines 1 row 1 col \"Bay\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a56fafec7d7193b8",
+   "document_id": "doc-e3d04ce4d849a79f9d32",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "field",
+   "label": "Carrier",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63525",
+   "value": "Rail",
+   "date": null,
+   "quote": "Carrier: Rail",
+   "locator": "lines 1 row 1 col \"Carrier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cbd68a784003ab5e",
+   "document_id": "doc-e3d04ce4d849a79f9d32",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63525",
+   "value": "Spares depot",
+   "date": null,
+   "quote": "Site: Spares depot",
+   "locator": "lines 1 row 1 col \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-70dddb0b78118192",
+   "document_id": "doc-e3d04ce4d849a79f9d32",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "field",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63525",
+   "value": "S00007-03",
+   "date": null,
+   "quote": "Item: S00007-03",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Item\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-43b33eab1896bcdb",
+   "document_id": "doc-e3d04ce4d849a79f9d32",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "field",
+   "label": "Description",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63525",
+   "value": "Linear actuator Heavy duty",
+   "date": null,
+   "quote": "Description: Linear actuator Heavy duty",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Description\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bf4b8b8ee32c8775",
+   "document_id": "doc-e3d04ce4d849a79f9d32",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "field",
+   "label": "Quantity",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63525",
+   "value": "8302 each",
+   "date": null,
+   "quote": "Quantity: 8302 each",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Quantity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fcc3cf12d963b899",
+   "document_id": "doc-e3d04ce4d849a79f9d32",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020588"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63525",
+   "value": "S00007-03",
+   "date": null,
+   "quote": "S00007-03 | Linear actuator Heavy duty | 8302 each",
+   "locator": "lines \"Items logged by stores\" row 1",
+   "details": {
+    "Item": "S00007-03",
+    "Description": "Linear actuator Heavy duty",
+    "Quantity": "8302 each"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

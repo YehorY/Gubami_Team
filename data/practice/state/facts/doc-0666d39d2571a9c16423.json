@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-0666d39d2571a9c16423",
+ "filename": "payee_setup-ACCT-338318648628.html",
+ "sha256": "8cc7f812264e743ff618695ad098f825bd4dba27778007c2d6282935978abf66",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-27da7f00ea540e9a",
+   "document_id": "doc-0666d39d2571a9c16423",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-338318648628",
+   "value": "ACCT-338318648628",
+   "date": null,
+   "quote": "Account: ACCT-338318648628",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0bc90d693615eed7",
+   "document_id": "doc-0666d39d2571a9c16423",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Torway Bearings LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-338318648628",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Torway Bearings LLC",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-08086b756af00dab",
+   "document_id": "doc-0666d39d2571a9c16423",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-338318648628",
+   "value": "1871 Cedar Lane; Marlow Heights",
+   "date": null,
+   "quote": "Address as keyed: 1871 Cedar Lane; Marlow Heights",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-923555c36bc72b60",
+   "document_id": "doc-0666d39d2571a9c16423",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-338318648628",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-805226bebc40236e",
+   "document_id": "doc-0666d39d2571a9c16423",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-338318648628",
+   "value": "2025-01-07",
+   "date": "2025-01-07",
+   "quote": "First paid on: 2025-01-07",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-972ddb543e9fcbdd",
+   "document_id": "doc-0666d39d2571a9c16423",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0016649"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-338318648628",
+   "value": "GJ-2025-0000387",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000387",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

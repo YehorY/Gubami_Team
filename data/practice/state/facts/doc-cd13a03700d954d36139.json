@@ -1,0 +1,494 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-cd13a03700d954d36139",
+ "filename": "stock_count_sheet-SC-2025-Q3-SITE-04.html",
+ "sha256": "4af5812c9e0827e1ecb868232956a73df8deb8f24b7a963682eb2ce5c113014e",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-bf1381d597880abc",
+   "document_id": "doc-cd13a03700d954d36139",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030606"
+   ],
+   "kind": "field",
+   "label": "Count",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-04",
+   "value": "SC-2025-Q3-SITE-04",
+   "date": null,
+   "quote": "Count: SC-2025-Q3-SITE-04",
+   "locator": "ref \"Count\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e35421b6a2a340bc",
+   "document_id": "doc-cd13a03700d954d36139",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030606"
+   ],
+   "kind": "date",
+   "label": "Counted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-04",
+   "value": "2025-09-30",
+   "date": "2025-09-30",
+   "quote": "Counted on: 2025-09-30",
+   "locator": "cell \"Counted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3e7cdb0c67efaeea",
+   "document_id": "doc-cd13a03700d954d36139",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030606"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-04",
+   "value": "Vacuum test facility (SITE-04), 664 Station Lane, Dunmore",
+   "date": null,
+   "quote": "Site: Vacuum test facility (SITE-04), 664 Station Lane, Dunmore",
+   "locator": "cell \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b7edf9b1b32b5f05",
+   "document_id": "doc-cd13a03700d954d36139",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030606"
+   ],
+   "kind": "counted_by",
+   "label": "Counted by",
+   "subject_name": "Dana H. Radton",
+   "person_id": "p-00192",
+   "resolution": "id",
+   "counterparty": "SC-2025-Q3-SITE-04",
+   "value": null,
+   "date": null,
+   "quote": "Counted by: Dana H. Radton (p-00192)",
+   "locator": "cell \"Counted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-791db9ea35a52416",
+   "document_id": "doc-cd13a03700d954d36139",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030606"
+   ],
+   "kind": "field",
+   "label": "Adjustment journal",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-04",
+   "value": "GJ-2025-0030606",
+   "date": null,
+   "quote": "Adjustment journal: GJ-2025-0030606",
+   "locator": "cell \"Adjustment journal\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5bf8e55d7d76c63a",
+   "document_id": "doc-cd13a03700d954d36139",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030606"
+   ],
+   "kind": "amount",
+   "label": "Net variance",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-04",
+   "value": "1183.65",
+   "date": null,
+   "quote": "Net variance: USD 1,183.65",
+   "locator": "table.totals row \"Net variance\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eba700761541903c",
+   "document_id": "doc-cd13a03700d954d36139",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030606"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-04",
+   "value": "P-12",
+   "date": null,
+   "quote": "P-12 | Spare parts kit Mk II | 2882 | 2882 | 89.67 | 0.00",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "P-12",
+    "Description": "Spare parts kit Mk II",
+    "Book quantity": "2882",
+    "Counted quantity": "2882",
+    "Unit cost": "89.67",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6c7c27b51cae787d",
+   "document_id": "doc-cd13a03700d954d36139",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030606"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-04",
+   "value": "S00008-02",
+   "date": null,
+   "quote": "S00008-02 | Star tracker baffle Series 2 | 379 | 374 | 21.00 | -105.00",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00008-02",
+    "Description": "Star tracker baffle Series 2",
+    "Book quantity": "379",
+    "Counted quantity": "374",
+    "Unit cost": "21.00",
+    "Variance": "-105.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-83ecb1a191a79263",
+   "document_id": "doc-cd13a03700d954d36139",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030606"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-04",
+   "value": "S00019-04",
+   "date": null,
+   "quote": "S00019-04 | Dry-film lubricant kit Type B | 2683 | 2683 | 298.03 | 0.00",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00019-04",
+    "Description": "Dry-film lubricant kit Type B",
+    "Book quantity": "2683",
+    "Counted quantity": "2683",
+    "Unit cost": "298.03",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a24760bbcafb7f0a",
+   "document_id": "doc-cd13a03700d954d36139",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030606"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-04",
+   "value": "S00054-03",
+   "date": null,
+   "quote": "S00054-03 | Survey camera lens Type A | 3679 | 3679 | 53.04 | 0.00",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "S00054-03",
+    "Description": "Survey camera lens Type A",
+    "Book quantity": "3679",
+    "Counted quantity": "3679",
+    "Unit cost": "53.04",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-23e99512819cbcf2",
+   "document_id": "doc-cd13a03700d954d36139",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030606"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-04",
+   "value": "S00073-05",
+   "date": null,
+   "quote": "S00073-05 | Battery cell pack Series 4 | 3952 | 4011 | 38.31 | 2,260.29",
+   "locator": "lines 1 row 5",
+   "details": {
+    "Item": "S00073-05",
+    "Description": "Battery cell pack Series 4",
+    "Book quantity": "3952",
+    "Counted quantity": "4011",
+    "Unit cost": "38.31",
+    "Variance": "2260.29"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aa3f8fe6ef278d7d",
+   "document_id": "doc-cd13a03700d954d36139",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030606"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-04",
+   "value": "S00083-03",
+   "date": null,
+   "quote": "S00083-03 | Bearing housing Series 4 | 1389 | 1389 | 53.34 | 0.00",
+   "locator": "lines 1 row 6",
+   "details": {
+    "Item": "S00083-03",
+    "Description": "Bearing housing Series 4",
+    "Book quantity": "1389",
+    "Counted quantity": "1389",
+    "Unit cost": "53.34",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9ae5d1657fbc6336",
+   "document_id": "doc-cd13a03700d954d36139",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030606"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-04",
+   "value": "S00105-03",
+   "date": null,
+   "quote": "S00105-03 | Survey camera lens Standard | 3296 | 3296 | 47.03 | 0.00",
+   "locator": "lines 1 row 7",
+   "details": {
+    "Item": "S00105-03",
+    "Description": "Survey camera lens Standard",
+    "Book quantity": "3296",
+    "Counted quantity": "3296",
+    "Unit cost": "47.03",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fbcbad482575a53e",
+   "document_id": "doc-cd13a03700d954d36139",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030606"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-04",
+   "value": "S00121-04",
+   "date": null,
+   "quote": "S00121-04 | Roller bearing Series 4 | 1121 | 1121 | 396.81 | 0.00",
+   "locator": "lines 1 row 8",
+   "details": {
+    "Item": "S00121-04",
+    "Description": "Roller bearing Series 4",
+    "Book quantity": "1121",
+    "Counted quantity": "1121",
+    "Unit cost": "396.81",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fa1221bb13572e37",
+   "document_id": "doc-cd13a03700d954d36139",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030606"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-04",
+   "value": "S00123-05",
+   "date": null,
+   "quote": "S00123-05 | Titanium alloy plate Grade 2 | 2996 | 2990 | 5.41 | -32.46",
+   "locator": "lines 1 row 9",
+   "details": {
+    "Item": "S00123-05",
+    "Description": "Titanium alloy plate Grade 2",
+    "Book quantity": "2996",
+    "Counted quantity": "2990",
+    "Unit cost": "5.41",
+    "Variance": "-32.46"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4fbe3d7f6295b17b",
+   "document_id": "doc-cd13a03700d954d36139",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030606"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-04",
+   "value": "S00139-01",
+   "date": null,
+   "quote": "S00139-01 | Spectrometer grating Type A | 2042 | 2031 | 85.38 | -939.18",
+   "locator": "lines 1 row 10",
+   "details": {
+    "Item": "S00139-01",
+    "Description": "Spectrometer grating Type A",
+    "Book quantity": "2042",
+    "Counted quantity": "2031",
+    "Unit cost": "85.38",
+    "Variance": "-939.18"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-82b819569d26868a",
+   "document_id": "doc-cd13a03700d954d36139",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030606"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-04",
+   "value": "S00143-01",
+   "date": null,
+   "quote": "S00143-01 | Star tracker baffle Type A | 2517 | 2517 | 12.71 | 0.00",
+   "locator": "lines 1 row 11",
+   "details": {
+    "Item": "S00143-01",
+    "Description": "Star tracker baffle Type A",
+    "Book quantity": "2517",
+    "Counted quantity": "2517",
+    "Unit cost": "12.71",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fb23089f49170117",
+   "document_id": "doc-cd13a03700d954d36139",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030606"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-04",
+   "value": "S00238-06",
+   "date": null,
+   "quote": "S00238-06 | Metal C-seal Standard | 3239 | 3239 | 82.00 | 0.00",
+   "locator": "lines 1 row 12",
+   "details": {
+    "Item": "S00238-06",
+    "Description": "Metal C-seal Standard",
+    "Book quantity": "3239",
+    "Counted quantity": "3239",
+    "Unit cost": "82.00",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,124 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-9f4e62eafd422bfeb108",
+ "filename": "goods_receipt-20653.html",
+ "sha256": "9b4942eb91d9d69a29f2caad2fb2490482c02e138c8a63d2ff2dc013550c8382",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-ffdc764e06a7a944",
+   "document_id": "doc-9f4e62eafd422bfeb108",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020653"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63539",
+   "value": "PO-63539",
+   "date": null,
+   "quote": "Purchase order: PO-63539",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-054797a9fba37369",
+   "document_id": "doc-9f4e62eafd422bfeb108",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020653"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63539",
+   "value": "2025-06-30",
+   "date": "2025-06-30",
+   "quote": "Accepted on: 2025-06-30",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fc84fdd3741234aa",
+   "document_id": "doc-9f4e62eafd422bfeb108",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020653"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Zenmont Actuators LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63539",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Zenmont Actuators LLC",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-883392f0e86047ec",
+   "document_id": "doc-9f4e62eafd422bfeb108",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020653"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63539",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3ab580011cf0f5ca",
+   "document_id": "doc-9f4e62eafd422bfeb108",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0020653"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "PO-63539",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Tara C. Hartwood (p-00155)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,177 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-3b48e86c6beba02fddd3",
+ "filename": "entry_correspondence-39641.html",
+ "sha256": "fbe4423daf091cfd864f7ff9135109da3ae47ba7219991d78a741fac63c0d03e",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-18b800ea7159117d",
+   "document_id": "doc-3b48e86c6beba02fddd3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0039641",
+   "value": "GJ-2025-0039641, GJ-2026-0043002, INV-720025, PO-66569, supplier-00201",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0039641, GJ-2026-0043002, INV-720025, PO-66569, supplier-00201",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-45afab9fafd1770e",
+   "document_id": "doc-3b48e86c6beba02fddd3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0039641",
+   "value": "1",
+   "date": null,
+   "quote": "Messages found: 1",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-74a7f642e6b02964",
+   "document_id": "doc-3b48e86c6beba02fddd3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0039641",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-af51abf30fdee5ce",
+   "document_id": "doc-3b48e86c6beba02fddd3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Payment status INV-294237",
+   "date": "2025-06-20",
+   "quote": "The supplier is asking when INV-294237 will be paid. Which run is it in?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Payment status INV-294237",
+    "At": "2025-06-20T11:17",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3a71eca17e467b80",
+   "document_id": "doc-3b48e86c6beba02fddd3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Payment status INV-294237",
+   "date": "2025-06-20",
+   "quote": "The supplier is asking when INV-294237 will be paid. Which run is it in?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Payment status INV-294237",
+    "At": "2025-06-20T11:17",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-75f8993d32ac1c68",
+   "document_id": "doc-3b48e86c6beba02fddd3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "The supplier",
+   "value": "States that the supplier is asking when INV-294237 will be paid.",
+   "date": "2025-06-20",
+   "quote": "The supplier is asking when INV-294237 will be paid.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:18:55Z",
+   "sha256": "fbe4423daf091cfd864f7ff9135109da3ae47ba7219991d78a741fac63c0d03e",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Omar S. Stockwick (p-00012)",
+     "label": null,
+     "value": "States that the supplier is asking when INV-294237 will be paid.",
+     "counterparty": "The supplier",
+     "date": "2025-06-20 11:17",
+     "quote": "The supplier is asking when INV-294237 will be paid.",
+     "message_index": 1
+    }
+   ]
+  }
+ }
+}

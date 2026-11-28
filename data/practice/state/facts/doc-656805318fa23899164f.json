@@ -1,0 +1,124 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-656805318fa23899164f",
+ "filename": "goods_receipt-40078.html",
+ "sha256": "c0c2a319936969398c54806c1bc2480168467ac0ff458babadda6c9adbc53e02",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-cac5a22ec876baf1",
+   "document_id": "doc-656805318fa23899164f",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66621",
+   "value": "PO-66621",
+   "date": null,
+   "quote": "Purchase order: PO-66621",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9e0dcd120b58f14f",
+   "document_id": "doc-656805318fa23899164f",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66621",
+   "value": "2025-12-15",
+   "date": "2025-12-15",
+   "quote": "Accepted on: 2025-12-15",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2ab12e5102c2f513",
+   "document_id": "doc-656805318fa23899164f",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Junington Castings Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66621",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Junington Castings Ltd",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c4e1131f5b36eba7",
+   "document_id": "doc-656805318fa23899164f",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66621",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6199f5e34ca6b657",
+   "document_id": "doc-656805318fa23899164f",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0040078"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "PO-66621",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Tara C. Hartwood (p-00155)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

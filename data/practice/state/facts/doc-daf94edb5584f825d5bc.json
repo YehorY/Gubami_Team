@@ -1,0 +1,168 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-daf94edb5584f825d5bc",
+ "filename": "expense_receipt-5916.2.html",
+ "sha256": "34f2dab3812dfc3866b73ba73fa72ce22bbea2bd3d8909c9d2ba5060b07f9168",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-5eda2e9de29db29f",
+   "document_id": "doc-daf94edb5584f825d5bc",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Granary Kitchen",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2803589",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Granary Kitchen",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ab1b58aebce8e15e",
+   "document_id": "doc-daf94edb5584f825d5bc",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "field",
+   "label": "Receipt No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2803589",
+   "value": "R2803589",
+   "date": null,
+   "quote": "Receipt No.: R2803589",
+   "locator": "table row \"Receipt No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-39a8a94b7b6304c6",
+   "document_id": "doc-daf94edb5584f825d5bc",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2803589",
+   "value": "2025-02-09",
+   "date": "2025-02-09",
+   "quote": "Date: February 9, 2025",
+   "locator": "table row \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-60dec3a38b1b6dc0",
+   "document_id": "doc-daf94edb5584f825d5bc",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "field",
+   "label": "Paid by",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2803589",
+   "value": "personal card",
+   "date": null,
+   "quote": "Paid by: personal card",
+   "locator": "table row \"Paid by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c70bfa1a5d03dc88",
+   "document_id": "doc-daf94edb5584f825d5bc",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "amount",
+   "label": "Meals and entertainment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2803589",
+   "value": "110.11",
+   "date": null,
+   "quote": "Meals and entertainment: 110.11",
+   "locator": "table row \"Meals and entertainment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a8547fffca604b1d",
+   "document_id": "doc-daf94edb5584f825d5bc",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "amount",
+   "label": "Tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2803589",
+   "value": "6.60",
+   "date": null,
+   "quote": "Tax: 6.60",
+   "locator": "table row \"Tax\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bd7df276e77c2248",
+   "document_id": "doc-daf94edb5584f825d5bc",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2803589",
+   "value": "116.71",
+   "date": null,
+   "quote": "Total: USD 116.71",
+   "locator": "table row \"Total\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

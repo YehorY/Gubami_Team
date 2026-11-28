@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-483886db07c520dde408",
+ "filename": "vendor_change_history-supplier-00106.csv",
+ "sha256": "21a340c222fcc75eb8ade2110c0e9762a52e57aa87f113219f25abcb9a1f94a4",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-69c7c1a62614fa46",
+   "document_id": "doc-483886db07c520dde408",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00106",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f7f2032c8e49e5ce",
+   "document_id": "doc-483886db07c520dde408",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00106",
+   "value": "supplier-00106",
+   "date": null,
+   "quote": "Supplier ID: supplier-00106",
+   "locator": "header \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4eb556115a2c1d58",
+   "document_id": "doc-483886db07c520dde408",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Braxhaven Thermal Materials Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00106",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Braxhaven Thermal Materials Inc",
+   "locator": "header \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f1cce9eb18a540c0",
+   "document_id": "doc-483886db07c520dde408",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "date",
+   "label": "Onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00106",
+   "value": "2021-04-22",
+   "date": "2021-04-22",
+   "quote": "Onboarded on: 2021-04-22",
+   "locator": "header \"Onboarded on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

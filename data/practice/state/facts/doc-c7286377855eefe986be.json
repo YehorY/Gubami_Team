@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-c7286377855eefe986be",
+ "filename": "payee_setup-ACCT-664741614644.html",
+ "sha256": "5d70a828960babc13cefdf62dfa9f804a219024958a05aa40c63ed3c8a162d15",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-bd3175c815e197b0",
+   "document_id": "doc-c7286377855eefe986be",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-664741614644",
+   "value": "ACCT-664741614644",
+   "date": null,
+   "quote": "Account: ACCT-664741614644",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9c246f601517ef0e",
+   "document_id": "doc-c7286377855eefe986be",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Lorland Castings LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-664741614644",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Lorland Castings LLC",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-40324b77e44f5d8c",
+   "document_id": "doc-c7286377855eefe986be",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-664741614644",
+   "value": "7297 Station Road; Kettering Falls",
+   "date": null,
+   "quote": "Address as keyed: 7297 Station Road; Kettering Falls",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-78cd2402200fb7e0",
+   "document_id": "doc-c7286377855eefe986be",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-664741614644",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-21d76c987a89b9f4",
+   "document_id": "doc-c7286377855eefe986be",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-664741614644",
+   "value": "2025-01-21",
+   "date": "2025-01-21",
+   "quote": "First paid on: 2025-01-21",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-46ee9774c9c83ec0",
+   "document_id": "doc-c7286377855eefe986be",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-664741614644",
+   "value": "GJ-2025-0001590",
+   "date": null,
+   "quote": "First payment: GJ-2025-0001590",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,209 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-9fdc51c9263997cd7d97",
+ "filename": "entry_correspondence-19867.html",
+ "sha256": "7153dcc0e34ece080d67b4e6e805481691aa99f4bf9aaa4de61624218c26b66d",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-814897fe91903ee2",
+   "document_id": "doc-9fdc51c9263997cd7d97",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0019867"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0019867",
+   "value": "GJ-2025-0019867, customer-000115",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0019867, customer-000115",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d0235334a7aca169",
+   "document_id": "doc-9fdc51c9263997cd7d97",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0019867"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0019867",
+   "value": "1",
+   "date": null,
+   "quote": "Messages found: 1",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b3d7d58b644fd52a",
+   "document_id": "doc-9fdc51c9263997cd7d97",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0019867"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0019867",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-927b45caca763af5",
+   "document_id": "doc-9fdc51c9263997cd7d97",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0019867"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "Laura E. Winwood (p-00167)",
+   "value": "Invoice copy INV-36730",
+   "date": "2025-06-11",
+   "quote": "The customer has asked for another copy of INV-36730. Please send it to their payables contact.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Invoice copy INV-36730",
+    "At": "2025-06-11T09:32",
+    "From": "Dev B. Greenley (p-00269)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d137d40ccd8f24b0",
+   "document_id": "doc-9fdc51c9263997cd7d97",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0019867"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Laura E. Winwood",
+   "person_id": "p-00167",
+   "resolution": "id",
+   "counterparty": "Dev B. Greenley (p-00269)",
+   "value": "Invoice copy INV-36730",
+   "date": "2025-06-11",
+   "quote": "The customer has asked for another copy of INV-36730. Please send it to their payables contact.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Invoice copy INV-36730",
+    "At": "2025-06-11T09:32",
+    "From": "Dev B. Greenley (p-00269)",
+    "To": "Laura E. Winwood (p-00167)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a7080fcd544e585c",
+   "document_id": "doc-9fdc51c9263997cd7d97",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0019867"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "The customer",
+   "value": "states that the customer asked for another copy of INV-36730",
+   "date": "2025-06-11",
+   "quote": "The customer has asked for another copy of INV-36730.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bedcf05dfed43636",
+   "document_id": "doc-9fdc51c9263997cd7d97",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0019867"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "Laura E. Winwood (p-00167)",
+   "value": "requests to send the invoice copy to the customer's payables contact",
+   "date": "2025-06-11",
+   "quote": "Please send it to their payables contact.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:15:11Z",
+   "sha256": "7153dcc0e34ece080d67b4e6e805481691aa99f4bf9aaa4de61624218c26b66d",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Dev B. Greenley (p-00269)",
+     "label": null,
+     "value": "states that the customer asked for another copy of INV-36730",
+     "counterparty": "The customer",
+     "date": "2025-06-11",
+     "quote": "The customer has asked for another copy of INV-36730.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Dev B. Greenley (p-00269)",
+     "label": null,
+     "value": "requests to send the invoice copy to the customer's payables contact",
+     "counterparty": null,
+     "date": "2025-06-11",
+     "quote": "Please send it to their payables contact.",
+     "message_index": 1
+    }
+   ]
+  }
+ }
+}

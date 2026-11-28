@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-5d1d9911d29e44b70472",
+ "filename": "account_holder-ACCT-552762372352.html",
+ "sha256": "35a68302e1735c69ee409e715cf667c395ebb5ffaf7c88d34447f484a11ee651",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-9980c8f06d63c42e",
+   "document_id": "doc-5d1d9911d29e44b70472",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-552762372352",
+   "value": "ACCT-552762372352",
+   "date": null,
+   "quote": "Account: ACCT-552762372352",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-726e82de05f885a8",
+   "document_id": "doc-5d1d9911d29e44b70472",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Ulmark Seals Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-552762372352",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Ulmark Seals Co",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-811d497f2598f968",
+   "document_id": "doc-5d1d9911d29e44b70472",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-552762372352",
+   "value": "9750 Orchard Street; Ashby Cross",
+   "date": null,
+   "quote": "Holder address: 9750 Orchard Street; Ashby Cross",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f0d8512c6c18a848",
+   "document_id": "doc-5d1d9911d29e44b70472",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-552762372352",
+   "value": "Vexington Bank",
+   "date": null,
+   "quote": "Bank: Vexington Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

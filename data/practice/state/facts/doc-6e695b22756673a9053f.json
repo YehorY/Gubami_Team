@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-6e695b22756673a9053f",
+ "filename": "payee_setup-ACCT-426517339177.html",
+ "sha256": "8863ed378089f75a379870debc9ba0d540591365db5f3f182de275ceab3acd0d",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-929d3e61ea1ff375",
+   "document_id": "doc-6e695b22756673a9053f",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-426517339177",
+   "value": "ACCT-426517339177",
+   "date": null,
+   "quote": "Account: ACCT-426517339177",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e3cf8f75d73ef5d8",
+   "document_id": "doc-6e695b22756673a9053f",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Dorway Propellant Systems Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-426517339177",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Dorway Propellant Systems Inc",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e754c94fa8fa18fd",
+   "document_id": "doc-6e695b22756673a9053f",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-426517339177",
+   "value": "7347 Foundry Street; Harlow Bay",
+   "date": null,
+   "quote": "Address as keyed: 7347 Foundry Street; Harlow Bay",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d9bcfa4532b03263",
+   "document_id": "doc-6e695b22756673a9053f",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-426517339177",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-065e160fd3f0e094",
+   "document_id": "doc-6e695b22756673a9053f",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-426517339177",
+   "value": "2025-04-10",
+   "date": "2025-04-10",
+   "quote": "First paid on: 2025-04-10",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fe6b00ae43002d67",
+   "document_id": "doc-6e695b22756673a9053f",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-426517339177",
+   "value": "GJ-2025-0010655",
+   "date": null,
+   "quote": "First payment: GJ-2025-0010655",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

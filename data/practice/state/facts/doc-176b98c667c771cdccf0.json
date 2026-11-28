@@ -1,0 +1,312 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-176b98c667c771cdccf0",
+ "filename": "registry_extract-REG-97274878.html",
+ "sha256": "5fb6414265e96f7968c420ab470e5f66dbc4ead0fff7283e48e92d5016a68a19",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-069dc9e2336f9246",
+   "document_id": "doc-176b98c667c771cdccf0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Calder",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-97274878",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Calder",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2403e357e134ddb5",
+   "document_id": "doc-176b98c667c771cdccf0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-97274878",
+   "value": "REG-97274878",
+   "date": null,
+   "quote": "Registration number: REG-97274878",
+   "locator": "inline \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1c50fbebf8eada42",
+   "document_id": "doc-176b98c667c771cdccf0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Pellbar Power Systems Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-97274878",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Pellbar Power Systems Ltd",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-463b749141df75f7",
+   "document_id": "doc-176b98c667c771cdccf0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-97274878",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ecb9e8726454a8f6",
+   "document_id": "doc-176b98c667c771cdccf0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-97274878",
+   "value": "State of Calder",
+   "date": null,
+   "quote": "Jurisdiction: State of Calder",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c0e218675c93da60",
+   "document_id": "doc-176b98c667c771cdccf0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-97274878",
+   "value": "1997-03-25",
+   "date": "1997-03-25",
+   "quote": "Incorporated on: 03/25/1997",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d76b5bfa3ea8bfbb",
+   "document_id": "doc-176b98c667c771cdccf0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-97274878",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-36457be390ea0207",
+   "document_id": "doc-176b98c667c771cdccf0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-97274878",
+   "value": "9721 Weaver Road; Harlow Bay",
+   "date": null,
+   "quote": "Registered address: 9721 Weaver Road; Harlow Bay",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0ffda439e978fd43",
+   "document_id": "doc-176b98c667c771cdccf0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Aisha C. Pembrook",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Pellbar Power Systems Ltd",
+   "value": "50 percent",
+   "date": "1997-03-25",
+   "quote": "Aisha C. Pembrook | 50 percent | 03/25/1997",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Aisha C. Pembrook",
+    "Holding": "50 percent",
+    "Since": "1997-03-25"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b58100e814f6ffa3",
+   "document_id": "doc-176b98c667c771cdccf0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Quinn M. Dunstead",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Pellbar Power Systems Ltd",
+   "value": "50 percent",
+   "date": "1997-03-25",
+   "quote": "Quinn M. Dunstead | 50 percent | 03/25/1997",
+   "locator": "lines \"Shareholders\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Quinn M. Dunstead",
+    "Holding": "50 percent",
+    "Since": "1997-03-25"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ba8a5bb30e3af2db",
+   "document_id": "doc-176b98c667c771cdccf0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Quinn M. Dunstead",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Pellbar Power Systems Ltd",
+   "value": "director",
+   "date": "1997-03-25",
+   "quote": "Quinn M. Dunstead | director | 03/25/1997",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Quinn M. Dunstead",
+    "Role": "director",
+    "Appointed on": "1997-03-25"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-573544e0271319c9",
+   "document_id": "doc-176b98c667c771cdccf0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-97274878",
+   "value": "director",
+   "date": null,
+   "quote": "Role: director",
+   "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-65c176b9c712ca31",
+   "document_id": "doc-176b98c667c771cdccf0",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-97274878",
+   "value": "1997-03-25",
+   "date": "1997-03-25",
+   "quote": "Appointed on: 03/25/1997",
+   "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

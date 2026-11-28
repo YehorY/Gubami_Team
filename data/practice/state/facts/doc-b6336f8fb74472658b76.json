@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-b6336f8fb74472658b76",
+ "filename": "payee_setup-ACCT-653214753505.html",
+ "sha256": "20dc673cb3c89e3fa9358c0ca40eb9c600513320f56e841b9954a64ba7d01d39",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-b50fc0e623a2e10f",
+   "document_id": "doc-b6336f8fb74472658b76",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-653214753505",
+   "value": "ACCT-653214753505",
+   "date": null,
+   "quote": "Account: ACCT-653214753505",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9f04407cbb6abd20",
+   "document_id": "doc-b6336f8fb74472658b76",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Pellbar Power Systems Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-653214753505",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Pellbar Power Systems Ltd",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bc6a201091bb5ce7",
+   "document_id": "doc-b6336f8fb74472658b76",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-653214753505",
+   "value": "9721 Weaver Road; Harlow Bay",
+   "date": null,
+   "quote": "Address as keyed: 9721 Weaver Road; Harlow Bay",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-90c4c5351a097a31",
+   "document_id": "doc-b6336f8fb74472658b76",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-653214753505",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0c9a2a4313fe82cb",
+   "document_id": "doc-b6336f8fb74472658b76",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-653214753505",
+   "value": "2025-01-07",
+   "date": "2025-01-07",
+   "quote": "First paid on: 2025-01-07",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-89ddd052ae3b34fd",
+   "document_id": "doc-b6336f8fb74472658b76",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-653214753505",
+   "value": "GJ-2025-0000372",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000372",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

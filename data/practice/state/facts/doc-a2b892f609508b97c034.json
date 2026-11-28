@@ -1,0 +1,280 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-a2b892f609508b97c034",
+ "filename": "sales_order-9046.html",
+ "sha256": "84278e46ba7c695993e66544404d4af7ef48e2727e32e24949efd598ece748b8",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-7a010dc3fe5db01f",
+   "document_id": "doc-a2b892f609508b97c034",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0009046"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-631229",
+   "value": "SO-631229",
+   "date": null,
+   "quote": "Sales order: SO-631229",
+   "locator": "ref \"Sales order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5cf5184e3c3ac0bb",
+   "document_id": "doc-a2b892f609508b97c034",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0009046"
+   ],
+   "kind": "party",
+   "label": "Customer",
+   "subject_name": "Selburn Metals Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-631229",
+   "value": "customer-000586",
+   "date": null,
+   "quote": "Customer: Selburn Metals Corp (customer-000586)",
+   "locator": "cell \"Customer\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aff834f973a9a0b6",
+   "document_id": "doc-a2b892f609508b97c034",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0009046"
+   ],
+   "kind": "field",
+   "label": "Customer order reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-631229",
+   "value": "CPO-197728",
+   "date": null,
+   "quote": "Customer order reference: CPO-197728",
+   "locator": "cell \"Customer order reference\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-049e4140b9df7f2f",
+   "document_id": "doc-a2b892f609508b97c034",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0009046"
+   ],
+   "kind": "field",
+   "label": "Order type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-631229",
+   "value": "goods",
+   "date": null,
+   "quote": "Order type: goods",
+   "locator": "cell \"Order type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-16844a7c694f8e4f",
+   "document_id": "doc-a2b892f609508b97c034",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0009046"
+   ],
+   "kind": "sales_rep",
+   "label": "Sales representative",
+   "subject_name": "Dev B. Greenley",
+   "person_id": "p-00269",
+   "resolution": "id",
+   "counterparty": "SO-631229",
+   "value": null,
+   "date": null,
+   "quote": "Sales representative: Dev B. Greenley (p-00269)",
+   "locator": "cell \"Sales representative\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c4284abb2e823388",
+   "document_id": "doc-a2b892f609508b97c034",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0009046"
+   ],
+   "kind": "overridden_by",
+   "label": "Billing release overridden by",
+   "subject_name": "Laura E. Winwood",
+   "person_id": "p-00167",
+   "resolution": "id",
+   "counterparty": "SO-631229",
+   "value": null,
+   "date": null,
+   "quote": "Billing release overridden by: Laura E. Winwood (p-00167)",
+   "locator": "cell \"Billing release overridden by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0f3c95dca016e56c",
+   "document_id": "doc-a2b892f609508b97c034",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0009046"
+   ],
+   "kind": "amount",
+   "label": "Net order value",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-631229",
+   "value": "89555.92",
+   "date": null,
+   "quote": "Net order value: USD 89,555.92",
+   "locator": "table.totals row \"Net order value\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-24b115b546927ebc",
+   "document_id": "doc-a2b892f609508b97c034",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0009046"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-631229",
+   "value": "P-10",
+   "date": null,
+   "quote": "P-10 | Survey sensor package Mk I | 176 each | 170.08 | 29,934.08",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "P-10",
+    "Description": "Survey sensor package Mk I",
+    "Quantity": "176 each",
+    "Unit price": "170.08",
+    "Amount": "29934.08"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f5e30fb223cef320",
+   "document_id": "doc-a2b892f609508b97c034",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0009046"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-631229",
+   "value": "P-09",
+   "date": null,
+   "quote": "P-09 | Tether system Mk II | 191 each | 126.03 | 24,071.73",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "P-09",
+    "Description": "Tether system Mk II",
+    "Quantity": "191 each",
+    "Unit price": "126.03",
+    "Amount": "24071.73"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ed691a386896ae71",
+   "document_id": "doc-a2b892f609508b97c034",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0009046"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-631229",
+   "value": "P-11",
+   "date": null,
+   "quote": "P-11 | Vacuum-rated housing Mk IV | 343 each | 103.40 | 35,466.20",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "P-11",
+    "Description": "Vacuum-rated housing Mk IV",
+    "Quantity": "343 each",
+    "Unit price": "103.40",
+    "Amount": "35466.20"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a84c9b1d7f578dba",
+   "document_id": "doc-a2b892f609508b97c034",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0009046"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-631229",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 83.91 | 83.91",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "83.91",
+    "Amount": "83.91"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

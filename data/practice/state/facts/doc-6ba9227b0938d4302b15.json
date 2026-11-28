@@ -1,0 +1,252 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-6ba9227b0938d4302b15",
+ "filename": "supplier_invoice-21909.pdf",
+ "sha256": "a3ff05d5eb08485d94ce71f2794c1b972d78e5caed1be16989c34f1a0752a0fd",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: Gemini read 7 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-e6517d177e0bd293",
+   "document_id": "doc-6ba9227b0938d4302b15",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0021909"
+   ],
+   "kind": "issuer",
+   "label": null,
+   "subject_name": "Junbar Optics LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "21909",
+   "value": "REG-41052106",
+   "date": null,
+   "quote": "Junbar Optics LLC 4033 Weaver Lane Marlow Heights REG-41052106",
+   "locator": "llm issuer",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-e591fc1cc392a28b",
+   "document_id": "doc-6ba9227b0938d4302b15",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0021909"
+   ],
+   "kind": "party",
+   "label": "BILL TO",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "21909",
+   "value": null,
+   "date": null,
+   "quote": "BILL TO Anron Manufacturing, Inc.",
+   "locator": "llm BILL TO",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-db950759d814aa79",
+   "document_id": "doc-6ba9227b0938d4302b15",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0021909"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "21909",
+   "value": "2025-678177",
+   "date": null,
+   "quote": "No. 2025-678177",
+   "locator": "llm No.",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-6f54207b76b170c3",
+   "document_id": "doc-6ba9227b0938d4302b15",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0021909"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "21909",
+   "value": "2025-07-10",
+   "date": "2025-07-10",
+   "quote": "Date 10 Jul 2025",
+   "locator": "llm Date",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-764db5b23b866a78",
+   "document_id": "doc-6ba9227b0938d4302b15",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0021909"
+   ],
+   "kind": "field",
+   "label": "PURCHASE ORDER",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "21909",
+   "value": "PO-63760",
+   "date": null,
+   "quote": "PURCHASE ORDER PO-63760",
+   "locator": "llm PURCHASE ORDER",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-70a9d650f1707987",
+   "document_id": "doc-6ba9227b0938d4302b15",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0021909"
+   ],
+   "kind": "payment_terms",
+   "label": "PAYMENT TERMS",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "21909",
+   "value": "5 days",
+   "date": null,
+   "quote": "PAYMENT TERMS 5 days",
+   "locator": "llm PAYMENT TERMS",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-51139622099f5706",
+   "document_id": "doc-6ba9227b0938d4302b15",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0021909"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "21909",
+   "value": "4496.34",
+   "date": null,
+   "quote": "Total due USD 4,496.34",
+   "locator": "llm Total due",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:17:50Z",
+   "sha256": "a3ff05d5eb08485d94ce71f2794c1b972d78e5caed1be16989c34f1a0752a0fd",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Junbar Optics LLC",
+     "label": null,
+     "value": "REG-41052106",
+     "counterparty": null,
+     "date": null,
+     "quote": "Junbar Optics LLC 4033 Weaver Lane Marlow Heights REG-41052106",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "BILL TO",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "BILL TO Anron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "No.",
+     "value": "2025-678177",
+     "counterparty": null,
+     "date": null,
+     "quote": "No. 2025-678177",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Date",
+     "value": "10 Jul 2025",
+     "counterparty": null,
+     "date": null,
+     "quote": "Date 10 Jul 2025",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "PURCHASE ORDER",
+     "value": "PO-63760",
+     "counterparty": null,
+     "date": null,
+     "quote": "PURCHASE ORDER PO-63760",
+     "message_index": null
+    },
+    {
+     "kind": "payment_terms",
+     "subject_name": null,
+     "label": "PAYMENT TERMS",
+     "value": "5 days",
+     "counterparty": null,
+     "date": null,
+     "quote": "PAYMENT TERMS 5 days",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total due",
+     "value": "USD 4,496.34",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total due USD 4,496.34",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

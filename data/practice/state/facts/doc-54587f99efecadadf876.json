@@ -1,0 +1,263 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-54587f99efecadadf876",
+ "filename": "entry_correspondence-40499.html",
+ "sha256": "a384d97c5d8bc48993c363a384e3496b9d12e0578d6cd6a128a66a1de9480e5f",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-6db76ce62467ebee",
+   "document_id": "doc-54587f99efecadadf876",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0040499",
+   "value": "GJ-2025-0040499, GJ-2026-0043878, SI-161610, PO-66696, supplier-00122",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0040499, GJ-2026-0043878, SI-161610, PO-66696, supplier-00122",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3084a86da0b6b7ee",
+   "document_id": "doc-54587f99efecadadf876",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0040499",
+   "value": "2",
+   "date": null,
+   "quote": "Messages found: 2",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ada3ce0365cd7071",
+   "document_id": "doc-54587f99efecadadf876",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0040499",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9e4175b17e5f81a2",
+   "document_id": "doc-54587f99efecadadf876",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Quinn K. Pemworth",
+   "person_id": "p-00073",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Re: Deliveries Belwell Seals Co",
+   "date": "2025-12-22",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Re: Deliveries Belwell Seals Co",
+    "At": "2025-12-22T10:23",
+    "From": "Quinn K. Pemworth (p-00073)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6856c5e23beb6a9c",
+   "document_id": "doc-54587f99efecadadf876",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Quinn K. Pemworth (p-00073)",
+   "value": "Re: Deliveries Belwell Seals Co",
+   "date": "2025-12-22",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Re: Deliveries Belwell Seals Co",
+    "At": "2025-12-22T10:23",
+    "From": "Quinn K. Pemworth (p-00073)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-91b3075f696b7fb0",
+   "document_id": "doc-54587f99efecadadf876",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Quinn K. Pemworth (p-00073)",
+   "value": "Deliveries Belwell Seals Co",
+   "date": "2025-12-22",
+   "quote": "No delivery from Belwell Seals Co has been booked through stores this month. Where is it being received?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Deliveries Belwell Seals Co",
+    "At": "2025-12-22T14:37",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Quinn K. Pemworth (p-00073)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a65635b5c0dd5626",
+   "document_id": "doc-54587f99efecadadf876",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Quinn K. Pemworth",
+   "person_id": "p-00073",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Deliveries Belwell Seals Co",
+   "date": "2025-12-22",
+   "quote": "No delivery from Belwell Seals Co has been booked through stores this month. Where is it being received?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Deliveries Belwell Seals Co",
+    "At": "2025-12-22T14:37",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Quinn K. Pemworth (p-00073)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7d4e2caaa8f29bb0",
+   "document_id": "doc-54587f99efecadadf876",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Quinn K. Pemworth",
+   "person_id": "p-00073",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "States that the delivery was made direct to site and the receipt is signed and attached.",
+   "date": "2025-12-22",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f3b24df63269c2cc",
+   "document_id": "doc-54587f99efecadadf876",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Belwell Seals Co",
+   "value": "States that no delivery from Belwell Seals Co has been booked through stores this month.",
+   "date": "2025-12-22",
+   "quote": "No delivery from Belwell Seals Co has been booked through stores this month.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:15:46Z",
+   "sha256": "a384d97c5d8bc48993c363a384e3496b9d12e0578d6cd6a128a66a1de9480e5f",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Quinn K. Pemworth (p-00073)",
+     "label": null,
+     "value": "States that the delivery was made direct to site and the receipt is signed and attached.",
+     "counterparty": null,
+     "date": "2025-12-22 10:23",
+     "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar S. Stockwick (p-00012)",
+     "label": null,
+     "value": "States that no delivery from Belwell Seals Co has been booked through stores this month.",
+     "counterparty": "Belwell Seals Co",
+     "date": "2025-12-22 14:37",
+     "quote": "No delivery from Belwell Seals Co has been booked through stores this month.",
+     "message_index": 2
+    }
+   ]
+  }
+ }
+}

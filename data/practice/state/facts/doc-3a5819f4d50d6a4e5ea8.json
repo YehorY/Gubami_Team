@@ -1,0 +1,124 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-3a5819f4d50d6a4e5ea8",
+ "filename": "goods_receipt-3147.html",
+ "sha256": "f8c278e8c9604e1fe0ec6452505db9ece2f84bd1204cd1234630760a8b4535c0",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-d1c465cf332e3170",
+   "document_id": "doc-3a5819f4d50d6a4e5ea8",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60698",
+   "value": "PO-60698",
+   "date": null,
+   "quote": "Purchase order: PO-60698",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dfef7a0fd4156e41",
+   "document_id": "doc-3a5819f4d50d6a4e5ea8",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60698",
+   "value": "2025-01-31",
+   "date": "2025-01-31",
+   "quote": "Accepted on: 2025-01-31",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-278bfee2883b3a33",
+   "document_id": "doc-3a5819f4d50d6a4e5ea8",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Ulmark Seals Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60698",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Ulmark Seals Co",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bc2c88a87cb192ec",
+   "document_id": "doc-3a5819f4d50d6a4e5ea8",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60698",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-30c7566d56ae99db",
+   "document_id": "doc-3a5819f4d50d6a4e5ea8",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "PO-60698",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Tara C. Hartwood (p-00155)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

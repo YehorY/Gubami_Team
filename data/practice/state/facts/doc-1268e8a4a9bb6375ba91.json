@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-1268e8a4a9bb6375ba91",
+ "filename": "account_holder-ACCT-869315415952.html",
+ "sha256": "692d4a75a652f8288b31914fca2575736ef88251658f89cb144cca6fcfa90d79",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-1f1469d588461314",
+   "document_id": "doc-1268e8a4a9bb6375ba91",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-869315415952",
+   "value": "ACCT-869315415952",
+   "date": null,
+   "quote": "Account: ACCT-869315415952",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3e7a49f292ddb2cb",
+   "document_id": "doc-1268e8a4a9bb6375ba91",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Braxley Bearings Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-869315415952",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Braxley Bearings Co",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e5753b2c981d00ea",
+   "document_id": "doc-1268e8a4a9bb6375ba91",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-869315415952",
+   "value": "8047 Station Road; Eastmere",
+   "date": null,
+   "quote": "Holder address: 8047 Station Road; Eastmere",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9a2845391badac94",
+   "document_id": "doc-1268e8a4a9bb6375ba91",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0020461"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-869315415952",
+   "value": "Vexington Bank",
+   "date": null,
+   "quote": "Bank: Vexington Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

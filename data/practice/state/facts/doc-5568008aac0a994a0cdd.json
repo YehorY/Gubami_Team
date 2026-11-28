@@ -1,0 +1,246 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-5568008aac0a994a0cdd",
+ "filename": "supplier_invoice-35469.html",
+ "sha256": "893589571e3ac6d9525652e30be8a18ee759b6542e572204011b8a260825e345",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-ad875a09429e522a",
+   "document_id": "doc-5568008aac0a994a0cdd",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035469"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Junbar Optics LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-981098",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Junbar Optics LLC",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3c694f4281387250",
+   "document_id": "doc-5568008aac0a994a0cdd",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035469"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-981098",
+   "value": "PO-65937",
+   "date": null,
+   "quote": "Purchase order: PO-65937",
+   "locator": "cell \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-21f2eb4c5d64b551",
+   "document_id": "doc-5568008aac0a994a0cdd",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035469"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-981098",
+   "value": "5 days",
+   "date": null,
+   "quote": "Payment terms: 5 days",
+   "locator": "cell \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c9d6d444251f14d3",
+   "document_id": "doc-5568008aac0a994a0cdd",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035469"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-981098",
+   "value": "2025-981098",
+   "date": null,
+   "quote": "No.: 2025-981098",
+   "locator": "inline \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-50c44bf5bff59b03",
+   "document_id": "doc-5568008aac0a994a0cdd",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035469"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-981098",
+   "value": "2025-11-02",
+   "date": "2025-11-02",
+   "quote": "Date: 02 Nov 2025",
+   "locator": "inline \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7a4bbd18a526e00b",
+   "document_id": "doc-5568008aac0a994a0cdd",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035469"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-981098",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4874154d31646bb5",
+   "document_id": "doc-5568008aac0a994a0cdd",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035469"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-981098",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ae544c47a98ab4a5",
+   "document_id": "doc-5568008aac0a994a0cdd",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035469"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-981098",
+   "value": "2542.86",
+   "date": null,
+   "quote": "Total due: USD 2,542.86",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-deb36d00c3ccf7e2",
+   "document_id": "doc-5568008aac0a994a0cdd",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035469"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-981098",
+   "value": "S00008-02",
+   "date": null,
+   "quote": "S00008-02 | Star tracker baffle Series 2 | 121 each | 21.00 | 2,541.00",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00008-02",
+    "Description": "Star tracker baffle Series 2",
+    "Quantity": "121 each",
+    "Unit price": "21.00",
+    "Amount": "2541.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fa90bb6846dc35b8",
+   "document_id": "doc-5568008aac0a994a0cdd",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035469"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-981098",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 1.86 | 1.86",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "1.86",
+    "Amount": "1.86"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

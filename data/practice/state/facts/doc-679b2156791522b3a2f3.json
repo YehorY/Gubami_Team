@@ -1,0 +1,332 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-679b2156791522b3a2f3",
+ "filename": "goods_receipt-585.html",
+ "sha256": "4c5ee9c741a8d98b6638bc509311247bd683e2053da772a93aaceb8038eace97",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-40dc9cb417752d89",
+   "document_id": "doc-679b2156791522b3a2f3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60308",
+   "value": "PO-60308",
+   "date": null,
+   "quote": "Purchase order: PO-60308",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4fbc3881939beaf1",
+   "document_id": "doc-679b2156791522b3a2f3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60308",
+   "value": "2025-01-07",
+   "date": "2025-01-07",
+   "quote": "Accepted on: 2025-01-07",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7c54281e8f979d53",
+   "document_id": "doc-679b2156791522b3a2f3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Rinhaven Castings Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60308",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Rinhaven Castings Corp",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0ce10c0a7b23e33a",
+   "document_id": "doc-679b2156791522b3a2f3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60308",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-951ec438c12b0afc",
+   "document_id": "doc-679b2156791522b3a2f3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "PO-60308",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Tara C. Hartwood (p-00155)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-867787f576310f52",
+   "document_id": "doc-679b2156791522b3a2f3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "date",
+   "label": "Stores log entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60308",
+   "value": "2025-01-07",
+   "date": "2025-01-07",
+   "quote": "Stores log entry: 2025-01-07",
+   "locator": "lines 1 row 1 col \"Stores log entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3a53eaa89dcdda4c",
+   "document_id": "doc-679b2156791522b3a2f3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "logged_by",
+   "label": "Logged by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "PO-60308",
+   "value": null,
+   "date": "2025-01-07",
+   "quote": "2025-01-07 | Tara C. Hartwood (p-00155) | BAY-04 | Collect | Fabrication plant",
+   "locator": "lines 1 row 1 col \"Logged by\"",
+   "details": {
+    "Stores log entry": "2025-01-07",
+    "Logged by": "Tara C. Hartwood (p-00155)",
+    "Bay": "BAY-04",
+    "Carrier": "Collect",
+    "Site": "Fabrication plant"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5c3474fb3099fd3a",
+   "document_id": "doc-679b2156791522b3a2f3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "Bay",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60308",
+   "value": "BAY-04",
+   "date": null,
+   "quote": "Bay: BAY-04",
+   "locator": "lines 1 row 1 col \"Bay\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-46b979e8e372d4d2",
+   "document_id": "doc-679b2156791522b3a2f3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "Carrier",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60308",
+   "value": "Collect",
+   "date": null,
+   "quote": "Carrier: Collect",
+   "locator": "lines 1 row 1 col \"Carrier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b1222202ff25e985",
+   "document_id": "doc-679b2156791522b3a2f3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60308",
+   "value": "Fabrication plant",
+   "date": null,
+   "quote": "Site: Fabrication plant",
+   "locator": "lines 1 row 1 col \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7c90139f5919be81",
+   "document_id": "doc-679b2156791522b3a2f3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60308",
+   "value": "S00207-02",
+   "date": null,
+   "quote": "Item: S00207-02",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Item\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-47b4c0ffe301113d",
+   "document_id": "doc-679b2156791522b3a2f3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "Description",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60308",
+   "value": "Anchor fluke forging Series 2",
+   "date": null,
+   "quote": "Description: Anchor fluke forging Series 2",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Description\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4db32bff9a2e35a5",
+   "document_id": "doc-679b2156791522b3a2f3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "Quantity",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60308",
+   "value": "346 each",
+   "date": null,
+   "quote": "Quantity: 346 each",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Quantity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-766e91b3e4632b17",
+   "document_id": "doc-679b2156791522b3a2f3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60308",
+   "value": "S00207-02",
+   "date": null,
+   "quote": "S00207-02 | Anchor fluke forging Series 2 | 346 each",
+   "locator": "lines \"Items logged by stores\" row 1",
+   "details": {
+    "Item": "S00207-02",
+    "Description": "Anchor fluke forging Series 2",
+    "Quantity": "346 each"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

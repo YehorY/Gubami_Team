@@ -1,0 +1,124 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-645f855e535b6ce901fe",
+ "filename": "supplier_contract_file-supplier-00154.html",
+ "sha256": "09f05974929ccd8696f8f38915159eeb8a82a07f58d2197e18e100c74e62cbc0",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-3a73566d90345af3",
+   "document_id": "doc-645f855e535b6ce901fe",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00154",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-44aa0c23de39f7d1",
+   "document_id": "doc-645f855e535b6ce901fe",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "field",
+   "label": "Party ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00154",
+   "value": "supplier-00154",
+   "date": null,
+   "quote": "Party ID: supplier-00154",
+   "locator": "inline \"Party ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a4ac3298c4a8010a",
+   "document_id": "doc-645f855e535b6ce901fe",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00154",
+   "value": null,
+   "date": null,
+   "quote": "Party: Anron Manufacturing, Inc.",
+   "locator": "addr \"Anron Manufacturing, Inc.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0214afdf6d65044c",
+   "document_id": "doc-645f855e535b6ce901fe",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "address",
+   "label": "Party address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00154",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Party address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "addr \"Anron Manufacturing, Inc.\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-245ffcbdcbb5139e",
+   "document_id": "doc-645f855e535b6ce901fe",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Lumway Cleaning LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00154",
+   "value": null,
+   "date": null,
+   "quote": "Party: Lumway Cleaning LLC",
+   "locator": "addr \"Lumway Cleaning LLC\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

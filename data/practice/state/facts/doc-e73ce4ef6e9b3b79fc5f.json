@@ -1,0 +1,281 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-e73ce4ef6e9b3b79fc5f",
+ "filename": "credit_note-10728.html",
+ "sha256": "3cd7bd7e2a3cec119a37022b779c7fbcd5531c3ef9bb23694e504e362ea52423",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-af57bf5775ada65e",
+   "document_id": "doc-e73ce4ef6e9b3b79fc5f",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0010728"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-35535",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-59cf1043deb8464f",
+   "document_id": "doc-e73ce4ef6e9b3b79fc5f",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0010728"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-35535",
+   "value": "CN-35535",
+   "date": null,
+   "quote": "No.: CN-35535",
+   "locator": "table.kv row \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-93d73fb2b400c7e5",
+   "document_id": "doc-e73ce4ef6e9b3b79fc5f",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0010728"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-35535",
+   "value": "2025-04-10",
+   "date": "2025-04-10",
+   "quote": "Date: 2025-04-10",
+   "locator": "table.kv row \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-719b8572dea2320d",
+   "document_id": "doc-e73ce4ef6e9b3b79fc5f",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0010728"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Ixwell Metals Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-35535",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Ixwell Metals Ltd",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f1518b5309c348dd",
+   "document_id": "doc-e73ce4ef6e9b3b79fc5f",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0010728"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-35535",
+   "value": "1384 Cooper Road; Ashby Cross",
+   "date": null,
+   "quote": "Bill to address: 1384 Cooper Road; Ashby Cross",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-66b482f283878042",
+   "document_id": "doc-e73ce4ef6e9b3b79fc5f",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0010728"
+   ],
+   "kind": "field",
+   "label": "Customer ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-35535",
+   "value": "customer-000484",
+   "date": null,
+   "quote": "Customer ID: customer-000484",
+   "locator": "table.kv row \"Customer ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-27fad7b763da1ca0",
+   "document_id": "doc-e73ce4ef6e9b3b79fc5f",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0010728"
+   ],
+   "kind": "field",
+   "label": "Customer invoice",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-35535",
+   "value": "INV-35146",
+   "date": null,
+   "quote": "Customer invoice: INV-35146",
+   "locator": "table.kv row \"Customer invoice\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-25c5c5a18fbc0ebc",
+   "document_id": "doc-e73ce4ef6e9b3b79fc5f",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0010728"
+   ],
+   "kind": "field",
+   "label": "Reason",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-35535",
+   "value": "goods returned",
+   "date": null,
+   "quote": "Reason: goods returned",
+   "locator": "table.kv row \"Reason\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6b542f833701f49a",
+   "document_id": "doc-e73ce4ef6e9b3b79fc5f",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0010728"
+   ],
+   "kind": "amount",
+   "label": "Amount credited",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-35535",
+   "value": "50253.13",
+   "date": null,
+   "quote": "Amount credited: USD 50,253.13",
+   "locator": "table.totals row \"Amount credited\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e777f992c170bcfb",
+   "document_id": "doc-e73ce4ef6e9b3b79fc5f",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0010728"
+   ],
+   "kind": "field",
+   "label": "Description",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-35535",
+   "value": "Credit against invoice INV-35146",
+   "date": null,
+   "quote": "Description: Credit against invoice INV-35146",
+   "locator": "lines 1 row 1 col \"Description\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6a6245160bb39308",
+   "document_id": "doc-e73ce4ef6e9b3b79fc5f",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0010728"
+   ],
+   "kind": "amount",
+   "label": "Amount",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-35535",
+   "value": "50253.13",
+   "date": null,
+   "quote": "Amount: 50,253.13",
+   "locator": "lines 1 row 1 col \"Amount\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6bb3d6d8d29d7452",
+   "document_id": "doc-e73ce4ef6e9b3b79fc5f",
+   "doc_kind": "credit_note",
+   "entry_ids": [
+    "GJ-2025-0010728"
+   ],
+   "kind": "line",
+   "label": "Description",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CN-35535",
+   "value": "Credit against invoice INV-35146",
+   "date": null,
+   "quote": "Credit against invoice INV-35146 | 50,253.13",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Description": "Credit against invoice INV-35146",
+    "Amount": "50253.13"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

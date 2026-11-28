@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-5beb8efeca80b3d85528",
+ "filename": "account_holder-ACCT-807921294898.html",
+ "sha256": "c9c602d5b81aa6d4f3af840405c495f3e7ad24575dd0243b584f7878b8a23850",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-9abc80d601a13921",
+   "document_id": "doc-5beb8efeca80b3d85528",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-807921294898",
+   "value": "ACCT-807921294898",
+   "date": null,
+   "quote": "Account: ACCT-807921294898",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c380614289c20087",
+   "document_id": "doc-5beb8efeca80b3d85528",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Dellbrook Studio Factoring",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-807921294898",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Dellbrook Studio Factoring",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5de44f7cc73e562f",
+   "document_id": "doc-5beb8efeca80b3d85528",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-807921294898",
+   "value": "3306 Granary Street; Harlow Bay",
+   "date": null,
+   "quote": "Holder address: 3306 Granary Street; Harlow Bay",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c885a847d3706a6e",
+   "document_id": "doc-5beb8efeca80b3d85528",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-807921294898",
+   "value": "Eastmere Savings Bank",
+   "date": null,
+   "quote": "Bank: Eastmere Savings Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

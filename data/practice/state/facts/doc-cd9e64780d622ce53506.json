@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-cd9e64780d622ce53506",
+ "filename": "payee_setup-ACCT-234511612554.html",
+ "sha256": "e5ea5d76c807507a9409f0fe7e800c578e41470582bc4dfc1d2bff0e5b0f1417",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-162dc0deb1dcc660",
+   "document_id": "doc-cd9e64780d622ce53506",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-234511612554",
+   "value": "ACCT-234511612554",
+   "date": null,
+   "quote": "Account: ACCT-234511612554",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8150984eb14ff95b",
+   "document_id": "doc-cd9e64780d622ce53506",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Kilview Radiation Electronics Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-234511612554",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Kilview Radiation Electronics Co",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f6968bdc392d6cb9",
+   "document_id": "doc-cd9e64780d622ce53506",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-234511612554",
+   "value": "4857 Foundry Avenue; Brightwater",
+   "date": null,
+   "quote": "Address as keyed: 4857 Foundry Avenue; Brightwater",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8809deda54ddfc86",
+   "document_id": "doc-cd9e64780d622ce53506",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-234511612554",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-371612badc5f1d37",
+   "document_id": "doc-cd9e64780d622ce53506",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-234511612554",
+   "value": "2025-02-04",
+   "date": "2025-02-04",
+   "quote": "First paid on: 2025-02-04",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3f6a0a57130da25e",
+   "document_id": "doc-cd9e64780d622ce53506",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-234511612554",
+   "value": "GJ-2025-0003289",
+   "date": null,
+   "quote": "First payment: GJ-2025-0003289",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

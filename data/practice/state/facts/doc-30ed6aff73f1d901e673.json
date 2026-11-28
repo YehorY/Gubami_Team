@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-30ed6aff73f1d901e673",
+ "filename": "payee_setup-ACCT-729121992105.html",
+ "sha256": "353930f47dddefd8c356b0f24c06a64363f8407242f4474361bc926e570ca1d0",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-08ab96288b9a142b",
+   "document_id": "doc-30ed6aff73f1d901e673",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-729121992105",
+   "value": "ACCT-729121992105",
+   "date": null,
+   "quote": "Account: ACCT-729121992105",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c33d56051c2d65bb",
+   "document_id": "doc-30ed6aff73f1d901e673",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Northmill Seals LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-729121992105",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Northmill Seals LLC",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f8c7161de1efe282",
+   "document_id": "doc-30ed6aff73f1d901e673",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-729121992105",
+   "value": "5624 Rowan Avenue; Port Sorrel",
+   "date": null,
+   "quote": "Address as keyed: 5624 Rowan Avenue; Port Sorrel",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-07d3972e4636b99c",
+   "document_id": "doc-30ed6aff73f1d901e673",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-729121992105",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f3d471056bb4c417",
+   "document_id": "doc-30ed6aff73f1d901e673",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-729121992105",
+   "value": "2025-01-21",
+   "date": "2025-01-21",
+   "quote": "First paid on: 2025-01-21",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6ebbae366d9587c9",
+   "document_id": "doc-30ed6aff73f1d901e673",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-729121992105",
+   "value": "GJ-2025-0001586",
+   "date": null,
+   "quote": "First payment: GJ-2025-0001586",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

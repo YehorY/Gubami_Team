@@ -1,0 +1,263 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-f91b16a979f28c5ff0b1",
+ "filename": "entry_correspondence-21151.html",
+ "sha256": "a599444ec32d14665ddb406a9632ffe578681d6feebc0934799b3323cc65f246",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-482b4cd1a7f3a3f3",
+   "document_id": "doc-f91b16a979f28c5ff0b1",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0021151",
+   "value": "GJ-2025-0021151, GJ-2025-0026527, 475133, PO-63611, supplier-00194",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0021151, GJ-2025-0026527, 475133, PO-63611, supplier-00194",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-398f05c67a27928c",
+   "document_id": "doc-f91b16a979f28c5ff0b1",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0021151",
+   "value": "2",
+   "date": null,
+   "quote": "Messages found: 2",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bb2930208b796c04",
+   "document_id": "doc-f91b16a979f28c5ff0b1",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0021151",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-23e6373cc76843a8",
+   "document_id": "doc-f91b16a979f28c5ff0b1",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Aisha A. Langwell (p-00117)",
+   "value": "Payment status PO-62118",
+   "date": "2025-04-21",
+   "quote": "The supplier is asking when PO-62118 will be paid. Which run is it in?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Payment status PO-62118",
+    "At": "2025-04-21T10:55",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Aisha A. Langwell (p-00117)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-139589b3cffe5b7c",
+   "document_id": "doc-f91b16a979f28c5ff0b1",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Aisha A. Langwell",
+   "person_id": "p-00117",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Payment status PO-62118",
+   "date": "2025-04-21",
+   "quote": "The supplier is asking when PO-62118 will be paid. Which run is it in?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Payment status PO-62118",
+    "At": "2025-04-21T10:55",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Aisha A. Langwell (p-00117)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-604297f45f8f319c",
+   "document_id": "doc-f91b16a979f28c5ff0b1",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Aisha A. Langwell (p-00117)",
+   "value": "Payment status PO-62122",
+   "date": "2025-04-21",
+   "quote": "The supplier is asking when PO-62122 will be paid. Which run is it in?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Payment status PO-62122",
+    "At": "2025-04-21T16:02",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Aisha A. Langwell (p-00117)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-58a6fddeb797aaf5",
+   "document_id": "doc-f91b16a979f28c5ff0b1",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Aisha A. Langwell",
+   "person_id": "p-00117",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Payment status PO-62122",
+   "date": "2025-04-21",
+   "quote": "The supplier is asking when PO-62122 will be paid. Which run is it in?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Payment status PO-62122",
+    "At": "2025-04-21T16:02",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Aisha A. Langwell (p-00117)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6a225d68648fe01c",
+   "document_id": "doc-f91b16a979f28c5ff0b1",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "The supplier",
+   "value": "States that the supplier is asking when PO-62118 will be paid.",
+   "date": "2025-04-21",
+   "quote": "The supplier is asking when PO-62118 will be paid.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3476d7be44298ec2",
+   "document_id": "doc-f91b16a979f28c5ff0b1",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "The supplier",
+   "value": "States that the supplier is asking when PO-62122 will be paid.",
+   "date": "2025-04-21",
+   "quote": "The supplier is asking when PO-62122 will be paid.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:16:12Z",
+   "sha256": "a599444ec32d14665ddb406a9632ffe578681d6feebc0934799b3323cc65f246",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick (p-00159)",
+     "label": null,
+     "value": "States that the supplier is asking when PO-62118 will be paid.",
+     "counterparty": "The supplier",
+     "date": "2025-04-21 10:55",
+     "quote": "The supplier is asking when PO-62118 will be paid.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick (p-00159)",
+     "label": null,
+     "value": "States that the supplier is asking when PO-62122 will be paid.",
+     "counterparty": "The supplier",
+     "date": "2025-04-21 16:02",
+     "quote": "The supplier is asking when PO-62122 will be paid.",
+     "message_index": 2
+    }
+   ]
+  }
+ }
+}

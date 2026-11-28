@@ -1,0 +1,110 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-96993e6e93c9ad392bca",
+ "filename": "vendor_change_history-supplier-00113.csv",
+ "sha256": "e3c50522a620f0a2e878d7dce352c135639bff85c34b6b3c7a5c72e79725b83c",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-dd401f19b7cae7ed",
+   "document_id": "doc-96993e6e93c9ad392bca",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0003726",
+    "GJ-2025-0020653",
+    "GJ-2025-0040032"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00113",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b4f12bd84a4b00f8",
+   "document_id": "doc-96993e6e93c9ad392bca",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0003726",
+    "GJ-2025-0020653",
+    "GJ-2025-0040032"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00113",
+   "value": "supplier-00113",
+   "date": null,
+   "quote": "Supplier ID: supplier-00113",
+   "locator": "header \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e0fa00c5aae849b2",
+   "document_id": "doc-96993e6e93c9ad392bca",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0003726",
+    "GJ-2025-0020653",
+    "GJ-2025-0040032"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Zenmont Actuators LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00113",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Zenmont Actuators LLC",
+   "locator": "header \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ac739be1e2c38b43",
+   "document_id": "doc-96993e6e93c9ad392bca",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0003726",
+    "GJ-2025-0020653",
+    "GJ-2025-0040032"
+   ],
+   "kind": "date",
+   "label": "Onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00113",
+   "value": "2024-11-12",
+   "date": "2024-11-12",
+   "quote": "Onboarded on: 2024-11-12",
+   "locator": "header \"Onboarded on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

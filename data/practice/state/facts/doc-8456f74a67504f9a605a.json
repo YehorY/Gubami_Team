@@ -1,0 +1,330 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-8456f74a67504f9a605a",
+ "filename": "registry_extract-REG-63986358.html",
+ "sha256": "0509f1e32cb75f7aabe70b50fe028e0006ef9a14b616b9fa9e2d93b0ea8f6300",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-2d2e8572d582645b",
+   "document_id": "doc-8456f74a67504f9a605a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040757"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Ardoch",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63986358",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Ardoch",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2ee18cf3ad43156b",
+   "document_id": "doc-8456f74a67504f9a605a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040757"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63986358",
+   "value": "REG-63986358",
+   "date": null,
+   "quote": "Registration number: REG-63986358",
+   "locator": "inline \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-35371123ff5c3eaa",
+   "document_id": "doc-8456f74a67504f9a605a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040757"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Zimington Ore Processing Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63986358",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Zimington Ore Processing Corp",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cd290db38e090595",
+   "document_id": "doc-8456f74a67504f9a605a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040757"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63986358",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-39a53ac2675207d6",
+   "document_id": "doc-8456f74a67504f9a605a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040757"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63986358",
+   "value": "State of Ardoch",
+   "date": null,
+   "quote": "Jurisdiction: State of Ardoch",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f3de6a6e508d9c50",
+   "document_id": "doc-8456f74a67504f9a605a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040757"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63986358",
+   "value": "2008-10-09",
+   "date": "2008-10-09",
+   "quote": "Incorporated on: October 9, 2008",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9485b33b0f3173ee",
+   "document_id": "doc-8456f74a67504f9a605a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040757"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63986358",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c3376f494ab0141c",
+   "document_id": "doc-8456f74a67504f9a605a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040757"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63986358",
+   "value": "2977 Foundry Lane; Ashby Cross",
+   "date": null,
+   "quote": "Registered address: 2977 Foundry Lane; Ashby Cross",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-09f4d73d9fe7a112",
+   "document_id": "doc-8456f74a67504f9a605a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040757"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Odile A. Oakworth",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Zimington Ore Processing Corp",
+   "value": "100 percent",
+   "date": "2008-10-09",
+   "quote": "Odile A. Oakworth | 100 percent | October 9, 2008",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Odile A. Oakworth",
+    "Holding": "100 percent",
+    "Since": "2008-10-09"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4f284f43b46e7261",
+   "document_id": "doc-8456f74a67504f9a605a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040757"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63986358",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Shareholders\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-11b6ab85def5e550",
+   "document_id": "doc-8456f74a67504f9a605a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040757"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63986358",
+   "value": "2008-10-09",
+   "date": "2008-10-09",
+   "quote": "Since: October 9, 2008",
+   "locator": "lines \"Shareholders\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f31e78c9d2c948b0",
+   "document_id": "doc-8456f74a67504f9a605a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040757"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Odile A. Oakworth",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Zimington Ore Processing Corp",
+   "value": "director",
+   "date": "2008-10-09",
+   "quote": "Odile A. Oakworth | director | October 9, 2008",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Odile A. Oakworth",
+    "Role": "director",
+    "Appointed on": "2008-10-09"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cbe921d84de5c7a1",
+   "document_id": "doc-8456f74a67504f9a605a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040757"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63986358",
+   "value": "director",
+   "date": null,
+   "quote": "Role: director",
+   "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-27060a1c896a508c",
+   "document_id": "doc-8456f74a67504f9a605a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040757"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-63986358",
+   "value": "2008-10-09",
+   "date": "2008-10-09",
+   "quote": "Appointed on: October 9, 2008",
+   "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

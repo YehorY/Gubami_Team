@@ -1,0 +1,290 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-d411c4e7ab661e74c138",
+ "filename": "journal_voucher-16371.csv",
+ "sha256": "14b009f73f477868a909b5cf53a5ac6bd72d60fc35c0d850c01e448d8005a5bf",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-d04e1657247314e9",
+   "document_id": "doc-d411c4e7ab661e74c138",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0016371"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001199",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5caa6d086f250304",
+   "document_id": "doc-d411c4e7ab661e74c138",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0016371"
+   ],
+   "kind": "field",
+   "label": "Voucher",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001199",
+   "value": "JV-001199",
+   "date": null,
+   "quote": "Voucher: JV-001199",
+   "locator": "header \"Voucher\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-250bbbeda5a06650",
+   "document_id": "doc-d411c4e7ab661e74c138",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0016371"
+   ],
+   "kind": "date",
+   "label": "Posting date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001199",
+   "value": "2025-05-28",
+   "date": "2025-05-28",
+   "quote": "Posting date: 2025-05-28",
+   "locator": "header \"Posting date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-52b354a6eb67ef95",
+   "document_id": "doc-d411c4e7ab661e74c138",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0016371"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001199",
+   "value": "GJ-2025-0016371",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0016371",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b85ff3bd907de0e7",
+   "document_id": "doc-d411c4e7ab661e74c138",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0016371"
+   ],
+   "kind": "field",
+   "label": "Journal type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001199",
+   "value": "bank_interest",
+   "date": null,
+   "quote": "Journal type: bank_interest",
+   "locator": "header \"Journal type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d57a8c6273ff7508",
+   "document_id": "doc-d411c4e7ab661e74c138",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0016371"
+   ],
+   "kind": "field",
+   "label": "Purpose",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001199",
+   "value": "Interest per bank statement",
+   "date": null,
+   "quote": "Purpose: Interest per bank statement",
+   "locator": "header \"Purpose\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e2bc4c7f48d92162",
+   "document_id": "doc-d411c4e7ab661e74c138",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0016371"
+   ],
+   "kind": "field",
+   "label": "Reason",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001199",
+   "value": "Interest per bank statement",
+   "date": null,
+   "quote": "Reason: Interest per bank statement",
+   "locator": "header \"Reason\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-df3fcda3aa58fc73",
+   "document_id": "doc-d411c4e7ab661e74c138",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0016371"
+   ],
+   "kind": "prepared_by",
+   "label": "Prepared by",
+   "subject_name": "SYSTEM",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001199",
+   "value": null,
+   "date": null,
+   "quote": "Prepared by: SYSTEM",
+   "locator": "header \"Prepared by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-56f0a8b6f8f42a7c",
+   "document_id": "doc-d411c4e7ab661e74c138",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0016371"
+   ],
+   "kind": "field",
+   "label": "Approval route",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001199",
+   "value": "workflow",
+   "date": null,
+   "quote": "Approval route: workflow",
+   "locator": "header \"Approval route\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1c90f1f3d276aa5b",
+   "document_id": "doc-d411c4e7ab661e74c138",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0016371"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001199",
+   "value": "CASH 001 Cash",
+   "date": null,
+   "quote": "CASH 001 Cash | 43.29 | ",
+   "locator": "table 1 row 1",
+   "details": {
+    "Account": "CASH 001 Cash",
+    "Debit": "43.29",
+    "Credit": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a2d534307ad23380",
+   "document_id": "doc-d411c4e7ab661e74c138",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0016371"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001199",
+   "value": "INTEREST 001 Interest income",
+   "date": null,
+   "quote": "INTEREST 001 Interest income |  | 43.29",
+   "locator": "table 1 row 2",
+   "details": {
+    "Account": "INTEREST 001 Interest income",
+    "Debit": "",
+    "Credit": "43.29"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-17ee2e25d56de0c6",
+   "document_id": "doc-d411c4e7ab661e74c138",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0016371"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001199",
+   "value": "Total",
+   "date": null,
+   "quote": "Total | 43.29 | 43.29",
+   "locator": "table 1 row 3",
+   "details": {
+    "Account": "Total",
+    "Debit": "43.29",
+    "Credit": "43.29"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,468 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-64fa2b82029d90dc383a",
+ "filename": "purchase_order-42922.html",
+ "sha256": "ab631f0c56b040c63c5c7bbd077c22c94b58ca9a823b78f5e4f2b8e7b0a9e884",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-8e59429b88598f48",
+   "document_id": "doc-64fa2b82029d90dc383a",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f34f3b4dc50cf727",
+   "document_id": "doc-64fa2b82029d90dc383a",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": "PO-67075",
+   "date": null,
+   "quote": "No.: PO-67075",
+   "locator": "table.kv row \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-94219b58004fc180",
+   "document_id": "doc-64fa2b82029d90dc383a",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "date",
+   "label": "Order date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": "2026-01-03",
+   "date": "2026-01-03",
+   "quote": "Order date: 2026-01-03",
+   "locator": "table.kv row \"Order date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2fe5274b6640fbd7",
+   "document_id": "doc-64fa2b82029d90dc383a",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Estshire Composites Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Estshire Composites Ltd",
+   "locator": "party \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-79ac39215f18b437",
+   "document_id": "doc-64fa2b82029d90dc383a",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "address",
+   "label": "Supplier address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": "7122 Chapel Street; Eastmere; REG-85440780",
+   "date": null,
+   "quote": "Supplier address: 7122 Chapel Street; Eastmere; REG-85440780",
+   "locator": "party \"Supplier\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ea1fffda029f0e66",
+   "document_id": "doc-64fa2b82029d90dc383a",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "party",
+   "label": "Ship to",
+   "subject_name": "Fabrication plant",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": null,
+   "date": null,
+   "quote": "Ship to: Fabrication plant",
+   "locator": "party \"Ship to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9e9a7087481278bf",
+   "document_id": "doc-64fa2b82029d90dc383a",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "address",
+   "label": "Ship to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": "3768 Meadow Lane; Eastmere",
+   "date": null,
+   "quote": "Ship to address: 3768 Meadow Lane; Eastmere",
+   "locator": "party \"Ship to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2a79af3701b196db",
+   "document_id": "doc-64fa2b82029d90dc383a",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": "supplier-00066",
+   "date": null,
+   "quote": "Supplier ID: supplier-00066",
+   "locator": "table.kv row \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7cef56e05eab05c2",
+   "document_id": "doc-64fa2b82029d90dc383a",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "table.kv row \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6ed413791d8c8a53",
+   "document_id": "doc-64fa2b82029d90dc383a",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "requested_by",
+   "label": "Requested by",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "PO-67075",
+   "value": null,
+   "date": null,
+   "quote": "Requested by: Omar S. Stockwick (p-00012)",
+   "locator": "table.kv row \"Requested by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5ccc6d03d2bd98bb",
+   "document_id": "doc-64fa2b82029d90dc383a",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": "45 days",
+   "date": null,
+   "quote": "Payment terms: 45 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2c439c68d5064b4a",
+   "document_id": "doc-64fa2b82029d90dc383a",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "field",
+   "label": "Delivery terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": "CPT buyer site",
+   "date": null,
+   "quote": "Delivery terms: CPT buyer site",
+   "locator": "table.kv row \"Delivery terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7043d64696531194",
+   "document_id": "doc-64fa2b82029d90dc383a",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "amount",
+   "label": "Order total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": "2630.19",
+   "date": null,
+   "quote": "Order total: USD 2,630.19",
+   "locator": "table.totals row \"Order total\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b662fac78af33571",
+   "document_id": "doc-64fa2b82029d90dc383a",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": "S00066-05",
+   "date": null,
+   "quote": "S00066-05 | Honeycomb core Grade 1 | 30 kg | 46.37 | 1,391.10",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00066-05",
+    "Description": "Honeycomb core Grade 1",
+    "Quantity": "30 kg",
+    "Unit price": "46.37",
+    "Amount": "1391.10"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c0c9782fc20aac4d",
+   "document_id": "doc-64fa2b82029d90dc383a",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": "S00066-02",
+   "date": null,
+   "quote": "S00066-02 | Prepreg roll Grade 5 | 29 kg | 29.30 | 849.70",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00066-02",
+    "Description": "Prepreg roll Grade 5",
+    "Quantity": "29 kg",
+    "Unit price": "29.30",
+    "Amount": "849.70"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1107939d144f28da",
+   "document_id": "doc-64fa2b82029d90dc383a",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": "S00066-04",
+   "date": null,
+   "quote": "S00066-04 | Carbon fibre panel Series 2 | 8 each | 22.78 | 182.24",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00066-04",
+    "Description": "Carbon fibre panel Series 2",
+    "Quantity": "8 each",
+    "Unit price": "22.78",
+    "Amount": "182.24"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-119890c1ffaed216",
+   "document_id": "doc-64fa2b82029d90dc383a",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": "S00066-03",
+   "date": null,
+   "quote": "S00066-03 | Tether fibre spool Grade 5 | 7 kg | 17.64 | 123.48",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "S00066-03",
+    "Description": "Tether fibre spool Grade 5",
+    "Quantity": "7 kg",
+    "Unit price": "17.64",
+    "Amount": "123.48"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cef5ae017146af91",
+   "document_id": "doc-64fa2b82029d90dc383a",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": "S00066-01",
+   "date": null,
+   "quote": "S00066-01 | Tether fibre spool Grade 2 | 4 kg | 17.17 | 68.68",
+   "locator": "lines 1 row 5",
+   "details": {
+    "Item": "S00066-01",
+    "Description": "Tether fibre spool Grade 2",
+    "Quantity": "4 kg",
+    "Unit price": "17.17",
+    "Amount": "68.68"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-683dfad514d72a0c",
+   "document_id": "doc-64fa2b82029d90dc383a",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2026-0042922"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-67075",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 14.99 | 14.99",
+   "locator": "lines 1 row 6",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "14.99",
+    "Amount": "14.99"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

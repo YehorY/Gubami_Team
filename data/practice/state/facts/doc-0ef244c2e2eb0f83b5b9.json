@@ -1,0 +1,204 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-0ef244c2e2eb0f83b5b9",
+ "filename": "expense_claims_list-p-00084.csv",
+ "sha256": "c73083c28ac8c2bb61935a3940028060220efc5950e7bb0b94ff2098a4d8af7d",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-a5dce26741cd24d7",
+   "document_id": "doc-0ef244c2e2eb0f83b5b9",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0015343"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00084",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-37af9753593d2c46",
+   "document_id": "doc-0ef244c2e2eb0f83b5b9",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0015343"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": "926389",
+   "date": null,
+   "quote": "Employee number: 926389",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-43ecc9629e547e9a",
+   "document_id": "doc-0ef244c2e2eb0f83b5b9",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0015343"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": null,
+   "date": null,
+   "quote": "Name: Esme Y. Hartman",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e91489e9010a2144",
+   "document_id": "doc-0ef244c2e2eb0f83b5b9",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0015343"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": "p-00084",
+   "date": null,
+   "quote": "Person ID: p-00084",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ac0504b9bcdde9c5",
+   "document_id": "doc-0ef244c2e2eb0f83b5b9",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0015343"
+   ],
+   "kind": "field",
+   "label": "Page",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": "1",
+   "date": null,
+   "quote": "Page: 1",
+   "locator": "header \"Page\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ae593dc7514f2912",
+   "document_id": "doc-0ef244c2e2eb0f83b5b9",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0015343"
+   ],
+   "kind": "field",
+   "label": "Further pages",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": "no",
+   "date": null,
+   "quote": "Further pages: no",
+   "locator": "header \"Further pages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-228a27449efcfa10",
+   "document_id": "doc-0ef244c2e2eb0f83b5b9",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0015343"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "EC-5856",
+   "value": null,
+   "date": "2025-05-16",
+   "quote": "EC-5856 | 2025-05-16 | 33.58 | Callum E. Northwood (p-00019) | 2025-05-21 | GJ-2025-0015343",
+   "locator": "table 1 row 1 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5856",
+    "Submitted on": "2025-05-16",
+    "Amount": "33.58",
+    "Approved by": "Callum E. Northwood (p-00019)",
+    "Reimbursed on": "2025-05-21",
+    "Journal entry": "GJ-2025-0015343"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-691dc24c0436c27c",
+   "document_id": "doc-0ef244c2e2eb0f83b5b9",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0015343"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "EC-6541",
+   "value": null,
+   "date": "2025-09-10",
+   "quote": "EC-6541 | 2025-09-10 | 10.50 | Callum E. Northwood (p-00019) | 2025-09-15 | GJ-2025-0028537",
+   "locator": "table 1 row 2 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6541",
+    "Submitted on": "2025-09-10",
+    "Amount": "10.50",
+    "Approved by": "Callum E. Northwood (p-00019)",
+    "Reimbursed on": "2025-09-15",
+    "Journal entry": "GJ-2025-0028537"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

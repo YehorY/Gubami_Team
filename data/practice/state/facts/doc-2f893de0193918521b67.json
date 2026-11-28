@@ -1,0 +1,312 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-2f893de0193918521b67",
+ "filename": "registry_extract-REG-21588556.html",
+ "sha256": "7ca8976b0d2acb162d4814d2dc98d9b13948487509f36130334937bb2594ebd8",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-4af8b851f24313f7",
+   "document_id": "doc-2f893de0193918521b67",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Calder",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-21588556",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Calder",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-29a20df8b7a78b77",
+   "document_id": "doc-2f893de0193918521b67",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-21588556",
+   "value": "REG-21588556",
+   "date": null,
+   "quote": "Registration number: REG-21588556",
+   "locator": "inline \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-09863298c385de3d",
+   "document_id": "doc-2f893de0193918521b67",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Rinhaven Castings Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-21588556",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Rinhaven Castings Corp",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7212baa49d708d7f",
+   "document_id": "doc-2f893de0193918521b67",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-21588556",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5eead34e7b0de27d",
+   "document_id": "doc-2f893de0193918521b67",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-21588556",
+   "value": "State of Calder",
+   "date": null,
+   "quote": "Jurisdiction: State of Calder",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5436cec25bc1edcb",
+   "document_id": "doc-2f893de0193918521b67",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-21588556",
+   "value": "1996-01-18",
+   "date": "1996-01-18",
+   "quote": "Incorporated on: 01/18/1996",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-91a74ca5f6eb5438",
+   "document_id": "doc-2f893de0193918521b67",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-21588556",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-024a1a5147a38cf0",
+   "document_id": "doc-2f893de0193918521b67",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-21588556",
+   "value": "3834 Cooper Street; Brightwater",
+   "date": null,
+   "quote": "Registered address: 3834 Cooper Street; Brightwater",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4994f43fcb5036de",
+   "document_id": "doc-2f893de0193918521b67",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Peter S. Fairwell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Rinhaven Castings Corp",
+   "value": "50 percent",
+   "date": "1996-01-18",
+   "quote": "Peter S. Fairwell | 50 percent | 01/18/1996",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Peter S. Fairwell",
+    "Holding": "50 percent",
+    "Since": "1996-01-18"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-553a84a11f0a1f4c",
+   "document_id": "doc-2f893de0193918521b67",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Signe G. Stancombe",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Rinhaven Castings Corp",
+   "value": "50 percent",
+   "date": "1996-01-18",
+   "quote": "Signe G. Stancombe | 50 percent | 01/18/1996",
+   "locator": "lines \"Shareholders\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Signe G. Stancombe",
+    "Holding": "50 percent",
+    "Since": "1996-01-18"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5a8cc38209489cbd",
+   "document_id": "doc-2f893de0193918521b67",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Signe G. Stancombe",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Rinhaven Castings Corp",
+   "value": "director",
+   "date": "1996-01-18",
+   "quote": "Signe G. Stancombe | director | 01/18/1996",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Signe G. Stancombe",
+    "Role": "director",
+    "Appointed on": "1996-01-18"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3878d69943911ab8",
+   "document_id": "doc-2f893de0193918521b67",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-21588556",
+   "value": "director",
+   "date": null,
+   "quote": "Role: director",
+   "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e9351e6a1df90bea",
+   "document_id": "doc-2f893de0193918521b67",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-21588556",
+   "value": "1996-01-18",
+   "date": "1996-01-18",
+   "quote": "Appointed on: 01/18/1996",
+   "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

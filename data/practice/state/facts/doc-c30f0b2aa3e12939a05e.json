@@ -1,0 +1,332 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-c30f0b2aa3e12939a05e",
+ "filename": "goods_receipt-38688.html",
+ "sha256": "2aea0c56850d988032079bc89dc5d8ae3304fada9e08e12474f9e499d99de982",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-5ba11e193517eb15",
+   "document_id": "doc-c30f0b2aa3e12939a05e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0038688"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66411",
+   "value": "PO-66411",
+   "date": null,
+   "quote": "Purchase order: PO-66411",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c08addeda6e14dc4",
+   "document_id": "doc-c30f0b2aa3e12939a05e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0038688"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66411",
+   "value": "2025-11-29",
+   "date": "2025-11-29",
+   "quote": "Accepted on: 2025-11-29",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-052ab75216bf96df",
+   "document_id": "doc-c30f0b2aa3e12939a05e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0038688"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Junbar Optics LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66411",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Junbar Optics LLC",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dc392440d99f09d8",
+   "document_id": "doc-c30f0b2aa3e12939a05e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0038688"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66411",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-29f15c203e05ae41",
+   "document_id": "doc-c30f0b2aa3e12939a05e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0038688"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "PO-66411",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Tara C. Hartwood (p-00155)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8d937b7b54556c55",
+   "document_id": "doc-c30f0b2aa3e12939a05e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0038688"
+   ],
+   "kind": "date",
+   "label": "Stores log entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66411",
+   "value": "2025-11-29",
+   "date": "2025-11-29",
+   "quote": "Stores log entry: 2025-11-29",
+   "locator": "lines 1 row 1 col \"Stores log entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bf22e052630fccc0",
+   "document_id": "doc-c30f0b2aa3e12939a05e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0038688"
+   ],
+   "kind": "logged_by",
+   "label": "Logged by",
+   "subject_name": "Fatima W. Winwick",
+   "person_id": "p-00265",
+   "resolution": "id",
+   "counterparty": "PO-66411",
+   "value": null,
+   "date": "2025-11-29",
+   "quote": "2025-11-29 | Fatima W. Winwick (p-00265) | BAY-09 | Road | Spares depot",
+   "locator": "lines 1 row 1 col \"Logged by\"",
+   "details": {
+    "Stores log entry": "2025-11-29",
+    "Logged by": "Fatima W. Winwick (p-00265)",
+    "Bay": "BAY-09",
+    "Carrier": "Road",
+    "Site": "Spares depot"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-169b2c5a0504c417",
+   "document_id": "doc-c30f0b2aa3e12939a05e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0038688"
+   ],
+   "kind": "field",
+   "label": "Bay",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66411",
+   "value": "BAY-09",
+   "date": null,
+   "quote": "Bay: BAY-09",
+   "locator": "lines 1 row 1 col \"Bay\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-149ba063e6ebe94e",
+   "document_id": "doc-c30f0b2aa3e12939a05e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0038688"
+   ],
+   "kind": "field",
+   "label": "Carrier",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66411",
+   "value": "Road",
+   "date": null,
+   "quote": "Carrier: Road",
+   "locator": "lines 1 row 1 col \"Carrier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d9f91813e66c5ea1",
+   "document_id": "doc-c30f0b2aa3e12939a05e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0038688"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66411",
+   "value": "Spares depot",
+   "date": null,
+   "quote": "Site: Spares depot",
+   "locator": "lines 1 row 1 col \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-df73ee4e5d30a8a2",
+   "document_id": "doc-c30f0b2aa3e12939a05e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0038688"
+   ],
+   "kind": "field",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66411",
+   "value": "S00008-04",
+   "date": null,
+   "quote": "Item: S00008-04",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Item\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ebd6d7dc298e2054",
+   "document_id": "doc-c30f0b2aa3e12939a05e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0038688"
+   ],
+   "kind": "field",
+   "label": "Description",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66411",
+   "value": "Spectrometer grating Type A",
+   "date": null,
+   "quote": "Description: Spectrometer grating Type A",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Description\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-89f38d42193c970f",
+   "document_id": "doc-c30f0b2aa3e12939a05e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0038688"
+   ],
+   "kind": "field",
+   "label": "Quantity",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66411",
+   "value": "929 each",
+   "date": null,
+   "quote": "Quantity: 929 each",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Quantity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a64f6848d9b5e77e",
+   "document_id": "doc-c30f0b2aa3e12939a05e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0038688"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66411",
+   "value": "S00008-04",
+   "date": null,
+   "quote": "S00008-04 | Spectrometer grating Type A | 929 each",
+   "locator": "lines \"Items logged by stores\" row 1",
+   "details": {
+    "Item": "S00008-04",
+    "Description": "Spectrometer grating Type A",
+    "Quantity": "929 each"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

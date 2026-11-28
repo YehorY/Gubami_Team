@@ -1,0 +1,1899 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-fe09823036a29ba4a7cf",
+ "filename": "entry_correspondence-7794.html",
+ "sha256": "b7e61c453aa498e8ef3f21095d8253d04fdbd3def1c2ae2532f8de2c12db6f25",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-f76211b817ce0a6f",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0007794",
+   "value": "GJ-2025-0007794, GJ-2025-0007121, 700052, PO-61343, supplier-00002",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0007794, GJ-2025-0007121, 700052, PO-61343, supplier-00002",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1c4db14fb86669bc",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0007794",
+   "value": "24",
+   "date": null,
+   "quote": "Messages found: 24",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-00dc875b3e33231b",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0007794",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b70ff89331173df9",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Payment status PO-60206",
+   "date": "2025-01-03",
+   "quote": "The supplier is asking when PO-60206 will be paid. Which run is it in?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Payment status PO-60206",
+    "At": "2025-01-03T17:09",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-740cc60a02a1dfab",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Payment status PO-60206",
+   "date": "2025-01-03",
+   "quote": "The supplier is asking when PO-60206 will be paid. Which run is it in?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Payment status PO-60206",
+    "At": "2025-01-03T17:09",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-17afa741f3017b72",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Payment status PO-60575",
+   "date": "2025-01-28",
+   "quote": "The supplier is asking when PO-60575 will be paid. Which run is it in?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Payment status PO-60575",
+    "At": "2025-01-28T11:03",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b2eaec9dba847051",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Payment status PO-60575",
+   "date": "2025-01-28",
+   "quote": "The supplier is asking when PO-60575 will be paid. Which run is it in?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Payment status PO-60575",
+    "At": "2025-01-28T11:03",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-756752228efd8b04",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Payment status PO-60870",
+   "date": "2025-02-12",
+   "quote": "The supplier is asking when PO-60870 will be paid. Which run is it in?",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Payment status PO-60870",
+    "At": "2025-02-12T17:28",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0a0f79d8aa281087",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Payment status PO-60870",
+   "date": "2025-02-12",
+   "quote": "The supplier is asking when PO-60870 will be paid. Which run is it in?",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Payment status PO-60870",
+    "At": "2025-02-12T17:28",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-92026b165ac9b875",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Payment status 986743",
+   "date": "2025-02-26",
+   "quote": "The supplier is asking when 986743 will be paid. Which run is it in?",
+   "locator": "msg 4",
+   "details": {
+    "Subject": "Payment status 986743",
+    "At": "2025-02-26T12:32",
+    "From": "Vera D. Cromton (p-00277)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b9099def5f529b70",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Payment status 986743",
+   "date": "2025-02-26",
+   "quote": "The supplier is asking when 986743 will be paid. Which run is it in?",
+   "locator": "msg 4",
+   "details": {
+    "Subject": "Payment status 986743",
+    "At": "2025-02-26T12:32",
+    "From": "Vera D. Cromton (p-00277)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6c651474c826e5b7",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Receipt confirmation PO-61218",
+   "date": "2025-03-04",
+   "quote": "Please confirm the goods or services for PO-61218 were received so the invoice can be released.",
+   "locator": "msg 5",
+   "details": {
+    "Subject": "Receipt confirmation PO-61218",
+    "At": "2025-03-04T10:37",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-20cac52aa9387069",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Receipt confirmation PO-61218",
+   "date": "2025-03-04",
+   "quote": "Please confirm the goods or services for PO-61218 were received so the invoice can be released.",
+   "locator": "msg 5",
+   "details": {
+    "Subject": "Receipt confirmation PO-61218",
+    "At": "2025-03-04T10:37",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4d19b5591873ddf6",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Please prioritise PO-61401",
+   "date": "2025-03-13",
+   "quote": "Please prioritise PO-61401 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 6",
+   "details": {
+    "Subject": "Please prioritise PO-61401",
+    "At": "2025-03-13T15:45",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5ec9f04a6f5fee94",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Please prioritise PO-61401",
+   "date": "2025-03-13",
+   "quote": "Please prioritise PO-61401 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 6",
+   "details": {
+    "Subject": "Please prioritise PO-61401",
+    "At": "2025-03-13T15:45",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2a6464a7264999fd",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Re: Deliveries Zimgate Bearings LLC",
+   "date": "2025-03-14",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 7",
+   "details": {
+    "Subject": "Re: Deliveries Zimgate Bearings LLC",
+    "At": "2025-03-14T13:25",
+    "From": "Vera D. Cromton (p-00277)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5e01ca0d79dd9cb6",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Re: Deliveries Zimgate Bearings LLC",
+   "date": "2025-03-14",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 7",
+   "details": {
+    "Subject": "Re: Deliveries Zimgate Bearings LLC",
+    "At": "2025-03-14T13:25",
+    "From": "Vera D. Cromton (p-00277)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8afaadf42dcb9c39",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Deliveries Zimgate Bearings LLC",
+   "date": "2025-03-14",
+   "quote": "No delivery from Zimgate Bearings LLC has been booked through stores this month. Where is it being received?",
+   "locator": "msg 8",
+   "details": {
+    "Subject": "Deliveries Zimgate Bearings LLC",
+    "At": "2025-03-14T13:44",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-13d0833a7fae932f",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Deliveries Zimgate Bearings LLC",
+   "date": "2025-03-14",
+   "quote": "No delivery from Zimgate Bearings LLC has been booked through stores this month. Where is it being received?",
+   "locator": "msg 8",
+   "details": {
+    "Subject": "Deliveries Zimgate Bearings LLC",
+    "At": "2025-03-14T13:44",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4452ccbe6876cd02",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Payment status 910223",
+   "date": "2025-03-27",
+   "quote": "The supplier is asking when 910223 will be paid. Which run is it in?",
+   "locator": "msg 9",
+   "details": {
+    "Subject": "Payment status 910223",
+    "At": "2025-03-27T08:37",
+    "From": "Vera D. Cromton (p-00277)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c501611597567914",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Payment status 910223",
+   "date": "2025-03-27",
+   "quote": "The supplier is asking when 910223 will be paid. Which run is it in?",
+   "locator": "msg 9",
+   "details": {
+    "Subject": "Payment status 910223",
+    "At": "2025-03-27T08:37",
+    "From": "Vera D. Cromton (p-00277)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-291e352e6446b38a",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Payment status PO-62034",
+   "date": "2025-04-15",
+   "quote": "The supplier is asking when PO-62034 will be paid. Which run is it in?",
+   "locator": "msg 10",
+   "details": {
+    "Subject": "Payment status PO-62034",
+    "At": "2025-04-15T08:53",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-600d88d476c7c48d",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Payment status PO-62034",
+   "date": "2025-04-15",
+   "quote": "The supplier is asking when PO-62034 will be paid. Which run is it in?",
+   "locator": "msg 10",
+   "details": {
+    "Subject": "Payment status PO-62034",
+    "At": "2025-04-15T08:53",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a4cd7f10adebe964",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Receipt confirmation 729051",
+   "date": "2025-05-16",
+   "quote": "Please confirm the goods or services for 729051 were received so the invoice can be released.",
+   "locator": "msg 11",
+   "details": {
+    "Subject": "Receipt confirmation 729051",
+    "At": "2025-05-16T16:25",
+    "From": "Vera D. Cromton (p-00277)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ae8372e212b5f73d",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Receipt confirmation 729051",
+   "date": "2025-05-16",
+   "quote": "Please confirm the goods or services for 729051 were received so the invoice can be released.",
+   "locator": "msg 11",
+   "details": {
+    "Subject": "Receipt confirmation 729051",
+    "At": "2025-05-16T16:25",
+    "From": "Vera D. Cromton (p-00277)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7d421fe60bc5d924",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Re: Deliveries Zimgate Bearings LLC",
+   "date": "2025-05-30",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 12",
+   "details": {
+    "Subject": "Re: Deliveries Zimgate Bearings LLC",
+    "At": "2025-05-30T14:00",
+    "From": "Vera D. Cromton (p-00277)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c11c6c2776ba1194",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Re: Deliveries Zimgate Bearings LLC",
+   "date": "2025-05-30",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 12",
+   "details": {
+    "Subject": "Re: Deliveries Zimgate Bearings LLC",
+    "At": "2025-05-30T14:00",
+    "From": "Vera D. Cromton (p-00277)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-47608774c5526e48",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Deliveries Zimgate Bearings LLC",
+   "date": "2025-05-30",
+   "quote": "No delivery from Zimgate Bearings LLC has been booked through stores this month. Where is it being received?",
+   "locator": "msg 13",
+   "details": {
+    "Subject": "Deliveries Zimgate Bearings LLC",
+    "At": "2025-05-30T15:16",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-feddba30146b0433",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Deliveries Zimgate Bearings LLC",
+   "date": "2025-05-30",
+   "quote": "No delivery from Zimgate Bearings LLC has been booked through stores this month. Where is it being received?",
+   "locator": "msg 13",
+   "details": {
+    "Subject": "Deliveries Zimgate Bearings LLC",
+    "At": "2025-05-30T15:16",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-953fdc5fdb44fc7e",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Re: Deliveries Zimgate Bearings LLC",
+   "date": "2025-06-20",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 14",
+   "details": {
+    "Subject": "Re: Deliveries Zimgate Bearings LLC",
+    "At": "2025-06-20T11:18",
+    "From": "Vera D. Cromton (p-00277)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-014535a47f94a959",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Re: Deliveries Zimgate Bearings LLC",
+   "date": "2025-06-20",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 14",
+   "details": {
+    "Subject": "Re: Deliveries Zimgate Bearings LLC",
+    "At": "2025-06-20T11:18",
+    "From": "Vera D. Cromton (p-00277)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e643ebebe32f11ef",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Deliveries Zimgate Bearings LLC",
+   "date": "2025-06-20",
+   "quote": "No delivery from Zimgate Bearings LLC has been booked through stores this month. Where is it being received?",
+   "locator": "msg 15",
+   "details": {
+    "Subject": "Deliveries Zimgate Bearings LLC",
+    "At": "2025-06-20T11:24",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0fcd124f753ce538",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Deliveries Zimgate Bearings LLC",
+   "date": "2025-06-20",
+   "quote": "No delivery from Zimgate Bearings LLC has been booked through stores this month. Where is it being received?",
+   "locator": "msg 15",
+   "details": {
+    "Subject": "Deliveries Zimgate Bearings LLC",
+    "At": "2025-06-20T11:24",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9bcfe1aaaa6b9f3c",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Please prioritise 333110",
+   "date": "2025-06-26",
+   "quote": "Please prioritise 333110 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 16",
+   "details": {
+    "Subject": "Please prioritise 333110",
+    "At": "2025-06-26T12:41",
+    "From": "Vera D. Cromton (p-00277)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3522fec77de69176",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Please prioritise 333110",
+   "date": "2025-06-26",
+   "quote": "Please prioritise 333110 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 16",
+   "details": {
+    "Subject": "Please prioritise 333110",
+    "At": "2025-06-26T12:41",
+    "From": "Vera D. Cromton (p-00277)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-95de6a79374dd403",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Payment status PO-63588",
+   "date": "2025-07-08",
+   "quote": "The supplier is asking when PO-63588 will be paid. Which run is it in?",
+   "locator": "msg 17",
+   "details": {
+    "Subject": "Payment status PO-63588",
+    "At": "2025-07-08T09:33",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bcc5fef9fa1ba307",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Payment status PO-63588",
+   "date": "2025-07-08",
+   "quote": "The supplier is asking when PO-63588 will be paid. Which run is it in?",
+   "locator": "msg 17",
+   "details": {
+    "Subject": "Payment status PO-63588",
+    "At": "2025-07-08T09:33",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0e2ad7f812357371",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Please prioritise PO-64177",
+   "date": "2025-08-11",
+   "quote": "Please prioritise PO-64177 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 18",
+   "details": {
+    "Subject": "Please prioritise PO-64177",
+    "At": "2025-08-11T17:16",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e728031be4fe2d5e",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Please prioritise PO-64177",
+   "date": "2025-08-11",
+   "quote": "Please prioritise PO-64177 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 18",
+   "details": {
+    "Subject": "Please prioritise PO-64177",
+    "At": "2025-08-11T17:16",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a99ac63731a40156",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Receipt confirmation PO-64788",
+   "date": "2025-09-15",
+   "quote": "Please confirm the goods or services for PO-64788 were received so the invoice can be released.",
+   "locator": "msg 19",
+   "details": {
+    "Subject": "Receipt confirmation PO-64788",
+    "At": "2025-09-15T09:03",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-db5ea5f4971da7d0",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Receipt confirmation PO-64788",
+   "date": "2025-09-15",
+   "quote": "Please confirm the goods or services for PO-64788 were received so the invoice can be released.",
+   "locator": "msg 19",
+   "details": {
+    "Subject": "Receipt confirmation PO-64788",
+    "At": "2025-09-15T09:03",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-76a5f13a26cac5fb",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Payment status 760045",
+   "date": "2025-10-15",
+   "quote": "The supplier is asking when 760045 will be paid. Which run is it in?",
+   "locator": "msg 20",
+   "details": {
+    "Subject": "Payment status 760045",
+    "At": "2025-10-15T11:40",
+    "From": "Vera D. Cromton (p-00277)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4fc5907f2da06aff",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Payment status 760045",
+   "date": "2025-10-15",
+   "quote": "The supplier is asking when 760045 will be paid. Which run is it in?",
+   "locator": "msg 20",
+   "details": {
+    "Subject": "Payment status 760045",
+    "At": "2025-10-15T11:40",
+    "From": "Vera D. Cromton (p-00277)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3abdf3a249dd220f",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Please prioritise PO-66391",
+   "date": "2025-12-03",
+   "quote": "Please prioritise PO-66391 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 21",
+   "details": {
+    "Subject": "Please prioritise PO-66391",
+    "At": "2025-12-03T14:06",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5029e29ecdae7559",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Please prioritise PO-66391",
+   "date": "2025-12-03",
+   "quote": "Please prioritise PO-66391 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 21",
+   "details": {
+    "Subject": "Please prioritise PO-66391",
+    "At": "2025-12-03T14:06",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c05ea6bf605f1fd3",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Please prioritise 374060",
+   "date": "2025-12-29",
+   "quote": "Please prioritise 374060 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 22",
+   "details": {
+    "Subject": "Please prioritise 374060",
+    "At": "2025-12-29T15:27",
+    "From": "Vera D. Cromton (p-00277)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1ae0db3ca6715bac",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Please prioritise 374060",
+   "date": "2025-12-29",
+   "quote": "Please prioritise 374060 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 22",
+   "details": {
+    "Subject": "Please prioritise 374060",
+    "At": "2025-12-29T15:27",
+    "From": "Vera D. Cromton (p-00277)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f529bbee221c7302",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Please prioritise PO-67280",
+   "date": "2026-01-26",
+   "quote": "Please prioritise PO-67280 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 23",
+   "details": {
+    "Subject": "Please prioritise PO-67280",
+    "At": "2026-01-26T11:03",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ec42ac9bd0af629c",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Please prioritise PO-67280",
+   "date": "2026-01-26",
+   "quote": "Please prioritise PO-67280 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 23",
+   "details": {
+    "Subject": "Please prioritise PO-67280",
+    "At": "2026-01-26T11:03",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-70ea03bf17c11c4c",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Please prioritise PO-67406",
+   "date": "2026-01-30",
+   "quote": "Please prioritise PO-67406 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 24",
+   "details": {
+    "Subject": "Please prioritise PO-67406",
+    "At": "2026-01-30T10:24",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eead8ef18c4f3e84",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Please prioritise PO-67406",
+   "date": "2026-01-30",
+   "quote": "Please prioritise PO-67406 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 24",
+   "details": {
+    "Subject": "Please prioritise PO-67406",
+    "At": "2026-01-30T10:24",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-051b174e30a1ad2a",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Aisha V. Blackwick (p-00159) asks for confirmation that the goods or services for PO-61218 were received.",
+   "date": "2025-03-04",
+   "quote": "Please confirm the goods or services for PO-61218 were received so the invoice can be released.",
+   "locator": "msg 5 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d7da6d78fedf7a58",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Aisha V. Blackwick (p-00159) asks to prioritise PO-61401 in the next payment run.",
+   "date": "2025-03-13",
+   "quote": "Please prioritise PO-61401 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 6 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3154a7dc42aab939",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Vera D. Cromton (p-00277) states that the delivery was made direct to site and the receipt is signed.",
+   "date": "2025-03-14",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 7 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bff45d73eb5e545c",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Zimgate Bearings LLC",
+   "value": "Omar S. Stockwick (p-00012) states that no delivery from Zimgate Bearings LLC has been booked through stores this month.",
+   "date": "2025-03-14",
+   "quote": "No delivery from Zimgate Bearings LLC has been booked through stores this month.",
+   "locator": "msg 8 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b92c6518b609cd37",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Vera D. Cromton (p-00277) asks for confirmation that the goods or services for 729051 were received.",
+   "date": "2025-05-16",
+   "quote": "Please confirm the goods or services for 729051 were received so the invoice can be released.",
+   "locator": "msg 11 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9cee84098b4963c8",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Vera D. Cromton (p-00277) states that the delivery was made direct to site and the receipt is signed.",
+   "date": "2025-05-30",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 12 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7bbe06e509a32c1a",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Zimgate Bearings LLC",
+   "value": "Omar S. Stockwick (p-00012) states that no delivery from Zimgate Bearings LLC has been booked through stores this month.",
+   "date": "2025-05-30",
+   "quote": "No delivery from Zimgate Bearings LLC has been booked through stores this month.",
+   "locator": "msg 13 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-34e3d7562362d796",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Vera D. Cromton (p-00277) states that the delivery was made direct to site and the receipt is signed.",
+   "date": "2025-06-20",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 14 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-87c0328d40f8eafb",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Zimgate Bearings LLC",
+   "value": "Omar S. Stockwick (p-00012) states that no delivery from Zimgate Bearings LLC has been booked through stores this month.",
+   "date": "2025-06-20",
+   "quote": "No delivery from Zimgate Bearings LLC has been booked through stores this month.",
+   "locator": "msg 15 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eb0e2175350fbdfe",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Vera D. Cromton (p-00277) asks to prioritise 333110 in the next payment run.",
+   "date": "2025-06-26",
+   "quote": "Please prioritise 333110 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 16 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b7ad6dc26610d918",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Aisha V. Blackwick (p-00159) asks to prioritise PO-64177 in the next payment run.",
+   "date": "2025-08-11",
+   "quote": "Please prioritise PO-64177 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 18 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-348f0b5b4a28819b",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Aisha V. Blackwick (p-00159) asks for confirmation that the goods or services for PO-64788 were received.",
+   "date": "2025-09-15",
+   "quote": "Please confirm the goods or services for PO-64788 were received so the invoice can be released.",
+   "locator": "msg 19 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-790e1459d31df0a8",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Aisha V. Blackwick (p-00159) asks to prioritise PO-66391 in the next payment run.",
+   "date": "2025-12-03",
+   "quote": "Please prioritise PO-66391 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 21 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6fc6d63d366080e9",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Vera D. Cromton (p-00277) asks to prioritise 374060 in the next payment run.",
+   "date": "2025-12-29",
+   "quote": "Please prioritise 374060 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 22 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-96a8c8479b6be4c0",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Aisha V. Blackwick (p-00159) asks to prioritise PO-67280 in the next payment run.",
+   "date": "2026-01-26",
+   "quote": "Please prioritise PO-67280 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 23 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5380f440da02b39c",
+   "document_id": "doc-fe09823036a29ba4a7cf",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Aisha V. Blackwick (p-00159) asks to prioritise PO-67406 in the next payment run.",
+   "date": "2026-01-30",
+   "quote": "Please prioritise PO-67406 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 24 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:19:44Z",
+   "sha256": "b7e61c453aa498e8ef3f21095d8253d04fdbd3def1c2ae2532f8de2c12db6f25",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick (p-00159)",
+     "label": null,
+     "value": "Aisha V. Blackwick (p-00159) asks for confirmation that the goods or services for PO-61218 were received.",
+     "counterparty": null,
+     "date": "2025-03-04",
+     "quote": "Please confirm the goods or services for PO-61218 were received so the invoice can be released.",
+     "message_index": 5
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick (p-00159)",
+     "label": null,
+     "value": "Aisha V. Blackwick (p-00159) asks to prioritise PO-61401 in the next payment run.",
+     "counterparty": null,
+     "date": "2025-03-13",
+     "quote": "Please prioritise PO-61401 in the next run; the supplier is holding the following delivery.",
+     "message_index": 6
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Vera D. Cromton (p-00277)",
+     "label": null,
+     "value": "Vera D. Cromton (p-00277) states that the delivery was made direct to site and the receipt is signed.",
+     "counterparty": null,
+     "date": "2025-03-14",
+     "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+     "message_index": 7
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar S. Stockwick (p-00012)",
+     "label": null,
+     "value": "Omar S. Stockwick (p-00012) states that no delivery from Zimgate Bearings LLC has been booked through stores this month.",
+     "counterparty": "Zimgate Bearings LLC",
+     "date": "2025-03-14",
+     "quote": "No delivery from Zimgate Bearings LLC has been booked through stores this month.",
+     "message_index": 8
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Vera D. Cromton (p-00277)",
+     "label": null,
+     "value": "Vera D. Cromton (p-00277) asks for confirmation that the goods or services for 729051 were received.",
+     "counterparty": null,
+     "date": "2025-05-16",
+     "quote": "Please confirm the goods or services for 729051 were received so the invoice can be released.",
+     "message_index": 11
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Vera D. Cromton (p-00277)",
+     "label": null,
+     "value": "Vera D. Cromton (p-00277) states that the delivery was made direct to site and the receipt is signed.",
+     "counterparty": null,
+     "date": "2025-05-30",
+     "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+     "message_index": 12
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar S. Stockwick (p-00012)",
+     "label": null,
+     "value": "Omar S. Stockwick (p-00012) states that no delivery from Zimgate Bearings LLC has been booked through stores this month.",
+     "counterparty": "Zimgate Bearings LLC",
+     "date": "2025-05-30",
+     "quote": "No delivery from Zimgate Bearings LLC has been booked through stores this month.",
+     "message_index": 13
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Vera D. Cromton (p-00277)",
+     "label": null,
+     "value": "Vera D. Cromton (p-00277) states that the delivery was made direct to site and the receipt is signed.",
+     "counterparty": null,
+     "date": "2025-06-20",
+     "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+     "message_index": 14
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar S. Stockwick (p-00012)",
+     "label": null,
+     "value": "Omar S. Stockwick (p-00012) states that no delivery from Zimgate Bearings LLC has been booked through stores this month.",
+     "counterparty": "Zimgate Bearings LLC",
+     "date": "2025-06-20",
+     "quote": "No delivery from Zimgate Bearings LLC has been booked through stores this month.",
+     "message_index": 15
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Vera D. Cromton (p-00277)",
+     "label": null,
+     "value": "Vera D. Cromton (p-00277) asks to prioritise 333110 in the next payment run.",
+     "counterparty": null,
+     "date": "2025-06-26",
+     "quote": "Please prioritise 333110 in the next run; the supplier is holding the following delivery.",
+     "message_index": 16
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick (p-00159)",
+     "label": null,
+     "value": "Aisha V. Blackwick (p-00159) asks to prioritise PO-64177 in the next payment run.",
+     "counterparty": null,
+     "date": "2025-08-11",
+     "quote": "Please prioritise PO-64177 in the next run; the supplier is holding the following delivery.",
+     "message_index": 18
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick (p-00159)",
+     "label": null,
+     "value": "Aisha V. Blackwick (p-00159) asks for confirmation that the goods or services for PO-64788 were received.",
+     "counterparty": null,
+     "date": "2025-09-15",
+     "quote": "Please confirm the goods or services for PO-64788 were received so the invoice can be released.",
+     "message_index": 19
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick (p-00159)",
+     "label": null,
+     "value": "Aisha V. Blackwick (p-00159) asks to prioritise PO-66391 in the next payment run.",
+     "counterparty": null,
+     "date": "2025-12-03",
+     "quote": "Please prioritise PO-66391 in the next run; the supplier is holding the following delivery.",
+     "message_index": 21
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Vera D. Cromton (p-00277)",
+     "label": null,
+     "value": "Vera D. Cromton (p-00277) asks to prioritise 374060 in the next payment run.",
+     "counterparty": null,
+     "date": "2025-12-29",
+     "quote": "Please prioritise 374060 in the next run; the supplier is holding the following delivery.",
+     "message_index": 22
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick (p-00159)",
+     "label": null,
+     "value": "Aisha V. Blackwick (p-00159) asks to prioritise PO-67280 in the next payment run.",
+     "counterparty": null,
+     "date": "2026-01-26",
+     "quote": "Please prioritise PO-67280 in the next run; the supplier is holding the following delivery.",
+     "message_index": 23
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick (p-00159)",
+     "label": null,
+     "value": "Aisha V. Blackwick (p-00159) asks to prioritise PO-67406 in the next payment run.",
+     "counterparty": null,
+     "date": "2026-01-30",
+     "quote": "Please prioritise PO-67406 in the next run; the supplier is holding the following delivery.",
+     "message_index": 24
+    }
+   ]
+  }
+ }
+}

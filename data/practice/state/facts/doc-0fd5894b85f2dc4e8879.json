@@ -1,0 +1,224 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-0fd5894b85f2dc4e8879",
+ "filename": "supplier_invoice-35389.html",
+ "sha256": "0c8e5444092d24c6aeaa1c4a4df4450594b6ce192b3442090a6e8bf3a630bc45",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-f373941a57dcac99",
+   "document_id": "doc-0fd5894b85f2dc4e8879",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Northmill Seals LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN934409",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Northmill Seals LLC",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8700805dba7d5d76",
+   "document_id": "doc-0fd5894b85f2dc4e8879",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN934409",
+   "value": "IN934409",
+   "date": null,
+   "quote": "No.: IN934409",
+   "locator": "inline \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6a78a8fb94edd9ad",
+   "document_id": "doc-0fd5894b85f2dc4e8879",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN934409",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a55c63ea19a6b8a0",
+   "document_id": "doc-0fd5894b85f2dc4e8879",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN934409",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a69ef58807377692",
+   "document_id": "doc-0fd5894b85f2dc4e8879",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN934409",
+   "value": "PO-65914",
+   "date": null,
+   "quote": "Purchase order: PO-65914",
+   "locator": "table.kv row \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-33a1753d4ee1f95f",
+   "document_id": "doc-0fd5894b85f2dc4e8879",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN934409",
+   "value": "45 days",
+   "date": null,
+   "quote": "Payment terms: 45 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-31aaae42c4a72f97",
+   "document_id": "doc-0fd5894b85f2dc4e8879",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN934409",
+   "value": "1652.63",
+   "date": null,
+   "quote": "Total due: USD 1,652.63",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ab67927271943e0b",
+   "document_id": "doc-0fd5894b85f2dc4e8879",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN934409",
+   "value": "S00159-04",
+   "date": null,
+   "quote": "S00159-04 | Flange gasket Heavy duty | 19 box | 84.42 | 1,603.98",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00159-04",
+    "Description": "Flange gasket Heavy duty",
+    "Quantity": "19 box",
+    "Unit price": "84.42",
+    "Amount": "1603.98"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f63d99d5d12d116c",
+   "document_id": "doc-0fd5894b85f2dc4e8879",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN934409",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 48.65 | 48.65",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "48.65",
+    "Amount": "48.65"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

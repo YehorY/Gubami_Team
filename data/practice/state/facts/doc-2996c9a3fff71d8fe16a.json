@@ -1,0 +1,338 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-2996c9a3fff71d8fe16a",
+ "filename": "registry_extract-REG-30331978.html",
+ "sha256": "75697c6526e5d527281a9c9c9a1836bb037e3f8507231354cdc70dd55d20b5f9",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-8ef5465e93abe30a",
+   "document_id": "doc-2996c9a3fff71d8fe16a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Tessaly",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-30331978",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Tessaly",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-86ad496f92c977a4",
+   "document_id": "doc-2996c9a3fff71d8fe16a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-30331978",
+   "value": "REG-30331978",
+   "date": null,
+   "quote": "Registration number: REG-30331978",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c5b7a1c96453df60",
+   "document_id": "doc-2996c9a3fff71d8fe16a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Belwell Seals Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-30331978",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Belwell Seals Co",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-43a693c144654787",
+   "document_id": "doc-2996c9a3fff71d8fe16a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-30331978",
+   "value": "General partnership",
+   "date": null,
+   "quote": "Legal form: General partnership",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6d95d6cbf6c40c65",
+   "document_id": "doc-2996c9a3fff71d8fe16a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-30331978",
+   "value": "State of Tessaly",
+   "date": null,
+   "quote": "Jurisdiction: State of Tessaly",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-90e0fb3297319a8f",
+   "document_id": "doc-2996c9a3fff71d8fe16a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-30331978",
+   "value": "2015-01-16",
+   "date": "2015-01-16",
+   "quote": "Incorporated on: 16 Jan 2015",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-54b5bc9e47bb9a2a",
+   "document_id": "doc-2996c9a3fff71d8fe16a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-30331978",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7fab53b471ea5c40",
+   "document_id": "doc-2996c9a3fff71d8fe16a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-30331978",
+   "value": "5067 Cooper Street; Marlow Heights",
+   "date": null,
+   "quote": "Registered address: 5067 Cooper Street; Marlow Heights",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5b2ea6af7fdd8950",
+   "document_id": "doc-2996c9a3fff71d8fe16a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Clara S. Blackby",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Belwell Seals Co",
+   "value": "33 percent",
+   "date": "2015-01-16",
+   "quote": "Clara S. Blackby | 33 percent | 16 Jan 2015",
+   "locator": "lines \"Partners\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Clara S. Blackby",
+    "Holding": "33 percent",
+    "Since": "2015-01-16"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-85a1687174f5b234",
+   "document_id": "doc-2996c9a3fff71d8fe16a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Samuel T. Aldworth",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Belwell Seals Co",
+   "value": "34 percent",
+   "date": "2015-01-16",
+   "quote": "Samuel T. Aldworth | 34 percent | 16 Jan 2015",
+   "locator": "lines \"Partners\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Samuel T. Aldworth",
+    "Holding": "34 percent",
+    "Since": "2015-01-16"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4b5e336592eec53e",
+   "document_id": "doc-2996c9a3fff71d8fe16a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Tomas S. Bexwell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Belwell Seals Co",
+   "value": "33 percent",
+   "date": "2015-01-16",
+   "quote": "Tomas S. Bexwell | 33 percent | 16 Jan 2015",
+   "locator": "lines \"Partners\" row 3 col \"Name\"",
+   "details": {
+    "Name": "Tomas S. Bexwell",
+    "Holding": "33 percent",
+    "Since": "2015-01-16"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8a84053de2227a9d",
+   "document_id": "doc-2996c9a3fff71d8fe16a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Priya F. Drayford",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Belwell Seals Co",
+   "value": "secretary",
+   "date": "2015-01-16",
+   "quote": "Priya F. Drayford | secretary | 16 Jan 2015",
+   "locator": "lines \"Officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Priya F. Drayford",
+    "Role": "secretary",
+    "Appointed on": "2015-01-16"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-35d4b59d1f13071b",
+   "document_id": "doc-2996c9a3fff71d8fe16a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-30331978",
+   "value": "secretary",
+   "date": null,
+   "quote": "Role: secretary",
+   "locator": "lines \"Officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-797417e30e6ffbec",
+   "document_id": "doc-2996c9a3fff71d8fe16a",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040499"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-30331978",
+   "value": "2015-01-16",
+   "date": "2015-01-16",
+   "quote": "Appointed on: 16 Jan 2015",
+   "locator": "lines \"Officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

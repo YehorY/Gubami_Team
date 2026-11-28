@@ -1,0 +1,330 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-f625fe603ea4c41e3919",
+ "filename": "registry_extract-REG-33158113.html",
+ "sha256": "de8a126ab164825623bdb61d24fadb074e5b14911b2a9e803ff33dea4d8a8173",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-e914e3831d482335",
+   "document_id": "doc-f625fe603ea4c41e3919",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Wenlow",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-33158113",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Wenlow",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-25fe8d42c203e3ae",
+   "document_id": "doc-f625fe603ea4c41e3919",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-33158113",
+   "value": "REG-33158113",
+   "date": null,
+   "quote": "Registration number: REG-33158113",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8f6e23826874aa89",
+   "document_id": "doc-f625fe603ea4c41e3919",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Ulham Estates",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-33158113",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Ulham Estates",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3d80a9292bd8c0ec",
+   "document_id": "doc-f625fe603ea4c41e3919",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-33158113",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4cea275c4d878041",
+   "document_id": "doc-f625fe603ea4c41e3919",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-33158113",
+   "value": "State of Wenlow",
+   "date": null,
+   "quote": "Jurisdiction: State of Wenlow",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6cb1dbff3062b0a8",
+   "document_id": "doc-f625fe603ea4c41e3919",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-33158113",
+   "value": "2009-01-11",
+   "date": "2009-01-11",
+   "quote": "Incorporated on: 2009-01-11",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-565deb6c4ec6a182",
+   "document_id": "doc-f625fe603ea4c41e3919",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-33158113",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-50065ca338a445d1",
+   "document_id": "doc-f625fe603ea4c41e3919",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-33158113",
+   "value": "328 Quarry Street; Harlow Bay",
+   "date": null,
+   "quote": "Registered address: 328 Quarry Street; Harlow Bay",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f0a55c6bdc21e3d7",
+   "document_id": "doc-f625fe603ea4c41e3919",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Victor T. Northfield",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Ulham Estates",
+   "value": "100 percent",
+   "date": "2009-01-11",
+   "quote": "Victor T. Northfield | 100 percent | 2009-01-11",
+   "locator": "lines \"Members\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Victor T. Northfield",
+    "Holding": "100 percent",
+    "Since": "2009-01-11"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2b034ca17998cf77",
+   "document_id": "doc-f625fe603ea4c41e3919",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-33158113",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Members\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7a434b2786fbbec2",
+   "document_id": "doc-f625fe603ea4c41e3919",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-33158113",
+   "value": "2009-01-11",
+   "date": "2009-01-11",
+   "quote": "Since: 2009-01-11",
+   "locator": "lines \"Members\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1babdf7a9c2ffbda",
+   "document_id": "doc-f625fe603ea4c41e3919",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Victor T. Northfield",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Ulham Estates",
+   "value": "manager",
+   "date": "2009-01-11",
+   "quote": "Victor T. Northfield | manager | 2009-01-11",
+   "locator": "lines \"Managers and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Victor T. Northfield",
+    "Role": "manager",
+    "Appointed on": "2009-01-11"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4006cd17720db751",
+   "document_id": "doc-f625fe603ea4c41e3919",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-33158113",
+   "value": "manager",
+   "date": null,
+   "quote": "Role: manager",
+   "locator": "lines \"Managers and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-91d8eedcd4dad416",
+   "document_id": "doc-f625fe603ea4c41e3919",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-33158113",
+   "value": "2009-01-11",
+   "date": "2009-01-11",
+   "quote": "Appointed on: 2009-01-11",
+   "locator": "lines \"Managers and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

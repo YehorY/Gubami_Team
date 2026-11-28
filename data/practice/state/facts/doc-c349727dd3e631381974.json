@@ -1,0 +1,246 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-c349727dd3e631381974",
+ "filename": "supplier_invoice-30675.html",
+ "sha256": "4ea3853884307db989d56aa6452745e4083aca8571bb1d8efed3f6548baf7195",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-0c57f1d13bed2afe",
+   "document_id": "doc-c349727dd3e631381974",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Merrshire Radiation Electronics Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-586075",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Merrshire Radiation Electronics Co",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d7673689288ef2d0",
+   "document_id": "doc-c349727dd3e631381974",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-586075",
+   "value": "SI-586075",
+   "date": null,
+   "quote": "No.: SI-586075",
+   "locator": "mcell \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2ef9ca1543adc1ff",
+   "document_id": "doc-c349727dd3e631381974",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-586075",
+   "value": "2025-09-30",
+   "date": "2025-09-30",
+   "quote": "Date: 09/30/2025",
+   "locator": "mcell \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6545777bb9376fe4",
+   "document_id": "doc-c349727dd3e631381974",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-586075",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-deaa07ad6f53453b",
+   "document_id": "doc-c349727dd3e631381974",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-586075",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9f20404a5885b9ae",
+   "document_id": "doc-c349727dd3e631381974",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-586075",
+   "value": "PO-65146",
+   "date": null,
+   "quote": "Purchase order: PO-65146",
+   "locator": "cell \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-54621388dbf1f321",
+   "document_id": "doc-c349727dd3e631381974",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-586075",
+   "value": "45 days",
+   "date": null,
+   "quote": "Payment terms: 45 days",
+   "locator": "cell \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8d22f83958b23625",
+   "document_id": "doc-c349727dd3e631381974",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-586075",
+   "value": "2711.69",
+   "date": null,
+   "quote": "Total due: USD 2,711.69",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-394d97765201a468",
+   "document_id": "doc-c349727dd3e631381974",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-586075",
+   "value": "S00119-04",
+   "date": null,
+   "quote": "S00119-04 | Wiring harness Type B | 25 each | 105.33 | 2,633.25",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00119-04",
+    "Description": "Wiring harness Type B",
+    "Quantity": "25 each",
+    "Unit price": "105.33",
+    "Amount": "2633.25"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a777761ed6cd7680",
+   "document_id": "doc-c349727dd3e631381974",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-586075",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 78.44 | 78.44",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "78.44",
+    "Amount": "78.44"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

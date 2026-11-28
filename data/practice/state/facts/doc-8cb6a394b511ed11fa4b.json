@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-8cb6a394b511ed11fa4b",
+ "filename": "vendor_change_history-supplier-00086.csv",
+ "sha256": "f223e91aa0fb5dc7e59039e7711c5d8591032cb029ca7fe5e2fbe6c3c71875da",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-f723d691e97a4fc6",
+   "document_id": "doc-8cb6a394b511ed11fa4b",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00086",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-058aa5c8d54a8ceb",
+   "document_id": "doc-8cb6a394b511ed11fa4b",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00086",
+   "value": "supplier-00086",
+   "date": null,
+   "quote": "Supplier ID: supplier-00086",
+   "locator": "header \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ab7bc97e37b5068f",
+   "document_id": "doc-8cb6a394b511ed11fa4b",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Yarington Bearings Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00086",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Yarington Bearings Co",
+   "locator": "header \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5f3c6a8e0a307b8d",
+   "document_id": "doc-8cb6a394b511ed11fa4b",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "date",
+   "label": "Onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00086",
+   "value": "2019-04-21",
+   "date": "2019-04-21",
+   "quote": "Onboarded on: 2019-04-21",
+   "locator": "header \"Onboarded on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

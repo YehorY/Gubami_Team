@@ -1,0 +1,282 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-e6994c2d7cf6a3ab4d88",
+ "filename": "expense_receipt-15343.1.jpg",
+ "sha256": "4ef171c0e84c47a88f5f99fd12a2ad86b786b8ab2b43f40801d6feb279f19275",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-dcf71d64053bad52",
+   "document_id": "doc-e6994c2d7cf6a3ab4d88",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0015343"
+   ],
+   "kind": "issuer",
+   "label": null,
+   "subject_name": "GRANARY KITCHEN",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "15343.1",
+   "value": null,
+   "date": null,
+   "quote": "GRANARY KITCHEN",
+   "locator": "llm issuer",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dc77b31818e211a2",
+   "document_id": "doc-e6994c2d7cf6a3ab4d88",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0015343"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "15343.1",
+   "value": "102 Foundry Street Port Sorrel",
+   "date": null,
+   "quote": "102 Foundry Street Port Sorrel",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e64d3a7e8b1ac341",
+   "document_id": "doc-e6994c2d7cf6a3ab4d88",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0015343"
+   ],
+   "kind": "field",
+   "label": "Receipt No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "15343.1",
+   "value": "R1115670",
+   "date": null,
+   "quote": "Receipt No. R1115670",
+   "locator": "llm Receipt No.",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5dd108fd35a31e23",
+   "document_id": "doc-e6994c2d7cf6a3ab4d88",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0015343"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "15343.1",
+   "value": "2025-05-16",
+   "date": "2025-05-16",
+   "quote": "Date May 16, 2025",
+   "locator": "llm Date",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c83d4787cbff1d6e",
+   "document_id": "doc-e6994c2d7cf6a3ab4d88",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0015343"
+   ],
+   "kind": "field",
+   "label": "Paid by",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "15343.1",
+   "value": "personal card",
+   "date": null,
+   "quote": "Paid by personal card",
+   "locator": "llm Paid by",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6cd09ab33bd5815d",
+   "document_id": "doc-e6994c2d7cf6a3ab4d88",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0015343"
+   ],
+   "kind": "field",
+   "label": "Meals and entertainment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "15343.1",
+   "value": "31.68",
+   "date": null,
+   "quote": "Meals and entertainment 31.68",
+   "locator": "llm Meals and entertainment",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5c9c6a630e1d34a7",
+   "document_id": "doc-e6994c2d7cf6a3ab4d88",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0015343"
+   ],
+   "kind": "field",
+   "label": "Tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "15343.1",
+   "value": "1.90",
+   "date": null,
+   "quote": "Tax 1.90",
+   "locator": "llm Tax",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-88882f6d1b6bd481",
+   "document_id": "doc-e6994c2d7cf6a3ab4d88",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0015343"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "15343.1",
+   "value": "33.58",
+   "date": null,
+   "quote": "Total USD 33.58",
+   "locator": "llm Total",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:17:28Z",
+   "sha256": "4ef171c0e84c47a88f5f99fd12a2ad86b786b8ab2b43f40801d6feb279f19275",
+   "sent": "image bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "GRANARY KITCHEN",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "GRANARY KITCHEN",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "102 Foundry Street Port Sorrel",
+     "counterparty": null,
+     "date": null,
+     "quote": "102 Foundry Street Port Sorrel",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Receipt No.",
+     "value": "R1115670",
+     "counterparty": null,
+     "date": null,
+     "quote": "Receipt No. R1115670",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Date",
+     "value": "May 16, 2025",
+     "counterparty": null,
+     "date": null,
+     "quote": "Date May 16, 2025",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Paid by",
+     "value": "personal card",
+     "counterparty": null,
+     "date": null,
+     "quote": "Paid by personal card",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Meals and entertainment",
+     "value": "31.68",
+     "counterparty": null,
+     "date": null,
+     "quote": "Meals and entertainment 31.68",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Tax",
+     "value": "1.90",
+     "counterparty": null,
+     "date": null,
+     "quote": "Tax 1.90",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total",
+     "value": "USD 33.58",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total USD 33.58",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

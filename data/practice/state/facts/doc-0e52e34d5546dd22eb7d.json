@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-0e52e34d5546dd22eb7d",
+ "filename": "timesheet-p-00105.csv",
+ "sha256": "1ed7da711808bec9d749632f8571b89a3da0c64c98c1fc1bb5171be9ff782154",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-b51d5d6ece3f9dc9",
+   "document_id": "doc-0e52e34d5546dd22eb7d",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002325"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00105",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d71937a6b23d0978",
+   "document_id": "doc-0e52e34d5546dd22eb7d",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002325"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "p-00105",
+   "value": "903900",
+   "date": null,
+   "quote": "Employee number: 903900",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e7e4431e3a56072d",
+   "document_id": "doc-0e52e34d5546dd22eb7d",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002325"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "p-00105",
+   "value": null,
+   "date": null,
+   "quote": "Name: Nora S. Keston",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-074715eca3216afe",
+   "document_id": "doc-0e52e34d5546dd22eb7d",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002325"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "p-00105",
+   "value": "p-00105",
+   "date": null,
+   "quote": "Person ID: p-00105",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

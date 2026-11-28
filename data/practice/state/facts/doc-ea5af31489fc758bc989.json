@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-ea5af31489fc758bc989",
+ "filename": "payee_setup-ACCT-237506829547.html",
+ "sha256": "1ce00dbd246e854ba4ef6fc44888b98fbe1328e2433130f7a5048c25f9c4c260",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-ba95d44b27b6d8de",
+   "document_id": "doc-ea5af31489fc758bc989",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002325"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-237506829547",
+   "value": "ACCT-237506829547",
+   "date": null,
+   "quote": "Account: ACCT-237506829547",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8d12e7e6cc45044a",
+   "document_id": "doc-ea5af31489fc758bc989",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002325"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "name",
+   "counterparty": "ACCT-237506829547",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Nora S. Keston",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-27cb7ea549f3eabf",
+   "document_id": "doc-ea5af31489fc758bc989",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002325"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-237506829547",
+   "value": "2613 Station Street; Brightwater",
+   "date": null,
+   "quote": "Address as keyed: 2613 Station Street; Brightwater",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d9b483ab05af6fb3",
+   "document_id": "doc-ea5af31489fc758bc989",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002325"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-237506829547",
+   "value": "payroll bank form",
+   "date": null,
+   "quote": "Set up from: payroll bank form",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e4e3871c1b53babf",
+   "document_id": "doc-ea5af31489fc758bc989",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002325"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-237506829547",
+   "value": "2025-01-07",
+   "date": "2025-01-07",
+   "quote": "First paid on: 2025-01-07",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-103897064e15adcf",
+   "document_id": "doc-ea5af31489fc758bc989",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002325"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-237506829547",
+   "value": "GJ-2025-0000453",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000453",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

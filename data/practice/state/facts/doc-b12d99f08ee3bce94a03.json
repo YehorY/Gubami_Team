@@ -1,0 +1,412 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-b12d99f08ee3bce94a03",
+ "filename": "purchase_order-14075.html",
+ "sha256": "cf440b920814031b53a282fd5c015935d0b72d43231ce3d9345a03b170c26e98",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-bd00911e9f959d03",
+   "document_id": "doc-b12d99f08ee3bce94a03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62494",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7bee85bfa4f07dbd",
+   "document_id": "doc-b12d99f08ee3bce94a03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62494",
+   "value": "PO-62494",
+   "date": null,
+   "quote": "No.: PO-62494",
+   "locator": "table.kv row \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7ccfa5556332b0cc",
+   "document_id": "doc-b12d99f08ee3bce94a03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "date",
+   "label": "Order date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62494",
+   "value": "2025-04-27",
+   "date": "2025-04-27",
+   "quote": "Order date: 2025-04-27",
+   "locator": "table.kv row \"Order date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dc6c4b98b7ca461b",
+   "document_id": "doc-b12d99f08ee3bce94a03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Pellbar Power Systems Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62494",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Pellbar Power Systems Ltd",
+   "locator": "party \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2948a872f5b9b685",
+   "document_id": "doc-b12d99f08ee3bce94a03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "address",
+   "label": "Supplier address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62494",
+   "value": "9721 Weaver Road; Harlow Bay; REG-97274878",
+   "date": null,
+   "quote": "Supplier address: 9721 Weaver Road; Harlow Bay; REG-97274878",
+   "locator": "party \"Supplier\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7f67ad780f5b41d8",
+   "document_id": "doc-b12d99f08ee3bce94a03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "party",
+   "label": "Ship to",
+   "subject_name": "Spares depot",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62494",
+   "value": null,
+   "date": null,
+   "quote": "Ship to: Spares depot",
+   "locator": "party \"Ship to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-13e0bcfe6c61d649",
+   "document_id": "doc-b12d99f08ee3bce94a03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "address",
+   "label": "Ship to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62494",
+   "value": "2933 Granary Avenue; Wexcombe",
+   "date": null,
+   "quote": "Ship to address: 2933 Granary Avenue; Wexcombe",
+   "locator": "party \"Ship to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1fe0be5803ee4f59",
+   "document_id": "doc-b12d99f08ee3bce94a03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62494",
+   "value": "supplier-00073",
+   "date": null,
+   "quote": "Supplier ID: supplier-00073",
+   "locator": "table.kv row \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8a269ef29d426eb1",
+   "document_id": "doc-b12d99f08ee3bce94a03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62494",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "table.kv row \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-26652073df8c0258",
+   "document_id": "doc-b12d99f08ee3bce94a03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "requested_by",
+   "label": "Requested by",
+   "subject_name": "Peter T. Greenmore",
+   "person_id": "p-00060",
+   "resolution": "id",
+   "counterparty": "PO-62494",
+   "value": null,
+   "date": null,
+   "quote": "Requested by: Peter T. Greenmore (p-00060)",
+   "locator": "table.kv row \"Requested by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3301d120f3188ea7",
+   "document_id": "doc-b12d99f08ee3bce94a03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62494",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-52b986ee00aace0a",
+   "document_id": "doc-b12d99f08ee3bce94a03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "field",
+   "label": "Delivery terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62494",
+   "value": "DAP buyer site",
+   "date": null,
+   "quote": "Delivery terms: DAP buyer site",
+   "locator": "table.kv row \"Delivery terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cb2f33bf656c2724",
+   "document_id": "doc-b12d99f08ee3bce94a03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "amount",
+   "label": "Order total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62494",
+   "value": "1486.54",
+   "date": null,
+   "quote": "Order total: USD 1,486.54",
+   "locator": "table.totals row \"Order total\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-26c04d3d60356b87",
+   "document_id": "doc-b12d99f08ee3bce94a03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62494",
+   "value": "S00073-01",
+   "date": null,
+   "quote": "S00073-01 | Charge controller Grade 1 | 6 kg | 97.30 | 583.80",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00073-01",
+    "Description": "Charge controller Grade 1",
+    "Quantity": "6 kg",
+    "Unit price": "97.30",
+    "Amount": "583.80"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cd683aecc8d966c5",
+   "document_id": "doc-b12d99f08ee3bce94a03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62494",
+   "value": "S00073-05",
+   "date": null,
+   "quote": "S00073-05 | Battery cell pack Series 4 | 17 each | 38.31 | 651.27",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00073-05",
+    "Description": "Battery cell pack Series 4",
+    "Quantity": "17 each",
+    "Unit price": "38.31",
+    "Amount": "651.27"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c9df399ca5ee4cad",
+   "document_id": "doc-b12d99f08ee3bce94a03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62494",
+   "value": "S00073-06",
+   "date": null,
+   "quote": "S00073-06 | Solar array panel Heavy duty | 8 each | 24.21 | 193.68",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00073-06",
+    "Description": "Solar array panel Heavy duty",
+    "Quantity": "8 each",
+    "Unit price": "24.21",
+    "Amount": "193.68"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-585b53ee41d4d6d7",
+   "document_id": "doc-b12d99f08ee3bce94a03",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0014075"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62494",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 57.79 | 57.79",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "57.79",
+    "Amount": "57.79"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

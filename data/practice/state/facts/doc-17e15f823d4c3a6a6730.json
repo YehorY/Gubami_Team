@@ -1,0 +1,330 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-17e15f823d4c3a6a6730",
+ "filename": "registry_extract-REG-77018625.html",
+ "sha256": "bd6617550ecef101b28d4f6b664e6b6ebfdf8f1363c1e455d41bb91a25fde883",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-91f8dec01c072dee",
+   "document_id": "doc-17e15f823d4c3a6a6730",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011908"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Merrow",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-77018625",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Merrow",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0d01ec99a27c8587",
+   "document_id": "doc-17e15f823d4c3a6a6730",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011908"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-77018625",
+   "value": "REG-77018625",
+   "date": null,
+   "quote": "Registration number: REG-77018625",
+   "locator": "inline \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ff361b599f3e0f3e",
+   "document_id": "doc-17e15f823d4c3a6a6730",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011908"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Northford Agency",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-77018625",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Northford Agency",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e1d77d06bbd60a04",
+   "document_id": "doc-17e15f823d4c3a6a6730",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011908"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-77018625",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e7351ce7b3620805",
+   "document_id": "doc-17e15f823d4c3a6a6730",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011908"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-77018625",
+   "value": "State of Merrow",
+   "date": null,
+   "quote": "Jurisdiction: State of Merrow",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-08c8024b8e1274aa",
+   "document_id": "doc-17e15f823d4c3a6a6730",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011908"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-77018625",
+   "value": "2014-04-13",
+   "date": "2014-04-13",
+   "quote": "Incorporated on: 13 Apr 2014",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1ae4424417f6bb60",
+   "document_id": "doc-17e15f823d4c3a6a6730",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011908"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-77018625",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9762c8093f4117c3",
+   "document_id": "doc-17e15f823d4c3a6a6730",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011908"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-77018625",
+   "value": "6581 Bridge Street; Brightwater",
+   "date": null,
+   "quote": "Registered address: 6581 Bridge Street; Brightwater",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1c9cdd9f3aebfcbd",
+   "document_id": "doc-17e15f823d4c3a6a6730",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011908"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Leila S. Kesford",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Northford Agency",
+   "value": "100 percent",
+   "date": "2014-04-13",
+   "quote": "Leila S. Kesford | 100 percent | 13 Apr 2014",
+   "locator": "lines \"Members\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Leila S. Kesford",
+    "Holding": "100 percent",
+    "Since": "2014-04-13"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-31a240a77acce603",
+   "document_id": "doc-17e15f823d4c3a6a6730",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011908"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-77018625",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Members\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8b5cfdf2c060b623",
+   "document_id": "doc-17e15f823d4c3a6a6730",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011908"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-77018625",
+   "value": "2014-04-13",
+   "date": "2014-04-13",
+   "quote": "Since: 13 Apr 2014",
+   "locator": "lines \"Members\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7e55f50592adf805",
+   "document_id": "doc-17e15f823d4c3a6a6730",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011908"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Leila S. Kesford",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Northford Agency",
+   "value": "manager",
+   "date": "2014-04-13",
+   "quote": "Leila S. Kesford | manager | 13 Apr 2014",
+   "locator": "lines \"Managers and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Leila S. Kesford",
+    "Role": "manager",
+    "Appointed on": "2014-04-13"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-27d2ba1b7090ae6e",
+   "document_id": "doc-17e15f823d4c3a6a6730",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011908"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-77018625",
+   "value": "manager",
+   "date": null,
+   "quote": "Role: manager",
+   "locator": "lines \"Managers and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-da5ed35d456d5aff",
+   "document_id": "doc-17e15f823d4c3a6a6730",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011908"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-77018625",
+   "value": "2014-04-13",
+   "date": "2014-04-13",
+   "quote": "Appointed on: 13 Apr 2014",
+   "locator": "lines \"Managers and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

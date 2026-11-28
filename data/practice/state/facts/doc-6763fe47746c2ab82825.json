@@ -1,0 +1,586 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-6763fe47746c2ab82825",
+ "filename": "purchase_order-5007.pdf",
+ "sha256": "ea463a5bee1e8f4264f09ec2478b2e4cd38cc4d69c64d4b25f2fd8fdc0279876",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Junbar Optics LLC' at page 1 line 12-13; Gemini did not confirm it",
+  "review: the parser read party 'Spares depot' at page 1 line 12-13; Gemini did not confirm it",
+  "review: the parser read requested_by 'Peter T.' at page 1 line 14; Gemini did not confirm it",
+  "review: the parser read person_mention 'Peter T. Marlow Heights Wexcombe REG-41052106 Greenmore' at text p-00060 #1; Gemini did not confirm it",
+  "review: Gemini read 2 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-94e7172db2869a7f",
+   "document_id": "doc-6763fe47746c2ab82825",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc. (REG-13394393)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a675b726471615f3",
+   "document_id": "doc-6763fe47746c2ab82825",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": "PO-60998",
+   "date": null,
+   "quote": "No.: PO-60998",
+   "locator": "page 1 line 4",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d07682663012550e",
+   "document_id": "doc-6763fe47746c2ab82825",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "date",
+   "label": "Order date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": "2025-02-03",
+   "date": "2025-02-03",
+   "quote": "Order date: 2025-02-03",
+   "locator": "page 1 line 5",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b85f62bab22666fe",
+   "document_id": "doc-6763fe47746c2ab82825",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": "supplier-00008",
+   "date": null,
+   "quote": "Supplier ID: supplier-00008",
+   "locator": "page 1 line 12",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-62fd1021e3a55078",
+   "document_id": "doc-6763fe47746c2ab82825",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "party",
+   "label": "SUPPLIER",
+   "subject_name": "Junbar Optics LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": null,
+   "date": null,
+   "quote": "SUPPLIER: Junbar Optics LLC",
+   "locator": "page 1 line 12-13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-54296583f66481dc",
+   "document_id": "doc-6763fe47746c2ab82825",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "party",
+   "label": "SHIP TO",
+   "subject_name": "Spares depot",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": null,
+   "date": null,
+   "quote": "SHIP TO: Spares depot",
+   "locator": "page 1 line 12-13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-ed5250255dcb11c5",
+   "document_id": "doc-6763fe47746c2ab82825",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "page 1 line 13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ee3cc598c78d5edb",
+   "document_id": "doc-6763fe47746c2ab82825",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "requested_by",
+   "label": "Requested by",
+   "subject_name": "Peter T.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": null,
+   "date": null,
+   "quote": "Requested by: Peter T.",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-ce384e2f4f6f8b66",
+   "document_id": "doc-6763fe47746c2ab82825",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": "5 days",
+   "date": null,
+   "quote": "Payment terms: 5 days",
+   "locator": "page 1 line 18",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aeae8514388564d5",
+   "document_id": "doc-6763fe47746c2ab82825",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "field",
+   "label": "Delivery terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": "DDP buyer site",
+   "date": null,
+   "quote": "Delivery terms: DDP buyer site",
+   "locator": "page 1 line 19",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4c427cd2a27ca914",
+   "document_id": "doc-6763fe47746c2ab82825",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "amount",
+   "label": "Order total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": "31359.45",
+   "date": null,
+   "quote": "Order total: USD 31,359.45",
+   "locator": "page 1 line 34",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-52a4aaf9b3f0c6da",
+   "document_id": "doc-6763fe47746c2ab82825",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": "S00008-01",
+   "date": null,
+   "quote": "S00008-01 | Lidar window Type B | 650 each | 22.47 | 14,605.50",
+   "locator": "page 1 table 23 row 1",
+   "details": {
+    "ITEM": "S00008-01",
+    "DESCRIPTION": "Lidar window Type B",
+    "QUANTITY": "650 each",
+    "UNIT PRICE": "22.47",
+    "AMOUNT": "14605.50"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a819f87cdd32fa0c",
+   "document_id": "doc-6763fe47746c2ab82825",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": "S00008-05",
+   "date": null,
+   "quote": "S00008-05 | Survey camera lens Type B | 559 each | 16.27 | 9,094.93",
+   "locator": "page 1 table 23 row 2",
+   "details": {
+    "ITEM": "S00008-05",
+    "DESCRIPTION": "Survey camera lens Type B",
+    "QUANTITY": "559 each",
+    "UNIT PRICE": "16.27",
+    "AMOUNT": "9094.93"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ff005d459457f17d",
+   "document_id": "doc-6763fe47746c2ab82825",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": "S00008-04",
+   "date": null,
+   "quote": "S00008-04 | Spectrometer grating Type A | 778 each | 9.26 | 7,204.28",
+   "locator": "page 1 table 23 row 3",
+   "details": {
+    "ITEM": "S00008-04",
+    "DESCRIPTION": "Spectrometer grating Type A",
+    "QUANTITY": "778 each",
+    "UNIT PRICE": "9.26",
+    "AMOUNT": "7204.28"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8d88bcf663913e0c",
+   "document_id": "doc-6763fe47746c2ab82825",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 454.74 | 454.74",
+   "locator": "page 1 table 23 row 4",
+   "details": {
+    "ITEM": "FRT",
+    "DESCRIPTION": "Freight and handling",
+    "QUANTITY": "1 lot",
+    "UNIT PRICE": "454.74",
+    "AMOUNT": "454.74"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-46398dce61f6d9b4",
+   "document_id": "doc-6763fe47746c2ab82825",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "person_mention",
+   "label": null,
+   "subject_name": "Peter T. Marlow Heights Wexcombe REG-41052106 Greenmore",
+   "person_id": "p-00060",
+   "resolution": "id_name_mismatch",
+   "counterparty": "PO-60998",
+   "value": null,
+   "date": null,
+   "quote": "Peter T. Marlow Heights Wexcombe REG-41052106 Greenmore (p-00060)",
+   "locator": "text p-00060 #1",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-bd6654a62141420c",
+   "document_id": "doc-6763fe47746c2ab82825",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "party",
+   "label": "SUPPLIER",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": null,
+   "date": null,
+   "quote": "SUPPLIER Junbar Optics LLC",
+   "locator": "llm SUPPLIER",
+   "details": {
+    "quote_match": "pair"
+   },
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-62c20c5624da72dc",
+   "document_id": "doc-6763fe47746c2ab82825",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "party",
+   "label": "SHIP TO",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60998",
+   "value": null,
+   "date": null,
+   "quote": "SHIP TO Spares depot",
+   "locator": "llm SHIP TO",
+   "details": {
+    "quote_match": "pair"
+   },
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:17:03Z",
+   "sha256": "ea463a5bee1e8f4264f09ec2478b2e4cd38cc4d69c64d4b25f2fd8fdc0279876",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": "REG-13394393",
+     "counterparty": null,
+     "date": null,
+     "quote": "Anron Manufacturing, Inc. 7751 Birch Road Wexcombe REG-13394393",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "No.",
+     "value": "PO-60998",
+     "counterparty": null,
+     "date": null,
+     "quote": "No. PO-60998",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Order date",
+     "value": "2025-02-03",
+     "counterparty": null,
+     "date": null,
+     "quote": "Order date 2025-02-03",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "SUPPLIER",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "SUPPLIER Junbar Optics LLC",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "SUPPLIER",
+     "value": "4033 Weaver Lane Marlow Heights",
+     "counterparty": null,
+     "date": null,
+     "quote": "4033 Weaver Lane Marlow Heights",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "SHIP TO",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "SHIP TO Spares depot",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "SHIP TO",
+     "value": "2933 Granary Avenue Wexcombe",
+     "counterparty": null,
+     "date": null,
+     "quote": "2933 Granary Avenue Wexcombe",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Supplier ID",
+     "value": "supplier-00008",
+     "counterparty": null,
+     "date": null,
+     "quote": "Supplier ID supplier-00008",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Category",
+     "value": "goods",
+     "counterparty": null,
+     "date": null,
+     "quote": "Category goods",
+     "message_index": null
+    },
+    {
+     "kind": "requested_by",
+     "subject_name": "Peter T. Greenmore (p-00060)",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Requested by Peter T. Greenmore (p-00060)",
+     "message_index": null
+    },
+    {
+     "kind": "payment_terms",
+     "subject_name": null,
+     "label": "Payment terms",
+     "value": "5 days",
+     "counterparty": null,
+     "date": null,
+     "quote": "Payment terms 5 days",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Delivery terms",
+     "value": "DDP buyer site",
+     "counterparty": null,
+     "date": null,
+     "quote": "Delivery terms DDP buyer site",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Order total",
+     "value": "USD 31,359.45",
+     "counterparty": null,
+     "date": null,
+     "quote": "Order total USD 31,359.45",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

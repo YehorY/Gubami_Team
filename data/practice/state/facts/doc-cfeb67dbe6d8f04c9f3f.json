@@ -1,0 +1,312 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-cfeb67dbe6d8f04c9f3f",
+ "filename": "journal_voucher-40205.csv",
+ "sha256": "85b791df57c779b626ecb4fcda8990d485d4376118ba43c42dced9d6556b803d",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-e1296518e475c101",
+   "document_id": "doc-cfeb67dbe6d8f04c9f3f",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-002976",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b215eafcfebae82f",
+   "document_id": "doc-cfeb67dbe6d8f04c9f3f",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "field",
+   "label": "Voucher",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-002976",
+   "value": "JV-002976",
+   "date": null,
+   "quote": "Voucher: JV-002976",
+   "locator": "header \"Voucher\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-52affac698efd2a7",
+   "document_id": "doc-cfeb67dbe6d8f04c9f3f",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "date",
+   "label": "Posting date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-002976",
+   "value": "2025-12-18",
+   "date": "2025-12-18",
+   "quote": "Posting date: 2025-12-18",
+   "locator": "header \"Posting date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d0ca15457631c211",
+   "document_id": "doc-cfeb67dbe6d8f04c9f3f",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-002976",
+   "value": "GJ-2025-0040205",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0040205",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-98f02f1c8962b3df",
+   "document_id": "doc-cfeb67dbe6d8f04c9f3f",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "field",
+   "label": "Journal type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-002976",
+   "value": "payment",
+   "date": null,
+   "quote": "Journal type: payment",
+   "locator": "header \"Journal type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5d5bc7d3b487507d",
+   "document_id": "doc-cfeb67dbe6d8f04c9f3f",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "field",
+   "label": "Purpose",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-002976",
+   "value": "Wire payment - Ulham Estates monthly retainer",
+   "date": null,
+   "quote": "Purpose: Wire payment - Ulham Estates monthly retainer",
+   "locator": "header \"Purpose\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-58f9de98de836189",
+   "document_id": "doc-cfeb67dbe6d8f04c9f3f",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "field",
+   "label": "Reason",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-002976",
+   "value": "monthly retainer - Ulham Estates",
+   "date": null,
+   "quote": "Reason: monthly retainer - Ulham Estates",
+   "locator": "header \"Reason\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8b077a59cc98acdb",
+   "document_id": "doc-cfeb67dbe6d8f04c9f3f",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "prepared_by",
+   "label": "Prepared by",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "JV-002976",
+   "value": null,
+   "date": null,
+   "quote": "Prepared by: Kofi D. Mercombe (p-00197)",
+   "locator": "header \"Prepared by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-774b0488e2e6d68f",
+   "document_id": "doc-cfeb67dbe6d8f04c9f3f",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Jordan G. Thornbrook",
+   "person_id": "p-00209",
+   "resolution": "id",
+   "counterparty": "JV-002976",
+   "value": null,
+   "date": null,
+   "quote": "Approved by: Jordan G. Thornbrook (p-00209)",
+   "locator": "header \"Approved by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4d27ecc5c98b28fd",
+   "document_id": "doc-cfeb67dbe6d8f04c9f3f",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "field",
+   "label": "Approval route",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-002976",
+   "value": "workflow",
+   "date": null,
+   "quote": "Approval route: workflow",
+   "locator": "header \"Approval route\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7ec0e9fe72d19516",
+   "document_id": "doc-cfeb67dbe6d8f04c9f3f",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-002976",
+   "value": "FREIGHT 001 Freight and logistics",
+   "date": null,
+   "quote": "FREIGHT 001 Freight and logistics | 47827.55 | ",
+   "locator": "table 1 row 1",
+   "details": {
+    "Account": "FREIGHT 001 Freight and logistics",
+    "Debit": "47827.55",
+    "Credit": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aa1483c7b67ed3e0",
+   "document_id": "doc-cfeb67dbe6d8f04c9f3f",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-002976",
+   "value": "CASH 001 Cash",
+   "date": null,
+   "quote": "CASH 001 Cash |  | 47827.55",
+   "locator": "table 1 row 2",
+   "details": {
+    "Account": "CASH 001 Cash",
+    "Debit": "",
+    "Credit": "47827.55"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6a32d17b505270f6",
+   "document_id": "doc-cfeb67dbe6d8f04c9f3f",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0040205"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-002976",
+   "value": "Total",
+   "date": null,
+   "quote": "Total | 47827.55 | 47827.55",
+   "locator": "table 1 row 3",
+   "details": {
+    "Account": "Total",
+    "Debit": "47827.55",
+    "Credit": "47827.55"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-20cc4a29e8c30c15ffc6",
+ "filename": "account_holder-ACCT-664741614644.html",
+ "sha256": "6f018c571b5890942ac1c006706d219a3da2c68b2abefbd0b447e1cb6c9d09d5",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-143c975bd76ccdaa",
+   "document_id": "doc-20cc4a29e8c30c15ffc6",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-664741614644",
+   "value": "ACCT-664741614644",
+   "date": null,
+   "quote": "Account: ACCT-664741614644",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ffbd7e12ad593fd4",
+   "document_id": "doc-20cc4a29e8c30c15ffc6",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Lorland Castings LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-664741614644",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Lorland Castings LLC",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eca12ae770e1bb42",
+   "document_id": "doc-20cc4a29e8c30c15ffc6",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-664741614644",
+   "value": "7297 Station Road; Kettering Falls",
+   "date": null,
+   "quote": "Holder address: 7297 Station Road; Kettering Falls",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a705e8b84728f2a5",
+   "document_id": "doc-20cc4a29e8c30c15ffc6",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-664741614644",
+   "value": "Brightwater Mutual",
+   "date": null,
+   "quote": "Bank: Brightwater Mutual",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

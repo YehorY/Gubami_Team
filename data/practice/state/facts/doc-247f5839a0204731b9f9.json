@@ -1,0 +1,252 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-247f5839a0204731b9f9",
+ "filename": "supplier_invoice-748.html",
+ "sha256": "6ba4ca4e2207a6c30f7106df297b00e189af7225a29a8e954950792105c0f4fd",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-9ec702ee06cbd28d",
+   "document_id": "doc-247f5839a0204731b9f9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Rinport Fasteners LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "572156",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Rinport Fasteners LLC",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6b3e6601b2497dd6",
+   "document_id": "doc-247f5839a0204731b9f9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "572156",
+   "value": "572156",
+   "date": null,
+   "quote": "No.: 572156",
+   "locator": "inline \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-62cf93c71ec707d3",
+   "document_id": "doc-247f5839a0204731b9f9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "572156",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e3efe2cbc8b502e4",
+   "document_id": "doc-247f5839a0204731b9f9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "572156",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4591b905a75715f6",
+   "document_id": "doc-247f5839a0204731b9f9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "572156",
+   "value": "PO-60343",
+   "date": null,
+   "quote": "Purchase order: PO-60343",
+   "locator": "table.kv row \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-99b0ada628f854e9",
+   "document_id": "doc-247f5839a0204731b9f9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "572156",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dad0f17c7c3f1ea6",
+   "document_id": "doc-247f5839a0204731b9f9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "572156",
+   "value": "8289.69",
+   "date": null,
+   "quote": "Total due: USD 8,289.69",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6f6ebebc232a6389",
+   "document_id": "doc-247f5839a0204731b9f9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "572156",
+   "value": "S00005-04",
+   "date": null,
+   "quote": "S00005-04 | Lock nut M12 | 100 box | 37.56 | 3,756.00",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00005-04",
+    "Description": "Lock nut M12",
+    "Quantity": "100 box",
+    "Unit price": "37.56",
+    "Amount": "3756.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ce8e4a15a567af01",
+   "document_id": "doc-247f5839a0204731b9f9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "572156",
+   "value": "S00005-03",
+   "date": null,
+   "quote": "S00005-03 | Hex bolt M6 | 916 box | 4.57 | 4,186.12",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00005-03",
+    "Description": "Hex bolt M6",
+    "Quantity": "916 box",
+    "Unit price": "4.57",
+    "Amount": "4186.12"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9e2faf6d51a89bbe",
+   "document_id": "doc-247f5839a0204731b9f9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "572156",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 347.57 | 347.57",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "347.57",
+    "Amount": "347.57"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

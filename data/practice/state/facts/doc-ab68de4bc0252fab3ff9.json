@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-ab68de4bc0252fab3ff9",
+ "filename": "account_holder-ACCT-907681099634.html",
+ "sha256": "7869e69bd7481b1a62e78a9546999ed83ef38753266730867a6a7b8fd1d10be2",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-81bc72ef244cfd07",
+   "document_id": "doc-ab68de4bc0252fab3ff9",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-907681099634",
+   "value": "ACCT-907681099634",
+   "date": null,
+   "quote": "Account: ACCT-907681099634",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8bbbed5c34e7aba0",
+   "document_id": "doc-ab68de4bc0252fab3ff9",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Grenbridge Thermal Materials Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-907681099634",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Grenbridge Thermal Materials Ltd",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f80e91401970930e",
+   "document_id": "doc-ab68de4bc0252fab3ff9",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-907681099634",
+   "value": "4150 Larch Street; Dunmore",
+   "date": null,
+   "quote": "Holder address: 4150 Larch Street; Dunmore",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ef7b35878833cbde",
+   "document_id": "doc-ab68de4bc0252fab3ff9",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0030034"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-907681099634",
+   "value": "Eastmere Savings Bank",
+   "date": null,
+   "quote": "Bank: Eastmere Savings Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

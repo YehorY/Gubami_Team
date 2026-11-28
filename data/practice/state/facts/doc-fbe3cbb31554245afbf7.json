@@ -1,0 +1,202 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-fbe3cbb31554245afbf7",
+ "filename": "supplier_invoice-20869.html",
+ "sha256": "cd4b46e08372a4ebd3e44ad45df06a34009e192f39c22f66c6665eaa30f7cb48",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-a507238cdb065ca4",
+   "document_id": "doc-fbe3cbb31554245afbf7",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0020869"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-985805",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a8aa8a482a7b5265",
+   "document_id": "doc-fbe3cbb31554245afbf7",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0020869"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-985805",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f2f08ebd277f1da2",
+   "document_id": "doc-fbe3cbb31554245afbf7",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0020869"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-985805",
+   "value": "2025-07-03",
+   "date": "2025-07-03",
+   "quote": "Date: July 3, 2025",
+   "locator": "table.kv row \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-857a52f13a16bf08",
+   "document_id": "doc-fbe3cbb31554245afbf7",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0020869"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-985805",
+   "value": "PO-63561",
+   "date": null,
+   "quote": "Purchase order: PO-63561",
+   "locator": "table.kv row \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8e4da3a70bfdcc3b",
+   "document_id": "doc-fbe3cbb31554245afbf7",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0020869"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-985805",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1fcac21c91c8917d",
+   "document_id": "doc-fbe3cbb31554245afbf7",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0020869"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-985805",
+   "value": "680.65",
+   "date": null,
+   "quote": "Total due: USD 680.65",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-af6ad3ed42bffa00",
+   "document_id": "doc-fbe3cbb31554245afbf7",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0020869"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-985805",
+   "value": "S00007-02",
+   "date": null,
+   "quote": "S00007-02 | Harmonic drive Type B | 8 each | 82.92 | 663.36",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00007-02",
+    "Description": "Harmonic drive Type B",
+    "Quantity": "8 each",
+    "Unit price": "82.92",
+    "Amount": "663.36"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4fbc62041a0dd6dc",
+   "document_id": "doc-fbe3cbb31554245afbf7",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0020869"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-985805",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 17.29 | 17.29",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "17.29",
+    "Amount": "17.29"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

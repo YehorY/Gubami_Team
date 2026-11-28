@@ -1,0 +1,177 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-e238d9090c6324cf0c3c",
+ "filename": "entry_correspondence-5584.html",
+ "sha256": "77b2ec2d42d59e135c199be5c4a758d0dacca0b167741dae95f217f76a870deb",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-8fffe3a70ef435f6",
+   "document_id": "doc-e238d9090c6324cf0c3c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0005584"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0005584",
+   "value": "GJ-2025-0005584, p-00084",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0005584, p-00084",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-af2e1b22827f3502",
+   "document_id": "doc-e238d9090c6324cf0c3c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0005584"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0005584",
+   "value": "1",
+   "date": null,
+   "quote": "Messages found: 1",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b3940fa5cba960bf",
+   "document_id": "doc-e238d9090c6324cf0c3c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0005584"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0005584",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5b88e6d0e2a48de1",
+   "document_id": "doc-e238d9090c6324cf0c3c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0005584"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "Peter G. Elmson (p-00160)",
+   "value": "Bank details",
+   "date": "2025-01-30",
+   "quote": "My bank details have changed. The signed form is attached.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Bank details",
+    "At": "2025-01-30T15:35",
+    "From": "Esme Y. Hartman (p-00084)",
+    "To": "Peter G. Elmson (p-00160)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-54fbe63b071a3a7d",
+   "document_id": "doc-e238d9090c6324cf0c3c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0005584"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Peter G. Elmson",
+   "person_id": "p-00160",
+   "resolution": "id",
+   "counterparty": "Esme Y. Hartman (p-00084)",
+   "value": "Bank details",
+   "date": "2025-01-30",
+   "quote": "My bank details have changed. The signed form is attached.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Bank details",
+    "At": "2025-01-30T15:35",
+    "From": "Esme Y. Hartman (p-00084)",
+    "To": "Peter G. Elmson (p-00160)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c960913c8d6c74a0",
+   "document_id": "doc-e238d9090c6324cf0c3c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0005584"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "Peter G. Elmson (p-00160)",
+   "value": "States that her bank details have changed and attaches a signed form.",
+   "date": "2025-01-30",
+   "quote": "My bank details have changed. The signed form is attached.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:16:30Z",
+   "sha256": "77b2ec2d42d59e135c199be5c4a758d0dacca0b167741dae95f217f76a870deb",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Esme Y. Hartman (p-00084)",
+     "label": null,
+     "value": "States that her bank details have changed and attaches a signed form.",
+     "counterparty": null,
+     "date": "2025-01-30",
+     "quote": "My bank details have changed. The signed form is attached.",
+     "message_index": 1
+    }
+   ]
+  }
+ }
+}

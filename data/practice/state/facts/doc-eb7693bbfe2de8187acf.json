@@ -1,0 +1,510 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-eb7693bbfe2de8187acf",
+ "filename": "purchase_order-585.pdf",
+ "sha256": "1964c2aaad5d78b6004442120db01f58ca5a18ff896f8b5ab41ab79627cb68c9",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Rinhaven Castings Corp' at page 1 line 12-13; Gemini did not confirm it",
+  "review: the parser read party 'Fabrication plant' at page 1 line 12-13; Gemini did not confirm it",
+  "review: the parser read requested_by 'Vera D. Cromton' at page 1 line 14; Gemini did not confirm it",
+  "review: the parser read person_mention 'Vera D. Cromton Brightwater Eastmere REG-21588556' at text p-00277 #1; Gemini did not confirm it",
+  "review: Gemini read 2 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-00e28992973ffcf7",
+   "document_id": "doc-eb7693bbfe2de8187acf",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60308",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc. (REG-13394393)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8e1d0cfc31c601aa",
+   "document_id": "doc-eb7693bbfe2de8187acf",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60308",
+   "value": "PO-60308",
+   "date": null,
+   "quote": "No.: PO-60308",
+   "locator": "page 1 line 4",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-550f9cf135105279",
+   "document_id": "doc-eb7693bbfe2de8187acf",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "date",
+   "label": "Order date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60308",
+   "value": "2024-12-22",
+   "date": "2024-12-22",
+   "quote": "Order date: 2024-12-22",
+   "locator": "page 1 line 5",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3fa69a9c6e8513ca",
+   "document_id": "doc-eb7693bbfe2de8187acf",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60308",
+   "value": "supplier-00207",
+   "date": null,
+   "quote": "Supplier ID: supplier-00207",
+   "locator": "page 1 line 12",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-befb4e158dfe3809",
+   "document_id": "doc-eb7693bbfe2de8187acf",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "party",
+   "label": "SUPPLIER",
+   "subject_name": "Rinhaven Castings Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60308",
+   "value": null,
+   "date": null,
+   "quote": "SUPPLIER: Rinhaven Castings Corp",
+   "locator": "page 1 line 12-13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-9fa09ee92ee46b0d",
+   "document_id": "doc-eb7693bbfe2de8187acf",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "party",
+   "label": "SHIP TO",
+   "subject_name": "Fabrication plant",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60308",
+   "value": null,
+   "date": null,
+   "quote": "SHIP TO: Fabrication plant",
+   "locator": "page 1 line 12-13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-d5acef94f2ad9166",
+   "document_id": "doc-eb7693bbfe2de8187acf",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60308",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "page 1 line 13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ad7a94fac78ab127",
+   "document_id": "doc-eb7693bbfe2de8187acf",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "requested_by",
+   "label": "Requested by",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "name",
+   "counterparty": "PO-60308",
+   "value": null,
+   "date": null,
+   "quote": "Requested by: Vera D. Cromton",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-3fa937aba39b7e46",
+   "document_id": "doc-eb7693bbfe2de8187acf",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60308",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "page 1 line 17",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-28d4d06b8b81f8df",
+   "document_id": "doc-eb7693bbfe2de8187acf",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "field",
+   "label": "Delivery terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60308",
+   "value": "CPT buyer site",
+   "date": null,
+   "quote": "Delivery terms: CPT buyer site",
+   "locator": "page 1 line 18",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-53b64e68f24463a3",
+   "document_id": "doc-eb7693bbfe2de8187acf",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "amount",
+   "label": "Order total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60308",
+   "value": "8834.90",
+   "date": null,
+   "quote": "Order total: USD 8,834.90",
+   "locator": "page 1 line 29",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e628f6e24a659b74",
+   "document_id": "doc-eb7693bbfe2de8187acf",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60308",
+   "value": "S00207-02",
+   "date": null,
+   "quote": "S00207-02 | Anchor fluke forging Series 2 | 346 each | 24.81 | 8,584.26",
+   "locator": "page 1 table 22 row 1",
+   "details": {
+    "ITEM": "S00207-02",
+    "DESCRIPTION": "Anchor fluke forging Series 2",
+    "QUANTITY": "346 each",
+    "UNIT PRICE": "24.81",
+    "AMOUNT": "8584.26"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7b0fc1be6a34b9e7",
+   "document_id": "doc-eb7693bbfe2de8187acf",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60308",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 250.64 | 250.64",
+   "locator": "page 1 table 22 row 2",
+   "details": {
+    "ITEM": "FRT",
+    "DESCRIPTION": "Freight and handling",
+    "QUANTITY": "1 lot",
+    "UNIT PRICE": "250.64",
+    "AMOUNT": "250.64"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dcf4554bad72aaad",
+   "document_id": "doc-eb7693bbfe2de8187acf",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "person_mention",
+   "label": null,
+   "subject_name": "Vera D. Cromton Brightwater Eastmere REG-21588556",
+   "person_id": "p-00277",
+   "resolution": "id_name_mismatch",
+   "counterparty": "PO-60308",
+   "value": null,
+   "date": null,
+   "quote": "Vera D. Cromton Brightwater Eastmere REG-21588556 (p-00277)",
+   "locator": "text p-00277 #1",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-13c334fb3b195d6c",
+   "document_id": "doc-eb7693bbfe2de8187acf",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "party",
+   "label": "SUPPLIER",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60308",
+   "value": null,
+   "date": null,
+   "quote": "SUPPLIER\nRinhaven Castings Corp",
+   "locator": "llm SUPPLIER",
+   "details": {
+    "quote_match": "pair"
+   },
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-cb2256ed9971d7af",
+   "document_id": "doc-eb7693bbfe2de8187acf",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0000585"
+   ],
+   "kind": "party",
+   "label": "SHIP TO",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60308",
+   "value": null,
+   "date": null,
+   "quote": "SHIP TO\nFabrication plant",
+   "locator": "llm SHIP TO",
+   "details": {
+    "quote_match": "pair"
+   },
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:17:25Z",
+   "sha256": "1964c2aaad5d78b6004442120db01f58ca5a18ff896f8b5ab41ab79627cb68c9",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Anron Manufacturing, Inc.",
+     "label": null,
+     "value": "REG-13394393",
+     "counterparty": null,
+     "date": null,
+     "quote": "Anron Manufacturing, Inc.\n7751 Birch Road\nWexcombe\nREG-13394393",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "No.",
+     "value": "PO-60308",
+     "counterparty": null,
+     "date": null,
+     "quote": "No. PO-60308",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Order date",
+     "value": "2024-12-22",
+     "counterparty": null,
+     "date": null,
+     "quote": "Order date 2024-12-22",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "SUPPLIER",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "SUPPLIER\nRinhaven Castings Corp",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "SHIP TO",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "SHIP TO\nFabrication plant",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Supplier ID",
+     "value": "supplier-00207",
+     "counterparty": null,
+     "date": null,
+     "quote": "Supplier ID supplier-00207",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Category",
+     "value": "goods",
+     "counterparty": null,
+     "date": null,
+     "quote": "Category goods",
+     "message_index": null
+    },
+    {
+     "kind": "requested_by",
+     "subject_name": "Vera D. Cromton (p-00277)",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Requested by Vera D. Cromton\n(p-00277)",
+     "message_index": null
+    },
+    {
+     "kind": "payment_terms",
+     "subject_name": null,
+     "label": "Payment terms",
+     "value": "30 days",
+     "counterparty": null,
+     "date": null,
+     "quote": "Payment terms 30 days",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Delivery terms",
+     "value": "CPT buyer site",
+     "counterparty": null,
+     "date": null,
+     "quote": "Delivery terms CPT buyer site",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Order total",
+     "value": "USD 8,834.90",
+     "counterparty": null,
+     "date": null,
+     "quote": "Order total USD 8,834.90",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

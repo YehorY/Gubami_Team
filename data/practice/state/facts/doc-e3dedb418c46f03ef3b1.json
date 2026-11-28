@@ -1,0 +1,263 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-e3dedb418c46f03ef3b1",
+ "filename": "entry_correspondence-35389.html",
+ "sha256": "4551340296ce93c8eb383e6c31cc3eea0aeef4d99de5adc992c6c87cf575ad42",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-3495bee1892ebebc",
+   "document_id": "doc-e3dedb418c46f03ef3b1",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0035389",
+   "value": "GJ-2025-0035389, GJ-2025-0040687, IN934409, PO-65914, supplier-00159",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0035389, GJ-2025-0040687, IN934409, PO-65914, supplier-00159",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0b9bafa379439cfb",
+   "document_id": "doc-e3dedb418c46f03ef3b1",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0035389",
+   "value": "2",
+   "date": null,
+   "quote": "Messages found: 2",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-849a92770ba257c3",
+   "document_id": "doc-e3dedb418c46f03ef3b1",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0035389",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-727f31c776cea73e",
+   "document_id": "doc-e3dedb418c46f03ef3b1",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Nora S. Keston (p-00105)",
+   "value": "Deliveries Northmill Seals LLC",
+   "date": "2025-11-06",
+   "quote": "No delivery from Northmill Seals LLC has been booked through stores this month. Where is it being received?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Deliveries Northmill Seals LLC",
+    "At": "2025-11-06T10:36",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Nora S. Keston (p-00105)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e1a2f9eaa8904866",
+   "document_id": "doc-e3dedb418c46f03ef3b1",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Deliveries Northmill Seals LLC",
+   "date": "2025-11-06",
+   "quote": "No delivery from Northmill Seals LLC has been booked through stores this month. Where is it being received?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Deliveries Northmill Seals LLC",
+    "At": "2025-11-06T10:36",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Nora S. Keston (p-00105)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8608529cc486551c",
+   "document_id": "doc-e3dedb418c46f03ef3b1",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Re: Deliveries Northmill Seals LLC",
+   "date": "2025-11-06",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Re: Deliveries Northmill Seals LLC",
+    "At": "2025-11-06T13:14",
+    "From": "Nora S. Keston (p-00105)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7ca4e1418a57f205",
+   "document_id": "doc-e3dedb418c46f03ef3b1",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Nora S. Keston (p-00105)",
+   "value": "Re: Deliveries Northmill Seals LLC",
+   "date": "2025-11-06",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Re: Deliveries Northmill Seals LLC",
+    "At": "2025-11-06T13:14",
+    "From": "Nora S. Keston (p-00105)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ef53d34db3bb8214",
+   "document_id": "doc-e3dedb418c46f03ef3b1",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Northmill Seals LLC",
+   "value": "States that no delivery from Northmill Seals LLC has been booked through stores this month.",
+   "date": "2025-11-06",
+   "quote": "No delivery from Northmill Seals LLC has been booked through stores this month.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-58ebffb01479e40d",
+   "document_id": "doc-e3dedb418c46f03ef3b1",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0035389"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "States that the delivery was made direct to site and the receipt is signed and attached to the order.",
+   "date": "2025-11-06",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:18:23Z",
+   "sha256": "4551340296ce93c8eb383e6c31cc3eea0aeef4d99de5adc992c6c87cf575ad42",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Omar S. Stockwick (p-00012)",
+     "label": null,
+     "value": "States that no delivery from Northmill Seals LLC has been booked through stores this month.",
+     "counterparty": "Northmill Seals LLC",
+     "date": "2025-11-06 10:36",
+     "quote": "No delivery from Northmill Seals LLC has been booked through stores this month.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Nora S. Keston (p-00105)",
+     "label": null,
+     "value": "States that the delivery was made direct to site and the receipt is signed and attached to the order.",
+     "counterparty": null,
+     "date": "2025-11-06 13:14",
+     "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+     "message_index": 2
+    }
+   ]
+  }
+ }
+}

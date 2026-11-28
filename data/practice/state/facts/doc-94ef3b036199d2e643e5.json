@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-94ef3b036199d2e643e5",
+ "filename": "payee_setup-ACCT-775380345333.html",
+ "sha256": "f59661a7697ce189522b861a7af7bfa4bb55fd76383f2dd5e1aace552aa12667",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-658a65bba1668a8a",
+   "document_id": "doc-94ef3b036199d2e643e5",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-775380345333",
+   "value": "ACCT-775380345333",
+   "date": null,
+   "quote": "Account: ACCT-775380345333",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f27806efa0435ae3",
+   "document_id": "doc-94ef3b036199d2e643e5",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Selwell Composites Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-775380345333",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Selwell Composites Co",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ee0d309b53648f15",
+   "document_id": "doc-94ef3b036199d2e643e5",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-775380345333",
+   "value": "3804 Chapel Avenue; Harlow Bay",
+   "date": null,
+   "quote": "Address as keyed: 3804 Chapel Avenue; Harlow Bay",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-67d4062edc11e627",
+   "document_id": "doc-94ef3b036199d2e643e5",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-775380345333",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0d7f8f6e5d2e1134",
+   "document_id": "doc-94ef3b036199d2e643e5",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-775380345333",
+   "value": "2025-01-14",
+   "date": "2025-01-14",
+   "quote": "First paid on: 2025-01-14",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-46f51e669718efe3",
+   "document_id": "doc-94ef3b036199d2e643e5",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0034363"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-775380345333",
+   "value": "GJ-2025-0000932",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000932",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

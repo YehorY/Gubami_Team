@@ -1,0 +1,302 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-e4b9b95e81d961f1d75b",
+ "filename": "supplier_invoice-37994.html",
+ "sha256": "23f390f6567877ef9610c7ab2582799be979eedfd9d780752c736672572324cd",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-f97f6a2d79d074c1",
+   "document_id": "doc-e4b9b95e81d961f1d75b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Braxhaven Thermal Materials Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-896321",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Braxhaven Thermal Materials Inc",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-79471be709ad55f0",
+   "document_id": "doc-e4b9b95e81d961f1d75b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-896321",
+   "value": "PO-66302",
+   "date": null,
+   "quote": "Purchase order: PO-66302",
+   "locator": "cell \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-487182c1d049ca34",
+   "document_id": "doc-e4b9b95e81d961f1d75b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-896321",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "cell \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c4d6b427dcb35b4c",
+   "document_id": "doc-e4b9b95e81d961f1d75b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-896321",
+   "value": "2025-896321",
+   "date": null,
+   "quote": "No.: 2025-896321",
+   "locator": "inline \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d7a784f14783976b",
+   "document_id": "doc-e4b9b95e81d961f1d75b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-896321",
+   "value": "2025-11-24",
+   "date": "2025-11-24",
+   "quote": "Date: 24 November 2025",
+   "locator": "inline \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1c834e3ca0175e9d",
+   "document_id": "doc-e4b9b95e81d961f1d75b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-896321",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b487c2403213e359",
+   "document_id": "doc-e4b9b95e81d961f1d75b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-896321",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c27a9d81239bf0b9",
+   "document_id": "doc-e4b9b95e81d961f1d75b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-896321",
+   "value": "9299.29",
+   "date": null,
+   "quote": "Total due: USD 9,299.29",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-87d35ac66faa9185",
+   "document_id": "doc-e4b9b95e81d961f1d75b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-896321",
+   "value": "S00106-03",
+   "date": null,
+   "quote": "S00106-03 | Multilayer insulation blanket Type B | 107 each | 49.76 | 5,324.32",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00106-03",
+    "Description": "Multilayer insulation blanket Type B",
+    "Quantity": "107 each",
+    "Unit price": "49.76",
+    "Amount": "5324.32"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ad6cd67659de0df8",
+   "document_id": "doc-e4b9b95e81d961f1d75b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-896321",
+   "value": "S00106-02",
+   "date": null,
+   "quote": "S00106-02 | Radiator panel Heavy duty | 58 each | 37.42 | 2,170.36",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00106-02",
+    "Description": "Radiator panel Heavy duty",
+    "Quantity": "58 each",
+    "Unit price": "37.42",
+    "Amount": "2170.36"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1266b7f37e383d49",
+   "document_id": "doc-e4b9b95e81d961f1d75b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-896321",
+   "value": "S00106-01",
+   "date": null,
+   "quote": "S00106-01 | Thermal strap Type A | 64 each | 22.85 | 1,462.40",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00106-01",
+    "Description": "Thermal strap Type A",
+    "Quantity": "64 each",
+    "Unit price": "22.85",
+    "Amount": "1462.40"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-75ce6898fbd1771a",
+   "document_id": "doc-e4b9b95e81d961f1d75b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-896321",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 342.21 | 342.21",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "342.21",
+    "Amount": "342.21"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,263 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-b3e3776a16c412bff8a2",
+ "filename": "entry_correspondence-4654.html",
+ "sha256": "20db6c6275cbd8fa6e934506b2c55067455e1f855b881cc4693ea8f9add4fb12",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-28a7ed17f9ec577d",
+   "document_id": "doc-b3e3776a16c412bff8a2",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0004654"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0004654",
+   "value": "GJ-2025-0004654, EC-5394, p-00053",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0004654, EC-5394, p-00053",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7904add891ea8d24",
+   "document_id": "doc-b3e3776a16c412bff8a2",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0004654"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0004654",
+   "value": "2",
+   "date": null,
+   "quote": "Messages found: 2",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4396085ec9ed030f",
+   "document_id": "doc-b3e3776a16c412bff8a2",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0004654"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0004654",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3403d086adca207e",
+   "document_id": "doc-b3e3776a16c412bff8a2",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0004654"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "Claim EC-6474",
+   "date": "2025-09-04",
+   "quote": "Claim EC-6474 is approved and will be reimbursed in the next run.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Claim EC-6474",
+    "At": "2025-09-04T10:41",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Omar F. Carrman (p-00053)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9134d1ee88eecc00",
+   "document_id": "doc-b3e3776a16c412bff8a2",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0004654"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Claim EC-6474",
+   "date": "2025-09-04",
+   "quote": "Claim EC-6474 is approved and will be reimbursed in the next run.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Claim EC-6474",
+    "At": "2025-09-04T10:41",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Omar F. Carrman (p-00053)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3ec5c3776bebc509",
+   "document_id": "doc-b3e3776a16c412bff8a2",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0004654"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "Claim EC-6489",
+   "date": "2025-09-05",
+   "quote": "Claim EC-6489 is approved and will be reimbursed in the next run.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Claim EC-6489",
+    "At": "2025-09-05T13:52",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Omar F. Carrman (p-00053)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7197b89d84375ec7",
+   "document_id": "doc-b3e3776a16c412bff8a2",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0004654"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Claim EC-6489",
+   "date": "2025-09-05",
+   "quote": "Claim EC-6489 is approved and will be reimbursed in the next run.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Claim EC-6489",
+    "At": "2025-09-05T13:52",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Omar F. Carrman (p-00053)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a05a73ee01e4d315",
+   "document_id": "doc-b3e3776a16c412bff8a2",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0004654"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "States that claim EC-6474 is approved and will be reimbursed in the next run.",
+   "date": "2025-09-04",
+   "quote": "Claim EC-6474 is approved and will be reimbursed in the next run.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b1f0168384c6c616",
+   "document_id": "doc-b3e3776a16c412bff8a2",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0004654"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "States that claim EC-6489 is approved and will be reimbursed in the next run.",
+   "date": "2025-09-05",
+   "quote": "Claim EC-6489 is approved and will be reimbursed in the next run.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:14:47Z",
+   "sha256": "20db6c6275cbd8fa6e934506b2c55067455e1f855b881cc4693ea8f9add4fb12",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick (p-00159)",
+     "label": null,
+     "value": "States that claim EC-6474 is approved and will be reimbursed in the next run.",
+     "counterparty": null,
+     "date": "2025-09-04 10:41",
+     "quote": "Claim EC-6474 is approved and will be reimbursed in the next run.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Mei P. Hartson (p-00169)",
+     "label": null,
+     "value": "States that claim EC-6489 is approved and will be reimbursed in the next run.",
+     "counterparty": null,
+     "date": "2025-09-05 13:52",
+     "quote": "Claim EC-6489 is approved and will be reimbursed in the next run.",
+     "message_index": 2
+    }
+   ]
+  }
+ }
+}

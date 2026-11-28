@@ -1,0 +1,328 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-7d3e9a32708fcaee8d2e",
+ "filename": "expense_receipt-34500.2.pdf",
+ "sha256": "5ce37f4065b639fd7454117e386ea19dbaf15696bbe0ad4a26cb894905310f1f",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: Gemini read 4 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-e803745e8687d78e",
+   "document_id": "doc-7d3e9a32708fcaee8d2e",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "field",
+   "label": "Receipt No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R1182679",
+   "value": "R1182679",
+   "date": null,
+   "quote": "Receipt No.: R1182679",
+   "locator": "page 1 line 7",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-75d65bd693131245",
+   "document_id": "doc-7d3e9a32708fcaee8d2e",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R1182679",
+   "value": "2025-10-15",
+   "date": "2025-10-15",
+   "quote": "Date: October 15, 2025",
+   "locator": "page 1 line 8",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bafdd5de4eef7b43",
+   "document_id": "doc-7d3e9a32708fcaee8d2e",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "field",
+   "label": "Paid by",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R1182679",
+   "value": "cash",
+   "date": null,
+   "quote": "Paid by: cash",
+   "locator": "page 1 line 9",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-597f8b17a096d1ab",
+   "document_id": "doc-7d3e9a32708fcaee8d2e",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "amount",
+   "label": "Travel",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R1182679",
+   "value": "60.17",
+   "date": null,
+   "quote": "Travel: 60.17",
+   "locator": "page 1 line 12",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c177c873250716a2",
+   "document_id": "doc-7d3e9a32708fcaee8d2e",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "amount",
+   "label": "Tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R1182679",
+   "value": "3.60",
+   "date": null,
+   "quote": "Tax: 3.60",
+   "locator": "page 1 line 15",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a7fbbaf2ca764988",
+   "document_id": "doc-7d3e9a32708fcaee8d2e",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R1182679",
+   "value": "63.77",
+   "date": null,
+   "quote": "Total: USD 63.77",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d172cfb58593d7fc",
+   "document_id": "doc-7d3e9a32708fcaee8d2e",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "issuer",
+   "label": null,
+   "subject_name": "PARK AND FLY",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R1182679",
+   "value": null,
+   "date": null,
+   "quote": "PARK AND FLY",
+   "locator": "llm issuer",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-7e8f3592dd3898c1",
+   "document_id": "doc-7d3e9a32708fcaee8d2e",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R1182679",
+   "value": "76 Cedar Street Eastmere",
+   "date": null,
+   "quote": "76 Cedar Street Eastmere",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-689d62e897d0b06f",
+   "document_id": "doc-7d3e9a32708fcaee8d2e",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "field",
+   "label": "Travel",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R1182679",
+   "value": "60.17",
+   "date": null,
+   "quote": "Travel 60.17",
+   "locator": "llm Travel",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-3687d9f1daf33915",
+   "document_id": "doc-7d3e9a32708fcaee8d2e",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0034500"
+   ],
+   "kind": "field",
+   "label": "Tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R1182679",
+   "value": "3.60",
+   "date": null,
+   "quote": "Tax 3.60",
+   "locator": "llm Tax",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:14:53Z",
+   "sha256": "5ce37f4065b639fd7454117e386ea19dbaf15696bbe0ad4a26cb894905310f1f",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "PARK AND FLY",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "PARK AND FLY",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "76 Cedar Street Eastmere",
+     "counterparty": null,
+     "date": null,
+     "quote": "76 Cedar Street Eastmere",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Receipt No.",
+     "value": "R1182679",
+     "counterparty": null,
+     "date": null,
+     "quote": "Receipt No. R1182679",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Date",
+     "value": "October 15, 2025",
+     "counterparty": null,
+     "date": null,
+     "quote": "Date October 15, 2025",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Paid by",
+     "value": "cash",
+     "counterparty": null,
+     "date": null,
+     "quote": "Paid by cash",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Travel",
+     "value": "60.17",
+     "counterparty": null,
+     "date": null,
+     "quote": "Travel 60.17",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Tax",
+     "value": "3.60",
+     "counterparty": null,
+     "date": null,
+     "quote": "Tax 3.60",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total",
+     "value": "USD 63.77",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total USD 63.77",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

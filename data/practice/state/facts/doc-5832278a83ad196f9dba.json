@@ -1,0 +1,435 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-5832278a83ad196f9dba",
+ "filename": "entry_correspondence-11893.html",
+ "sha256": "e673b175a10f21944786c10a06155deeea0113a4cc53bf40b7c2328cbc515f42",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-a45ca374a2976844",
+   "document_id": "doc-5832278a83ad196f9dba",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0011893",
+   "value": "GJ-2025-0011893, GJ-2025-0013977, A584771, PO-62161, supplier-00195",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0011893, GJ-2025-0013977, A584771, PO-62161, supplier-00195",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bb6e99af9a243644",
+   "document_id": "doc-5832278a83ad196f9dba",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0011893",
+   "value": "4",
+   "date": null,
+   "quote": "Messages found: 4",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bf9e9e39596990a6",
+   "document_id": "doc-5832278a83ad196f9dba",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0011893",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-181092cae39492f2",
+   "document_id": "doc-5832278a83ad196f9dba",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Receipt confirmation A613813",
+   "date": "2025-01-31",
+   "quote": "Please confirm the goods or services for A613813 were received so the invoice can be released.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Receipt confirmation A613813",
+    "At": "2025-01-31T08:04",
+    "From": "Vera D. Cromton (p-00277)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-144ffd2cbc7ae8d0",
+   "document_id": "doc-5832278a83ad196f9dba",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Receipt confirmation A613813",
+   "date": "2025-01-31",
+   "quote": "Please confirm the goods or services for A613813 were received so the invoice can be released.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Receipt confirmation A613813",
+    "At": "2025-01-31T08:04",
+    "From": "Vera D. Cromton (p-00277)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c53d462e4580d3e3",
+   "document_id": "doc-5832278a83ad196f9dba",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Receipt confirmation A592021",
+   "date": "2025-03-06",
+   "quote": "Please confirm the goods or services for A592021 were received so the invoice can be released.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Receipt confirmation A592021",
+    "At": "2025-03-06T17:46",
+    "From": "Vera D. Cromton (p-00277)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a8dcb6f080b32acd",
+   "document_id": "doc-5832278a83ad196f9dba",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Receipt confirmation A592021",
+   "date": "2025-03-06",
+   "quote": "Please confirm the goods or services for A592021 were received so the invoice can be released.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Receipt confirmation A592021",
+    "At": "2025-03-06T17:46",
+    "From": "Vera D. Cromton (p-00277)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c5ea3d208752724f",
+   "document_id": "doc-5832278a83ad196f9dba",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Deliveries Lorland Castings LLC",
+   "date": "2025-04-23",
+   "quote": "No delivery from Lorland Castings LLC has been booked through stores this month. Where is it being received?",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Deliveries Lorland Castings LLC",
+    "At": "2025-04-23T08:16",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-435b7997b4dbd83c",
+   "document_id": "doc-5832278a83ad196f9dba",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Deliveries Lorland Castings LLC",
+   "date": "2025-04-23",
+   "quote": "No delivery from Lorland Castings LLC has been booked through stores this month. Where is it being received?",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Deliveries Lorland Castings LLC",
+    "At": "2025-04-23T08:16",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Vera D. Cromton (p-00277)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ab48f14bf7bd3c32",
+   "document_id": "doc-5832278a83ad196f9dba",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Re: Deliveries Lorland Castings LLC",
+   "date": "2025-04-23",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 4",
+   "details": {
+    "Subject": "Re: Deliveries Lorland Castings LLC",
+    "At": "2025-04-23T11:31",
+    "From": "Vera D. Cromton (p-00277)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-361712aaf5c8b518",
+   "document_id": "doc-5832278a83ad196f9dba",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Vera D. Cromton (p-00277)",
+   "value": "Re: Deliveries Lorland Castings LLC",
+   "date": "2025-04-23",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 4",
+   "details": {
+    "Subject": "Re: Deliveries Lorland Castings LLC",
+    "At": "2025-04-23T11:31",
+    "From": "Vera D. Cromton (p-00277)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-faac938a03199973",
+   "document_id": "doc-5832278a83ad196f9dba",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Requests confirmation that the goods or services for A613813 were received.",
+   "date": "2025-01-31",
+   "quote": "Please confirm the goods or services for A613813 were received so the invoice can be released.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2375a67e68ff19f1",
+   "document_id": "doc-5832278a83ad196f9dba",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Requests confirmation that the goods or services for A592021 were received.",
+   "date": "2025-03-06",
+   "quote": "Please confirm the goods or services for A592021 were received so the invoice can be released.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-279fe0902228da7c",
+   "document_id": "doc-5832278a83ad196f9dba",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Lorland Castings LLC",
+   "value": "States that no delivery from Lorland Castings LLC has been booked through stores this month.",
+   "date": "2025-04-23",
+   "quote": "No delivery from Lorland Castings LLC has been booked through stores this month.",
+   "locator": "msg 3 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9ef3dee3c6f966ec",
+   "document_id": "doc-5832278a83ad196f9dba",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011893"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Vera D. Cromton",
+   "person_id": "p-00277",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "States that the delivery was made direct to site and that the receipt is signed and attached to the order.",
+   "date": "2025-04-23",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 4 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:18:12Z",
+   "sha256": "e673b175a10f21944786c10a06155deeea0113a4cc53bf40b7c2328cbc515f42",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Vera D. Cromton (p-00277)",
+     "label": null,
+     "value": "Requests confirmation that the goods or services for A613813 were received.",
+     "counterparty": null,
+     "date": "2025-01-31 08:04",
+     "quote": "Please confirm the goods or services for A613813 were received so the invoice can be released.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Vera D. Cromton (p-00277)",
+     "label": null,
+     "value": "Requests confirmation that the goods or services for A592021 were received.",
+     "counterparty": null,
+     "date": "2025-03-06 17:46",
+     "quote": "Please confirm the goods or services for A592021 were received so the invoice can be released.",
+     "message_index": 2
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Omar S. Stockwick (p-00012)",
+     "label": null,
+     "value": "States that no delivery from Lorland Castings LLC has been booked through stores this month.",
+     "counterparty": "Lorland Castings LLC",
+     "date": "2025-04-23 08:16",
+     "quote": "No delivery from Lorland Castings LLC has been booked through stores this month.",
+     "message_index": 3
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Vera D. Cromton (p-00277)",
+     "label": null,
+     "value": "States that the delivery was made direct to site and that the receipt is signed and attached to the order.",
+     "counterparty": null,
+     "date": "2025-04-23 11:31",
+     "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+     "message_index": 4
+    }
+   ]
+  }
+ }
+}

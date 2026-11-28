@@ -1,0 +1,494 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-b3d06f4a530cfd5834ea",
+ "filename": "stock_count_sheet-SC-2025-Q3-SITE-02.html",
+ "sha256": "322e048a3506a7721ca70c6bfcd065806b38c33f0d0ff5c5e31168ee113866a6",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-c38c01f8a94203ee",
+   "document_id": "doc-b3d06f4a530cfd5834ea",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030463"
+   ],
+   "kind": "field",
+   "label": "Count",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-02",
+   "value": "SC-2025-Q3-SITE-02",
+   "date": null,
+   "quote": "Count: SC-2025-Q3-SITE-02",
+   "locator": "ref \"Count\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-138c6dbfa07892cd",
+   "document_id": "doc-b3d06f4a530cfd5834ea",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030463"
+   ],
+   "kind": "date",
+   "label": "Counted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-02",
+   "value": "2025-09-30",
+   "date": "2025-09-30",
+   "quote": "Counted on: 2025-09-30",
+   "locator": "cell \"Counted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8de17569b832e455",
+   "document_id": "doc-b3d06f4a530cfd5834ea",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030463"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-02",
+   "value": "Fabrication plant (SITE-02), 3768 Meadow Lane, Eastmere",
+   "date": null,
+   "quote": "Site: Fabrication plant (SITE-02), 3768 Meadow Lane, Eastmere",
+   "locator": "cell \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-007b2b5640251a83",
+   "document_id": "doc-b3d06f4a530cfd5834ea",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030463"
+   ],
+   "kind": "counted_by",
+   "label": "Counted by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "SC-2025-Q3-SITE-02",
+   "value": null,
+   "date": null,
+   "quote": "Counted by: Tara C. Hartwood (p-00155)",
+   "locator": "cell \"Counted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c02469e55b2040cc",
+   "document_id": "doc-b3d06f4a530cfd5834ea",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030463"
+   ],
+   "kind": "field",
+   "label": "Adjustment journal",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-02",
+   "value": "GJ-2025-0030463",
+   "date": null,
+   "quote": "Adjustment journal: GJ-2025-0030463",
+   "locator": "cell \"Adjustment journal\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6bdefc3e1d96d896",
+   "document_id": "doc-b3d06f4a530cfd5834ea",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030463"
+   ],
+   "kind": "amount",
+   "label": "Net variance",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-02",
+   "value": "-3360.10",
+   "date": null,
+   "quote": "Net variance: USD -3,360.10",
+   "locator": "table.totals row \"Net variance\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8535974aae4e25db",
+   "document_id": "doc-b3d06f4a530cfd5834ea",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030463"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-02",
+   "value": "P-11",
+   "date": null,
+   "quote": "P-11 | Vacuum-rated housing Mk IV | 682 | 682 | 49.63 | 0.00",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "P-11",
+    "Description": "Vacuum-rated housing Mk IV",
+    "Book quantity": "682",
+    "Counted quantity": "682",
+    "Unit cost": "49.63",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e891afcdee5718c5",
+   "document_id": "doc-b3d06f4a530cfd5834ea",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030463"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-02",
+   "value": "S00003-01",
+   "date": null,
+   "quote": "S00003-01 | Nickel alloy bar Grade 2 | 1873 | 1856 | 58.36 | -992.12",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00003-01",
+    "Description": "Nickel alloy bar Grade 2",
+    "Book quantity": "1873",
+    "Counted quantity": "1856",
+    "Unit cost": "58.36",
+    "Variance": "-992.12"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-38a7d17a1cebc939",
+   "document_id": "doc-b3d06f4a530cfd5834ea",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030463"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-02",
+   "value": "S00016-06",
+   "date": null,
+   "quote": "S00016-06 | Power converter module Type B | 738 | 734 | 45.61 | -182.44",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00016-06",
+    "Description": "Power converter module Type B",
+    "Book quantity": "738",
+    "Counted quantity": "734",
+    "Unit cost": "45.61",
+    "Variance": "-182.44"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cc1cfbef5250dede",
+   "document_id": "doc-b3d06f4a530cfd5834ea",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030463"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-02",
+   "value": "S00026-04",
+   "date": null,
+   "quote": "S00026-04 | Titanium alloy plate Grade 2 | 647 | 650 | 3.95 | 11.85",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "S00026-04",
+    "Description": "Titanium alloy plate Grade 2",
+    "Book quantity": "647",
+    "Counted quantity": "650",
+    "Unit cost": "3.95",
+    "Variance": "11.85"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f464b83c5b6f265e",
+   "document_id": "doc-b3d06f4a530cfd5834ea",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030463"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-02",
+   "value": "S00041-01",
+   "date": null,
+   "quote": "S00041-01 | Nickel alloy bar Grade 2 | 1270 | 1270 | 88.47 | 0.00",
+   "locator": "lines 1 row 5",
+   "details": {
+    "Item": "S00041-01",
+    "Description": "Nickel alloy bar Grade 2",
+    "Book quantity": "1270",
+    "Counted quantity": "1270",
+    "Unit cost": "88.47",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-775770dcfc543a42",
+   "document_id": "doc-b3d06f4a530cfd5834ea",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030463"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-02",
+   "value": "S00041-02",
+   "date": null,
+   "quote": "S00041-02 | Titanium alloy plate Grade 5 | 2168 | 2168 | 31.98 | 0.00",
+   "locator": "lines 1 row 6",
+   "details": {
+    "Item": "S00041-02",
+    "Description": "Titanium alloy plate Grade 5",
+    "Book quantity": "2168",
+    "Counted quantity": "2168",
+    "Unit cost": "31.98",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d8faaca41b729ded",
+   "document_id": "doc-b3d06f4a530cfd5834ea",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030463"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-02",
+   "value": "S00083-04",
+   "date": null,
+   "quote": "S00083-04 | Roller bearing Standard | 2778 | 2778 | 26.93 | 0.00",
+   "locator": "lines 1 row 7",
+   "details": {
+    "Item": "S00083-04",
+    "Description": "Roller bearing Standard",
+    "Book quantity": "2778",
+    "Counted quantity": "2778",
+    "Unit cost": "26.93",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-acd7df40d28f2645",
+   "document_id": "doc-b3d06f4a530cfd5834ea",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030463"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-02",
+   "value": "S00094-04",
+   "date": null,
+   "quote": "S00094-04 | Star tracker baffle Heavy duty | 3268 | 3268 | 46.27 | 0.00",
+   "locator": "lines 1 row 8",
+   "details": {
+    "Item": "S00094-04",
+    "Description": "Star tracker baffle Heavy duty",
+    "Book quantity": "3268",
+    "Counted quantity": "3268",
+    "Unit cost": "46.27",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e262a4dcf315cd5b",
+   "document_id": "doc-b3d06f4a530cfd5834ea",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030463"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-02",
+   "value": "S00097-01",
+   "date": null,
+   "quote": "S00097-01 | Anchor fluke forging Series 4 | 3305 | 3305 | 37.73 | 0.00",
+   "locator": "lines 1 row 9",
+   "details": {
+    "Item": "S00097-01",
+    "Description": "Anchor fluke forging Series 4",
+    "Book quantity": "3305",
+    "Counted quantity": "3305",
+    "Unit cost": "37.73",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-feadd561553cea44",
+   "document_id": "doc-b3d06f4a530cfd5834ea",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030463"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-02",
+   "value": "S00126-01",
+   "date": null,
+   "quote": "S00126-01 | Lock nut M12 | 1179 | 1159 | 98.80 | -1,976.00",
+   "locator": "lines 1 row 10",
+   "details": {
+    "Item": "S00126-01",
+    "Description": "Lock nut M12",
+    "Book quantity": "1179",
+    "Counted quantity": "1159",
+    "Unit cost": "98.80",
+    "Variance": "-1976.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7975d5e2147a5fd2",
+   "document_id": "doc-b3d06f4a530cfd5834ea",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030463"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-02",
+   "value": "S00137-03",
+   "date": null,
+   "quote": "S00137-03 | Bearing housing Type A | 3667 | 3667 | 38.72 | 0.00",
+   "locator": "lines 1 row 11",
+   "details": {
+    "Item": "S00137-03",
+    "Description": "Bearing housing Type A",
+    "Book quantity": "3667",
+    "Counted quantity": "3667",
+    "Unit cost": "38.72",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2d89498205a78dd1",
+   "document_id": "doc-b3d06f4a530cfd5834ea",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0030463"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q3-SITE-02",
+   "value": "S00141-03",
+   "date": null,
+   "quote": "S00141-03 | Thermal strap Type A | 911 | 898 | 17.03 | -221.39",
+   "locator": "lines 1 row 12",
+   "details": {
+    "Item": "S00141-03",
+    "Description": "Thermal strap Type A",
+    "Book quantity": "911",
+    "Counted quantity": "898",
+    "Unit cost": "17.03",
+    "Variance": "-221.39"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

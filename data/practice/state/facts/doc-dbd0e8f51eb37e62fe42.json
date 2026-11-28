@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-dbd0e8f51eb37e62fe42",
+ "filename": "account_holder-ACCT-426517339177.html",
+ "sha256": "9ee84e6e9581d8aa7c4709fd95d9adfa36c7373fb140ed7cfe718dd7d4ed704e",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-d0d72c34110e2f66",
+   "document_id": "doc-dbd0e8f51eb37e62fe42",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-426517339177",
+   "value": "ACCT-426517339177",
+   "date": null,
+   "quote": "Account: ACCT-426517339177",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-78999cc53568bfae",
+   "document_id": "doc-dbd0e8f51eb37e62fe42",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Dorway Propellant Systems Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-426517339177",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Dorway Propellant Systems Inc",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-635bd014f9323258",
+   "document_id": "doc-dbd0e8f51eb37e62fe42",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-426517339177",
+   "value": "7347 Foundry Street; Harlow Bay",
+   "date": null,
+   "quote": "Holder address: 7347 Foundry Street; Harlow Bay",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5fa367633390f92a",
+   "document_id": "doc-dbd0e8f51eb37e62fe42",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-426517339177",
+   "value": "Harlow Commercial Bank",
+   "date": null,
+   "quote": "Bank: Harlow Commercial Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

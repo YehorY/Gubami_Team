@@ -1,0 +1,252 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-b39d0e2d5967d86dc339",
+ "filename": "supplier_invoice-7131.html",
+ "sha256": "3ee06541d64ce61e7e0c4f4360536a2b20d4e3c7793390f39ba79fc22f192874",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-e9b1efeb0d1f79c6",
+   "document_id": "doc-b39d0e2d5967d86dc339",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Dorway Propellant Systems Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN811702",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Dorway Propellant Systems Inc",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e7a3908f6ecfebf1",
+   "document_id": "doc-b39d0e2d5967d86dc339",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN811702",
+   "value": "IN811702",
+   "date": null,
+   "quote": "No.: IN811702",
+   "locator": "inline \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-36cce2a15b60af8d",
+   "document_id": "doc-b39d0e2d5967d86dc339",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN811702",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7289416608c5b55d",
+   "document_id": "doc-b39d0e2d5967d86dc339",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN811702",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e22d22fc163fe283",
+   "document_id": "doc-b39d0e2d5967d86dc339",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN811702",
+   "value": "PO-61348",
+   "date": null,
+   "quote": "Purchase order: PO-61348",
+   "locator": "table.kv row \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a51b4ec7d25c3c40",
+   "document_id": "doc-b39d0e2d5967d86dc339",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN811702",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d368f25e49102e76",
+   "document_id": "doc-b39d0e2d5967d86dc339",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN811702",
+   "value": "5145.60",
+   "date": null,
+   "quote": "Total due: USD 5,145.60",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4fc5a1064dfbd1a5",
+   "document_id": "doc-b39d0e2d5967d86dc339",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN811702",
+   "value": "S00235-03",
+   "date": null,
+   "quote": "S00235-03 | Thruster nozzle blank Type B | 6 each | 376.06 | 2,256.36",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00235-03",
+    "Description": "Thruster nozzle blank Type B",
+    "Quantity": "6 each",
+    "Unit price": "376.06",
+    "Amount": "2256.36"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f868a9c6a4d56252",
+   "document_id": "doc-b39d0e2d5967d86dc339",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN811702",
+   "value": "S00235-04",
+   "date": null,
+   "quote": "S00235-04 | Propellant valve Heavy duty | 23 each | 112.50 | 2,587.50",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00235-04",
+    "Description": "Propellant valve Heavy duty",
+    "Quantity": "23 each",
+    "Unit price": "112.50",
+    "Amount": "2587.50"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3908a90a83fa82f1",
+   "document_id": "doc-b39d0e2d5967d86dc339",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0007131"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN811702",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 301.74 | 301.74",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "301.74",
+    "Amount": "301.74"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

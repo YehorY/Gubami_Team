@@ -1,0 +1,280 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-c67a48a399ec8948c0f1",
+ "filename": "supplier_invoice-39641.html",
+ "sha256": "b32eb5053ad1019063a736c68398386c2b6119f84e1a070741cda0393f50f985",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-97326dca8ef2fe15",
+   "document_id": "doc-c67a48a399ec8948c0f1",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Wexfield Actuators Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-720025",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Wexfield Actuators Corp",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d05856a01a4acb81",
+   "document_id": "doc-c67a48a399ec8948c0f1",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-720025",
+   "value": "INV-720025",
+   "date": null,
+   "quote": "No.: INV-720025",
+   "locator": "inline \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6ff8f7e46f34d291",
+   "document_id": "doc-c67a48a399ec8948c0f1",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-720025",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d38a5ad17151a5e4",
+   "document_id": "doc-c67a48a399ec8948c0f1",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-720025",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c829ef9f5db1a29e",
+   "document_id": "doc-c67a48a399ec8948c0f1",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-720025",
+   "value": "PO-66569",
+   "date": null,
+   "quote": "Purchase order: PO-66569",
+   "locator": "table.kv row \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fd9ad03e20ffb16c",
+   "document_id": "doc-c67a48a399ec8948c0f1",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-720025",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0a19fff806a4be5d",
+   "document_id": "doc-c67a48a399ec8948c0f1",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-720025",
+   "value": "7445.54",
+   "date": null,
+   "quote": "Total due: USD 7,445.54",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cbe05bbbeeba5bcd",
+   "document_id": "doc-c67a48a399ec8948c0f1",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-720025",
+   "value": "S00201-03",
+   "date": null,
+   "quote": "S00201-03 | Rotary actuator Heavy duty | 49 each | 102.39 | 5,017.11",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00201-03",
+    "Description": "Rotary actuator Heavy duty",
+    "Quantity": "49 each",
+    "Unit price": "102.39",
+    "Amount": "5017.11"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3993cf8fa28a8f6b",
+   "document_id": "doc-c67a48a399ec8948c0f1",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-720025",
+   "value": "S00201-02",
+   "date": null,
+   "quote": "S00201-02 | Stepper motor Series 2 | 34 each | 37.13 | 1,262.42",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00201-02",
+    "Description": "Stepper motor Series 2",
+    "Quantity": "34 each",
+    "Unit price": "37.13",
+    "Amount": "1262.42"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0cb40789f6cb4b17",
+   "document_id": "doc-c67a48a399ec8948c0f1",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-720025",
+   "value": "S00201-01",
+   "date": null,
+   "quote": "S00201-01 | Rotary actuator Series 4 | 98 each | 10.89 | 1,067.22",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00201-01",
+    "Description": "Rotary actuator Series 4",
+    "Quantity": "98 each",
+    "Unit price": "10.89",
+    "Amount": "1067.22"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fdb50febbd71c15c",
+   "document_id": "doc-c67a48a399ec8948c0f1",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-720025",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 98.79 | 98.79",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "98.79",
+    "Amount": "98.79"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

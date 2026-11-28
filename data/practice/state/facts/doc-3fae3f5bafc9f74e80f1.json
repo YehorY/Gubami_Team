@@ -1,0 +1,282 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-3fae3f5bafc9f74e80f1",
+ "filename": "expense_receipt-23971.2.jpg",
+ "sha256": "736d57a046ebad8feed3911c0be7963e8218cf5b22db481d9956513e0c3ecbbe",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-d2f59825a99c36e6",
+   "document_id": "doc-3fae3f5bafc9f74e80f1",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "issuer",
+   "label": null,
+   "subject_name": "STATION CAFE",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "23971.2",
+   "value": null,
+   "date": null,
+   "quote": "STATION CAFE",
+   "locator": "llm issuer",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bb20a320e6df1b38",
+   "document_id": "doc-3fae3f5bafc9f74e80f1",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "23971.2",
+   "value": "128 Chapel Street Harlow Bay",
+   "date": null,
+   "quote": "128 Chapel Street Harlow Bay",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-297b1b31b119ef27",
+   "document_id": "doc-3fae3f5bafc9f74e80f1",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "field",
+   "label": "Receipt No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "23971.2",
+   "value": "R2158266",
+   "date": null,
+   "quote": "Receipt No. R2158266",
+   "locator": "llm Receipt No.",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-76e1dc1b41218a7f",
+   "document_id": "doc-3fae3f5bafc9f74e80f1",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "23971.2",
+   "value": "2025-07-27",
+   "date": "2025-07-27",
+   "quote": "Date 27 July 2025",
+   "locator": "llm Date",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-949099eceed41bcc",
+   "document_id": "doc-3fae3f5bafc9f74e80f1",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "field",
+   "label": "Paid by",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "23971.2",
+   "value": "personal card",
+   "date": null,
+   "quote": "Paid by personal card",
+   "locator": "llm Paid by",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d67554b7c43a7215",
+   "document_id": "doc-3fae3f5bafc9f74e80f1",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "field",
+   "label": "Meals and entertainment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "23971.2",
+   "value": "17.46",
+   "date": null,
+   "quote": "Meals and entertainment 17.46",
+   "locator": "llm Meals and entertainment",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9016c65fb3255b16",
+   "document_id": "doc-3fae3f5bafc9f74e80f1",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "field",
+   "label": "Tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "23971.2",
+   "value": "1.04",
+   "date": null,
+   "quote": "Tax 1.04",
+   "locator": "llm Tax",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2c7d99e62d151ccf",
+   "document_id": "doc-3fae3f5bafc9f74e80f1",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0023971"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "23971.2",
+   "value": "18.50",
+   "date": null,
+   "quote": "Total USD 18.50",
+   "locator": "llm Total",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:14:48Z",
+   "sha256": "736d57a046ebad8feed3911c0be7963e8218cf5b22db481d9956513e0c3ecbbe",
+   "sent": "image bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "STATION CAFE",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "STATION CAFE",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "128 Chapel Street Harlow Bay",
+     "counterparty": null,
+     "date": null,
+     "quote": "128 Chapel Street Harlow Bay",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Receipt No.",
+     "value": "R2158266",
+     "counterparty": null,
+     "date": null,
+     "quote": "Receipt No. R2158266",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Date",
+     "value": "27 July 2025",
+     "counterparty": null,
+     "date": null,
+     "quote": "Date 27 July 2025",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Paid by",
+     "value": "personal card",
+     "counterparty": null,
+     "date": null,
+     "quote": "Paid by personal card",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Meals and entertainment",
+     "value": "17.46",
+     "counterparty": null,
+     "date": null,
+     "quote": "Meals and entertainment 17.46",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Tax",
+     "value": "1.04",
+     "counterparty": null,
+     "date": null,
+     "quote": "Tax 1.04",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total",
+     "value": "USD 18.50",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total USD 18.50",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

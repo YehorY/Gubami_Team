@@ -1,0 +1,330 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-75f08d681b22fbe042a3",
+ "filename": "registry_extract-REG-35996257.html",
+ "sha256": "4a9ccbba4700d508a21e6d44dab4ef26afbfb8a3b250d985a3708a6a48179a68",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-b860cf74aa0131b2",
+   "document_id": "doc-75f08d681b22fbe042a3",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Wenlow",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-35996257",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Wenlow",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9db963aaf545b4bc",
+   "document_id": "doc-75f08d681b22fbe042a3",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-35996257",
+   "value": "REG-35996257",
+   "date": null,
+   "quote": "Registration number: REG-35996257",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3fab0b5f1c0b6ca5",
+   "document_id": "doc-75f08d681b22fbe042a3",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Pellridge Prospecting Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-35996257",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Pellridge Prospecting Corp",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e24b4eef26cf2c6f",
+   "document_id": "doc-75f08d681b22fbe042a3",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-35996257",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-960dbdeb8bd905ee",
+   "document_id": "doc-75f08d681b22fbe042a3",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-35996257",
+   "value": "State of Wenlow",
+   "date": null,
+   "quote": "Jurisdiction: State of Wenlow",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6359b93184efe441",
+   "document_id": "doc-75f08d681b22fbe042a3",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-35996257",
+   "value": "2018-08-06",
+   "date": "2018-08-06",
+   "quote": "Incorporated on: 2018-08-06",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8e7a919bd98ac1d0",
+   "document_id": "doc-75f08d681b22fbe042a3",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-35996257",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3109e8299b9df69b",
+   "document_id": "doc-75f08d681b22fbe042a3",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-35996257",
+   "value": "9102 Granary Road; Harlow Bay",
+   "date": null,
+   "quote": "Registered address: 9102 Granary Road; Harlow Bay",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d736ff92754b40dc",
+   "document_id": "doc-75f08d681b22fbe042a3",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Chloe C. Dunman",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Pellridge Prospecting Corp",
+   "value": "100 percent",
+   "date": "2018-08-06",
+   "quote": "Chloe C. Dunman | 100 percent | 2018-08-06",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Chloe C. Dunman",
+    "Holding": "100 percent",
+    "Since": "2018-08-06"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ab6277e5ef1005d3",
+   "document_id": "doc-75f08d681b22fbe042a3",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-35996257",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Shareholders\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3976ac202a71b08f",
+   "document_id": "doc-75f08d681b22fbe042a3",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-35996257",
+   "value": "2018-08-06",
+   "date": "2018-08-06",
+   "quote": "Since: 2018-08-06",
+   "locator": "lines \"Shareholders\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-59b3ec4cad5a5778",
+   "document_id": "doc-75f08d681b22fbe042a3",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Chloe C. Dunman",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Pellridge Prospecting Corp",
+   "value": "director",
+   "date": "2018-08-06",
+   "quote": "Chloe C. Dunman | director | 2018-08-06",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Chloe C. Dunman",
+    "Role": "director",
+    "Appointed on": "2018-08-06"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8613aaca18c2f382",
+   "document_id": "doc-75f08d681b22fbe042a3",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-35996257",
+   "value": "director",
+   "date": null,
+   "quote": "Role: director",
+   "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c9fb570aea4897c8",
+   "document_id": "doc-75f08d681b22fbe042a3",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2026-0042780"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-35996257",
+   "value": "2018-08-06",
+   "date": "2018-08-06",
+   "quote": "Appointed on: 2018-08-06",
+   "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

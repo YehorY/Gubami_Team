@@ -1,0 +1,246 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-fa0a20a6ba86a4cfa330",
+ "filename": "supplier_invoice-446.html",
+ "sha256": "c9c853c241f3fe856996c5a234f640d6f2a35d7f44ccc90251777844cc685b23",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-01606e120611b13b",
+   "document_id": "doc-fa0a20a6ba86a4cfa330",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Galmark Freight Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-433722",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Galmark Freight Ltd",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3a7d3b350bd56ac9",
+   "document_id": "doc-fa0a20a6ba86a4cfa330",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-433722",
+   "value": "SI-433722",
+   "date": null,
+   "quote": "No.: SI-433722",
+   "locator": "mcell \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7f6548aa61c7fe05",
+   "document_id": "doc-fa0a20a6ba86a4cfa330",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-433722",
+   "value": "2025-01-02",
+   "date": "2025-01-02",
+   "quote": "Date: January 2, 2025",
+   "locator": "mcell \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-03f88c2875b6881a",
+   "document_id": "doc-fa0a20a6ba86a4cfa330",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-433722",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-17d748035c60a95e",
+   "document_id": "doc-fa0a20a6ba86a4cfa330",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-433722",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ddf3946e9d8c9e7d",
+   "document_id": "doc-fa0a20a6ba86a4cfa330",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-433722",
+   "value": "PO-60263",
+   "date": null,
+   "quote": "Purchase order: PO-60263",
+   "locator": "cell \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2bdfb08c4c4ad523",
+   "document_id": "doc-fa0a20a6ba86a4cfa330",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-433722",
+   "value": "15 days",
+   "date": null,
+   "quote": "Payment terms: 15 days",
+   "locator": "cell \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1a2df3d14565c5e7",
+   "document_id": "doc-fa0a20a6ba86a4cfa330",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-433722",
+   "value": "4258.57",
+   "date": null,
+   "quote": "Total due: USD 4,258.57",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-899aa55e0f4eabd0",
+   "document_id": "doc-fa0a20a6ba86a4cfa330",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-433722",
+   "value": "S00180-01",
+   "date": null,
+   "quote": "S00180-01 | Oversize transport | 5 job | 851.71 | 4,258.55",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00180-01",
+    "Description": "Oversize transport",
+    "Quantity": "5 job",
+    "Unit price": "851.71",
+    "Amount": "4258.55"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9f90110b1264443e",
+   "document_id": "doc-fa0a20a6ba86a4cfa330",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000446"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-433722",
+   "value": "EXP",
+   "date": null,
+   "quote": "EXP | Expenses recharged | 1 lot | 0.02 | 0.02",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "EXP",
+    "Description": "Expenses recharged",
+    "Quantity": "1 lot",
+    "Unit price": "0.02",
+    "Amount": "0.02"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

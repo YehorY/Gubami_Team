@@ -1,0 +1,263 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-e93aa51a5bb4351e3d7b",
+ "filename": "entry_correspondence-3726.html",
+ "sha256": "65b4658ccf9ecf539b3559c5baf1282611d0430066c39c90f52f7f9b050ee15a",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-b247182ba392d006",
+   "document_id": "doc-e93aa51a5bb4351e3d7b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0003726"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0003726",
+   "value": "GJ-2025-0003726, GJ-2025-0007231, A265059, PO-60788, supplier-00113",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0003726, GJ-2025-0007231, A265059, PO-60788, supplier-00113",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8f3bbbf079b24fe6",
+   "document_id": "doc-e93aa51a5bb4351e3d7b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0003726"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0003726",
+   "value": "2",
+   "date": null,
+   "quote": "Messages found: 2",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5aa6bc0e10b0d0dd",
+   "document_id": "doc-e93aa51a5bb4351e3d7b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0003726"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0003726",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-821f9c95f54053a8",
+   "document_id": "doc-e93aa51a5bb4351e3d7b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0003726"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Aisha A. Langwell (p-00117)",
+   "value": "Deliveries Zenmont Actuators LLC",
+   "date": "2025-07-03",
+   "quote": "No delivery from Zenmont Actuators LLC has been booked through stores this month. Where is it being received?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Deliveries Zenmont Actuators LLC",
+    "At": "2025-07-03T08:50",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Aisha A. Langwell (p-00117)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1a2c41aa35c05e88",
+   "document_id": "doc-e93aa51a5bb4351e3d7b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0003726"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Aisha A. Langwell",
+   "person_id": "p-00117",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Deliveries Zenmont Actuators LLC",
+   "date": "2025-07-03",
+   "quote": "No delivery from Zenmont Actuators LLC has been booked through stores this month. Where is it being received?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Deliveries Zenmont Actuators LLC",
+    "At": "2025-07-03T08:50",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Aisha A. Langwell (p-00117)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-30667ff1b0f93554",
+   "document_id": "doc-e93aa51a5bb4351e3d7b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0003726"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha A. Langwell",
+   "person_id": "p-00117",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Re: Deliveries Zenmont Actuators LLC",
+   "date": "2025-07-03",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Re: Deliveries Zenmont Actuators LLC",
+    "At": "2025-07-03T11:38",
+    "From": "Aisha A. Langwell (p-00117)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eced9aa99f82bca2",
+   "document_id": "doc-e93aa51a5bb4351e3d7b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0003726"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Aisha A. Langwell (p-00117)",
+   "value": "Re: Deliveries Zenmont Actuators LLC",
+   "date": "2025-07-03",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Re: Deliveries Zenmont Actuators LLC",
+    "At": "2025-07-03T11:38",
+    "From": "Aisha A. Langwell (p-00117)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-61cefd46a4fb44aa",
+   "document_id": "doc-e93aa51a5bb4351e3d7b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0003726"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Zenmont Actuators LLC",
+   "value": "States that no delivery from Zenmont Actuators LLC has been booked through stores this month.",
+   "date": "2025-07-03",
+   "quote": "No delivery from Zenmont Actuators LLC has been booked through stores this month.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d2c21a6c0e0e52e1",
+   "document_id": "doc-e93aa51a5bb4351e3d7b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0003726"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha A. Langwell",
+   "person_id": "p-00117",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "States that the delivery was made direct to site and the receipt is signed and attached to the order.",
+   "date": "2025-07-03",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:15:38Z",
+   "sha256": "65b4658ccf9ecf539b3559c5baf1282611d0430066c39c90f52f7f9b050ee15a",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Omar S. Stockwick (p-00012)",
+     "label": null,
+     "value": "States that no delivery from Zenmont Actuators LLC has been booked through stores this month.",
+     "counterparty": "Zenmont Actuators LLC",
+     "date": "2025-07-03 08:50",
+     "quote": "No delivery from Zenmont Actuators LLC has been booked through stores this month.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Aisha A. Langwell (p-00117)",
+     "label": null,
+     "value": "States that the delivery was made direct to site and the receipt is signed and attached to the order.",
+     "counterparty": null,
+     "date": "2025-07-03 11:38",
+     "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+     "message_index": 2
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,230 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-20d8d123f133c5791895",
+ "filename": "supplier_invoice-39015.html",
+ "sha256": "ea567b60bb0f8a74d4aec73ffe5c0ce7e3e212445af3db4198d5e9b89d842d2c",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-9f421e53942a966a",
+   "document_id": "doc-20d8d123f133c5791895",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039015"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-701594",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4fb51941913a9998",
+   "document_id": "doc-20d8d123f133c5791895",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039015"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-701594",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-07d510845e122726",
+   "document_id": "doc-20d8d123f133c5791895",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039015"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-701594",
+   "value": "2025-12-03",
+   "date": "2025-12-03",
+   "quote": "Date: 2025-12-03",
+   "locator": "table.kv row \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3760a1b476702e7d",
+   "document_id": "doc-20d8d123f133c5791895",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039015"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-701594",
+   "value": "PO-66462",
+   "date": null,
+   "quote": "Purchase order: PO-66462",
+   "locator": "table.kv row \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9ac977f8b843b89c",
+   "document_id": "doc-20d8d123f133c5791895",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039015"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-701594",
+   "value": "45 days",
+   "date": null,
+   "quote": "Payment terms: 45 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f7f5a72072e608a2",
+   "document_id": "doc-20d8d123f133c5791895",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039015"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-701594",
+   "value": "4001.26",
+   "date": null,
+   "quote": "Total due: USD 4,001.26",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a2468abde46938f9",
+   "document_id": "doc-20d8d123f133c5791895",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039015"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-701594",
+   "value": "S00175-04",
+   "date": null,
+   "quote": "S00175-04 | Drill head casting Type A | 5 each | 224.83 | 1,124.15",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00175-04",
+    "Description": "Drill head casting Type A",
+    "Quantity": "5 each",
+    "Unit price": "224.83",
+    "Amount": "1124.15"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a3b4ad75722d96ad",
+   "document_id": "doc-20d8d123f133c5791895",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039015"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-701594",
+   "value": "S00175-05",
+   "date": null,
+   "quote": "S00175-05 | Crusher jaw casting Series 2 | 164 each | 17.23 | 2,825.72",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00175-05",
+    "Description": "Crusher jaw casting Series 2",
+    "Quantity": "164 each",
+    "Unit price": "17.23",
+    "Amount": "2825.72"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8ff4c64425a66525",
+   "document_id": "doc-20d8d123f133c5791895",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039015"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-701594",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 51.39 | 51.39",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "51.39",
+    "Amount": "51.39"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,312 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-cf0c0134e2811236cb6c",
+ "filename": "registry_extract-REG-89990904.html",
+ "sha256": "02713396442624fc50511e5ce9adf118f3b4fb89a931dbfe51c847f3c79d1137",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-9471300b6bc73003",
+   "document_id": "doc-cf0c0134e2811236cb6c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017527"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Tessaly",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-89990904",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Tessaly",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3b4868daf16a7a0a",
+   "document_id": "doc-cf0c0134e2811236cb6c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017527"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-89990904",
+   "value": "REG-89990904",
+   "date": null,
+   "quote": "Registration number: REG-89990904",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e8bbda58a9c3f5f3",
+   "document_id": "doc-cf0c0134e2811236cb6c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017527"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Nevmill Prospecting Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-89990904",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Nevmill Prospecting Ltd",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6a3556aff2a199ac",
+   "document_id": "doc-cf0c0134e2811236cb6c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017527"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-89990904",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a0adb0d66fc32538",
+   "document_id": "doc-cf0c0134e2811236cb6c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017527"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-89990904",
+   "value": "State of Tessaly",
+   "date": null,
+   "quote": "Jurisdiction: State of Tessaly",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8844c821bebf3403",
+   "document_id": "doc-cf0c0134e2811236cb6c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017527"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-89990904",
+   "value": "2008-01-14",
+   "date": "2008-01-14",
+   "quote": "Incorporated on: 14 Jan 2008",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-95765b242721f2e5",
+   "document_id": "doc-cf0c0134e2811236cb6c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017527"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-89990904",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1d9c928674bbc645",
+   "document_id": "doc-cf0c0134e2811236cb6c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017527"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-89990904",
+   "value": "4722 Cooper Lane; Eastmere",
+   "date": null,
+   "quote": "Registered address: 4722 Cooper Lane; Eastmere",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-11f40e91ac84e6c8",
+   "document_id": "doc-cf0c0134e2811236cb6c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017527"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Ivan E. Bexton",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Nevmill Prospecting Ltd",
+   "value": "100 percent",
+   "date": "2008-01-14",
+   "quote": "Ivan E. Bexton | 100 percent | 14 Jan 2008",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Ivan E. Bexton",
+    "Holding": "100 percent",
+    "Since": "2008-01-14"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5af6aa8d233751ab",
+   "document_id": "doc-cf0c0134e2811236cb6c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017527"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-89990904",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Shareholders\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c546e461fd8af833",
+   "document_id": "doc-cf0c0134e2811236cb6c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017527"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-89990904",
+   "value": "2008-01-14",
+   "date": "2008-01-14",
+   "quote": "Since: 14 Jan 2008",
+   "locator": "lines \"Shareholders\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-67db05af44cfdebd",
+   "document_id": "doc-cf0c0134e2811236cb6c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017527"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Ivan E. Bexton",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Nevmill Prospecting Ltd",
+   "value": "director",
+   "date": "2008-01-14",
+   "quote": "Ivan E. Bexton | director | 14 Jan 2008",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Ivan E. Bexton",
+    "Role": "director",
+    "Appointed on": "2008-01-14"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4505aa940e9615db",
+   "document_id": "doc-cf0c0134e2811236cb6c",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017527"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Alex W. Dunstead",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Nevmill Prospecting Ltd",
+   "value": "secretary",
+   "date": "2008-01-14",
+   "quote": "Alex W. Dunstead | secretary | 14 Jan 2008",
+   "locator": "lines \"Directors and officers\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Alex W. Dunstead",
+    "Role": "secretary",
+    "Appointed on": "2008-01-14"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

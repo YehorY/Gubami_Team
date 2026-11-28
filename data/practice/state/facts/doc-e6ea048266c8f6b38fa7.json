@@ -1,0 +1,482 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-e6ea048266c8f6b38fa7",
+ "filename": "registry_extract-REG-37544214.pdf",
+ "sha256": "66e4d3f6ffd77c7ce187446ad248154daa67943d5d47ec11902b53d9103caa2d",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Braxhaven Thermal Materials Inc' at page 1 line 10; Gemini did not confirm it",
+  "review: Gemini read the entity 'REG-37544214' that the parser did not ('Braxhaven Thermal Materials Inc'); owner/director links need review",
+  "review: owner_of 'Arjun M. Dunley' is attached to 'Braxhaven Thermal Materials Inc', an entity Gemini did not confirm",
+  "review: director 'Arjun M. Dunley' is attached to 'Braxhaven Thermal Materials Inc', an entity Gemini did not confirm",
+  "review: Gemini read 1 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-790a576140b42b74",
+   "document_id": "doc-e6ea048266c8f6b38fa7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Tessaly",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-37544214",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Tessaly",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f615440d9c473219",
+   "document_id": "doc-e6ea048266c8f6b38fa7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-37544214",
+   "value": "REG-37544214",
+   "date": null,
+   "quote": "Registration number: REG-37544214",
+   "locator": "page 1 line 4",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-19cdd908c5770875",
+   "document_id": "doc-e6ea048266c8f6b38fa7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Braxhaven Thermal Materials Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-37544214",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Braxhaven Thermal Materials Inc",
+   "locator": "page 1 line 10",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-3a61eced3424bb04",
+   "document_id": "doc-e6ea048266c8f6b38fa7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-37544214",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "page 1 line 13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dd3fd3cd2f571c33",
+   "document_id": "doc-e6ea048266c8f6b38fa7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-37544214",
+   "value": "State of Tessaly",
+   "date": null,
+   "quote": "Jurisdiction: State of Tessaly",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9952140b312651ec",
+   "document_id": "doc-e6ea048266c8f6b38fa7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-37544214",
+   "value": "2020-10-27",
+   "date": "2020-10-27",
+   "quote": "Incorporated on: 27 Oct 2020",
+   "locator": "page 1 line 19",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e445381cfb764cf2",
+   "document_id": "doc-e6ea048266c8f6b38fa7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-37544214",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "page 1 line 22",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4b4fb6f7d50d0db0",
+   "document_id": "doc-e6ea048266c8f6b38fa7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-37544214",
+   "value": "3956 Quarry Avenue; Port Sorrel",
+   "date": null,
+   "quote": "Registered address: 3956 Quarry Avenue; Port Sorrel",
+   "locator": "page 1 line 25",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1bcfafb4a8e9fb8d",
+   "document_id": "doc-e6ea048266c8f6b38fa7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-37544214",
+   "value": "REG-37544214",
+   "date": null,
+   "quote": "Registration number: REG-37544214",
+   "locator": "page 1 line 56",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-848b51293b7411a2",
+   "document_id": "doc-e6ea048266c8f6b38fa7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "owner_of",
+   "label": "NAME",
+   "subject_name": "Arjun M. Dunley",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Braxhaven Thermal Materials Inc",
+   "value": "100 percent",
+   "date": "2020-10-27",
+   "quote": "Arjun M. Dunley | 100 percent | 27 Oct 2020",
+   "locator": "page 1 table \"Shareholders\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Arjun M. Dunley",
+    "HOLDING": "100 percent",
+    "SINCE": "2020-10-27"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-ce5313c01066cf5a",
+   "document_id": "doc-e6ea048266c8f6b38fa7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "field",
+   "label": "HOLDING",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-37544214",
+   "value": "100 percent",
+   "date": null,
+   "quote": "HOLDING: 100 percent",
+   "locator": "page 1 table \"Shareholders\" row 1 col \"HOLDING\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6aabf8d6063158a8",
+   "document_id": "doc-e6ea048266c8f6b38fa7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "date",
+   "label": "SINCE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-37544214",
+   "value": "2020-10-27",
+   "date": "2020-10-27",
+   "quote": "SINCE: 27 Oct 2020",
+   "locator": "page 1 table \"Shareholders\" row 1 col \"SINCE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a13fc4b68762540e",
+   "document_id": "doc-e6ea048266c8f6b38fa7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "director",
+   "label": "NAME",
+   "subject_name": "Arjun M. Dunley",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Braxhaven Thermal Materials Inc",
+   "value": "director",
+   "date": "2020-10-27",
+   "quote": "Arjun M. Dunley | director | 27 Oct 2020",
+   "locator": "page 1 table \"Directors and officers\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Arjun M. Dunley",
+    "ROLE": "director",
+    "APPOINTED ON": "2020-10-27"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-9dd4c625dfeae1ee",
+   "document_id": "doc-e6ea048266c8f6b38fa7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "field",
+   "label": "ROLE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-37544214",
+   "value": "director",
+   "date": null,
+   "quote": "ROLE: director",
+   "locator": "page 1 table \"Directors and officers\" row 1 col \"ROLE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-10edb77a435f3f5d",
+   "document_id": "doc-e6ea048266c8f6b38fa7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "date",
+   "label": "APPOINTED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-37544214",
+   "value": "2020-10-27",
+   "date": "2020-10-27",
+   "quote": "APPOINTED ON: 27 Oct 2020",
+   "locator": "page 1 table \"Directors and officers\" row 1 col \"APPOINTED ON\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-55c2870cc035dc9f",
+   "document_id": "doc-e6ea048266c8f6b38fa7",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-37544214",
+   "value": "REG-37544214",
+   "date": null,
+   "quote": "Company registry extract Registration number REG-37544214\nEntity Braxhaven Thermal Materials Inc",
+   "locator": "llm Entity",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:16:01Z",
+   "sha256": "66e4d3f6ffd77c7ce187446ad248154daa67943d5d47ec11902b53d9103caa2d",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Registrar of Companies, State of Tessaly",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "Registrar of Companies, State of Tessaly",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "Entity",
+     "value": "REG-37544214",
+     "counterparty": null,
+     "date": null,
+     "quote": "Company registry extract Registration number REG-37544214\nEntity Braxhaven Thermal Materials Inc",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Legal form",
+     "value": "Corporation",
+     "counterparty": null,
+     "date": null,
+     "quote": "Legal form Corporation",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Jurisdiction",
+     "value": "State of Tessaly",
+     "counterparty": null,
+     "date": null,
+     "quote": "Jurisdiction State of Tessaly",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Incorporated on",
+     "value": "27 Oct 2020",
+     "counterparty": null,
+     "date": null,
+     "quote": "Incorporated on 27 Oct 2020",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Status",
+     "value": "active",
+     "counterparty": null,
+     "date": null,
+     "quote": "Status active",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "Registered address",
+     "value": "3956 Quarry Avenue; Port Sorrel",
+     "counterparty": null,
+     "date": null,
+     "quote": "Registered address 3956 Quarry Avenue; Port Sorrel",
+     "message_index": null
+    },
+    {
+     "kind": "owner_of",
+     "subject_name": "Arjun M. Dunley",
+     "label": null,
+     "value": "100 percent",
+     "counterparty": null,
+     "date": "27 Oct 2020",
+     "quote": "Arjun M. Dunley 100 percent 27 Oct 2020",
+     "message_index": null
+    },
+    {
+     "kind": "director",
+     "subject_name": "Arjun M. Dunley",
+     "label": null,
+     "value": "director",
+     "counterparty": null,
+     "date": "27 Oct 2020",
+     "quote": "Arjun M. Dunley director 27 Oct 2020",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

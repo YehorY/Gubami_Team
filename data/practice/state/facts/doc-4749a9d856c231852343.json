@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-4749a9d856c231852343",
+ "filename": "account_holder-ACCT-635220020133.html",
+ "sha256": "66fcde1a8a1ee6ed287108713f4d45b6506f067215de00c97b957bcf0449af0b",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-521d6c7a1b668684",
+   "document_id": "doc-4749a9d856c231852343",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-635220020133",
+   "value": "ACCT-635220020133",
+   "date": null,
+   "quote": "Account: ACCT-635220020133",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bb013a5c906eaffc",
+   "document_id": "doc-4749a9d856c231852343",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Wexfield Actuators Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-635220020133",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Wexfield Actuators Corp",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4741bc5ccf5d7773",
+   "document_id": "doc-4749a9d856c231852343",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-635220020133",
+   "value": "3939 Mill Lane; Dunmore",
+   "date": null,
+   "quote": "Holder address: 3939 Mill Lane; Dunmore",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-23675ac388a7ea6f",
+   "document_id": "doc-4749a9d856c231852343",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-635220020133",
+   "value": "Kettering Union Bank",
+   "date": null,
+   "quote": "Bank: Kettering Union Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

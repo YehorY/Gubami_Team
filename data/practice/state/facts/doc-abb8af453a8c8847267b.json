@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-abb8af453a8c8847267b",
+ "filename": "account_holder-ACCT-241556504485.html",
+ "sha256": "0357b3c9bdd279a259e165c20fd28f684a51785713acaa134391a732f0eda921",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-e90d1fa90905c5ff",
+   "document_id": "doc-abb8af453a8c8847267b",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-241556504485",
+   "value": "ACCT-241556504485",
+   "date": null,
+   "quote": "Account: ACCT-241556504485",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2abfe6c13167aa70",
+   "document_id": "doc-abb8af453a8c8847267b",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Peter T. Greenmore",
+   "person_id": "p-00060",
+   "resolution": "name",
+   "counterparty": "ACCT-241556504485",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Peter T. Greenmore",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dd3bcf2a43a96efa",
+   "document_id": "doc-abb8af453a8c8847267b",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-241556504485",
+   "value": "3729 Cedar Street; Brightwater",
+   "date": null,
+   "quote": "Holder address: 3729 Cedar Street; Brightwater",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5fc11b4d6beecf51",
+   "document_id": "doc-abb8af453a8c8847267b",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0001340"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-241556504485",
+   "value": "Kettering Union Bank",
+   "date": null,
+   "quote": "Bank: Kettering Union Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

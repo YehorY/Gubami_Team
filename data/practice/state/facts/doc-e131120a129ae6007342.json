@@ -1,0 +1,202 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-e131120a129ae6007342",
+ "filename": "sales_order-8291.html",
+ "sha256": "b233568bf5689d25d30a59ead31353563ec2d20844c716594bf5041f0940d1ec",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-8f50ec788db34e27",
+   "document_id": "doc-e131120a129ae6007342",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0008291"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-631152",
+   "value": "SO-631152",
+   "date": null,
+   "quote": "Sales order: SO-631152",
+   "locator": "ref \"Sales order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8cac2a4f5e1cac38",
+   "document_id": "doc-e131120a129ae6007342",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0008291"
+   ],
+   "kind": "party",
+   "label": "Customer",
+   "subject_name": "Ixwell Metals Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-631152",
+   "value": "customer-000484",
+   "date": null,
+   "quote": "Customer: Ixwell Metals Ltd (customer-000484)",
+   "locator": "cell \"Customer\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a44cdb5421de1554",
+   "document_id": "doc-e131120a129ae6007342",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0008291"
+   ],
+   "kind": "field",
+   "label": "Customer order reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-631152",
+   "value": "CPO-923570",
+   "date": null,
+   "quote": "Customer order reference: CPO-923570",
+   "locator": "cell \"Customer order reference\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-75c63b9f4ed7c734",
+   "document_id": "doc-e131120a129ae6007342",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0008291"
+   ],
+   "kind": "field",
+   "label": "Order type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-631152",
+   "value": "goods",
+   "date": null,
+   "quote": "Order type: goods",
+   "locator": "cell \"Order type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-85f8cb3ccea09a38",
+   "document_id": "doc-e131120a129ae6007342",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0008291"
+   ],
+   "kind": "sales_rep",
+   "label": "Sales representative",
+   "subject_name": "Omar F. Carrman",
+   "person_id": "p-00053",
+   "resolution": "id",
+   "counterparty": "SO-631152",
+   "value": null,
+   "date": null,
+   "quote": "Sales representative: Omar F. Carrman (p-00053)",
+   "locator": "cell \"Sales representative\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-672729277657f0bc",
+   "document_id": "doc-e131120a129ae6007342",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0008291"
+   ],
+   "kind": "amount",
+   "label": "Net order value",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-631152",
+   "value": "47186.04",
+   "date": null,
+   "quote": "Net order value: USD 47,186.04",
+   "locator": "table.totals row \"Net order value\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0d762a1e193e9fa3",
+   "document_id": "doc-e131120a129ae6007342",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0008291"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-631152",
+   "value": "P-08",
+   "date": null,
+   "quote": "P-08 | Survey sensor package Mk IV | 405 each | 116.25 | 47,081.25",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "P-08",
+    "Description": "Survey sensor package Mk IV",
+    "Quantity": "405 each",
+    "Unit price": "116.25",
+    "Amount": "47081.25"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7fea87a6a49e360b",
+   "document_id": "doc-e131120a129ae6007342",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0008291"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-631152",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 104.79 | 104.79",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "104.79",
+    "Amount": "104.79"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

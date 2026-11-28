@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-0ef8bfcad9741a20bb89",
+ "filename": "account_holder-ACCT-102549349643.html",
+ "sha256": "28d0bf45238f2b726f298c464fd9f4c89d80b0f54b7cf0d5cb151e69332ed2a1",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-445bbbe0cfdb1475",
+   "document_id": "doc-0ef8bfcad9741a20bb89",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-102549349643",
+   "value": "ACCT-102549349643",
+   "date": null,
+   "quote": "Account: ACCT-102549349643",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-27a1f922ada0ca22",
+   "document_id": "doc-0ef8bfcad9741a20bb89",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Braxhaven Thermal Materials Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-102549349643",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Braxhaven Thermal Materials Inc",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1fe9cd315a6ad82c",
+   "document_id": "doc-0ef8bfcad9741a20bb89",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-102549349643",
+   "value": "3956 Quarry Avenue; Port Sorrel",
+   "date": null,
+   "quote": "Holder address: 3956 Quarry Avenue; Port Sorrel",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e570a0d6c5e1b1d1",
+   "document_id": "doc-0ef8bfcad9741a20bb89",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0037994"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-102549349643",
+   "value": "Port Sorrel Trust",
+   "date": null,
+   "quote": "Bank: Port Sorrel Trust",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,330 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-36e7fa4a7e2e029e87a5",
+ "filename": "registry_extract-REG-71144057.html",
+ "sha256": "d59e83bda2378ae414b57c2d36f3bf85997a12df35e1d0e8239aef9e394cd104",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-707cf91612ea5f8c",
+   "document_id": "doc-36e7fa4a7e2e029e87a5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Brannock",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71144057",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Brannock",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6101bbc40437c6a9",
+   "document_id": "doc-36e7fa4a7e2e029e87a5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71144057",
+   "value": "REG-71144057",
+   "date": null,
+   "quote": "Registration number: REG-71144057",
+   "locator": "div \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9b9791b67bc2f4d7",
+   "document_id": "doc-36e7fa4a7e2e029e87a5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Wexfield Actuators Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71144057",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Wexfield Actuators Corp",
+   "locator": "cell \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f6d79c41c24bff19",
+   "document_id": "doc-36e7fa4a7e2e029e87a5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71144057",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "cell \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2df4d2501fdf0baa",
+   "document_id": "doc-36e7fa4a7e2e029e87a5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71144057",
+   "value": "State of Brannock",
+   "date": null,
+   "quote": "Jurisdiction: State of Brannock",
+   "locator": "cell \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c199751f6532e6d2",
+   "document_id": "doc-36e7fa4a7e2e029e87a5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71144057",
+   "value": "2023-09-02",
+   "date": "2023-09-02",
+   "quote": "Incorporated on: 02 Sep 2023",
+   "locator": "cell \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-adb0a7995a184d5c",
+   "document_id": "doc-36e7fa4a7e2e029e87a5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71144057",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "cell \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1d3f8121d12f9ca7",
+   "document_id": "doc-36e7fa4a7e2e029e87a5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71144057",
+   "value": "3939 Mill Lane; Dunmore",
+   "date": null,
+   "quote": "Registered address: 3939 Mill Lane; Dunmore",
+   "locator": "cell \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9833b17fbc5aa0d0",
+   "document_id": "doc-36e7fa4a7e2e029e87a5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Kofi R. Stanton",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Wexfield Actuators Corp",
+   "value": "100 percent",
+   "date": "2023-09-02",
+   "quote": "Kofi R. Stanton | 100 percent | 02 Sep 2023",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Kofi R. Stanton",
+    "Holding": "100 percent",
+    "Since": "2023-09-02"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4bb1528623334a80",
+   "document_id": "doc-36e7fa4a7e2e029e87a5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71144057",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Shareholders\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4d0da74763f59da4",
+   "document_id": "doc-36e7fa4a7e2e029e87a5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71144057",
+   "value": "2023-09-02",
+   "date": "2023-09-02",
+   "quote": "Since: 02 Sep 2023",
+   "locator": "lines \"Shareholders\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ccc2af17110d2933",
+   "document_id": "doc-36e7fa4a7e2e029e87a5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Kofi R. Stanton",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Wexfield Actuators Corp",
+   "value": "director",
+   "date": "2023-09-02",
+   "quote": "Kofi R. Stanton | director | 02 Sep 2023",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Kofi R. Stanton",
+    "Role": "director",
+    "Appointed on": "2023-09-02"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-951664fc9b8402cf",
+   "document_id": "doc-36e7fa4a7e2e029e87a5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71144057",
+   "value": "director",
+   "date": null,
+   "quote": "Role: director",
+   "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-36b091ed31fe72bd",
+   "document_id": "doc-36e7fa4a7e2e029e87a5",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039641"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-71144057",
+   "value": "2023-09-02",
+   "date": "2023-09-02",
+   "quote": "Appointed on: 02 Sep 2023",
+   "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

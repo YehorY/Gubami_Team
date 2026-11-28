@@ -1,0 +1,312 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-d4fea78b29f830f65546",
+ "filename": "journal_voucher-18363.csv",
+ "sha256": "500ccdacb7882a2d25fd1f7986ec651db6bb5a55963a391817e499387a76f956",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-2a91d33b4283ee03",
+   "document_id": "doc-d4fea78b29f830f65546",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001384",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e26389fba07b33a8",
+   "document_id": "doc-d4fea78b29f830f65546",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "field",
+   "label": "Voucher",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001384",
+   "value": "JV-001384",
+   "date": null,
+   "quote": "Voucher: JV-001384",
+   "locator": "header \"Voucher\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9c1fdaa822420cdf",
+   "document_id": "doc-d4fea78b29f830f65546",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "date",
+   "label": "Posting date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001384",
+   "value": "2025-06-17",
+   "date": "2025-06-17",
+   "quote": "Posting date: 2025-06-17",
+   "locator": "header \"Posting date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dde5065d5924049d",
+   "document_id": "doc-d4fea78b29f830f65546",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001384",
+   "value": "GJ-2025-0018363",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0018363",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ca1b33a7f84d28de",
+   "document_id": "doc-d4fea78b29f830f65546",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "field",
+   "label": "Journal type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001384",
+   "value": "payment",
+   "date": null,
+   "quote": "Journal type: payment",
+   "locator": "header \"Journal type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4f2b29c2fd41ecaa",
+   "document_id": "doc-d4fea78b29f830f65546",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "field",
+   "label": "Purpose",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001384",
+   "value": "Wire payment - Greniton Counsel per agreement",
+   "date": null,
+   "quote": "Purpose: Wire payment - Greniton Counsel per agreement",
+   "locator": "header \"Purpose\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-59851a19f890b564",
+   "document_id": "doc-d4fea78b29f830f65546",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "field",
+   "label": "Reason",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001384",
+   "value": "per agreement - Greniton Counsel",
+   "date": null,
+   "quote": "Reason: per agreement - Greniton Counsel",
+   "locator": "header \"Reason\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5f74cb3c3108f4cf",
+   "document_id": "doc-d4fea78b29f830f65546",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "prepared_by",
+   "label": "Prepared by",
+   "subject_name": "Cyrus C. Halworth",
+   "person_id": "p-00326",
+   "resolution": "id",
+   "counterparty": "JV-001384",
+   "value": null,
+   "date": null,
+   "quote": "Prepared by: Cyrus C. Halworth (p-00326)",
+   "locator": "header \"Prepared by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-90d6ca3c89133c32",
+   "document_id": "doc-d4fea78b29f830f65546",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Jordan G. Thornbrook",
+   "person_id": "p-00209",
+   "resolution": "id",
+   "counterparty": "JV-001384",
+   "value": null,
+   "date": null,
+   "quote": "Approved by: Jordan G. Thornbrook (p-00209)",
+   "locator": "header \"Approved by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-82c1a78183facd2c",
+   "document_id": "doc-d4fea78b29f830f65546",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "field",
+   "label": "Approval route",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001384",
+   "value": "workflow",
+   "date": null,
+   "quote": "Approval route: workflow",
+   "locator": "header \"Approval route\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-21169b57f044d6a6",
+   "document_id": "doc-d4fea78b29f830f65546",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001384",
+   "value": "PROF FEES 001 Professional fees",
+   "date": null,
+   "quote": "PROF FEES 001 Professional fees | 60103.43 | ",
+   "locator": "table 1 row 1",
+   "details": {
+    "Account": "PROF FEES 001 Professional fees",
+    "Debit": "60103.43",
+    "Credit": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-19e07e3b68d81dc1",
+   "document_id": "doc-d4fea78b29f830f65546",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001384",
+   "value": "CASH 001 Cash",
+   "date": null,
+   "quote": "CASH 001 Cash |  | 60103.43",
+   "locator": "table 1 row 2",
+   "details": {
+    "Account": "CASH 001 Cash",
+    "Debit": "",
+    "Credit": "60103.43"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e1f7637b16477bfc",
+   "document_id": "doc-d4fea78b29f830f65546",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0018363"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001384",
+   "value": "Total",
+   "date": null,
+   "quote": "Total | 60103.43 | 60103.43",
+   "locator": "table 1 row 3",
+   "details": {
+    "Account": "Total",
+    "Debit": "60103.43",
+    "Credit": "60103.43"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

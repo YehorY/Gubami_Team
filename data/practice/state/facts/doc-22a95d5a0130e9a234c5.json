@@ -1,0 +1,198 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-22a95d5a0130e9a234c5",
+ "filename": "vendor_change_history-supplier-00154.csv",
+ "sha256": "72723524c9e1447e69b124a4f6ee868b25696a03dd728e10136abc6d46b06c14",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-4811d4006172d3bb",
+   "document_id": "doc-22a95d5a0130e9a234c5",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00154",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c16bac91948abe63",
+   "document_id": "doc-22a95d5a0130e9a234c5",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00154",
+   "value": "supplier-00154",
+   "date": null,
+   "quote": "Supplier ID: supplier-00154",
+   "locator": "header \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-13f02ee5d0becaf1",
+   "document_id": "doc-22a95d5a0130e9a234c5",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Lumway Cleaning LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00154",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Lumway Cleaning LLC",
+   "locator": "header \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aaff9cbdd95b2e1b",
+   "document_id": "doc-22a95d5a0130e9a234c5",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "date",
+   "label": "Onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00154",
+   "value": "2024-03-27",
+   "date": "2024-03-27",
+   "quote": "Onboarded on: 2024-03-27",
+   "locator": "header \"Onboarded on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-854931bf6d80036f",
+   "document_id": "doc-22a95d5a0130e9a234c5",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "date",
+   "label": "Effective on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00154",
+   "value": "2024-11-27",
+   "date": "2024-11-27",
+   "quote": "Effective on: 2024-11-27",
+   "locator": "table 1 row 1 col \"Effective on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-89ebd3b0c2c168c7",
+   "document_id": "doc-22a95d5a0130e9a234c5",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "payee_account",
+   "label": "New remittance account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00154",
+   "value": "ACCT-807921294898",
+   "date": null,
+   "quote": "2024-11-27 | ACCT-807921294898 | receivables assigned to a factoring bank; remit to assignee",
+   "locator": "table 1 row 1 col \"New remittance account\"",
+   "details": {
+    "Effective on": "2024-11-27",
+    "New remittance account": "ACCT-807921294898",
+    "Reason given": "receivables assigned to a factoring bank; remit to assignee"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eab37cc5470c21a6",
+   "document_id": "doc-22a95d5a0130e9a234c5",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "field",
+   "label": "Reason given",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00154",
+   "value": "receivables assigned to a factoring bank; remit to assignee",
+   "date": null,
+   "quote": "Reason given: receivables assigned to a factoring bank; remit to assignee",
+   "locator": "table 1 row 1 col \"Reason given\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d3d82fcb9fc0a186",
+   "document_id": "doc-22a95d5a0130e9a234c5",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "line",
+   "label": "Effective on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00154",
+   "value": "2024-11-27",
+   "date": "2024-11-27",
+   "quote": "2024-11-27 | ACCT-807921294898 | receivables assigned to a factoring bank; remit to assignee",
+   "locator": "table 1 row 1",
+   "details": {
+    "Effective on": "2024-11-27",
+    "New remittance account": "ACCT-807921294898",
+    "Reason given": "receivables assigned to a factoring bank; remit to assignee"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

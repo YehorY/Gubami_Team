@@ -1,0 +1,497 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-f1553e82c31619ea2ff4",
+ "filename": "registry_extract-REG-82629697.pdf",
+ "sha256": "023b5cb5033c431cfbd4fa9db814abd4aedaf8817e7e02e88002f49199127403",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: the parser read party 'Falvard Propellant Systems Inc' at page 1 line 11; Gemini did not confirm it",
+  "review: Gemini read the entity 'REG-82629697' that the parser did not ('Falvard Propellant Systems Inc'); owner/director links need review",
+  "review: owner_of 'Avery R. Ashson' is attached to 'Falvard Propellant Systems Inc', an entity Gemini did not confirm",
+  "review: owner_of 'Elena J. Bexwood' is attached to 'Falvard Propellant Systems Inc', an entity Gemini did not confirm",
+  "review: director 'Elena J. Bexwood' is attached to 'Falvard Propellant Systems Inc', an entity Gemini did not confirm",
+  "review: Gemini read 2 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-0994f48e26c9a3b3",
+   "document_id": "doc-f1553e82c31619ea2ff4",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "REGISTRAR OF COMPANIES, STATE OF MERROW",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-82629697",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: REGISTRAR OF COMPANIES, STATE OF MERROW",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9374dbbc29172f91",
+   "document_id": "doc-f1553e82c31619ea2ff4",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-82629697",
+   "value": "REG-82629697",
+   "date": null,
+   "quote": "Registration number: REG-82629697",
+   "locator": "page 1 line 5",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c3bb40cae519d394",
+   "document_id": "doc-f1553e82c31619ea2ff4",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "party",
+   "label": "ENTITY",
+   "subject_name": "Falvard Propellant Systems Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-82629697",
+   "value": null,
+   "date": null,
+   "quote": "ENTITY: Falvard Propellant Systems Inc",
+   "locator": "page 1 line 11",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-5d860aef1103d1f4",
+   "document_id": "doc-f1553e82c31619ea2ff4",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "field",
+   "label": "LEGAL FORM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-82629697",
+   "value": "Corporation",
+   "date": null,
+   "quote": "LEGAL FORM: Corporation",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-836335afa531efc6",
+   "document_id": "doc-f1553e82c31619ea2ff4",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "field",
+   "label": "JURISDICTION",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-82629697",
+   "value": "State of Merrow",
+   "date": null,
+   "quote": "JURISDICTION: State of Merrow",
+   "locator": "page 1 line 17",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f2d7d69026a65a30",
+   "document_id": "doc-f1553e82c31619ea2ff4",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "date",
+   "label": "INCORPORATED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-82629697",
+   "value": "2011-06-16",
+   "date": "2011-06-16",
+   "quote": "INCORPORATED ON: 16 Jun 2011",
+   "locator": "page 1 line 20",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a40e16cba5dc8408",
+   "document_id": "doc-f1553e82c31619ea2ff4",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "field",
+   "label": "STATUS",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-82629697",
+   "value": "active",
+   "date": null,
+   "quote": "STATUS: active",
+   "locator": "page 1 line 23",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a3a1fcbe70ab8094",
+   "document_id": "doc-f1553e82c31619ea2ff4",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "address",
+   "label": "REGISTERED ADDRESS",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-82629697",
+   "value": "691 Larch Avenue; Eastmere",
+   "date": null,
+   "quote": "REGISTERED ADDRESS: 691 Larch Avenue; Eastmere",
+   "locator": "page 1 line 26",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d523578920eaa5c2",
+   "document_id": "doc-f1553e82c31619ea2ff4",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-82629697",
+   "value": "REG-82629697",
+   "date": null,
+   "quote": "Registration number: REG-82629697",
+   "locator": "page 1 line 58",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b1c1c9f0e4906595",
+   "document_id": "doc-f1553e82c31619ea2ff4",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "owner_of",
+   "label": "NAME",
+   "subject_name": "Avery R. Ashson",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Falvard Propellant Systems Inc",
+   "value": "50 percent",
+   "date": "2011-06-16",
+   "quote": "Avery R. Ashson | 50 percent | 16 Jun 2011",
+   "locator": "page 1 table \"SHAREHOLDERS\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Avery R. Ashson",
+    "HOLDING": "50 percent",
+    "SINCE": "2011-06-16"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-65c787d2e921bcd1",
+   "document_id": "doc-f1553e82c31619ea2ff4",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "owner_of",
+   "label": "NAME",
+   "subject_name": "Elena J. Bexwood",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Falvard Propellant Systems Inc",
+   "value": "50 percent",
+   "date": "2011-06-16",
+   "quote": "Elena J. Bexwood | 50 percent | 16 Jun 2011",
+   "locator": "page 1 table \"SHAREHOLDERS\" row 2 col \"NAME\"",
+   "details": {
+    "NAME": "Elena J. Bexwood",
+    "HOLDING": "50 percent",
+    "SINCE": "2011-06-16"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-769773e0bed67699",
+   "document_id": "doc-f1553e82c31619ea2ff4",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "director",
+   "label": "NAME",
+   "subject_name": "Elena J. Bexwood",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Falvard Propellant Systems Inc",
+   "value": "director",
+   "date": "2011-06-16",
+   "quote": "Elena J. Bexwood | director | 16 Jun 2011",
+   "locator": "page 1 table \"DIRECTORS AND OFFICERS\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Elena J. Bexwood",
+    "ROLE": "director",
+    "APPOINTED ON": "2011-06-16"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-c7367a5523457a5f",
+   "document_id": "doc-f1553e82c31619ea2ff4",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "field",
+   "label": "ROLE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-82629697",
+   "value": "director",
+   "date": null,
+   "quote": "ROLE: director",
+   "locator": "page 1 table \"DIRECTORS AND OFFICERS\" row 1 col \"ROLE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1bb875f782838dfe",
+   "document_id": "doc-f1553e82c31619ea2ff4",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "date",
+   "label": "APPOINTED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-82629697",
+   "value": "2011-06-16",
+   "date": "2011-06-16",
+   "quote": "APPOINTED ON: 16 Jun 2011",
+   "locator": "page 1 table \"DIRECTORS AND OFFICERS\" row 1 col \"APPOINTED ON\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-314e5740aaae7355",
+   "document_id": "doc-f1553e82c31619ea2ff4",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-82629697",
+   "value": "REG-82629697",
+   "date": null,
+   "quote": "Registration number REG-82629697\nENTITY Falvard Propellant Systems Inc",
+   "locator": "llm Entity",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-40818a1d79e5fe40",
+   "document_id": "doc-f1553e82c31619ea2ff4",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "field",
+   "label": "INCORPORATED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-82629697",
+   "value": "2011-06-16",
+   "date": null,
+   "quote": "INCORPORATED ON 16 Jun 2011",
+   "locator": "llm INCORPORATED ON",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:17:03Z",
+   "sha256": "023b5cb5033c431cfbd4fa9db814abd4aedaf8817e7e02e88002f49199127403",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "REGISTRAR OF COMPANIES, STATE OF MERROW",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "REGISTRAR OF COMPANIES, STATE OF MERROW\nRegistration number REG-82629697",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "Entity",
+     "value": "REG-82629697",
+     "counterparty": null,
+     "date": null,
+     "quote": "Registration number REG-82629697\nENTITY Falvard Propellant Systems Inc",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "LEGAL FORM",
+     "value": "Corporation",
+     "counterparty": null,
+     "date": null,
+     "quote": "LEGAL FORM Corporation",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "JURISDICTION",
+     "value": "State of Merrow",
+     "counterparty": null,
+     "date": null,
+     "quote": "JURISDICTION State of Merrow",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "INCORPORATED ON",
+     "value": "16 Jun 2011",
+     "counterparty": null,
+     "date": null,
+     "quote": "INCORPORATED ON 16 Jun 2011",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "STATUS",
+     "value": "active",
+     "counterparty": null,
+     "date": null,
+     "quote": "STATUS active",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": "REGISTERED ADDRESS",
+     "value": "691 Larch Avenue; Eastmere",
+     "counterparty": null,
+     "date": null,
+     "quote": "REGISTERED ADDRESS 691 Larch Avenue; Eastmere",
+     "message_index": null
+    },
+    {
+     "kind": "owner_of",
+     "subject_name": "Avery R. Ashson",
+     "label": null,
+     "value": "50 percent",
+     "counterparty": null,
+     "date": "16 Jun 2011",
+     "quote": "Avery R. Ashson 50 percent 16 Jun 2011",
+     "message_index": null
+    },
+    {
+     "kind": "owner_of",
+     "subject_name": "Elena J. Bexwood",
+     "label": null,
+     "value": "50 percent",
+     "counterparty": null,
+     "date": "16 Jun 2011",
+     "quote": "Elena J. Bexwood 50 percent 16 Jun 2011",
+     "message_index": null
+    },
+    {
+     "kind": "director",
+     "subject_name": "Elena J. Bexwood",
+     "label": null,
+     "value": "director",
+     "counterparty": null,
+     "date": "16 Jun 2011",
+     "quote": "Elena J. Bexwood director 16 Jun 2011",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

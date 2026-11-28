@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-31b472dd61ce8d0ff056",
+ "filename": "payee_setup-ACCT-709504664490.html",
+ "sha256": "ab7789f3815e2b6edc2592b6eba405e09160a9ae44c27ecf0d046a64fc74d38c",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-05d195b9f37fd685",
+   "document_id": "doc-31b472dd61ce8d0ff056",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-709504664490",
+   "value": "ACCT-709504664490",
+   "date": null,
+   "quote": "Account: ACCT-709504664490",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-308bbc4caaab0adf",
+   "document_id": "doc-31b472dd61ce8d0ff056",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Zimiton Bearings Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-709504664490",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Zimiton Bearings Ltd",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ec8588770be98e18",
+   "document_id": "doc-31b472dd61ce8d0ff056",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-709504664490",
+   "value": "6101 Quarry Road; Kettering Falls",
+   "date": null,
+   "quote": "Address as keyed: 6101 Quarry Road; Kettering Falls",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d8575b4af95c5eed",
+   "document_id": "doc-31b472dd61ce8d0ff056",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-709504664490",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c5bde5551aa08780",
+   "document_id": "doc-31b472dd61ce8d0ff056",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-709504664490",
+   "value": "2025-01-07",
+   "date": "2025-01-07",
+   "quote": "First paid on: 2025-01-07",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c8910823a4a33227",
+   "document_id": "doc-31b472dd61ce8d0ff056",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-709504664490",
+   "value": "GJ-2025-0000348",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000348",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,252 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-825891125144a180fff4",
+ "filename": "supplier_invoice-21151.pdf",
+ "sha256": "c7bc79ca692a0688aa287b2b336c6d2d44c4399212f3de6eaa2ec565367bf57b",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: Gemini read 7 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-74db9e3d2e4cf5d8",
+   "document_id": "doc-825891125144a180fff4",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "issuer",
+   "label": null,
+   "subject_name": "Jorbar Power Systems Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "21151",
+   "value": "REG-94952574",
+   "date": null,
+   "quote": "Jorbar Power Systems Co 6101 Quarry Road Kettering Falls REG-94952574",
+   "locator": "llm issuer",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-e2a8c15c0a635460",
+   "document_id": "doc-825891125144a180fff4",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "field",
+   "label": "NO.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "21151",
+   "value": "475133",
+   "date": null,
+   "quote": "NO. 475133",
+   "locator": "llm NO.",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-c5e6b36a0b5a9e4a",
+   "document_id": "doc-825891125144a180fff4",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "date",
+   "label": "DATE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "21151",
+   "value": "2025-07-09",
+   "date": "2025-07-09",
+   "quote": "DATE 09 Jul 2025",
+   "locator": "llm DATE",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-99f005dbcdd6586b",
+   "document_id": "doc-825891125144a180fff4",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "party",
+   "label": "BILL TO",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "21151",
+   "value": null,
+   "date": null,
+   "quote": "BILL TO Anron Manufacturing, Inc.",
+   "locator": "llm BILL TO",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-e5183fa954cf1202",
+   "document_id": "doc-825891125144a180fff4",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "field",
+   "label": "PURCHASE ORDER",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "21151",
+   "value": "PO-63611",
+   "date": null,
+   "quote": "PURCHASE ORDER PO-63611",
+   "locator": "llm PURCHASE ORDER",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-50875ee19adf379c",
+   "document_id": "doc-825891125144a180fff4",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "payment_terms",
+   "label": "PAYMENT TERMS",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "21151",
+   "value": "45 days",
+   "date": null,
+   "quote": "PAYMENT TERMS 45 days",
+   "locator": "llm PAYMENT TERMS",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-8872d8e37be431aa",
+   "document_id": "doc-825891125144a180fff4",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "21151",
+   "value": "4739.06",
+   "date": null,
+   "quote": "Total due USD 4,739.06",
+   "locator": "llm Total due",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:16:32Z",
+   "sha256": "c7bc79ca692a0688aa287b2b336c6d2d44c4399212f3de6eaa2ec565367bf57b",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Jorbar Power Systems Co",
+     "label": null,
+     "value": "REG-94952574",
+     "counterparty": null,
+     "date": null,
+     "quote": "Jorbar Power Systems Co 6101 Quarry Road Kettering Falls REG-94952574",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "NO.",
+     "value": "475133",
+     "counterparty": null,
+     "date": null,
+     "quote": "NO. 475133",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "DATE",
+     "value": "09 Jul 2025",
+     "counterparty": null,
+     "date": null,
+     "quote": "DATE 09 Jul 2025",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "BILL TO",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "BILL TO Anron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "PURCHASE ORDER",
+     "value": "PO-63611",
+     "counterparty": null,
+     "date": null,
+     "quote": "PURCHASE ORDER PO-63611",
+     "message_index": null
+    },
+    {
+     "kind": "payment_terms",
+     "subject_name": null,
+     "label": "PAYMENT TERMS",
+     "value": "45 days",
+     "counterparty": null,
+     "date": null,
+     "quote": "PAYMENT TERMS 45 days",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total due",
+     "value": "USD 4,739.06",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total due USD 4,739.06",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

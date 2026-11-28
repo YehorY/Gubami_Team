@@ -1,0 +1,146 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-13e59d2ec673824ca234",
+ "filename": "payee_setup-ACCT-314115309119.html",
+ "sha256": "f5c797c4c770c2a63ec91f26fd8f522b69a482ccd83d9d1612027017dac83e56",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-e03d19b2f1019517",
+   "document_id": "doc-13e59d2ec673824ca234",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-314115309119",
+   "value": "ACCT-314115309119",
+   "date": null,
+   "quote": "Account: ACCT-314115309119",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bc75d4c2a4bfea7a",
+   "document_id": "doc-13e59d2ec673824ca234",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Falvard Propellant Systems Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-314115309119",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Falvard Propellant Systems Inc",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b6b0dd173b2c812a",
+   "document_id": "doc-13e59d2ec673824ca234",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-314115309119",
+   "value": "691 Larch Avenue; Eastmere",
+   "date": null,
+   "quote": "Address as keyed: 691 Larch Avenue; Eastmere",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8a53cc2ca3ab1b50",
+   "document_id": "doc-13e59d2ec673824ca234",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-314115309119",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e857d56d51ac13b7",
+   "document_id": "doc-13e59d2ec673824ca234",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-314115309119",
+   "value": "2025-06-10",
+   "date": "2025-06-10",
+   "quote": "First paid on: 2025-06-10",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2cf589fffb57c7fc",
+   "document_id": "doc-13e59d2ec673824ca234",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0011912"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-314115309119",
+   "value": "GJ-2025-0017763",
+   "date": null,
+   "quote": "First payment: GJ-2025-0017763",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,168 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-37fe6b462ba9050da3bc",
+ "filename": "ap_voucher-5007.html",
+ "sha256": "40d0ae99ad41c2eeae91e28e781752e1d3efa30f9d17718ccf235c444e34e756",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-d27fffcf828145b1",
+   "document_id": "doc-37fe6b462ba9050da3bc",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0005007",
+   "value": "GJ-2025-0005007",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0005007",
+   "locator": "ref \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-92d6c4317bed2a3d",
+   "document_id": "doc-37fe6b462ba9050da3bc",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "date",
+   "label": "Invoice date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0005007",
+   "value": "2025-02-13",
+   "date": "2025-02-13",
+   "quote": "Invoice date: 2025-02-13",
+   "locator": "cell \"Invoice date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6e529facbff66738",
+   "document_id": "doc-37fe6b462ba9050da3bc",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Junbar Optics LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0005007",
+   "value": "supplier-00008",
+   "date": null,
+   "quote": "Supplier: Junbar Optics LLC (supplier-00008)",
+   "locator": "cell \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bc2fe698927705cc",
+   "document_id": "doc-37fe6b462ba9050da3bc",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "field",
+   "label": "Supplier invoice",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0005007",
+   "value": "2025-767841",
+   "date": null,
+   "quote": "Supplier invoice: 2025-767841",
+   "locator": "cell \"Supplier invoice\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-69ac7872240de14b",
+   "document_id": "doc-37fe6b462ba9050da3bc",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0005007",
+   "value": "PO-60998",
+   "date": null,
+   "quote": "Purchase order: PO-60998",
+   "locator": "cell \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b2f1d180a1bb21d1",
+   "document_id": "doc-37fe6b462ba9050da3bc",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "amount",
+   "label": "Invoice amount",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0005007",
+   "value": "31359.45",
+   "date": null,
+   "quote": "Invoice amount: 31,359.45",
+   "locator": "cell \"Invoice amount\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-969e2921a7fa8832",
+   "document_id": "doc-37fe6b462ba9050da3bc",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0005007"
+   ],
+   "kind": "field",
+   "label": "Duplicate check result",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0005007",
+   "value": "clear",
+   "date": null,
+   "quote": "Duplicate check result: clear",
+   "locator": "cell \"Duplicate check result\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

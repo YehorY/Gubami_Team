@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-710ef6b4cc8397e459aa",
+ "filename": "account_holder-ACCT-191945161650.html",
+ "sha256": "1568f8aeeec0a3a04533aad000b2df57debedd0889f40b0c1c0e7fa0017cbb0e",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-239b0bfc8233d929",
+   "document_id": "doc-710ef6b4cc8397e459aa",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-191945161650",
+   "value": "ACCT-191945161650",
+   "date": null,
+   "quote": "Account: ACCT-191945161650",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7b504616d09d2078",
+   "document_id": "doc-710ef6b4cc8397e459aa",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Rinport Fasteners LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-191945161650",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Rinport Fasteners LLC",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f143cfaacc11db11",
+   "document_id": "doc-710ef6b4cc8397e459aa",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-191945161650",
+   "value": "422 Orchard Lane; Wexcombe",
+   "date": null,
+   "quote": "Holder address: 422 Orchard Lane; Wexcombe",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3e210c9e22610150",
+   "document_id": "doc-710ef6b4cc8397e459aa",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000748"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-191945161650",
+   "value": "Eastmere Savings Bank",
+   "date": null,
+   "quote": "Bank: Eastmere Savings Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

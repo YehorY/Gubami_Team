@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-c9810f19a40157f9c81b",
+ "filename": "vendor_change_history-supplier-00239.csv",
+ "sha256": "cdc9f416e44be51756a7240b510b09457a29c81dec9a20fc9e5c59083cb5cbcf",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-905d64ef7ceca0e7",
+   "document_id": "doc-c9810f19a40157f9c81b",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00239",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-02ba4a12a963c6e5",
+   "document_id": "doc-c9810f19a40157f9c81b",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00239",
+   "value": "supplier-00239",
+   "date": null,
+   "quote": "Supplier ID: supplier-00239",
+   "locator": "header \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-04a136e9d2334ec8",
+   "document_id": "doc-c9810f19a40157f9c81b",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Ravmark Optics Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00239",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Ravmark Optics Ltd",
+   "locator": "header \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3d110a605e6a4b07",
+   "document_id": "doc-c9810f19a40157f9c81b",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "date",
+   "label": "Onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00239",
+   "value": "2021-11-17",
+   "date": "2021-11-17",
+   "quote": "Onboarded on: 2021-11-17",
+   "locator": "header \"Onboarded on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

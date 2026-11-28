@@ -1,0 +1,421 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-5543910786ede44a80b8",
+ "filename": "supplier_contract_file-supplier-00194.html",
+ "sha256": "baf310180049af4c71ea262d6a421ac5f39ea7e30ca3b42a6f143bd2d2768800",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-7e115f97fe40d018",
+   "document_id": "doc-5543910786ede44a80b8",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00194",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-033c8567ab0fa7ff",
+   "document_id": "doc-5543910786ede44a80b8",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "field",
+   "label": "Party ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00194",
+   "value": "supplier-00194",
+   "date": null,
+   "quote": "Party ID: supplier-00194",
+   "locator": "inline \"Party ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-10a7b9a24be74f71",
+   "document_id": "doc-5543910786ede44a80b8",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00194",
+   "value": null,
+   "date": null,
+   "quote": "Party: Anron Manufacturing, Inc.",
+   "locator": "addr \"Anron Manufacturing, Inc.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c1180b8b7cbf84ab",
+   "document_id": "doc-5543910786ede44a80b8",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "address",
+   "label": "Party address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00194",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Party address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "addr \"Anron Manufacturing, Inc.\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c1fc9a32bbfbd689",
+   "document_id": "doc-5543910786ede44a80b8",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Jorbar Power Systems Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00194",
+   "value": null,
+   "date": null,
+   "quote": "Party: Jorbar Power Systems Co",
+   "locator": "addr \"Jorbar Power Systems Co\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-541aea5092ac78aa",
+   "document_id": "doc-5543910786ede44a80b8",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "field",
+   "label": "Pricing",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00194",
+   "value": "catalogue prices fixed for the term",
+   "date": null,
+   "quote": "Pricing: catalogue prices fixed for the term",
+   "locator": "section \"SC-5335 - framework\" table.kv row \"Pricing\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-72e1fa9245de4dcd",
+   "document_id": "doc-5543910786ede44a80b8",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "field",
+   "label": "Ordering",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00194",
+   "value": "purchase order per call-off",
+   "date": null,
+   "quote": "Ordering: purchase order per call-off",
+   "locator": "section \"SC-5335 - framework\" table.kv row \"Ordering\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e5244f6d03f245c1",
+   "document_id": "doc-5543910786ede44a80b8",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "field",
+   "label": "Payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00194",
+   "value": "per supplier terms",
+   "date": null,
+   "quote": "Payment: per supplier terms",
+   "locator": "section \"SC-5335 - framework\" table.kv row \"Payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-14f1c653b76a770f",
+   "document_id": "doc-5543910786ede44a80b8",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "field",
+   "label": "Termination",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00194",
+   "value": "90 days notice",
+   "date": null,
+   "quote": "Termination: 90 days notice",
+   "locator": "section \"SC-5335 - framework\" table.kv row \"Termination\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7d6d2e081d057add",
+   "document_id": "doc-5543910786ede44a80b8",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "party",
+   "label": "Signed for Anron Manufacturing, Inc.",
+   "subject_name": "Mateo Y. Thornley",
+   "person_id": "p-00262",
+   "resolution": "name",
+   "counterparty": "supplier-00194",
+   "value": null,
+   "date": null,
+   "quote": "Signed for Anron Manufacturing, Inc.: Mateo Y. Thornley",
+   "locator": "section \"SC-5335 - framework\" table.kv row \"Signed for Anron Manufacturing, Inc.\"",
+   "details": {
+    "signatory_for": "Anron Manufacturing, Inc."
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0d0042c37014975e",
+   "document_id": "doc-5543910786ede44a80b8",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "party",
+   "label": "Signed for Jorbar Power Systems Co",
+   "subject_name": "Braxgate Corporate Nominees Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00194",
+   "value": null,
+   "date": null,
+   "quote": "Signed for Jorbar Power Systems Co: Braxgate Corporate Nominees Ltd",
+   "locator": "section \"SC-5335 - framework\" table.kv row \"Signed for Jorbar Power Systems Co\"",
+   "details": {
+    "signatory_for": "Jorbar Power Systems Co"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2202e376a8a7446e",
+   "document_id": "doc-5543910786ede44a80b8",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "field",
+   "label": "Reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00194",
+   "value": "SC-5335",
+   "date": null,
+   "quote": "Reference: SC-5335",
+   "locator": "lines 1 row 1 col \"Reference\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d197952be119ae59",
+   "document_id": "doc-5543910786ede44a80b8",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "field",
+   "label": "Contract type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00194",
+   "value": "framework",
+   "date": null,
+   "quote": "Contract type: framework",
+   "locator": "lines 1 row 1 col \"Contract type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-512abf5776cba93d",
+   "document_id": "doc-5543910786ede44a80b8",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "date",
+   "label": "Signed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00194",
+   "value": "2023-07-24",
+   "date": "2023-07-24",
+   "quote": "Signed on: 2023-07-24",
+   "locator": "lines 1 row 1 col \"Signed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fdfa9468aab2120c",
+   "document_id": "doc-5543910786ede44a80b8",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "date",
+   "label": "Term start",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00194",
+   "value": "2023-07-24",
+   "date": "2023-07-24",
+   "quote": "Term start: 2023-07-24",
+   "locator": "lines 1 row 1 col \"Term start\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a1f7ae80c4e91211",
+   "document_id": "doc-5543910786ede44a80b8",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "date",
+   "label": "Term end",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00194",
+   "value": "2024-07-23",
+   "date": "2024-07-23",
+   "quote": "Term end: 2024-07-23",
+   "locator": "lines 1 row 1 col \"Term end\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-deab700483fd262a",
+   "document_id": "doc-5543910786ede44a80b8",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "amount",
+   "label": "Contract value",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00194",
+   "value": "374800.00",
+   "date": null,
+   "quote": "Contract value: 374,800.00",
+   "locator": "lines 1 row 1 col \"Contract value\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a54c6aa9a392e27a",
+   "document_id": "doc-5543910786ede44a80b8",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0021151"
+   ],
+   "kind": "line",
+   "label": "Reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00194",
+   "value": "SC-5335",
+   "date": "2023-07-24",
+   "quote": "SC-5335 | framework | 2023-07-24 | 2023-07-24 | 2024-07-23 | 374,800.00",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Reference": "SC-5335",
+    "Contract type": "framework",
+    "Signed on": "2023-07-24",
+    "Term start": "2023-07-24",
+    "Term end": "2024-07-23",
+    "Contract value": "374800.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

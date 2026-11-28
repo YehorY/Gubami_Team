@@ -1,0 +1,280 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-60fa2190cddf662be201",
+ "filename": "supplier_invoice-15273.html",
+ "sha256": "99e56f6b5d354240ab32cd6b39d647de03f847bdd4bc1772dd1aebd72d27eb60",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-eb370562a32ab6be",
+   "document_id": "doc-60fa2190cddf662be201",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Yarington Bearings Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-973677",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Yarington Bearings Co",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e583ce358a9a9320",
+   "document_id": "doc-60fa2190cddf662be201",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-973677",
+   "value": "SI-973677",
+   "date": null,
+   "quote": "No.: SI-973677",
+   "locator": "inline \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c2122c15a0466fcd",
+   "document_id": "doc-60fa2190cddf662be201",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-973677",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7e8aa1df9ff42fe3",
+   "document_id": "doc-60fa2190cddf662be201",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-973677",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e09032d1691cdb79",
+   "document_id": "doc-60fa2190cddf662be201",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-973677",
+   "value": "PO-62691",
+   "date": null,
+   "quote": "Purchase order: PO-62691",
+   "locator": "table.kv row \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ee57b95a4a15b0c1",
+   "document_id": "doc-60fa2190cddf662be201",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-973677",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c2d5459f884480ec",
+   "document_id": "doc-60fa2190cddf662be201",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-973677",
+   "value": "2590.87",
+   "date": null,
+   "quote": "Total due: USD 2,590.87",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8e5ab73bde0c95f1",
+   "document_id": "doc-60fa2190cddf662be201",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-973677",
+   "value": "S00086-04",
+   "date": null,
+   "quote": "S00086-04 | Vacuum-rated ball bearing Type B | 21 each | 78.47 | 1,647.87",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00086-04",
+    "Description": "Vacuum-rated ball bearing Type B",
+    "Quantity": "21 each",
+    "Unit price": "78.47",
+    "Amount": "1647.87"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f04699659c0be045",
+   "document_id": "doc-60fa2190cddf662be201",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-973677",
+   "value": "S00086-05",
+   "date": null,
+   "quote": "S00086-05 | Roller bearing Type A | 13 each | 22.74 | 295.62",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00086-05",
+    "Description": "Roller bearing Type A",
+    "Quantity": "13 each",
+    "Unit price": "22.74",
+    "Amount": "295.62"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-07e33a05191cbf77",
+   "document_id": "doc-60fa2190cddf662be201",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-973677",
+   "value": "S00086-06",
+   "date": null,
+   "quote": "S00086-06 | Dry-film lubricant kit Standard | 87 each | 6.76 | 588.12",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00086-06",
+    "Description": "Dry-film lubricant kit Standard",
+    "Quantity": "87 each",
+    "Unit price": "6.76",
+    "Amount": "588.12"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dd47aef8cf45260d",
+   "document_id": "doc-60fa2190cddf662be201",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0015273"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SI-973677",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 59.26 | 59.26",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "59.26",
+    "Amount": "59.26"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

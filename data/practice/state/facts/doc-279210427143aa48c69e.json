@@ -1,0 +1,4488 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-279210427143aa48c69e",
+ "filename": "stock_movements-2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080.csv",
+ "sha256": "bc511337a2895b3205a818e6c177b6dcd98b6513059481b21e652df06bd56454",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-4374b4cdb243da51",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1738cf1f419ac388",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "field",
+   "label": "Period",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-01-01..2026-01-31",
+   "date": null,
+   "quote": "Period: 2025-01-01..2026-01-31",
+   "locator": "header \"Period\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-11f8d5f4d4486fa4",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "date",
+   "label": "Period from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-01-01",
+   "date": "2025-01-01",
+   "quote": "Period from: 2025-01-01",
+   "locator": "header \"Period from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ebc719a336d0dd69",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "date",
+   "label": "Period to",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2026-01-31",
+   "date": "2026-01-31",
+   "quote": "Period to: 2026-01-31",
+   "locator": "header \"Period to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-81312658edc970bd",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "field",
+   "label": "Filter",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "item=S00008-01,S00019-02,S00042-02,S00061-01,S00061-03,S00066-03,S00080-02,S00095-05,S00107-05,S00126-01,S00128-04,S00136-04",
+   "date": null,
+   "quote": "Filter: item=S00008-01,S00019-02,S00042-02,S00061-01,S00061-03,S00066-03,S00080-02,S00095-05,S00107-05,S00126-01,S00128-04,S00136-04",
+   "locator": "header \"Filter\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a8d01fe473d686b4",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "field",
+   "label": "Page",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "1",
+   "date": null,
+   "quote": "Page: 1",
+   "locator": "header \"Page\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5b465542811febd0",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "field",
+   "label": "Further pages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "no",
+   "date": null,
+   "quote": "Further pages: no",
+   "locator": "header \"Further pages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-34d1b4044580a424",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-01-06",
+   "date": "2025-01-06",
+   "quote": "2025-01-06 | receipt | SITE-06 | S00019-02 | 1026 | PO-60300 | GJ-2025-0000560",
+   "locator": "table 1 row 1",
+   "details": {
+    "Date": "2025-01-06",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00019-02",
+    "Quantity": "1026",
+    "Document": "PO-60300",
+    "Journal entry": "GJ-2025-0000560"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c5a0702292274c02",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-01-15",
+   "date": "2025-01-15",
+   "quote": "2025-01-15 | receipt | SITE-06 | S00061-03 | 8 | PO-60458 | GJ-2025-0001403",
+   "locator": "table 1 row 2",
+   "details": {
+    "Date": "2025-01-15",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00061-03",
+    "Quantity": "8",
+    "Document": "PO-60458",
+    "Journal entry": "GJ-2025-0001403"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-55f6ac5ec9be24cd",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-01-17",
+   "date": "2025-01-17",
+   "quote": "2025-01-17 | receipt | SITE-06 | S00128-04 | 41 | PO-60519 | GJ-2025-0001776",
+   "locator": "table 1 row 3",
+   "details": {
+    "Date": "2025-01-17",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00128-04",
+    "Quantity": "41",
+    "Document": "PO-60519",
+    "Journal entry": "GJ-2025-0001776"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-00497a3be4c21a3c",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-01-19",
+   "date": "2025-01-19",
+   "quote": "2025-01-19 | receipt | SITE-06 | S00061-01 | 33 | PO-60496 | GJ-2025-0001656",
+   "locator": "table 1 row 4",
+   "details": {
+    "Date": "2025-01-19",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00061-01",
+    "Quantity": "33",
+    "Document": "PO-60496",
+    "Journal entry": "GJ-2025-0001656"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5ebc31a72f2b5d51",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-01-23",
+   "date": "2025-01-23",
+   "quote": "2025-01-23 | receipt | SITE-06 | S00136-04 | 191 | PO-60609 | GJ-2025-0002665",
+   "locator": "table 1 row 5",
+   "details": {
+    "Date": "2025-01-23",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00136-04",
+    "Quantity": "191",
+    "Document": "PO-60609",
+    "Journal entry": "GJ-2025-0002665"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c673a2d8ee1603b7",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-02-04",
+   "date": "2025-02-04",
+   "quote": "2025-02-04 | receipt | SITE-06 | S00136-04 | 9 | PO-60747 | GJ-2025-0003502",
+   "locator": "table 1 row 6",
+   "details": {
+    "Date": "2025-02-04",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00136-04",
+    "Quantity": "9",
+    "Document": "PO-60747",
+    "Journal entry": "GJ-2025-0003502"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-81be84e5865639a4",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-02-08",
+   "date": "2025-02-08",
+   "quote": "2025-02-08 | receipt | SITE-06 | S00136-04 | 276 | PO-60900 | GJ-2025-0004387",
+   "locator": "table 1 row 7",
+   "details": {
+    "Date": "2025-02-08",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00136-04",
+    "Quantity": "276",
+    "Document": "PO-60900",
+    "Journal entry": "GJ-2025-0004387"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9884199325762e9e",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-02-11",
+   "date": "2025-02-11",
+   "quote": "2025-02-11 | receipt | SITE-02 | S00061-03 | 12 | PO-60845 | GJ-2025-0003962",
+   "locator": "table 1 row 8",
+   "details": {
+    "Date": "2025-02-11",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00061-03",
+    "Quantity": "12",
+    "Document": "PO-60845",
+    "Journal entry": "GJ-2025-0003962"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c5ac6ce41173e00d",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-02-15",
+   "date": "2025-02-15",
+   "quote": "2025-02-15 | receipt | SITE-02 | S00126-01 | 2 | PO-60992 | GJ-2025-0004941",
+   "locator": "table 1 row 9",
+   "details": {
+    "Date": "2025-02-15",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00126-01",
+    "Quantity": "2",
+    "Document": "PO-60992",
+    "Journal entry": "GJ-2025-0004941"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-38bf8ecd6c091f62",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-02-15",
+   "date": "2025-02-15",
+   "quote": "2025-02-15 | receipt | SITE-06 | S00008-01 | 650 | PO-60998 | GJ-2025-0005007",
+   "locator": "table 1 row 10",
+   "details": {
+    "Date": "2025-02-15",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00008-01",
+    "Quantity": "650",
+    "Document": "PO-60998",
+    "Journal entry": "GJ-2025-0005007"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fa02300ed83f0ccb",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-02-19",
+   "date": "2025-02-19",
+   "quote": "2025-02-19 | receipt | SITE-02 | S00080-02 | 492 | PO-60991 | GJ-2025-0004939",
+   "locator": "table 1 row 11",
+   "details": {
+    "Date": "2025-02-19",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00080-02",
+    "Quantity": "492",
+    "Document": "PO-60991",
+    "Journal entry": "GJ-2025-0004939"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b88ce63844e7a190",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-02-20",
+   "date": "2025-02-20",
+   "quote": "2025-02-20 | receipt | SITE-02 | S00107-05 | 190 | PO-61065 | GJ-2025-0005768",
+   "locator": "table 1 row 12",
+   "details": {
+    "Date": "2025-02-20",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00107-05",
+    "Quantity": "190",
+    "Document": "PO-61065",
+    "Journal entry": "GJ-2025-0005768"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-95260127a416b81c",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-02-21",
+   "date": "2025-02-21",
+   "quote": "2025-02-21 | receipt | SITE-06 | S00080-02 | 262 | PO-61014 | GJ-2025-0005084",
+   "locator": "table 1 row 13",
+   "details": {
+    "Date": "2025-02-21",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00080-02",
+    "Quantity": "262",
+    "Document": "PO-61014",
+    "Journal entry": "GJ-2025-0005084"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-816f50794a5f9b93",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-02-21",
+   "date": "2025-02-21",
+   "quote": "2025-02-21 | receipt | SITE-06 | S00128-04 | 484 | PO-61044 | GJ-2025-0005264",
+   "locator": "table 1 row 14",
+   "details": {
+    "Date": "2025-02-21",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00128-04",
+    "Quantity": "484",
+    "Document": "PO-61044",
+    "Journal entry": "GJ-2025-0005264"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-db832e77b02d9bcf",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-02-21",
+   "date": "2025-02-21",
+   "quote": "2025-02-21 | receipt | SITE-06 | S00019-02 | 104 | PO-61103 | GJ-2025-0005886",
+   "locator": "table 1 row 15",
+   "details": {
+    "Date": "2025-02-21",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00019-02",
+    "Quantity": "104",
+    "Document": "PO-61103",
+    "Journal entry": "GJ-2025-0005886"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c2c276e8f63d3a27",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-02-26",
+   "date": "2025-02-26",
+   "quote": "2025-02-26 | receipt | SITE-02 | S00008-01 | 546 | PO-61083 | GJ-2025-0005827",
+   "locator": "table 1 row 16",
+   "details": {
+    "Date": "2025-02-26",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00008-01",
+    "Quantity": "546",
+    "Document": "PO-61083",
+    "Journal entry": "GJ-2025-0005827"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9d755f27db8c57e8",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-03-06",
+   "date": "2025-03-06",
+   "quote": "2025-03-06 | receipt | SITE-06 | S00008-01 | 166 | PO-61294 | GJ-2025-0006833",
+   "locator": "table 1 row 17",
+   "details": {
+    "Date": "2025-03-06",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00008-01",
+    "Quantity": "166",
+    "Document": "PO-61294",
+    "Journal entry": "GJ-2025-0006833"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7da1cbc041075d9b",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-03-08",
+   "date": "2025-03-08",
+   "quote": "2025-03-08 | receipt | SITE-06 | S00019-02 | 152 | PO-61331 | GJ-2025-0007030",
+   "locator": "table 1 row 18",
+   "details": {
+    "Date": "2025-03-08",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00019-02",
+    "Quantity": "152",
+    "Document": "PO-61331",
+    "Journal entry": "GJ-2025-0007030"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0909db47466e2a14",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-03-09",
+   "date": "2025-03-09",
+   "quote": "2025-03-09 | receipt | SITE-02 | S00019-02 | 73 | PO-61444 | GJ-2025-0007593",
+   "locator": "table 1 row 19",
+   "details": {
+    "Date": "2025-03-09",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00019-02",
+    "Quantity": "73",
+    "Document": "PO-61444",
+    "Journal entry": "GJ-2025-0007593"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9699248215100f20",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-03-10",
+   "date": "2025-03-10",
+   "quote": "2025-03-10 | receipt | SITE-06 | S00019-02 | 2420 | PO-61324 | GJ-2025-0007002",
+   "locator": "table 1 row 20",
+   "details": {
+    "Date": "2025-03-10",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00019-02",
+    "Quantity": "2420",
+    "Document": "PO-61324",
+    "Journal entry": "GJ-2025-0007002"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-070dfd95dfd2caae",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-03-12",
+   "date": "2025-03-12",
+   "quote": "2025-03-12 | receipt | SITE-02 | S00008-01 | 23 | PO-61367 | GJ-2025-0007272",
+   "locator": "table 1 row 21",
+   "details": {
+    "Date": "2025-03-12",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00008-01",
+    "Quantity": "23",
+    "Document": "PO-61367",
+    "Journal entry": "GJ-2025-0007272"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6c5e2ff42da5e8f3",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-03-18",
+   "date": "2025-03-18",
+   "quote": "2025-03-18 | receipt | SITE-06 | S00019-02 | 56 | PO-61590 | GJ-2025-0008336",
+   "locator": "table 1 row 22",
+   "details": {
+    "Date": "2025-03-18",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00019-02",
+    "Quantity": "56",
+    "Document": "PO-61590",
+    "Journal entry": "GJ-2025-0008336"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-566bdd9a6f86e714",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-03-21",
+   "date": "2025-03-21",
+   "quote": "2025-03-21 | receipt | SITE-02 | S00126-01 | 61 | PO-61679 | GJ-2025-0009203",
+   "locator": "table 1 row 23",
+   "details": {
+    "Date": "2025-03-21",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00126-01",
+    "Quantity": "61",
+    "Document": "PO-61679",
+    "Journal entry": "GJ-2025-0009203"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d2e0c7ff1f2ba44e",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-03-24",
+   "date": "2025-03-24",
+   "quote": "2025-03-24 | receipt | SITE-06 | S00061-01 | 58 | PO-61597 | GJ-2025-0008365",
+   "locator": "table 1 row 24",
+   "details": {
+    "Date": "2025-03-24",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00061-01",
+    "Quantity": "58",
+    "Document": "PO-61597",
+    "Journal entry": "GJ-2025-0008365"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3761ca5baa44f25b",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-03-24",
+   "date": "2025-03-24",
+   "quote": "2025-03-24 | receipt | SITE-02 | S00008-01 | 89 | PO-61704 | GJ-2025-0009311",
+   "locator": "table 1 row 25",
+   "details": {
+    "Date": "2025-03-24",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00008-01",
+    "Quantity": "89",
+    "Document": "PO-61704",
+    "Journal entry": "GJ-2025-0009311"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4c46756e2656527c",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-03-26",
+   "date": "2025-03-26",
+   "quote": "2025-03-26 | receipt | SITE-06 | S00107-05 | 277 | PO-61639 | GJ-2025-0009024",
+   "locator": "table 1 row 26",
+   "details": {
+    "Date": "2025-03-26",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00107-05",
+    "Quantity": "277",
+    "Document": "PO-61639",
+    "Journal entry": "GJ-2025-0009024"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e406e4581b4a223e",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-03-30",
+   "date": "2025-03-30",
+   "quote": "2025-03-30 | receipt | SITE-06 | S00061-01 | 17 | PO-61723 | GJ-2025-0009374",
+   "locator": "table 1 row 27",
+   "details": {
+    "Date": "2025-03-30",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00061-01",
+    "Quantity": "17",
+    "Document": "PO-61723",
+    "Journal entry": "GJ-2025-0009374"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4a4c0d12a2d2909d",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-03-30",
+   "date": "2025-03-30",
+   "quote": "2025-03-30 | receipt | SITE-06 | S00061-03 | 14 | PO-61776 | GJ-2025-0009777",
+   "locator": "table 1 row 28",
+   "details": {
+    "Date": "2025-03-30",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00061-03",
+    "Quantity": "14",
+    "Document": "PO-61776",
+    "Journal entry": "GJ-2025-0009777"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5aecb33ac29b7155",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-04-02",
+   "date": "2025-04-02",
+   "quote": "2025-04-02 | receipt | SITE-06 | S00008-01 | 62 | PO-61785 | GJ-2025-0009825",
+   "locator": "table 1 row 29",
+   "details": {
+    "Date": "2025-04-02",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00008-01",
+    "Quantity": "62",
+    "Document": "PO-61785",
+    "Journal entry": "GJ-2025-0009825"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-78bb673f8ad5e0e8",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-04-15",
+   "date": "2025-04-15",
+   "quote": "2025-04-15 | receipt | SITE-06 | S00128-04 | 668 | PO-62015 | GJ-2025-0011121",
+   "locator": "table 1 row 30",
+   "details": {
+    "Date": "2025-04-15",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00128-04",
+    "Quantity": "668",
+    "Document": "PO-62015",
+    "Journal entry": "GJ-2025-0011121"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d444c7f1b754b6ab",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-04-18",
+   "date": "2025-04-18",
+   "quote": "2025-04-18 | receipt | SITE-06 | S00008-01 | 61 | PO-62091 | GJ-2025-0011474",
+   "locator": "table 1 row 31",
+   "details": {
+    "Date": "2025-04-18",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00008-01",
+    "Quantity": "61",
+    "Document": "PO-62091",
+    "Journal entry": "GJ-2025-0011474"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-45ff8b34020f9cbe",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-04-20",
+   "date": "2025-04-20",
+   "quote": "2025-04-20 | receipt | SITE-06 | S00095-05 | 21 | PO-62154 | GJ-2025-0011858",
+   "locator": "table 1 row 32",
+   "details": {
+    "Date": "2025-04-20",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00095-05",
+    "Quantity": "21",
+    "Document": "PO-62154",
+    "Journal entry": "GJ-2025-0011858"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-166747c4c2b025f8",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-04-21",
+   "date": "2025-04-21",
+   "quote": "2025-04-21 | receipt | SITE-06 | S00008-01 | 14 | PO-62195 | GJ-2025-0012010",
+   "locator": "table 1 row 33",
+   "details": {
+    "Date": "2025-04-21",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00008-01",
+    "Quantity": "14",
+    "Document": "PO-62195",
+    "Journal entry": "GJ-2025-0012010"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-21d2842066a2f309",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-04-22",
+   "date": "2025-04-22",
+   "quote": "2025-04-22 | receipt | SITE-02 | S00008-01 | 229 | PO-62131 | GJ-2025-0011680",
+   "locator": "table 1 row 34",
+   "details": {
+    "Date": "2025-04-22",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00008-01",
+    "Quantity": "229",
+    "Document": "PO-62131",
+    "Journal entry": "GJ-2025-0011680"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dad6ad002c5ffdf9",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-04-23",
+   "date": "2025-04-23",
+   "quote": "2025-04-23 | receipt | SITE-06 | S00126-01 | 8 | PO-62193 | GJ-2025-0012001",
+   "locator": "table 1 row 35",
+   "details": {
+    "Date": "2025-04-23",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00126-01",
+    "Quantity": "8",
+    "Document": "PO-62193",
+    "Journal entry": "GJ-2025-0012001"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-83c0a2224cdea921",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-04-23",
+   "date": "2025-04-23",
+   "quote": "2025-04-23 | receipt | SITE-06 | S00019-02 | 36 | PO-62249 | GJ-2025-0012601",
+   "locator": "table 1 row 36",
+   "details": {
+    "Date": "2025-04-23",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00019-02",
+    "Quantity": "36",
+    "Document": "PO-62249",
+    "Journal entry": "GJ-2025-0012601"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fe4a9575922641db",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-04-24",
+   "date": "2025-04-24",
+   "quote": "2025-04-24 | receipt | SITE-06 | S00080-02 | 277 | PO-62200 | GJ-2025-0012054",
+   "locator": "table 1 row 37",
+   "details": {
+    "Date": "2025-04-24",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00080-02",
+    "Quantity": "277",
+    "Document": "PO-62200",
+    "Journal entry": "GJ-2025-0012054"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-751d9b1d2014c2f0",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-04-29",
+   "date": "2025-04-29",
+   "quote": "2025-04-29 | receipt | SITE-02 | S00019-02 | 314 | PO-62377 | GJ-2025-0013367",
+   "locator": "table 1 row 38",
+   "details": {
+    "Date": "2025-04-29",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00019-02",
+    "Quantity": "314",
+    "Document": "PO-62377",
+    "Journal entry": "GJ-2025-0013367"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fabf76791e4ab5b2",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-05-06",
+   "date": "2025-05-06",
+   "quote": "2025-05-06 | receipt | SITE-02 | S00061-01 | 123 | PO-62427 | GJ-2025-0013709",
+   "locator": "table 1 row 39",
+   "details": {
+    "Date": "2025-05-06",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00061-01",
+    "Quantity": "123",
+    "Document": "PO-62427",
+    "Journal entry": "GJ-2025-0013709"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-44742ff74ad64830",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-05-06",
+   "date": "2025-05-06",
+   "quote": "2025-05-06 | receipt | SITE-06 | S00019-02 | 547 | PO-62456 | GJ-2025-0013877",
+   "locator": "table 1 row 40",
+   "details": {
+    "Date": "2025-05-06",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00019-02",
+    "Quantity": "547",
+    "Document": "PO-62456",
+    "Journal entry": "GJ-2025-0013877"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-91c0622dc770499f",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-05-07",
+   "date": "2025-05-07",
+   "quote": "2025-05-07 | receipt | SITE-02 | S00008-01 | 76 | PO-62544 | GJ-2025-0014327",
+   "locator": "table 1 row 41",
+   "details": {
+    "Date": "2025-05-07",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00008-01",
+    "Quantity": "76",
+    "Document": "PO-62544",
+    "Journal entry": "GJ-2025-0014327"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ad9e076e7d73e915",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-05-08",
+   "date": "2025-05-08",
+   "quote": "2025-05-08 | receipt | SITE-02 | S00008-01 | 56 | PO-62493 | GJ-2025-0014073",
+   "locator": "table 1 row 42",
+   "details": {
+    "Date": "2025-05-08",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00008-01",
+    "Quantity": "56",
+    "Document": "PO-62493",
+    "Journal entry": "GJ-2025-0014073"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bcf138f0032eedc5",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-05-15",
+   "date": "2025-05-15",
+   "quote": "2025-05-15 | receipt | SITE-06 | S00008-01 | 48 | PO-62611 | GJ-2025-0014727",
+   "locator": "table 1 row 43",
+   "details": {
+    "Date": "2025-05-15",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00008-01",
+    "Quantity": "48",
+    "Document": "PO-62611",
+    "Journal entry": "GJ-2025-0014727"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b15ae4327447e5e8",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-05-21",
+   "date": "2025-05-21",
+   "quote": "2025-05-21 | receipt | SITE-02 | S00008-01 | 7 | PO-62715 | GJ-2025-0015377",
+   "locator": "table 1 row 44",
+   "details": {
+    "Date": "2025-05-21",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00008-01",
+    "Quantity": "7",
+    "Document": "PO-62715",
+    "Journal entry": "GJ-2025-0015377"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-337917da7956839f",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-05-27",
+   "date": "2025-05-27",
+   "quote": "2025-05-27 | receipt | SITE-02 | S00019-02 | 169 | PO-62784 | GJ-2025-0016064",
+   "locator": "table 1 row 45",
+   "details": {
+    "Date": "2025-05-27",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00019-02",
+    "Quantity": "169",
+    "Document": "PO-62784",
+    "Journal entry": "GJ-2025-0016064"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2290dd3088302373",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-05-29",
+   "date": "2025-05-29",
+   "quote": "2025-05-29 | receipt | SITE-06 | S00126-01 | 3 | PO-62856 | GJ-2025-0016554",
+   "locator": "table 1 row 46",
+   "details": {
+    "Date": "2025-05-29",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00126-01",
+    "Quantity": "3",
+    "Document": "PO-62856",
+    "Journal entry": "GJ-2025-0016554"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ff81e5b7e0bcb805",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-05-31",
+   "date": "2025-05-31",
+   "quote": "2025-05-31 | receipt | SITE-02 | S00136-04 | 284 | PO-62947 | GJ-2025-0017086",
+   "locator": "table 1 row 47",
+   "details": {
+    "Date": "2025-05-31",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00136-04",
+    "Quantity": "284",
+    "Document": "PO-62947",
+    "Journal entry": "GJ-2025-0017086"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-48a46d96ab8db303",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-06-01",
+   "date": "2025-06-01",
+   "quote": "2025-06-01 | receipt | SITE-06 | S00019-02 | 894 | PO-62912 | GJ-2025-0016834",
+   "locator": "table 1 row 48",
+   "details": {
+    "Date": "2025-06-01",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00019-02",
+    "Quantity": "894",
+    "Document": "PO-62912",
+    "Journal entry": "GJ-2025-0016834"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bf400d34ed5c1111",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-06-01",
+   "date": "2025-06-01",
+   "quote": "2025-06-01 | receipt | SITE-02 | S00107-05 | 116 | PO-62959 | GJ-2025-0017144",
+   "locator": "table 1 row 49",
+   "details": {
+    "Date": "2025-06-01",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00107-05",
+    "Quantity": "116",
+    "Document": "PO-62959",
+    "Journal entry": "GJ-2025-0017144"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fa369991a9383886",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-06-05",
+   "date": "2025-06-05",
+   "quote": "2025-06-05 | receipt | SITE-06 | S00126-01 | 6 | PO-62999 | GJ-2025-0017333",
+   "locator": "table 1 row 50",
+   "details": {
+    "Date": "2025-06-05",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00126-01",
+    "Quantity": "6",
+    "Document": "PO-62999",
+    "Journal entry": "GJ-2025-0017333"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-555b6cd62f1ac86c",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-06-13",
+   "date": "2025-06-13",
+   "quote": "2025-06-13 | receipt | SITE-06 | S00019-02 | 6 | PO-63221 | GJ-2025-0018627",
+   "locator": "table 1 row 51",
+   "details": {
+    "Date": "2025-06-13",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00019-02",
+    "Quantity": "6",
+    "Document": "PO-63221",
+    "Journal entry": "GJ-2025-0018627"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0f6d538dc84104a7",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-06-14",
+   "date": "2025-06-14",
+   "quote": "2025-06-14 | receipt | SITE-02 | S00019-02 | 67 | PO-63172 | GJ-2025-0018321",
+   "locator": "table 1 row 52",
+   "details": {
+    "Date": "2025-06-14",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00019-02",
+    "Quantity": "67",
+    "Document": "PO-63172",
+    "Journal entry": "GJ-2025-0018321"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1c8070c7b6c96de0",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-06-22",
+   "date": "2025-06-22",
+   "quote": "2025-06-22 | receipt | SITE-06 | S00008-01 | 328 | PO-63280 | GJ-2025-0018965",
+   "locator": "table 1 row 53",
+   "details": {
+    "Date": "2025-06-22",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00008-01",
+    "Quantity": "328",
+    "Document": "PO-63280",
+    "Journal entry": "GJ-2025-0018965"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ae4725fad351b891",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-06-22",
+   "date": "2025-06-22",
+   "quote": "2025-06-22 | receipt | SITE-06 | S00019-02 | 96 | PO-63290 | GJ-2025-0019031",
+   "locator": "table 1 row 54",
+   "details": {
+    "Date": "2025-06-22",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00019-02",
+    "Quantity": "96",
+    "Document": "PO-63290",
+    "Journal entry": "GJ-2025-0019031"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-428b31944b5b8af4",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-06-25",
+   "date": "2025-06-25",
+   "quote": "2025-06-25 | receipt | SITE-02 | S00126-01 | 9 | PO-63412 | GJ-2025-0019975",
+   "locator": "table 1 row 55",
+   "details": {
+    "Date": "2025-06-25",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00126-01",
+    "Quantity": "9",
+    "Document": "PO-63412",
+    "Journal entry": "GJ-2025-0019975"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c67fe50e0e149b9b",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-06-26",
+   "date": "2025-06-26",
+   "quote": "2025-06-26 | receipt | SITE-06 | S00095-05 | 84 | PO-64161 | GJ-2025-0024636",
+   "locator": "table 1 row 56",
+   "details": {
+    "Date": "2025-06-26",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00095-05",
+    "Quantity": "84",
+    "Document": "PO-64161",
+    "Journal entry": "GJ-2025-0024636"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-35a43f32c8f771ff",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-07-02",
+   "date": "2025-07-02",
+   "quote": "2025-07-02 | receipt | SITE-06 | S00107-05 | 424 | PO-63495 | GJ-2025-0020487",
+   "locator": "table 1 row 57",
+   "details": {
+    "Date": "2025-07-02",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00107-05",
+    "Quantity": "424",
+    "Document": "PO-63495",
+    "Journal entry": "GJ-2025-0020487"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ccc4eec3d1acc519",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-07-08",
+   "date": "2025-07-08",
+   "quote": "2025-07-08 | receipt | SITE-06 | S00008-01 | 614 | PO-63587 | GJ-2025-0021072",
+   "locator": "table 1 row 58",
+   "details": {
+    "Date": "2025-07-08",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00008-01",
+    "Quantity": "614",
+    "Document": "PO-63587",
+    "Journal entry": "GJ-2025-0021072"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-005c0078abc944df",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-07-08",
+   "date": "2025-07-08",
+   "quote": "2025-07-08 | receipt | SITE-06 | S00008-01 | 71 | PO-63666 | GJ-2025-0021382",
+   "locator": "table 1 row 59",
+   "details": {
+    "Date": "2025-07-08",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00008-01",
+    "Quantity": "71",
+    "Document": "PO-63666",
+    "Journal entry": "GJ-2025-0021382"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-46c041c6bec6acc0",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-07-15",
+   "date": "2025-07-15",
+   "quote": "2025-07-15 | receipt | SITE-02 | S00008-01 | 158 | PO-63727 | GJ-2025-0021751",
+   "locator": "table 1 row 60",
+   "details": {
+    "Date": "2025-07-15",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00008-01",
+    "Quantity": "158",
+    "Document": "PO-63727",
+    "Journal entry": "GJ-2025-0021751"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d8f664d1a0c777cd",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-07-16",
+   "date": "2025-07-16",
+   "quote": "2025-07-16 | receipt | SITE-06 | S00008-01 | 135 | PO-63789 | GJ-2025-0022057",
+   "locator": "table 1 row 61",
+   "details": {
+    "Date": "2025-07-16",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00008-01",
+    "Quantity": "135",
+    "Document": "PO-63789",
+    "Journal entry": "GJ-2025-0022057"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4dc66a7898c9a168",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-07-17",
+   "date": "2025-07-17",
+   "quote": "2025-07-17 | receipt | SITE-02 | S00095-05 | 479 | PO-63758 | GJ-2025-0021894",
+   "locator": "table 1 row 62",
+   "details": {
+    "Date": "2025-07-17",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00095-05",
+    "Quantity": "479",
+    "Document": "PO-63758",
+    "Journal entry": "GJ-2025-0021894"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-db981c9755bc8df6",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-07-18",
+   "date": "2025-07-18",
+   "quote": "2025-07-18 | receipt | SITE-06 | S00008-01 | 1003 | PO-63786 | GJ-2025-0022041",
+   "locator": "table 1 row 63",
+   "details": {
+    "Date": "2025-07-18",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00008-01",
+    "Quantity": "1003",
+    "Document": "PO-63786",
+    "Journal entry": "GJ-2025-0022041"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ea7e284f5da3a594",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-07-22",
+   "date": "2025-07-22",
+   "quote": "2025-07-22 | receipt | SITE-06 | S00019-02 | 183 | PO-63846 | GJ-2025-0022407",
+   "locator": "table 1 row 64",
+   "details": {
+    "Date": "2025-07-22",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00019-02",
+    "Quantity": "183",
+    "Document": "PO-63846",
+    "Journal entry": "GJ-2025-0022407"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2fe938f97d6aa162",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-07-25",
+   "date": "2025-07-25",
+   "quote": "2025-07-25 | receipt | SITE-06 | S00008-01 | 156 | PO-64011 | GJ-2025-0023670",
+   "locator": "table 1 row 65",
+   "details": {
+    "Date": "2025-07-25",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00008-01",
+    "Quantity": "156",
+    "Document": "PO-64011",
+    "Journal entry": "GJ-2025-0023670"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bc5476207dad71ff",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-07-27",
+   "date": "2025-07-27",
+   "quote": "2025-07-27 | receipt | SITE-06 | S00061-03 | 7 | PO-64018 | GJ-2025-0023790",
+   "locator": "table 1 row 66",
+   "details": {
+    "Date": "2025-07-27",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00061-03",
+    "Quantity": "7",
+    "Document": "PO-64018",
+    "Journal entry": "GJ-2025-0023790"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-544ad4c6991d47fe",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-07-29",
+   "date": "2025-07-29",
+   "quote": "2025-07-29 | receipt | SITE-06 | S00019-02 | 124 | PO-63975 | GJ-2025-0023478",
+   "locator": "table 1 row 67",
+   "details": {
+    "Date": "2025-07-29",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00019-02",
+    "Quantity": "124",
+    "Document": "PO-63975",
+    "Journal entry": "GJ-2025-0023478"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c65410a6df19bb1a",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-08-01",
+   "date": "2025-08-01",
+   "quote": "2025-08-01 | receipt | SITE-06 | S00008-01 | 548 | PO-64135 | GJ-2025-0024530",
+   "locator": "table 1 row 68",
+   "details": {
+    "Date": "2025-08-01",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00008-01",
+    "Quantity": "548",
+    "Document": "PO-64135",
+    "Journal entry": "GJ-2025-0024530"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7196989a216fd883",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-08-03",
+   "date": "2025-08-03",
+   "quote": "2025-08-03 | receipt | SITE-02 | S00019-02 | 1237 | PO-64056 | GJ-2025-0024021",
+   "locator": "table 1 row 69",
+   "details": {
+    "Date": "2025-08-03",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00019-02",
+    "Quantity": "1237",
+    "Document": "PO-64056",
+    "Journal entry": "GJ-2025-0024021"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cb0bfa0a307c38ab",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-08-03",
+   "date": "2025-08-03",
+   "quote": "2025-08-03 | receipt | SITE-06 | S00095-05 | 281 | PO-64064 | GJ-2025-0024062",
+   "locator": "table 1 row 70",
+   "details": {
+    "Date": "2025-08-03",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00095-05",
+    "Quantity": "281",
+    "Document": "PO-64064",
+    "Journal entry": "GJ-2025-0024062"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7e0c0bfdeb6effd2",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-08-06",
+   "date": "2025-08-06",
+   "quote": "2025-08-06 | receipt | SITE-02 | S00080-02 | 92 | PO-64108 | GJ-2025-0024368",
+   "locator": "table 1 row 71",
+   "details": {
+    "Date": "2025-08-06",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00080-02",
+    "Quantity": "92",
+    "Document": "PO-64108",
+    "Journal entry": "GJ-2025-0024368"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ef50ddf9a57caf60",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-08-08",
+   "date": "2025-08-08",
+   "quote": "2025-08-08 | receipt | SITE-02 | S00128-04 | 31 | PO-64180 | GJ-2025-0024757",
+   "locator": "table 1 row 72",
+   "details": {
+    "Date": "2025-08-08",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00128-04",
+    "Quantity": "31",
+    "Document": "PO-64180",
+    "Journal entry": "GJ-2025-0024757"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8a95693d2f7f03d2",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-08-09",
+   "date": "2025-08-09",
+   "quote": "2025-08-09 | receipt | SITE-02 | S00008-01 | 91 | PO-64259 | GJ-2025-0025219",
+   "locator": "table 1 row 73",
+   "details": {
+    "Date": "2025-08-09",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00008-01",
+    "Quantity": "91",
+    "Document": "PO-64259",
+    "Journal entry": "GJ-2025-0025219"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eb9644372eeeaae2",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-08-10",
+   "date": "2025-08-10",
+   "quote": "2025-08-10 | receipt | SITE-02 | S00107-05 | 338 | PO-64234 | GJ-2025-0025081",
+   "locator": "table 1 row 74",
+   "details": {
+    "Date": "2025-08-10",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00107-05",
+    "Quantity": "338",
+    "Document": "PO-64234",
+    "Journal entry": "GJ-2025-0025081"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8518d25101c75014",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-08-14",
+   "date": "2025-08-14",
+   "quote": "2025-08-14 | receipt | SITE-06 | S00128-04 | 18 | PO-64336 | GJ-2025-0025604",
+   "locator": "table 1 row 75",
+   "details": {
+    "Date": "2025-08-14",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00128-04",
+    "Quantity": "18",
+    "Document": "PO-64336",
+    "Journal entry": "GJ-2025-0025604"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c1bf37a654db4e0c",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-08-15",
+   "date": "2025-08-15",
+   "quote": "2025-08-15 | receipt | SITE-06 | S00061-03 | 4 | PO-64273 | GJ-2025-0025269",
+   "locator": "table 1 row 76",
+   "details": {
+    "Date": "2025-08-15",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00061-03",
+    "Quantity": "4",
+    "Document": "PO-64273",
+    "Journal entry": "GJ-2025-0025269"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-16e0aa7d8a7dfaf9",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-08-15",
+   "date": "2025-08-15",
+   "quote": "2025-08-15 | receipt | SITE-06 | S00061-01 | 3 | PO-64273 | GJ-2025-0025269",
+   "locator": "table 1 row 77",
+   "details": {
+    "Date": "2025-08-15",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00061-01",
+    "Quantity": "3",
+    "Document": "PO-64273",
+    "Journal entry": "GJ-2025-0025269"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c07ca65f261fe3d7",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-08-16",
+   "date": "2025-08-16",
+   "quote": "2025-08-16 | receipt | SITE-02 | S00126-01 | 62 | PO-64393 | GJ-2025-0025946",
+   "locator": "table 1 row 78",
+   "details": {
+    "Date": "2025-08-16",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00126-01",
+    "Quantity": "62",
+    "Document": "PO-64393",
+    "Journal entry": "GJ-2025-0025946"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d0698756d70a627a",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-08-17",
+   "date": "2025-08-17",
+   "quote": "2025-08-17 | receipt | SITE-02 | S00061-01 | 79 | PO-64289 | GJ-2025-0025352",
+   "locator": "table 1 row 79",
+   "details": {
+    "Date": "2025-08-17",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00061-01",
+    "Quantity": "79",
+    "Document": "PO-64289",
+    "Journal entry": "GJ-2025-0025352"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9add3c5c700cda10",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-08-20",
+   "date": "2025-08-20",
+   "quote": "2025-08-20 | receipt | SITE-06 | S00019-02 | 694 | PO-64382 | GJ-2025-0025882",
+   "locator": "table 1 row 80",
+   "details": {
+    "Date": "2025-08-20",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00019-02",
+    "Quantity": "694",
+    "Document": "PO-64382",
+    "Journal entry": "GJ-2025-0025882"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a58de642aa1bbf64",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-08-21",
+   "date": "2025-08-21",
+   "quote": "2025-08-21 | receipt | SITE-06 | S00061-01 | 15 | PO-64365 | GJ-2025-0025757",
+   "locator": "table 1 row 81",
+   "details": {
+    "Date": "2025-08-21",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00061-01",
+    "Quantity": "15",
+    "Document": "PO-64365",
+    "Journal entry": "GJ-2025-0025757"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6b0bc27ff31dc600",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-08-24",
+   "date": "2025-08-24",
+   "quote": "2025-08-24 | receipt | SITE-06 | S00008-01 | 125 | PO-64474 | GJ-2025-0026771",
+   "locator": "table 1 row 82",
+   "details": {
+    "Date": "2025-08-24",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00008-01",
+    "Quantity": "125",
+    "Document": "PO-64474",
+    "Journal entry": "GJ-2025-0026771"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-214f322527182b27",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-08-26",
+   "date": "2025-08-26",
+   "quote": "2025-08-26 | receipt | SITE-06 | S00080-02 | 46 | PO-64432 | GJ-2025-0026552",
+   "locator": "table 1 row 83",
+   "details": {
+    "Date": "2025-08-26",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00080-02",
+    "Quantity": "46",
+    "Document": "PO-64432",
+    "Journal entry": "GJ-2025-0026552"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dad4beee96cd2688",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-08-29",
+   "date": "2025-08-29",
+   "quote": "2025-08-29 | receipt | SITE-06 | S00095-05 | 19 | PO-64534 | GJ-2025-0027053",
+   "locator": "table 1 row 84",
+   "details": {
+    "Date": "2025-08-29",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00095-05",
+    "Quantity": "19",
+    "Document": "PO-64534",
+    "Journal entry": "GJ-2025-0027053"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-466cc8543422ab72",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-08-30",
+   "date": "2025-08-30",
+   "quote": "2025-08-30 | receipt | SITE-06 | S00126-01 | 30 | PO-64639 | GJ-2025-0027731",
+   "locator": "table 1 row 85",
+   "details": {
+    "Date": "2025-08-30",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00126-01",
+    "Quantity": "30",
+    "Document": "PO-64639",
+    "Journal entry": "GJ-2025-0027731"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a799acc0d607c4f0",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-09-01",
+   "date": "2025-09-01",
+   "quote": "2025-09-01 | receipt | SITE-06 | S00061-03 | 44 | PO-64637 | GJ-2025-0027719",
+   "locator": "table 1 row 86",
+   "details": {
+    "Date": "2025-09-01",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00061-03",
+    "Quantity": "44",
+    "Document": "PO-64637",
+    "Journal entry": "GJ-2025-0027719"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b758b386bd9b9e50",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-09-03",
+   "date": "2025-09-03",
+   "quote": "2025-09-03 | receipt | SITE-02 | S00080-02 | 41 | PO-64572 | GJ-2025-0027418",
+   "locator": "table 1 row 87",
+   "details": {
+    "Date": "2025-09-03",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00080-02",
+    "Quantity": "41",
+    "Document": "PO-64572",
+    "Journal entry": "GJ-2025-0027418"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9411d3a56eec1125",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-09-05",
+   "date": "2025-09-05",
+   "quote": "2025-09-05 | receipt | SITE-06 | S00080-02 | 5 | PO-64731 | GJ-2025-0028271",
+   "locator": "table 1 row 88",
+   "details": {
+    "Date": "2025-09-05",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00080-02",
+    "Quantity": "5",
+    "Document": "PO-64731",
+    "Journal entry": "GJ-2025-0028271"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a66d039e62837382",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-09-06",
+   "date": "2025-09-06",
+   "quote": "2025-09-06 | receipt | SITE-02 | S00008-01 | 253 | PO-64721 | GJ-2025-0028162",
+   "locator": "table 1 row 89",
+   "details": {
+    "Date": "2025-09-06",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00008-01",
+    "Quantity": "253",
+    "Document": "PO-64721",
+    "Journal entry": "GJ-2025-0028162"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-20408cee5e0deea0",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-09-09",
+   "date": "2025-09-09",
+   "quote": "2025-09-09 | receipt | SITE-06 | S00126-01 | 14 | PO-64677 | GJ-2025-0027900",
+   "locator": "table 1 row 90",
+   "details": {
+    "Date": "2025-09-09",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00126-01",
+    "Quantity": "14",
+    "Document": "PO-64677",
+    "Journal entry": "GJ-2025-0027900"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dc1908cca23d226e",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-09-09",
+   "date": "2025-09-09",
+   "quote": "2025-09-09 | receipt | SITE-06 | S00095-05 | 418 | PO-64796 | GJ-2025-0028558",
+   "locator": "table 1 row 91",
+   "details": {
+    "Date": "2025-09-09",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00095-05",
+    "Quantity": "418",
+    "Document": "PO-64796",
+    "Journal entry": "GJ-2025-0028558"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-99f2931bca13f591",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-09-11",
+   "date": "2025-09-11",
+   "quote": "2025-09-11 | receipt | SITE-06 | S00066-03 | 218 | PO-64732 | GJ-2025-0028275",
+   "locator": "table 1 row 92",
+   "details": {
+    "Date": "2025-09-11",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00066-03",
+    "Quantity": "218",
+    "Document": "PO-64732",
+    "Journal entry": "GJ-2025-0028275"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-87f96cd2eacb3eed",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-09-12",
+   "date": "2025-09-12",
+   "quote": "2025-09-12 | receipt | SITE-02 | S00061-01 | 166 | PO-64755 | GJ-2025-0028355",
+   "locator": "table 1 row 93",
+   "details": {
+    "Date": "2025-09-12",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00061-01",
+    "Quantity": "166",
+    "Document": "PO-64755",
+    "Journal entry": "GJ-2025-0028355"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-23b18a972db0aa80",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-09-14",
+   "date": "2025-09-14",
+   "quote": "2025-09-14 | receipt | SITE-02 | S00008-01 | 622 | PO-64805 | GJ-2025-0028578",
+   "locator": "table 1 row 94",
+   "details": {
+    "Date": "2025-09-14",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00008-01",
+    "Quantity": "622",
+    "Document": "PO-64805",
+    "Journal entry": "GJ-2025-0028578"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-179a776b858a22b8",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-09-22",
+   "date": "2025-09-22",
+   "quote": "2025-09-22 | receipt | SITE-06 | S00136-04 | 57 | PO-64927 | GJ-2025-0029164",
+   "locator": "table 1 row 95",
+   "details": {
+    "Date": "2025-09-22",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00136-04",
+    "Quantity": "57",
+    "Document": "PO-64927",
+    "Journal entry": "GJ-2025-0029164"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cf2c04028332abd4",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-09-22",
+   "date": "2025-09-22",
+   "quote": "2025-09-22 | receipt | SITE-06 | S00042-02 | 94 | PO-65021 | GJ-2025-0029696",
+   "locator": "table 1 row 96",
+   "details": {
+    "Date": "2025-09-22",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00042-02",
+    "Quantity": "94",
+    "Document": "PO-65021",
+    "Journal entry": "GJ-2025-0029696"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5aeeb6ae1aefbf4e",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-09-22",
+   "date": "2025-09-22",
+   "quote": "2025-09-22 | receipt | SITE-06 | S00019-02 | 245 | PO-65034 | GJ-2025-0030090",
+   "locator": "table 1 row 97",
+   "details": {
+    "Date": "2025-09-22",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00019-02",
+    "Quantity": "245",
+    "Document": "PO-65034",
+    "Journal entry": "GJ-2025-0030090"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2e0081c6841561e5",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-09-24",
+   "date": "2025-09-24",
+   "quote": "2025-09-24 | receipt | SITE-06 | S00095-05 | 66 | PO-65011 | GJ-2025-0029629",
+   "locator": "table 1 row 98",
+   "details": {
+    "Date": "2025-09-24",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00095-05",
+    "Quantity": "66",
+    "Document": "PO-65011",
+    "Journal entry": "GJ-2025-0029629"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-af7feb2731b88fdf",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-09-25",
+   "date": "2025-09-25",
+   "quote": "2025-09-25 | receipt | SITE-06 | S00061-03 | 56 | PO-65015 | GJ-2025-0029641",
+   "locator": "table 1 row 99",
+   "details": {
+    "Date": "2025-09-25",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00061-03",
+    "Quantity": "56",
+    "Document": "PO-65015",
+    "Journal entry": "GJ-2025-0029641"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bb53bf03c522692b",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-09-27",
+   "date": "2025-09-27",
+   "quote": "2025-09-27 | receipt | SITE-02 | S00042-02 | 41 | PO-65093 | GJ-2025-0030300",
+   "locator": "table 1 row 100",
+   "details": {
+    "Date": "2025-09-27",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00042-02",
+    "Quantity": "41",
+    "Document": "PO-65093",
+    "Journal entry": "GJ-2025-0030300"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0213021b007738d3",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-09-28",
+   "date": "2025-09-28",
+   "quote": "2025-09-28 | receipt | SITE-02 | S00008-01 | 26 | PO-65077 | GJ-2025-0030252",
+   "locator": "table 1 row 101",
+   "details": {
+    "Date": "2025-09-28",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00008-01",
+    "Quantity": "26",
+    "Document": "PO-65077",
+    "Journal entry": "GJ-2025-0030252"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-909e7eb7dccbe1a5",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-10-02",
+   "date": "2025-10-02",
+   "quote": "2025-10-02 | receipt | SITE-02 | S00126-01 | 1 | PO-65181 | GJ-2025-0030922",
+   "locator": "table 1 row 102",
+   "details": {
+    "Date": "2025-10-02",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00126-01",
+    "Quantity": "1",
+    "Document": "PO-65181",
+    "Journal entry": "GJ-2025-0030922"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6a9fcbef64549653",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-10-05",
+   "date": "2025-10-05",
+   "quote": "2025-10-05 | receipt | SITE-06 | S00066-03 | 9 | PO-65249 | GJ-2025-0031398",
+   "locator": "table 1 row 103",
+   "details": {
+    "Date": "2025-10-05",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00066-03",
+    "Quantity": "9",
+    "Document": "PO-65249",
+    "Journal entry": "GJ-2025-0031398"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8bebcd6ad8db1b09",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-10-05",
+   "date": "2025-10-05",
+   "quote": "2025-10-05 | receipt | SITE-02 | S00019-02 | 336 | PO-65321 | GJ-2025-0031631",
+   "locator": "table 1 row 104",
+   "details": {
+    "Date": "2025-10-05",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00019-02",
+    "Quantity": "336",
+    "Document": "PO-65321",
+    "Journal entry": "GJ-2025-0031631"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-254deffb29f74c97",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-10-06",
+   "date": "2025-10-06",
+   "quote": "2025-10-06 | receipt | SITE-06 | S00019-02 | 51 | PO-65223 | GJ-2025-0031186",
+   "locator": "table 1 row 105",
+   "details": {
+    "Date": "2025-10-06",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00019-02",
+    "Quantity": "51",
+    "Document": "PO-65223",
+    "Journal entry": "GJ-2025-0031186"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2a623032c1b23bed",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-10-06",
+   "date": "2025-10-06",
+   "quote": "2025-10-06 | receipt | SITE-06 | S00008-01 | 59 | PO-65300 | GJ-2025-0031568",
+   "locator": "table 1 row 106",
+   "details": {
+    "Date": "2025-10-06",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00008-01",
+    "Quantity": "59",
+    "Document": "PO-65300",
+    "Journal entry": "GJ-2025-0031568"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eb6e77f63a54694f",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-10-07",
+   "date": "2025-10-07",
+   "quote": "2025-10-07 | receipt | SITE-06 | S00095-05 | 126 | PO-65243 | GJ-2025-0031379",
+   "locator": "table 1 row 107",
+   "details": {
+    "Date": "2025-10-07",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00095-05",
+    "Quantity": "126",
+    "Document": "PO-65243",
+    "Journal entry": "GJ-2025-0031379"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-11ce27fc292881fb",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-10-13",
+   "date": "2025-10-13",
+   "quote": "2025-10-13 | receipt | SITE-06 | S00042-02 | 29 | PO-65374 | GJ-2025-0031935",
+   "locator": "table 1 row 108",
+   "details": {
+    "Date": "2025-10-13",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00042-02",
+    "Quantity": "29",
+    "Document": "PO-65374",
+    "Journal entry": "GJ-2025-0031935"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3cf75dd72d3bff66",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-10-13",
+   "date": "2025-10-13",
+   "quote": "2025-10-13 | receipt | SITE-02 | S00061-03 | 12 | PO-65381 | GJ-2025-0031983",
+   "locator": "table 1 row 109",
+   "details": {
+    "Date": "2025-10-13",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00061-03",
+    "Quantity": "12",
+    "Document": "PO-65381",
+    "Journal entry": "GJ-2025-0031983"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0a3e819ab5d8b0e3",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-10-13",
+   "date": "2025-10-13",
+   "quote": "2025-10-13 | receipt | SITE-02 | S00019-02 | 102 | PO-65427 | GJ-2025-0032276",
+   "locator": "table 1 row 110",
+   "details": {
+    "Date": "2025-10-13",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00019-02",
+    "Quantity": "102",
+    "Document": "PO-65427",
+    "Journal entry": "GJ-2025-0032276"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c86e1c032003d70c",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-10-13",
+   "date": "2025-10-13",
+   "quote": "2025-10-13 | receipt | SITE-06 | S00019-02 | 168 | PO-65464 | GJ-2025-0032475",
+   "locator": "table 1 row 111",
+   "details": {
+    "Date": "2025-10-13",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00019-02",
+    "Quantity": "168",
+    "Document": "PO-65464",
+    "Journal entry": "GJ-2025-0032475"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a44018e83d793a35",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-10-14",
+   "date": "2025-10-14",
+   "quote": "2025-10-14 | receipt | SITE-06 | S00126-01 | 3 | PO-65459 | GJ-2025-0032459",
+   "locator": "table 1 row 112",
+   "details": {
+    "Date": "2025-10-14",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00126-01",
+    "Quantity": "3",
+    "Document": "PO-65459",
+    "Journal entry": "GJ-2025-0032459"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-67153c2aee1a07b8",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-10-17",
+   "date": "2025-10-17",
+   "quote": "2025-10-17 | receipt | SITE-06 | S00019-02 | 571 | PO-65536 | GJ-2025-0032940",
+   "locator": "table 1 row 113",
+   "details": {
+    "Date": "2025-10-17",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00019-02",
+    "Quantity": "571",
+    "Document": "PO-65536",
+    "Journal entry": "GJ-2025-0032940"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5cd1143677e611b1",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-10-24",
+   "date": "2025-10-24",
+   "quote": "2025-10-24 | receipt | SITE-06 | S00080-02 | 151 | PO-65663 | GJ-2025-0033877",
+   "locator": "table 1 row 114",
+   "details": {
+    "Date": "2025-10-24",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00080-02",
+    "Quantity": "151",
+    "Document": "PO-65663",
+    "Journal entry": "GJ-2025-0033877"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9f546faaebba2e97",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-10-24",
+   "date": "2025-10-24",
+   "quote": "2025-10-24 | receipt | SITE-02 | S00061-03 | 38 | PO-65683 | GJ-2025-0034056",
+   "locator": "table 1 row 115",
+   "details": {
+    "Date": "2025-10-24",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00061-03",
+    "Quantity": "38",
+    "Document": "PO-65683",
+    "Journal entry": "GJ-2025-0034056"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-27d722e5fcb99604",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-10-28",
+   "date": "2025-10-28",
+   "quote": "2025-10-28 | receipt | SITE-06 | S00019-02 | 217 | PO-65667 | GJ-2025-0033893",
+   "locator": "table 1 row 116",
+   "details": {
+    "Date": "2025-10-28",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00019-02",
+    "Quantity": "217",
+    "Document": "PO-65667",
+    "Journal entry": "GJ-2025-0033893"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-52e112a57cd0b98f",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-10-31",
+   "date": "2025-10-31",
+   "quote": "2025-10-31 | receipt | SITE-06 | S00008-01 | 119 | PO-65794 | GJ-2025-0034529",
+   "locator": "table 1 row 117",
+   "details": {
+    "Date": "2025-10-31",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00008-01",
+    "Quantity": "119",
+    "Document": "PO-65794",
+    "Journal entry": "GJ-2025-0034529"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0bfdf40d19079651",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-11-07",
+   "date": "2025-11-07",
+   "quote": "2025-11-07 | receipt | SITE-06 | S00080-02 | 43 | PO-65979 | GJ-2025-0035676",
+   "locator": "table 1 row 118",
+   "details": {
+    "Date": "2025-11-07",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00080-02",
+    "Quantity": "43",
+    "Document": "PO-65979",
+    "Journal entry": "GJ-2025-0035676"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b0e3682ec95cb0c9",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-11-07",
+   "date": "2025-11-07",
+   "quote": "2025-11-07 | receipt | SITE-02 | S00066-03 | 27 | PO-65998 | GJ-2025-0035881",
+   "locator": "table 1 row 119",
+   "details": {
+    "Date": "2025-11-07",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00066-03",
+    "Quantity": "27",
+    "Document": "PO-65998",
+    "Journal entry": "GJ-2025-0035881"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-70ff20d4c9793086",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-11-13",
+   "date": "2025-11-13",
+   "quote": "2025-11-13 | receipt | SITE-02 | S00061-01 | 45 | PO-66114 | GJ-2025-0036539",
+   "locator": "table 1 row 120",
+   "details": {
+    "Date": "2025-11-13",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00061-01",
+    "Quantity": "45",
+    "Document": "PO-66114",
+    "Journal entry": "GJ-2025-0036539"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e4de4367040e4679",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-11-15",
+   "date": "2025-11-15",
+   "quote": "2025-11-15 | receipt | SITE-06 | S00061-03 | 25 | PO-66183 | GJ-2025-0036939",
+   "locator": "table 1 row 121",
+   "details": {
+    "Date": "2025-11-15",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00061-03",
+    "Quantity": "25",
+    "Document": "PO-66183",
+    "Journal entry": "GJ-2025-0036939"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5f0817e45201a639",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-11-20",
+   "date": "2025-11-20",
+   "quote": "2025-11-20 | receipt | SITE-02 | S00042-02 | 33 | PO-66181 | GJ-2025-0036923",
+   "locator": "table 1 row 122",
+   "details": {
+    "Date": "2025-11-20",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00042-02",
+    "Quantity": "33",
+    "Document": "PO-66181",
+    "Journal entry": "GJ-2025-0036923"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-46c2aaef63fd7970",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-11-22",
+   "date": "2025-11-22",
+   "quote": "2025-11-22 | receipt | SITE-06 | S00061-03 | 139 | PO-67200 | GJ-2026-0043780",
+   "locator": "table 1 row 123",
+   "details": {
+    "Date": "2025-11-22",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00061-03",
+    "Quantity": "139",
+    "Document": "PO-67200",
+    "Journal entry": "GJ-2026-0043780"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9ed357b691044303",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-12-02",
+   "date": "2025-12-02",
+   "quote": "2025-12-02 | receipt | SITE-02 | S00136-04 | 394 | PO-66370 | GJ-2025-0038542",
+   "locator": "table 1 row 124",
+   "details": {
+    "Date": "2025-12-02",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00136-04",
+    "Quantity": "394",
+    "Document": "PO-66370",
+    "Journal entry": "GJ-2025-0038542"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-566957aca5f253e0",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-12-02",
+   "date": "2025-12-02",
+   "quote": "2025-12-02 | receipt | SITE-06 | S00008-01 | 59 | PO-66384 | GJ-2025-0038590",
+   "locator": "table 1 row 125",
+   "details": {
+    "Date": "2025-12-02",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00008-01",
+    "Quantity": "59",
+    "Document": "PO-66384",
+    "Journal entry": "GJ-2025-0038590"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-94ea4c9c14fd16f4",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-12-03",
+   "date": "2025-12-03",
+   "quote": "2025-12-03 | receipt | SITE-06 | S00128-04 | 29 | PO-66394 | GJ-2025-0038628",
+   "locator": "table 1 row 126",
+   "details": {
+    "Date": "2025-12-03",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00128-04",
+    "Quantity": "29",
+    "Document": "PO-66394",
+    "Journal entry": "GJ-2025-0038628"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bb189cbdba816f8e",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-12-10",
+   "date": "2025-12-10",
+   "quote": "2025-12-10 | receipt | SITE-02 | S00019-02 | 325 | PO-66581 | GJ-2025-0039741",
+   "locator": "table 1 row 127",
+   "details": {
+    "Date": "2025-12-10",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00019-02",
+    "Quantity": "325",
+    "Document": "PO-66581",
+    "Journal entry": "GJ-2025-0039741"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-876177d29e2fe437",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-12-11",
+   "date": "2025-12-11",
+   "quote": "2025-12-11 | receipt | SITE-02 | S00128-04 | 177 | PO-66598 | GJ-2025-0039811",
+   "locator": "table 1 row 128",
+   "details": {
+    "Date": "2025-12-11",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00128-04",
+    "Quantity": "177",
+    "Document": "PO-66598",
+    "Journal entry": "GJ-2025-0039811"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d1ec76d5fd90891c",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-12-11",
+   "date": "2025-12-11",
+   "quote": "2025-12-11 | receipt | SITE-02 | S00061-03 | 6 | PO-66608 | GJ-2025-0040004",
+   "locator": "table 1 row 129",
+   "details": {
+    "Date": "2025-12-11",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00061-03",
+    "Quantity": "6",
+    "Document": "PO-66608",
+    "Journal entry": "GJ-2025-0040004"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9bbaf8dc0f1f1914",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-12-24",
+   "date": "2025-12-24",
+   "quote": "2025-12-24 | receipt | SITE-06 | S00019-02 | 227 | PO-66736 | GJ-2025-0040790",
+   "locator": "table 1 row 130",
+   "details": {
+    "Date": "2025-12-24",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00019-02",
+    "Quantity": "227",
+    "Document": "PO-66736",
+    "Journal entry": "GJ-2025-0040790"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fa069a3ed9fa65fc",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-12-27",
+   "date": "2025-12-27",
+   "quote": "2025-12-27 | receipt | SITE-06 | S00128-04 | 43 | PO-66864 | GJ-2025-0041725",
+   "locator": "table 1 row 131",
+   "details": {
+    "Date": "2025-12-27",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00128-04",
+    "Quantity": "43",
+    "Document": "PO-66864",
+    "Journal entry": "GJ-2025-0041725"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2c72c602edd70535",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-12-27",
+   "date": "2025-12-27",
+   "quote": "2025-12-27 | receipt | SITE-02 | S00019-02 | 429 | PO-66888 | GJ-2025-0041842",
+   "locator": "table 1 row 132",
+   "details": {
+    "Date": "2025-12-27",
+    "Movement": "receipt",
+    "Site": "SITE-02",
+    "Item": "S00019-02",
+    "Quantity": "429",
+    "Document": "PO-66888",
+    "Journal entry": "GJ-2025-0041842"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fb1fb5419e8b0654",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-12-30",
+   "date": "2025-12-30",
+   "quote": "2025-12-30 | receipt | SITE-06 | S00107-05 | 139 | PO-66832 | GJ-2025-0041525",
+   "locator": "table 1 row 133",
+   "details": {
+    "Date": "2025-12-30",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00107-05",
+    "Quantity": "139",
+    "Document": "PO-66832",
+    "Journal entry": "GJ-2025-0041525"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b29cb615e957829c",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-12-31",
+   "date": "2025-12-31",
+   "quote": "2025-12-31 | receipt | SITE-06 | S00080-02 | 38 | PO-66872 | GJ-2025-0041767",
+   "locator": "table 1 row 134",
+   "details": {
+    "Date": "2025-12-31",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00080-02",
+    "Quantity": "38",
+    "Document": "PO-66872",
+    "Journal entry": "GJ-2025-0041767"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3e235c7fbcc6b171",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2025-12-31",
+   "date": "2025-12-31",
+   "quote": "2025-12-31 | receipt | SITE-06 | S00061-01 | 66 | PO-66875 | GJ-2025-0041773",
+   "locator": "table 1 row 135",
+   "details": {
+    "Date": "2025-12-31",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00061-01",
+    "Quantity": "66",
+    "Document": "PO-66875",
+    "Journal entry": "GJ-2025-0041773"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ac520c470134c429",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2026-01-02",
+   "date": "2026-01-02",
+   "quote": "2026-01-02 | receipt | SITE-06 | S00008-01 | 388 | PO-66913 | GJ-2026-0041988",
+   "locator": "table 1 row 136",
+   "details": {
+    "Date": "2026-01-02",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00008-01",
+    "Quantity": "388",
+    "Document": "PO-66913",
+    "Journal entry": "GJ-2026-0041988"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-df86187f5f955ff0",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2026-01-09",
+   "date": "2026-01-09",
+   "quote": "2026-01-09 | receipt | SITE-06 | S00136-04 | 30 | PO-67054 | GJ-2026-0042810",
+   "locator": "table 1 row 137",
+   "details": {
+    "Date": "2026-01-09",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00136-04",
+    "Quantity": "30",
+    "Document": "PO-67054",
+    "Journal entry": "GJ-2026-0042810"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3ec0dc4a65950ed2",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2026-01-14",
+   "date": "2026-01-14",
+   "quote": "2026-01-14 | receipt | SITE-06 | S00061-01 | 10 | PO-67114 | GJ-2026-0043144",
+   "locator": "table 1 row 138",
+   "details": {
+    "Date": "2026-01-14",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00061-01",
+    "Quantity": "10",
+    "Document": "PO-67114",
+    "Journal entry": "GJ-2026-0043144"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5f87a76e80292c87",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2026-01-15",
+   "date": "2026-01-15",
+   "quote": "2026-01-15 | receipt | SITE-06 | S00008-01 | 71 | PO-67121 | GJ-2026-0043176",
+   "locator": "table 1 row 139",
+   "details": {
+    "Date": "2026-01-15",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00008-01",
+    "Quantity": "71",
+    "Document": "PO-67121",
+    "Journal entry": "GJ-2026-0043176"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-49a6ec62679ce4d9",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2026-01-19",
+   "date": "2026-01-19",
+   "quote": "2026-01-19 | receipt | SITE-06 | S00080-02 | 63 | PO-67160 | GJ-2026-0043474",
+   "locator": "table 1 row 140",
+   "details": {
+    "Date": "2026-01-19",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00080-02",
+    "Quantity": "63",
+    "Document": "PO-67160",
+    "Journal entry": "GJ-2026-0043474"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bba38cde5d7fdd59",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2026-01-22",
+   "date": "2026-01-22",
+   "quote": "2026-01-22 | receipt | SITE-06 | S00019-02 | 146 | PO-67215 | GJ-2026-0043833",
+   "locator": "table 1 row 141",
+   "details": {
+    "Date": "2026-01-22",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00019-02",
+    "Quantity": "146",
+    "Document": "PO-67215",
+    "Journal entry": "GJ-2026-0043833"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-529551bb192337bb",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2026-01-25",
+   "date": "2026-01-25",
+   "quote": "2026-01-25 | receipt | SITE-06 | S00080-02 | 187 | PO-67341 | GJ-2026-0044865",
+   "locator": "table 1 row 142",
+   "details": {
+    "Date": "2026-01-25",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00080-02",
+    "Quantity": "187",
+    "Document": "PO-67341",
+    "Journal entry": "GJ-2026-0044865"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1ddc872e77000752",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2026-01-27",
+   "date": "2026-01-27",
+   "quote": "2026-01-27 | receipt | SITE-06 | S00042-02 | 17 | PO-67401 | GJ-2026-0045126",
+   "locator": "table 1 row 143",
+   "details": {
+    "Date": "2026-01-27",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00042-02",
+    "Quantity": "17",
+    "Document": "PO-67401",
+    "Journal entry": "GJ-2026-0045126"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2c04b0489925f09a",
+   "document_id": "doc-279210427143aa48c69e",
+   "doc_kind": "stock_movements",
+   "entry_ids": [
+    "GJ-2025-0041824"
+   ],
+   "kind": "line",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-01-01..2026-01-31_item_S00008-01_S00019-02_S00042-02_S00061-01_S00061-03_S00066-03_S00080",
+   "value": "2026-01-28",
+   "date": "2026-01-28",
+   "quote": "2026-01-28 | receipt | SITE-06 | S00128-04 | 35 | PO-67304 | GJ-2026-0044710",
+   "locator": "table 1 row 144",
+   "details": {
+    "Date": "2026-01-28",
+    "Movement": "receipt",
+    "Site": "SITE-06",
+    "Item": "S00128-04",
+    "Quantity": "35",
+    "Document": "PO-67304",
+    "Journal entry": "GJ-2026-0044710"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

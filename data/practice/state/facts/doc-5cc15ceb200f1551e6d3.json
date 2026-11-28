@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-5cc15ceb200f1551e6d3",
+ "filename": "account_holder-ACCT-709504664490.html",
+ "sha256": "c3f6df27de236ee3657e9570ed726b98d9e157885d6b46f791faa4dbadf450d8",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-6911887d0da3dcf5",
+   "document_id": "doc-5cc15ceb200f1551e6d3",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-709504664490",
+   "value": "ACCT-709504664490",
+   "date": null,
+   "quote": "Account: ACCT-709504664490",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-42a118facc5cea82",
+   "document_id": "doc-5cc15ceb200f1551e6d3",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Zimiton Bearings Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-709504664490",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Zimiton Bearings Ltd",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f63e06554fdaf3ce",
+   "document_id": "doc-5cc15ceb200f1551e6d3",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-709504664490",
+   "value": "6101 Quarry Road; Kettering Falls",
+   "date": null,
+   "quote": "Holder address: 6101 Quarry Road; Kettering Falls",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e3a8d79d105c6599",
+   "document_id": "doc-5cc15ceb200f1551e6d3",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0007773"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-709504664490",
+   "value": "Eastmere Savings Bank",
+   "date": null,
+   "quote": "Bank: Eastmere Savings Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,224 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-49a7c28b2cb06266706a",
+ "filename": "supplier_invoice-40032.html",
+ "sha256": "b12fea60c45430480dc08ceaaf8baf61c382d5c75a2e440ee8cd0b3a0fb4f45a",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-05f3684f9cfff884",
+   "document_id": "doc-49a7c28b2cb06266706a",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Zenmont Actuators LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A214870",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Zenmont Actuators LLC",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8e2e7b0555545036",
+   "document_id": "doc-49a7c28b2cb06266706a",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A214870",
+   "value": "A214870",
+   "date": null,
+   "quote": "No.: A214870",
+   "locator": "inline \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2f1b4b1d36509c16",
+   "document_id": "doc-49a7c28b2cb06266706a",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A214870",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6da0a6174a77f316",
+   "document_id": "doc-49a7c28b2cb06266706a",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A214870",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9b016671f9dae54e",
+   "document_id": "doc-49a7c28b2cb06266706a",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A214870",
+   "value": "PO-66613",
+   "date": null,
+   "quote": "Purchase order: PO-66613",
+   "locator": "table.kv row \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ef5947b03ace4f37",
+   "document_id": "doc-49a7c28b2cb06266706a",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A214870",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-068929471308df5a",
+   "document_id": "doc-49a7c28b2cb06266706a",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A214870",
+   "value": "7537.15",
+   "date": null,
+   "quote": "Total due: USD 7,537.15",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2bb5c9b73aa6d7b1",
+   "document_id": "doc-49a7c28b2cb06266706a",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A214870",
+   "value": "S00113-04",
+   "date": null,
+   "quote": "S00113-04 | Harmonic drive Heavy duty | 80 each | 91.49 | 7,319.20",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00113-04",
+    "Description": "Harmonic drive Heavy duty",
+    "Quantity": "80 each",
+    "Unit price": "91.49",
+    "Amount": "7319.20"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ad0603ebf4eb988a",
+   "document_id": "doc-49a7c28b2cb06266706a",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0040032"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A214870",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 217.95 | 217.95",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "217.95",
+    "Amount": "217.95"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

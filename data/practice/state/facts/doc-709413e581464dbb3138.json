@@ -1,0 +1,242 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-709413e581464dbb3138",
+ "filename": "registry_extract-REG-52123920.html",
+ "sha256": "b863f2dab897b9aa2b2994f7fc38684a3e43bdee347183083154e4e2ae2f9985",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-0a4c876d207586a4",
+   "document_id": "doc-709413e581464dbb3138",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Calder",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52123920",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Calder",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e5d620a325b54f3a",
+   "document_id": "doc-709413e581464dbb3138",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52123920",
+   "value": "REG-52123920",
+   "date": null,
+   "quote": "Registration number: REG-52123920",
+   "locator": "inline \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-410a1fa9ddd9dcc4",
+   "document_id": "doc-709413e581464dbb3138",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Kilview Radiation Electronics Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52123920",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Kilview Radiation Electronics Co",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-436067c3f17f209d",
+   "document_id": "doc-709413e581464dbb3138",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52123920",
+   "value": "General partnership",
+   "date": null,
+   "quote": "Legal form: General partnership",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9cbcd459448c6b9a",
+   "document_id": "doc-709413e581464dbb3138",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52123920",
+   "value": "State of Calder",
+   "date": null,
+   "quote": "Jurisdiction: State of Calder",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c828170fdf8cf01a",
+   "document_id": "doc-709413e581464dbb3138",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52123920",
+   "value": "2003-09-12",
+   "date": "2003-09-12",
+   "quote": "Incorporated on: 09/12/2003",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6622f2ee956483d2",
+   "document_id": "doc-709413e581464dbb3138",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52123920",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0a941b6f88277853",
+   "document_id": "doc-709413e581464dbb3138",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-52123920",
+   "value": "4857 Foundry Avenue; Brightwater",
+   "date": null,
+   "quote": "Registered address: 4857 Foundry Avenue; Brightwater",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-32f3b086234a1d2a",
+   "document_id": "doc-709413e581464dbb3138",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Alex N. Bexwell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Kilview Radiation Electronics Co",
+   "value": "50 percent",
+   "date": "2003-09-12",
+   "quote": "Alex N. Bexwell | 50 percent | 09/12/2003",
+   "locator": "lines \"Partners\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Alex N. Bexwell",
+    "Holding": "50 percent",
+    "Since": "2003-09-12"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5c443789440894fe",
+   "document_id": "doc-709413e581464dbb3138",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0002614"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Bianca S. Greencombe",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Kilview Radiation Electronics Co",
+   "value": "50 percent",
+   "date": "2003-09-12",
+   "quote": "Bianca S. Greencombe | 50 percent | 09/12/2003",
+   "locator": "lines \"Partners\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Bianca S. Greencombe",
+    "Holding": "50 percent",
+    "Since": "2003-09-12"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-f388cce25863680e55e6",
+ "filename": "account_holder-ACCT-332915573342.html",
+ "sha256": "2489a278e3370a8c44957c43724e0086b4786616790ed74cb551cc3dd5ed8413",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-3c875ae76d137874",
+   "document_id": "doc-f388cce25863680e55e6",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-332915573342",
+   "value": "ACCT-332915573342",
+   "date": null,
+   "quote": "Account: ACCT-332915573342",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0b96657b3505b322",
+   "document_id": "doc-f388cce25863680e55e6",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Elkham Castings LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-332915573342",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Elkham Castings LLC",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-04be3e0089036821",
+   "document_id": "doc-f388cce25863680e55e6",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-332915573342",
+   "value": "2452 Tannery Street; Tolland",
+   "date": null,
+   "quote": "Holder address: 2452 Tannery Street; Tolland",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8fe7b274a260673d",
+   "document_id": "doc-f388cce25863680e55e6",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0011175"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-332915573342",
+   "value": "Dunmore Credit Bank",
+   "date": null,
+   "quote": "Bank: Dunmore Credit Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

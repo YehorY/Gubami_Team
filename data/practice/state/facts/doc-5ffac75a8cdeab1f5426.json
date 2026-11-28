@@ -1,0 +1,483 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-5ffac75a8cdeab1f5426",
+ "filename": "timesheet-p-00084.csv",
+ "sha256": "8ac2c45be200a96fdda15ee46c6a9343d116dc54b3a2b2ea867dcf193d4a14b8",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-d6b4b0e5e040b258",
+   "document_id": "doc-5ffac75a8cdeab1f5426",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002334",
+    "GJ-2025-0005584"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00084",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b8425e50d6b81173",
+   "document_id": "doc-5ffac75a8cdeab1f5426",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002334",
+    "GJ-2025-0005584"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": "926389",
+   "date": null,
+   "quote": "Employee number: 926389",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b2050a767ad68353",
+   "document_id": "doc-5ffac75a8cdeab1f5426",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002334",
+    "GJ-2025-0005584"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": null,
+   "date": null,
+   "quote": "Name: Esme Y. Hartman",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-85fe0721a2abed24",
+   "document_id": "doc-5ffac75a8cdeab1f5426",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002334",
+    "GJ-2025-0005584"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": "p-00084",
+   "date": null,
+   "quote": "Person ID: p-00084",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f267f0760236439a",
+   "document_id": "doc-5ffac75a8cdeab1f5426",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002334",
+    "GJ-2025-0005584"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": "2025-01",
+   "date": null,
+   "quote": "2025-01 | 160 | 13 | 0 | GJ-2025-0002334",
+   "locator": "table 1 row 1",
+   "details": {
+    "Period": "2025-01",
+    "Regular hours": "160",
+    "Overtime hours": "13",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0002334"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b43464cf5514ebbc",
+   "document_id": "doc-5ffac75a8cdeab1f5426",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002334",
+    "GJ-2025-0005584"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": "2025-02",
+   "date": null,
+   "quote": "2025-02 | 160 | 8 | 2 | GJ-2025-0005584",
+   "locator": "table 1 row 2",
+   "details": {
+    "Period": "2025-02",
+    "Regular hours": "160",
+    "Overtime hours": "8",
+    "Days absent": "2",
+    "Payslip journal": "GJ-2025-0005584"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bde5a62e037d63a2",
+   "document_id": "doc-5ffac75a8cdeab1f5426",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002334",
+    "GJ-2025-0005584"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": "2025-03",
+   "date": null,
+   "quote": "2025-03 | 160 | 4 | 2 | GJ-2025-0008761",
+   "locator": "table 1 row 3",
+   "details": {
+    "Period": "2025-03",
+    "Regular hours": "160",
+    "Overtime hours": "4",
+    "Days absent": "2",
+    "Payslip journal": "GJ-2025-0008761"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5f431451d40dbf61",
+   "document_id": "doc-5ffac75a8cdeab1f5426",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002334",
+    "GJ-2025-0005584"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": "2025-04",
+   "date": null,
+   "quote": "2025-04 | 160 | 5 | 0 | GJ-2025-0012485",
+   "locator": "table 1 row 4",
+   "details": {
+    "Period": "2025-04",
+    "Regular hours": "160",
+    "Overtime hours": "5",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0012485"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bdd8e1f1ffc5de06",
+   "document_id": "doc-5ffac75a8cdeab1f5426",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002334",
+    "GJ-2025-0005584"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": "2025-05",
+   "date": null,
+   "quote": "2025-05 | 160 | 6 | 2 | GJ-2025-0015990",
+   "locator": "table 1 row 5",
+   "details": {
+    "Period": "2025-05",
+    "Regular hours": "160",
+    "Overtime hours": "6",
+    "Days absent": "2",
+    "Payslip journal": "GJ-2025-0015990"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-23319ccba6482f23",
+   "document_id": "doc-5ffac75a8cdeab1f5426",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002334",
+    "GJ-2025-0005584"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": "2025-06",
+   "date": null,
+   "quote": "2025-06 | 160 | 4 | 2 | GJ-2025-0019615",
+   "locator": "table 1 row 6",
+   "details": {
+    "Period": "2025-06",
+    "Regular hours": "160",
+    "Overtime hours": "4",
+    "Days absent": "2",
+    "Payslip journal": "GJ-2025-0019615"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-59a8fcafc25cd7a2",
+   "document_id": "doc-5ffac75a8cdeab1f5426",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002334",
+    "GJ-2025-0005584"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": "2025-07",
+   "date": null,
+   "quote": "2025-07 | 160 | 9 | 0 | GJ-2025-0023028",
+   "locator": "table 1 row 7",
+   "details": {
+    "Period": "2025-07",
+    "Regular hours": "160",
+    "Overtime hours": "9",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0023028"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a502d49fefaf7473",
+   "document_id": "doc-5ffac75a8cdeab1f5426",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002334",
+    "GJ-2025-0005584"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": "2025-08",
+   "date": null,
+   "quote": "2025-08 | 160 | 15 | 0 | GJ-2025-0026379",
+   "locator": "table 1 row 8",
+   "details": {
+    "Period": "2025-08",
+    "Regular hours": "160",
+    "Overtime hours": "15",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0026379"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e30144810d07c4aa",
+   "document_id": "doc-5ffac75a8cdeab1f5426",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002334",
+    "GJ-2025-0005584"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": "2025-09",
+   "date": null,
+   "quote": "2025-09 | 160 | 16 | 0 | GJ-2025-0029999",
+   "locator": "table 1 row 9",
+   "details": {
+    "Period": "2025-09",
+    "Regular hours": "160",
+    "Overtime hours": "16",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0029999"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c8418f6562e45dc5",
+   "document_id": "doc-5ffac75a8cdeab1f5426",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002334",
+    "GJ-2025-0005584"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": "2025-10",
+   "date": null,
+   "quote": "2025-10 | 160 | 15 | 0 | GJ-2025-0033812",
+   "locator": "table 1 row 10",
+   "details": {
+    "Period": "2025-10",
+    "Regular hours": "160",
+    "Overtime hours": "15",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0033812"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-16c76348ba915b45",
+   "document_id": "doc-5ffac75a8cdeab1f5426",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002334",
+    "GJ-2025-0005584"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": "2025-11",
+   "date": null,
+   "quote": "2025-11 | 160 | 3 | 0 | GJ-2025-0037616",
+   "locator": "table 1 row 11",
+   "details": {
+    "Period": "2025-11",
+    "Regular hours": "160",
+    "Overtime hours": "3",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0037616"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-75034ca6f26ca550",
+   "document_id": "doc-5ffac75a8cdeab1f5426",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002334",
+    "GJ-2025-0005584"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": "2025-12",
+   "date": null,
+   "quote": "2025-12 | 160 | 11 | 0 | GJ-2025-0041222",
+   "locator": "table 1 row 12",
+   "details": {
+    "Period": "2025-12",
+    "Regular hours": "160",
+    "Overtime hours": "11",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0041222"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0ed274a841fc4878",
+   "document_id": "doc-5ffac75a8cdeab1f5426",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0002334",
+    "GJ-2025-0005584"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Esme Y. Hartman",
+   "person_id": "p-00084",
+   "resolution": "id",
+   "counterparty": "p-00084",
+   "value": "2026-01",
+   "date": null,
+   "quote": "2026-01 | 160 | 5 | 1 | GJ-2026-0044470",
+   "locator": "table 1 row 13",
+   "details": {
+    "Period": "2026-01",
+    "Regular hours": "160",
+    "Overtime hours": "5",
+    "Days absent": "1",
+    "Payslip journal": "GJ-2026-0044470"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

@@ -1,0 +1,124 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-898f371cf78b33bb06f2",
+ "filename": "goods_receipt-1641.html",
+ "sha256": "8806201d95bda7796a7f65cceb8ca041ada0f1a8a9ea07e8d25f1698b8fb68f9",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-43b6dafbc5892d67",
+   "document_id": "doc-898f371cf78b33bb06f2",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60491",
+   "value": "PO-60491",
+   "date": null,
+   "quote": "Purchase order: PO-60491",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1797c652acf42096",
+   "document_id": "doc-898f371cf78b33bb06f2",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60491",
+   "value": "2025-01-22",
+   "date": "2025-01-22",
+   "quote": "Accepted on: 2025-01-22",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-26100916d4dc9056",
+   "document_id": "doc-898f371cf78b33bb06f2",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Selridge Energy Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60491",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Selridge Energy Corp",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b335911a422010bb",
+   "document_id": "doc-898f371cf78b33bb06f2",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60491",
+   "value": "services",
+   "date": null,
+   "quote": "Category: services",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-059575077659e728",
+   "document_id": "doc-898f371cf78b33bb06f2",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0001641"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "PO-60491",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Callum E. Northwood (p-00019)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

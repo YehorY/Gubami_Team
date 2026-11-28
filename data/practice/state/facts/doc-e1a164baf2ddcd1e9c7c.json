@@ -1,0 +1,302 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-e1a164baf2ddcd1e9c7c",
+ "filename": "supplier_invoice-3147.html",
+ "sha256": "b5059a6c11203b39ceac06092a7d4808ffa0b73a9267cd7bb57e1c22adcd3f24",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-1c781b8e1362f280",
+   "document_id": "doc-e1a164baf2ddcd1e9c7c",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Ulmark Seals Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-216359",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Ulmark Seals Co",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a51cddfd649ac5c3",
+   "document_id": "doc-e1a164baf2ddcd1e9c7c",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-216359",
+   "value": "PO-60698",
+   "date": null,
+   "quote": "Purchase order: PO-60698",
+   "locator": "cell \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-407bae3ba2f05e56",
+   "document_id": "doc-e1a164baf2ddcd1e9c7c",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-216359",
+   "value": "15 days",
+   "date": null,
+   "quote": "Payment terms: 15 days",
+   "locator": "cell \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-51f75e4e1b2a60ab",
+   "document_id": "doc-e1a164baf2ddcd1e9c7c",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-216359",
+   "value": "2025-216359",
+   "date": null,
+   "quote": "No.: 2025-216359",
+   "locator": "inline \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-83c619228fb5bfd4",
+   "document_id": "doc-e1a164baf2ddcd1e9c7c",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-216359",
+   "value": "2025-01-29",
+   "date": "2025-01-29",
+   "quote": "Date: 2025-01-29",
+   "locator": "inline \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8a18edf7bf35da05",
+   "document_id": "doc-e1a164baf2ddcd1e9c7c",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-216359",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-90bf0c31ba6f3cfd",
+   "document_id": "doc-e1a164baf2ddcd1e9c7c",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-216359",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ce0bb9fc9113f794",
+   "document_id": "doc-e1a164baf2ddcd1e9c7c",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-216359",
+   "value": "5214.14",
+   "date": null,
+   "quote": "Total due: USD 5,214.14",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-48a3b53747e08e97",
+   "document_id": "doc-e1a164baf2ddcd1e9c7c",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-216359",
+   "value": "S00080-04",
+   "date": null,
+   "quote": "S00080-04 | Bellows seal Series 2 | 10 each | 165.62 | 1,656.20",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00080-04",
+    "Description": "Bellows seal Series 2",
+    "Quantity": "10 each",
+    "Unit price": "165.62",
+    "Amount": "1656.20"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-99d4a724da325759",
+   "document_id": "doc-e1a164baf2ddcd1e9c7c",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-216359",
+   "value": "S00080-01",
+   "date": null,
+   "quote": "S00080-01 | Flange gasket Heavy duty | 19 box | 120.89 | 2,296.91",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00080-01",
+    "Description": "Flange gasket Heavy duty",
+    "Quantity": "19 box",
+    "Unit price": "120.89",
+    "Amount": "2296.91"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-66458e337e2168ed",
+   "document_id": "doc-e1a164baf2ddcd1e9c7c",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-216359",
+   "value": "S00080-03",
+   "date": null,
+   "quote": "S00080-03 | Elastomer O-ring set Type B | 93 box | 11.70 | 1,088.10",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00080-03",
+    "Description": "Elastomer O-ring set Type B",
+    "Quantity": "93 box",
+    "Unit price": "11.70",
+    "Amount": "1088.10"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8a18e21f21e1d002",
+   "document_id": "doc-e1a164baf2ddcd1e9c7c",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0003147"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-216359",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 172.93 | 172.93",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "172.93",
+    "Amount": "172.93"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

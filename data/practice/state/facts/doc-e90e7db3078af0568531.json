@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-e90e7db3078af0568531",
+ "filename": "account_holder-ACCT-597502904288.html",
+ "sha256": "864d70fd0b3b200ca4bee01a8dc124b466468ef5795da5fd4f7a85b544bbd809",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-7fa0f4ddd47cef47",
+   "document_id": "doc-e90e7db3078af0568531",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-597502904288",
+   "value": "ACCT-597502904288",
+   "date": null,
+   "quote": "Account: ACCT-597502904288",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-463fab14505d376d",
+   "document_id": "doc-e90e7db3078af0568531",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Monwell Optics Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-597502904288",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Monwell Optics Co",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8b2b7b067fd5afac",
+   "document_id": "doc-e90e7db3078af0568531",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-597502904288",
+   "value": "2946 Granary Lane; Dunmore",
+   "date": null,
+   "quote": "Holder address: 2946 Granary Lane; Dunmore",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e2b4a3d8049073f0",
+   "document_id": "doc-e90e7db3078af0568531",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0038572"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-597502904288",
+   "value": "Vexington Bank",
+   "date": null,
+   "quote": "Bank: Vexington Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

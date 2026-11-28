@@ -1,0 +1,312 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-cee273741840e8ec4921",
+ "filename": "registry_extract-REG-93360445.html",
+ "sha256": "133aae0f40c8547e1ae484da0d45d5e486c4bb992dff67eb265bc1e4a7e8d133",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-76aa1843eebb30c4",
+   "document_id": "doc-cee273741840e8ec4921",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0019867"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Wenlow",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-93360445",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Wenlow",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-81ecf7ca123e4f84",
+   "document_id": "doc-cee273741840e8ec4921",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0019867"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-93360445",
+   "value": "REG-93360445",
+   "date": null,
+   "quote": "Registration number: REG-93360445",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-58dc6ce85386a115",
+   "document_id": "doc-cee273741840e8ec4921",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0019867"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Junford Survey LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-93360445",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Junford Survey LLC",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-59308f4bf47e2e7b",
+   "document_id": "doc-cee273741840e8ec4921",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0019867"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-93360445",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-50aaa188bf56f243",
+   "document_id": "doc-cee273741840e8ec4921",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0019867"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-93360445",
+   "value": "State of Wenlow",
+   "date": null,
+   "quote": "Jurisdiction: State of Wenlow",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-72389b9b3e87ada6",
+   "document_id": "doc-cee273741840e8ec4921",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0019867"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-93360445",
+   "value": "2002-10-16",
+   "date": "2002-10-16",
+   "quote": "Incorporated on: 2002-10-16",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a296e838c65668da",
+   "document_id": "doc-cee273741840e8ec4921",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0019867"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-93360445",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3d7e1dd7ad6dfec7",
+   "document_id": "doc-cee273741840e8ec4921",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0019867"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-93360445",
+   "value": "8105 Linden Street; Dunmore",
+   "date": null,
+   "quote": "Registered address: 8105 Linden Street; Dunmore",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ae76b06737167131",
+   "document_id": "doc-cee273741840e8ec4921",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0019867"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Aisha C. Northwood",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Junford Survey LLC",
+   "value": "50 percent",
+   "date": "2002-10-16",
+   "quote": "Aisha C. Northwood | 50 percent | 2002-10-16",
+   "locator": "lines \"Members\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Aisha C. Northwood",
+    "Holding": "50 percent",
+    "Since": "2002-10-16"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1bf122edc4df74c1",
+   "document_id": "doc-cee273741840e8ec4921",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0019867"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Priya Y. Weswood",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Junford Survey LLC",
+   "value": "50 percent",
+   "date": "2002-10-16",
+   "quote": "Priya Y. Weswood | 50 percent | 2002-10-16",
+   "locator": "lines \"Members\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Priya Y. Weswood",
+    "Holding": "50 percent",
+    "Since": "2002-10-16"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2bf6368cb1db8443",
+   "document_id": "doc-cee273741840e8ec4921",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0019867"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Priya Y. Weswood",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Junford Survey LLC",
+   "value": "manager",
+   "date": "2002-10-16",
+   "quote": "Priya Y. Weswood | manager | 2002-10-16",
+   "locator": "lines \"Managers and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Priya Y. Weswood",
+    "Role": "manager",
+    "Appointed on": "2002-10-16"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-262aa80efdc92afc",
+   "document_id": "doc-cee273741840e8ec4921",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0019867"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-93360445",
+   "value": "manager",
+   "date": null,
+   "quote": "Role: manager",
+   "locator": "lines \"Managers and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-526ee35eef64c4b9",
+   "document_id": "doc-cee273741840e8ec4921",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0019867"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-93360445",
+   "value": "2002-10-16",
+   "date": "2002-10-16",
+   "quote": "Appointed on: 2002-10-16",
+   "locator": "lines \"Managers and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

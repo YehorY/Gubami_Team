@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-cfa398ab4f27a5a05bd9",
+ "filename": "account_holder-ACCT-428877598927.html",
+ "sha256": "02df4b2a7ecc165df95f0e1b84afaa15cb5ebd389613f90b981a0022e50e9e55",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-96c66f0b8c81ae32",
+   "document_id": "doc-cfa398ab4f27a5a05bd9",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-428877598927",
+   "value": "ACCT-428877598927",
+   "date": null,
+   "quote": "Account: ACCT-428877598927",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8a2c374bdfcf11a0",
+   "document_id": "doc-cfa398ab4f27a5a05bd9",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Camdale Composites LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-428877598927",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Camdale Composites LLC",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7d7ab72dcc8648ab",
+   "document_id": "doc-cfa398ab4f27a5a05bd9",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-428877598927",
+   "value": "6546 Juniper Lane; Dunmore",
+   "date": null,
+   "quote": "Holder address: 6546 Juniper Lane; Dunmore",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-435da3011703cfef",
+   "document_id": "doc-cfa398ab4f27a5a05bd9",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0014046"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-428877598927",
+   "value": "Marlow National Bank",
+   "date": null,
+   "quote": "Bank: Marlow National Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

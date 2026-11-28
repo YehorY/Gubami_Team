@@ -1,0 +1,168 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-e19ab28f627541228951",
+ "filename": "expense_receipt-5916.1.html",
+ "sha256": "7988dcbc532c32f49cdd379ca0eb3a8e89514613ec920e951785f3ab0dcbcd47",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-a49fd8b8ff576232",
+   "document_id": "doc-e19ab28f627541228951",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Metro Cab",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R8378212",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Metro Cab",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2f45c4bab00955b6",
+   "document_id": "doc-e19ab28f627541228951",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "field",
+   "label": "Receipt No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R8378212",
+   "value": "R8378212",
+   "date": null,
+   "quote": "Receipt No.: R8378212",
+   "locator": "table row \"Receipt No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-56d05b5ad9328a7b",
+   "document_id": "doc-e19ab28f627541228951",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R8378212",
+   "value": "2025-02-18",
+   "date": "2025-02-18",
+   "quote": "Date: 18 Feb 2025",
+   "locator": "table row \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0f572decae0bd758",
+   "document_id": "doc-e19ab28f627541228951",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "field",
+   "label": "Paid by",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R8378212",
+   "value": "personal card",
+   "date": null,
+   "quote": "Paid by: personal card",
+   "locator": "table row \"Paid by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fd2d5f3847f088e6",
+   "document_id": "doc-e19ab28f627541228951",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "amount",
+   "label": "Travel",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R8378212",
+   "value": "34.19",
+   "date": null,
+   "quote": "Travel: 34.19",
+   "locator": "table row \"Travel\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1a924a3cf8def7a5",
+   "document_id": "doc-e19ab28f627541228951",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "amount",
+   "label": "Tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R8378212",
+   "value": "2.05",
+   "date": null,
+   "quote": "Tax: 2.05",
+   "locator": "table row \"Tax\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3e970a6121a71acc",
+   "document_id": "doc-e19ab28f627541228951",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005916"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R8378212",
+   "value": "36.24",
+   "date": null,
+   "quote": "Total: USD 36.24",
+   "locator": "table row \"Total\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

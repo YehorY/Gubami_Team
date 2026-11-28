@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-aa9d4420b0fa9b02303e",
+ "filename": "account_holder-ACCT-237506829547.html",
+ "sha256": "cf795ad51264c6b9785e423c004de65b87529b4450e2c712be9a18b49998b2d2",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-eb67a8433a53afd1",
+   "document_id": "doc-aa9d4420b0fa9b02303e",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0002325"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-237506829547",
+   "value": "ACCT-237506829547",
+   "date": null,
+   "quote": "Account: ACCT-237506829547",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d61361706cec1886",
+   "document_id": "doc-aa9d4420b0fa9b02303e",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0002325"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "name",
+   "counterparty": "ACCT-237506829547",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Nora S. Keston",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-14a5b1733cc55232",
+   "document_id": "doc-aa9d4420b0fa9b02303e",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0002325"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-237506829547",
+   "value": "2613 Station Street; Brightwater",
+   "date": null,
+   "quote": "Holder address: 2613 Station Street; Brightwater",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6bb1abb8e362d1fd",
+   "document_id": "doc-aa9d4420b0fa9b02303e",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0002325"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-237506829547",
+   "value": "Port Sorrel Trust",
+   "date": null,
+   "quote": "Bank: Port Sorrel Trust",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

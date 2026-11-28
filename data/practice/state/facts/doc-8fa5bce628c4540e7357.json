@@ -1,0 +1,294 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-8fa5bce628c4540e7357",
+ "filename": "registry_extract-REG-88961022.html",
+ "sha256": "1d7ec0d914fb0e687df9b3a6da1982659a30aada5fb07d5978ae9eea87048011",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-73457380ff5a28be",
+   "document_id": "doc-8fa5bce628c4540e7357",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Tessaly",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-88961022",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Tessaly",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8b964574a47b8d08",
+   "document_id": "doc-8fa5bce628c4540e7357",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-88961022",
+   "value": "REG-88961022",
+   "date": null,
+   "quote": "Registration number: REG-88961022",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8576e5caccee86fc",
+   "document_id": "doc-8fa5bce628c4540e7357",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Lumway Cleaning LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-88961022",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Lumway Cleaning LLC",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6e44c04fc530424e",
+   "document_id": "doc-8fa5bce628c4540e7357",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-88961022",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2530bf0ef1b5684e",
+   "document_id": "doc-8fa5bce628c4540e7357",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-88961022",
+   "value": "State of Tessaly",
+   "date": null,
+   "quote": "Jurisdiction: State of Tessaly",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4dbe0d1f303213fc",
+   "document_id": "doc-8fa5bce628c4540e7357",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-88961022",
+   "value": "2014-01-21",
+   "date": "2014-01-21",
+   "quote": "Incorporated on: 21 Jan 2014",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4ce0b85320943d47",
+   "document_id": "doc-8fa5bce628c4540e7357",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-88961022",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4737935d13f59b37",
+   "document_id": "doc-8fa5bce628c4540e7357",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-88961022",
+   "value": "3888 Meadow Lane; Tolland",
+   "date": null,
+   "quote": "Registered address: 3888 Meadow Lane; Tolland",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a54afdedc99ef6dc",
+   "document_id": "doc-8fa5bce628c4540e7357",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Anton F. Marlworth",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Lumway Cleaning LLC",
+   "value": "50 percent",
+   "date": "2014-01-21",
+   "quote": "Anton F. Marlworth | 50 percent | 21 Jan 2014",
+   "locator": "lines \"Members\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Anton F. Marlworth",
+    "Holding": "50 percent",
+    "Since": "2014-01-21"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3c03fbf26da22059",
+   "document_id": "doc-8fa5bce628c4540e7357",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Samuel M. Merwood",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Lumway Cleaning LLC",
+   "value": "50 percent",
+   "date": "2014-01-21",
+   "quote": "Samuel M. Merwood | 50 percent | 21 Jan 2014",
+   "locator": "lines \"Members\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Samuel M. Merwood",
+    "Holding": "50 percent",
+    "Since": "2014-01-21"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-91e8eab434f8481b",
+   "document_id": "doc-8fa5bce628c4540e7357",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Anton F. Marlworth",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Lumway Cleaning LLC",
+   "value": "manager",
+   "date": "2014-01-21",
+   "quote": "Anton F. Marlworth | manager | 21 Jan 2014",
+   "locator": "lines \"Managers and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Anton F. Marlworth",
+    "Role": "manager",
+    "Appointed on": "2014-01-21"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-835b4c4004bea612",
+   "document_id": "doc-8fa5bce628c4540e7357",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000557"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Felix G. Northby",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Lumway Cleaning LLC",
+   "value": "secretary",
+   "date": "2014-01-21",
+   "quote": "Felix G. Northby | secretary | 21 Jan 2014",
+   "locator": "lines \"Managers and officers\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Felix G. Northby",
+    "Role": "secretary",
+    "Appointed on": "2014-01-21"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

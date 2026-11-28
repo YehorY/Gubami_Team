@@ -1,0 +1,102 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-8a9c352ce21fe47c09a5",
+ "filename": "vendor_change_history-supplier-00002.csv",
+ "sha256": "1f988ebe71119c3799a15c5f3ab16300a7b030e33f20be7ed28d07582fc6de3f",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-fd2bfdaacfee729c",
+   "document_id": "doc-8a9c352ce21fe47c09a5",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00002",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a9f3a57d6d12f5b1",
+   "document_id": "doc-8a9c352ce21fe47c09a5",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00002",
+   "value": "supplier-00002",
+   "date": null,
+   "quote": "Supplier ID: supplier-00002",
+   "locator": "header \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8f012ca2f1726214",
+   "document_id": "doc-8a9c352ce21fe47c09a5",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Zimgate Bearings LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00002",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Zimgate Bearings LLC",
+   "locator": "header \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a87db455b8042ffa",
+   "document_id": "doc-8a9c352ce21fe47c09a5",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0007794"
+   ],
+   "kind": "date",
+   "label": "Onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00002",
+   "value": "2023-03-10",
+   "date": "2023-03-10",
+   "quote": "Onboarded on: 2023-03-10",
+   "locator": "header \"Onboarded on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

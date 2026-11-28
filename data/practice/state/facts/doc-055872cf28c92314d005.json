@@ -1,0 +1,252 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-055872cf28c92314d005",
+ "filename": "supplier_invoice-24040.pdf",
+ "sha256": "523011f6f92c33d2324285591cb6cdc9a2e10ba11c49b17e8e14bd3badf8fe37",
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "llm_error": null,
+ "parse_warnings": [
+  "review: Gemini read 7 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-faed01fb6c50c0fd",
+   "document_id": "doc-055872cf28c92314d005",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "issuer",
+   "label": null,
+   "subject_name": "Ravmark Optics Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "24040",
+   "value": "REG-46499417",
+   "date": null,
+   "quote": "Ravmark Optics Ltd 6772 Linden Avenue Ashby Cross REG-46499417",
+   "locator": "llm issuer",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-294953b884f467ad",
+   "document_id": "doc-055872cf28c92314d005",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "field",
+   "label": "NO.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "24040",
+   "value": "2025-991650",
+   "date": null,
+   "quote": "NO. 2025-991650",
+   "locator": "llm NO.",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-a80b2054fda84547",
+   "document_id": "doc-055872cf28c92314d005",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "date",
+   "label": "DATE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "24040",
+   "value": "2025-08-01",
+   "date": "2025-08-01",
+   "quote": "DATE 2025-08-01",
+   "locator": "llm DATE",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-aeacf5375b9c629e",
+   "document_id": "doc-055872cf28c92314d005",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "party",
+   "label": "BILL TO",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "24040",
+   "value": null,
+   "date": null,
+   "quote": "BILL TO Anron Manufacturing, Inc.",
+   "locator": "llm BILL TO",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-0cd145c5c32f7692",
+   "document_id": "doc-055872cf28c92314d005",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "field",
+   "label": "PURCHASE ORDER",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "24040",
+   "value": "PO-64060",
+   "date": null,
+   "quote": "PURCHASE ORDER PO-64060",
+   "locator": "llm PURCHASE ORDER",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-abc56a80f689d23c",
+   "document_id": "doc-055872cf28c92314d005",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "payment_terms",
+   "label": "PAYMENT TERMS",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "24040",
+   "value": "30 days",
+   "date": null,
+   "quote": "PAYMENT TERMS 30 days",
+   "locator": "llm PAYMENT TERMS",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-adc3c5346f9375a1",
+   "document_id": "doc-055872cf28c92314d005",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0024040"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "24040",
+   "value": "1978.97",
+   "date": null,
+   "quote": "Total due USD 1,978.97",
+   "locator": "llm Total due",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T16:18:39Z",
+   "sha256": "523011f6f92c33d2324285591cb6cdc9a2e10ba11c49b17e8e14bd3badf8fe37",
+   "sent": "pdf bytes",
+   "prompt": "document-2",
+   "facts": [
+    {
+     "kind": "issuer",
+     "subject_name": "Ravmark Optics Ltd",
+     "label": null,
+     "value": "REG-46499417",
+     "counterparty": null,
+     "date": null,
+     "quote": "Ravmark Optics Ltd 6772 Linden Avenue Ashby Cross REG-46499417",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "NO.",
+     "value": "2025-991650",
+     "counterparty": null,
+     "date": null,
+     "quote": "NO. 2025-991650",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "DATE",
+     "value": "2025-08-01",
+     "counterparty": null,
+     "date": null,
+     "quote": "DATE 2025-08-01",
+     "message_index": null
+    },
+    {
+     "kind": "party",
+     "subject_name": null,
+     "label": "BILL TO",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "BILL TO Anron Manufacturing, Inc.",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "PURCHASE ORDER",
+     "value": "PO-64060",
+     "counterparty": null,
+     "date": null,
+     "quote": "PURCHASE ORDER PO-64060",
+     "message_index": null
+    },
+    {
+     "kind": "payment_terms",
+     "subject_name": null,
+     "label": "PAYMENT TERMS",
+     "value": "30 days",
+     "counterparty": null,
+     "date": null,
+     "quote": "PAYMENT TERMS 30 days",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total due",
+     "value": "USD 1,978.97",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total due USD 1,978.97",
+     "message_index": null
+    }
+   ]
+  }
+ }
+}

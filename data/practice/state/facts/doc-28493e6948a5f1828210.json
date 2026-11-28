@@ -1,0 +1,124 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-28493e6948a5f1828210",
+ "filename": "supplier_contract_file-supplier-00119.html",
+ "sha256": "5651d4cb6fa38d2521744252436f71bddb15ed90cba22611ed93c90e8b75f47d",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-240733dba51f9c54",
+   "document_id": "doc-28493e6948a5f1828210",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00119",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3119a8c9003ef953",
+   "document_id": "doc-28493e6948a5f1828210",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "field",
+   "label": "Party ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00119",
+   "value": "supplier-00119",
+   "date": null,
+   "quote": "Party ID: supplier-00119",
+   "locator": "inline \"Party ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a14aef26336733cf",
+   "document_id": "doc-28493e6948a5f1828210",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00119",
+   "value": null,
+   "date": null,
+   "quote": "Party: Anron Manufacturing, Inc.",
+   "locator": "addr \"Anron Manufacturing, Inc.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d362b1239c5bee10",
+   "document_id": "doc-28493e6948a5f1828210",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "address",
+   "label": "Party address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00119",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Party address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "addr \"Anron Manufacturing, Inc.\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6e4b78296bb51e4d",
+   "document_id": "doc-28493e6948a5f1828210",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0030675"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Merrshire Radiation Electronics Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00119",
+   "value": null,
+   "date": null,
+   "quote": "Party: Merrshire Radiation Electronics Co",
+   "locator": "addr \"Merrshire Radiation Electronics Co\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}

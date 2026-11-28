@@ -1,0 +1,246 @@
+{
+ "reader_version": 9,
+ "document_id": "doc-8347988d850b57044fd9",
+ "filename": "supplier_invoice-31077.html",
+ "sha256": "1b06c538a1a7826f926fb37c66d4158bc3b1f0a1a1330223e320133ff2ea3cc9",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "llm_error": null,
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-ec804d084e1c85d5",
+   "document_id": "doc-8347988d850b57044fd9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Varburn Alloys LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-546281",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Varburn Alloys LLC",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aed8158510146936",
+   "document_id": "doc-8347988d850b57044fd9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-546281",
+   "value": "2025-546281",
+   "date": null,
+   "quote": "No.: 2025-546281",
+   "locator": "table.kv row \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6c6f21545c730659",
+   "document_id": "doc-8347988d850b57044fd9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-546281",
+   "value": "2025-09-30",
+   "date": "2025-09-30",
+   "quote": "Date: 2025-09-30",
+   "locator": "table.kv row \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ec1b4715dbc0b29c",
+   "document_id": "doc-8347988d850b57044fd9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-546281",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4d19c609f6f47de4",
+   "document_id": "doc-8347988d850b57044fd9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-546281",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c6654d2d777f6abb",
+   "document_id": "doc-8347988d850b57044fd9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-546281",
+   "value": "PO-65204",
+   "date": null,
+   "quote": "Purchase order: PO-65204",
+   "locator": "table.kv row \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b2a77b448437bb54",
+   "document_id": "doc-8347988d850b57044fd9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-546281",
+   "value": "45 days",
+   "date": null,
+   "quote": "Payment terms: 45 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9b51b95ddcbdb521",
+   "document_id": "doc-8347988d850b57044fd9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-546281",
+   "value": "3763.24",
+   "date": null,
+   "quote": "Total due: USD 3,763.24",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a3ef69d1699e563b",
+   "document_id": "doc-8347988d850b57044fd9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-546281",
+   "value": "S00003-06",
+   "date": null,
+   "quote": "S00003-06 | Tungsten rod Grade 2 | 115 kg | 31.23 | 3,591.45",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00003-06",
+    "Description": "Tungsten rod Grade 2",
+    "Quantity": "115 kg",
+    "Unit price": "31.23",
+    "Amount": "3591.45"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-705665d5f36a635d",
+   "document_id": "doc-8347988d850b57044fd9",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0031077"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2025-546281",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 171.79 | 171.79",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "171.79",
+    "Amount": "171.79"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {}
+}
