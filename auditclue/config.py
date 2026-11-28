@@ -19,8 +19,19 @@ class Settings(BaseModel):
 
 
 def load_settings(env_path: Path | None = None) -> Settings:
-    """Read settings from a .env file (default: repo root), falling back to the process environment."""
-    path = env_path if env_path is not None else REPO_ROOT / ".env"
+    """Read settings from a .env file, falling back to the process environment.
+
+    The file is `env_path` if given, else the path in AUDIT_CLUE_ENV_FILE (a secrets file kept outside the
+    repo, read in place and never copied), else `.env` at the repo root.
+    """
+    if env_path is not None:
+        path = env_path
+    elif os.environ.get("AUDIT_CLUE_ENV_FILE"):
+        path = Path(os.environ["AUDIT_CLUE_ENV_FILE"])
+        if not path.is_file():
+            raise FileNotFoundError(f"AUDIT_CLUE_ENV_FILE points to a missing file: {path}")
+    else:
+        path = REPO_ROOT / ".env"
     values = {**os.environ, **{k: v for k, v in dotenv_values(path).items() if v is not None}}
     keys = [values.get(name, "") for name in ("GEMINI_API_KEY", "GEMINI_API_KEY_FALLBACK")]
     return Settings(

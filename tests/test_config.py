@@ -16,6 +16,20 @@ def test_load_settings_reads_env_file(tmp_path, monkeypatch):
     assert settings.base_url == "https://audit-clue.exe.xyz"
 
 
+def test_load_settings_reads_env_file_named_by_variable(tmp_path, monkeypatch):
+    for name in ("AUDIT_CLUE_TOKEN", "GEMINI_API_KEY", "GEMINI_API_KEY_FALLBACK"):
+        monkeypatch.delenv(name, raising=False)
+    secrets = tmp_path / "outside the repo.env"
+    secrets.write_text("GEMINI_API_KEY=k1\n")
+    monkeypatch.setenv("AUDIT_CLUE_ENV_FILE", str(secrets))
+
+    assert load_settings().gemini_keys == ["k1"]
+
+    monkeypatch.setenv("AUDIT_CLUE_ENV_FILE", str(tmp_path / "missing.env"))
+    with pytest.raises(FileNotFoundError, match="AUDIT_CLUE_ENV_FILE"):
+        load_settings()
+
+
 def test_case_dir_rejects_unknown_dataset():
     with pytest.raises(ValueError):
         case_dir("x")
