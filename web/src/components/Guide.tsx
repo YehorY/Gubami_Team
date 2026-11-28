@@ -25,7 +25,7 @@ const STEPS: Step[] = [
       "An odd entry is not fraud. A hypothesis is a question to check, not an answer.",
       "The list is ranked, so the best place to look next is at the top.",
     ],
-    where: "Ranked list, left side of the board",
+    where: "Cases, the list on the left",
     Scene: LedgerScene,
   },
   {
@@ -35,7 +35,7 @@ const STEPS: Step[] = [
       "Yellow: still being worked out. Orange: you approved it. Red: it has been sent.",
       "Cleared means cleared for this hypothesis only, not that the person is innocent of everything.",
     ],
-    where: "State column in the list and the chip at the top of the panel",
+    where: "The chip on every case, and the groups in the list",
     Scene: StatesScene,
   },
   {
@@ -45,7 +45,7 @@ const STEPS: Step[] = [
       "A large amount with weak support is a reason to look closer, not to accuse.",
       "Severity is four plain numbers: suspected exposure, verified loss, duration and flagged entries.",
     ],
-    where: "Scatter tab, and the header of the hypothesis panel",
+    where: "Scatter view, and the numbers under the case title",
     Scene: AxesScene,
   },
   {
@@ -87,7 +87,7 @@ const STEPS: Step[] = [
       "Approving moves it to the tray. Nothing is sent yet.",
       "Rejecting asks for a reason, and the reason is kept.",
     ],
-    where: "Finding, bottom of the panel",
+    where: "Finding, right column of the case",
     Scene: ReviewScene,
   },
   {
@@ -97,7 +97,7 @@ const STEPS: Step[] = [
       "Practice: no code, and the answer comes back at once.",
       "Final: one one-time code per batch, the answer comes after the event, and an accusation can be withdrawn.",
     ],
-    where: "Tray, under the panel",
+    where: "Send button in the header",
     Scene: AccuseScene,
   },
   {

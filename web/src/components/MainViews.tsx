@@ -1,9 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import type { Hypothesis, RunEvent, Snapshot } from "@/domain/contract";
-import { findNode, humanize, money, pointsChange, scatterZones, stateLine, stateStyle } from "@/domain/view";
-import { StateChip } from "./ui";
+import { findNode, humanize, money, scatterZones, stateLine, stateStyle } from "@/domain/view";
 
 interface Props {
   snapshot: Snapshot;
@@ -13,44 +11,10 @@ interface Props {
   onSelect: (id: string) => void;
 }
 
-type View = "list" | "scatter" | "graph";
-const TABS: [View, string][] = [
-  ["list", "Ranked list"],
-  ["scatter", "Scatter"],
-  ["graph", "Graph"],
-];
-
-const NO_TITLE = "(no title in ledger)";
-const count = (hypotheses: Hypothesis[], state: string) =>
-  hypotheses.filter((h) => h.state === state).length;
-
-export function MainViews(props: Props) {
-  const [view, setView] = useState<View>("list");
+export function MainViews(props: Props & { view: "scatter" | "graph" }) {
   const { snapshot, hypotheses } = props;
-
   return (
     <main className="flex min-w-0 flex-1 flex-col bg-surface">
-      <div className="flex h-10 flex-none items-end gap-[22px] border-b border-line px-5">
-        {TABS.map(([id, label]) => (
-          <button
-            key={id}
-            type="button"
-            onClick={() => setView(id)}
-            aria-pressed={view === id}
-            className={`border-b-2 py-[9px] text-[13.5px] font-semibold ${
-              view === id ? "border-ink text-ink" : "border-transparent text-ink3"
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-        <span className="flex-1" />
-        <span className="py-2.5 text-[12.5px] text-ink3">
-          {hypotheses.length} hypotheses · {count(hypotheses, "READY_FOR_REVIEW")} ready for review ·{" "}
-          {count(hypotheses, "APPROVED_FOR_SUBMISSION")} approved · {count(hypotheses, "ACCUSED")} accused
-        </span>
-      </div>
-
       {hypotheses.length === 0 ? (
         <div className="flex flex-1 flex-col items-center justify-center gap-1.5 text-center">
           <span className="font-mono text-[44px] font-semibold">0</span>
@@ -61,108 +25,12 @@ export function MainViews(props: Props) {
             and nothing can be sent. Check Data health for disabled rules.
           </span>
         </div>
-      ) : view === "list" ? (
-        <RankedList {...props} />
-      ) : view === "scatter" ? (
+      ) : props.view === "scatter" ? (
         <Scatter {...props} />
       ) : (
         <Graph {...props} />
       )}
     </main>
-  );
-}
-
-/** The strongest supporting evidence: the shortest honest answer to "why is this here?". */
-function strongestReason(h: Hypothesis): string | null {
-  const top = h.supporting_evidence.reduce<Hypothesis["supporting_evidence"][number] | null>(
-    (best, e) => (!best || e.level > best.level ? e : best),
-    null,
-  );
-  return top ? `Why: ${top.summary}` : null;
-}
-
-const COLS = "grid grid-cols-[30px_minmax(180px,1.6fr)_190px_100px_130px] items-center gap-3 px-5";
-
-function RankedList({ snapshot, runlog, hypotheses, selectedId, onSelect }: Props) {
-  const currency = snapshot.labels.currency;
-  return (
-    <>
-      <div
-        className={`${COLS} h-[30px] flex-none whitespace-nowrap border-b border-line bg-surface2 text-[11px] uppercase tracking-[.07em] text-ink3`}
-      >
-        <span>#</span>
-        <span>Subject · scheme</span>
-        <span>State</span>
-        <span className="text-right">Evidence pts</span>
-        <span className="text-right">Exposure · loss</span>
-      </div>
-      <div className="flex-1 overflow-auto">
-        {hypotheses.map((h) => {
-          const subject = findNode(snapshot, h.subject_id);
-          const selected = h.hypothesis_id === selectedId;
-          const change = pointsChange(runlog, h.hypothesis_id);
-          const delta = change ? change.after - change.before : 0;
-          const loss = h.severity.verified_loss;
-          return (
-            <div
-              key={h.hypothesis_id}
-              role="button"
-              tabIndex={0}
-              aria-pressed={selected}
-              onClick={() => onSelect(h.hypothesis_id)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") onSelect(h.hypothesis_id);
-              }}
-              className={`${COLS} h-[74px] cursor-pointer border-b border-line ${
-                selected ? "bg-sel shadow-[inset_3px_0_0_var(--ink)]" : "bg-surface"
-              }`}
-            >
-              <span className={`font-mono text-sm font-semibold ${h.rank ? "text-ink" : "text-ink3"}`}>
-                {h.rank ?? "—"}
-              </span>
-              <div className="flex min-w-0 flex-col">
-                <span
-                  className={`truncate text-[14.5px] font-semibold ${
-                    subject?.label ? "" : "text-ink3 italic"
-                  }`}
-                >
-                  {subject?.label ?? NO_TITLE}
-                </span>
-                <span className="truncate text-xs text-ink3">
-                  <span className="font-mono">{h.hypothesis_id}</span> ·{" "}
-                  {humanize(subject?.subject_kind ?? "unknown")} ·{" "}
-                  <span className="text-ink2">{humanize(h.scheme)}</span>
-                </span>
-                <span className="truncate text-xs text-ink2">{strongestReason(h) ?? "no supporting evidence"}</span>
-              </div>
-              <div>
-                <StateChip state={h.state} />
-              </div>
-              <div className="flex flex-col items-end">
-                <span className="font-mono text-[17px] font-semibold">{h.evidence_points}</span>
-                <span className="font-mono text-[11px] whitespace-nowrap text-ink3">
-                  {change && delta !== 0
-                    ? `${delta > 0 ? "+" : "−"}${Math.abs(delta)} · step ${change.step}`
-                    : ""}
-                </span>
-              </div>
-              <div className="flex flex-col items-end whitespace-nowrap">
-                <span className="font-mono text-[13px]">
-                  {money(h.severity.suspected_exposure, currency)}
-                </span>
-                <span
-                  className={`font-mono text-xs ${
-                    loss == null ? "text-ink3" : loss ? "font-semibold" : ""
-                  }`}
-                >
-                  {loss == null ? "not verified" : `${money(loss, currency)} verified`}
-                </span>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </>
   );
 }
 

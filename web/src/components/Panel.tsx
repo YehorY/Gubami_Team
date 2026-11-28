@@ -18,7 +18,6 @@ import { Caps, docStatus, SectionTitle, StateChip, type ViewerTarget } from "./u
 export interface PanelActions {
   review: (findingId: string, decision: "approved" | "rejected", reason?: string) => Promise<void>;
   openSource: (target: ViewerTarget) => void;
-  openTray: () => void;
 }
 
 interface Props {
@@ -35,9 +34,9 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
 
   if (!h) {
     return (
-      <aside className="flex w-[520px] flex-none items-center justify-center border-l border-line bg-bg p-10 text-center text-[13.5px] text-ink3">
+      <section className="flex min-w-0 flex-1 items-center justify-center bg-bg p-10 text-center text-[13.5px] text-ink3">
         No hypothesis to show. The panel fills in when the investigation forms its first hypothesis.
-      </aside>
+      </section>
     );
   }
 
@@ -65,68 +64,62 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
   const description = schemeDescription(h.scheme);
 
   return (
-    <aside className="flex min-h-0 w-[520px] flex-none flex-col border-l border-line bg-bg">
+    <section aria-label="Case" className="flex min-h-0 min-w-0 flex-1 flex-col bg-bg">
       <div className="flex-1 overflow-auto">
-        <div className="flex flex-col gap-3.5 border-b border-line bg-surface px-5 py-4">
-          <div className="flex items-start justify-between gap-3">
+        <header className="flex flex-col gap-3.5 border-b border-line bg-surface px-8 py-5">
+          <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
               <div className="text-xs text-ink3">
-                <span className="font-mono">{h.hypothesis_id}</span> · hypothesis · rank {h.rank ?? "—"}
+                <span className="font-mono">{h.hypothesis_id}</span> · {humanize(subject?.subject_kind ?? "unknown")}
+                {subject?.in_registry === false ? ", not in the registry" : ""}
+                {h.rank ? ` · rank ${h.rank}` : ""}
               </div>
-              <div className={`text-[21px] leading-[1.2] font-semibold ${subject?.label ? "" : "italic"}`}>
+              <h2 className={`text-[26px] leading-[1.15] font-semibold ${subject?.label ? "" : "italic"}`}>
                 {subject?.label ?? "(no title in ledger)"}
-              </div>
-              <div className="text-[13px] text-ink2">
-                {humanize(subject?.subject_kind ?? "unknown")}
-                {subject?.in_registry === false ? ", not in the registry" : ""} · scheme:{" "}
-                <strong className="font-semibold text-ink">{humanize(h.scheme)}</strong>
-              </div>
+              </h2>
             </div>
             <span className="flex-none">
               <StateChip state={h.state} large />
             </span>
           </div>
-          <div className="grid grid-cols-[150px_1px_1fr] gap-4">
-            <div className="flex flex-col gap-1">
-              <Caps>Evidence points</Caps>
-              <span className="font-mono text-[34px] leading-none font-semibold">{h.evidence_points}</span>
-              <span className="text-xs text-ink3">
-                {change ? `${change.before} → ${change.after} at step ${change.step}` : "from the data only"}
-              </span>
+          <p className="max-w-[780px] text-[15px] text-pretty text-ink2">
+            <strong className="font-semibold text-ink first-letter:uppercase inline-block">{humanize(h.scheme)}</strong>
+            {description ? `. ${description}` : ""}
+          </p>
+          <dl className="flex flex-wrap items-start gap-x-9 gap-y-2">
+            <Num value={money(h.severity.suspected_exposure, currency)} label="suspected exposure" />
+            <Num value={loss == null ? "not verified" : money(loss, currency)} label="verified loss" muted={loss == null} />
+            <Num value={h.severity.duration_days ?? "—"} label="duration, days" />
+            <Num value={h.severity.flagged_entry_count} label="flagged entries" />
+            <div className="border-l border-line pl-9">
+              <Num
+                value={h.evidence_points}
+                label={change ? `evidence points · ${change.before} → ${change.after} at step ${change.step}` : "evidence points"}
+              />
               <details className="text-xs text-ink3">
                 <summary className="cursor-pointer underline underline-offset-2">what is this?</summary>
-                <p className="mt-1 text-pretty">
+                <p className="mt-1 max-w-[300px] text-pretty">
                   How well supported, not a probability. Each supporting item adds 1, 3, 9 or 27 points by
                   level; levels 1 and 2 are capped. Counter evidence adds nothing.
                 </p>
               </details>
             </div>
-            <div className="bg-line" />
-            <div className="flex flex-col gap-1.5">
-              <Caps>Severity · four numbers</Caps>
-              <div className="grid grid-cols-2 gap-x-3.5 gap-y-1.5">
-                <Num value={money(h.severity.suspected_exposure, currency)} label="suspected exposure" />
-                <Num value={loss == null ? "not verified" : money(loss, currency)} label="verified loss" muted={loss == null} />
-                <Num value={h.severity.duration_days ?? "—"} label="duration, days" />
-                <Num value={h.severity.flagged_entry_count} label="flagged entries" />
-              </div>
-            </div>
-          </div>
-        </div>
+          </dl>
+        </header>
 
-        <div className="flex flex-col gap-[22px] px-5 pt-4 pb-7">
-          <section className="flex flex-col gap-2">
-            <SectionTitle title="What it is" />
-            <div className="rounded border border-line2 bg-surface px-3 py-[9px] text-[13.5px] text-pretty">
-              <strong className="font-semibold">{humanize(h.scheme)}</strong>
-              {description ? `: ${description}` : ". No description on file for this scheme."}
-            </div>
-          </section>
-
+        <div className="grid grid-cols-[minmax(0,1fr)_420px] items-start gap-8 px-8 pt-6 pb-10">
+          <div className="flex min-w-0 flex-col gap-7">
           <section className="flex flex-col gap-2">
             <SectionTitle title="In the ledger" sub="What the data shows. A hint, not proof." />
             <EvidenceList items={fromData} open={actions.openSource} empty="No evidence from the data." />
-            <Entries snapshot={snapshot} hypothesis={h} open={actions.openSource} />
+            <details className="group">
+              <summary className="cursor-pointer text-[13px] text-ink2 underline underline-offset-2">
+                {h.severity.flagged_entry_count} flagged entries
+              </summary>
+              <div className="mt-2">
+                <Entries snapshot={snapshot} hypothesis={h} open={actions.openSource} />
+              </div>
+            </details>
           </section>
 
           <section className="flex flex-col gap-2">
@@ -157,8 +150,6 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
               empty="Nothing found that speaks against this hypothesis."
             />
           </section>
-
-          <People snapshot={snapshot} hypothesis={h} />
 
           {(h.gaps.length > 0 || policies.length > 0) && (
             <section className="flex flex-col gap-2">
@@ -220,6 +211,10 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
             </section>
           )}
 
+          </div>
+
+          <div className="sticky top-6 flex flex-col gap-7">
+          <People snapshot={snapshot} hypothesis={h} />
           <section className="flex flex-col gap-2">
             <SectionTitle
               title="Finding"
@@ -234,18 +229,18 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
               <FindingCard key={f.finding_id} snapshot={snapshot} finding={f} backend={backend} review={actions.review} />
             ))}
           </section>
+          </div>
         </div>
       </div>
-      <Tray snapshot={snapshot} open={actions.openTray} />
-    </aside>
+    </section>
   );
 }
 
 function Num({ value, label, muted }: { value: React.ReactNode; label: string; muted?: boolean }) {
   return (
     <div>
-      <div className={`font-mono text-base font-semibold ${muted ? "text-ink3" : ""}`}>{value}</div>
-      <div className="text-[11.5px] text-ink3">{label}</div>
+      <dd className={`font-mono text-[19px] leading-tight font-semibold ${muted ? "text-ink3" : ""}`}>{value}</dd>
+      <dt className="text-[11.5px] text-ink3">{label}</dt>
     </div>
   );
 }
@@ -682,39 +677,5 @@ function Within({ n, range, unit }: { n: number; range: readonly [number, number
       {n} {n === 1 ? unit.replace(/(ie)?s$/, (m) => (m === "ies" ? "y" : "")) : unit} · allowed {range[0]}–{range[1]}
       {ok ? "" : " · would be rejected"}
     </span>
-  );
-}
-
-function Tray({ snapshot, open }: { snapshot: Snapshot; open: () => void }) {
-  const approved = snapshot.findings.filter(
-    (f) => f.review.decision === "approved" && f.external_status === "not_accused",
-  ).length;
-  const sent = snapshot.accusations.filter((a) => a.status !== "not_sent").length;
-  const s = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
-  return (
-    <div
-      className="flex flex-none items-center gap-3 border-t-[1.5px] bg-surface px-5 py-2.5"
-      style={{ borderColor: approved ? "var(--orange)" : "var(--line2)" }}
-    >
-      <Caps>Tray</Caps>
-      <span className={`text-[13.5px] font-semibold ${approved ? "text-orange" : "text-ink3"}`}>
-        {approved
-          ? `${s(approved, "finding")} approved for submission`
-          : sent
-            ? `${s(sent, "accusation")} sent`
-            : "0 findings approved"}
-      </span>
-      <span className="flex-1" />
-      <button
-        type="button"
-        disabled={!approved && !sent}
-        onClick={open}
-        className={`rounded-[5px] border-[1.5px] bg-surface px-3.5 py-[7px] text-[13.5px] font-semibold ${
-          approved ? "border-orange text-orange" : "border-ink text-ink"
-        }`}
-      >
-        {approved ? "Review batch…" : "View results"}
-      </button>
-    </div>
   );
 }
