@@ -1,0 +1,231 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-af462ec9ca6ffc634c43",
+ "filename": "expense_claims_list-p-00197.csv",
+ "sha256": "926f4eed281518494b04190a3c2dcc8b886e9b39bfae1bde6e1d3c2c4ac6cdde",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-ace2cff50ff57a1d",
+   "document_id": "doc-af462ec9ca6ffc634c43",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00197",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-df9878973400b6e2",
+   "document_id": "doc-af462ec9ca6ffc634c43",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "p-00197",
+   "value": "269308",
+   "date": null,
+   "quote": "Employee number: 269308",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5f9e18ed3af509c0",
+   "document_id": "doc-af462ec9ca6ffc634c43",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "p-00197",
+   "value": null,
+   "date": null,
+   "quote": "Name: Kofi D. Mercombe",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-506f79ba8f14a3a5",
+   "document_id": "doc-af462ec9ca6ffc634c43",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "p-00197",
+   "value": "p-00197",
+   "date": null,
+   "quote": "Person ID: p-00197",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-44409097143925f8",
+   "document_id": "doc-af462ec9ca6ffc634c43",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "field",
+   "label": "Page",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "p-00197",
+   "value": "1",
+   "date": null,
+   "quote": "Page: 1",
+   "locator": "header \"Page\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1bc62eb1c9728ade",
+   "document_id": "doc-af462ec9ca6ffc634c43",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "field",
+   "label": "Further pages",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "p-00197",
+   "value": "no",
+   "date": null,
+   "quote": "Further pages: no",
+   "locator": "header \"Further pages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e988f926aeb06f77",
+   "document_id": "doc-af462ec9ca6ffc634c43",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Jordan G. Thornbrook",
+   "person_id": "p-00209",
+   "resolution": "id",
+   "counterparty": "EC-5420",
+   "value": null,
+   "date": "2025-02-21",
+   "quote": "EC-5420 | 2025-02-21 | 52.16 | Jordan G. Thornbrook (p-00209) | 2025-02-25 | GJ-2025-0005760",
+   "locator": "table 1 row 1 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5420",
+    "Submitted on": "2025-02-21",
+    "Amount": "52.16",
+    "Approved by": "Jordan G. Thornbrook (p-00209)",
+    "Reimbursed on": "2025-02-25",
+    "Journal entry": "GJ-2025-0005760"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aecb182cd2c412e7",
+   "document_id": "doc-af462ec9ca6ffc634c43",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Jordan G. Thornbrook",
+   "person_id": "p-00209",
+   "resolution": "id",
+   "counterparty": "EC-5440",
+   "value": null,
+   "date": "2025-02-19",
+   "quote": "EC-5440 | 2025-02-19 | 325.39 | Jordan G. Thornbrook (p-00209) | 2025-02-27 | GJ-2025-0006054",
+   "locator": "table 1 row 2 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5440",
+    "Submitted on": "2025-02-19",
+    "Amount": "325.39",
+    "Approved by": "Jordan G. Thornbrook (p-00209)",
+    "Reimbursed on": "2025-02-27",
+    "Journal entry": "GJ-2025-0006054"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d26a592345794bae",
+   "document_id": "doc-af462ec9ca6ffc634c43",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Jordan G. Thornbrook",
+   "person_id": "p-00209",
+   "resolution": "id",
+   "counterparty": "EC-7237",
+   "value": null,
+   "date": "2026-01-19",
+   "quote": "EC-7237 | 2026-01-19 | 235.57 | Jordan G. Thornbrook (p-00209) | 2026-01-26 | GJ-2026-0044178",
+   "locator": "table 1 row 3 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-7237",
+    "Submitted on": "2026-01-19",
+    "Amount": "235.57",
+    "Approved by": "Jordan G. Thornbrook (p-00209)",
+    "Reimbursed on": "2026-01-26",
+    "Journal entry": "GJ-2026-0044178"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

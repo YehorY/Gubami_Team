@@ -1,0 +1,332 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-823f5bfa016a74857bdc",
+ "filename": "customer_invoice-41419.pdf",
+ "sha256": "edebd8107360d64650833239fab67269e792df6e06692dd2f93535ce2e73d844",
+ "llm_pending": true,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-52cb19235dc3cf1a",
+   "document_id": "doc-823f5bfa016a74857bdc",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40595",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc. (REG-13394393)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-01c5b82c440e3736",
+   "document_id": "doc-823f5bfa016a74857bdc",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40595",
+   "value": "INV-40595",
+   "date": null,
+   "quote": "No.: INV-40595",
+   "locator": "page 1 line 4",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3fcaf8d1a5681755",
+   "document_id": "doc-823f5bfa016a74857bdc",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40595",
+   "value": "2025-12-29",
+   "date": "2025-12-29",
+   "quote": "Date: 2025-12-29",
+   "locator": "page 1 line 5",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9b2f5a92f0d1f0ef",
+   "document_id": "doc-823f5bfa016a74857bdc",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "field",
+   "label": "Customer ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40595",
+   "value": "customer-000389",
+   "date": null,
+   "quote": "Customer ID: customer-000389",
+   "locator": "page 1 line 12",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-95813a1e174ff0bc",
+   "document_id": "doc-823f5bfa016a74857bdc",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "party",
+   "label": "BILL TO",
+   "subject_name": "Monstone Deep Space Mining Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40595",
+   "value": null,
+   "date": null,
+   "quote": "BILL TO: Monstone Deep Space Mining Corp",
+   "locator": "page 1 line 12-13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-417e68579444d4f4",
+   "document_id": "doc-823f5bfa016a74857bdc",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40595",
+   "value": "SO-636515",
+   "date": null,
+   "quote": "Sales order: SO-636515",
+   "locator": "page 1 line 13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aa552e27f1b83a94",
+   "document_id": "doc-823f5bfa016a74857bdc",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "field",
+   "label": "Customer order reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40595",
+   "value": "CPO-413209",
+   "date": null,
+   "quote": "Customer order reference: CPO-413209",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0d40ca9e769f71c5",
+   "document_id": "doc-823f5bfa016a74857bdc",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40595",
+   "value": "45 days",
+   "date": null,
+   "quote": "Payment terms: 45 days",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1cb88d6e097ec6ad",
+   "document_id": "doc-823f5bfa016a74857bdc",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "field",
+   "label": "Delivery terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40595",
+   "value": "DDP buyer site",
+   "date": null,
+   "quote": "Delivery terms: DDP buyer site",
+   "locator": "page 1 line 17",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f4399647bf30593b",
+   "document_id": "doc-823f5bfa016a74857bdc",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "amount",
+   "label": "Net",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40595",
+   "value": "14296.05",
+   "date": null,
+   "quote": "Net: 14,296.05",
+   "locator": "page 1 line 28",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-18312115449afdfc",
+   "document_id": "doc-823f5bfa016a74857bdc",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "amount",
+   "label": "Sales tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40595",
+   "value": "929.24",
+   "date": null,
+   "quote": "Sales tax: 929.24",
+   "locator": "page 1 line 30",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6f6cb5e5804259fa",
+   "document_id": "doc-823f5bfa016a74857bdc",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40595",
+   "value": "15225.29",
+   "date": null,
+   "quote": "Total: USD 15,225.29",
+   "locator": "page 1 line 32",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3c7cd2e17fa99b2a",
+   "document_id": "doc-823f5bfa016a74857bdc",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40595",
+   "value": "P-11",
+   "date": null,
+   "quote": "P-11 | Vacuum-rated housing Mk IV | 138 each | 103.40 | 14,269.20",
+   "locator": "page 1 table 21 row 1",
+   "details": {
+    "ITEM": "P-11",
+    "DESCRIPTION": "Vacuum-rated housing Mk IV",
+    "QUANTITY": "138 each",
+    "UNIT PRICE": "103.40",
+    "AMOUNT": "14269.20"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7dd1fb89cf070f48",
+   "document_id": "doc-823f5bfa016a74857bdc",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40595",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 26.85 | 26.85",
+   "locator": "page 1 table 21 row 2",
+   "details": {
+    "ITEM": "FRT",
+    "DESCRIPTION": "Freight and handling",
+    "QUANTITY": "1 lot",
+    "UNIT PRICE": "26.85",
+    "AMOUNT": "26.85"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

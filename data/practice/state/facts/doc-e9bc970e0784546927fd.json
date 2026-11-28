@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-e9bc970e0784546927fd",
+ "filename": "account_holder-ACCT-907899154782.html",
+ "sha256": "a2177b92ffbd53e53ef771166d6d84d2d169fde76554c9313baa796efffc80ea",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-d0fd73f9375734f4",
+   "document_id": "doc-e9bc970e0784546927fd",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-907899154782",
+   "value": "ACCT-907899154782",
+   "date": null,
+   "quote": "Account: ACCT-907899154782",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b4bee0fd8fcdb4b2",
+   "document_id": "doc-e9bc970e0784546927fd",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Paxbridge Legal Services Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-907899154782",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Paxbridge Legal Services Co",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7d56cc1661e39490",
+   "document_id": "doc-e9bc970e0784546927fd",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-907899154782",
+   "value": "1577 Station Street; Tolland",
+   "date": null,
+   "quote": "Holder address: 1577 Station Street; Tolland",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9ab695bc03e963a9",
+   "document_id": "doc-e9bc970e0784546927fd",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-907899154782",
+   "value": "Dunmore Credit Bank",
+   "date": null,
+   "quote": "Bank: Dunmore Credit Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

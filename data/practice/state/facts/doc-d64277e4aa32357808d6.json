@@ -1,0 +1,144 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-d64277e4aa32357808d6",
+ "filename": "payee_setup-ACCT-890854645172.html",
+ "sha256": "ca7b886f90b21cf1b0240b9f7babec138794cca2877523a4a2ced846a01ef3b3",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-afa8c0603553da40",
+   "document_id": "doc-d64277e4aa32357808d6",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-890854645172",
+   "value": "ACCT-890854645172",
+   "date": null,
+   "quote": "Account: ACCT-890854645172",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b366339b6ec54243",
+   "document_id": "doc-d64277e4aa32357808d6",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Ternport Composites Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-890854645172",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Ternport Composites Co",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f41af6d8ec36cef2",
+   "document_id": "doc-d64277e4aa32357808d6",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-890854645172",
+   "value": "8612 Birch Lane; Dunmore",
+   "date": null,
+   "quote": "Address as keyed: 8612 Birch Lane; Dunmore",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-58072eb18921a211",
+   "document_id": "doc-d64277e4aa32357808d6",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-890854645172",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-83df06b2fc72af91",
+   "document_id": "doc-d64277e4aa32357808d6",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-890854645172",
+   "value": "2025-02-13",
+   "date": "2025-02-13",
+   "quote": "First paid on: 2025-02-13",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4e1308ae57078495",
+   "document_id": "doc-d64277e4aa32357808d6",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-890854645172",
+   "value": "GJ-2025-0004263",
+   "date": null,
+   "quote": "First payment: GJ-2025-0004263",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

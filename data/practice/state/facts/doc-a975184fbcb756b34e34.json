@@ -1,0 +1,354 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-a975184fbcb756b34e34",
+ "filename": "registry_extract-REG-99242942.pdf",
+ "sha256": "050ce4d1ca566323ff4da1f300a6b78ee9cd8404a29ade9c0a456a6a8f10ca8e",
+ "llm_pending": true,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-5ed4582b15a28183",
+   "document_id": "doc-a975184fbcb756b34e34",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Tessaly",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99242942",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Tessaly",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-976b7ac81f21e3ba",
+   "document_id": "doc-a975184fbcb756b34e34",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99242942",
+   "value": "REG-99242942",
+   "date": null,
+   "quote": "Registration number: REG-99242942",
+   "locator": "page 1 line 4",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ca610a248cb588cd",
+   "document_id": "doc-a975184fbcb756b34e34",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Ostside Realty",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99242942",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Ostside Realty",
+   "locator": "page 1 line 10",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-78288549eef42c4b",
+   "document_id": "doc-a975184fbcb756b34e34",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99242942",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "page 1 line 13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4fd3f7949c027478",
+   "document_id": "doc-a975184fbcb756b34e34",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99242942",
+   "value": "State of Tessaly",
+   "date": null,
+   "quote": "Jurisdiction: State of Tessaly",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aff75dc701c7e948",
+   "document_id": "doc-a975184fbcb756b34e34",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99242942",
+   "value": "2016-09-23",
+   "date": "2016-09-23",
+   "quote": "Incorporated on: 23 Sep 2016",
+   "locator": "page 1 line 19",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8e49450ac4f83dda",
+   "document_id": "doc-a975184fbcb756b34e34",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99242942",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "page 1 line 22",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2a2475c3506611df",
+   "document_id": "doc-a975184fbcb756b34e34",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99242942",
+   "value": "6972 Harbor Avenue; Ashby Cross",
+   "date": null,
+   "quote": "Registered address: 6972 Harbor Avenue; Ashby Cross",
+   "locator": "page 1 line 25",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e01bf32118528260",
+   "document_id": "doc-a975184fbcb756b34e34",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99242942",
+   "value": "REG-99242942",
+   "date": null,
+   "quote": "Registration number: REG-99242942",
+   "locator": "page 1 line 56",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fea4ca9ef8deb8a0",
+   "document_id": "doc-a975184fbcb756b34e34",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "line",
+   "label": "NAME",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99242942",
+   "value": "Diego J. Elmstead",
+   "date": "2016-09-23",
+   "quote": "Diego J. Elmstead | 100 percent | 23 Sep 2016",
+   "locator": "page 1 table 31 row 1",
+   "details": {
+    "NAME": "Diego J. Elmstead",
+    "HOLDING": "100 percent",
+    "SINCE": "2016-09-23"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-12feb93f3812d359",
+   "document_id": "doc-a975184fbcb756b34e34",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "line",
+   "label": "NAME",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99242942",
+   "value": "Managers and officers",
+   "date": null,
+   "quote": "Managers and officers |  | ",
+   "locator": "page 1 table 31 row 2",
+   "details": {
+    "NAME": "Managers and officers",
+    "HOLDING": "",
+    "SINCE": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3af9b9605cbf8504",
+   "document_id": "doc-a975184fbcb756b34e34",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "field",
+   "label": "NAME",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99242942",
+   "value": "Diego J. Elmstead",
+   "date": null,
+   "quote": "NAME: Diego J. Elmstead",
+   "locator": "page 1 table 39 row 1 col \"NAME\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fa80f36aaed5102a",
+   "document_id": "doc-a975184fbcb756b34e34",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "field",
+   "label": "ROLE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99242942",
+   "value": "manager",
+   "date": null,
+   "quote": "ROLE: manager",
+   "locator": "page 1 table 39 row 1 col \"ROLE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6b87818442c5e769",
+   "document_id": "doc-a975184fbcb756b34e34",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "date",
+   "label": "APPOINTED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99242942",
+   "value": "2016-09-23",
+   "date": "2016-09-23",
+   "quote": "APPOINTED ON: 23 Sep 2016",
+   "locator": "page 1 table 39 row 1 col \"APPOINTED ON\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6725d7886561b53a",
+   "document_id": "doc-a975184fbcb756b34e34",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "line",
+   "label": "NAME",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99242942",
+   "value": "Diego J. Elmstead",
+   "date": "2016-09-23",
+   "quote": "Diego J. Elmstead | manager | 23 Sep 2016",
+   "locator": "page 1 table 39 row 1",
+   "details": {
+    "NAME": "Diego J. Elmstead",
+    "ROLE": "manager",
+    "APPOINTED ON": "2016-09-23"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

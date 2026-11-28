@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-983fb44882fafef15d84",
+ "filename": "account_holder-ACCT-835262144982.html",
+ "sha256": "9f534e917cac55eea53c2caf5aae49b03d2f5b0fdf73acebd5cec853488b6fd3",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-17dd710013d33ac2",
+   "document_id": "doc-983fb44882fafef15d84",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-835262144982",
+   "value": "ACCT-835262144982",
+   "date": null,
+   "quote": "Account: ACCT-835262144982",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-071b885fbffcd2f0",
+   "document_id": "doc-983fb44882fafef15d84",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Pellwell Fasteners Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-835262144982",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Pellwell Fasteners Ltd",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-371df174e0704f57",
+   "document_id": "doc-983fb44882fafef15d84",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-835262144982",
+   "value": "8194 Canal Lane; Eastmere",
+   "date": null,
+   "quote": "Holder address: 8194 Canal Lane; Eastmere",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d22c82ecc2f2f73c",
+   "document_id": "doc-983fb44882fafef15d84",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-835262144982",
+   "value": "Dunmore Credit Bank",
+   "date": null,
+   "quote": "Bank: Dunmore Credit Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-315739ea5927909478c6",
+ "filename": "vendor_change_history-supplier-00029.csv",
+ "sha256": "542afcf8946fe5c218091eabed0c558e2582b98b43502e6b58acfcaae8474e5b",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-8c1c9aad4d9d23fa",
+   "document_id": "doc-315739ea5927909478c6",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00029",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aae21a6edc43cf47",
+   "document_id": "doc-315739ea5927909478c6",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00029",
+   "value": "supplier-00029",
+   "date": null,
+   "quote": "Supplier ID: supplier-00029",
+   "locator": "header \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5b439098d270e636",
+   "document_id": "doc-315739ea5927909478c6",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Dellport Staffing Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00029",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Dellport Staffing Inc",
+   "locator": "header \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bb04a5edb235c011",
+   "document_id": "doc-315739ea5927909478c6",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "date",
+   "label": "Onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00029",
+   "value": "2020-11-12",
+   "date": "2020-11-12",
+   "quote": "Onboarded on: 2020-11-12",
+   "locator": "header \"Onboarded on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

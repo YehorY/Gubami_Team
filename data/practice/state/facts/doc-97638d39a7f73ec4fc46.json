@@ -1,0 +1,122 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-97638d39a7f73ec4fc46",
+ "filename": "goods_receipt-27436.html",
+ "sha256": "92dcff27c955b3a5fbb9ce94336835b4db38e457e6a134ab297ce339cdb575ad",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-b156d2d845fa14e6",
+   "document_id": "doc-97638d39a7f73ec4fc46",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64575",
+   "value": "PO-64575",
+   "date": null,
+   "quote": "Purchase order: PO-64575",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e02f082cf49627c6",
+   "document_id": "doc-97638d39a7f73ec4fc46",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64575",
+   "value": "2025-09-03",
+   "date": "2025-09-03",
+   "quote": "Accepted on: 2025-09-03",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3acafcc5d1575dff",
+   "document_id": "doc-97638d39a7f73ec4fc46",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Dellport Staffing Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64575",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Dellport Staffing Inc",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e8de4128954ef2ea",
+   "document_id": "doc-97638d39a7f73ec4fc46",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64575",
+   "value": "services",
+   "date": null,
+   "quote": "Category: services",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d79abc19b7e0c0ea",
+   "document_id": "doc-97638d39a7f73ec4fc46",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Nora L. Oakford",
+   "person_id": "p-00245",
+   "resolution": "id",
+   "counterparty": "PO-64575",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Nora L. Oakford (p-00245)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

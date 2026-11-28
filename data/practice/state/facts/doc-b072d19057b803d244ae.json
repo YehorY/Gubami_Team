@@ -1,0 +1,329 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-b072d19057b803d244ae",
+ "filename": "supplier_invoice-14650.pdf",
+ "sha256": "b1eb6b6b6237167b70520b9a7c6576eded85f7415ad66e20d5720a17baf4514b",
+ "llm_pending": true,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [
+  "page 1 line 17: joined a wrapped cell into the row above in table None"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-38196279ec7ac26a",
+   "document_id": "doc-b072d19057b803d244ae",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "14650",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "Issuer: Co (REG-13394393)",
+   "locator": "page 1 line 3 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4a26db27a874291e",
+   "document_id": "doc-b072d19057b803d244ae",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "field",
+   "label": "Corbridge Actuators",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "14650",
+   "value": "No. 697613",
+   "date": null,
+   "quote": "Corbridge Actuators: No. 697613",
+   "locator": "page 1 line 2",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f28faa282d198a04",
+   "document_id": "doc-b072d19057b803d244ae",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "14650",
+   "value": "2025-05-13",
+   "date": "2025-05-13",
+   "quote": "Date: 13 May 2025",
+   "locator": "page 1 line 2",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-506e2674329321b5",
+   "document_id": "doc-b072d19057b803d244ae",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "party",
+   "label": "BILL TO",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "14650",
+   "value": null,
+   "date": null,
+   "quote": "BILL TO: Anron Manufacturing, Inc.",
+   "locator": "page 1 line 4-5",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-89507a9f0222988e",
+   "document_id": "doc-b072d19057b803d244ae",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "field",
+   "label": "Marlow Heights",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "14650",
+   "value": "7751 Birch Road",
+   "date": null,
+   "quote": "Marlow Heights: 7751 Birch Road",
+   "locator": "page 1 line 6",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b10d11a334494b75",
+   "document_id": "doc-b072d19057b803d244ae",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "field",
+   "label": "FRT",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "14650",
+   "value": "Freight and handling",
+   "date": null,
+   "quote": "FRT: Freight and handling",
+   "locator": "page 1 line 18",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-79e202eda78c7e87",
+   "document_id": "doc-b072d19057b803d244ae",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "14650",
+   "value": "31361.85",
+   "date": null,
+   "quote": "Total due: USD 31,361.85",
+   "locator": "page 1 line 21",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aa2b486d74562623",
+   "document_id": "doc-b072d19057b803d244ae",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "field",
+   "label": "PO-62595",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "14650",
+   "value": "PAYMENT TERMS 30 days",
+   "date": null,
+   "quote": "PO-62595: PAYMENT TERMS 30 days",
+   "locator": "page 1 table 13 row 1 col \"PO-62595\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-e61df5be275894a5",
+   "document_id": "doc-b072d19057b803d244ae",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "field",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "14650",
+   "value": "S00124-01",
+   "date": null,
+   "quote": "ITEM: S00124-01",
+   "locator": "page 1 table 13 row 1 col \"ITEM\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-2a50f59570a00017",
+   "document_id": "doc-b072d19057b803d244ae",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "field",
+   "label": "DESCRIPTION",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "14650",
+   "value": "Harmonic drive Series 4",
+   "date": null,
+   "quote": "DESCRIPTION: Harmonic drive Series 4",
+   "locator": "page 1 table 13 row 1 col \"DESCRIPTION\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-2e400df7e7f6cb1e",
+   "document_id": "doc-b072d19057b803d244ae",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "field",
+   "label": "QUANTITY",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "14650",
+   "value": "463 each",
+   "date": null,
+   "quote": "QUANTITY: 463 each",
+   "locator": "page 1 table 13 row 1 col \"QUANTITY\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-bd4e787aa5d64e58",
+   "document_id": "doc-b072d19057b803d244ae",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "amount",
+   "label": "UNIT PRICE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "14650",
+   "value": "67.65",
+   "date": null,
+   "quote": "UNIT PRICE: 67.65",
+   "locator": "page 1 table 13 row 1 col \"UNIT PRICE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-37afb2905184e980",
+   "document_id": "doc-b072d19057b803d244ae",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "amount",
+   "label": "AMOUNT",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "14650",
+   "value": "31321.95",
+   "date": null,
+   "quote": "AMOUNT: 31,321.95",
+   "locator": "page 1 table 13 row 1 col \"AMOUNT\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-b4fa1ba341121cd3",
+   "document_id": "doc-b072d19057b803d244ae",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "line",
+   "label": "PO-62595",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "14650",
+   "value": "PAYMENT TERMS 30 days",
+   "date": null,
+   "quote": "PAYMENT TERMS 30 days | S00124-01 | Harmonic drive Series 4 | 463 each | 67.65 | 31,321.95",
+   "locator": "page 1 table 13 row 1",
+   "details": {
+    "PO-62595": "PAYMENT TERMS 30 days",
+    "ITEM": "S00124-01",
+    "DESCRIPTION": "Harmonic drive Series 4",
+    "QUANTITY": "463 each",
+    "UNIT PRICE": "67.65",
+    "AMOUNT": "31321.95"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ]
+}

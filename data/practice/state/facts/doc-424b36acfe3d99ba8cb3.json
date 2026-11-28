@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-424b36acfe3d99ba8cb3",
+ "filename": "supplier_contract_file-supplier-00216.pdf",
+ "sha256": "aae95ba24abc4f33f64ad723d223530c3fa6b66b90dc07df6e83233785fb0b35",
+ "llm_pending": true,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-b927c9c4db8f13b4",
+   "document_id": "doc-424b36acfe3d99ba8cb3",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00216",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc. (REG-13394393)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2349e8deb8651f02",
+   "document_id": "doc-424b36acfe3d99ba8cb3",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "field",
+   "label": "Party ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00216",
+   "value": "supplier-00216",
+   "date": null,
+   "quote": "Party ID: supplier-00216",
+   "locator": "page 1 line 1",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0aaeadc22b3a7a19",
+   "document_id": "doc-424b36acfe3d99ba8cb3",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00216",
+   "value": null,
+   "date": null,
+   "quote": "Party: Anron Manufacturing, Inc.",
+   "locator": "page 1 line 8 party 1",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-bd71d5d703aea81e",
+   "document_id": "doc-424b36acfe3d99ba8cb3",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Holwood Fasteners Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00216",
+   "value": null,
+   "date": null,
+   "quote": "Party: Holwood Fasteners Inc",
+   "locator": "page 1 line 8 party 2",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ]
+}

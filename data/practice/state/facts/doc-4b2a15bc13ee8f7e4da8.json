@@ -1,0 +1,310 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-4b2a15bc13ee8f7e4da8",
+ "filename": "registry_extract-REG-68435703.html",
+ "sha256": "bccc4aecbfd1ea622f253eae91231c970830fdc7879b9126b2b8aec16bf4098c",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-ce48b255c8685d54",
+   "document_id": "doc-4b2a15bc13ee8f7e4da8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Wenlow",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-68435703",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Wenlow",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4f957c4d583da069",
+   "document_id": "doc-4b2a15bc13ee8f7e4da8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-68435703",
+   "value": "REG-68435703",
+   "date": null,
+   "quote": "Registration number: REG-68435703",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5c45a25e84fa34dd",
+   "document_id": "doc-4b2a15bc13ee8f7e4da8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Zimdale Actuators Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-68435703",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Zimdale Actuators Inc",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8a30ef923db14d36",
+   "document_id": "doc-4b2a15bc13ee8f7e4da8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-68435703",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0dea433d2b9e22bd",
+   "document_id": "doc-4b2a15bc13ee8f7e4da8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-68435703",
+   "value": "State of Wenlow",
+   "date": null,
+   "quote": "Jurisdiction: State of Wenlow",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5a995aa87cccba56",
+   "document_id": "doc-4b2a15bc13ee8f7e4da8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-68435703",
+   "value": "2005-03-10",
+   "date": "2005-03-10",
+   "quote": "Incorporated on: 2005-03-10",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-189f90cb81d4a166",
+   "document_id": "doc-4b2a15bc13ee8f7e4da8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-68435703",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2be4d2b18858f216",
+   "document_id": "doc-4b2a15bc13ee8f7e4da8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-68435703",
+   "value": "6007 Orchard Road; Dunmore",
+   "date": null,
+   "quote": "Registered address: 6007 Orchard Road; Dunmore",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-740fa72adfb2aed1",
+   "document_id": "doc-4b2a15bc13ee8f7e4da8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Nora V. Northstead",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Zimdale Actuators Inc",
+   "value": "50 percent",
+   "date": "2005-03-10",
+   "quote": "Nora V. Northstead | 50 percent | 2005-03-10",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Nora V. Northstead",
+    "Holding": "50 percent",
+    "Since": "2005-03-10"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f5728cf2946fe201",
+   "document_id": "doc-4b2a15bc13ee8f7e4da8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Wei P. Greenwell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Zimdale Actuators Inc",
+   "value": "50 percent",
+   "date": "2005-03-10",
+   "quote": "Wei P. Greenwell | 50 percent | 2005-03-10",
+   "locator": "lines \"Shareholders\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Wei P. Greenwell",
+    "Holding": "50 percent",
+    "Since": "2005-03-10"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9e24b9d6c86a6bf4",
+   "document_id": "doc-4b2a15bc13ee8f7e4da8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Wei P. Greenwell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Zimdale Actuators Inc",
+   "value": "director",
+   "date": "2005-03-10",
+   "quote": "Wei P. Greenwell | director | 2005-03-10",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Wei P. Greenwell",
+    "Role": "director",
+    "Appointed on": "2005-03-10"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-392bee8da8e34850",
+   "document_id": "doc-4b2a15bc13ee8f7e4da8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-68435703",
+   "value": "director",
+   "date": null,
+   "quote": "Role: director",
+   "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d6515799a71fdca3",
+   "document_id": "doc-4b2a15bc13ee8f7e4da8",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-68435703",
+   "value": "2005-03-10",
+   "date": "2005-03-10",
+   "quote": "Appointed on: 2005-03-10",
+   "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

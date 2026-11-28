@@ -1,0 +1,144 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-9294ad0a6676bb5b8679",
+ "filename": "payee_setup-ACCT-886692723447.html",
+ "sha256": "edae9e8cc4977c0d9afea776ba0a7b88103b90f1e0968c5ffb389128b2ef4e99",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-27267c964fb3510a",
+   "document_id": "doc-9294ad0a6676bb5b8679",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-886692723447",
+   "value": "ACCT-886692723447",
+   "date": null,
+   "quote": "Account: ACCT-886692723447",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eafa24acba14ac4b",
+   "document_id": "doc-9294ad0a6676bb5b8679",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "name",
+   "counterparty": "ACCT-886692723447",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Kofi D. Mercombe",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-58d71369c139fffa",
+   "document_id": "doc-9294ad0a6676bb5b8679",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-886692723447",
+   "value": "8797 Cooper Lane; Dunmore",
+   "date": null,
+   "quote": "Address as keyed: 8797 Cooper Lane; Dunmore",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4da62e289472cf64",
+   "document_id": "doc-9294ad0a6676bb5b8679",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-886692723447",
+   "value": "payroll bank form",
+   "date": null,
+   "quote": "Set up from: payroll bank form",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f208abf90f8196e9",
+   "document_id": "doc-9294ad0a6676bb5b8679",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-886692723447",
+   "value": "2025-01-27",
+   "date": "2025-01-27",
+   "quote": "First paid on: 2025-01-27",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bfbee6202db03cb3",
+   "document_id": "doc-9294ad0a6676bb5b8679",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-886692723447",
+   "value": "GJ-2025-0002095",
+   "date": null,
+   "quote": "First payment: GJ-2025-0002095",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

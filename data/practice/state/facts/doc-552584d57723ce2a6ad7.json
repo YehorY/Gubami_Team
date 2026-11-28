@@ -1,0 +1,240 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-552584d57723ce2a6ad7",
+ "filename": "entry_correspondence-2936.html",
+ "sha256": "afd478c5a8f90429940a2c9f796754f67472bb32d22c24e1eb8a32831be96de3",
+ "llm_pending": true,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-83cef8141bba2e00",
+   "document_id": "doc-552584d57723ce2a6ad7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0002936",
+   "value": "GJ-2025-0002936, GJ-2025-0006549, IN468550, PO-60671, supplier-00187",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0002936, GJ-2025-0006549, IN468550, PO-60671, supplier-00187",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-09ec712e0227d741",
+   "document_id": "doc-552584d57723ce2a6ad7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0002936",
+   "value": "3",
+   "date": null,
+   "quote": "Messages found: 3",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d8a8a0e9d68359c4",
+   "document_id": "doc-552584d57723ce2a6ad7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0002936",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f1989ac74847c3ae",
+   "document_id": "doc-552584d57723ce2a6ad7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Nora L. Oakford",
+   "person_id": "p-00245",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Payment status IN489018",
+   "date": "2025-06-04",
+   "quote": "The supplier is asking when IN489018 will be paid. Which run is it in?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Payment status IN489018",
+    "At": "2025-06-04T15:46",
+    "From": "Nora L. Oakford (p-00245)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-af56b1a4550b21f3",
+   "document_id": "doc-552584d57723ce2a6ad7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Nora L. Oakford (p-00245)",
+   "value": "Payment status IN489018",
+   "date": "2025-06-04",
+   "quote": "The supplier is asking when IN489018 will be paid. Which run is it in?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Payment status IN489018",
+    "At": "2025-06-04T15:46",
+    "From": "Nora L. Oakford (p-00245)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2e338045057275c4",
+   "document_id": "doc-552584d57723ce2a6ad7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Nora L. Oakford (p-00245)",
+   "value": "Deliveries Jundale Power Systems Ltd",
+   "date": "2025-07-15",
+   "quote": "No delivery from Jundale Power Systems Ltd has been booked through stores this month. Where is it being received?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Deliveries Jundale Power Systems Ltd",
+    "At": "2025-07-15T08:59",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Nora L. Oakford (p-00245)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7b68bc730e753a0b",
+   "document_id": "doc-552584d57723ce2a6ad7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Nora L. Oakford",
+   "person_id": "p-00245",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Deliveries Jundale Power Systems Ltd",
+   "date": "2025-07-15",
+   "quote": "No delivery from Jundale Power Systems Ltd has been booked through stores this month. Where is it being received?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Deliveries Jundale Power Systems Ltd",
+    "At": "2025-07-15T08:59",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Nora L. Oakford (p-00245)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e8fc6025e4d57e12",
+   "document_id": "doc-552584d57723ce2a6ad7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Nora L. Oakford",
+   "person_id": "p-00245",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Re: Deliveries Jundale Power Systems Ltd",
+   "date": "2025-07-15",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Re: Deliveries Jundale Power Systems Ltd",
+    "At": "2025-07-15T12:00",
+    "From": "Nora L. Oakford (p-00245)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-34b9147be477032d",
+   "document_id": "doc-552584d57723ce2a6ad7",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Nora L. Oakford (p-00245)",
+   "value": "Re: Deliveries Jundale Power Systems Ltd",
+   "date": "2025-07-15",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Re: Deliveries Jundale Power Systems Ltd",
+    "At": "2025-07-15T12:00",
+    "From": "Nora L. Oakford (p-00245)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

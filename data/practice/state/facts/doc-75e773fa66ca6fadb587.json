@@ -1,0 +1,310 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-75e773fa66ca6fadb587",
+ "filename": "registry_extract-REG-69513609.html",
+ "sha256": "96ec0e88f11242f5e5d3ae095694f88972f004232efefc9bd7842694303e7f47",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-f3dc3d0a3b05d0bb",
+   "document_id": "doc-75e773fa66ca6fadb587",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Wenlow",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69513609",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Wenlow",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b2a0b91d6b7784ec",
+   "document_id": "doc-75e773fa66ca6fadb587",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69513609",
+   "value": "REG-69513609",
+   "date": null,
+   "quote": "Registration number: REG-69513609",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-129a23c2e293f0d7",
+   "document_id": "doc-75e773fa66ca6fadb587",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Dellport Staffing Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69513609",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Dellport Staffing Inc",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bc44cb7ed37b197f",
+   "document_id": "doc-75e773fa66ca6fadb587",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69513609",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-90bddbbbe3911510",
+   "document_id": "doc-75e773fa66ca6fadb587",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69513609",
+   "value": "State of Wenlow",
+   "date": null,
+   "quote": "Jurisdiction: State of Wenlow",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e7279b14516ed167",
+   "document_id": "doc-75e773fa66ca6fadb587",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69513609",
+   "value": "2006-05-19",
+   "date": "2006-05-19",
+   "quote": "Incorporated on: 2006-05-19",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a1750a7341919ad9",
+   "document_id": "doc-75e773fa66ca6fadb587",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69513609",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e17549cbece8f8fe",
+   "document_id": "doc-75e773fa66ca6fadb587",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69513609",
+   "value": "1488 Cedar Avenue; Kettering Falls",
+   "date": null,
+   "quote": "Registered address: 1488 Cedar Avenue; Kettering Falls",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a459f00974d9e87c",
+   "document_id": "doc-75e773fa66ca6fadb587",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Clara Y. Oakwell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Dellport Staffing Inc",
+   "value": "100 percent",
+   "date": "2006-05-19",
+   "quote": "Clara Y. Oakwell | 100 percent | 2006-05-19",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Clara Y. Oakwell",
+    "Holding": "100 percent",
+    "Since": "2006-05-19"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-604b746780b4c0cc",
+   "document_id": "doc-75e773fa66ca6fadb587",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69513609",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Shareholders\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-366b6957669bef6c",
+   "document_id": "doc-75e773fa66ca6fadb587",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-69513609",
+   "value": "2006-05-19",
+   "date": "2006-05-19",
+   "quote": "Since: 2006-05-19",
+   "locator": "lines \"Shareholders\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f06153dac8115920",
+   "document_id": "doc-75e773fa66ca6fadb587",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Clara Y. Oakwell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Dellport Staffing Inc",
+   "value": "director",
+   "date": "2006-05-19",
+   "quote": "Clara Y. Oakwell | director | 2006-05-19",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Clara Y. Oakwell",
+    "Role": "director",
+    "Appointed on": "2006-05-19"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b547e8cfc548dfd9",
+   "document_id": "doc-75e773fa66ca6fadb587",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Dana H. Merton",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Dellport Staffing Inc",
+   "value": "secretary",
+   "date": "2006-05-19",
+   "quote": "Dana H. Merton | secretary | 2006-05-19",
+   "locator": "lines \"Directors and officers\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Dana H. Merton",
+    "Role": "secretary",
+    "Appointed on": "2006-05-19"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

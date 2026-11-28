@@ -1,0 +1,240 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-543c9e0caee555b81f04",
+ "filename": "entry_correspondence-28949.html",
+ "sha256": "b12215d32a46543db3845439ad206fbfbe7effa5f016507965181d7df9beb2fe",
+ "llm_pending": true,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-0320fdae3ab28e55",
+   "document_id": "doc-543c9e0caee555b81f04",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0028949",
+   "value": "GJ-2025-0028949, GJ-2025-0031348, R-INV-747501, PO-64558, supplier-00089",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0028949, GJ-2025-0031348, R-INV-747501, PO-64558, supplier-00089",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ab04817dd781b0e9",
+   "document_id": "doc-543c9e0caee555b81f04",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0028949",
+   "value": "3",
+   "date": null,
+   "quote": "Messages found: 3",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-62e231649c1c1fda",
+   "document_id": "doc-543c9e0caee555b81f04",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0028949",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-070012cb428211b2",
+   "document_id": "doc-543c9e0caee555b81f04",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Second stage Paxbridge Legal Services Co",
+   "date": "2025-02-06",
+   "quote": "The supplier bills each stage of the order at the same amount. Both stages are complete; please process the invoices against the same order.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Second stage Paxbridge Legal Services Co",
+    "At": "2025-02-06T16:14",
+    "From": "Lena T. Winley (p-00349)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1ade18c79ac45284",
+   "document_id": "doc-543c9e0caee555b81f04",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Lena T. Winley (p-00349)",
+   "value": "Second stage Paxbridge Legal Services Co",
+   "date": "2025-02-06",
+   "quote": "The supplier bills each stage of the order at the same amount. Both stages are complete; please process the invoices against the same order.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Second stage Paxbridge Legal Services Co",
+    "At": "2025-02-06T16:14",
+    "From": "Lena T. Winley (p-00349)",
+    "To": "Aisha V. Blackwick (p-00159)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-da874fcc6b573ed7",
+   "document_id": "doc-543c9e0caee555b81f04",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Lena T. Winley (p-00349)",
+   "value": "Please prioritise PO-64218",
+   "date": "2025-08-13",
+   "quote": "Please prioritise PO-64218 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Please prioritise PO-64218",
+    "At": "2025-08-13T13:59",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Lena T. Winley (p-00349)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3bf86545d96d4a1a",
+   "document_id": "doc-543c9e0caee555b81f04",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Please prioritise PO-64218",
+   "date": "2025-08-13",
+   "quote": "Please prioritise PO-64218 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Please prioritise PO-64218",
+    "At": "2025-08-13T13:59",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Lena T. Winley (p-00349)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-319baab6a5d43e1e",
+   "document_id": "doc-543c9e0caee555b81f04",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Lena T. Winley (p-00349)",
+   "value": "Please prioritise PO-65370",
+   "date": "2025-10-28",
+   "quote": "Please prioritise PO-65370 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Please prioritise PO-65370",
+    "At": "2025-10-28T14:33",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Lena T. Winley (p-00349)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e7bc304599ef8310",
+   "document_id": "doc-543c9e0caee555b81f04",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Please prioritise PO-65370",
+   "date": "2025-10-28",
+   "quote": "Please prioritise PO-65370 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Please prioritise PO-65370",
+    "At": "2025-10-28T14:33",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Lena T. Winley (p-00349)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

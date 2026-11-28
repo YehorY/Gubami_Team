@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-0d14d7f11e43d0ccd7e7",
+ "filename": "vendor_change_history-supplier-00055.csv",
+ "sha256": "f035f547c9f674cdf059658ee05f182d858afdbde1a42d81d27af1c37a18bcaa",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-dfade86c290bfbcb",
+   "document_id": "doc-0d14d7f11e43d0ccd7e7",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00055",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-399dca09086627ad",
+   "document_id": "doc-0d14d7f11e43d0ccd7e7",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00055",
+   "value": "supplier-00055",
+   "date": null,
+   "quote": "Supplier ID: supplier-00055",
+   "locator": "header \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f3efb0c500d441b0",
+   "document_id": "doc-0d14d7f11e43d0ccd7e7",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Torwick Power Systems Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00055",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Torwick Power Systems Inc",
+   "locator": "header \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1cb96d42257fdf1d",
+   "document_id": "doc-0d14d7f11e43d0ccd7e7",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "date",
+   "label": "Onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00055",
+   "value": "2018-08-19",
+   "date": "2018-08-19",
+   "quote": "Onboarded on: 2018-08-19",
+   "locator": "header \"Onboarded on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

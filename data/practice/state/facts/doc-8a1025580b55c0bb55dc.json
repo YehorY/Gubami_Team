@@ -1,0 +1,330 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-8a1025580b55c0bb55dc",
+ "filename": "goods_receipt-14650.html",
+ "sha256": "f681cc4173acae715cd962c303e153c9007c3d39c4c9e2d9a963cb7825e03df1",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-2f6c844b827059fa",
+   "document_id": "doc-8a1025580b55c0bb55dc",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62595",
+   "value": "PO-62595",
+   "date": null,
+   "quote": "Purchase order: PO-62595",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-734dd2bf66bf8b41",
+   "document_id": "doc-8a1025580b55c0bb55dc",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62595",
+   "value": "2025-05-14",
+   "date": "2025-05-14",
+   "quote": "Accepted on: 2025-05-14",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ab8be10ceb218349",
+   "document_id": "doc-8a1025580b55c0bb55dc",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Corbridge Actuators Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62595",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Corbridge Actuators Co",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bbcaaeebb4cee0de",
+   "document_id": "doc-8a1025580b55c0bb55dc",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62595",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3d64d88b601e873c",
+   "document_id": "doc-8a1025580b55c0bb55dc",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "PO-62595",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Tara C. Hartwood (p-00155)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ec53244c62b4a4a2",
+   "document_id": "doc-8a1025580b55c0bb55dc",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "date",
+   "label": "Stores log entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62595",
+   "value": "2025-05-14",
+   "date": "2025-05-14",
+   "quote": "Stores log entry: 2025-05-14",
+   "locator": "lines 1 row 1 col \"Stores log entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-60363fd5da3fc378",
+   "document_id": "doc-8a1025580b55c0bb55dc",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "logged_by",
+   "label": "Logged by",
+   "subject_name": "Fatima W. Winwick",
+   "person_id": "p-00265",
+   "resolution": "id",
+   "counterparty": "PO-62595",
+   "value": null,
+   "date": "2025-05-14",
+   "quote": "2025-05-14 | Fatima W. Winwick (p-00265) | BAY-21 | Road | Spares depot",
+   "locator": "lines 1 row 1 col \"Logged by\"",
+   "details": {
+    "Stores log entry": "2025-05-14",
+    "Logged by": "Fatima W. Winwick (p-00265)",
+    "Bay": "BAY-21",
+    "Carrier": "Road",
+    "Site": "Spares depot"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6c017549b8b2f24a",
+   "document_id": "doc-8a1025580b55c0bb55dc",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "field",
+   "label": "Bay",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62595",
+   "value": "BAY-21",
+   "date": null,
+   "quote": "Bay: BAY-21",
+   "locator": "lines 1 row 1 col \"Bay\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-abcdb3381f7fa4a7",
+   "document_id": "doc-8a1025580b55c0bb55dc",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "field",
+   "label": "Carrier",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62595",
+   "value": "Road",
+   "date": null,
+   "quote": "Carrier: Road",
+   "locator": "lines 1 row 1 col \"Carrier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3b84e3e453246fc1",
+   "document_id": "doc-8a1025580b55c0bb55dc",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62595",
+   "value": "Spares depot",
+   "date": null,
+   "quote": "Site: Spares depot",
+   "locator": "lines 1 row 1 col \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c5978efcf11a4aa8",
+   "document_id": "doc-8a1025580b55c0bb55dc",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "field",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62595",
+   "value": "S00124-01",
+   "date": null,
+   "quote": "Item: S00124-01",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Item\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7cacbbff76965046",
+   "document_id": "doc-8a1025580b55c0bb55dc",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "field",
+   "label": "Description",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62595",
+   "value": "Harmonic drive Series 4",
+   "date": null,
+   "quote": "Description: Harmonic drive Series 4",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Description\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5c479444484ec813",
+   "document_id": "doc-8a1025580b55c0bb55dc",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "field",
+   "label": "Quantity",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62595",
+   "value": "463 each",
+   "date": null,
+   "quote": "Quantity: 463 each",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Quantity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a30a3a44e807546f",
+   "document_id": "doc-8a1025580b55c0bb55dc",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62595",
+   "value": "S00124-01",
+   "date": null,
+   "quote": "S00124-01 | Harmonic drive Series 4 | 463 each",
+   "locator": "lines \"Items logged by stores\" row 1",
+   "details": {
+    "Item": "S00124-01",
+    "Description": "Harmonic drive Series 4",
+    "Quantity": "463 each"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

@@ -1,0 +1,244 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-a9eadda2292592d75f1f",
+ "filename": "supplier_invoice-27436.html",
+ "sha256": "6287c412fc0a7d2ed123968f35bb5df1e6949b2cf0aa4750c0f45b6dee4eab1f",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-4764c07512aff057",
+   "document_id": "doc-a9eadda2292592d75f1f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Dellport Staffing Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "716720",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Dellport Staffing Inc",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6f781885bf57bbec",
+   "document_id": "doc-a9eadda2292592d75f1f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "716720",
+   "value": "716720",
+   "date": null,
+   "quote": "No.: 716720",
+   "locator": "table.kv row \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d278de07593d1207",
+   "document_id": "doc-a9eadda2292592d75f1f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "716720",
+   "value": "2025-09-03",
+   "date": "2025-09-03",
+   "quote": "Date: 2025-09-03",
+   "locator": "table.kv row \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7d96a0a9b6ce4259",
+   "document_id": "doc-a9eadda2292592d75f1f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "716720",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4068f484a895fd3e",
+   "document_id": "doc-a9eadda2292592d75f1f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "716720",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-07b4bab1378ce2c7",
+   "document_id": "doc-a9eadda2292592d75f1f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "716720",
+   "value": "PO-64575",
+   "date": null,
+   "quote": "Purchase order: PO-64575",
+   "locator": "table.kv row \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b325de480396a5bb",
+   "document_id": "doc-a9eadda2292592d75f1f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "716720",
+   "value": "15 days",
+   "date": null,
+   "quote": "Payment terms: 15 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-330824296d707e78",
+   "document_id": "doc-a9eadda2292592d75f1f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "716720",
+   "value": "4119.37",
+   "date": null,
+   "quote": "Total due: USD 4,119.37",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c8eff39ab0150bfc",
+   "document_id": "doc-a9eadda2292592d75f1f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "716720",
+   "value": "S00029-02",
+   "date": null,
+   "quote": "S00029-02 | Temporary operator hours | 40 hour | 99.19 | 3,967.60",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00029-02",
+    "Description": "Temporary operator hours",
+    "Quantity": "40 hour",
+    "Unit price": "99.19",
+    "Amount": "3967.60"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-de6373f9061e52d1",
+   "document_id": "doc-a9eadda2292592d75f1f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "716720",
+   "value": "EXP",
+   "date": null,
+   "quote": "EXP | Expenses recharged | 1 lot | 151.77 | 151.77",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "EXP",
+    "Description": "Expenses recharged",
+    "Quantity": "1 lot",
+    "Unit price": "151.77",
+    "Amount": "151.77"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

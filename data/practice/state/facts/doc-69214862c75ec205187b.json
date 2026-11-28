@@ -1,0 +1,216 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-69214862c75ec205187b",
+ "filename": "entry_change_history-29907.csv",
+ "sha256": "eab4b2ede0b6bb84cec29235682fa8805893fb785847e71549f9c490075a547c",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-922decf25b245c9b",
+   "document_id": "doc-69214862c75ec205187b",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0029907",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-14255baf36957106",
+   "document_id": "doc-69214862c75ec205187b",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0029907",
+   "value": "GJ-2025-0029907",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0029907",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6ff51afc8fc5d39e",
+   "document_id": "doc-69214862c75ec205187b",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "field",
+   "label": "Records",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0029907",
+   "value": "GJ-2025-0029907, p-00038",
+   "date": null,
+   "quote": "Records: GJ-2025-0029907, p-00038",
+   "locator": "header \"Records\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8eafbf90c86c05da",
+   "document_id": "doc-69214862c75ec205187b",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "field",
+   "label": "Further changes",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0029907",
+   "value": "no",
+   "date": null,
+   "quote": "Further changes: no",
+   "locator": "header \"Further changes\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0c06323cf2aa1ffd",
+   "document_id": "doc-69214862c75ec205187b",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "changed_by",
+   "label": "Changed by",
+   "subject_name": "Maria S. Thornman",
+   "person_id": "p-00318",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "leave_date",
+   "date": "2025-07-08",
+   "quote": "2025-07-08 09:39 | Maria S. Thornman (p-00318) | p-00038 | people | leave_date | - | 2025-07-11",
+   "locator": "table 1 row 1 col \"Changed by\"",
+   "details": {
+    "Changed at": "2025-07-08T09:39",
+    "Changed by": "Maria S. Thornman (p-00318)",
+    "Record": "p-00038",
+    "Record type": "people",
+    "Field": "leave_date",
+    "Old value": "",
+    "New value": "2025-07-11"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7350de959c0a689e",
+   "document_id": "doc-69214862c75ec205187b",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "changed_by",
+   "label": "Changed by",
+   "subject_name": "Peter G. Elmson",
+   "person_id": "p-00160",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "payroll_status",
+   "date": "2025-09-02",
+   "quote": "2025-09-02 08:30 | Peter G. Elmson (p-00160) | p-00038 | people | payroll_status | leaver | active",
+   "locator": "table 1 row 2 col \"Changed by\"",
+   "details": {
+    "Changed at": "2025-09-02T08:30",
+    "Changed by": "Peter G. Elmson (p-00160)",
+    "Record": "p-00038",
+    "Record type": "people",
+    "Field": "payroll_status",
+    "Old value": "leaver",
+    "New value": "active"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9d203734da8153cb",
+   "document_id": "doc-69214862c75ec205187b",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Maria S. Thornman",
+   "person_id": "p-00318",
+   "resolution": "id",
+   "counterparty": "GJ-2025-0029907",
+   "value": null,
+   "date": "2025-07-11",
+   "quote": "termination | 2025-07-11 | 0.00 | Maria S. Thornman (p-00318) | HR-29579",
+   "locator": "table \"HR actions on the employee record\" row 1 col \"Approved by\"",
+   "details": {
+    "HR action": "termination",
+    "Effective on": "2025-07-11",
+    "Amount": "0.00",
+    "Approved by": "Maria S. Thornman (p-00318)",
+    "Reference": "HR-29579"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d8397ec8e0d378bf",
+   "document_id": "doc-69214862c75ec205187b",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Lucas F. Marlworth",
+   "person_id": "p-00081",
+   "resolution": "id",
+   "counterparty": "GJ-2025-0029907",
+   "value": null,
+   "date": "2025-09-01",
+   "quote": "rehire | 2025-09-01 | 15066.22 | Lucas F. Marlworth (p-00081) | HR-83606",
+   "locator": "table \"HR actions on the employee record\" row 2 col \"Approved by\"",
+   "details": {
+    "HR action": "rehire",
+    "Effective on": "2025-09-01",
+    "Amount": "15066.22",
+    "Approved by": "Lucas F. Marlworth (p-00081)",
+    "Reference": "HR-83606"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

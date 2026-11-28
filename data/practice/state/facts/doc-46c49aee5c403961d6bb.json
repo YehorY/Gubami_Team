@@ -1,0 +1,122 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-46c49aee5c403961d6bb",
+ "filename": "goods_receipt-28949.html",
+ "sha256": "486e028d0b5f47424df6d026d8da027090ae9b5b9ba425f6275b77f57911964d",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-4b18461c0ff3c5c5",
+   "document_id": "doc-46c49aee5c403961d6bb",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64558",
+   "value": "PO-64558",
+   "date": null,
+   "quote": "Purchase order: PO-64558",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5d56d4fb0ed650bc",
+   "document_id": "doc-46c49aee5c403961d6bb",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64558",
+   "value": "2025-09-03",
+   "date": "2025-09-03",
+   "quote": "Accepted on: 2025-09-03",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d28c0016e9df65d4",
+   "document_id": "doc-46c49aee5c403961d6bb",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Paxbridge Legal Services Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64558",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Paxbridge Legal Services Co",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5775924b1864a8ab",
+   "document_id": "doc-46c49aee5c403961d6bb",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64558",
+   "value": "services",
+   "date": null,
+   "quote": "Category: services",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2d73793a24aaf809",
+   "document_id": "doc-46c49aee5c403961d6bb",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "PO-64558",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Lena T. Winley (p-00349)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

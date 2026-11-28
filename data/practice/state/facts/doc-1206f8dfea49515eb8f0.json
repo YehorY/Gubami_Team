@@ -1,0 +1,316 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-1206f8dfea49515eb8f0",
+ "filename": "goods_receipt-2936.html",
+ "sha256": "5b98a776e2d07b643fab237b4a1ee64df6c80a4435fb48f94f39e15e5ac4951f",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-a25af5720d53d67d",
+   "document_id": "doc-1206f8dfea49515eb8f0",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60671",
+   "value": "PO-60671",
+   "date": null,
+   "quote": "Purchase order: PO-60671",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8bd6fcea530e30d4",
+   "document_id": "doc-1206f8dfea49515eb8f0",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60671",
+   "value": "2025-01-29",
+   "date": "2025-01-29",
+   "quote": "Accepted on: 2025-01-29",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-efe49ade0926a89c",
+   "document_id": "doc-1206f8dfea49515eb8f0",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Jundale Power Systems Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60671",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Jundale Power Systems Ltd",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3160397eeb678efa",
+   "document_id": "doc-1206f8dfea49515eb8f0",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60671",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5550f2639055851e",
+   "document_id": "doc-1206f8dfea49515eb8f0",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Fatima W. Winwick",
+   "person_id": "p-00265",
+   "resolution": "id",
+   "counterparty": "PO-60671",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Fatima W. Winwick (p-00265)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-524fa8a8a99bca12",
+   "document_id": "doc-1206f8dfea49515eb8f0",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "date",
+   "label": "Stores log entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60671",
+   "value": "2025-01-29",
+   "date": "2025-01-29",
+   "quote": "Stores log entry: 2025-01-29",
+   "locator": "lines 1 row 1 col \"Stores log entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cbba87f557fa835c",
+   "document_id": "doc-1206f8dfea49515eb8f0",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "logged_by",
+   "label": "Logged by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "PO-60671",
+   "value": null,
+   "date": "2025-01-29",
+   "quote": "2025-01-29 | Tara C. Hartwood (p-00155) | BAY-21 | Rail | Fabrication plant",
+   "locator": "lines 1 row 1 col \"Logged by\"",
+   "details": {
+    "Stores log entry": "2025-01-29",
+    "Logged by": "Tara C. Hartwood (p-00155)",
+    "Bay": "BAY-21",
+    "Carrier": "Rail",
+    "Site": "Fabrication plant"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8ed13b205152624b",
+   "document_id": "doc-1206f8dfea49515eb8f0",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "field",
+   "label": "Bay",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60671",
+   "value": "BAY-21",
+   "date": null,
+   "quote": "Bay: BAY-21",
+   "locator": "lines 1 row 1 col \"Bay\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-75652841babb2954",
+   "document_id": "doc-1206f8dfea49515eb8f0",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "field",
+   "label": "Carrier",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60671",
+   "value": "Rail",
+   "date": null,
+   "quote": "Carrier: Rail",
+   "locator": "lines 1 row 1 col \"Carrier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-32dedf2762124a6c",
+   "document_id": "doc-1206f8dfea49515eb8f0",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60671",
+   "value": "Fabrication plant",
+   "date": null,
+   "quote": "Site: Fabrication plant",
+   "locator": "lines 1 row 1 col \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-79f1c15e66588f4f",
+   "document_id": "doc-1206f8dfea49515eb8f0",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60671",
+   "value": "S00187-04",
+   "date": null,
+   "quote": "S00187-04 | Solar array panel Series 2 | 63 each",
+   "locator": "lines \"Items logged by stores\" row 1",
+   "details": {
+    "Item": "S00187-04",
+    "Description": "Solar array panel Series 2",
+    "Quantity": "63 each"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d16893817d07a9b8",
+   "document_id": "doc-1206f8dfea49515eb8f0",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60671",
+   "value": "S00187-06",
+   "date": null,
+   "quote": "S00187-06 | Solar array panel Type A | 342 each",
+   "locator": "lines \"Items logged by stores\" row 2",
+   "details": {
+    "Item": "S00187-06",
+    "Description": "Solar array panel Type A",
+    "Quantity": "342 each"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c26f43a088558315",
+   "document_id": "doc-1206f8dfea49515eb8f0",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60671",
+   "value": "S00187-05",
+   "date": null,
+   "quote": "S00187-05 | Charge controller Grade 2 | 157 kg",
+   "locator": "lines \"Items logged by stores\" row 3",
+   "details": {
+    "Item": "S00187-05",
+    "Description": "Charge controller Grade 2",
+    "Quantity": "157 kg"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

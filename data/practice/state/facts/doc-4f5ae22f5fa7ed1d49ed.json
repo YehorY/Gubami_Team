@@ -1,0 +1,284 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-4f5ae22f5fa7ed1d49ed",
+ "filename": "supplier_invoice-2936.pdf",
+ "sha256": "c797284b5c6866b22a971ee5834d9d51b035ae0da210334e68d177046c4597d4",
+ "llm_pending": true,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-4deff653ae40639a",
+   "document_id": "doc-4f5ae22f5fa7ed1d49ed",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Jundale Power Systems Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2936",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Jundale Power Systems Ltd",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c124169d8bd5f2a3",
+   "document_id": "doc-4f5ae22f5fa7ed1d49ed",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "date",
+   "label": "DATE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2936",
+   "value": "2025-01-27",
+   "date": "2025-01-27",
+   "quote": "DATE: January 27, 2025",
+   "locator": "page 1 line 8-9",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1b0ad095e43f8d9a",
+   "document_id": "doc-4f5ae22f5fa7ed1d49ed",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "party",
+   "label": "BILL TO",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2936",
+   "value": null,
+   "date": null,
+   "quote": "BILL TO: Anron Manufacturing, Inc.",
+   "locator": "page 1 line 12-13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-05cad838be8131e1",
+   "document_id": "doc-4f5ae22f5fa7ed1d49ed",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2936",
+   "value": "23240.60",
+   "date": null,
+   "quote": "Total due: USD 23,240.60",
+   "locator": "page 1 line 34",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-84711354197dc17a",
+   "document_id": "doc-4f5ae22f5fa7ed1d49ed",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "field",
+   "label": "PURCHASE ORDER",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2936",
+   "value": "PO-60671",
+   "date": null,
+   "quote": "PURCHASE ORDER: PO-60671",
+   "locator": "page 1 table 19 row 1 col \"PURCHASE ORDER\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ee303b06ae963e14",
+   "document_id": "doc-4f5ae22f5fa7ed1d49ed",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "payment_terms",
+   "label": "PAYMENT TERMS",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60671",
+   "value": "30 days",
+   "date": null,
+   "quote": "PO-60671 | 30 days",
+   "locator": "page 1 table 19 row 1 col \"PAYMENT TERMS\"",
+   "details": {
+    "PURCHASE ORDER": "PO-60671",
+    "PAYMENT TERMS": "30 days"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eb4136035b0709a3",
+   "document_id": "doc-4f5ae22f5fa7ed1d49ed",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "line",
+   "label": "PURCHASE ORDER",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2936",
+   "value": "PO-60671",
+   "date": null,
+   "quote": "PO-60671 | 30 days",
+   "locator": "page 1 table 19 row 1",
+   "details": {
+    "PURCHASE ORDER": "PO-60671",
+    "PAYMENT TERMS": "30 days"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4051f158a082e7ac",
+   "document_id": "doc-4f5ae22f5fa7ed1d49ed",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2936",
+   "value": "S00187-04",
+   "date": null,
+   "quote": "S00187-04 | Solar array panel Series 2 | 63 each | 219.26 | 13,813.38",
+   "locator": "page 1 table 24 row 1",
+   "details": {
+    "ITEM": "S00187-04",
+    "DESCRIPTION": "Solar array panel Series 2",
+    "QUANTITY": "63 each",
+    "UNIT PRICE": "219.26",
+    "AMOUNT": "13813.38"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-57af05054405a386",
+   "document_id": "doc-4f5ae22f5fa7ed1d49ed",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2936",
+   "value": "S00187-06",
+   "date": null,
+   "quote": "S00187-06 | Solar array panel Type A | 342 each | 19.97 | 6,829.74",
+   "locator": "page 1 table 24 row 2",
+   "details": {
+    "ITEM": "S00187-06",
+    "DESCRIPTION": "Solar array panel Type A",
+    "QUANTITY": "342 each",
+    "UNIT PRICE": "19.97",
+    "AMOUNT": "6829.74"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2afdba8e33c0b147",
+   "document_id": "doc-4f5ae22f5fa7ed1d49ed",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2936",
+   "value": "S00187-05",
+   "date": null,
+   "quote": "S00187-05 | Charge controller Grade 2 | 157 kg | 16.50 | 2,590.50",
+   "locator": "page 1 table 24 row 3",
+   "details": {
+    "ITEM": "S00187-05",
+    "DESCRIPTION": "Charge controller Grade 2",
+    "QUANTITY": "157 kg",
+    "UNIT PRICE": "16.50",
+    "AMOUNT": "2590.50"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e31f5f564f92b1ce",
+   "document_id": "doc-4f5ae22f5fa7ed1d49ed",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "2936",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 6.98 | 6.98",
+   "locator": "page 1 table 24 row 4",
+   "details": {
+    "ITEM": "FRT",
+    "DESCRIPTION": "Freight and handling",
+    "QUANTITY": "1 lot",
+    "UNIT PRICE": "6.98",
+    "AMOUNT": "6.98"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-f76bc27c45381cb73d31",
+ "filename": "ap_voucher-13887.html",
+ "sha256": "4a2099f8cf25c9642e2377e42d0c07b9d297b54389e2e4641158549a6ca5f0c6",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-44d5a658bf40988f",
+   "document_id": "doc-f76bc27c45381cb73d31",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0013887",
+   "value": "GJ-2025-0013887",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0013887",
+   "locator": "ref \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-85aeaefef6889cc2",
+   "document_id": "doc-f76bc27c45381cb73d31",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "date",
+   "label": "Invoice date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0013887",
+   "value": "2025-05-07",
+   "date": "2025-05-07",
+   "quote": "Invoice date: 2025-05-07",
+   "locator": "cell \"Invoice date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-66aba2124a2360d1",
+   "document_id": "doc-f76bc27c45381cb73d31",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Pellwell Fasteners Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0013887",
+   "value": "supplier-00231",
+   "date": null,
+   "quote": "Supplier: Pellwell Fasteners Ltd (supplier-00231)",
+   "locator": "cell \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-96a0a04b660f9220",
+   "document_id": "doc-f76bc27c45381cb73d31",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "field",
+   "label": "Supplier invoice",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0013887",
+   "value": "A324952",
+   "date": null,
+   "quote": "Supplier invoice: A324952",
+   "locator": "cell \"Supplier invoice\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-73e37ee08f63ece5",
+   "document_id": "doc-f76bc27c45381cb73d31",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0013887",
+   "value": "PO-62459",
+   "date": null,
+   "quote": "Purchase order: PO-62459",
+   "locator": "cell \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e1bfd3a9ba341f31",
+   "document_id": "doc-f76bc27c45381cb73d31",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "amount",
+   "label": "Invoice amount",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0013887",
+   "value": "35817.52",
+   "date": null,
+   "quote": "Invoice amount: 35,817.52",
+   "locator": "cell \"Invoice amount\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0e8ee13b8686eee8",
+   "document_id": "doc-f76bc27c45381cb73d31",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "field",
+   "label": "Duplicate check result",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0013887",
+   "value": "clear",
+   "date": null,
+   "quote": "Duplicate check result: clear",
+   "locator": "cell \"Duplicate check result\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

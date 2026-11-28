@@ -1,0 +1,328 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-3f09c8e4139f87bc29a1",
+ "filename": "registry_extract-REG-18992847.html",
+ "sha256": "08f69f2aa7da2fe5658c966db21847bfd5cb0214824824488dee50ac8efa03bd",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-a66b8eb7a18cddba",
+   "document_id": "doc-3f09c8e4139f87bc29a1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Brannock",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18992847",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Brannock",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-45f4ba29a9205570",
+   "document_id": "doc-3f09c8e4139f87bc29a1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18992847",
+   "value": "REG-18992847",
+   "date": null,
+   "quote": "Registration number: REG-18992847",
+   "locator": "div \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dc28582553fe76ca",
+   "document_id": "doc-3f09c8e4139f87bc29a1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Holwood Fasteners Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18992847",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Holwood Fasteners Inc",
+   "locator": "cell \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4a89b277221f6fa7",
+   "document_id": "doc-3f09c8e4139f87bc29a1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18992847",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "cell \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f84eb448d96ca4ee",
+   "document_id": "doc-3f09c8e4139f87bc29a1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18992847",
+   "value": "State of Brannock",
+   "date": null,
+   "quote": "Jurisdiction: State of Brannock",
+   "locator": "cell \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0c312b9b98ca05be",
+   "document_id": "doc-3f09c8e4139f87bc29a1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18992847",
+   "value": "2010-09-11",
+   "date": "2010-09-11",
+   "quote": "Incorporated on: 11 Sep 2010",
+   "locator": "cell \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d4ccccf8e2f2ba87",
+   "document_id": "doc-3f09c8e4139f87bc29a1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18992847",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "cell \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9e36a1eafb54acf7",
+   "document_id": "doc-3f09c8e4139f87bc29a1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18992847",
+   "value": "8566 Cooper Avenue; Tolland",
+   "date": null,
+   "quote": "Registered address: 8566 Cooper Avenue; Tolland",
+   "locator": "cell \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d473caa930a68449",
+   "document_id": "doc-3f09c8e4139f87bc29a1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Sofia R. Pemford",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Holwood Fasteners Inc",
+   "value": "100 percent",
+   "date": "2010-09-11",
+   "quote": "Sofia R. Pemford | 100 percent | 11 Sep 2010",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Sofia R. Pemford",
+    "Holding": "100 percent",
+    "Since": "2010-09-11"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-114bbf383e654298",
+   "document_id": "doc-3f09c8e4139f87bc29a1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18992847",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Shareholders\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1b0ab97e05c0738f",
+   "document_id": "doc-3f09c8e4139f87bc29a1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18992847",
+   "value": "2010-09-11",
+   "date": "2010-09-11",
+   "quote": "Since: 11 Sep 2010",
+   "locator": "lines \"Shareholders\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-97b51467fe823703",
+   "document_id": "doc-3f09c8e4139f87bc29a1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Sofia R. Pemford",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Holwood Fasteners Inc",
+   "value": "director",
+   "date": "2010-09-11",
+   "quote": "Sofia R. Pemford | director | 11 Sep 2010",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Sofia R. Pemford",
+    "Role": "director",
+    "Appointed on": "2010-09-11"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9a2956a947f6b26f",
+   "document_id": "doc-3f09c8e4139f87bc29a1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18992847",
+   "value": "director",
+   "date": null,
+   "quote": "Role: director",
+   "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e92ebd4107efad64",
+   "document_id": "doc-3f09c8e4139f87bc29a1",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-18992847",
+   "value": "2010-09-11",
+   "date": "2010-09-11",
+   "quote": "Appointed on: 11 Sep 2010",
+   "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

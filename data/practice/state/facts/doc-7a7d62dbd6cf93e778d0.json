@@ -1,0 +1,166 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-7a7d62dbd6cf93e778d0",
+ "filename": "payee_setup-ACCT-435797395563.html",
+ "sha256": "556115472f7e8fff3d517b6d1ea02d342d6baaec0d5c8cf8d3f9de0b6d1e6903",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-06be6df685d21747",
+   "document_id": "doc-7a7d62dbd6cf93e778d0",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0017275"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-435797395563",
+   "value": "ACCT-435797395563",
+   "date": null,
+   "quote": "Account: ACCT-435797395563",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d2c78cfd979e82cf",
+   "document_id": "doc-7a7d62dbd6cf93e778d0",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0017275"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Lormont Planning",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-435797395563",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Lormont Planning",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6b69a1bbf013be86",
+   "document_id": "doc-7a7d62dbd6cf93e778d0",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0017275"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-435797395563",
+   "value": "5214 Linden Avenue; Ashby Cross",
+   "date": null,
+   "quote": "Address as keyed: 5214 Linden Avenue; Ashby Cross",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c401c00427d7505e",
+   "document_id": "doc-7a7d62dbd6cf93e778d0",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0017275"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-435797395563",
+   "value": "payee setup form",
+   "date": null,
+   "quote": "Set up from: payee setup form",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-824644ba1171950b",
+   "document_id": "doc-7a7d62dbd6cf93e778d0",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0017275"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-435797395563",
+   "value": "2025-01-21",
+   "date": "2025-01-21",
+   "quote": "First paid on: 2025-01-21",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-35adf748eea8bd9d",
+   "document_id": "doc-7a7d62dbd6cf93e778d0",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0017275"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-435797395563",
+   "value": "GJ-2025-0001475",
+   "date": null,
+   "quote": "First payment: GJ-2025-0001475",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8688315ebc94cfe3",
+   "document_id": "doc-7a7d62dbd6cf93e778d0",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0017275"
+   ],
+   "kind": "entered_by",
+   "label": "Account entered on that payment by",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "ACCT-435797395563",
+   "value": null,
+   "date": null,
+   "quote": "Account entered on that payment by: Kofi D. Mercombe (p-00197)",
+   "locator": "cell \"Account entered on that payment by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

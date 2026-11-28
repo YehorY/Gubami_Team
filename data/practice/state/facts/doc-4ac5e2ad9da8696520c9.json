@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-4ac5e2ad9da8696520c9",
+ "filename": "account_holder-ACCT-793201788056.html",
+ "sha256": "9bdffddc27b0ac71c62723a1a19cda16af6eb628ccf2fc6e80c43018d730a789",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-b3e95c28a2258548",
+   "document_id": "doc-4ac5e2ad9da8696520c9",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-793201788056",
+   "value": "ACCT-793201788056",
+   "date": null,
+   "quote": "Account: ACCT-793201788056",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-481fb56fedf6d984",
+   "document_id": "doc-4ac5e2ad9da8696520c9",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "name",
+   "counterparty": "ACCT-793201788056",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Alex R. Thornton",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cab1cd280ce200af",
+   "document_id": "doc-4ac5e2ad9da8696520c9",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-793201788056",
+   "value": "3987 Chapel Road; Brightwater",
+   "date": null,
+   "quote": "Holder address: 3987 Chapel Road; Brightwater",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2c04781fa5df8a95",
+   "document_id": "doc-4ac5e2ad9da8696520c9",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-793201788056",
+   "value": "Vexington Bank",
+   "date": null,
+   "quote": "Bank: Vexington Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

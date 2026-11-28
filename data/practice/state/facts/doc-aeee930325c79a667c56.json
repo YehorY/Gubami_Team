@@ -1,0 +1,448 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-aeee930325c79a667c56",
+ "filename": "personnel_file-p-00038.html",
+ "sha256": "ae7925a24dd8ded2b1d3321a45a8b4bcde0f37db8e3f9eebc76e1a52bc6cd17d",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-154888c28a41b1fa",
+   "document_id": "doc-aeee930325c79a667c56",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "700018",
+   "date": null,
+   "quote": "Employee number: 700018",
+   "locator": "inline \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2cbe3cf33641ab62",
+   "document_id": "doc-aeee930325c79a667c56",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "employee",
+   "label": "Employee",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": null,
+   "date": null,
+   "quote": "Employee: Alex R. Thornton",
+   "locator": "table.kv row \"Employee\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-53e45e450901e397",
+   "document_id": "doc-aeee930325c79a667c56",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "p-00038",
+   "date": null,
+   "quote": "Person ID: p-00038",
+   "locator": "table.kv row \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cd8197cf3b45396d",
+   "document_id": "doc-aeee930325c79a667c56",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "field",
+   "label": "Title",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "Production technician",
+   "date": null,
+   "quote": "Title: Production technician",
+   "locator": "table.kv row \"Title\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dbb53b098ed837fc",
+   "document_id": "doc-aeee930325c79a667c56",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "field",
+   "label": "Department",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "Production",
+   "date": null,
+   "quote": "Department: Production",
+   "locator": "table.kv row \"Department\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cfd9af707e17ce1e",
+   "document_id": "doc-aeee930325c79a667c56",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "staff",
+   "date": null,
+   "quote": "Role: staff",
+   "locator": "table.kv row \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-689da4d1477b853a",
+   "document_id": "doc-aeee930325c79a667c56",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "Vacuum test facility",
+   "date": null,
+   "quote": "Site: Vacuum test facility",
+   "locator": "table.kv row \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5759e863334c2a3b",
+   "document_id": "doc-aeee930325c79a667c56",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "manager",
+   "label": "Manager",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": null,
+   "date": null,
+   "quote": "Manager: Callum E. Northwood (p-00019)",
+   "locator": "table.kv row \"Manager\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-81c237b2d48f2916",
+   "document_id": "doc-aeee930325c79a667c56",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "date",
+   "label": "Hire date",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "2024-02-20",
+   "date": "2024-02-20",
+   "quote": "Hire date: 2024-02-20",
+   "locator": "table.kv row \"Hire date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e1d9f5a257509a87",
+   "document_id": "doc-aeee930325c79a667c56",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "date",
+   "label": "Leave date",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "2025-07-11",
+   "date": "2025-07-11",
+   "quote": "Leave date: 2025-07-11",
+   "locator": "table.kv row \"Leave date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1b8f33c1ab73ccda",
+   "document_id": "doc-aeee930325c79a667c56",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "amount",
+   "label": "Approval limit",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "0.00",
+   "date": null,
+   "quote": "Approval limit: 0.00",
+   "locator": "table.kv row \"Approval limit\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3d03519abd930aa4",
+   "document_id": "doc-aeee930325c79a667c56",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "address",
+   "label": "Home address",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "3987 Chapel Road; Brightwater",
+   "date": null,
+   "quote": "Home address: 3987 Chapel Road; Brightwater",
+   "locator": "table.kv row \"Home address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ab00116ce9f261d5",
+   "document_id": "doc-aeee930325c79a667c56",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "bank_account",
+   "label": "Payroll account",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "ACCT-793201788056",
+   "date": null,
+   "quote": "Payroll account: ACCT-793201788056",
+   "locator": "table.kv row \"Payroll account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a6e92cba2e7b8ca8",
+   "document_id": "doc-aeee930325c79a667c56",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "amount",
+   "label": "Monthly gross pay",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "4704.49",
+   "date": null,
+   "quote": "Monthly gross pay: 4,704.49",
+   "locator": "table.kv row \"Monthly gross pay\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5619d9ee8c03053e",
+   "document_id": "doc-aeee930325c79a667c56",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "household_contact",
+   "label": "Contact",
+   "subject_name": "Lena J. Whitwood",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00038",
+   "value": "partner",
+   "date": null,
+   "quote": "Lena J. Whitwood | partner | 2724 Cedar Street; Port Sorrel",
+   "locator": "lines \"Emergency contacts and household\" row 1 col \"Contact\"",
+   "details": {
+    "Contact": "Lena J. Whitwood",
+    "Relationship": "partner",
+    "Address": "2724 Cedar Street; Port Sorrel"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-daca7676a33a1f8a",
+   "document_id": "doc-aeee930325c79a667c56",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "field",
+   "label": "Relationship",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00038",
+   "value": "partner",
+   "date": null,
+   "quote": "Relationship: partner",
+   "locator": "lines \"Emergency contacts and household\" row 1 col \"Relationship\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3f81098ccd67807c",
+   "document_id": "doc-aeee930325c79a667c56",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "address",
+   "label": "Address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00038",
+   "value": "2724 Cedar Street; Port Sorrel",
+   "date": null,
+   "quote": "Lena J. Whitwood | partner | 2724 Cedar Street; Port Sorrel",
+   "locator": "lines \"Emergency contacts and household\" row 1 col \"Address\"",
+   "details": {
+    "Contact": "Lena J. Whitwood",
+    "Relationship": "partner",
+    "Address": "2724 Cedar Street; Port Sorrel"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-54a951cff004400e",
+   "document_id": "doc-aeee930325c79a667c56",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "line",
+   "label": "HR actions",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "termination",
+   "date": "2025-07-11",
+   "quote": "termination | 2025-07-11 | 0.00 | HR-29579",
+   "locator": "lines \"HR actions\" row 1",
+   "details": {
+    "HR action": "termination",
+    "Effective on": "2025-07-11",
+    "Amount": "0.00",
+    "Reference": "HR-29579"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-487e1d0c6fb916d9",
+   "document_id": "doc-aeee930325c79a667c56",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "line",
+   "label": "HR actions",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "rehire",
+   "date": "2025-09-01",
+   "quote": "rehire | 2025-09-01 | 15,066.22 | HR-83606",
+   "locator": "lines \"HR actions\" row 2",
+   "details": {
+    "HR action": "rehire",
+    "Effective on": "2025-09-01",
+    "Amount": "15066.22",
+    "Reference": "HR-83606"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

@@ -1,0 +1,330 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-85ab8af9a43ccc2d0912",
+ "filename": "goods_receipt-2681.html",
+ "sha256": "45ec23f1e53e2e6ec61941523f58a91d3303ab8f8020bd5534737a21cd4fe7cf",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-1a8211013ed27355",
+   "document_id": "doc-85ab8af9a43ccc2d0912",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60614",
+   "value": "PO-60614",
+   "date": null,
+   "quote": "Purchase order: PO-60614",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e915349478ff2751",
+   "document_id": "doc-85ab8af9a43ccc2d0912",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60614",
+   "value": "2025-01-23",
+   "date": "2025-01-23",
+   "quote": "Accepted on: 2025-01-23",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-63ba5c74833f137c",
+   "document_id": "doc-85ab8af9a43ccc2d0912",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Ternport Composites Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60614",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Ternport Composites Co",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-546c11fdad139efd",
+   "document_id": "doc-85ab8af9a43ccc2d0912",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60614",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9ed284f20d24115c",
+   "document_id": "doc-85ab8af9a43ccc2d0912",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Fatima W. Winwick",
+   "person_id": "p-00265",
+   "resolution": "id",
+   "counterparty": "PO-60614",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Fatima W. Winwick (p-00265)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6c4886b832099db3",
+   "document_id": "doc-85ab8af9a43ccc2d0912",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "date",
+   "label": "Stores log entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60614",
+   "value": "2025-01-23",
+   "date": "2025-01-23",
+   "quote": "Stores log entry: 2025-01-23",
+   "locator": "lines 1 row 1 col \"Stores log entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0ca5743e85bb77dc",
+   "document_id": "doc-85ab8af9a43ccc2d0912",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "logged_by",
+   "label": "Logged by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "PO-60614",
+   "value": null,
+   "date": "2025-01-23",
+   "quote": "2025-01-23 | Tara C. Hartwood (p-00155) | BAY-18 | Road | Fabrication plant",
+   "locator": "lines 1 row 1 col \"Logged by\"",
+   "details": {
+    "Stores log entry": "2025-01-23",
+    "Logged by": "Tara C. Hartwood (p-00155)",
+    "Bay": "BAY-18",
+    "Carrier": "Road",
+    "Site": "Fabrication plant"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-68e22aedfc7734c3",
+   "document_id": "doc-85ab8af9a43ccc2d0912",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "field",
+   "label": "Bay",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60614",
+   "value": "BAY-18",
+   "date": null,
+   "quote": "Bay: BAY-18",
+   "locator": "lines 1 row 1 col \"Bay\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c154b4c0b8c365dd",
+   "document_id": "doc-85ab8af9a43ccc2d0912",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "field",
+   "label": "Carrier",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60614",
+   "value": "Road",
+   "date": null,
+   "quote": "Carrier: Road",
+   "locator": "lines 1 row 1 col \"Carrier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7c96b74b7cdba343",
+   "document_id": "doc-85ab8af9a43ccc2d0912",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60614",
+   "value": "Fabrication plant",
+   "date": null,
+   "quote": "Site: Fabrication plant",
+   "locator": "lines 1 row 1 col \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2422ef45bf0c76b6",
+   "document_id": "doc-85ab8af9a43ccc2d0912",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "field",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60614",
+   "value": "S00169-02",
+   "date": null,
+   "quote": "Item: S00169-02",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Item\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1a55432d38cfbc76",
+   "document_id": "doc-85ab8af9a43ccc2d0912",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "field",
+   "label": "Description",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60614",
+   "value": "Honeycomb core Grade 2",
+   "date": null,
+   "quote": "Description: Honeycomb core Grade 2",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Description\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3ef0af4e778a5792",
+   "document_id": "doc-85ab8af9a43ccc2d0912",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "field",
+   "label": "Quantity",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60614",
+   "value": "154 kg",
+   "date": null,
+   "quote": "Quantity: 154 kg",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Quantity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9bb59eac72a92ed9",
+   "document_id": "doc-85ab8af9a43ccc2d0912",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60614",
+   "value": "S00169-02",
+   "date": null,
+   "quote": "S00169-02 | Honeycomb core Grade 2 | 154 kg",
+   "locator": "lines \"Items logged by stores\" row 1",
+   "details": {
+    "Item": "S00169-02",
+    "Description": "Honeycomb core Grade 2",
+    "Quantity": "154 kg"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

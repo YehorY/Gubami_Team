@@ -1,0 +1,464 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-775873e6d31c8fe19b05",
+ "filename": "timesheet-p-00198.csv",
+ "sha256": "349f815dedc348b7434b805c5b1e61b994ab194bcd51a36a412eecc1e0048771",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-ebbd49bd2130f280",
+   "document_id": "doc-775873e6d31c8fe19b05",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00198",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f6412ffb208eeeba",
+   "document_id": "doc-775873e6d31c8fe19b05",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Clara Y. Whitson",
+   "person_id": "p-00198",
+   "resolution": "id",
+   "counterparty": "p-00198",
+   "value": "158341",
+   "date": null,
+   "quote": "Employee number: 158341",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-695a4091e6696056",
+   "document_id": "doc-775873e6d31c8fe19b05",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Clara Y. Whitson",
+   "person_id": "p-00198",
+   "resolution": "id",
+   "counterparty": "p-00198",
+   "value": null,
+   "date": null,
+   "quote": "Name: Clara Y. Whitson",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f2b08ae0ea161e62",
+   "document_id": "doc-775873e6d31c8fe19b05",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Clara Y. Whitson",
+   "person_id": "p-00198",
+   "resolution": "id",
+   "counterparty": "p-00198",
+   "value": "p-00198",
+   "date": null,
+   "quote": "Person ID: p-00198",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e9db0e649621152a",
+   "document_id": "doc-775873e6d31c8fe19b05",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Clara Y. Whitson",
+   "person_id": "p-00198",
+   "resolution": "id",
+   "counterparty": "p-00198",
+   "value": "2025-01",
+   "date": null,
+   "quote": "2025-01 | 160 | 3 | 0 | GJ-2025-0002055",
+   "locator": "table 1 row 1",
+   "details": {
+    "Period": "2025-01",
+    "Regular hours": "160",
+    "Overtime hours": "3",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0002055"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ed44f237aa84145a",
+   "document_id": "doc-775873e6d31c8fe19b05",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Clara Y. Whitson",
+   "person_id": "p-00198",
+   "resolution": "id",
+   "counterparty": "p-00198",
+   "value": "2025-02",
+   "date": null,
+   "quote": "2025-02 | 160 | 1 | 1 | GJ-2025-0005305",
+   "locator": "table 1 row 2",
+   "details": {
+    "Period": "2025-02",
+    "Regular hours": "160",
+    "Overtime hours": "1",
+    "Days absent": "1",
+    "Payslip journal": "GJ-2025-0005305"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c8e4906a2aad539a",
+   "document_id": "doc-775873e6d31c8fe19b05",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Clara Y. Whitson",
+   "person_id": "p-00198",
+   "resolution": "id",
+   "counterparty": "p-00198",
+   "value": "2025-03",
+   "date": null,
+   "quote": "2025-03 | 160 | 5 | 0 | GJ-2025-0008481",
+   "locator": "table 1 row 3",
+   "details": {
+    "Period": "2025-03",
+    "Regular hours": "160",
+    "Overtime hours": "5",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0008481"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-17565384b7ac82ff",
+   "document_id": "doc-775873e6d31c8fe19b05",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Clara Y. Whitson",
+   "person_id": "p-00198",
+   "resolution": "id",
+   "counterparty": "p-00198",
+   "value": "2025-04",
+   "date": null,
+   "quote": "2025-04 | 160 | 1 | 0 | GJ-2025-0012207",
+   "locator": "table 1 row 4",
+   "details": {
+    "Period": "2025-04",
+    "Regular hours": "160",
+    "Overtime hours": "1",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0012207"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-af84727174f8005a",
+   "document_id": "doc-775873e6d31c8fe19b05",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Clara Y. Whitson",
+   "person_id": "p-00198",
+   "resolution": "id",
+   "counterparty": "p-00198",
+   "value": "2025-05",
+   "date": null,
+   "quote": "2025-05 | 160 | 4 | 1 | GJ-2025-0015712",
+   "locator": "table 1 row 5",
+   "details": {
+    "Period": "2025-05",
+    "Regular hours": "160",
+    "Overtime hours": "4",
+    "Days absent": "1",
+    "Payslip journal": "GJ-2025-0015712"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d4d904e562fd11ec",
+   "document_id": "doc-775873e6d31c8fe19b05",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Clara Y. Whitson",
+   "person_id": "p-00198",
+   "resolution": "id",
+   "counterparty": "p-00198",
+   "value": "2025-06",
+   "date": null,
+   "quote": "2025-06 | 160 | 17 | 0 | GJ-2025-0019335",
+   "locator": "table 1 row 6",
+   "details": {
+    "Period": "2025-06",
+    "Regular hours": "160",
+    "Overtime hours": "17",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0019335"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-81d78f0bf4d90f02",
+   "document_id": "doc-775873e6d31c8fe19b05",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Clara Y. Whitson",
+   "person_id": "p-00198",
+   "resolution": "id",
+   "counterparty": "p-00198",
+   "value": "2025-07",
+   "date": null,
+   "quote": "2025-07 | 160 | 4 | 0 | GJ-2025-0022745",
+   "locator": "table 1 row 7",
+   "details": {
+    "Period": "2025-07",
+    "Regular hours": "160",
+    "Overtime hours": "4",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0022745"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4fce01804601a6e8",
+   "document_id": "doc-775873e6d31c8fe19b05",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Clara Y. Whitson",
+   "person_id": "p-00198",
+   "resolution": "id",
+   "counterparty": "p-00198",
+   "value": "2025-08",
+   "date": null,
+   "quote": "2025-08 | 160 | 14 | 0 | GJ-2025-0026101",
+   "locator": "table 1 row 8",
+   "details": {
+    "Period": "2025-08",
+    "Regular hours": "160",
+    "Overtime hours": "14",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0026101"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-36bd187cfbf3ef52",
+   "document_id": "doc-775873e6d31c8fe19b05",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Clara Y. Whitson",
+   "person_id": "p-00198",
+   "resolution": "id",
+   "counterparty": "p-00198",
+   "value": "2025-09",
+   "date": null,
+   "quote": "2025-09 | 160 | 17 | 2 | GJ-2025-0029721",
+   "locator": "table 1 row 9",
+   "details": {
+    "Period": "2025-09",
+    "Regular hours": "160",
+    "Overtime hours": "17",
+    "Days absent": "2",
+    "Payslip journal": "GJ-2025-0029721"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b7b3ff36fe7ae345",
+   "document_id": "doc-775873e6d31c8fe19b05",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Clara Y. Whitson",
+   "person_id": "p-00198",
+   "resolution": "id",
+   "counterparty": "p-00198",
+   "value": "2025-10",
+   "date": null,
+   "quote": "2025-10 | 160 | 8 | 1 | GJ-2025-0033537",
+   "locator": "table 1 row 10",
+   "details": {
+    "Period": "2025-10",
+    "Regular hours": "160",
+    "Overtime hours": "8",
+    "Days absent": "1",
+    "Payslip journal": "GJ-2025-0033537"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dd78a43b32a0c828",
+   "document_id": "doc-775873e6d31c8fe19b05",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Clara Y. Whitson",
+   "person_id": "p-00198",
+   "resolution": "id",
+   "counterparty": "p-00198",
+   "value": "2025-11",
+   "date": null,
+   "quote": "2025-11 | 160 | 2 | 2 | GJ-2025-0037342",
+   "locator": "table 1 row 11",
+   "details": {
+    "Period": "2025-11",
+    "Regular hours": "160",
+    "Overtime hours": "2",
+    "Days absent": "2",
+    "Payslip journal": "GJ-2025-0037342"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-afb7f26059816a8a",
+   "document_id": "doc-775873e6d31c8fe19b05",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Clara Y. Whitson",
+   "person_id": "p-00198",
+   "resolution": "id",
+   "counterparty": "p-00198",
+   "value": "2025-12",
+   "date": null,
+   "quote": "2025-12 | 160 | 17 | 1 | GJ-2025-0040953",
+   "locator": "table 1 row 12",
+   "details": {
+    "Period": "2025-12",
+    "Regular hours": "160",
+    "Overtime hours": "17",
+    "Days absent": "1",
+    "Payslip journal": "GJ-2025-0040953"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-23a943301d46262b",
+   "document_id": "doc-775873e6d31c8fe19b05",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Clara Y. Whitson",
+   "person_id": "p-00198",
+   "resolution": "id",
+   "counterparty": "p-00198",
+   "value": "2026-01",
+   "date": null,
+   "quote": "2026-01 | 160 | 10 | 1 | GJ-2026-0044202",
+   "locator": "table 1 row 13",
+   "details": {
+    "Period": "2026-01",
+    "Regular hours": "160",
+    "Overtime hours": "10",
+    "Days absent": "1",
+    "Payslip journal": "GJ-2026-0044202"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

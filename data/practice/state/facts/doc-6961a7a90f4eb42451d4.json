@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-6961a7a90f4eb42451d4",
+ "filename": "account_holder-ACCT-377540027400.html",
+ "sha256": "70be00cf83f69c9fa66464af27c5698022b5e8552ee19a3af80d0ec7c94530c5",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-8b56b099f3037678",
+   "document_id": "doc-6961a7a90f4eb42451d4",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-377540027400",
+   "value": "ACCT-377540027400",
+   "date": null,
+   "quote": "Account: ACCT-377540027400",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1f6bb8be1e5532ad",
+   "document_id": "doc-6961a7a90f4eb42451d4",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Leslie K. Dunman",
+   "person_id": "p-00115",
+   "resolution": "name",
+   "counterparty": "ACCT-377540027400",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Leslie K. Dunman",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c2c75038281b11ad",
+   "document_id": "doc-6961a7a90f4eb42451d4",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-377540027400",
+   "value": "3729 Cedar Street; Brightwater",
+   "date": null,
+   "quote": "Holder address: 3729 Cedar Street; Brightwater",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5352edbb66ea2c64",
+   "document_id": "doc-6961a7a90f4eb42451d4",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-377540027400",
+   "value": "Vexington Bank",
+   "date": null,
+   "quote": "Bank: Vexington Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

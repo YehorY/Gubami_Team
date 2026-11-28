@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-af5967899f9c743223cd",
+ "filename": "bank_change_history-p-00198.csv",
+ "sha256": "ec0c67f0bc43b0bd392e5fbf9aa128825b615c1515f39e4ab3bca7c310300d50",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-311ea7bee56d86e6",
+   "document_id": "doc-af5967899f9c743223cd",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00198",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-33656ad7937f8526",
+   "document_id": "doc-af5967899f9c743223cd",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Clara Y. Whitson",
+   "person_id": "p-00198",
+   "resolution": "id",
+   "counterparty": "p-00198",
+   "value": "158341",
+   "date": null,
+   "quote": "Employee number: 158341",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4860753e62a79793",
+   "document_id": "doc-af5967899f9c743223cd",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Clara Y. Whitson",
+   "person_id": "p-00198",
+   "resolution": "id",
+   "counterparty": "p-00198",
+   "value": null,
+   "date": null,
+   "quote": "Name: Clara Y. Whitson",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8f7f63dd9cecf964",
+   "document_id": "doc-af5967899f9c743223cd",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Clara Y. Whitson",
+   "person_id": "p-00198",
+   "resolution": "id",
+   "counterparty": "p-00198",
+   "value": "p-00198",
+   "date": null,
+   "quote": "Person ID: p-00198",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

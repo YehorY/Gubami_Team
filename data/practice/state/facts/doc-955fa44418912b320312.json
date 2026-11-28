@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-955fa44418912b320312",
+ "filename": "account_holder-ACCT-480863300309.html",
+ "sha256": "1fc9de72f21c4b6e404f68b2b134a71eb97e5bda4b54ba8a6a24f72b6ec29af3",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-d90a32581aaf4421",
+   "document_id": "doc-955fa44418912b320312",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-480863300309",
+   "value": "ACCT-480863300309",
+   "date": null,
+   "quote": "Account: ACCT-480863300309",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-daa210445a626470",
+   "document_id": "doc-955fa44418912b320312",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Jundale Power Systems Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-480863300309",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Jundale Power Systems Ltd",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fe4e6d2023c23125",
+   "document_id": "doc-955fa44418912b320312",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-480863300309",
+   "value": "3662 Harbor Avenue; Ashby Cross",
+   "date": null,
+   "quote": "Holder address: 3662 Harbor Avenue; Ashby Cross",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ceb714b0a2cc7fd8",
+   "document_id": "doc-955fa44418912b320312",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-480863300309",
+   "value": "Kettering Union Bank",
+   "date": null,
+   "quote": "Bank: Kettering Union Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

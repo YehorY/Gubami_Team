@@ -1,0 +1,244 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-9b824d2c46e403a13d3f",
+ "filename": "supplier_invoice-511.html",
+ "sha256": "dc8d03b3b51e636c27ede809e122c53cd266b61ddd0e77e65ec2fd19dae1304c",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-2e8bea7f284838e7",
+   "document_id": "doc-9b824d2c46e403a13d3f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Zimdale Actuators Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "431761",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Zimdale Actuators Inc",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1984bb427a6e7bbb",
+   "document_id": "doc-9b824d2c46e403a13d3f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "431761",
+   "value": "PO-60282",
+   "date": null,
+   "quote": "Purchase order: PO-60282",
+   "locator": "cell \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9c043febd497ac33",
+   "document_id": "doc-9b824d2c46e403a13d3f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "431761",
+   "value": "15 days",
+   "date": null,
+   "quote": "Payment terms: 15 days",
+   "locator": "cell \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0ef477f9c9120839",
+   "document_id": "doc-9b824d2c46e403a13d3f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "431761",
+   "value": "431761",
+   "date": null,
+   "quote": "No.: 431761",
+   "locator": "inline \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-998c08af5a5ed592",
+   "document_id": "doc-9b824d2c46e403a13d3f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "431761",
+   "value": "2025-01-06",
+   "date": "2025-01-06",
+   "quote": "Date: January 6, 2025",
+   "locator": "inline \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c909247526b8c606",
+   "document_id": "doc-9b824d2c46e403a13d3f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "431761",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8a601eeb3fc4951b",
+   "document_id": "doc-9b824d2c46e403a13d3f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "431761",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-98d0643db2f94c97",
+   "document_id": "doc-9b824d2c46e403a13d3f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "431761",
+   "value": "101113.40",
+   "date": null,
+   "quote": "Total due: USD 101,113.40",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3d6461c87c06e4d0",
+   "document_id": "doc-9b824d2c46e403a13d3f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "431761",
+   "value": "S00099-05",
+   "date": null,
+   "quote": "S00099-05 | Linear actuator Series 2 | 1471 each | 67.07 | 98,659.97",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00099-05",
+    "Description": "Linear actuator Series 2",
+    "Quantity": "1471 each",
+    "Unit price": "67.07",
+    "Amount": "98659.97"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6f37b8720b0f9d60",
+   "document_id": "doc-9b824d2c46e403a13d3f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "431761",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 2,453.43 | 2,453.43",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "2453.43",
+    "Amount": "2453.43"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

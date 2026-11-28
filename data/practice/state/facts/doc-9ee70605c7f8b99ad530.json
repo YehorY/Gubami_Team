@@ -1,0 +1,323 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-9ee70605c7f8b99ad530",
+ "filename": "registry_extract-REG-23847667.html",
+ "sha256": "059d414c626b6ecadd2c2da544ae26016629d38475bf87040fce48eee4b97e39",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-0cd2a6c36c5a079f",
+   "document_id": "doc-9ee70605c7f8b99ad530",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Brannock",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-23847667",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Brannock",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4eb4c75e9e7f8e36",
+   "document_id": "doc-9ee70605c7f8b99ad530",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-23847667",
+   "value": "REG-23847667",
+   "date": null,
+   "quote": "Registration number: REG-23847667",
+   "locator": "div \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e669073f568787ce",
+   "document_id": "doc-9ee70605c7f8b99ad530",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Monstone Deep Space Mining Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-23847667",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Monstone Deep Space Mining Corp",
+   "locator": "cell \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f07d2eab3611cfe7",
+   "document_id": "doc-9ee70605c7f8b99ad530",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-23847667",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "cell \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ff1f13a238b9a033",
+   "document_id": "doc-9ee70605c7f8b99ad530",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-23847667",
+   "value": "State of Brannock",
+   "date": null,
+   "quote": "Jurisdiction: State of Brannock",
+   "locator": "cell \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e8078596bc3d78c7",
+   "document_id": "doc-9ee70605c7f8b99ad530",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-23847667",
+   "value": "2021-12-23",
+   "date": "2021-12-23",
+   "quote": "Incorporated on: 23 Dec 2021",
+   "locator": "cell \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6e1767030a4a7b29",
+   "document_id": "doc-9ee70605c7f8b99ad530",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-23847667",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "cell \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ccf0845002e14588",
+   "document_id": "doc-9ee70605c7f8b99ad530",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-23847667",
+   "value": "8635 Mill Street; Port Sorrel",
+   "date": null,
+   "quote": "Registered address: 8635 Mill Street; Port Sorrel",
+   "locator": "cell \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ff3edf10d9178f9d",
+   "document_id": "doc-9ee70605c7f8b99ad530",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Dana D. Weswell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Monstone Deep Space Mining Corp",
+   "value": "50 percent",
+   "date": "2021-12-23",
+   "quote": "Dana D. Weswell | 50 percent | 23 Dec 2021",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Dana D. Weswell",
+    "Holding": "50 percent",
+    "Since": "2021-12-23"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f9c4579026b4cf1e",
+   "document_id": "doc-9ee70605c7f8b99ad530",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Pavel K. Garwell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Monstone Deep Space Mining Corp",
+   "value": "50 percent",
+   "date": "2021-12-23",
+   "quote": "Pavel K. Garwell | 50 percent | 23 Dec 2021",
+   "locator": "lines \"Shareholders\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Pavel K. Garwell",
+    "Holding": "50 percent",
+    "Since": "2021-12-23"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4df74fab25101578",
+   "document_id": "doc-9ee70605c7f8b99ad530",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Dana D. Weswell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Monstone Deep Space Mining Corp",
+   "value": "director",
+   "date": "2021-12-23",
+   "quote": "Dana D. Weswell | director | 23 Dec 2021",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Dana D. Weswell",
+    "Role": "director",
+    "Appointed on": "2021-12-23"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-40b3d10a005ea1d2",
+   "document_id": "doc-9ee70605c7f8b99ad530",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-23847667",
+   "value": "director",
+   "date": null,
+   "quote": "Role: director",
+   "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-91a43626d66609c2",
+   "document_id": "doc-9ee70605c7f8b99ad530",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-23847667",
+   "value": "2021-12-23",
+   "date": "2021-12-23",
+   "quote": "Appointed on: 23 Dec 2021",
+   "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

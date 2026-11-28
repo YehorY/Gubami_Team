@@ -1,0 +1,350 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-311e8f99385c520263d9",
+ "filename": "registry_extract-REG-66079590.pdf",
+ "sha256": "f31806b98c53c01e747eb5f6e505f27ac69ccc3c94a08517de7494a5c2527408",
+ "llm_pending": true,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-bfa67e942b0e1439",
+   "document_id": "doc-311e8f99385c520263d9",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "REGISTRAR OF COMPANIES, STATE OF MERROW",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-66079590",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: REGISTRAR OF COMPANIES, STATE OF MERROW",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a3c4015ef0094468",
+   "document_id": "doc-311e8f99385c520263d9",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-66079590",
+   "value": "REG-66079590",
+   "date": null,
+   "quote": "Registration number: REG-66079590",
+   "locator": "page 1 line 5",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0bc0953b88702075",
+   "document_id": "doc-311e8f99385c520263d9",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "party",
+   "label": "ENTITY",
+   "subject_name": "Ternport Composites Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-66079590",
+   "value": null,
+   "date": null,
+   "quote": "ENTITY: Ternport Composites Co",
+   "locator": "page 1 line 11",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-538df4319efcaaa8",
+   "document_id": "doc-311e8f99385c520263d9",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "field",
+   "label": "LEGAL FORM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-66079590",
+   "value": "Corporation",
+   "date": null,
+   "quote": "LEGAL FORM: Corporation",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8b03d6c3d7b92fd7",
+   "document_id": "doc-311e8f99385c520263d9",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "field",
+   "label": "JURISDICTION",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-66079590",
+   "value": "State of Merrow",
+   "date": null,
+   "quote": "JURISDICTION: State of Merrow",
+   "locator": "page 1 line 17",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ef01aacc3aa373d6",
+   "document_id": "doc-311e8f99385c520263d9",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "date",
+   "label": "INCORPORATED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-66079590",
+   "value": "2003-01-19",
+   "date": "2003-01-19",
+   "quote": "INCORPORATED ON: 19 Jan 2003",
+   "locator": "page 1 line 20",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-78a2b1d37261f528",
+   "document_id": "doc-311e8f99385c520263d9",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "field",
+   "label": "STATUS",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-66079590",
+   "value": "active",
+   "date": null,
+   "quote": "STATUS: active",
+   "locator": "page 1 line 23",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cec3335ee443c38c",
+   "document_id": "doc-311e8f99385c520263d9",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "address",
+   "label": "REGISTERED ADDRESS",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-66079590",
+   "value": "8612 Birch Lane; Dunmore",
+   "date": null,
+   "quote": "REGISTERED ADDRESS: 8612 Birch Lane; Dunmore",
+   "locator": "page 1 line 26",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-56dfdbbe2723863d",
+   "document_id": "doc-311e8f99385c520263d9",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-66079590",
+   "value": "REG-66079590",
+   "date": null,
+   "quote": "Registration number: REG-66079590",
+   "locator": "page 1 line 57",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-421db82670a62efd",
+   "document_id": "doc-311e8f99385c520263d9",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "owner_of",
+   "label": "NAME",
+   "subject_name": "Fatima H. Halwick",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Ternport Composites Co",
+   "value": "100 percent",
+   "date": "2003-01-19",
+   "quote": "Fatima H. Halwick | 100 percent | 19 Jan 2003",
+   "locator": "page 1 table \"SHAREHOLDERS\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Fatima H. Halwick",
+    "HOLDING": "100 percent",
+    "SINCE": "2003-01-19"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-e8bc53cfe8544c0a",
+   "document_id": "doc-311e8f99385c520263d9",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "field",
+   "label": "HOLDING",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-66079590",
+   "value": "100 percent",
+   "date": null,
+   "quote": "HOLDING: 100 percent",
+   "locator": "page 1 table \"SHAREHOLDERS\" row 1 col \"HOLDING\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d9a1fa5c71594b35",
+   "document_id": "doc-311e8f99385c520263d9",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "date",
+   "label": "SINCE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-66079590",
+   "value": "2003-01-19",
+   "date": "2003-01-19",
+   "quote": "SINCE: 19 Jan 2003",
+   "locator": "page 1 table \"SHAREHOLDERS\" row 1 col \"SINCE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-99ea0d086922051c",
+   "document_id": "doc-311e8f99385c520263d9",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "director",
+   "label": "NAME",
+   "subject_name": "Fatima H. Halwick",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Ternport Composites Co",
+   "value": "director",
+   "date": "2003-01-19",
+   "quote": "Fatima H. Halwick | director | 19 Jan 2003",
+   "locator": "page 1 table \"DIRECTORS AND OFFICERS\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Fatima H. Halwick",
+    "ROLE": "director",
+    "APPOINTED ON": "2003-01-19"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-ea52b842c5f49690",
+   "document_id": "doc-311e8f99385c520263d9",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "field",
+   "label": "ROLE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-66079590",
+   "value": "director",
+   "date": null,
+   "quote": "ROLE: director",
+   "locator": "page 1 table \"DIRECTORS AND OFFICERS\" row 1 col \"ROLE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2b52eb31b8bab17f",
+   "document_id": "doc-311e8f99385c520263d9",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "date",
+   "label": "APPOINTED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-66079590",
+   "value": "2003-01-19",
+   "date": "2003-01-19",
+   "quote": "APPOINTED ON: 19 Jan 2003",
+   "locator": "page 1 table \"DIRECTORS AND OFFICERS\" row 1 col \"APPOINTED ON\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-0729d4b0254d6fb9cfdd",
+ "filename": "goods_receipt-13887.html",
+ "sha256": "e6d8ee0afab8c2cfb5f7b7728f86492a542ed0865975369936e4fb7a106f0360",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-b4e76feac5d3bb01",
+   "document_id": "doc-0729d4b0254d6fb9cfdd",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62459",
+   "value": "PO-62459",
+   "date": null,
+   "quote": "Purchase order: PO-62459",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f0f62039320ff481",
+   "document_id": "doc-0729d4b0254d6fb9cfdd",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62459",
+   "value": "2025-05-07",
+   "date": "2025-05-07",
+   "quote": "Accepted on: 2025-05-07",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3dc69ed8fedbfd87",
+   "document_id": "doc-0729d4b0254d6fb9cfdd",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Pellwell Fasteners Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62459",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Pellwell Fasteners Ltd",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6404197c8dc51120",
+   "document_id": "doc-0729d4b0254d6fb9cfdd",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62459",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-57c075ad30c469ca",
+   "document_id": "doc-0729d4b0254d6fb9cfdd",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "PO-62459",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Emil K. Merwood (p-00339)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-989de60066e81033e9f6",
+ "filename": "account_holder-ACCT-646935011839.html",
+ "sha256": "7fdccaf72e2c084a7b4aa9c2b01333e3e01b1b7de11d2f64efc0475b4df3ecdb",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-e62ac80cbc57613d",
+   "document_id": "doc-989de60066e81033e9f6",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0017876"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-646935011839",
+   "value": "ACCT-646935011839",
+   "date": null,
+   "quote": "Account: ACCT-646935011839",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d012a88244ee37ac",
+   "document_id": "doc-989de60066e81033e9f6",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0017876"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Quinn D. Halworth",
+   "person_id": "p-00178",
+   "resolution": "name",
+   "counterparty": "ACCT-646935011839",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Quinn D. Halworth",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-403eec95f79cd077",
+   "document_id": "doc-989de60066e81033e9f6",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0017876"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-646935011839",
+   "value": "5006 Quarry Avenue; Kettering Falls",
+   "date": null,
+   "quote": "Holder address: 5006 Quarry Avenue; Kettering Falls",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bab5210f49ac7bc8",
+   "document_id": "doc-989de60066e81033e9f6",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0017876"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-646935011839",
+   "value": "Marlow National Bank",
+   "date": null,
+   "quote": "Bank: Marlow National Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

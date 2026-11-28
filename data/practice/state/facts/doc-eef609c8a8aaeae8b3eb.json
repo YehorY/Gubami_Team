@@ -1,0 +1,354 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-eef609c8a8aaeae8b3eb",
+ "filename": "registry_extract-REG-50670512.pdf",
+ "sha256": "c1bc2196c57cffa29a60e842c632a24a1e914edec93250fcbf3ded4c995d4e90",
+ "llm_pending": true,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-19f8397271f1fb3f",
+   "document_id": "doc-eef609c8a8aaeae8b3eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017409"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Tessaly",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-50670512",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Tessaly",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0f8033b98ec8559c",
+   "document_id": "doc-eef609c8a8aaeae8b3eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017409"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-50670512",
+   "value": "REG-50670512",
+   "date": null,
+   "quote": "Registration number: REG-50670512",
+   "locator": "page 1 line 4",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-14253d303ecb5b05",
+   "document_id": "doc-eef609c8a8aaeae8b3eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017409"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Cambar Agency",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-50670512",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Cambar Agency",
+   "locator": "page 1 line 10",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-d9d8cbb861df100f",
+   "document_id": "doc-eef609c8a8aaeae8b3eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017409"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-50670512",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "page 1 line 13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-95c88d5b949905bb",
+   "document_id": "doc-eef609c8a8aaeae8b3eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017409"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-50670512",
+   "value": "State of Tessaly",
+   "date": null,
+   "quote": "Jurisdiction: State of Tessaly",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-02a550a715be5791",
+   "document_id": "doc-eef609c8a8aaeae8b3eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017409"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-50670512",
+   "value": "2022-07-06",
+   "date": "2022-07-06",
+   "quote": "Incorporated on: 06 Jul 2022",
+   "locator": "page 1 line 19",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7d8da74a2c8c351b",
+   "document_id": "doc-eef609c8a8aaeae8b3eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017409"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-50670512",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "page 1 line 22",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d23683ff7fe73486",
+   "document_id": "doc-eef609c8a8aaeae8b3eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017409"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-50670512",
+   "value": "1594 Meadow Avenue; Kettering Falls",
+   "date": null,
+   "quote": "Registered address: 1594 Meadow Avenue; Kettering Falls",
+   "locator": "page 1 line 25",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5719f0f836d93d13",
+   "document_id": "doc-eef609c8a8aaeae8b3eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017409"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-50670512",
+   "value": "REG-50670512",
+   "date": null,
+   "quote": "Registration number: REG-50670512",
+   "locator": "page 1 line 56",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3e906288aff93e3c",
+   "document_id": "doc-eef609c8a8aaeae8b3eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017409"
+   ],
+   "kind": "line",
+   "label": "NAME",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-50670512",
+   "value": "Felix Y. Greenbrook",
+   "date": "2022-07-06",
+   "quote": "Felix Y. Greenbrook | 100 percent | 06 Jul 2022",
+   "locator": "page 1 table 31 row 1",
+   "details": {
+    "NAME": "Felix Y. Greenbrook",
+    "HOLDING": "100 percent",
+    "SINCE": "2022-07-06"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-24dce0fd5f95ea13",
+   "document_id": "doc-eef609c8a8aaeae8b3eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017409"
+   ],
+   "kind": "line",
+   "label": "NAME",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-50670512",
+   "value": "Managers and officers",
+   "date": null,
+   "quote": "Managers and officers |  | ",
+   "locator": "page 1 table 31 row 2",
+   "details": {
+    "NAME": "Managers and officers",
+    "HOLDING": "",
+    "SINCE": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5a42f60bc7fefad0",
+   "document_id": "doc-eef609c8a8aaeae8b3eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017409"
+   ],
+   "kind": "field",
+   "label": "NAME",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-50670512",
+   "value": "Felix Y. Greenbrook",
+   "date": null,
+   "quote": "NAME: Felix Y. Greenbrook",
+   "locator": "page 1 table 39 row 1 col \"NAME\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-61da8b03613d0691",
+   "document_id": "doc-eef609c8a8aaeae8b3eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017409"
+   ],
+   "kind": "field",
+   "label": "ROLE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-50670512",
+   "value": "manager",
+   "date": null,
+   "quote": "ROLE: manager",
+   "locator": "page 1 table 39 row 1 col \"ROLE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-22c96caf23be997c",
+   "document_id": "doc-eef609c8a8aaeae8b3eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017409"
+   ],
+   "kind": "date",
+   "label": "APPOINTED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-50670512",
+   "value": "2022-07-06",
+   "date": "2022-07-06",
+   "quote": "APPOINTED ON: 06 Jul 2022",
+   "locator": "page 1 table 39 row 1 col \"APPOINTED ON\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4c3e422cf6cbe073",
+   "document_id": "doc-eef609c8a8aaeae8b3eb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0017409"
+   ],
+   "kind": "line",
+   "label": "NAME",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-50670512",
+   "value": "Felix Y. Greenbrook",
+   "date": "2022-07-06",
+   "quote": "Felix Y. Greenbrook | manager | 06 Jul 2022",
+   "locator": "page 1 table 39 row 1",
+   "details": {
+    "NAME": "Felix Y. Greenbrook",
+    "ROLE": "manager",
+    "APPOINTED ON": "2022-07-06"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

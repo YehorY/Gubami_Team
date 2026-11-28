@@ -1,0 +1,188 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-b8244465423d62148047",
+ "filename": "payment_confirmation-31348.pdf",
+ "sha256": "79f9764b5926e49a908b34a78248f0f831b7caacc083c19666c8edafdc41eb24",
+ "llm_pending": true,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-b49a76e48e4a89f3",
+   "document_id": "doc-b8244465423d62148047",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Dunmore Credit Bank",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0396-00052",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Dunmore Credit Bank",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-879134ab72006ee8",
+   "document_id": "doc-b8244465423d62148047",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "field",
+   "label": "Reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0396-00052",
+   "value": "PAYREF-0396-00052",
+   "date": null,
+   "quote": "Reference: PAYREF-0396-00052",
+   "locator": "page 1 line 12",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-be2cb812a3fd216e",
+   "document_id": "doc-b8244465423d62148047",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "date",
+   "label": "Value date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0396-00052",
+   "value": "2025-10-07",
+   "date": "2025-10-07",
+   "quote": "Value date: October 7, 2025",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fcb8d3f1fec72d25",
+   "document_id": "doc-b8244465423d62148047",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0396-00052",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Anron Manufacturing, Inc.",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-ccf270cadafb0f9d",
+   "document_id": "doc-b8244465423d62148047",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "bank_account",
+   "label": "Debited account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0396-00052",
+   "value": "ACCT-124220711502",
+   "date": null,
+   "quote": "Debited account: ACCT-124220711502",
+   "locator": "page 1 line 20",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7c25d2020d011f78",
+   "document_id": "doc-b8244465423d62148047",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "beneficiary",
+   "label": "Beneficiary name",
+   "subject_name": "Paxbridge Legal Services Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0396-00052",
+   "value": null,
+   "date": null,
+   "quote": "Beneficiary name: Paxbridge Legal Services Co",
+   "locator": "page 1 line 22",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-9899d8d255ed7f0f",
+   "document_id": "doc-b8244465423d62148047",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "payee_account",
+   "label": "Beneficiary account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0396-00052",
+   "value": "ACCT-907899154782",
+   "date": null,
+   "quote": "Beneficiary account: ACCT-907899154782",
+   "locator": "page 1 line 24",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-94a618bc316991ea",
+   "document_id": "doc-b8244465423d62148047",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "field",
+   "label": "Beneficiary bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0396-00052",
+   "value": "Dunmore Credit Bank",
+   "date": null,
+   "quote": "Beneficiary bank: Dunmore Credit Bank",
+   "locator": "page 1 line 26",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

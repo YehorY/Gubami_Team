@@ -1,0 +1,144 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-eb17d038c88d0d769ea9",
+ "filename": "payee_setup-ACCT-480863300309.html",
+ "sha256": "e507c90696aa250439846c6e544592e9c8963342cff3e2b2af20a11d7fb0edfe",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-bd501644c8c4d484",
+   "document_id": "doc-eb17d038c88d0d769ea9",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-480863300309",
+   "value": "ACCT-480863300309",
+   "date": null,
+   "quote": "Account: ACCT-480863300309",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-73ce30875baf8865",
+   "document_id": "doc-eb17d038c88d0d769ea9",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Jundale Power Systems Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-480863300309",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Jundale Power Systems Ltd",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0d11769546832377",
+   "document_id": "doc-eb17d038c88d0d769ea9",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-480863300309",
+   "value": "3662 Harbor Avenue; Ashby Cross",
+   "date": null,
+   "quote": "Address as keyed: 3662 Harbor Avenue; Ashby Cross",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-00b93c3d489b4563",
+   "document_id": "doc-eb17d038c88d0d769ea9",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-480863300309",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-039dea844ecca45f",
+   "document_id": "doc-eb17d038c88d0d769ea9",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-480863300309",
+   "value": "2025-03-04",
+   "date": "2025-03-04",
+   "quote": "First paid on: 2025-03-04",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6781fc6d27ed9679",
+   "document_id": "doc-eb17d038c88d0d769ea9",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-480863300309",
+   "value": "GJ-2025-0006549",
+   "date": null,
+   "quote": "First payment: GJ-2025-0006549",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

@@ -1,0 +1,262 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-11a61d7946e6dc61f50a",
+ "filename": "entry_change_history-17275.csv",
+ "sha256": "5f3db9973022d7ce07a98a25f808358c2b081f901a5fec4c5004beb141712a19",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-aac7473bfd403cff",
+   "document_id": "doc-11a61d7946e6dc61f50a",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0017275"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0017275",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d884867af4c6a062",
+   "document_id": "doc-11a61d7946e6dc61f50a",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0017275"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0017275",
+   "value": "GJ-2025-0017275",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0017275",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-808cc35749b159bd",
+   "document_id": "doc-11a61d7946e6dc61f50a",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0017275"
+   ],
+   "kind": "field",
+   "label": "Records",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0017275",
+   "value": "GJ-2025-0017275",
+   "date": null,
+   "quote": "Records: GJ-2025-0017275",
+   "locator": "header \"Records\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3ceff01ef4cba961",
+   "document_id": "doc-11a61d7946e6dc61f50a",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0017275"
+   ],
+   "kind": "field",
+   "label": "Further changes",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0017275",
+   "value": "no",
+   "date": null,
+   "quote": "Further changes: no",
+   "locator": "header \"Further changes\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eef4c482f9d9c0f0",
+   "document_id": "doc-11a61d7946e6dc61f50a",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0017275"
+   ],
+   "kind": "date",
+   "label": "Changed at",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0017275",
+   "value": "2025-06-05T12:15",
+   "date": "2025-06-05",
+   "quote": "Changed at: 2025-06-05 12:15",
+   "locator": "table 1 row 1 col \"Changed at\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0282a117de80754c",
+   "document_id": "doc-11a61d7946e6dc61f50a",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0017275"
+   ],
+   "kind": "changed_by",
+   "label": "Changed by",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "GJ-2025-0017275",
+   "value": "approval",
+   "date": "2025-06-05",
+   "quote": "2025-06-05 12:15 | Kofi D. Mercombe (p-00197) | GJ-2025-0017275 | manual_journals | approval | pending | approved as p-00197",
+   "locator": "table 1 row 1 col \"Changed by\"",
+   "details": {
+    "Changed at": "2025-06-05T12:15",
+    "Changed by": "Kofi D. Mercombe (p-00197)",
+    "Record": "GJ-2025-0017275",
+    "Record type": "manual_journals",
+    "Field": "approval",
+    "Old value": "pending",
+    "New value": "approved as p-00197"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6d4cdd14f6ef6749",
+   "document_id": "doc-11a61d7946e6dc61f50a",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0017275"
+   ],
+   "kind": "field",
+   "label": "Record",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0017275",
+   "value": "GJ-2025-0017275",
+   "date": null,
+   "quote": "Record: GJ-2025-0017275",
+   "locator": "table 1 row 1 col \"Record\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8c91dacb8b0b582e",
+   "document_id": "doc-11a61d7946e6dc61f50a",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0017275"
+   ],
+   "kind": "field",
+   "label": "Record type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0017275",
+   "value": "manual_journals",
+   "date": null,
+   "quote": "Record type: manual_journals",
+   "locator": "table 1 row 1 col \"Record type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1c70719a6fe35d1d",
+   "document_id": "doc-11a61d7946e6dc61f50a",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0017275"
+   ],
+   "kind": "field",
+   "label": "Field",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0017275",
+   "value": "approval",
+   "date": null,
+   "quote": "Field: approval",
+   "locator": "table 1 row 1 col \"Field\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-322f3ffcb472003d",
+   "document_id": "doc-11a61d7946e6dc61f50a",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0017275"
+   ],
+   "kind": "field",
+   "label": "Old value",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0017275",
+   "value": "pending",
+   "date": null,
+   "quote": "Old value: pending",
+   "locator": "table 1 row 1 col \"Old value\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9be82b927caea4a5",
+   "document_id": "doc-11a61d7946e6dc61f50a",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0017275"
+   ],
+   "kind": "field",
+   "label": "New value",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0017275",
+   "value": "approved as p-00197",
+   "date": null,
+   "quote": "New value: approved as p-00197",
+   "locator": "table 1 row 1 col \"New value\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

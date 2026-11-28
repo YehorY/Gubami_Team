@@ -1,0 +1,256 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-d529612dfb0fbdb7245f",
+ "filename": "supplier_invoice-25081.html",
+ "sha256": "9ffb8a54da6017f18cf3faacc2d1b246575bbefadd2909ae60d4b6281b572546",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-a7bfdeff28e00412",
+   "document_id": "doc-d529612dfb0fbdb7245f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN554377",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-217a158645b7600a",
+   "document_id": "doc-d529612dfb0fbdb7245f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN554377",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ccd2e2dab86ff77c",
+   "document_id": "doc-d529612dfb0fbdb7245f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN554377",
+   "value": "2025-08-08",
+   "date": "2025-08-08",
+   "quote": "Date: 08 Aug 2025",
+   "locator": "table.kv row \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-baec04b9b0dd7cf8",
+   "document_id": "doc-d529612dfb0fbdb7245f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN554377",
+   "value": "PO-64234",
+   "date": null,
+   "quote": "Purchase order: PO-64234",
+   "locator": "table.kv row \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-477cd3d64e3bd59f",
+   "document_id": "doc-d529612dfb0fbdb7245f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN554377",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1d592acf5526d831",
+   "document_id": "doc-d529612dfb0fbdb7245f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN554377",
+   "value": "48853.84",
+   "date": null,
+   "quote": "Total due: USD 48,853.84",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e1412d044a9922f6",
+   "document_id": "doc-d529612dfb0fbdb7245f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN554377",
+   "value": "S00107-05",
+   "date": null,
+   "quote": "S00107-05 | Bellows seal Standard | 338 each | 79.89 | 27,002.82",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00107-05",
+    "Description": "Bellows seal Standard",
+    "Quantity": "338 each",
+    "Unit price": "79.89",
+    "Amount": "27002.82"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b57ea938abdd2396",
+   "document_id": "doc-d529612dfb0fbdb7245f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN554377",
+   "value": "S00107-01",
+   "date": null,
+   "quote": "S00107-01 | Flange gasket Type B | 897 box | 13.81 | 12,387.57",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00107-01",
+    "Description": "Flange gasket Type B",
+    "Quantity": "897 box",
+    "Unit price": "13.81",
+    "Amount": "12387.57"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dd2efa4f0dd27ff2",
+   "document_id": "doc-d529612dfb0fbdb7245f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN554377",
+   "value": "S00107-02",
+   "date": null,
+   "quote": "S00107-02 | Elastomer O-ring set Series 4 | 694 box | 13.62 | 9,452.28",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00107-02",
+    "Description": "Elastomer O-ring set Series 4",
+    "Quantity": "694 box",
+    "Unit price": "13.62",
+    "Amount": "9452.28"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ff125386f820fbe5",
+   "document_id": "doc-d529612dfb0fbdb7245f",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN554377",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 11.17 | 11.17",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "11.17",
+    "Amount": "11.17"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

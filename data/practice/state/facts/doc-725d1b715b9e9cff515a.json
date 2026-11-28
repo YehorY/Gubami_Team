@@ -1,0 +1,244 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-725d1b715b9e9cff515a",
+ "filename": "supplier_invoice-28949.pdf",
+ "sha256": "2269901f49ada162cb77e822c488715874d1890006908e904ab013887cbe43d2",
+ "llm_pending": true,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-312cdf975ac8410f",
+   "document_id": "doc-725d1b715b9e9cff515a",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Paxbridge Legal Services Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64558",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "Issuer: Paxbridge Legal Services Co (REG-13394393)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0a90004fbd51acb0",
+   "document_id": "doc-725d1b715b9e9cff515a",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64558",
+   "value": "2025-09-01",
+   "date": "2025-09-01",
+   "quote": "Date: 2025-09-01",
+   "locator": "page 1 line 9",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fa4eafc2262b7b3a",
+   "document_id": "doc-725d1b715b9e9cff515a",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "party",
+   "label": "FROM",
+   "subject_name": "1577 Station Street",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64558",
+   "value": null,
+   "date": null,
+   "quote": "FROM: 1577 Station Street",
+   "locator": "page 1 line 9-10",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-b2bc39d9fd669f6b",
+   "document_id": "doc-725d1b715b9e9cff515a",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "party",
+   "label": "BILL TO",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64558",
+   "value": null,
+   "date": null,
+   "quote": "BILL TO: Anron Manufacturing, Inc.",
+   "locator": "page 1 line 9-10",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-bb0ccceb59cdb6f2",
+   "document_id": "doc-725d1b715b9e9cff515a",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64558",
+   "value": "PO-64558",
+   "date": null,
+   "quote": "Purchase order: PO-64558",
+   "locator": "page 1 line 10",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a9ab9c4b92f28260",
+   "document_id": "doc-725d1b715b9e9cff515a",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "field",
+   "label": "Tolland",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64558",
+   "value": "7751 Birch Road",
+   "date": null,
+   "quote": "Tolland: 7751 Birch Road",
+   "locator": "page 1 line 11",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1fdf2af6788c1a41",
+   "document_id": "doc-725d1b715b9e9cff515a",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64558",
+   "value": "15 days",
+   "date": null,
+   "quote": "Payment terms: 15 days",
+   "locator": "page 1 line 12",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-09427f540bfbae37",
+   "document_id": "doc-725d1b715b9e9cff515a",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "amount",
+   "label": "TOTAL DUE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64558",
+   "value": "12426.79",
+   "date": null,
+   "quote": "TOTAL DUE: USD 12,426.79",
+   "locator": "page 1 line 27",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-10f3ec254d2b3734",
+   "document_id": "doc-725d1b715b9e9cff515a",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64558",
+   "value": "S00089-01",
+   "date": null,
+   "quote": "S00089-01 | Filing fee | 22 job | 559.64 | 12,312.08",
+   "locator": "page 1 table 18 row 1",
+   "details": {
+    "ITEM": "S00089-01",
+    "DESCRIPTION": "Filing fee",
+    "QUANTITY": "22 job",
+    "UNIT PRICE": "559.64",
+    "AMOUNT": "12312.08"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fe4ad300d4d39928",
+   "document_id": "doc-725d1b715b9e9cff515a",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64558",
+   "value": "EXP",
+   "date": null,
+   "quote": "EXP | Expenses recharged | 1 lot | 114.71 | 114.71",
+   "locator": "page 1 table 18 row 2",
+   "details": {
+    "ITEM": "EXP",
+    "DESCRIPTION": "Expenses recharged",
+    "QUANTITY": "1 lot",
+    "UNIT PRICE": "114.71",
+    "AMOUNT": "114.71"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-159aec797b280fa9c6a0",
+ "filename": "ap_voucher-511.html",
+ "sha256": "e256584a19de86559fc561eb0d547eb2214997edaa6e3b52d9b23f47f1a7d2d8",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-b96eb1381d2905d3",
+   "document_id": "doc-159aec797b280fa9c6a0",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0000511",
+   "value": "GJ-2025-0000511",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0000511",
+   "locator": "ref \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f3765b5f0b7aaeb1",
+   "document_id": "doc-159aec797b280fa9c6a0",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "date",
+   "label": "Invoice date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0000511",
+   "value": "2025-01-06",
+   "date": "2025-01-06",
+   "quote": "Invoice date: 2025-01-06",
+   "locator": "cell \"Invoice date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e0623fa6ff6a1e98",
+   "document_id": "doc-159aec797b280fa9c6a0",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Zimdale Actuators Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0000511",
+   "value": "supplier-00099",
+   "date": null,
+   "quote": "Supplier: Zimdale Actuators Inc (supplier-00099)",
+   "locator": "cell \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-461179f8367732b1",
+   "document_id": "doc-159aec797b280fa9c6a0",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "field",
+   "label": "Supplier invoice",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0000511",
+   "value": "431761",
+   "date": null,
+   "quote": "Supplier invoice: 431761",
+   "locator": "cell \"Supplier invoice\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a6430cd0ad714190",
+   "document_id": "doc-159aec797b280fa9c6a0",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0000511",
+   "value": "PO-60282",
+   "date": null,
+   "quote": "Purchase order: PO-60282",
+   "locator": "cell \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dfbde8d3f96666d6",
+   "document_id": "doc-159aec797b280fa9c6a0",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "amount",
+   "label": "Invoice amount",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0000511",
+   "value": "101113.40",
+   "date": null,
+   "quote": "Invoice amount: 101,113.40",
+   "locator": "cell \"Invoice amount\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-09b391a6d0e30165",
+   "document_id": "doc-159aec797b280fa9c6a0",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "field",
+   "label": "Duplicate check result",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0000511",
+   "value": "clear",
+   "date": null,
+   "quote": "Duplicate check result: clear",
+   "locator": "cell \"Duplicate check result\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

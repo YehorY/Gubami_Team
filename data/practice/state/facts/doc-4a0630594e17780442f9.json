@@ -1,0 +1,222 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-4a0630594e17780442f9",
+ "filename": "sales_order-41419.html",
+ "sha256": "9ef4c767f333e699de6ab943396f161b835ec4aaf36f4ebfb9c3452ef0befa15",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-7a4384ae3cd360f1",
+   "document_id": "doc-4a0630594e17780442f9",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636515",
+   "value": "SO-636515",
+   "date": null,
+   "quote": "Sales order: SO-636515",
+   "locator": "ref \"Sales order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0a8cf7630306b00d",
+   "document_id": "doc-4a0630594e17780442f9",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "party",
+   "label": "Customer",
+   "subject_name": "Monstone Deep Space Mining Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636515",
+   "value": "customer-000389",
+   "date": null,
+   "quote": "Customer: Monstone Deep Space Mining Corp (customer-000389)",
+   "locator": "cell \"Customer\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-614bea3eb5cd97da",
+   "document_id": "doc-4a0630594e17780442f9",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "field",
+   "label": "Customer order reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636515",
+   "value": "CPO-413209",
+   "date": null,
+   "quote": "Customer order reference: CPO-413209",
+   "locator": "cell \"Customer order reference\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-43a1b6601c5a9523",
+   "document_id": "doc-4a0630594e17780442f9",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "field",
+   "label": "Order type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636515",
+   "value": "goods",
+   "date": null,
+   "quote": "Order type: goods",
+   "locator": "cell \"Order type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-47879febb4ef01dd",
+   "document_id": "doc-4a0630594e17780442f9",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "sales_rep",
+   "label": "Sales representative",
+   "subject_name": "Rafael N. Blackmore",
+   "person_id": "p-00010",
+   "resolution": "id",
+   "counterparty": "SO-636515",
+   "value": null,
+   "date": null,
+   "quote": "Sales representative: Rafael N. Blackmore (p-00010)",
+   "locator": "cell \"Sales representative\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-217239f00e0b8c29",
+   "document_id": "doc-4a0630594e17780442f9",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "overridden_by",
+   "label": "Billing release overridden by",
+   "subject_name": "Laura E. Winwood",
+   "person_id": "p-00167",
+   "resolution": "id",
+   "counterparty": "SO-636515",
+   "value": null,
+   "date": null,
+   "quote": "Billing release overridden by: Laura E. Winwood (p-00167)",
+   "locator": "cell \"Billing release overridden by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-41b7623960e7e3b8",
+   "document_id": "doc-4a0630594e17780442f9",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "amount",
+   "label": "Net order value",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636515",
+   "value": "14296.05",
+   "date": null,
+   "quote": "Net order value: USD 14,296.05",
+   "locator": "table.totals row \"Net order value\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ff4093b9d3f23189",
+   "document_id": "doc-4a0630594e17780442f9",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636515",
+   "value": "P-11",
+   "date": null,
+   "quote": "P-11 | Vacuum-rated housing Mk IV | 138 each | 103.40 | 14,269.20",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "P-11",
+    "Description": "Vacuum-rated housing Mk IV",
+    "Quantity": "138 each",
+    "Unit price": "103.40",
+    "Amount": "14269.20"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cf94643e595e6f33",
+   "document_id": "doc-4a0630594e17780442f9",
+   "doc_kind": "sales_order",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-636515",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 26.85 | 26.85",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "26.85",
+    "Amount": "26.85"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

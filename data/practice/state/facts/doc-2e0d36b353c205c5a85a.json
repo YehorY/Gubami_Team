@@ -1,0 +1,210 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-2e0d36b353c205c5a85a",
+ "filename": "payment_instruction-31348.html",
+ "sha256": "75aa50a4b58445421f70d3eb070f04c3a688ca4a8d9e4b504324b99389e0d2e7",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-e7a9ee8ab335a163",
+   "document_id": "doc-2e0d36b353c205c5a85a",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "field",
+   "label": "Payment reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0396-00052",
+   "value": "PAYREF-0396-00052",
+   "date": null,
+   "quote": "Payment reference: PAYREF-0396-00052",
+   "locator": "ref \"Payment reference\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5d631e0ada3e4166",
+   "document_id": "doc-2e0d36b353c205c5a85a",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "date",
+   "label": "Payment date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0396-00052",
+   "value": "2025-10-07",
+   "date": "2025-10-07",
+   "quote": "Payment date: 2025-10-07",
+   "locator": "cell \"Payment date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-565ae55fe13f3886",
+   "document_id": "doc-2e0d36b353c205c5a85a",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0396-00052",
+   "value": "GJ-2025-0031348",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0031348",
+   "locator": "cell \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7e3ea297811e6198",
+   "document_id": "doc-2e0d36b353c205c5a85a",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "field",
+   "label": "Payment run",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0396-00052",
+   "value": "396",
+   "date": null,
+   "quote": "Payment run: 396",
+   "locator": "cell \"Payment run\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-76898cc363faf31d",
+   "document_id": "doc-2e0d36b353c205c5a85a",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Paxbridge Legal Services Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0396-00052",
+   "value": "supplier-00089",
+   "date": null,
+   "quote": "Supplier: Paxbridge Legal Services Co (supplier-00089)",
+   "locator": "cell \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3b0c800b93d42af8",
+   "document_id": "doc-2e0d36b353c205c5a85a",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "field",
+   "label": "Supplier invoice",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0396-00052",
+   "value": "R-INV-747501",
+   "date": null,
+   "quote": "Supplier invoice: R-INV-747501",
+   "locator": "cell \"Supplier invoice\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5b7d0661c9fb612f",
+   "document_id": "doc-2e0d36b353c205c5a85a",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0396-00052",
+   "value": "PO-64558",
+   "date": null,
+   "quote": "Purchase order: PO-64558",
+   "locator": "cell \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bb3cc3d7378af5cd",
+   "document_id": "doc-2e0d36b353c205c5a85a",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "payee_account",
+   "label": "Beneficiary account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0396-00052",
+   "value": "ACCT-907899154782",
+   "date": null,
+   "quote": "Beneficiary account: ACCT-907899154782",
+   "locator": "cell \"Beneficiary account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6e99c87dfb894f99",
+   "document_id": "doc-2e0d36b353c205c5a85a",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "amount",
+   "label": "Amount",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0396-00052",
+   "value": "12426.79",
+   "date": null,
+   "quote": "Amount: 12,426.79",
+   "locator": "cell \"Amount\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

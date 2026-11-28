@@ -1,0 +1,300 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-24e8b80c4c4f4545c083",
+ "filename": "supplier_invoice-13887.html",
+ "sha256": "d50480f39619cf52d79229dfcbe71f669352f45107652cebb293610816baad9c",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-63a516c8a3dccc9f",
+   "document_id": "doc-24e8b80c4c4f4545c083",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Pellwell Fasteners Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A324952",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Pellwell Fasteners Ltd",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9a69f0b2b65450c1",
+   "document_id": "doc-24e8b80c4c4f4545c083",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A324952",
+   "value": "A324952",
+   "date": null,
+   "quote": "No.: A324952",
+   "locator": "mcell \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-706000ff923ea11e",
+   "document_id": "doc-24e8b80c4c4f4545c083",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A324952",
+   "value": "2025-05-07",
+   "date": "2025-05-07",
+   "quote": "Date: 2025-05-07",
+   "locator": "mcell \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e601c72244c383e0",
+   "document_id": "doc-24e8b80c4c4f4545c083",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A324952",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b424a9e3bfdc3628",
+   "document_id": "doc-24e8b80c4c4f4545c083",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A324952",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-92a5adc7928d5b5b",
+   "document_id": "doc-24e8b80c4c4f4545c083",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A324952",
+   "value": "PO-62459",
+   "date": null,
+   "quote": "Purchase order: PO-62459",
+   "locator": "cell \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-493eb0ee3659f731",
+   "document_id": "doc-24e8b80c4c4f4545c083",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A324952",
+   "value": "15 days",
+   "date": null,
+   "quote": "Payment terms: 15 days",
+   "locator": "cell \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a8c231f9f8fd1e61",
+   "document_id": "doc-24e8b80c4c4f4545c083",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A324952",
+   "value": "35817.52",
+   "date": null,
+   "quote": "Total due: USD 35,817.52",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-43f82944099d84f5",
+   "document_id": "doc-24e8b80c4c4f4545c083",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A324952",
+   "value": "S00231-04",
+   "date": null,
+   "quote": "S00231-04 | Lock nut M10 | 241 box | 70.03 | 16,877.23",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00231-04",
+    "Description": "Lock nut M10",
+    "Quantity": "241 box",
+    "Unit price": "70.03",
+    "Amount": "16877.23"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ffaad895d5609f46",
+   "document_id": "doc-24e8b80c4c4f4545c083",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A324952",
+   "value": "S00231-01",
+   "date": null,
+   "quote": "S00231-01 | Hex bolt M12 | 344 box | 30.33 | 10,433.52",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00231-01",
+    "Description": "Hex bolt M12",
+    "Quantity": "344 box",
+    "Unit price": "30.33",
+    "Amount": "10433.52"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bf5b75e88e98595b",
+   "document_id": "doc-24e8b80c4c4f4545c083",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A324952",
+   "value": "S00231-05",
+   "date": null,
+   "quote": "S00231-05 | Washer M8 | 313 box | 27.16 | 8,501.08",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00231-05",
+    "Description": "Washer M8",
+    "Quantity": "313 box",
+    "Unit price": "27.16",
+    "Amount": "8501.08"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-af7752b7b02fbb86",
+   "document_id": "doc-24e8b80c4c4f4545c083",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A324952",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 5.69 | 5.69",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "5.69",
+    "Amount": "5.69"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

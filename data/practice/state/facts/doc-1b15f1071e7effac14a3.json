@@ -1,0 +1,186 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-1b15f1071e7effac14a3",
+ "filename": "entry_correspondence-25081.html",
+ "sha256": "8fb05685855cce0c0f98a9c952d8b5ad0088b5694995113e63883e48fab010da",
+ "llm_pending": true,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-fd38b58794e04bef",
+   "document_id": "doc-1b15f1071e7effac14a3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0025081",
+   "value": "GJ-2025-0025081, GJ-2025-0028710, IN554377, PO-64234, supplier-00107",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0025081, GJ-2025-0028710, IN554377, PO-64234, supplier-00107",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-48424370f434775b",
+   "document_id": "doc-1b15f1071e7effac14a3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0025081",
+   "value": "2",
+   "date": null,
+   "quote": "Messages found: 2",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5d2c05a560cdfc5b",
+   "document_id": "doc-1b15f1071e7effac14a3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0025081",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d6a711b4094f59bb",
+   "document_id": "doc-1b15f1071e7effac14a3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Callum E. Northwood (p-00019)",
+   "value": "Payment status PO-62729",
+   "date": "2025-05-22",
+   "quote": "The supplier is asking when PO-62729 will be paid. Which run is it in?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Payment status PO-62729",
+    "At": "2025-05-22T15:05",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Callum E. Northwood (p-00019)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e4c690d8076bd936",
+   "document_id": "doc-1b15f1071e7effac14a3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Payment status PO-62729",
+   "date": "2025-05-22",
+   "quote": "The supplier is asking when PO-62729 will be paid. Which run is it in?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Payment status PO-62729",
+    "At": "2025-05-22T15:05",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Callum E. Northwood (p-00019)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cf90e2975a97ce45",
+   "document_id": "doc-1b15f1071e7effac14a3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Callum E. Northwood (p-00019)",
+   "value": "Receipt confirmation PO-64106",
+   "date": "2025-08-06",
+   "quote": "Please confirm the goods or services for PO-64106 were received so the invoice can be released.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Receipt confirmation PO-64106",
+    "At": "2025-08-06T14:20",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Callum E. Northwood (p-00019)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9d82fd10413dcbce",
+   "document_id": "doc-1b15f1071e7effac14a3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "Aisha V. Blackwick (p-00159)",
+   "value": "Receipt confirmation PO-64106",
+   "date": "2025-08-06",
+   "quote": "Please confirm the goods or services for PO-64106 were received so the invoice can be released.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Receipt confirmation PO-64106",
+    "At": "2025-08-06T14:20",
+    "From": "Aisha V. Blackwick (p-00159)",
+    "To": "Callum E. Northwood (p-00019)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

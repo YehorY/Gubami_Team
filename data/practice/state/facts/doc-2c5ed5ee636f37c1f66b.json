@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-2c5ed5ee636f37c1f66b",
+ "filename": "vendor_change_history-supplier-00089.csv",
+ "sha256": "0043c98bb4d69a06163e192694558b82355753d72b4caecbcb5a1dee1ffcf760",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-7d1ca442e653a7d8",
+   "document_id": "doc-2c5ed5ee636f37c1f66b",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00089",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-301d48140ea66023",
+   "document_id": "doc-2c5ed5ee636f37c1f66b",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00089",
+   "value": "supplier-00089",
+   "date": null,
+   "quote": "Supplier ID: supplier-00089",
+   "locator": "header \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-193c69d83b148b8b",
+   "document_id": "doc-2c5ed5ee636f37c1f66b",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Paxbridge Legal Services Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00089",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Paxbridge Legal Services Co",
+   "locator": "header \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4c61802fdc76d411",
+   "document_id": "doc-2c5ed5ee636f37c1f66b",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "date",
+   "label": "Onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00089",
+   "value": "2021-09-13",
+   "date": "2021-09-13",
+   "quote": "Onboarded on: 2021-09-13",
+   "locator": "header \"Onboarded on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

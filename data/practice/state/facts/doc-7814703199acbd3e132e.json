@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-7814703199acbd3e132e",
+ "filename": "account_holder-ACCT-244319240460.html",
+ "sha256": "1ccdc5cce2edde218bc11537dc6b382362470a2af7b5ef289889e8808e68eeaf",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-d5793451083e5c7c",
+   "document_id": "doc-7814703199acbd3e132e",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-244319240460",
+   "value": "ACCT-244319240460",
+   "date": null,
+   "quote": "Account: ACCT-244319240460",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bdc80c2e433bda7a",
+   "document_id": "doc-7814703199acbd3e132e",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Clara Y. Whitson",
+   "person_id": "p-00198",
+   "resolution": "name",
+   "counterparty": "ACCT-244319240460",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Clara Y. Whitson",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6df189f17d015c8f",
+   "document_id": "doc-7814703199acbd3e132e",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-244319240460",
+   "value": "8541 Orchard Lane; Ashby Cross",
+   "date": null,
+   "quote": "Holder address: 8541 Orchard Lane; Ashby Cross",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-29db19881cf09eff",
+   "document_id": "doc-7814703199acbd3e132e",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-244319240460",
+   "value": "Brightwater Mutual",
+   "date": null,
+   "quote": "Bank: Brightwater Mutual",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

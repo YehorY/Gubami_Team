@@ -1,0 +1,188 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-c1692a41bc0532dc7c55",
+ "filename": "ap_voucher-28949.html",
+ "sha256": "1a456e8bd44e85017404318c81e8f20be549b3c17a7522c9da3b610a799d9a0a",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-542b5ee86d16b8df",
+   "document_id": "doc-c1692a41bc0532dc7c55",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0028949",
+   "value": "GJ-2025-0028949",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0028949",
+   "locator": "ref \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-98d1963178a495b0",
+   "document_id": "doc-c1692a41bc0532dc7c55",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "date",
+   "label": "Invoice date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0028949",
+   "value": "2025-09-01",
+   "date": "2025-09-01",
+   "quote": "Invoice date: 2025-09-01",
+   "locator": "cell \"Invoice date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b3ff608c224e838a",
+   "document_id": "doc-c1692a41bc0532dc7c55",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Paxbridge Legal Services Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0028949",
+   "value": "supplier-00089",
+   "date": null,
+   "quote": "Supplier: Paxbridge Legal Services Co (supplier-00089)",
+   "locator": "cell \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8bcbe5a5fe0420ec",
+   "document_id": "doc-c1692a41bc0532dc7c55",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "field",
+   "label": "Supplier invoice",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0028949",
+   "value": "R-INV-747501",
+   "date": null,
+   "quote": "Supplier invoice: R-INV-747501",
+   "locator": "cell \"Supplier invoice\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c8ef49f68d9afa88",
+   "document_id": "doc-c1692a41bc0532dc7c55",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0028949",
+   "value": "PO-64558",
+   "date": null,
+   "quote": "Purchase order: PO-64558",
+   "locator": "cell \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e2402493ad2357bc",
+   "document_id": "doc-c1692a41bc0532dc7c55",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "amount",
+   "label": "Invoice amount",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0028949",
+   "value": "12426.79",
+   "date": null,
+   "quote": "Invoice amount: 12,426.79",
+   "locator": "cell \"Invoice amount\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bc8b63fa18fd18d0",
+   "document_id": "doc-c1692a41bc0532dc7c55",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "field",
+   "label": "Duplicate check result",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0028949",
+   "value": "overridden",
+   "date": null,
+   "quote": "Duplicate check result: overridden",
+   "locator": "cell \"Duplicate check result\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e142d01901771fe7",
+   "document_id": "doc-c1692a41bc0532dc7c55",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "overridden_by",
+   "label": "Duplicate check overridden by",
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "GJ-2025-0028949",
+   "value": null,
+   "date": null,
+   "quote": "Duplicate check overridden by: Aisha V. Blackwick (p-00159)",
+   "locator": "cell \"Duplicate check overridden by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

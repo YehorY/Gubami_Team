@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-6138ee156adf08aed776",
+ "filename": "account_holder-ACCT-886692723447.html",
+ "sha256": "ca4e39479fce557c57608b2971d3fc610abc63ddcbe4b3539c6db8cbf831e9f1",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-6979210b49c10985",
+   "document_id": "doc-6138ee156adf08aed776",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-886692723447",
+   "value": "ACCT-886692723447",
+   "date": null,
+   "quote": "Account: ACCT-886692723447",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-51238a722a397a29",
+   "document_id": "doc-6138ee156adf08aed776",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "name",
+   "counterparty": "ACCT-886692723447",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Kofi D. Mercombe",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0877f0156e65df2e",
+   "document_id": "doc-6138ee156adf08aed776",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-886692723447",
+   "value": "8797 Cooper Lane; Dunmore",
+   "date": null,
+   "quote": "Holder address: 8797 Cooper Lane; Dunmore",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-adb99625da7ffaec",
+   "document_id": "doc-6138ee156adf08aed776",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-886692723447",
+   "value": "Marlow National Bank",
+   "date": null,
+   "quote": "Bank: Marlow National Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

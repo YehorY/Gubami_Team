@@ -1,0 +1,186 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-d1572ccedfc04c74c1e3",
+ "filename": "entry_correspondence-2681.html",
+ "sha256": "ed7127e2a6530191fb4ff14a9fc2f390b1d13d05f4ee6beed9eca2c871d66d28",
+ "llm_pending": true,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-1fb95f8dbf4b9f80",
+   "document_id": "doc-d1572ccedfc04c74c1e3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0002681",
+   "value": "GJ-2025-0002681, GJ-2025-0004263, A362888, PO-60614, supplier-00169",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0002681, GJ-2025-0004263, A362888, PO-60614, supplier-00169",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3e244f9b5f289296",
+   "document_id": "doc-d1572ccedfc04c74c1e3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0002681",
+   "value": "2",
+   "date": null,
+   "quote": "Messages found: 2",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-16f2b721b3598324",
+   "document_id": "doc-d1572ccedfc04c74c1e3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0002681",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-95ae025c2e1f2047",
+   "document_id": "doc-d1572ccedfc04c74c1e3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Nora S. Keston (p-00105)",
+   "value": "Deliveries Ternport Composites Co",
+   "date": "2025-05-01",
+   "quote": "No delivery from Ternport Composites Co has been booked through stores this month. Where is it being received?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Deliveries Ternport Composites Co",
+    "At": "2025-05-01T13:22",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Nora S. Keston (p-00105)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ffcf9143a9555b61",
+   "document_id": "doc-d1572ccedfc04c74c1e3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Deliveries Ternport Composites Co",
+   "date": "2025-05-01",
+   "quote": "No delivery from Ternport Composites Co has been booked through stores this month. Where is it being received?",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Deliveries Ternport Composites Co",
+    "At": "2025-05-01T13:22",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Nora S. Keston (p-00105)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b35cce6ac4dca348",
+   "document_id": "doc-d1572ccedfc04c74c1e3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Re: Deliveries Ternport Composites Co",
+   "date": "2025-05-01",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Re: Deliveries Ternport Composites Co",
+    "At": "2025-05-01T15:50",
+    "From": "Nora S. Keston (p-00105)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eb70a168205e36dc",
+   "document_id": "doc-d1572ccedfc04c74c1e3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Nora S. Keston (p-00105)",
+   "value": "Re: Deliveries Ternport Composites Co",
+   "date": "2025-05-01",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Re: Deliveries Ternport Composites Co",
+    "At": "2025-05-01T15:50",
+    "From": "Nora S. Keston (p-00105)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

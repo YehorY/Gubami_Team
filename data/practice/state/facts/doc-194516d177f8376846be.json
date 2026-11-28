@@ -1,0 +1,144 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-194516d177f8376846be",
+ "filename": "payee_setup-ACCT-835262144982.html",
+ "sha256": "771b470513d691d66070202192fcf430fc52fb755f24d94d3d117a9791ea87a2",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-243420337c8888e0",
+   "document_id": "doc-194516d177f8376846be",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-835262144982",
+   "value": "ACCT-835262144982",
+   "date": null,
+   "quote": "Account: ACCT-835262144982",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5fb0f8d7acf88bb8",
+   "document_id": "doc-194516d177f8376846be",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Pellwell Fasteners Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-835262144982",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Pellwell Fasteners Ltd",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-30e4e83bba808cb7",
+   "document_id": "doc-194516d177f8376846be",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-835262144982",
+   "value": "8194 Canal Lane; Eastmere",
+   "date": null,
+   "quote": "Address as keyed: 8194 Canal Lane; Eastmere",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-548a3a23d2389c9f",
+   "document_id": "doc-194516d177f8376846be",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-835262144982",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-62efae87710257cb",
+   "document_id": "doc-194516d177f8376846be",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-835262144982",
+   "value": "2025-01-14",
+   "date": "2025-01-14",
+   "quote": "First paid on: 2025-01-14",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ca7f5c52e34f6e8d",
+   "document_id": "doc-194516d177f8376846be",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-835262144982",
+   "value": "GJ-2025-0000980",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000980",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

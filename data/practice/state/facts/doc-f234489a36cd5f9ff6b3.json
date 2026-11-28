@@ -1,0 +1,210 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-f234489a36cd5f9ff6b3",
+ "filename": "payment_instruction-6549.html",
+ "sha256": "d22f3ee05892e8a5728716fa6c802f25525213235e31a4478e6aabf02fa19b3c",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-7d70b6053380f760",
+   "document_id": "doc-f234489a36cd5f9ff6b3",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "field",
+   "label": "Payment reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0334-00081",
+   "value": "PAYREF-0334-00081",
+   "date": null,
+   "quote": "Payment reference: PAYREF-0334-00081",
+   "locator": "ref \"Payment reference\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ea3345cc703ec27e",
+   "document_id": "doc-f234489a36cd5f9ff6b3",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "date",
+   "label": "Payment date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0334-00081",
+   "value": "2025-03-04",
+   "date": "2025-03-04",
+   "quote": "Payment date: 2025-03-04",
+   "locator": "cell \"Payment date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cb51fa07e6162420",
+   "document_id": "doc-f234489a36cd5f9ff6b3",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0334-00081",
+   "value": "GJ-2025-0006549",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0006549",
+   "locator": "cell \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-462d8f4868bb3b16",
+   "document_id": "doc-f234489a36cd5f9ff6b3",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "field",
+   "label": "Payment run",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0334-00081",
+   "value": "334",
+   "date": null,
+   "quote": "Payment run: 334",
+   "locator": "cell \"Payment run\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d8a3ba16878ddd65",
+   "document_id": "doc-f234489a36cd5f9ff6b3",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Jundale Power Systems Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0334-00081",
+   "value": "supplier-00187",
+   "date": null,
+   "quote": "Supplier: Jundale Power Systems Ltd (supplier-00187)",
+   "locator": "cell \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3e48378c04ecc8d4",
+   "document_id": "doc-f234489a36cd5f9ff6b3",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "field",
+   "label": "Supplier invoice",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0334-00081",
+   "value": "IN468550",
+   "date": null,
+   "quote": "Supplier invoice: IN468550",
+   "locator": "cell \"Supplier invoice\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-141ac3da75cb10cd",
+   "document_id": "doc-f234489a36cd5f9ff6b3",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0334-00081",
+   "value": "PO-60671",
+   "date": null,
+   "quote": "Purchase order: PO-60671",
+   "locator": "cell \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3dfb4a69fa8ec5e4",
+   "document_id": "doc-f234489a36cd5f9ff6b3",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "payee_account",
+   "label": "Beneficiary account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0334-00081",
+   "value": "ACCT-480863300309",
+   "date": null,
+   "quote": "Beneficiary account: ACCT-480863300309",
+   "locator": "cell \"Beneficiary account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bc2bc0367c16106d",
+   "document_id": "doc-f234489a36cd5f9ff6b3",
+   "doc_kind": "payment_instruction",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "amount",
+   "label": "Amount",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0334-00081",
+   "value": "23240.60",
+   "date": null,
+   "quote": "Amount: 23,240.60",
+   "locator": "cell \"Amount\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

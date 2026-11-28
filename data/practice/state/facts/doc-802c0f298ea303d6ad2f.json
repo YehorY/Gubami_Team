@@ -1,0 +1,310 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-802c0f298ea303d6ad2f",
+ "filename": "journal_voucher-17876.csv",
+ "sha256": "5c3aa0e144350b4cdb714e935eac848463c3f1b9298e30da5439d4d963794479",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-df952a98faffe67f",
+   "document_id": "doc-802c0f298ea303d6ad2f",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0017876"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001353",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6b05e5e0abc9a37d",
+   "document_id": "doc-802c0f298ea303d6ad2f",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0017876"
+   ],
+   "kind": "field",
+   "label": "Voucher",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001353",
+   "value": "JV-001353",
+   "date": null,
+   "quote": "Voucher: JV-001353",
+   "locator": "header \"Voucher\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ea1ba0b4c4ce75bd",
+   "document_id": "doc-802c0f298ea303d6ad2f",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0017876"
+   ],
+   "kind": "date",
+   "label": "Posting date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001353",
+   "value": "2025-06-11",
+   "date": "2025-06-11",
+   "quote": "Posting date: 2025-06-11",
+   "locator": "header \"Posting date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aefd95b6ef9896b5",
+   "document_id": "doc-802c0f298ea303d6ad2f",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0017876"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001353",
+   "value": "GJ-2025-0017876",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0017876",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1bdf90f5fb72a237",
+   "document_id": "doc-802c0f298ea303d6ad2f",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0017876"
+   ],
+   "kind": "field",
+   "label": "Journal type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001353",
+   "value": "payment",
+   "date": null,
+   "quote": "Journal type: payment",
+   "locator": "header \"Journal type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3ade6443150525b1",
+   "document_id": "doc-802c0f298ea303d6ad2f",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0017876"
+   ],
+   "kind": "field",
+   "label": "Purpose",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001353",
+   "value": "Wire payment - Quinn D. Halworth relocation allowance",
+   "date": null,
+   "quote": "Purpose: Wire payment - Quinn D. Halworth relocation allowance",
+   "locator": "header \"Purpose\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6705ab57dfe4b064",
+   "document_id": "doc-802c0f298ea303d6ad2f",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0017876"
+   ],
+   "kind": "field",
+   "label": "Reason",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001353",
+   "value": "relocation allowance - Quinn D. Halworth",
+   "date": null,
+   "quote": "Reason: relocation allowance - Quinn D. Halworth",
+   "locator": "header \"Reason\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4438c14c533ab44a",
+   "document_id": "doc-802c0f298ea303d6ad2f",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0017876"
+   ],
+   "kind": "prepared_by",
+   "label": "Prepared by",
+   "subject_name": "Cyrus C. Halworth",
+   "person_id": "p-00326",
+   "resolution": "id",
+   "counterparty": "JV-001353",
+   "value": null,
+   "date": null,
+   "quote": "Prepared by: Cyrus C. Halworth (p-00326)",
+   "locator": "header \"Prepared by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4bfdbbd2925b67f0",
+   "document_id": "doc-802c0f298ea303d6ad2f",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0017876"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "JV-001353",
+   "value": null,
+   "date": null,
+   "quote": "Approved by: Kofi D. Mercombe (p-00197)",
+   "locator": "header \"Approved by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2a2b1f24122c25ff",
+   "document_id": "doc-802c0f298ea303d6ad2f",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0017876"
+   ],
+   "kind": "field",
+   "label": "Approval route",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001353",
+   "value": "workflow",
+   "date": null,
+   "quote": "Approval route: workflow",
+   "locator": "header \"Approval route\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8ab4365fa1634ab4",
+   "document_id": "doc-802c0f298ea303d6ad2f",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0017876"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001353",
+   "value": "WAGES 001 Wages and salaries",
+   "date": null,
+   "quote": "WAGES 001 Wages and salaries | 27352.47 | ",
+   "locator": "table 1 row 1",
+   "details": {
+    "Account": "WAGES 001 Wages and salaries",
+    "Debit": "27352.47",
+    "Credit": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-11ea869419b31896",
+   "document_id": "doc-802c0f298ea303d6ad2f",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0017876"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001353",
+   "value": "CASH 001 Cash",
+   "date": null,
+   "quote": "CASH 001 Cash |  | 27352.47",
+   "locator": "table 1 row 2",
+   "details": {
+    "Account": "CASH 001 Cash",
+    "Debit": "",
+    "Credit": "27352.47"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-67e9adf7cfffbc2e",
+   "document_id": "doc-802c0f298ea303d6ad2f",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0017876"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-001353",
+   "value": "Total",
+   "date": null,
+   "quote": "Total | 27352.47 | 27352.47",
+   "locator": "table 1 row 3",
+   "details": {
+    "Account": "Total",
+    "Debit": "27352.47",
+    "Credit": "27352.47"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

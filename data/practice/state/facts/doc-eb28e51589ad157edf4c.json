@@ -1,0 +1,144 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-eb28e51589ad157edf4c",
+ "filename": "payee_setup-ACCT-531396784232.html",
+ "sha256": "273792f8ff95beb3d31c21028154f174d9e9cb91b9e415f0312e74ca14ad66f1",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-907d2bf9575cff5b",
+   "document_id": "doc-eb28e51589ad157edf4c",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-531396784232",
+   "value": "ACCT-531396784232",
+   "date": null,
+   "quote": "Account: ACCT-531396784232",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dd139ff14d5ed6e7",
+   "document_id": "doc-eb28e51589ad157edf4c",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Zimdale Actuators Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-531396784232",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Zimdale Actuators Inc",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-97379cbd17ea52cf",
+   "document_id": "doc-eb28e51589ad157edf4c",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-531396784232",
+   "value": "6007 Orchard Road; Dunmore",
+   "date": null,
+   "quote": "Address as keyed: 6007 Orchard Road; Dunmore",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-120473454772057e",
+   "document_id": "doc-eb28e51589ad157edf4c",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-531396784232",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aa55c7fd0b760456",
+   "document_id": "doc-eb28e51589ad157edf4c",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-531396784232",
+   "value": "2025-01-09",
+   "date": "2025-01-09",
+   "quote": "First paid on: 2025-01-09",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-46d777118ac3ecd4",
+   "document_id": "doc-eb28e51589ad157edf4c",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-531396784232",
+   "value": "GJ-2025-0000621",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000621",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

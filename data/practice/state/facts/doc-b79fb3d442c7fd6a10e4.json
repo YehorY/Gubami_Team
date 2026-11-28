@@ -1,0 +1,144 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-b79fb3d442c7fd6a10e4",
+ "filename": "payee_setup-ACCT-217408293511.html",
+ "sha256": "373c3a621ed54f179b35b7ef230fb49fde0178464bec30651f1ccb204bbd1abd",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-1788c38806427f4d",
+   "document_id": "doc-b79fb3d442c7fd6a10e4",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-217408293511",
+   "value": "ACCT-217408293511",
+   "date": null,
+   "quote": "Account: ACCT-217408293511",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ee0374d4527a8d72",
+   "document_id": "doc-b79fb3d442c7fd6a10e4",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Dellport Staffing Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-217408293511",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Dellport Staffing Inc",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-51f158948c1aec83",
+   "document_id": "doc-b79fb3d442c7fd6a10e4",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-217408293511",
+   "value": "1488 Cedar Avenue; Kettering Falls",
+   "date": null,
+   "quote": "Address as keyed: 1488 Cedar Avenue; Kettering Falls",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8aa274a9512bf2b5",
+   "document_id": "doc-b79fb3d442c7fd6a10e4",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-217408293511",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bd3ab8d092125cf4",
+   "document_id": "doc-b79fb3d442c7fd6a10e4",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-217408293511",
+   "value": "2025-01-16",
+   "date": "2025-01-16",
+   "quote": "First paid on: 2025-01-16",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0784f8360b7b568a",
+   "document_id": "doc-b79fb3d442c7fd6a10e4",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-217408293511",
+   "value": "GJ-2025-0001165",
+   "date": null,
+   "quote": "First payment: GJ-2025-0001165",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

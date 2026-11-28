@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-2ef93a8dcb3691ce60dd",
+ "filename": "vendor_change_history-supplier-00124.csv",
+ "sha256": "ef5d0fe0e34ec6665ad08eb2461669f4cd29b67a7040d059703ab5c2327e392c",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-97b241f1e28f046f",
+   "document_id": "doc-2ef93a8dcb3691ce60dd",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00124",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-32c3aca8994967c2",
+   "document_id": "doc-2ef93a8dcb3691ce60dd",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00124",
+   "value": "supplier-00124",
+   "date": null,
+   "quote": "Supplier ID: supplier-00124",
+   "locator": "header \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b4fbab48ec7ba1ed",
+   "document_id": "doc-2ef93a8dcb3691ce60dd",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Corbridge Actuators Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00124",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Corbridge Actuators Co",
+   "locator": "header \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-02536d7009fea255",
+   "document_id": "doc-2ef93a8dcb3691ce60dd",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "date",
+   "label": "Onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00124",
+   "value": "2025-03-01",
+   "date": "2025-03-01",
+   "quote": "Onboarded on: 2025-03-01",
+   "locator": "header \"Onboarded on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

@@ -1,0 +1,3131 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-0e402b2b805a7ea9a2ba",
+ "filename": "expense_claims_list-p-00115.csv",
+ "sha256": "956d459e12d4e31b5023e338850991f36329f557bea4b108b382cbeb0f400dc6",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-15e6605099728802",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00115",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-95a599248989a64b",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Leslie K. Dunman",
+   "person_id": "p-00115",
+   "resolution": "id",
+   "counterparty": "p-00115",
+   "value": "428802",
+   "date": null,
+   "quote": "Employee number: 428802",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ded4d08b2a4aa08e",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Leslie K. Dunman",
+   "person_id": "p-00115",
+   "resolution": "id",
+   "counterparty": "p-00115",
+   "value": null,
+   "date": null,
+   "quote": "Name: Leslie K. Dunman",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-287320cf66d00f6b",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Leslie K. Dunman",
+   "person_id": "p-00115",
+   "resolution": "id",
+   "counterparty": "p-00115",
+   "value": "p-00115",
+   "date": null,
+   "quote": "Person ID: p-00115",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bd9c6cd682b1dcac",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "field",
+   "label": "Page",
+   "subject_name": "Leslie K. Dunman",
+   "person_id": "p-00115",
+   "resolution": "id",
+   "counterparty": "p-00115",
+   "value": "1",
+   "date": null,
+   "quote": "Page: 1",
+   "locator": "header \"Page\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-929089bddd2f1425",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "field",
+   "label": "Further pages",
+   "subject_name": "Leslie K. Dunman",
+   "person_id": "p-00115",
+   "resolution": "id",
+   "counterparty": "p-00115",
+   "value": "no",
+   "date": null,
+   "quote": "Further pages: no",
+   "locator": "header \"Further pages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2b0f92f730f86acb",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5239",
+   "value": null,
+   "date": "2025-01-07",
+   "quote": "EC-5239 | 2025-01-07 | 470.00 | Signe H. Marlcombe (p-00089) | 2025-01-15 | GJ-2025-0001101",
+   "locator": "table 1 row 1 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5239",
+    "Submitted on": "2025-01-07",
+    "Amount": "470.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-01-15",
+    "Journal entry": "GJ-2025-0001101"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fd42288e3da43034",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5249",
+   "value": null,
+   "date": "2025-01-14",
+   "quote": "EC-5249 | 2025-01-14 | 487.00 | Signe H. Marlcombe (p-00089) | 2025-01-17 | GJ-2025-0001252",
+   "locator": "table 1 row 2 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5249",
+    "Submitted on": "2025-01-14",
+    "Amount": "487.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-01-17",
+    "Journal entry": "GJ-2025-0001252"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-89ca96649c0966a5",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5272",
+   "value": null,
+   "date": "2025-01-14",
+   "quote": "EC-5272 | 2025-01-14 | 494.00 | Signe H. Marlcombe (p-00089) | 2025-01-22 | GJ-2025-0001693",
+   "locator": "table 1 row 3 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5272",
+    "Submitted on": "2025-01-14",
+    "Amount": "494.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-01-22",
+    "Journal entry": "GJ-2025-0001693"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4aa13aa873803f50",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5280",
+   "value": null,
+   "date": "2025-01-17",
+   "quote": "EC-5280 | 2025-01-17 | 475.00 | Signe H. Marlcombe (p-00089) | 2025-01-24 | GJ-2025-0001886",
+   "locator": "table 1 row 4 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5280",
+    "Submitted on": "2025-01-17",
+    "Amount": "475.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-01-24",
+    "Journal entry": "GJ-2025-0001886"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-599de574f6e0985c",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5316",
+   "value": null,
+   "date": "2025-01-23",
+   "quote": "EC-5316 | 2025-01-23 | 383.43 | Signe H. Marlcombe (p-00089) | 2025-01-30 | GJ-2025-0002828",
+   "locator": "table 1 row 5 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5316",
+    "Submitted on": "2025-01-23",
+    "Amount": "383.43",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-01-30",
+    "Journal entry": "GJ-2025-0002828"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e07ff939e5000315",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5331",
+   "value": null,
+   "date": "2025-01-31",
+   "quote": "EC-5331 | 2025-01-31 | 478.00 | Signe H. Marlcombe (p-00089) | 2025-02-03 | GJ-2025-0003097",
+   "locator": "table 1 row 6 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5331",
+    "Submitted on": "2025-01-31",
+    "Amount": "478.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-02-03",
+    "Journal entry": "GJ-2025-0003097"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a8782e2cb1771be2",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5347",
+   "value": null,
+   "date": "2025-01-31",
+   "quote": "EC-5347 | 2025-01-31 | 472.00 | Signe H. Marlcombe (p-00089) | 2025-02-06 | GJ-2025-0003528",
+   "locator": "table 1 row 7 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5347",
+    "Submitted on": "2025-01-31",
+    "Amount": "472.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-02-06",
+    "Journal entry": "GJ-2025-0003528"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5c7019db131630c7",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5381",
+   "value": null,
+   "date": "2025-02-07",
+   "quote": "EC-5381 | 2025-02-07 | 478.00 | Signe H. Marlcombe (p-00089) | 2025-02-14 | GJ-2025-0004469",
+   "locator": "table 1 row 8 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5381",
+    "Submitted on": "2025-02-07",
+    "Amount": "478.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-02-14",
+    "Journal entry": "GJ-2025-0004469"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bbb73c6e1d2c940a",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5470",
+   "value": null,
+   "date": "2025-03-04",
+   "quote": "EC-5470 | 2025-03-04 | 497.00 | Signe H. Marlcombe (p-00089) | 2025-03-06 | GJ-2025-0006795",
+   "locator": "table 1 row 9 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5470",
+    "Submitted on": "2025-03-04",
+    "Amount": "497.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-03-06",
+    "Journal entry": "GJ-2025-0006795"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-87d9a4da107281f7",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5473",
+   "value": null,
+   "date": "2025-02-28",
+   "quote": "EC-5473 | 2025-02-28 | 485.00 | Signe H. Marlcombe (p-00089) | 2025-03-07 | GJ-2025-0006842",
+   "locator": "table 1 row 10 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5473",
+    "Submitted on": "2025-02-28",
+    "Amount": "485.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-03-07",
+    "Journal entry": "GJ-2025-0006842"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-834e3d17564c0bf4",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5480",
+   "value": null,
+   "date": "2025-03-07",
+   "quote": "EC-5480 | 2025-03-07 | 494.00 | Signe H. Marlcombe (p-00089) | 2025-03-10 | GJ-2025-0006959",
+   "locator": "table 1 row 11 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5480",
+    "Submitted on": "2025-03-07",
+    "Amount": "494.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-03-10",
+    "Journal entry": "GJ-2025-0006959"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8334002236487ec1",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5503",
+   "value": null,
+   "date": "2025-03-04",
+   "quote": "EC-5503 | 2025-03-04 | 493.00 | Signe H. Marlcombe (p-00089) | 2025-03-12 | GJ-2025-0007329",
+   "locator": "table 1 row 12 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5503",
+    "Submitted on": "2025-03-04",
+    "Amount": "493.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-03-12",
+    "Journal entry": "GJ-2025-0007329"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-49852dd6c3b7cdc8",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5510",
+   "value": null,
+   "date": "2025-03-07",
+   "quote": "EC-5510 | 2025-03-07 | 76.00 | Signe H. Marlcombe (p-00089) | 2025-03-13 | GJ-2025-0007477",
+   "locator": "table 1 row 13 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5510",
+    "Submitted on": "2025-03-07",
+    "Amount": "76.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-03-13",
+    "Journal entry": "GJ-2025-0007477"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-72b75f1bdd5dc96a",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5532",
+   "value": null,
+   "date": "2025-03-14",
+   "quote": "EC-5532 | 2025-03-14 | 488.00 | Signe H. Marlcombe (p-00089) | 2025-03-19 | GJ-2025-0008012",
+   "locator": "table 1 row 14 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5532",
+    "Submitted on": "2025-03-14",
+    "Amount": "488.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-03-19",
+    "Journal entry": "GJ-2025-0008012"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-85f40edc01caf3ac",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5540",
+   "value": null,
+   "date": "2025-03-14",
+   "quote": "EC-5540 | 2025-03-14 | 283.03 | Signe H. Marlcombe (p-00089) | 2025-03-21 | GJ-2025-0008243",
+   "locator": "table 1 row 15 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5540",
+    "Submitted on": "2025-03-14",
+    "Amount": "283.03",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-03-21",
+    "Journal entry": "GJ-2025-0008243"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6de0c2be9f11eec8",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5545",
+   "value": null,
+   "date": "2025-03-18",
+   "quote": "EC-5545 | 2025-03-18 | 482.00 | Signe H. Marlcombe (p-00089) | 2025-03-24 | GJ-2025-0008314",
+   "locator": "table 1 row 16 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5545",
+    "Submitted on": "2025-03-18",
+    "Amount": "482.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-03-24",
+    "Journal entry": "GJ-2025-0008314"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9cf0a54b71e1744c",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5605",
+   "value": null,
+   "date": "2025-03-27",
+   "quote": "EC-5605 | 2025-03-27 | 479.00 | Signe H. Marlcombe (p-00089) | 2025-04-01 | GJ-2025-0009750",
+   "locator": "table 1 row 17 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5605",
+    "Submitted on": "2025-03-27",
+    "Amount": "479.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-04-01",
+    "Journal entry": "GJ-2025-0009750"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-abc0577a35f27318",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5617",
+   "value": null,
+   "date": "2025-03-28",
+   "quote": "EC-5617 | 2025-03-28 | 477.00 | Signe H. Marlcombe (p-00089) | 2025-04-03 | GJ-2025-0010048",
+   "locator": "table 1 row 18 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5617",
+    "Submitted on": "2025-03-28",
+    "Amount": "477.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-04-03",
+    "Journal entry": "GJ-2025-0010048"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-831633d556a724a3",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5642",
+   "value": null,
+   "date": "2025-04-02",
+   "quote": "EC-5642 | 2025-04-02 | 477.00 | Signe H. Marlcombe (p-00089) | 2025-04-09 | GJ-2025-0010599",
+   "locator": "table 1 row 19 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5642",
+    "Submitted on": "2025-04-02",
+    "Amount": "477.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-04-09",
+    "Journal entry": "GJ-2025-0010599"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7b40de1a8ca6a7ba",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5677",
+   "value": null,
+   "date": "2025-04-09",
+   "quote": "EC-5677 | 2025-04-09 | 487.00 | Signe H. Marlcombe (p-00089) | 2025-04-16 | GJ-2025-0011233",
+   "locator": "table 1 row 20 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5677",
+    "Submitted on": "2025-04-09",
+    "Amount": "487.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-04-16",
+    "Journal entry": "GJ-2025-0011233"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-51e725d783b7eec9",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5687",
+   "value": null,
+   "date": "2025-04-10",
+   "quote": "EC-5687 | 2025-04-10 | 488.00 | Signe H. Marlcombe (p-00089) | 2025-04-17 | GJ-2025-0011414",
+   "locator": "table 1 row 21 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5687",
+    "Submitted on": "2025-04-10",
+    "Amount": "488.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-04-17",
+    "Journal entry": "GJ-2025-0011414"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-59ffe87d90518e4c",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5694",
+   "value": null,
+   "date": "2025-04-11",
+   "quote": "EC-5694 | 2025-04-11 | 482.00 | Signe H. Marlcombe (p-00089) | 2025-04-21 | GJ-2025-0011560",
+   "locator": "table 1 row 22 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5694",
+    "Submitted on": "2025-04-11",
+    "Amount": "482.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-04-21",
+    "Journal entry": "GJ-2025-0011560"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-845af1775abb6534",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5712",
+   "value": null,
+   "date": "2025-04-18",
+   "quote": "EC-5712 | 2025-04-18 | 484.00 | Signe H. Marlcombe (p-00089) | 2025-04-24 | GJ-2025-0011975",
+   "locator": "table 1 row 23 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5712",
+    "Submitted on": "2025-04-18",
+    "Amount": "484.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-04-24",
+    "Journal entry": "GJ-2025-0011975"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ff71cd8eda9edbe5",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5730",
+   "value": null,
+   "date": "2025-04-25",
+   "quote": "EC-5730 | 2025-04-25 | 479.00 | Signe H. Marlcombe (p-00089) | 2025-04-28 | GJ-2025-0012566",
+   "locator": "table 1 row 24 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5730",
+    "Submitted on": "2025-04-25",
+    "Amount": "479.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-04-28",
+    "Journal entry": "GJ-2025-0012566"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c8352f755411278a",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5763",
+   "value": null,
+   "date": "2025-04-25",
+   "quote": "EC-5763 | 2025-04-25 | 12.56 | Signe H. Marlcombe (p-00089) | 2025-05-01 | GJ-2025-0013302",
+   "locator": "table 1 row 25 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5763",
+    "Submitted on": "2025-04-25",
+    "Amount": "12.56",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-05-01",
+    "Journal entry": "GJ-2025-0013302"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ffd27345c04c64c4",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5765",
+   "value": null,
+   "date": "2025-04-28",
+   "quote": "EC-5765 | 2025-04-28 | 156.02 | Signe H. Marlcombe (p-00089) | 2025-05-02 | GJ-2025-0013331",
+   "locator": "table 1 row 26 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5765",
+    "Submitted on": "2025-04-28",
+    "Amount": "156.02",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-05-02",
+    "Journal entry": "GJ-2025-0013331"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-26a3905859169ad8",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5816",
+   "value": null,
+   "date": "2025-05-07",
+   "quote": "EC-5816 | 2025-05-07 | 487.00 | Signe H. Marlcombe (p-00089) | 2025-05-14 | GJ-2025-0014591",
+   "locator": "table 1 row 27 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5816",
+    "Submitted on": "2025-05-07",
+    "Amount": "487.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-05-14",
+    "Journal entry": "GJ-2025-0014591"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7fe91c6ea56ddf0c",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5823",
+   "value": null,
+   "date": "2025-05-09",
+   "quote": "EC-5823 | 2025-05-09 | 70.82 | Signe H. Marlcombe (p-00089) | 2025-05-15 | GJ-2025-0014702",
+   "locator": "table 1 row 28 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5823",
+    "Submitted on": "2025-05-09",
+    "Amount": "70.82",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-05-15",
+    "Journal entry": "GJ-2025-0014702"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0d2d1b19ad0b2b66",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5885",
+   "value": null,
+   "date": "2025-05-23",
+   "quote": "EC-5885 | 2025-05-23 | 496.00 | Signe H. Marlcombe (p-00089) | 2025-05-28 | GJ-2025-0016337",
+   "locator": "table 1 row 29 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5885",
+    "Submitted on": "2025-05-23",
+    "Amount": "496.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-05-28",
+    "Journal entry": "GJ-2025-0016337"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-142407b19c8f6767",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5914",
+   "value": null,
+   "date": "2025-05-29",
+   "quote": "EC-5914 | 2025-05-29 | 490.00 | Signe H. Marlcombe (p-00089) | 2025-06-03 | GJ-2025-0016942",
+   "locator": "table 1 row 30 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5914",
+    "Submitted on": "2025-05-29",
+    "Amount": "490.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-06-03",
+    "Journal entry": "GJ-2025-0016942"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3cd148160acd7615",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5924",
+   "value": null,
+   "date": "2025-05-29",
+   "quote": "EC-5924 | 2025-05-29 | 473.00 | Signe H. Marlcombe (p-00089) | 2025-06-04 | GJ-2025-0017121",
+   "locator": "table 1 row 31 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5924",
+    "Submitted on": "2025-05-29",
+    "Amount": "473.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-06-04",
+    "Journal entry": "GJ-2025-0017121"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4fbcff2396a59b65",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Aisha R. Garcombe",
+   "person_id": "p-00041",
+   "resolution": "id",
+   "counterparty": "EC-5926",
+   "value": null,
+   "date": "2025-05-29",
+   "quote": "EC-5926 | 2025-05-29 | 559.10 | Aisha R. Garcombe (p-00041) | 2025-06-04 | GJ-2025-0017130",
+   "locator": "table 1 row 32 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5926",
+    "Submitted on": "2025-05-29",
+    "Amount": "559.10",
+    "Approved by": "Aisha R. Garcombe (p-00041)",
+    "Reimbursed on": "2025-06-04",
+    "Journal entry": "GJ-2025-0017130"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a3442ce71be22fc0",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5963",
+   "value": null,
+   "date": "2025-06-04",
+   "quote": "EC-5963 | 2025-06-04 | 478.00 | Signe H. Marlcombe (p-00089) | 2025-06-10 | GJ-2025-0017804",
+   "locator": "table 1 row 33 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5963",
+    "Submitted on": "2025-06-04",
+    "Amount": "478.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-06-10",
+    "Journal entry": "GJ-2025-0017804"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b19acc27a9047e2e",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5972",
+   "value": null,
+   "date": "2025-06-06",
+   "quote": "EC-5972 | 2025-06-06 | 498.00 | Signe H. Marlcombe (p-00089) | 2025-06-11 | GJ-2025-0017912",
+   "locator": "table 1 row 34 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5972",
+    "Submitted on": "2025-06-06",
+    "Amount": "498.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-06-11",
+    "Journal entry": "GJ-2025-0017912"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3f8a6b6613c3e57d",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-5983",
+   "value": null,
+   "date": "2025-06-10",
+   "quote": "EC-5983 | 2025-06-10 | 482.00 | Signe H. Marlcombe (p-00089) | 2025-06-13 | GJ-2025-0018115",
+   "locator": "table 1 row 35 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5983",
+    "Submitted on": "2025-06-10",
+    "Amount": "482.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-06-13",
+    "Journal entry": "GJ-2025-0018115"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-db7609b4130fdc93",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Aisha R. Garcombe",
+   "person_id": "p-00041",
+   "resolution": "id",
+   "counterparty": "EC-5998",
+   "value": null,
+   "date": "2025-06-09",
+   "quote": "EC-5998 | 2025-06-09 | 1202.18 | Aisha R. Garcombe (p-00041) | 2025-06-17 | GJ-2025-0018473",
+   "locator": "table 1 row 36 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-5998",
+    "Submitted on": "2025-06-09",
+    "Amount": "1202.18",
+    "Approved by": "Aisha R. Garcombe (p-00041)",
+    "Reimbursed on": "2025-06-17",
+    "Journal entry": "GJ-2025-0018473"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b950bd02f16c0ece",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6010",
+   "value": null,
+   "date": "2025-06-13",
+   "quote": "EC-6010 | 2025-06-13 | 479.00 | Signe H. Marlcombe (p-00089) | 2025-06-18 | GJ-2025-0018630",
+   "locator": "table 1 row 37 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6010",
+    "Submitted on": "2025-06-13",
+    "Amount": "479.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-06-18",
+    "Journal entry": "GJ-2025-0018630"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5c9fecac34a6bbd9",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6026",
+   "value": null,
+   "date": "2025-06-13",
+   "quote": "EC-6026 | 2025-06-13 | 471.00 | Signe H. Marlcombe (p-00089) | 2025-06-20 | GJ-2025-0018884",
+   "locator": "table 1 row 38 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6026",
+    "Submitted on": "2025-06-13",
+    "Amount": "471.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-06-20",
+    "Journal entry": "GJ-2025-0018884"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0d9ef598f2af22a2",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6040",
+   "value": null,
+   "date": "2025-06-20",
+   "quote": "EC-6040 | 2025-06-20 | 170.35 | Signe H. Marlcombe (p-00089) | 2025-06-24 | GJ-2025-0019061",
+   "locator": "table 1 row 39 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6040",
+    "Submitted on": "2025-06-20",
+    "Amount": "170.35",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-06-24",
+    "Journal entry": "GJ-2025-0019061"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9929b461b53e12ff",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6045",
+   "value": null,
+   "date": "2025-06-19",
+   "quote": "EC-6045 | 2025-06-19 | 79.33 | Signe H. Marlcombe (p-00089) | 2025-06-24 | GJ-2025-0019089",
+   "locator": "table 1 row 40 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6045",
+    "Submitted on": "2025-06-19",
+    "Amount": "79.33",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-06-24",
+    "Journal entry": "GJ-2025-0019089"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f766dab5f102825f",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6046",
+   "value": null,
+   "date": "2025-06-19",
+   "quote": "EC-6046 | 2025-06-19 | 491.00 | Signe H. Marlcombe (p-00089) | 2025-06-24 | GJ-2025-0019092",
+   "locator": "table 1 row 41 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6046",
+    "Submitted on": "2025-06-19",
+    "Amount": "491.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-06-24",
+    "Journal entry": "GJ-2025-0019092"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7931d1a37375bf34",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6056",
+   "value": null,
+   "date": "2025-06-17",
+   "quote": "EC-6056 | 2025-06-17 | 496.00 | Signe H. Marlcombe (p-00089) | 2025-06-25 | GJ-2025-0019280",
+   "locator": "table 1 row 42 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6056",
+    "Submitted on": "2025-06-17",
+    "Amount": "496.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-06-25",
+    "Journal entry": "GJ-2025-0019280"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ee5da4487a1320a4",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6066",
+   "value": null,
+   "date": "2025-06-23",
+   "quote": "EC-6066 | 2025-06-23 | 490.00 | Signe H. Marlcombe (p-00089) | 2025-06-26 | GJ-2025-0019778",
+   "locator": "table 1 row 43 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6066",
+    "Submitted on": "2025-06-23",
+    "Amount": "490.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-06-26",
+    "Journal entry": "GJ-2025-0019778"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6a10725ce9524e94",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6110",
+   "value": null,
+   "date": "2025-06-27",
+   "quote": "EC-6110 | 2025-06-27 | 186.43 | Signe H. Marlcombe (p-00089) | 2025-07-02 | GJ-2025-0020537",
+   "locator": "table 1 row 44 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6110",
+    "Submitted on": "2025-06-27",
+    "Amount": "186.43",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-07-02",
+    "Journal entry": "GJ-2025-0020537"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-79d096cb4e28970e",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6154",
+   "value": null,
+   "date": "2025-07-02",
+   "quote": "EC-6154 | 2025-07-02 | 490.00 | Signe H. Marlcombe (p-00089) | 2025-07-10 | GJ-2025-0021314",
+   "locator": "table 1 row 45 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6154",
+    "Submitted on": "2025-07-02",
+    "Amount": "490.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-07-10",
+    "Journal entry": "GJ-2025-0021314"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1cda22566d0bfd66",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6178",
+   "value": null,
+   "date": "2025-07-07",
+   "quote": "EC-6178 | 2025-07-07 | 487.00 | Signe H. Marlcombe (p-00089) | 2025-07-15 | GJ-2025-0021764",
+   "locator": "table 1 row 46 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6178",
+    "Submitted on": "2025-07-07",
+    "Amount": "487.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-07-15",
+    "Journal entry": "GJ-2025-0021764"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fb0fc8cfa0545bec",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6188",
+   "value": null,
+   "date": "2025-07-11",
+   "quote": "EC-6188 | 2025-07-11 | 495.00 | Signe H. Marlcombe (p-00089) | 2025-07-17 | GJ-2025-0021899",
+   "locator": "table 1 row 47 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6188",
+    "Submitted on": "2025-07-11",
+    "Amount": "495.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-07-17",
+    "Journal entry": "GJ-2025-0021899"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-23c0aa5f0a151836",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6196",
+   "value": null,
+   "date": "2025-07-15",
+   "quote": "EC-6196 | 2025-07-15 | 492.00 | Signe H. Marlcombe (p-00089) | 2025-07-18 | GJ-2025-0022023",
+   "locator": "table 1 row 48 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6196",
+    "Submitted on": "2025-07-15",
+    "Amount": "492.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-07-18",
+    "Journal entry": "GJ-2025-0022023"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e24c5723175df95f",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6219",
+   "value": null,
+   "date": "2025-07-15",
+   "quote": "EC-6219 | 2025-07-15 | 481.00 | Signe H. Marlcombe (p-00089) | 2025-07-22 | GJ-2025-0022363",
+   "locator": "table 1 row 49 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6219",
+    "Submitted on": "2025-07-15",
+    "Amount": "481.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-07-22",
+    "Journal entry": "GJ-2025-0022363"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c7ec03473f2e0b64",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6238",
+   "value": null,
+   "date": "2025-07-18",
+   "quote": "EC-6238 | 2025-07-18 | 484.00 | Signe H. Marlcombe (p-00089) | 2025-07-24 | GJ-2025-0022624",
+   "locator": "table 1 row 50 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6238",
+    "Submitted on": "2025-07-18",
+    "Amount": "484.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-07-24",
+    "Journal entry": "GJ-2025-0022624"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4fc96551e8fa6999",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6273",
+   "value": null,
+   "date": "2025-07-25",
+   "quote": "EC-6273 | 2025-07-25 | 494.00 | Signe H. Marlcombe (p-00089) | 2025-07-30 | GJ-2025-0023575",
+   "locator": "table 1 row 51 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6273",
+    "Submitted on": "2025-07-25",
+    "Amount": "494.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-07-30",
+    "Journal entry": "GJ-2025-0023575"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ac4cdd4de7fb35ed",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6304",
+   "value": null,
+   "date": "2025-07-29",
+   "quote": "EC-6304 | 2025-07-29 | 310.08 | Signe H. Marlcombe (p-00089) | 2025-08-04 | GJ-2025-0024100",
+   "locator": "table 1 row 52 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6304",
+    "Submitted on": "2025-07-29",
+    "Amount": "310.08",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-08-04",
+    "Journal entry": "GJ-2025-0024100"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0217a9188038a557",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6326",
+   "value": null,
+   "date": "2025-08-04",
+   "quote": "EC-6326 | 2025-08-04 | 71.78 | Signe H. Marlcombe (p-00089) | 2025-08-07 | GJ-2025-0024517",
+   "locator": "table 1 row 53 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6326",
+    "Submitted on": "2025-08-04",
+    "Amount": "71.78",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-08-07",
+    "Journal entry": "GJ-2025-0024517"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-85aac3d9e34a2417",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6350",
+   "value": null,
+   "date": "2025-08-07",
+   "quote": "EC-6350 | 2025-08-07 | 69.94 | Signe H. Marlcombe (p-00089) | 2025-08-12 | GJ-2025-0024943",
+   "locator": "table 1 row 54 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6350",
+    "Submitted on": "2025-08-07",
+    "Amount": "69.94",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-08-12",
+    "Journal entry": "GJ-2025-0024943"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-013a3eb71876399e",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6369",
+   "value": null,
+   "date": "2025-08-11",
+   "quote": "EC-6369 | 2025-08-11 | 470.00 | Signe H. Marlcombe (p-00089) | 2025-08-18 | GJ-2025-0025364",
+   "locator": "table 1 row 55 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6369",
+    "Submitted on": "2025-08-11",
+    "Amount": "470.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-08-18",
+    "Journal entry": "GJ-2025-0025364"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d26254bf884ced59",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6382",
+   "value": null,
+   "date": "2025-08-15",
+   "quote": "EC-6382 | 2025-08-15 | 476.00 | Signe H. Marlcombe (p-00089) | 2025-08-19 | GJ-2025-0025586",
+   "locator": "table 1 row 56 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6382",
+    "Submitted on": "2025-08-15",
+    "Amount": "476.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-08-19",
+    "Journal entry": "GJ-2025-0025586"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9b593d62cc9ddc1a",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6388",
+   "value": null,
+   "date": "2025-08-15",
+   "quote": "EC-6388 | 2025-08-15 | 25.49 | Signe H. Marlcombe (p-00089) | 2025-08-20 | GJ-2025-0025658",
+   "locator": "table 1 row 57 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6388",
+    "Submitted on": "2025-08-15",
+    "Amount": "25.49",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-08-20",
+    "Journal entry": "GJ-2025-0025658"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3417da7a5112f8c2",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6412",
+   "value": null,
+   "date": "2025-08-15",
+   "quote": "EC-6412 | 2025-08-15 | 482.00 | Signe H. Marlcombe (p-00089) | 2025-08-22 | GJ-2025-0025935",
+   "locator": "table 1 row 58 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6412",
+    "Submitted on": "2025-08-15",
+    "Amount": "482.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-08-22",
+    "Journal entry": "GJ-2025-0025935"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ebd85fc99e5341ab",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6438",
+   "value": null,
+   "date": "2025-08-26",
+   "quote": "EC-6438 | 2025-08-26 | 488.00 | Signe H. Marlcombe (p-00089) | 2025-08-28 | GJ-2025-0026900",
+   "locator": "table 1 row 59 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6438",
+    "Submitted on": "2025-08-26",
+    "Amount": "488.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-08-28",
+    "Journal entry": "GJ-2025-0026900"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9f57ca27ac8d4ff2",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6463",
+   "value": null,
+   "date": "2025-08-27",
+   "quote": "EC-6463 | 2025-08-27 | 474.00 | Signe H. Marlcombe (p-00089) | 2025-09-03 | GJ-2025-0027431",
+   "locator": "table 1 row 60 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6463",
+    "Submitted on": "2025-08-27",
+    "Amount": "474.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-09-03",
+    "Journal entry": "GJ-2025-0027431"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-50fd911aa853c79c",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6476",
+   "value": null,
+   "date": "2025-08-29",
+   "quote": "EC-6476 | 2025-08-29 | 492.00 | Signe H. Marlcombe (p-00089) | 2025-09-04 | GJ-2025-0027624",
+   "locator": "table 1 row 61 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6476",
+    "Submitted on": "2025-08-29",
+    "Amount": "492.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-09-04",
+    "Journal entry": "GJ-2025-0027624"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cdcfce20eb29ee15",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6509",
+   "value": null,
+   "date": "2025-09-05",
+   "quote": "EC-6509 | 2025-09-05 | 490.00 | Signe H. Marlcombe (p-00089) | 2025-09-10 | GJ-2025-0028125",
+   "locator": "table 1 row 62 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6509",
+    "Submitted on": "2025-09-05",
+    "Amount": "490.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-09-10",
+    "Journal entry": "GJ-2025-0028125"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b40750fa7a3a873f",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6535",
+   "value": null,
+   "date": "2025-09-09",
+   "quote": "EC-6535 | 2025-09-09 | 495.00 | Signe H. Marlcombe (p-00089) | 2025-09-12 | GJ-2025-0028429",
+   "locator": "table 1 row 63 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6535",
+    "Submitted on": "2025-09-09",
+    "Amount": "495.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-09-12",
+    "Journal entry": "GJ-2025-0028429"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b440c46fa4161251",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6560",
+   "value": null,
+   "date": "2025-09-12",
+   "quote": "EC-6560 | 2025-09-12 | 43.46 | Signe H. Marlcombe (p-00089) | 2025-09-17 | GJ-2025-0028820",
+   "locator": "table 1 row 64 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6560",
+    "Submitted on": "2025-09-12",
+    "Amount": "43.46",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-09-17",
+    "Journal entry": "GJ-2025-0028820"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7d016d3b50b3ef8a",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6562",
+   "value": null,
+   "date": "2025-09-12",
+   "quote": "EC-6562 | 2025-09-12 | 484.00 | Signe H. Marlcombe (p-00089) | 2025-09-18 | GJ-2025-0028903",
+   "locator": "table 1 row 65 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6562",
+    "Submitted on": "2025-09-12",
+    "Amount": "484.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-09-18",
+    "Journal entry": "GJ-2025-0028903"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-332bc7a3cff86532",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6568",
+   "value": null,
+   "date": "2025-09-12",
+   "quote": "EC-6568 | 2025-09-12 | 491.00 | Signe H. Marlcombe (p-00089) | 2025-09-19 | GJ-2025-0029135",
+   "locator": "table 1 row 66 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6568",
+    "Submitted on": "2025-09-12",
+    "Amount": "491.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-09-19",
+    "Journal entry": "GJ-2025-0029135"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6fea8b4e13a2457f",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6569",
+   "value": null,
+   "date": "2025-09-15",
+   "quote": "EC-6569 | 2025-09-15 | 475.00 | Signe H. Marlcombe (p-00089) | 2025-09-22 | GJ-2025-0029233",
+   "locator": "table 1 row 67 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6569",
+    "Submitted on": "2025-09-15",
+    "Amount": "475.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-09-22",
+    "Journal entry": "GJ-2025-0029233"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2e4967d2c888ee16",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6576",
+   "value": null,
+   "date": "2025-09-19",
+   "quote": "EC-6576 | 2025-09-19 | 269.19 | Signe H. Marlcombe (p-00089) | 2025-09-23 | GJ-2025-0029316",
+   "locator": "table 1 row 68 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6576",
+    "Submitted on": "2025-09-19",
+    "Amount": "269.19",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-09-23",
+    "Journal entry": "GJ-2025-0029316"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e614dd759c748e42",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6582",
+   "value": null,
+   "date": "2025-09-19",
+   "quote": "EC-6582 | 2025-09-19 | 472.00 | Signe H. Marlcombe (p-00089) | 2025-09-23 | GJ-2025-0029452",
+   "locator": "table 1 row 69 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6582",
+    "Submitted on": "2025-09-19",
+    "Amount": "472.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-09-23",
+    "Journal entry": "GJ-2025-0029452"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-34567ebc8ca77520",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6594",
+   "value": null,
+   "date": "2025-09-18",
+   "quote": "EC-6594 | 2025-09-18 | 478.00 | Signe H. Marlcombe (p-00089) | 2025-09-24 | GJ-2025-0029566",
+   "locator": "table 1 row 70 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6594",
+    "Submitted on": "2025-09-18",
+    "Amount": "478.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-09-24",
+    "Journal entry": "GJ-2025-0029566"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9db5bd6495e65740",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6600",
+   "value": null,
+   "date": "2025-09-18",
+   "quote": "EC-6600 | 2025-09-18 | 471.00 | Signe H. Marlcombe (p-00089) | 2025-09-25 | GJ-2025-0030040",
+   "locator": "table 1 row 71 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6600",
+    "Submitted on": "2025-09-18",
+    "Amount": "471.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-09-25",
+    "Journal entry": "GJ-2025-0030040"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f2ed7a8f41675ac7",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Aisha R. Garcombe",
+   "person_id": "p-00041",
+   "resolution": "id",
+   "counterparty": "EC-6605",
+   "value": null,
+   "date": "2025-09-19",
+   "quote": "EC-6605 | 2025-09-19 | 1118.08 | Aisha R. Garcombe (p-00041) | 2025-09-26 | GJ-2025-0030095",
+   "locator": "table 1 row 72 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6605",
+    "Submitted on": "2025-09-19",
+    "Amount": "1118.08",
+    "Approved by": "Aisha R. Garcombe (p-00041)",
+    "Reimbursed on": "2025-09-26",
+    "Journal entry": "GJ-2025-0030095"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-091744b920560fea",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6652",
+   "value": null,
+   "date": "2025-09-26",
+   "quote": "EC-6652 | 2025-09-26 | 498.00 | Signe H. Marlcombe (p-00089) | 2025-10-02 | GJ-2025-0030891",
+   "locator": "table 1 row 73 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6652",
+    "Submitted on": "2025-09-26",
+    "Amount": "498.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-10-02",
+    "Journal entry": "GJ-2025-0030891"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7b26d76c59316e90",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6674",
+   "value": null,
+   "date": "2025-09-30",
+   "quote": "EC-6674 | 2025-09-30 | 485.00 | Signe H. Marlcombe (p-00089) | 2025-10-06 | GJ-2025-0031264",
+   "locator": "table 1 row 74 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6674",
+    "Submitted on": "2025-09-30",
+    "Amount": "485.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-10-06",
+    "Journal entry": "GJ-2025-0031264"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2d65e4d797d875bc",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6679",
+   "value": null,
+   "date": "2025-09-29",
+   "quote": "EC-6679 | 2025-09-29 | 479.00 | Signe H. Marlcombe (p-00089) | 2025-10-07 | GJ-2025-0031292",
+   "locator": "table 1 row 75 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6679",
+    "Submitted on": "2025-09-29",
+    "Amount": "479.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-10-07",
+    "Journal entry": "GJ-2025-0031292"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-592c94179a6b7926",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6695",
+   "value": null,
+   "date": "2025-10-03",
+   "quote": "EC-6695 | 2025-10-03 | 19.76 | Signe H. Marlcombe (p-00089) | 2025-10-09 | GJ-2025-0031748",
+   "locator": "table 1 row 76 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6695",
+    "Submitted on": "2025-10-03",
+    "Amount": "19.76",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-10-09",
+    "Journal entry": "GJ-2025-0031748"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6d86a4c69a3ce54e",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6719",
+   "value": null,
+   "date": "2025-10-10",
+   "quote": "EC-6719 | 2025-10-10 | 480.00 | Signe H. Marlcombe (p-00089) | 2025-10-15 | GJ-2025-0032270",
+   "locator": "table 1 row 77 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6719",
+    "Submitted on": "2025-10-10",
+    "Amount": "480.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-10-15",
+    "Journal entry": "GJ-2025-0032270"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2897646aa8113107",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6726",
+   "value": null,
+   "date": "2025-10-13",
+   "quote": "EC-6726 | 2025-10-13 | 478.00 | Signe H. Marlcombe (p-00089) | 2025-10-16 | GJ-2025-0032456",
+   "locator": "table 1 row 78 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6726",
+    "Submitted on": "2025-10-13",
+    "Amount": "478.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-10-16",
+    "Journal entry": "GJ-2025-0032456"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-89f454422a4c55d6",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6737",
+   "value": null,
+   "date": "2025-10-14",
+   "quote": "EC-6737 | 2025-10-14 | 471.00 | Signe H. Marlcombe (p-00089) | 2025-10-17 | GJ-2025-0032563",
+   "locator": "table 1 row 79 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6737",
+    "Submitted on": "2025-10-14",
+    "Amount": "471.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-10-17",
+    "Journal entry": "GJ-2025-0032563"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-30f150f51ba43f07",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6743",
+   "value": null,
+   "date": "2025-10-13",
+   "quote": "EC-6743 | 2025-10-13 | 491.00 | Signe H. Marlcombe (p-00089) | 2025-10-20 | GJ-2025-0032645",
+   "locator": "table 1 row 80 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6743",
+    "Submitted on": "2025-10-13",
+    "Amount": "491.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-10-20",
+    "Journal entry": "GJ-2025-0032645"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1cd0127751cd329e",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6759",
+   "value": null,
+   "date": "2025-10-16",
+   "quote": "EC-6759 | 2025-10-16 | 499.00 | Signe H. Marlcombe (p-00089) | 2025-10-21 | GJ-2025-0032912",
+   "locator": "table 1 row 81 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6759",
+    "Submitted on": "2025-10-16",
+    "Amount": "499.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-10-21",
+    "Journal entry": "GJ-2025-0032912"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-82987f6dfcf49482",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6780",
+   "value": null,
+   "date": "2025-10-22",
+   "quote": "EC-6780 | 2025-10-22 | 491.00 | Signe H. Marlcombe (p-00089) | 2025-10-24 | GJ-2025-0033275",
+   "locator": "table 1 row 82 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6780",
+    "Submitted on": "2025-10-22",
+    "Amount": "491.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-10-24",
+    "Journal entry": "GJ-2025-0033275"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-33814d7d751eacab",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6784",
+   "value": null,
+   "date": "2025-10-21",
+   "quote": "EC-6784 | 2025-10-21 | 59.01 | Signe H. Marlcombe (p-00089) | 2025-10-27 | GJ-2025-0033427",
+   "locator": "table 1 row 83 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6784",
+    "Submitted on": "2025-10-21",
+    "Amount": "59.01",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-10-27",
+    "Journal entry": "GJ-2025-0033427"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0d1c8f8743e4f910",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6787",
+   "value": null,
+   "date": "2025-10-24",
+   "quote": "EC-6787 | 2025-10-24 | 21.04 | Signe H. Marlcombe (p-00089) | 2025-10-27 | GJ-2025-0033474",
+   "locator": "table 1 row 84 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6787",
+    "Submitted on": "2025-10-24",
+    "Amount": "21.04",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-10-27",
+    "Journal entry": "GJ-2025-0033474"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ff81e489767a673d",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6806",
+   "value": null,
+   "date": "2025-10-23",
+   "quote": "EC-6806 | 2025-10-23 | 40.72 | Signe H. Marlcombe (p-00089) | 2025-10-29 | GJ-2025-0034144",
+   "locator": "table 1 row 85 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6806",
+    "Submitted on": "2025-10-23",
+    "Amount": "40.72",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-10-29",
+    "Journal entry": "GJ-2025-0034144"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fbf406ac77b43ae2",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6862",
+   "value": null,
+   "date": "2025-10-30",
+   "quote": "EC-6862 | 2025-10-30 | 69.43 | Signe H. Marlcombe (p-00089) | 2025-11-04 | GJ-2025-0035046",
+   "locator": "table 1 row 86 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6862",
+    "Submitted on": "2025-10-30",
+    "Amount": "69.43",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-11-04",
+    "Journal entry": "GJ-2025-0035046"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-625752acf5f97d33",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6875",
+   "value": null,
+   "date": "2025-10-31",
+   "quote": "EC-6875 | 2025-10-31 | 490.00 | Signe H. Marlcombe (p-00089) | 2025-11-05 | GJ-2025-0035206",
+   "locator": "table 1 row 87 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6875",
+    "Submitted on": "2025-10-31",
+    "Amount": "490.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-11-05",
+    "Journal entry": "GJ-2025-0035206"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e68979905dde8ca9",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6906",
+   "value": null,
+   "date": "2025-11-07",
+   "quote": "EC-6906 | 2025-11-07 | 477.00 | Signe H. Marlcombe (p-00089) | 2025-11-11 | GJ-2025-0035771",
+   "locator": "table 1 row 88 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6906",
+    "Submitted on": "2025-11-07",
+    "Amount": "477.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-11-11",
+    "Journal entry": "GJ-2025-0035771"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3ec13d0f5890325a",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6909",
+   "value": null,
+   "date": "2025-11-07",
+   "quote": "EC-6909 | 2025-11-07 | 77.66 | Signe H. Marlcombe (p-00089) | 2025-11-12 | GJ-2025-0035926",
+   "locator": "table 1 row 89 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6909",
+    "Submitted on": "2025-11-07",
+    "Amount": "77.66",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-11-12",
+    "Journal entry": "GJ-2025-0035926"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ceb42090eb28dab6",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6918",
+   "value": null,
+   "date": "2025-11-05",
+   "quote": "EC-6918 | 2025-11-05 | 493.00 | Signe H. Marlcombe (p-00089) | 2025-11-13 | GJ-2025-0036054",
+   "locator": "table 1 row 90 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6918",
+    "Submitted on": "2025-11-05",
+    "Amount": "493.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-11-13",
+    "Journal entry": "GJ-2025-0036054"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cced2f39eceb6a3f",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6943",
+   "value": null,
+   "date": "2025-11-14",
+   "quote": "EC-6943 | 2025-11-14 | 112.32 | Signe H. Marlcombe (p-00089) | 2025-11-17 | GJ-2025-0036477",
+   "locator": "table 1 row 91 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6943",
+    "Submitted on": "2025-11-14",
+    "Amount": "112.32",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-11-17",
+    "Journal entry": "GJ-2025-0036477"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a442347a3a1224c7",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6972",
+   "value": null,
+   "date": "2025-11-18",
+   "quote": "EC-6972 | 2025-11-18 | 96.99 | Signe H. Marlcombe (p-00089) | 2025-11-25 | GJ-2025-0037302",
+   "locator": "table 1 row 92 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6972",
+    "Submitted on": "2025-11-18",
+    "Amount": "96.99",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-11-25",
+    "Journal entry": "GJ-2025-0037302"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-557a83b5c5e64817",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-6974",
+   "value": null,
+   "date": "2025-11-21",
+   "quote": "EC-6974 | 2025-11-21 | 490.00 | Signe H. Marlcombe (p-00089) | 2025-11-25 | GJ-2025-0037654",
+   "locator": "table 1 row 93 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-6974",
+    "Submitted on": "2025-11-21",
+    "Amount": "490.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-11-25",
+    "Journal entry": "GJ-2025-0037654"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7e8bd54abf800960",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-7026",
+   "value": null,
+   "date": "2025-11-26",
+   "quote": "EC-7026 | 2025-11-26 | 493.00 | Signe H. Marlcombe (p-00089) | 2025-12-04 | GJ-2025-0038832",
+   "locator": "table 1 row 94 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-7026",
+    "Submitted on": "2025-11-26",
+    "Amount": "493.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-12-04",
+    "Journal entry": "GJ-2025-0038832"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-459ec2270dfa269a",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-7028",
+   "value": null,
+   "date": "2025-11-26",
+   "quote": "EC-7028 | 2025-11-26 | 475.00 | Signe H. Marlcombe (p-00089) | 2025-12-05 | GJ-2025-0038947",
+   "locator": "table 1 row 95 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-7028",
+    "Submitted on": "2025-11-26",
+    "Amount": "475.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-12-05",
+    "Journal entry": "GJ-2025-0038947"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c306da3143304b3a",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-7033",
+   "value": null,
+   "date": "2025-12-04",
+   "quote": "EC-7033 | 2025-12-04 | 484.00 | Signe H. Marlcombe (p-00089) | 2025-12-08 | GJ-2025-0039059",
+   "locator": "table 1 row 96 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-7033",
+    "Submitted on": "2025-12-04",
+    "Amount": "484.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-12-08",
+    "Journal entry": "GJ-2025-0039059"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f32e58332111bbea",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-7048",
+   "value": null,
+   "date": "2025-12-02",
+   "quote": "EC-7048 | 2025-12-02 | 474.00 | Signe H. Marlcombe (p-00089) | 2025-12-10 | GJ-2025-0039348",
+   "locator": "table 1 row 97 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-7048",
+    "Submitted on": "2025-12-02",
+    "Amount": "474.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-12-10",
+    "Journal entry": "GJ-2025-0039348"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0efb4f45b1d1d7a2",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-7061",
+   "value": null,
+   "date": "2025-12-08",
+   "quote": "EC-7061 | 2025-12-08 | 491.00 | Signe H. Marlcombe (p-00089) | 2025-12-11 | GJ-2025-0039532",
+   "locator": "table 1 row 98 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-7061",
+    "Submitted on": "2025-12-08",
+    "Amount": "491.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-12-11",
+    "Journal entry": "GJ-2025-0039532"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6ff3a23e0bbbd6bd",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-7064",
+   "value": null,
+   "date": "2025-12-08",
+   "quote": "EC-7064 | 2025-12-08 | 27.28 | Signe H. Marlcombe (p-00089) | 2025-12-12 | GJ-2025-0039649",
+   "locator": "table 1 row 99 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-7064",
+    "Submitted on": "2025-12-08",
+    "Amount": "27.28",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-12-12",
+    "Journal entry": "GJ-2025-0039649"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-076861c8e3de7ee3",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-7071",
+   "value": null,
+   "date": "2025-12-08",
+   "quote": "EC-7071 | 2025-12-08 | 475.00 | Signe H. Marlcombe (p-00089) | 2025-12-16 | GJ-2025-0039992",
+   "locator": "table 1 row 100 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-7071",
+    "Submitted on": "2025-12-08",
+    "Amount": "475.00",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-12-16",
+    "Journal entry": "GJ-2025-0039992"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7d092758f34c0d2e",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-7109",
+   "value": null,
+   "date": "2025-12-19",
+   "quote": "EC-7109 | 2025-12-19 | 338.92 | Signe H. Marlcombe (p-00089) | 2025-12-24 | GJ-2025-0040775",
+   "locator": "table 1 row 101 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-7109",
+    "Submitted on": "2025-12-19",
+    "Amount": "338.92",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2025-12-24",
+    "Journal entry": "GJ-2025-0040775"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e3f1aef8ec9dd845",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Aisha R. Garcombe",
+   "person_id": "p-00041",
+   "resolution": "id",
+   "counterparty": "EC-7135",
+   "value": null,
+   "date": "2025-12-26",
+   "quote": "EC-7135 | 2025-12-26 | 1233.13 | Aisha R. Garcombe (p-00041) | 2025-12-31 | GJ-2025-0041733",
+   "locator": "table 1 row 102 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-7135",
+    "Submitted on": "2025-12-26",
+    "Amount": "1233.13",
+    "Approved by": "Aisha R. Garcombe (p-00041)",
+    "Reimbursed on": "2025-12-31",
+    "Journal entry": "GJ-2025-0041733"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2d223a71d42a454d",
+   "document_id": "doc-0e402b2b805a7ea9a2ba",
+   "doc_kind": "expense_claims_list",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "EC-7227",
+   "value": null,
+   "date": "2026-01-16",
+   "quote": "EC-7227 | 2026-01-16 | 108.98 | Signe H. Marlcombe (p-00089) | 2026-01-23 | GJ-2026-0044004",
+   "locator": "table 1 row 103 col \"Approved by\"",
+   "details": {
+    "Claim": "EC-7227",
+    "Submitted on": "2026-01-16",
+    "Amount": "108.98",
+    "Approved by": "Signe H. Marlcombe (p-00089)",
+    "Reimbursed on": "2026-01-23",
+    "Journal entry": "GJ-2026-0044004"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

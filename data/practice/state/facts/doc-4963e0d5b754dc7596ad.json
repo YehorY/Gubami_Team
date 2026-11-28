@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-4963e0d5b754dc7596ad",
+ "filename": "account_holder-ACCT-890854645172.html",
+ "sha256": "5e4b45cd35387ce7f46556701dedc50eb103eacf8042bc41ce6a531ac10142f9",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-a9f9484b701c35e5",
+   "document_id": "doc-4963e0d5b754dc7596ad",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-890854645172",
+   "value": "ACCT-890854645172",
+   "date": null,
+   "quote": "Account: ACCT-890854645172",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ef2658e00e8ec1b1",
+   "document_id": "doc-4963e0d5b754dc7596ad",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Ternport Composites Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-890854645172",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Ternport Composites Co",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aae234ef4dc6996a",
+   "document_id": "doc-4963e0d5b754dc7596ad",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-890854645172",
+   "value": "8612 Birch Lane; Dunmore",
+   "date": null,
+   "quote": "Holder address: 8612 Birch Lane; Dunmore",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c8cf222735055e4a",
+   "document_id": "doc-4963e0d5b754dc7596ad",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-890854645172",
+   "value": "Brightwater Mutual",
+   "date": null,
+   "quote": "Bank: Brightwater Mutual",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

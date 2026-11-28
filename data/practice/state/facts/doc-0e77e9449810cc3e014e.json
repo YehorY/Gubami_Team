@@ -1,0 +1,144 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-0e77e9449810cc3e014e",
+ "filename": "payee_setup-ACCT-872223470767.html",
+ "sha256": "6c1c77000e370a0346b1996bb74b05652ca453283820abc2b2130e6ecbacb231",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-d049f76fcd36eeab",
+   "document_id": "doc-0e77e9449810cc3e014e",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-872223470767",
+   "value": "ACCT-872223470767",
+   "date": null,
+   "quote": "Account: ACCT-872223470767",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8ee6cd9f5095e7ba",
+   "document_id": "doc-0e77e9449810cc3e014e",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Holwood Fasteners Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-872223470767",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Holwood Fasteners Inc",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e1d296fbca629859",
+   "document_id": "doc-0e77e9449810cc3e014e",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-872223470767",
+   "value": "8566 Cooper Avenue; Tolland",
+   "date": null,
+   "quote": "Address as keyed: 8566 Cooper Avenue; Tolland",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6a9d046d392cc827",
+   "document_id": "doc-0e77e9449810cc3e014e",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-872223470767",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-51d7671b625f3f03",
+   "document_id": "doc-0e77e9449810cc3e014e",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-872223470767",
+   "value": "2025-01-28",
+   "date": "2025-01-28",
+   "quote": "First paid on: 2025-01-28",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-50261ea187006047",
+   "document_id": "doc-0e77e9449810cc3e014e",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-872223470767",
+   "value": "GJ-2025-0002500",
+   "date": null,
+   "quote": "First payment: GJ-2025-0002500",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

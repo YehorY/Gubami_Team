@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-a4ae16465b996b875eb3",
+ "filename": "account_holder-ACCT-375671800193.html",
+ "sha256": "401095b5738a34f250d841f64b067d710a1207e659261f615807634948f91cbc",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-1458c74d5b479baf",
+   "document_id": "doc-a4ae16465b996b875eb3",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-375671800193",
+   "value": "ACCT-375671800193",
+   "date": null,
+   "quote": "Account: ACCT-375671800193",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-72f09401aa78bfd7",
+   "document_id": "doc-a4ae16465b996b875eb3",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Corbridge Actuators Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-375671800193",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Corbridge Actuators Co",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4acf0ead154df307",
+   "document_id": "doc-a4ae16465b996b875eb3",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-375671800193",
+   "value": "1878 Weaver Avenue; Marlow Heights",
+   "date": null,
+   "quote": "Holder address: 1878 Weaver Avenue; Marlow Heights",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1e0a171748c9310e",
+   "document_id": "doc-a4ae16465b996b875eb3",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-375671800193",
+   "value": "Harlow Commercial Bank",
+   "date": null,
+   "quote": "Bank: Harlow Commercial Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

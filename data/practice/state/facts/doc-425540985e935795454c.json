@@ -1,0 +1,144 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-425540985e935795454c",
+ "filename": "payee_setup-ACCT-972377779425.html",
+ "sha256": "748b5050d170718dbab982ebd8b8bf236f3cb98ecd370894d60b92be1ecf4f1a",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-d9d5af16dd125f37",
+   "document_id": "doc-425540985e935795454c",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-972377779425",
+   "value": "ACCT-972377779425",
+   "date": null,
+   "quote": "Account: ACCT-972377779425",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-87ba0880cbe42442",
+   "document_id": "doc-425540985e935795454c",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Rinmill Seals Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-972377779425",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Rinmill Seals Corp",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2b75736a57b949ba",
+   "document_id": "doc-425540985e935795454c",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-972377779425",
+   "value": "135 Larch Avenue; Wexcombe",
+   "date": null,
+   "quote": "Address as keyed: 135 Larch Avenue; Wexcombe",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-174789788926e5cf",
+   "document_id": "doc-425540985e935795454c",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-972377779425",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c790f6054684fef1",
+   "document_id": "doc-425540985e935795454c",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-972377779425",
+   "value": "2025-03-27",
+   "date": "2025-03-27",
+   "quote": "First paid on: 2025-03-27",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6b57c76a049d8107",
+   "document_id": "doc-425540985e935795454c",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-972377779425",
+   "value": "GJ-2025-0009126",
+   "date": null,
+   "quote": "First payment: GJ-2025-0009126",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

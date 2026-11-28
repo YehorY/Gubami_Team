@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-27c99083047b754592bb",
+ "filename": "account_holder-ACCT-872223470767.html",
+ "sha256": "80dd1c6bf6720d1fb9e7109cd7b4cb08ed19dd3fb557b37da89d567c55a4d83e",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-9bf36d56b3fb9ace",
+   "document_id": "doc-27c99083047b754592bb",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-872223470767",
+   "value": "ACCT-872223470767",
+   "date": null,
+   "quote": "Account: ACCT-872223470767",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-48fecb4aaeccf506",
+   "document_id": "doc-27c99083047b754592bb",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Holwood Fasteners Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-872223470767",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Holwood Fasteners Inc",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cb447bef62d591d8",
+   "document_id": "doc-27c99083047b754592bb",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-872223470767",
+   "value": "8566 Cooper Avenue; Tolland",
+   "date": null,
+   "quote": "Holder address: 8566 Cooper Avenue; Tolland",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1d1d7dcb688fb6b4",
+   "document_id": "doc-27c99083047b754592bb",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-872223470767",
+   "value": "Marlow National Bank",
+   "date": null,
+   "quote": "Bank: Marlow National Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

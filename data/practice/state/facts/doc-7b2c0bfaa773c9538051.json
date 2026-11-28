@@ -1,0 +1,372 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-7b2c0bfaa773c9538051",
+ "filename": "personnel_file-p-00115.html",
+ "sha256": "d2006b4ac868f483fcdfe39f8c335641162751419ac473fe7d23bc989a3d1f96",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-b3fb0986b84a9ece",
+   "document_id": "doc-7b2c0bfaa773c9538051",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Leslie K. Dunman",
+   "person_id": "p-00115",
+   "resolution": "id",
+   "counterparty": "p-00115",
+   "value": "428802",
+   "date": null,
+   "quote": "Employee number: 428802",
+   "locator": "inline \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-faae46c65b86ecde",
+   "document_id": "doc-7b2c0bfaa773c9538051",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "employee",
+   "label": "Employee",
+   "subject_name": "Leslie K. Dunman",
+   "person_id": "p-00115",
+   "resolution": "id",
+   "counterparty": "p-00115",
+   "value": null,
+   "date": null,
+   "quote": "Employee: Leslie K. Dunman",
+   "locator": "table.kv row \"Employee\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1b5e624fb425d3a8",
+   "document_id": "doc-7b2c0bfaa773c9538051",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Leslie K. Dunman",
+   "person_id": "p-00115",
+   "resolution": "id",
+   "counterparty": "p-00115",
+   "value": "p-00115",
+   "date": null,
+   "quote": "Person ID: p-00115",
+   "locator": "table.kv row \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-894cb3057b2bde84",
+   "document_id": "doc-7b2c0bfaa773c9538051",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "field",
+   "label": "Title",
+   "subject_name": "Leslie K. Dunman",
+   "person_id": "p-00115",
+   "resolution": "id",
+   "counterparty": "p-00115",
+   "value": "Account executive",
+   "date": null,
+   "quote": "Title: Account executive",
+   "locator": "table.kv row \"Title\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2bbcb2d7262defc0",
+   "document_id": "doc-7b2c0bfaa773c9538051",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "field",
+   "label": "Department",
+   "subject_name": "Leslie K. Dunman",
+   "person_id": "p-00115",
+   "resolution": "id",
+   "counterparty": "p-00115",
+   "value": "Sales",
+   "date": null,
+   "quote": "Department: Sales",
+   "locator": "table.kv row \"Department\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-85778b868b83dd74",
+   "document_id": "doc-7b2c0bfaa773c9538051",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": "Leslie K. Dunman",
+   "person_id": "p-00115",
+   "resolution": "id",
+   "counterparty": "p-00115",
+   "value": "rep",
+   "date": null,
+   "quote": "Role: rep",
+   "locator": "table.kv row \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6f6f157ccd96846b",
+   "document_id": "doc-7b2c0bfaa773c9538051",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": "Leslie K. Dunman",
+   "person_id": "p-00115",
+   "resolution": "id",
+   "counterparty": "p-00115",
+   "value": "Head office",
+   "date": null,
+   "quote": "Site: Head office",
+   "locator": "table.kv row \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7fe491f20bafe4ba",
+   "document_id": "doc-7b2c0bfaa773c9538051",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "manager",
+   "label": "Manager",
+   "subject_name": "Signe H. Marlcombe",
+   "person_id": "p-00089",
+   "resolution": "id",
+   "counterparty": "p-00115",
+   "value": null,
+   "date": null,
+   "quote": "Manager: Signe H. Marlcombe (p-00089)",
+   "locator": "table.kv row \"Manager\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-42365c335be27eee",
+   "document_id": "doc-7b2c0bfaa773c9538051",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "date",
+   "label": "Hire date",
+   "subject_name": "Leslie K. Dunman",
+   "person_id": "p-00115",
+   "resolution": "id",
+   "counterparty": "p-00115",
+   "value": "2011-05-29",
+   "date": "2011-05-29",
+   "quote": "Hire date: 2011-05-29",
+   "locator": "table.kv row \"Hire date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-adebf82760396fd4",
+   "document_id": "doc-7b2c0bfaa773c9538051",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "amount",
+   "label": "Approval limit",
+   "subject_name": "Leslie K. Dunman",
+   "person_id": "p-00115",
+   "resolution": "id",
+   "counterparty": "p-00115",
+   "value": "0.00",
+   "date": null,
+   "quote": "Approval limit: 0.00",
+   "locator": "table.kv row \"Approval limit\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1b485ee0397c3c07",
+   "document_id": "doc-7b2c0bfaa773c9538051",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "address",
+   "label": "Home address",
+   "subject_name": "Leslie K. Dunman",
+   "person_id": "p-00115",
+   "resolution": "id",
+   "counterparty": "p-00115",
+   "value": "3729 Cedar Street; Brightwater",
+   "date": null,
+   "quote": "Home address: 3729 Cedar Street; Brightwater",
+   "locator": "table.kv row \"Home address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7181e62e30e59559",
+   "document_id": "doc-7b2c0bfaa773c9538051",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "bank_account",
+   "label": "Payroll account",
+   "subject_name": "Leslie K. Dunman",
+   "person_id": "p-00115",
+   "resolution": "id",
+   "counterparty": "p-00115",
+   "value": "ACCT-377540027400",
+   "date": null,
+   "quote": "Payroll account: ACCT-377540027400",
+   "locator": "table.kv row \"Payroll account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-035f6f876c92b3ec",
+   "document_id": "doc-7b2c0bfaa773c9538051",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "amount",
+   "label": "Monthly gross pay",
+   "subject_name": "Leslie K. Dunman",
+   "person_id": "p-00115",
+   "resolution": "id",
+   "counterparty": "p-00115",
+   "value": "6859.51",
+   "date": null,
+   "quote": "Monthly gross pay: 6,859.51",
+   "locator": "table.kv row \"Monthly gross pay\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-28a234208ae88dd9",
+   "document_id": "doc-7b2c0bfaa773c9538051",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "household_contact",
+   "label": "Contact",
+   "subject_name": "Leslie P. Carrwood",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00115",
+   "value": "spouse",
+   "date": null,
+   "quote": "Leslie P. Carrwood | spouse | 2956 Station Lane; Dunmore",
+   "locator": "lines \"Emergency contacts and household\" row 1 col \"Contact\"",
+   "details": {
+    "Contact": "Leslie P. Carrwood",
+    "Relationship": "spouse",
+    "Address": "2956 Station Lane; Dunmore"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-55c4d262d7980815",
+   "document_id": "doc-7b2c0bfaa773c9538051",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "field",
+   "label": "Relationship",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00115",
+   "value": "spouse",
+   "date": null,
+   "quote": "Relationship: spouse",
+   "locator": "lines \"Emergency contacts and household\" row 1 col \"Relationship\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-849e8e776d20166f",
+   "document_id": "doc-7b2c0bfaa773c9538051",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "address",
+   "label": "Address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00115",
+   "value": "2956 Station Lane; Dunmore",
+   "date": null,
+   "quote": "Leslie P. Carrwood | spouse | 2956 Station Lane; Dunmore",
+   "locator": "lines \"Emergency contacts and household\" row 1 col \"Address\"",
+   "details": {
+    "Contact": "Leslie P. Carrwood",
+    "Relationship": "spouse",
+    "Address": "2956 Station Lane; Dunmore"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

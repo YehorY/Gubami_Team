@@ -1,0 +1,310 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-799e6b40ea77bdaaed35",
+ "filename": "registry_extract-REG-27306903.html",
+ "sha256": "e3830c757fabf57834b5102532ba8d808679258a40825ca0263843801ffcb903",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-02e7f7f5bb0070f8",
+   "document_id": "doc-799e6b40ea77bdaaed35",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Tessaly",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-27306903",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Tessaly",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d4057f56347b4b52",
+   "document_id": "doc-799e6b40ea77bdaaed35",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-27306903",
+   "value": "REG-27306903",
+   "date": null,
+   "quote": "Registration number: REG-27306903",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-72a15d7c51d1a498",
+   "document_id": "doc-799e6b40ea77bdaaed35",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Torwick Power Systems Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-27306903",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Torwick Power Systems Inc",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bc3707b19e970f2c",
+   "document_id": "doc-799e6b40ea77bdaaed35",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-27306903",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4611c999bcdba01b",
+   "document_id": "doc-799e6b40ea77bdaaed35",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-27306903",
+   "value": "State of Tessaly",
+   "date": null,
+   "quote": "Jurisdiction: State of Tessaly",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-95f67d545905e44f",
+   "document_id": "doc-799e6b40ea77bdaaed35",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-27306903",
+   "value": "2002-11-02",
+   "date": "2002-11-02",
+   "quote": "Incorporated on: 02 Nov 2002",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9a31c4ab9d6cf834",
+   "document_id": "doc-799e6b40ea77bdaaed35",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-27306903",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d3943d7e765b3f3c",
+   "document_id": "doc-799e6b40ea77bdaaed35",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-27306903",
+   "value": "9536 Linden Lane; Kettering Falls",
+   "date": null,
+   "quote": "Registered address: 9536 Linden Lane; Kettering Falls",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f614c258b9e43482",
+   "document_id": "doc-799e6b40ea77bdaaed35",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Lena B. Carrson",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Torwick Power Systems Inc",
+   "value": "100 percent",
+   "date": "2002-11-02",
+   "quote": "Lena B. Carrson | 100 percent | 02 Nov 2002",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Lena B. Carrson",
+    "Holding": "100 percent",
+    "Since": "2002-11-02"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-78175885e958efaa",
+   "document_id": "doc-799e6b40ea77bdaaed35",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-27306903",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Shareholders\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cc63128dbe412900",
+   "document_id": "doc-799e6b40ea77bdaaed35",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-27306903",
+   "value": "2002-11-02",
+   "date": "2002-11-02",
+   "quote": "Since: 02 Nov 2002",
+   "locator": "lines \"Shareholders\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-54c1cf9f81facee4",
+   "document_id": "doc-799e6b40ea77bdaaed35",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Lena B. Carrson",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Torwick Power Systems Inc",
+   "value": "director",
+   "date": "2002-11-02",
+   "quote": "Lena B. Carrson | director | 02 Nov 2002",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Lena B. Carrson",
+    "Role": "director",
+    "Appointed on": "2002-11-02"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-85bc90942bdded61",
+   "document_id": "doc-799e6b40ea77bdaaed35",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Hugo P. Winford",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Torwick Power Systems Inc",
+   "value": "secretary",
+   "date": "2002-11-02",
+   "quote": "Hugo P. Winford | secretary | 02 Nov 2002",
+   "locator": "lines \"Directors and officers\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Hugo P. Winford",
+    "Role": "secretary",
+    "Appointed on": "2002-11-02"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

@@ -1,0 +1,200 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-55f5322560a7ecf1d0dc",
+ "filename": "supplier_invoice-35892.pdf",
+ "sha256": "90634702d8ca6e5825866fcda4689e7589da5808c7b330ffd2ff39cfa9b263b2",
+ "llm_pending": true,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-a184c45dd5f057c1",
+   "document_id": "doc-55f5322560a7ecf1d0dc",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Torwick Power Systems Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65626",
+   "value": "REG-27306903",
+   "date": null,
+   "quote": "Issuer: Torwick Power Systems Inc (REG-27306903)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a7e182ac3f364125",
+   "document_id": "doc-55f5322560a7ecf1d0dc",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "date",
+   "label": "DATE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65626",
+   "value": "2025-10-26",
+   "date": "2025-10-26",
+   "quote": "DATE: 26 Oct 2025",
+   "locator": "page 1 line 8-9",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ba5a5a2d81b4bdd9",
+   "document_id": "doc-55f5322560a7ecf1d0dc",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65626",
+   "value": "PO-65626",
+   "date": null,
+   "quote": "Purchase order: PO-65626",
+   "locator": "page 1 line 15",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-132339d4f298c465",
+   "document_id": "doc-55f5322560a7ecf1d0dc",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "party",
+   "label": "BILL TO",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65626",
+   "value": null,
+   "date": null,
+   "quote": "BILL TO: Anron Manufacturing, Inc.",
+   "locator": "page 1 line 15-16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-db4b0569b994c9e6",
+   "document_id": "doc-55f5322560a7ecf1d0dc",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65626",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "page 1 line 16",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-669e6199f83cf5a2",
+   "document_id": "doc-55f5322560a7ecf1d0dc",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65626",
+   "value": "674.41",
+   "date": null,
+   "quote": "Total due: USD 674.41",
+   "locator": "page 1 line 31",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-29c8708803f99be6",
+   "document_id": "doc-55f5322560a7ecf1d0dc",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65626",
+   "value": "S00055-01",
+   "date": null,
+   "quote": "S00055-01 | Battery cell pack Standard | 14 each | 46.09 | 645.26",
+   "locator": "page 1 table 24 row 1",
+   "details": {
+    "ITEM": "S00055-01",
+    "DESCRIPTION": "Battery cell pack Standard",
+    "QUANTITY": "14 each",
+    "UNIT PRICE": "46.09",
+    "AMOUNT": "645.26"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-10e9cc1bce1ea738",
+   "document_id": "doc-55f5322560a7ecf1d0dc",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65626",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 29.15 | 29.15",
+   "locator": "page 1 table 24 row 2",
+   "details": {
+    "ITEM": "FRT",
+    "DESCRIPTION": "Freight and handling",
+    "QUANTITY": "1 lot",
+    "UNIT PRICE": "29.15",
+    "AMOUNT": "29.15"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

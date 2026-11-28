@@ -1,0 +1,144 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-890fc7223388f940db13",
+ "filename": "payee_setup-ACCT-375671800193.html",
+ "sha256": "0caca40e4db12d78b2d1c1495dba0477f2953f8c9ab95204cb081ffd2f979673",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-9e889ab2725f376c",
+   "document_id": "doc-890fc7223388f940db13",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-375671800193",
+   "value": "ACCT-375671800193",
+   "date": null,
+   "quote": "Account: ACCT-375671800193",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-466ace5bb81936e9",
+   "document_id": "doc-890fc7223388f940db13",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Corbridge Actuators Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-375671800193",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Corbridge Actuators Co",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0426a251a7109664",
+   "document_id": "doc-890fc7223388f940db13",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-375671800193",
+   "value": "1878 Weaver Avenue; Marlow Heights",
+   "date": null,
+   "quote": "Address as keyed: 1878 Weaver Avenue; Marlow Heights",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-03bc546437dcd18c",
+   "document_id": "doc-890fc7223388f940db13",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-375671800193",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a20e3324b3bce5a9",
+   "document_id": "doc-890fc7223388f940db13",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-375671800193",
+   "value": "2025-03-25",
+   "date": "2025-03-25",
+   "quote": "First paid on: 2025-03-25",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cb95ac059b9d4d16",
+   "document_id": "doc-890fc7223388f940db13",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-375671800193",
+   "value": "GJ-2025-0008852",
+   "date": null,
+   "quote": "First payment: GJ-2025-0008852",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

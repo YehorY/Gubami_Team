@@ -1,0 +1,166 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-f56105da14c92d18a387",
+ "filename": "payee_setup-ACCT-907899154782.html",
+ "sha256": "ecbf0eaeada07c8c631f7a7009db02970152c3b30bb87d3a7cbe0b9b20a8f27e",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-d83decad38a2f04a",
+   "document_id": "doc-f56105da14c92d18a387",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-907899154782",
+   "value": "ACCT-907899154782",
+   "date": null,
+   "quote": "Account: ACCT-907899154782",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8804bccb9a04ea81",
+   "document_id": "doc-f56105da14c92d18a387",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Paxbridge Legal Services Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-907899154782",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Paxbridge Legal Services Co",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f6b4d90a41166f39",
+   "document_id": "doc-f56105da14c92d18a387",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-907899154782",
+   "value": "1577 Station Street; Tolland",
+   "date": null,
+   "quote": "Address as keyed: 1577 Station Street; Tolland",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-23b750f710408be6",
+   "document_id": "doc-f56105da14c92d18a387",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-907899154782",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1bb8e45dc4084610",
+   "document_id": "doc-f56105da14c92d18a387",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-907899154782",
+   "value": "2025-01-13",
+   "date": "2025-01-13",
+   "quote": "First paid on: 2025-01-13",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3760dfbf33a72dd9",
+   "document_id": "doc-f56105da14c92d18a387",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-907899154782",
+   "value": "GJ-2025-0000752",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000752",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-49027451501d8654",
+   "document_id": "doc-f56105da14c92d18a387",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "entered_by",
+   "label": "Account entered on that payment by",
+   "subject_name": "Clara N. Merwell",
+   "person_id": "p-00293",
+   "resolution": "id",
+   "counterparty": "ACCT-907899154782",
+   "value": null,
+   "date": null,
+   "quote": "Account entered on that payment by: Clara N. Merwell (p-00293)",
+   "locator": "cell \"Account entered on that payment by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

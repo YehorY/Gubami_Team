@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-cb78c6fe05f4ecba0eb5",
+ "filename": "account_holder-ACCT-972377779425.html",
+ "sha256": "679a50a6078ee16c6377feaff4e419ed62dbb566d5b70df62072260ff1d17935",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-4a0c4e7f07114705",
+   "document_id": "doc-cb78c6fe05f4ecba0eb5",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-972377779425",
+   "value": "ACCT-972377779425",
+   "date": null,
+   "quote": "Account: ACCT-972377779425",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b7d8fbcc4d883e7c",
+   "document_id": "doc-cb78c6fe05f4ecba0eb5",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Rinmill Seals Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-972377779425",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Rinmill Seals Corp",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-92078223b26801ea",
+   "document_id": "doc-cb78c6fe05f4ecba0eb5",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-972377779425",
+   "value": "135 Larch Avenue; Wexcombe",
+   "date": null,
+   "quote": "Holder address: 135 Larch Avenue; Wexcombe",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-178d42b1ed98ce84",
+   "document_id": "doc-cb78c6fe05f4ecba0eb5",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-972377779425",
+   "value": "Harlow Commercial Bank",
+   "date": null,
+   "quote": "Bank: Harlow Commercial Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

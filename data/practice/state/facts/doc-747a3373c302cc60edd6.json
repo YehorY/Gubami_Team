@@ -1,9 +1,9 @@
 {
- "reader_version": 3,
+ "reader_version": 4,
  "document_id": "doc-747a3373c302cc60edd6",
  "filename": "customer_invoice-2.pdf",
  "sha256": "495b8953724c142e09185c239269e6389b922e7d15094f05658dafcb09476e93",
- "llm_pending": false,
+ "llm_pending": true,
  "llm_used": false,
  "llm_steps": [],
  "parse_warnings": [],
@@ -116,7 +116,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-c0d68f14cb9c3942",

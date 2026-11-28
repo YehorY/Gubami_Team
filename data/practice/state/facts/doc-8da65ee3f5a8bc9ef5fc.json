@@ -1,0 +1,238 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-8da65ee3f5a8bc9ef5fc",
+ "filename": "dispatch_record-37940.csv",
+ "sha256": "f24ec89682760560a43cbcf7ed03a3810e01a00699bfe951d8a2c3ea5a22efff",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-584928cb14ad3c1f",
+   "document_id": "doc-8da65ee3f5a8bc9ef5fc",
+   "doc_kind": "dispatch_record",
+   "entry_ids": [
+    "GJ-2025-0037940"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635960",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6879a731c6122c38",
+   "document_id": "doc-8da65ee3f5a8bc9ef5fc",
+   "doc_kind": "dispatch_record",
+   "entry_ids": [
+    "GJ-2025-0037940"
+   ],
+   "kind": "field",
+   "label": "Sales order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635960",
+   "value": "SO-635960",
+   "date": null,
+   "quote": "Sales order: SO-635960",
+   "locator": "header \"Sales order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ee4d411204ae95ab",
+   "document_id": "doc-8da65ee3f5a8bc9ef5fc",
+   "doc_kind": "dispatch_record",
+   "entry_ids": [
+    "GJ-2025-0037940"
+   ],
+   "kind": "field",
+   "label": "Customer invoice",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635960",
+   "value": "INV-40026",
+   "date": null,
+   "quote": "Customer invoice: INV-40026",
+   "locator": "header \"Customer invoice\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b2f81a852d2c37bc",
+   "document_id": "doc-8da65ee3f5a8bc9ef5fc",
+   "doc_kind": "dispatch_record",
+   "entry_ids": [
+    "GJ-2025-0037940"
+   ],
+   "kind": "field",
+   "label": "Order type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635960",
+   "value": "goods",
+   "date": null,
+   "quote": "Order type: goods",
+   "locator": "header \"Order type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cb243f581b4f735f",
+   "document_id": "doc-8da65ee3f5a8bc9ef5fc",
+   "doc_kind": "dispatch_record",
+   "entry_ids": [
+    "GJ-2025-0037940"
+   ],
+   "kind": "field",
+   "label": "Delivery note",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635960",
+   "value": "DN-16890",
+   "date": null,
+   "quote": "Delivery note: DN-16890",
+   "locator": "table 1 row 1 col \"Delivery note\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b29fdaa1280e9907",
+   "document_id": "doc-8da65ee3f5a8bc9ef5fc",
+   "doc_kind": "dispatch_record",
+   "entry_ids": [
+    "GJ-2025-0037940"
+   ],
+   "kind": "date",
+   "label": "Shipped on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635960",
+   "value": "2025-12-26",
+   "date": "2025-12-26",
+   "quote": "Shipped on: 2025-12-26",
+   "locator": "table 1 row 1 col \"Shipped on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-38de7a2324df3e78",
+   "document_id": "doc-8da65ee3f5a8bc9ef5fc",
+   "doc_kind": "dispatch_record",
+   "entry_ids": [
+    "GJ-2025-0037940"
+   ],
+   "kind": "field",
+   "label": "Carrier",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635960",
+   "value": "Rail",
+   "date": null,
+   "quote": "Carrier: Rail",
+   "locator": "table 1 row 1 col \"Carrier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fb6c4608091e3e65",
+   "document_id": "doc-8da65ee3f5a8bc9ef5fc",
+   "doc_kind": "dispatch_record",
+   "entry_ids": [
+    "GJ-2025-0037940"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635960",
+   "value": "Fabrication plant",
+   "date": null,
+   "quote": "Site: Fabrication plant",
+   "locator": "table 1 row 1 col \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4875baa8428e2f9f",
+   "document_id": "doc-8da65ee3f5a8bc9ef5fc",
+   "doc_kind": "dispatch_record",
+   "entry_ids": [
+    "GJ-2025-0037940"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635960",
+   "value": "GJ-2025-0040909",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0040909",
+   "locator": "table 1 row 1 col \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4e07a0025f77dd37",
+   "document_id": "doc-8da65ee3f5a8bc9ef5fc",
+   "doc_kind": "dispatch_record",
+   "entry_ids": [
+    "GJ-2025-0037940"
+   ],
+   "kind": "line",
+   "label": "Delivery note",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SO-635960",
+   "value": "DN-16890",
+   "date": "2025-12-26",
+   "quote": "DN-16890 | 2025-12-26 | Rail | Fabrication plant | GJ-2025-0040909",
+   "locator": "table 1 row 1",
+   "details": {
+    "Delivery note": "DN-16890",
+    "Shipped on": "2025-12-26",
+    "Carrier": "Rail",
+    "Site": "Fabrication plant",
+    "Journal entry": "GJ-2025-0040909"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

@@ -1,0 +1,332 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-76a165671b6c465f32ee",
+ "filename": "journal_voucher-28490.csv",
+ "sha256": "68cfd5d825d72fc72cef495a711d6f7ce55cbb3f7b8fb024b990f192f3c0bfcc",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-3d21006730032eca",
+   "document_id": "doc-76a165671b6c465f32ee",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-002144",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b002370f02a3fc20",
+   "document_id": "doc-76a165671b6c465f32ee",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "field",
+   "label": "Voucher",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-002144",
+   "value": "JV-002144",
+   "date": null,
+   "quote": "Voucher: JV-002144",
+   "locator": "header \"Voucher\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0f89e6ab1448dbed",
+   "document_id": "doc-76a165671b6c465f32ee",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "date",
+   "label": "Posting date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-002144",
+   "value": "2025-09-15",
+   "date": "2025-09-15",
+   "quote": "Posting date: 2025-09-15",
+   "locator": "header \"Posting date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-20356d914a742733",
+   "document_id": "doc-76a165671b6c465f32ee",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-002144",
+   "value": "GJ-2025-0028490",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0028490",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c473ffcce84e2468",
+   "document_id": "doc-76a165671b6c465f32ee",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "field",
+   "label": "Journal type",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-002144",
+   "value": "payment",
+   "date": null,
+   "quote": "Journal type: payment",
+   "locator": "header \"Journal type\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f8744c045c86866a",
+   "document_id": "doc-76a165671b6c465f32ee",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "field",
+   "label": "Purpose",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-002144",
+   "value": "Wire payment - Ostside Realty per agreement",
+   "date": null,
+   "quote": "Purpose: Wire payment - Ostside Realty per agreement",
+   "locator": "header \"Purpose\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c31d1d1910761b73",
+   "document_id": "doc-76a165671b6c465f32ee",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "field",
+   "label": "Reason",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-002144",
+   "value": "per agreement - Ostside Realty",
+   "date": null,
+   "quote": "Reason: per agreement - Ostside Realty",
+   "locator": "header \"Reason\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d8665e773909e7e0",
+   "document_id": "doc-76a165671b6c465f32ee",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "prepared_by",
+   "label": "Prepared by",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "JV-002144",
+   "value": null,
+   "date": null,
+   "quote": "Prepared by: Kofi D. Mercombe (p-00197)",
+   "locator": "header \"Prepared by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-74d739520801a945",
+   "document_id": "doc-76a165671b6c465f32ee",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "JV-002144",
+   "value": null,
+   "date": null,
+   "quote": "Approved by: Kofi D. Mercombe (p-00197)",
+   "locator": "header \"Approved by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-95482dd5a4ce2b72",
+   "document_id": "doc-76a165671b6c465f32ee",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "field",
+   "label": "Approval route",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-002144",
+   "value": "override",
+   "date": null,
+   "quote": "Approval route: override",
+   "locator": "header \"Approval route\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-daa70398b584923b",
+   "document_id": "doc-76a165671b6c465f32ee",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "approval_recorded_by",
+   "label": "Approval recorded by",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "JV-002144",
+   "value": null,
+   "date": null,
+   "quote": "Approval recorded by: Kofi D. Mercombe (p-00197)",
+   "locator": "header \"Approval recorded by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5aaac5153cd04e5e",
+   "document_id": "doc-76a165671b6c465f32ee",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-002144",
+   "value": "REPAIRS 001 Repairs and maintenance",
+   "date": null,
+   "quote": "REPAIRS 001 Repairs and maintenance | 29605.07 | ",
+   "locator": "table 1 row 1",
+   "details": {
+    "Account": "REPAIRS 001 Repairs and maintenance",
+    "Debit": "29605.07",
+    "Credit": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-667a393ecfa17120",
+   "document_id": "doc-76a165671b6c465f32ee",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-002144",
+   "value": "CASH 001 Cash",
+   "date": null,
+   "quote": "CASH 001 Cash |  | 29605.07",
+   "locator": "table 1 row 2",
+   "details": {
+    "Account": "CASH 001 Cash",
+    "Debit": "",
+    "Credit": "29605.07"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fd487c4cb5e04ed6",
+   "document_id": "doc-76a165671b6c465f32ee",
+   "doc_kind": "journal_voucher",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "line",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "JV-002144",
+   "value": "Total",
+   "date": null,
+   "quote": "Total | 29605.07 | 29605.07",
+   "locator": "table 1 row 3",
+   "details": {
+    "Account": "Total",
+    "Debit": "29605.07",
+    "Credit": "29605.07"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

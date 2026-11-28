@@ -1,0 +1,186 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-beed6c887bd78070395c",
+ "filename": "entry_correspondence-14650.html",
+ "sha256": "34463a96bd1a6b07c143127e7492d83b146df00a2d3d1b54d0ee758cbffe473e",
+ "llm_pending": true,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-9a06b9b2dcbf69c5",
+   "document_id": "doc-beed6c887bd78070395c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0014650",
+   "value": "GJ-2025-0014650, GJ-2025-0014804, 697613, PO-62595, supplier-00124",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0014650, GJ-2025-0014804, 697613, PO-62595, supplier-00124",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6b6b6fc8d33f88ba",
+   "document_id": "doc-beed6c887bd78070395c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0014650",
+   "value": "2",
+   "date": null,
+   "quote": "Messages found: 2",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4ceecd2aee10bc2e",
+   "document_id": "doc-beed6c887bd78070395c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0014650",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2df18246f3924d9a",
+   "document_id": "doc-beed6c887bd78070395c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Receipt confirmation 697613",
+   "date": "2025-05-14",
+   "quote": "Please confirm the goods or services for 697613 were received so the invoice can be released.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Receipt confirmation 697613",
+    "At": "2025-05-14T12:37",
+    "From": "Emil K. Merwood (p-00339)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3e27765857ec7a9c",
+   "document_id": "doc-beed6c887bd78070395c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Emil K. Merwood (p-00339)",
+   "value": "Receipt confirmation 697613",
+   "date": "2025-05-14",
+   "quote": "Please confirm the goods or services for 697613 were received so the invoice can be released.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Receipt confirmation 697613",
+    "At": "2025-05-14T12:37",
+    "From": "Emil K. Merwood (p-00339)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f308ea3778014cf0",
+   "document_id": "doc-beed6c887bd78070395c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Receipt confirmation 893201",
+   "date": "2025-08-20",
+   "quote": "Please confirm the goods or services for 893201 were received so the invoice can be released.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Receipt confirmation 893201",
+    "At": "2025-08-20T10:58",
+    "From": "Emil K. Merwood (p-00339)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-391889398c194e1e",
+   "document_id": "doc-beed6c887bd78070395c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Emil K. Merwood (p-00339)",
+   "value": "Receipt confirmation 893201",
+   "date": "2025-08-20",
+   "quote": "Please confirm the goods or services for 893201 were received so the invoice can be released.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Receipt confirmation 893201",
+    "At": "2025-08-20T10:58",
+    "From": "Emil K. Merwood (p-00339)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

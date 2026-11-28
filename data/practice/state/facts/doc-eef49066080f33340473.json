@@ -1,0 +1,372 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-eef49066080f33340473",
+ "filename": "personnel_file-p-00197.html",
+ "sha256": "6433f8dc4298f848b9319b34e4d1a9456c55ce8dc80f348b54947dd8225a9333",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-032fcd8fd4a477d0",
+   "document_id": "doc-eef49066080f33340473",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "p-00197",
+   "value": "269308",
+   "date": null,
+   "quote": "Employee number: 269308",
+   "locator": "inline \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5a9b206517661744",
+   "document_id": "doc-eef49066080f33340473",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "employee",
+   "label": "Employee",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "p-00197",
+   "value": null,
+   "date": null,
+   "quote": "Employee: Kofi D. Mercombe",
+   "locator": "table.kv row \"Employee\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-19fd3bca2a2c3c64",
+   "document_id": "doc-eef49066080f33340473",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "p-00197",
+   "value": "p-00197",
+   "date": null,
+   "quote": "Person ID: p-00197",
+   "locator": "table.kv row \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6afde3cf9d07f009",
+   "document_id": "doc-eef49066080f33340473",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "field",
+   "label": "Title",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "p-00197",
+   "value": "Finance manager",
+   "date": null,
+   "quote": "Title: Finance manager",
+   "locator": "table.kv row \"Title\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cc7e193778370e87",
+   "document_id": "doc-eef49066080f33340473",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "field",
+   "label": "Department",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "p-00197",
+   "value": "Finance",
+   "date": null,
+   "quote": "Department: Finance",
+   "locator": "table.kv row \"Department\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7f89c80bd26b4570",
+   "document_id": "doc-eef49066080f33340473",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "p-00197",
+   "value": "fin_mgr",
+   "date": null,
+   "quote": "Role: fin_mgr",
+   "locator": "table.kv row \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a0c7ebbf348ebdd8",
+   "document_id": "doc-eef49066080f33340473",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "p-00197",
+   "value": "Head office",
+   "date": null,
+   "quote": "Site: Head office",
+   "locator": "table.kv row \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a4f01a82fc803bdc",
+   "document_id": "doc-eef49066080f33340473",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "manager",
+   "label": "Manager",
+   "subject_name": "Jordan G. Thornbrook",
+   "person_id": "p-00209",
+   "resolution": "id",
+   "counterparty": "p-00197",
+   "value": null,
+   "date": null,
+   "quote": "Manager: Jordan G. Thornbrook (p-00209)",
+   "locator": "table.kv row \"Manager\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-99c8935d72fd242d",
+   "document_id": "doc-eef49066080f33340473",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "date",
+   "label": "Hire date",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "p-00197",
+   "value": "2019-09-22",
+   "date": "2019-09-22",
+   "quote": "Hire date: 2019-09-22",
+   "locator": "table.kv row \"Hire date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-68ef22faa6be8494",
+   "document_id": "doc-eef49066080f33340473",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "amount",
+   "label": "Approval limit",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "p-00197",
+   "value": "50000.00",
+   "date": null,
+   "quote": "Approval limit: 50,000.00",
+   "locator": "table.kv row \"Approval limit\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d896615cbb005b41",
+   "document_id": "doc-eef49066080f33340473",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "address",
+   "label": "Home address",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "p-00197",
+   "value": "8797 Cooper Lane; Dunmore",
+   "date": null,
+   "quote": "Home address: 8797 Cooper Lane; Dunmore",
+   "locator": "table.kv row \"Home address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0ae25dfb52279ac7",
+   "document_id": "doc-eef49066080f33340473",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "bank_account",
+   "label": "Payroll account",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "p-00197",
+   "value": "ACCT-886692723447",
+   "date": null,
+   "quote": "Payroll account: ACCT-886692723447",
+   "locator": "table.kv row \"Payroll account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-11eedc31a7d27fc5",
+   "document_id": "doc-eef49066080f33340473",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "amount",
+   "label": "Monthly gross pay",
+   "subject_name": "Kofi D. Mercombe",
+   "person_id": "p-00197",
+   "resolution": "id",
+   "counterparty": "p-00197",
+   "value": "10739.77",
+   "date": null,
+   "quote": "Monthly gross pay: 10,739.77",
+   "locator": "table.kv row \"Monthly gross pay\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fef7e22bbfd897b2",
+   "document_id": "doc-eef49066080f33340473",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "household_contact",
+   "label": "Contact",
+   "subject_name": "Anya L. Whitridge",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00197",
+   "value": "sibling",
+   "date": null,
+   "quote": "Anya L. Whitridge | sibling | 5088 Larch Street; Kettering Falls",
+   "locator": "lines \"Emergency contacts and household\" row 1 col \"Contact\"",
+   "details": {
+    "Contact": "Anya L. Whitridge",
+    "Relationship": "sibling",
+    "Address": "5088 Larch Street; Kettering Falls"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2f382463bb94f6c7",
+   "document_id": "doc-eef49066080f33340473",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "field",
+   "label": "Relationship",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00197",
+   "value": "sibling",
+   "date": null,
+   "quote": "Relationship: sibling",
+   "locator": "lines \"Emergency contacts and household\" row 1 col \"Relationship\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-35982a1d5426013d",
+   "document_id": "doc-eef49066080f33340473",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "address",
+   "label": "Address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00197",
+   "value": "5088 Larch Street; Kettering Falls",
+   "date": null,
+   "quote": "Anya L. Whitridge | sibling | 5088 Larch Street; Kettering Falls",
+   "locator": "lines \"Emergency contacts and household\" row 1 col \"Address\"",
+   "details": {
+    "Contact": "Anya L. Whitridge",
+    "Relationship": "sibling",
+    "Address": "5088 Larch Street; Kettering Falls"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

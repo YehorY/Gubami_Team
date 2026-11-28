@@ -1,0 +1,492 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-08bb0d54a95acb444544",
+ "filename": "stock_count_sheet-SC-2025-Q4-SITE-07.html",
+ "sha256": "132541207100c8abe7271fa9f296352f7e9917003f9ec3039b2e9469c2ecf37a",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-f9ef4354d02236d1",
+   "document_id": "doc-08bb0d54a95acb444544",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041828"
+   ],
+   "kind": "field",
+   "label": "Count",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-07",
+   "value": "SC-2025-Q4-SITE-07",
+   "date": null,
+   "quote": "Count: SC-2025-Q4-SITE-07",
+   "locator": "ref \"Count\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-88f1fd6ce4edc57a",
+   "document_id": "doc-08bb0d54a95acb444544",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041828"
+   ],
+   "kind": "date",
+   "label": "Counted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-07",
+   "value": "2025-12-31",
+   "date": "2025-12-31",
+   "quote": "Counted on: 2025-12-31",
+   "locator": "cell \"Counted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-020252d83f2eb909",
+   "document_id": "doc-08bb0d54a95acb444544",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041828"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-07",
+   "value": "Expansion warehouse (SITE-07), 5626 Station Plaza, Dunmore",
+   "date": null,
+   "quote": "Site: Expansion warehouse (SITE-07), 5626 Station Plaza, Dunmore",
+   "locator": "cell \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6b8e071c36cc50dd",
+   "document_id": "doc-08bb0d54a95acb444544",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041828"
+   ],
+   "kind": "counted_by",
+   "label": "Counted by",
+   "subject_name": "Dana H. Radton",
+   "person_id": "p-00192",
+   "resolution": "id",
+   "counterparty": "SC-2025-Q4-SITE-07",
+   "value": null,
+   "date": null,
+   "quote": "Counted by: Dana H. Radton (p-00192)",
+   "locator": "cell \"Counted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fb92b22f8d9e4e67",
+   "document_id": "doc-08bb0d54a95acb444544",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041828"
+   ],
+   "kind": "field",
+   "label": "Adjustment journal",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-07",
+   "value": "GJ-2025-0041828",
+   "date": null,
+   "quote": "Adjustment journal: GJ-2025-0041828",
+   "locator": "cell \"Adjustment journal\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aebae7fc4695cfa6",
+   "document_id": "doc-08bb0d54a95acb444544",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041828"
+   ],
+   "kind": "amount",
+   "label": "Net variance",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-07",
+   "value": "-17327.04",
+   "date": null,
+   "quote": "Net variance: USD -17,327.04",
+   "locator": "table.totals row \"Net variance\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d84212f0ca3e596b",
+   "document_id": "doc-08bb0d54a95acb444544",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041828"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-07",
+   "value": "P-03",
+   "date": null,
+   "quote": "P-03 | Thruster assembly Mk IV | 2605 | 2605 | 138.09 | 0.00",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "P-03",
+    "Description": "Thruster assembly Mk IV",
+    "Book quantity": "2605",
+    "Counted quantity": "2605",
+    "Unit cost": "138.09",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-36db3348d8c32323",
+   "document_id": "doc-08bb0d54a95acb444544",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041828"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-07",
+   "value": "S00005-04",
+   "date": null,
+   "quote": "S00005-04 | Lock nut M12 | 2771 | 2771 | 37.56 | 0.00",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00005-04",
+    "Description": "Lock nut M12",
+    "Book quantity": "2771",
+    "Counted quantity": "2771",
+    "Unit cost": "37.56",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b9f78e95ac7845e1",
+   "document_id": "doc-08bb0d54a95acb444544",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041828"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-07",
+   "value": "S00044-04",
+   "date": null,
+   "quote": "S00044-04 | Thermal strap Heavy duty | 3029 | 2993 | 6.17 | -222.12",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00044-04",
+    "Description": "Thermal strap Heavy duty",
+    "Book quantity": "3029",
+    "Counted quantity": "2993",
+    "Unit cost": "6.17",
+    "Variance": "-222.12"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-03755a91d410437a",
+   "document_id": "doc-08bb0d54a95acb444544",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041828"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-07",
+   "value": "S00053-02",
+   "date": null,
+   "quote": "S00053-02 | Elastomer O-ring set Series 4 | 2049 | 2028 | 22.36 | -469.56",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "S00053-02",
+    "Description": "Elastomer O-ring set Series 4",
+    "Book quantity": "2049",
+    "Counted quantity": "2028",
+    "Unit cost": "22.36",
+    "Variance": "-469.56"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d725127716ab4841",
+   "document_id": "doc-08bb0d54a95acb444544",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041828"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-07",
+   "value": "S00073-05",
+   "date": null,
+   "quote": "S00073-05 | Battery cell pack Series 4 | 1899 | 1936 | 38.31 | 1,417.47",
+   "locator": "lines 1 row 5",
+   "details": {
+    "Item": "S00073-05",
+    "Description": "Battery cell pack Series 4",
+    "Book quantity": "1899",
+    "Counted quantity": "1936",
+    "Unit cost": "38.31",
+    "Variance": "1417.47"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d54ea9a3ef5a4027",
+   "document_id": "doc-08bb0d54a95acb444544",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041828"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-07",
+   "value": "S00090-04",
+   "date": null,
+   "quote": "S00090-04 | Metal C-seal Heavy duty | 2390 | 2390 | 143.72 | 0.00",
+   "locator": "lines 1 row 6",
+   "details": {
+    "Item": "S00090-04",
+    "Description": "Metal C-seal Heavy duty",
+    "Book quantity": "2390",
+    "Counted quantity": "2390",
+    "Unit cost": "143.72",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d88f0abd68543aa1",
+   "document_id": "doc-08bb0d54a95acb444544",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041828"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-07",
+   "value": "S00094-03",
+   "date": null,
+   "quote": "S00094-03 | Survey camera lens Standard | 2951 | 2951 | 48.41 | 0.00",
+   "locator": "lines 1 row 7",
+   "details": {
+    "Item": "S00094-03",
+    "Description": "Survey camera lens Standard",
+    "Book quantity": "2951",
+    "Counted quantity": "2951",
+    "Unit cost": "48.41",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c88bdb9bfde8e84c",
+   "document_id": "doc-08bb0d54a95acb444544",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041828"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-07",
+   "value": "S00121-04",
+   "date": null,
+   "quote": "S00121-04 | Roller bearing Series 4 | 2494 | 2450 | 396.81 | -17,459.64",
+   "locator": "lines 1 row 8",
+   "details": {
+    "Item": "S00121-04",
+    "Description": "Roller bearing Series 4",
+    "Book quantity": "2494",
+    "Counted quantity": "2450",
+    "Unit cost": "396.81",
+    "Variance": "-17459.64"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c98453d79a5301fc",
+   "document_id": "doc-08bb0d54a95acb444544",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041828"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-07",
+   "value": "S00121-05",
+   "date": null,
+   "quote": "S00121-05 | Roller bearing Type B | 3851 | 3851 | 343.85 | 0.00",
+   "locator": "lines 1 row 9",
+   "details": {
+    "Item": "S00121-05",
+    "Description": "Roller bearing Type B",
+    "Book quantity": "3851",
+    "Counted quantity": "3851",
+    "Unit cost": "343.85",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8b0d3b4d19c5f6f5",
+   "document_id": "doc-08bb0d54a95acb444544",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041828"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-07",
+   "value": "S00124-01",
+   "date": null,
+   "quote": "S00124-01 | Harmonic drive Series 4 | 240 | 240 | 67.65 | 0.00",
+   "locator": "lines 1 row 10",
+   "details": {
+    "Item": "S00124-01",
+    "Description": "Harmonic drive Series 4",
+    "Book quantity": "240",
+    "Counted quantity": "240",
+    "Unit cost": "67.65",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b1ec169fddc10eec",
+   "document_id": "doc-08bb0d54a95acb444544",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041828"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-07",
+   "value": "S00128-02",
+   "date": null,
+   "quote": "S00128-02 | Stepper motor Series 4 | 1655 | 1642 | 45.63 | -593.19",
+   "locator": "lines 1 row 11",
+   "details": {
+    "Item": "S00128-02",
+    "Description": "Stepper motor Series 4",
+    "Book quantity": "1655",
+    "Counted quantity": "1642",
+    "Unit cost": "45.63",
+    "Variance": "-593.19"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3b2db8354c5a1717",
+   "document_id": "doc-08bb0d54a95acb444544",
+   "doc_kind": "stock_count_sheet",
+   "entry_ids": [
+    "GJ-2025-0041828"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "SC-2025-Q4-SITE-07",
+   "value": "S00138-02",
+   "date": null,
+   "quote": "S00138-02 | Radiator panel Series 4 | 2550 | 2550 | 322.51 | 0.00",
+   "locator": "lines 1 row 12",
+   "details": {
+    "Item": "S00138-02",
+    "Description": "Radiator panel Series 4",
+    "Book quantity": "2550",
+    "Counted quantity": "2550",
+    "Unit cost": "322.51",
+    "Variance": "0.00"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

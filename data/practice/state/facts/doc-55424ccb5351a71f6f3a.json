@@ -1,0 +1,132 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-55424ccb5351a71f6f3a",
+ "filename": "entry_correspondence-29907.html",
+ "sha256": "1e246e7dee9dbb53745aa68ea376dd953dc48352636ea94b1413d0ee69167e7e",
+ "llm_pending": true,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-78ea28f02f6ade68",
+   "document_id": "doc-55424ccb5351a71f6f3a",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0029907",
+   "value": "GJ-2025-0029907, p-00038",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0029907, p-00038",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1ba7b6916706dd8b",
+   "document_id": "doc-55424ccb5351a71f6f3a",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0029907",
+   "value": "1",
+   "date": null,
+   "quote": "Messages found: 1",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2dedf264dc568954",
+   "document_id": "doc-55424ccb5351a71f6f3a",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0029907",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c81fb18b6a2bab6d",
+   "document_id": "doc-55424ccb5351a71f6f3a",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Maria S. Thornman",
+   "person_id": "p-00318",
+   "resolution": "id",
+   "counterparty": "Andre P. Hartwood (p-00108)",
+   "value": "Leaver 700018",
+   "date": "2025-07-08",
+   "quote": "Employee 700018 leaves on 2025-07-11. Please process final pay.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Leaver 700018",
+    "At": "2025-07-08T13:20",
+    "From": "Maria S. Thornman (p-00318)",
+    "To": "Andre P. Hartwood (p-00108)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-882350984e816a31",
+   "document_id": "doc-55424ccb5351a71f6f3a",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Andre P. Hartwood",
+   "person_id": "p-00108",
+   "resolution": "id",
+   "counterparty": "Maria S. Thornman (p-00318)",
+   "value": "Leaver 700018",
+   "date": "2025-07-08",
+   "quote": "Employee 700018 leaves on 2025-07-11. Please process final pay.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Leaver 700018",
+    "At": "2025-07-08T13:20",
+    "From": "Maria S. Thornman (p-00318)",
+    "To": "Andre P. Hartwood (p-00108)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

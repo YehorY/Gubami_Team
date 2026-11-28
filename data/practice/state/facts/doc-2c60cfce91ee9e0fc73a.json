@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-2c60cfce91ee9e0fc73a",
+ "filename": "account_holder-ACCT-531396784232.html",
+ "sha256": "ea1551af26435f7c088d1aa6b28fcb7b69b608e3bddd7abc72192d6d78e2ea01",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-138fe78f6ff92441",
+   "document_id": "doc-2c60cfce91ee9e0fc73a",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-531396784232",
+   "value": "ACCT-531396784232",
+   "date": null,
+   "quote": "Account: ACCT-531396784232",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a0e6a01137b501b7",
+   "document_id": "doc-2c60cfce91ee9e0fc73a",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Zimdale Actuators Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-531396784232",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Zimdale Actuators Inc",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3e9c2e1345cc90c6",
+   "document_id": "doc-2c60cfce91ee9e0fc73a",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-531396784232",
+   "value": "6007 Orchard Road; Dunmore",
+   "date": null,
+   "quote": "Holder address: 6007 Orchard Road; Dunmore",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-45bffd9ec04a0abd",
+   "document_id": "doc-2c60cfce91ee9e0fc73a",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-531396784232",
+   "value": "Vexington Bank",
+   "date": null,
+   "quote": "Bank: Vexington Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

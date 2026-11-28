@@ -1,0 +1,408 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-6024f143f57854e2f8fa",
+ "filename": "timesheet-p-00038.csv",
+ "sha256": "d2592f35699e567bd21591406d96b98392af64855973d047c554ebf261cfe12d",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-6b52f5c104e1462b",
+   "document_id": "doc-6024f143f57854e2f8fa",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00038",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0ffde145f0b05dd3",
+   "document_id": "doc-6024f143f57854e2f8fa",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "700018",
+   "date": null,
+   "quote": "Employee number: 700018",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-60b159bd5178aefa",
+   "document_id": "doc-6024f143f57854e2f8fa",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": null,
+   "date": null,
+   "quote": "Name: Alex R. Thornton",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-79312d8378903184",
+   "document_id": "doc-6024f143f57854e2f8fa",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "p-00038",
+   "date": null,
+   "quote": "Person ID: p-00038",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-594b566481708bfa",
+   "document_id": "doc-6024f143f57854e2f8fa",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "2025-01",
+   "date": null,
+   "quote": "2025-01 | 160 | 2 | 1 | GJ-2025-0002241",
+   "locator": "table 1 row 1",
+   "details": {
+    "Period": "2025-01",
+    "Regular hours": "160",
+    "Overtime hours": "2",
+    "Days absent": "1",
+    "Payslip journal": "GJ-2025-0002241"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-75b82adbb9a71b85",
+   "document_id": "doc-6024f143f57854e2f8fa",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "2025-02",
+   "date": null,
+   "quote": "2025-02 | 160 | 7 | 3 | GJ-2025-0005491",
+   "locator": "table 1 row 2",
+   "details": {
+    "Period": "2025-02",
+    "Regular hours": "160",
+    "Overtime hours": "7",
+    "Days absent": "3",
+    "Payslip journal": "GJ-2025-0005491"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fbcc8f278edb171b",
+   "document_id": "doc-6024f143f57854e2f8fa",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "2025-03",
+   "date": null,
+   "quote": "2025-03 | 160 | 8 | 0 | GJ-2025-0008669",
+   "locator": "table 1 row 3",
+   "details": {
+    "Period": "2025-03",
+    "Regular hours": "160",
+    "Overtime hours": "8",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0008669"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d72946ce92659e33",
+   "document_id": "doc-6024f143f57854e2f8fa",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "2025-04",
+   "date": null,
+   "quote": "2025-04 | 160 | 3 | 0 | GJ-2025-0012393",
+   "locator": "table 1 row 4",
+   "details": {
+    "Period": "2025-04",
+    "Regular hours": "160",
+    "Overtime hours": "3",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0012393"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-63d242a8d1eaba4c",
+   "document_id": "doc-6024f143f57854e2f8fa",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "2025-05",
+   "date": null,
+   "quote": "2025-05 | 160 | 6 | 1 | GJ-2025-0015898",
+   "locator": "table 1 row 5",
+   "details": {
+    "Period": "2025-05",
+    "Regular hours": "160",
+    "Overtime hours": "6",
+    "Days absent": "1",
+    "Payslip journal": "GJ-2025-0015898"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-669275970773627e",
+   "document_id": "doc-6024f143f57854e2f8fa",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "2025-06",
+   "date": null,
+   "quote": "2025-06 | 160 | 14 | 0 | GJ-2025-0019523",
+   "locator": "table 1 row 6",
+   "details": {
+    "Period": "2025-06",
+    "Regular hours": "160",
+    "Overtime hours": "14",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0019523"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f34395fd27262e2c",
+   "document_id": "doc-6024f143f57854e2f8fa",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "2025-07",
+   "date": null,
+   "quote": "2025-07 | 63 | 0 | 0 | GJ-2025-0022936",
+   "locator": "table 1 row 7",
+   "details": {
+    "Period": "2025-07",
+    "Regular hours": "63",
+    "Overtime hours": "0",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0022936"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e6ae2449ea8d2c8c",
+   "document_id": "doc-6024f143f57854e2f8fa",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "2025-09",
+   "date": null,
+   "quote": "2025-09 | 160 | 15 | 1 | GJ-2025-0029907",
+   "locator": "table 1 row 8",
+   "details": {
+    "Period": "2025-09",
+    "Regular hours": "160",
+    "Overtime hours": "15",
+    "Days absent": "1",
+    "Payslip journal": "GJ-2025-0029907"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-04fdfed782dedb20",
+   "document_id": "doc-6024f143f57854e2f8fa",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "2025-10",
+   "date": null,
+   "quote": "2025-10 | 160 | 4 | 0 | GJ-2025-0033721",
+   "locator": "table 1 row 9",
+   "details": {
+    "Period": "2025-10",
+    "Regular hours": "160",
+    "Overtime hours": "4",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0033721"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-89b8cf6add9eb2df",
+   "document_id": "doc-6024f143f57854e2f8fa",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "2025-11",
+   "date": null,
+   "quote": "2025-11 | 160 | 18 | 2 | GJ-2025-0037528",
+   "locator": "table 1 row 10",
+   "details": {
+    "Period": "2025-11",
+    "Regular hours": "160",
+    "Overtime hours": "18",
+    "Days absent": "2",
+    "Payslip journal": "GJ-2025-0037528"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bafc7744b30aa18e",
+   "document_id": "doc-6024f143f57854e2f8fa",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "2025-12",
+   "date": null,
+   "quote": "2025-12 | 160 | 8 | 1 | GJ-2025-0041135",
+   "locator": "table 1 row 11",
+   "details": {
+    "Period": "2025-12",
+    "Regular hours": "160",
+    "Overtime hours": "8",
+    "Days absent": "1",
+    "Payslip journal": "GJ-2025-0041135"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

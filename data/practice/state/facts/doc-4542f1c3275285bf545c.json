@@ -1,0 +1,316 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-4542f1c3275285bf545c",
+ "filename": "goods_receipt-25081.html",
+ "sha256": "5069986e86de4d56b4e48d818ea9f2072f2526002a010e6557af53c718d41c6e",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-1ae45827d9d15581",
+   "document_id": "doc-4542f1c3275285bf545c",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64234",
+   "value": "PO-64234",
+   "date": null,
+   "quote": "Purchase order: PO-64234",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-034442e90b26cff0",
+   "document_id": "doc-4542f1c3275285bf545c",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64234",
+   "value": "2025-08-10",
+   "date": "2025-08-10",
+   "quote": "Accepted on: 2025-08-10",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-05e4742e9388e1cf",
+   "document_id": "doc-4542f1c3275285bf545c",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Rinmill Seals Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64234",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Rinmill Seals Corp",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b37e993c40446715",
+   "document_id": "doc-4542f1c3275285bf545c",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64234",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2f401ec8751f6c2a",
+   "document_id": "doc-4542f1c3275285bf545c",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Dana H. Radton",
+   "person_id": "p-00192",
+   "resolution": "id",
+   "counterparty": "PO-64234",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Dana H. Radton (p-00192)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-51d60b67c8cc4466",
+   "document_id": "doc-4542f1c3275285bf545c",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "date",
+   "label": "Stores log entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64234",
+   "value": "2025-08-10",
+   "date": "2025-08-10",
+   "quote": "Stores log entry: 2025-08-10",
+   "locator": "lines 1 row 1 col \"Stores log entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bba1897618ffaed6",
+   "document_id": "doc-4542f1c3275285bf545c",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "logged_by",
+   "label": "Logged by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "PO-64234",
+   "value": null,
+   "date": "2025-08-10",
+   "quote": "2025-08-10 | Tara C. Hartwood (p-00155) | BAY-01 | Rail | Fabrication plant",
+   "locator": "lines 1 row 1 col \"Logged by\"",
+   "details": {
+    "Stores log entry": "2025-08-10",
+    "Logged by": "Tara C. Hartwood (p-00155)",
+    "Bay": "BAY-01",
+    "Carrier": "Rail",
+    "Site": "Fabrication plant"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8a3dbcc8019b0f2e",
+   "document_id": "doc-4542f1c3275285bf545c",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "field",
+   "label": "Bay",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64234",
+   "value": "BAY-01",
+   "date": null,
+   "quote": "Bay: BAY-01",
+   "locator": "lines 1 row 1 col \"Bay\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-75a6f60c1425c511",
+   "document_id": "doc-4542f1c3275285bf545c",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "field",
+   "label": "Carrier",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64234",
+   "value": "Rail",
+   "date": null,
+   "quote": "Carrier: Rail",
+   "locator": "lines 1 row 1 col \"Carrier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c2603dea0a56587b",
+   "document_id": "doc-4542f1c3275285bf545c",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64234",
+   "value": "Fabrication plant",
+   "date": null,
+   "quote": "Site: Fabrication plant",
+   "locator": "lines 1 row 1 col \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3861019e7ffd8b4c",
+   "document_id": "doc-4542f1c3275285bf545c",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64234",
+   "value": "S00107-05",
+   "date": null,
+   "quote": "S00107-05 | Bellows seal Standard | 338 each",
+   "locator": "lines \"Items logged by stores\" row 1",
+   "details": {
+    "Item": "S00107-05",
+    "Description": "Bellows seal Standard",
+    "Quantity": "338 each"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f2a38916e18fc677",
+   "document_id": "doc-4542f1c3275285bf545c",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64234",
+   "value": "S00107-01",
+   "date": null,
+   "quote": "S00107-01 | Flange gasket Type B | 897 box",
+   "locator": "lines \"Items logged by stores\" row 2",
+   "details": {
+    "Item": "S00107-01",
+    "Description": "Flange gasket Type B",
+    "Quantity": "897 box"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c4fb59944f002945",
+   "document_id": "doc-4542f1c3275285bf545c",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64234",
+   "value": "S00107-02",
+   "date": null,
+   "quote": "S00107-02 | Elastomer O-ring set Series 4 | 694 box",
+   "locator": "lines \"Items logged by stores\" row 3",
+   "details": {
+    "Item": "S00107-02",
+    "Description": "Elastomer O-ring set Series 4",
+    "Quantity": "694 box"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

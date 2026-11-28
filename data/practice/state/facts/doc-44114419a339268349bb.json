@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-44114419a339268349bb",
+ "filename": "vendor_change_history-supplier-00231.csv",
+ "sha256": "baebf48682f9169da94e77919c854ae1ad6dcf0bfeebb91869b188e128a7b6ed",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-8a0bfded9f5223dd",
+   "document_id": "doc-44114419a339268349bb",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00231",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-97f9144ecc4f0494",
+   "document_id": "doc-44114419a339268349bb",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00231",
+   "value": "supplier-00231",
+   "date": null,
+   "quote": "Supplier ID: supplier-00231",
+   "locator": "header \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a69b22aafde606aa",
+   "document_id": "doc-44114419a339268349bb",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Pellwell Fasteners Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00231",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Pellwell Fasteners Ltd",
+   "locator": "header \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b40a1c35b8e91c00",
+   "document_id": "doc-44114419a339268349bb",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "date",
+   "label": "Onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00231",
+   "value": "2022-02-07",
+   "date": "2022-02-07",
+   "quote": "Onboarded on: 2022-02-07",
+   "locator": "header \"Onboarded on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

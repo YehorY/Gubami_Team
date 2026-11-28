@@ -1,0 +1,144 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-538665ecfa340e33b2aa",
+ "filename": "payee_setup-ACCT-244319240460.html",
+ "sha256": "4209ced820f12d977c48449dfd6299c9bdbe06ed1242060a040275b77393ffbf",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-9a90ee5c1cac8e4b",
+   "document_id": "doc-538665ecfa340e33b2aa",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-244319240460",
+   "value": "ACCT-244319240460",
+   "date": null,
+   "quote": "Account: ACCT-244319240460",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d14a0f89f7f890b7",
+   "document_id": "doc-538665ecfa340e33b2aa",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Clara Y. Whitson",
+   "person_id": "p-00198",
+   "resolution": "name",
+   "counterparty": "ACCT-244319240460",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Clara Y. Whitson",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bbac4a584e260b9d",
+   "document_id": "doc-538665ecfa340e33b2aa",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-244319240460",
+   "value": "8541 Orchard Lane; Ashby Cross",
+   "date": null,
+   "quote": "Address as keyed: 8541 Orchard Lane; Ashby Cross",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5eb30c1d13e5d1be",
+   "document_id": "doc-538665ecfa340e33b2aa",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-244319240460",
+   "value": "payroll bank form",
+   "date": null,
+   "quote": "Set up from: payroll bank form",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-59787b39e5560fe3",
+   "document_id": "doc-538665ecfa340e33b2aa",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-244319240460",
+   "value": "2025-01-27",
+   "date": "2025-01-27",
+   "quote": "First paid on: 2025-01-27",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-95daec389a7f19ea",
+   "document_id": "doc-538665ecfa340e33b2aa",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0026101"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-244319240460",
+   "value": "GJ-2025-0002055",
+   "date": null,
+   "quote": "First payment: GJ-2025-0002055",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

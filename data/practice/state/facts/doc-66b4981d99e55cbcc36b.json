@@ -1,0 +1,350 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-66b4981d99e55cbcc36b",
+ "filename": "registry_extract-REG-76630653.pdf",
+ "sha256": "a74908538041f3216a3c8da89ecf96df5adb1d2059ae7e9a72e190a1aa8b4480",
+ "llm_pending": true,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-80f02b9e3c884d4b",
+   "document_id": "doc-66b4981d99e55cbcc36b",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "REGISTRAR OF COMPANIES, STATE OF ARDOCH",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-76630653",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: REGISTRAR OF COMPANIES, STATE OF ARDOCH",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7222b095da80dac6",
+   "document_id": "doc-66b4981d99e55cbcc36b",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-76630653",
+   "value": "REG-76630653",
+   "date": null,
+   "quote": "Registration number: REG-76630653",
+   "locator": "page 1 line 5",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-264f6c28e46b037e",
+   "document_id": "doc-66b4981d99e55cbcc36b",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "party",
+   "label": "ENTITY",
+   "subject_name": "Rinmill Seals Corp",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-76630653",
+   "value": null,
+   "date": null,
+   "quote": "ENTITY: Rinmill Seals Corp",
+   "locator": "page 1 line 11",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-e1f109c16587c31e",
+   "document_id": "doc-66b4981d99e55cbcc36b",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "field",
+   "label": "LEGAL FORM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-76630653",
+   "value": "Corporation",
+   "date": null,
+   "quote": "LEGAL FORM: Corporation",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dd1169dbf3a5a3f8",
+   "document_id": "doc-66b4981d99e55cbcc36b",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "field",
+   "label": "JURISDICTION",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-76630653",
+   "value": "State of Ardoch",
+   "date": null,
+   "quote": "JURISDICTION: State of Ardoch",
+   "locator": "page 1 line 17",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1d233732bb5c41f6",
+   "document_id": "doc-66b4981d99e55cbcc36b",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "date",
+   "label": "INCORPORATED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-76630653",
+   "value": "2003-03-09",
+   "date": "2003-03-09",
+   "quote": "INCORPORATED ON: March 9, 2003",
+   "locator": "page 1 line 20",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dfc90ca4b3d85827",
+   "document_id": "doc-66b4981d99e55cbcc36b",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "field",
+   "label": "STATUS",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-76630653",
+   "value": "active",
+   "date": null,
+   "quote": "STATUS: active",
+   "locator": "page 1 line 23",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2e76a0013a2b34f4",
+   "document_id": "doc-66b4981d99e55cbcc36b",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "address",
+   "label": "REGISTERED ADDRESS",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-76630653",
+   "value": "135 Larch Avenue; Wexcombe",
+   "date": null,
+   "quote": "REGISTERED ADDRESS: 135 Larch Avenue; Wexcombe",
+   "locator": "page 1 line 26",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-61af21bedaff7105",
+   "document_id": "doc-66b4981d99e55cbcc36b",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-76630653",
+   "value": "REG-76630653",
+   "date": null,
+   "quote": "Registration number: REG-76630653",
+   "locator": "page 1 line 57",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ea85e2f5fbec1aa9",
+   "document_id": "doc-66b4981d99e55cbcc36b",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "owner_of",
+   "label": "NAME",
+   "subject_name": "Lucas P. Cromstead",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Rinmill Seals Corp",
+   "value": "100 percent",
+   "date": "2003-03-09",
+   "quote": "Lucas P. Cromstead | 100 percent | March 9, 2003",
+   "locator": "page 1 table \"SHAREHOLDERS\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Lucas P. Cromstead",
+    "HOLDING": "100 percent",
+    "SINCE": "2003-03-09"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-b815d0653c9c4516",
+   "document_id": "doc-66b4981d99e55cbcc36b",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "field",
+   "label": "HOLDING",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-76630653",
+   "value": "100 percent",
+   "date": null,
+   "quote": "HOLDING: 100 percent",
+   "locator": "page 1 table \"SHAREHOLDERS\" row 1 col \"HOLDING\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c225b824eba3fbed",
+   "document_id": "doc-66b4981d99e55cbcc36b",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "date",
+   "label": "SINCE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-76630653",
+   "value": "2003-03-09",
+   "date": "2003-03-09",
+   "quote": "SINCE: March 9, 2003",
+   "locator": "page 1 table \"SHAREHOLDERS\" row 1 col \"SINCE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-88618e37e196584b",
+   "document_id": "doc-66b4981d99e55cbcc36b",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "director",
+   "label": "NAME",
+   "subject_name": "Lucas P. Cromstead",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Rinmill Seals Corp",
+   "value": "director",
+   "date": "2003-03-09",
+   "quote": "Lucas P. Cromstead | director | March 9, 2003",
+   "locator": "page 1 table \"DIRECTORS AND OFFICERS\" row 1 col \"NAME\"",
+   "details": {
+    "NAME": "Lucas P. Cromstead",
+    "ROLE": "director",
+    "APPOINTED ON": "2003-03-09"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-26968a2a3bb161c4",
+   "document_id": "doc-66b4981d99e55cbcc36b",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "field",
+   "label": "ROLE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-76630653",
+   "value": "director",
+   "date": null,
+   "quote": "ROLE: director",
+   "locator": "page 1 table \"DIRECTORS AND OFFICERS\" row 1 col \"ROLE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e37af282ab8647b3",
+   "document_id": "doc-66b4981d99e55cbcc36b",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "date",
+   "label": "APPOINTED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-76630653",
+   "value": "2003-03-09",
+   "date": "2003-03-09",
+   "quote": "APPOINTED ON: March 9, 2003",
+   "locator": "page 1 table \"DIRECTORS AND OFFICERS\" row 1 col \"APPOINTED ON\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

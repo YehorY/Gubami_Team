@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-4f218ae0e2debcd94f7f",
+ "filename": "bank_change_history-p-00038.csv",
+ "sha256": "8b6a6e6591c49724fa0f1034785b1476cee9ad64263dd439f2d19bb4a2f9eacf",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-c4342417bf6e4b5a",
+   "document_id": "doc-4f218ae0e2debcd94f7f",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00038",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5f49771584e71e47",
+   "document_id": "doc-4f218ae0e2debcd94f7f",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "700018",
+   "date": null,
+   "quote": "Employee number: 700018",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1168b28495caef6a",
+   "document_id": "doc-4f218ae0e2debcd94f7f",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": null,
+   "date": null,
+   "quote": "Name: Alex R. Thornton",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-79227a3d6840b52e",
+   "document_id": "doc-4f218ae0e2debcd94f7f",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Alex R. Thornton",
+   "person_id": "p-00038",
+   "resolution": "id",
+   "counterparty": "p-00038",
+   "value": "p-00038",
+   "date": null,
+   "quote": "Person ID: p-00038",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}
