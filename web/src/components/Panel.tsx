@@ -14,6 +14,7 @@ import {
   roleLines,
   stateLine,
 } from "@/domain/view";
+import { CandidateCard } from "./Candidates";
 import { Caps, docStatus, HintMark, SectionTitle, StateChip, type ViewerTarget } from "./ui";
 
 export interface PanelActions {
@@ -124,6 +125,11 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
           {findings.map((f) => (
             <Decision key={f.finding_id} snapshot={snapshot} finding={f} backend={backend} review={actions.review} />
           ))}
+          {(snapshot.candidates ?? [])
+            .filter((c) => c.hypothesis_id === h.hypothesis_id)
+            .map((c) => (
+              <CandidateCard key={c.person_id} snapshot={snapshot} candidate={c} backend={backend} run={actions.run} />
+            ))}
         </header>
 
         {/* Two columns from 1280px (a projector), one below; nothing fixed wider than the screen. */}
@@ -867,6 +873,17 @@ function FindingCard({
           <Caps>Basis for responsibility</Caps>
           <div className="text-base text-pretty">{f.responsibility_basis.map(humanize).join(", ")}</div>
         </div>
+        {f.promoted && f.promotion && (
+          <div className="flex flex-col gap-1 rounded border-[1.5px] border-dashed px-2.5 py-2" style={{ borderColor: "var(--amber-line)" }}>
+            <span className="text-sm font-semibold">
+              Promoted by {f.promotion.promoted_by} · the gate did not make this ready
+            </span>
+            {f.missing_elements && f.missing_elements.length > 0 && (
+              <span className="text-sm text-pretty">No document shows {f.missing_elements.join("; ")}.</span>
+            )}
+            <span className="text-sm text-pretty text-ink2">Auditor&apos;s reason: {f.promotion.reason}</span>
+          </div>
+        )}
         <div className="flex flex-col gap-0.5 text-sm">
           {passed && <span className="text-ink2">✓ All verification checks passed</span>}
           {f.failed_checks.map((check) => (
