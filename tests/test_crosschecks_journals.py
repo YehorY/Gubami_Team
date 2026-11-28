@@ -373,3 +373,112 @@ def test_a_target_table_with_a_person_id_column_names_the_person():
             "Sam K. Chief,p-220,2025-Q3,Operating profit,1000000.00,1040000.00\n")
     (m,) = motives._from_csv(text, "management_targets/all.csv", 1, "records")
     assert [(p.person_id, p.role) for p in m.persons] == [("p-220", "measured_by")]
+
+
+# --- controller's addition: an invoice billed twice (T07) and an undisclosed related party (T09) --------------------
+
+
+def _ap(entry, inv, po, day, *, received, logged=None, overrider=None, amount="4200.00", dup=None):
+    from test_crosschecks_purchasing import NAME as PN, F as PF
+
+    e = (entry,)
+    out = [PF(f"apv-{entry}", "field", "Supplier invoice", kind_of="ap_voucher", entries=e, value=inv),
+           PF(f"apv-{entry}", "date", "Invoice date", kind_of="ap_voucher", entries=e, value=day, day=day),
+           PF(f"apv-{entry}", "party", "Supplier", kind_of="ap_voucher", entries=e, name="Quillon Seals Co",
+              value="supplier-901"),
+           PF(f"apv-{entry}", "field", "Purchase order", kind_of="ap_voucher", entries=e, value=po),
+           PF(f"apv-{entry}", "amount", "Invoice amount", kind_of="ap_voucher", entries=e, value=amount),
+           PF(f"si-{entry}", "line", "Item", kind_of="supplier_invoice", entries=e, value="QS-11",
+              details={"Item": "QS-11", "Description": "Seal ring", "Quantity": "400 each", "Unit price": "10.50",
+                       "Amount": amount}),
+           PF(f"po-{entry}", "requested_by", "Requested by", kind_of="purchase_order", entries=e, name=PN[received],
+              pid=received, cp=po),
+           PF(f"gr-{entry}", "received_by", "Accepted by", kind_of="goods_receipt", entries=e, name=PN[received],
+              pid=received, cp=po)]
+    if logged:
+        out.append(PF(f"gr-{entry}", "logged_by", "Logged by", kind_of="goods_receipt", entries=e, name=PN[logged],
+                      pid=logged, cp=po))
+    if overrider:
+        out.append(PF(f"apv-{entry}", "overridden_by", "Duplicate check overridden by", kind_of="ap_voucher",
+                      entries=e, name=PN[overrider], pid=overrider))
+    if dup:
+        out.append(PF(f"apv-{entry}", "field", "Duplicate check result", kind_of="ap_voucher", entries=e, value=dup))
+    return out
+
+
+def _mail(entry, sender, to, at, subject, body):
+    from test_crosschecks_purchasing import NAME as PN, F as PF
+
+    return PF(f"corr-{entry}", "sent_message", "From", kind_of="entry_correspondence", entries=(entry,),
+              name=PN[sender], pid=sender, cp=f"{PN[to]} ({to})", value=subject, quote=body,
+              details={"Subject": subject, "At": at, "From": f"{PN[sender]} ({sender})", "To": f"{PN[to]} ({to})"})
+
+
+def test_an_invoice_billed_again_for_goods_stores_never_received():
+    from test_crosschecks_purchasing import run as prun
+
+    facts = (_ap("E1", "INV-71", "PO-71", "2025-03-10", received="p-26", logged="p-22")
+             + _ap("E2", "INV-71-A", "PO-72", "2025-03-19", received="p-23", overrider="p-24",
+                   dup="possible duplicate of INV-71")
+             + [_mail("E2", "p-22", "p-23", "2025-03-20T08:30", "Receipt for PO-72",
+                      "Stores has no delivery for PO-72; the seal rings were already received on PO-71."),
+                _mail("E2", "p-23", "p-24", "2025-03-20T09:10", "Invoice INV-71-A",
+                      "INV-71-A is a separate delivery. Please override the check and pay it.")])
+    (m,) = prun(facts, "invoice_billed_twice")[0]
+    assert m.entry_ids == ["E2"] and "E1" in m.context_entry_ids
+    assert m.persons == ["p-23"]  # requested and accepted the second delivery
+    assert "p-24" in m.context_persons  # overrode the check on the buyer's written request
+    assert m.person_components["p-23"]["knowledge"] is True  # told by stores, kept to it in writing
+    assert not m.person_components["p-23"]["benefit"]  # the gate decides any benefit
+
+
+def test_a_second_delivery_that_stores_logged_and_different_goods_are_honest_twins():
+    from test_crosschecks_purchasing import run as prun
+
+    logged = (_ap("E1", "INV-71", "PO-71", "2025-03-10", received="p-26", logged="p-22")
+              + _ap("E2", "INV-75", "PO-75", "2025-03-19", received="p-23", logged="p-22"))
+    assert prun(logged, "invoice_billed_twice")[0] == []
+    other = _ap("E1", "INV-71", "PO-71", "2025-03-10", received="p-26", logged="p-22") + [
+        f for f in _ap("E2", "INV-76", "PO-76", "2025-03-19", received="p-23", amount="4300.00")]
+    assert prun(other, "invoice_billed_twice")[0] == []
+
+
+def _lease(owner="Rhea S. Calloway", approver="p-25", contact=True, resolution=None):
+    from test_crosschecks_purchasing import NAME as PN, F as PF
+
+    wires = ("W1", "W2")
+    facts = [PF("reg-1", "owner_of", "Name", kind_of="registry_extract", entries=wires, name=owner, cp="Calloway Estates LLC",
+                value="100 percent", details={"Name": owner, "Holding": "100 percent", "Since": "2020-09-01"})]
+    if resolution:
+        facts[0].person_id, facts[0].resolution = resolution
+    if contact:
+        facts.append(PF("pf-25", "household_contact", "Contact", kind_of="personnel_file", entries=("E99",),
+                        name="Rhea S. Calloway", cp="p-25", value="spouse"))
+    for k, w in enumerate(wires):
+        facts += [PF(f"wire-{w}", "amount", "Amount", kind_of="wire_instruction", entries=(w,), value="41000.00"),
+                  PF(f"wire-{w}", "beneficiary", "Beneficiary name", kind_of="wire_instruction", entries=(w,),
+                     name="Calloway Estates LLC"),
+                  PF(f"wire-{w}", "approved_by", "Approved by", kind_of="wire_instruction", entries=(w,),
+                     name=PN[approver], pid=approver)]
+    return facts
+
+
+def test_rent_to_the_spouses_company_approved_by_the_employee_undeclared():
+    from test_crosschecks_purchasing import run as prun
+
+    found, _ = prun(_lease(), "undisclosed_related_party")
+    assert sorted(m.entry_ids[0] for m in found) == ["W1", "W2"]  # one finding per payment
+    assert all(m.persons == ["p-25"] and m.severity_components["contradiction"] == 0.6 for m in found)
+    assert all(not v["benefit"] and not v["knowledge"] for m in found for v in m.person_components.values())
+
+
+def test_related_party_honest_twins():
+    from test_crosschecks_purchasing import graph, run as prun
+
+    declared = graph(disclosures=[{"filed_on": "2019-01-10", "employee": "Oskar J. Lunde (p-25)",
+                                   "supplier": "Calloway Estates LLC", "supplier_id": "", "nature": "spouse owns it"}])
+    assert prun(_lease(), "undisclosed_related_party", people=declared)[0] == []  # declared on time
+    assert prun(_lease(approver="p-24"), "undisclosed_related_party")[0] == []  # no act of the employee
+    # a namesake: the owner carries the employee's name but no ID and no household link
+    namesake = _lease(owner="Oskar J. Lunde", contact=False, resolution=("p-25", "name"))
+    assert prun(namesake, "undisclosed_related_party")[0] == []
