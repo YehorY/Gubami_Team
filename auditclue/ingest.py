@@ -99,6 +99,9 @@ OVERRIDE_DECIMAL = "AUDIT_CLUE_DECIMAL"
 SUMMARY_FILE = "ingest_summary.json"
 DELIMITERS = (",", ";", "\t", "|")
 LEDGER_FILES = ("ledger.csv.gz", "ledger.csv")
+LEDGER_HEADER_MAX_CHARS = 65_536  # task 31: a header line without a newline must not be read whole
+RECORDS_ZIP_MAX_BYTES = 512 * 1024 * 1024  # task 31: uncompressed cap for raw/records.zip (decompression bomb)
+RECORDS_ZIP_MAX_FILES = 20_000
 
 # Tables whose source file is not a folder-level all.csv/list.csv.
 NAMED_RECORD_FILES = {
@@ -144,11 +147,15 @@ def snake_case(name: str) -> str:
 
 
 def _quote(text: str) -> str:
+    """A ClickHouse string literal for any text (company file values reach SQL only through here)."""
     return "'" + text.replace("\\", "\\\\").replace("'", "\\'") + "'"
 
 
 def _ident(name: str) -> str:
-    return "`" + name.replace("`", "``") + "`"
+    """A ClickHouse quoted identifier for any name (ledger headers reach SQL only through here). ClickHouse reads
+    backslash escapes inside backticks, so the backslash is escaped first: a header ending in `\\` must not close
+    the quote early and turn the rest of the statement into SQL from the file (task 31)."""
+    return "`" + name.replace("\\", "\\\\").replace("`", "\\`") + "`"
 
 
 def _split_header(rows: list[list[str]], path: Path) -> tuple[dict[str, str], int]:
@@ -240,7 +247,9 @@ def _ledger_path(case: Path) -> Path:
 def _read_header(ledger: Path) -> tuple[list[str], str]:
     opener = gzip.open if ledger.suffix == ".gz" else open
     with opener(ledger, "rt", encoding="utf-8-sig", newline="") as f:
-        first = f.readline()
+        first = f.readline(LEDGER_HEADER_MAX_CHARS + 1)
+    if len(first) > LEDGER_HEADER_MAX_CHARS:
+        raise ValueError(f"{ledger}: the ledger header line is longer than {LEDGER_HEADER_MAX_CHARS} characters")
     if not first.strip():
         raise ValueError(f"{ledger}: the ledger has no header line")
     unquoted = re.sub(r'"[^"]*"', "", first)
@@ -328,7 +337,7 @@ def _detect(db: chs.Session, ledger: Path, header: list[str], delimiter: str, ma
         selects += [f"{expr} AS d{i}_{j}" for j, expr in enumerate(parsing.date_stats_sql(_ident(h)))]
     for i, h in enumerate(amount_cols):
         selects += [f"{expr} AS a{i}_{j}" for j, expr in enumerate(parsing.amount_stats_sql(_ident(h)))]
-    row = _query_json(db, f"SELECT {', '.join(selects)} FROM {_ledger_source(ledger, header)} "
+    row = _query_json(db, f"SELECT {', '.join(selects)} FROM {_ledger_source(ledger, header)} "  # nosec B608 - headers via _ident, path/delimiter via _quote
                           f"{_csv_settings(delimiter)}")
     n_date = len(parsing.date_stats_sql("x"))
     stats = [[row[f"d{i}_{j}"] for j in range(n_date)] for i in range(len(date_cols))]
@@ -436,7 +445,7 @@ def _check_ledger(db: chs.Session, layout: LedgerLayout) -> None:
     for i, (header, bad) in enumerate(checks):
         raw = _ident(header.removesuffix(" (blank)"))
         selects += [f"countIf({bad}) AS bad_{i}", f"groupUniqArrayIf(5)({raw}, {bad}) AS sample_{i}"]
-    result = _query_json(db, f"SELECT {', '.join(selects)} FROM {layout.source()} {layout.settings()}")
+    result = _query_json(db, f"SELECT {', '.join(selects)} FROM {layout.source()} {layout.settings()}")  # nosec B608 - headers via _ident, values via _quote
     errors = [
         f"column {header!r}: {result[f'bad_{i}']} malformed values, e.g. {sorted(result[f'sample_{i}'])}"
         for i, (header, _) in enumerate(checks)
@@ -465,13 +474,13 @@ def _load_ledger(db: chs.Session, layout: LedgerLayout) -> None:
     db.query(f"CREATE TABLE ledger_lines ({columns}) ENGINE = MergeTree ORDER BY (entry_number, line)")
     if "line" in layout.mapping:
         selects = ", ".join(exprs[name] for name in order)
-        db.query(f"INSERT INTO ledger_lines SELECT {selects} FROM {layout.source()} {layout.settings()}")
+        db.query(f"INSERT INTO ledger_lines SELECT {selects} FROM {layout.source()} {layout.settings()}")  # nosec B608 - headers via _ident
         return
     # no line numbers: number each entry's lines in file order
     inner = ", ".join(f"{exprs[name]} AS {name}" for name in order if name != "line")
     outer = ", ".join("toUInt32(row_number() OVER (PARTITION BY entry_number ORDER BY _row))" if name == "line"
                       else name for name in order)
-    db.query(f"INSERT INTO ledger_lines SELECT {outer} FROM (SELECT {inner}, rowNumberInAllBlocks() AS _row "
+    db.query(f"INSERT INTO ledger_lines SELECT {outer} FROM (SELECT {inner}, rowNumberInAllBlocks() AS _row "  # nosec B608 - headers via _ident
              f"FROM {layout.source()}) {layout.settings()}, max_threads = 1, input_format_parallel_parsing = 0")
 
 
@@ -526,15 +535,62 @@ def _load_record_table(db: chs.Session, table: str, header: list[str], data: lis
     db.query(f"CREATE TABLE {_ident(table)} ({structure}) ENGINE = MergeTree ORDER BY tuple()")
     if data:
         values = ", ".join("(" + ", ".join(_quote(value) for value in row) + ")" for row in data)
-        db.query(f"INSERT INTO {_ident(table)} VALUES {values}")
+        db.query(f"INSERT INTO {_ident(table)} VALUES {values}")  # nosec B608 - table snake-cased, cells via _quote
     return renamed
+
+
+def _zip_members(zf: zipfile.ZipFile, archive: Path) -> list[tuple[zipfile.ZipInfo, Path]]:
+    """(member, relative target) for every file in the records zip; ValueError, before anything is written, for a
+    member that would land outside records/ (absolute, `..`, backslash, drive), a symlink, or a total size or file
+    count above the caps (task 31: zip slip and decompression bombs)."""
+    out, total = [], 0
+    infos = zf.infolist()
+    if len(infos) > RECORDS_ZIP_MAX_FILES:
+        raise ValueError(f"{archive.name}: {len(infos)} members, more than {RECORDS_ZIP_MAX_FILES}")
+    for info in infos:
+        name = info.filename
+        parts = name.split("/")
+        if (name.startswith("/") or "\\" in name or "\x00" in name or ".." in parts
+                or (parts[0][1:2] == ":")):
+            raise ValueError(f"{archive.name}: member {name!r} would be written outside records/")
+        if (info.external_attr >> 16) & 0o170000 == 0o120000:
+            raise ValueError(f"{archive.name}: member {name!r} is a symbolic link")
+        if info.is_dir():
+            continue
+        total += info.file_size
+        if total > RECORDS_ZIP_MAX_BYTES:
+            raise ValueError(f"{archive.name}: more than {RECORDS_ZIP_MAX_BYTES} bytes uncompressed")
+        out.append((info, Path(*[p for p in parts if p not in ("", ".")])))
+    return out
 
 
 def _unzip_records_if_missing(case: Path) -> None:
     records, archive = case / "records", case / "raw" / "records.zip"
     if archive.is_file() and not any(records.iterdir()):
+        root = records.resolve()
         with zipfile.ZipFile(archive) as zf:
-            zf.extractall(records)
+            members = _zip_members(zf, archive)
+            for info, rel in members:
+                target = records / rel
+                if not target.resolve().is_relative_to(root):
+                    raise ValueError(f"{archive.name}: member {info.filename!r} would be written outside records/")
+            written, done = 0, []
+            try:
+                for info, rel in members:
+                    target = records / rel
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    done.append(target)
+                    with zf.open(info) as src, open(target, "wb") as dst:
+                        while chunk := src.read(1 << 20):  # a member's stated size can lie: count what inflates
+                            written += len(chunk)
+                            if written > RECORDS_ZIP_MAX_BYTES:
+                                raise ValueError(f"{archive.name}: more than {RECORDS_ZIP_MAX_BYTES} bytes "
+                                                 f"uncompressed")
+                            dst.write(chunk)
+            except BaseException:
+                for target in done:  # no half-extracted records/: the next ingest would take it as complete
+                    target.unlink(missing_ok=True)
+                raise
 
 
 def _drop_all_tables(db: chs.Session) -> None:
@@ -598,7 +654,7 @@ def ingest(dataset: str, *, summary: dict | None = None) -> dict[str, int]:
             report["records"][table] = {"file": str(files[table].relative_to(case / "records")),
                                         "found_by": found_by.get(table, ""), **_record_report(table, header, renamed)}
         counts = {
-            table: int(db.query(f"SELECT count() FROM {_ident(table)}", "CSV").data().strip())
+            table: int(db.query(f"SELECT count() FROM {_ident(table)}", "CSV").data().strip())  # nosec B608 - table snake-cased or a constant
             for table in ["ledger_lines", "entries", *records]
         }
         report["counts"] = counts
