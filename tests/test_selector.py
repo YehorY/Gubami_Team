@@ -389,9 +389,10 @@ def test_the_l1_link_requests_the_actors_earliest_pay_entry_after_a_payee_entry_
     assert {"element": "benefit", "hypothesis_id": c.hypothesis_id} in [
         {k: v for k, v in s.items() if k != "by"} for s in choice.justification["settles"]]
     assert not INTERNAL.search(choice.reason), choice.reason
-    # once the person's own file is held, or while no payee account is on file, there is no link to check
-    assert next_request(leads, [c], held, held_kinds={key: {"payee_setup"}, "person:p-031": {"personnel_file"}},
-                        person_entries=entries, signals=signals) is None
+    # once the person's own file is held (bank history AND personnel file: either alone does not settle it - task 39
+    # review neon 4), or while no payee account is on file, there is no link to check
+    assert next_request(leads, [c], held, held_kinds={key: {"payee_setup"}, "person:p-031": {
+        "personnel_file", "bank_change_history"}}, person_entries=entries, signals=signals) is None
     assert next_request(leads, [c], held, held_kinds={key: {"wire_instruction"}}, person_entries=entries,
                         signals=signals) is None
 

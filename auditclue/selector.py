@@ -50,6 +50,7 @@ is never returned. `static` (lead strength order) and `random` (seeded) exist on
 
 import random
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 from typing import Literal, Protocol
 
@@ -67,14 +68,21 @@ GAP_PRIORITY = 10.0
 GAP_LIMIT = 2  # requests per case gap without a status change; then the gap is parked for an auditor
 CLOSED = {"cleared", "ready", "held"}
 TIERS = ("T1", "T2", "T3", "T4")
-ORDER = ("T1", "T2", "T3", "T_COVER", "T4")  # the order the tiers are served in
+ORDER = ("T1", "T2", "T3", "T_COVER", "T4", "T5")  # the order the tiers are served in
 TIER_NAMES = {"T1": "intersection", "T2": "single strong signal", "T3": "gap closing", "T4": "payee sweep",
-              "T_COVER": "coverage"}
+              "T_COVER": "coverage", "T5": "remaining single signals"}
 BREAKER_UNITS = 5  # consecutive dry units of one finder/tier before it is paused
 # tiers the breaker pauses: T3 is already limited per gap (GAP_LIMIT) and T4/T_COVER by their explicit budgets; pausing
 # them on dry units lost Halworth on practice (sweep 24: ready at 60 units without, never with a T3/T4 breaker)
 BREAKER_TIERS = ("T1", "T2")
 PROBE_MAX = 8
+# signals that share one cause count once in T1 (review carbon 2): each of these needs a person's approval of the
+# entry (manual band, split under a limit, own or over-limit approval, and the unregistered payee built from them)
+SIGNAL_FAMILY = {"unregistered_payee": "person approval", "self_approval": "person approval",
+                 "approval_over_limit": "person approval", "manual_approval_band": "person approval",
+                 "split_under_limit": "person approval"}
+TARGET_TIERS = ("T1", "T2", "T4", "T5")  # tiers whose request opens a target's file (T3 asks named gaps)
+DEPENDENT_FLOOR = 0.5  # a coincidence within that family counts when one of its leads is at least this strong
 COVER_KINDS = ["journal_voucher", "entry_correspondence", "approval_record"]
 FAMILY = {  # finder -> scheme family (the probe buys one entry per family)
     "duplicate_payment": "paid twice", "fast_payment": "purchasing", "split_under_limit": "purchasing",
@@ -154,6 +162,7 @@ class Signals:
     # entry -> the entry that cleanly reverses it; `paused` - breaker key -> why it is paused
     cover: list[dict] = field(default_factory=list)
     cover_budget: int = 0
+    rest_budget: int = 0  # T5 requests still allowed (the single signals T2 does not take, in rank order)
     reversed: dict[str, str] = field(default_factory=dict)
     paused: dict[str, str] = field(default_factory=dict)
 
@@ -298,10 +307,12 @@ def _yield_order(entries: list[str], wanted: list[str], signals: Signals, *, fla
 
 
 def _expected(entry: str, wanted: list[str], signals: Signals) -> list[str]:
-    """What the entry should return: its family's kinds when learned from held documents, else the kinds wanted."""
+    """What the entry should return: its family's kinds learned from held documents, then the kinds wanted (a source
+    mixes entry kinds - an accrual and a wire in one journal - so what one entry returned never replaces what this
+    request needs; review neon 1)."""
     family = signals.entry_family.get(entry, "")
     if family and family in signals.learned_families:
-        return list(signals.family_kinds.get(family, []))
+        return list(dict.fromkeys([*signals.family_kinds.get(family, []), *wanted]))
     return list(dict.fromkeys(wanted))
 
 
@@ -332,7 +343,7 @@ def _gaps(c: CaseFile, h: Hypothesis, order: list[str], held: HeldLike, held_kin
         requests.append(link)
     # a document request drives a purchase only for a case that already stands on something: an established
     # component, or the person's own act on a held payment (the L1/L2 check); an actor with nothing else is no reason
-    standing = bool(c.components) or link is not None
+    standing = bool(c.components) or link is not None or _own_act(c, held)
     for req in requests if standing else []:
         kind, subject = str(req.get("kind") or ""), str(req.get("subject_person") or "")
         party = str(req.get("subject_party") or "")
@@ -365,6 +376,14 @@ def _gaps(c: CaseFile, h: Hypothesis, order: list[str], held: HeldLike, held_kin
     return out
 
 
+def _own_act(c: CaseFile, held: HeldLike) -> bool:
+    """The person prepared and approved a held entry themselves, or keyed the payee's account: a case that stands on
+    the person's own act (a document request of the gate for it is bought even before any component is shown)."""
+    roles = {r.role: set(r.entry_ids) for r in c.roles}
+    return "changed_master_data" in roles or any(held.held(e) for e in roles.get("preparer", set())
+                                                 & roles.get("approver", set()))
+
+
 def _link_gap(c: CaseFile, h: Hypothesis, held: HeldLike, held_kinds: dict[str, set[str]] | None,
               lead_map: dict[str, Lead]) -> dict | None:
     """The L1/L2 link check as a document request: the person's own act on a held payment (they prepared AND approved
@@ -380,8 +399,8 @@ def _link_gap(c: CaseFile, h: Hypothesis, held: HeldLike, held_kinds: dict[str, 
         return None
     if not set(PAYEE_KINDS) & kinds.get(subject_key(h, lead_map), set()):
         return None  # no payee account on file for this subject yet
-    if set(PERSON_FILE_KINDS[:2]) & kinds.get(f"person:{c.person_id}", set()):
-        return None
+    if set(PERSON_FILE_KINDS[:2]) <= kinds.get(f"person:{c.person_id}", set()):
+        return None  # both the bank history and the personnel file are held (either alone does not settle L1/L2)
     act = f"prepared and approved {own[0]} themselves" if own else "keyed the payee's account"
     return {"kind": "bank_change_history", "subject_person": c.person_id,
             "reason": f"{c.person_id} {act}; their own bank history and personnel file show whether the payee's "
@@ -412,6 +431,10 @@ class _Cand:
 
 
 def _flag_target(lead: Lead) -> str:
+    """The target a lead's per-entry flag points at; '' when the lead names several counterparties (its entries are
+    not all about the first one; `_entry_flags` then takes the entry's other flags' target; review neon 6)."""
+    if len(lead.counterparties) > 1:
+        return ""
     if lead.counterparties:
         return _subject(lead.counterparties[0])[0]
     return lead.subject or lead.lead_id
@@ -443,7 +466,27 @@ def _entry_flags(leads: list[Lead], signals: Signals) -> dict[str, dict[str, dic
             out.setdefault(entry, {}).setdefault("unregistered_payee", {
                 "finder": "unregistered_payee", "lead_id": "", "strength": 0.0, "target": str(row.get("name")),
                 "reason": f"paid to {row.get('name')}, a payee in no supplier, customer or staff list"})
+    for entry in sorted(out):  # a flag of a lead naming several counterparties takes the entry's other target
+        flags = out[entry]
+        named = Counter(f["target"] for f in flags.values() if f["target"])
+        if any(not f["target"] for f in flags.values()):
+            fill = max(named, key=lambda t: (named[t], t)) if named else f"entry:{entry}"
+            for f in flags.values():
+                if not f["target"]:
+                    f["target"] = fill
     return out
+
+
+def _coincide(flags: dict[str, dict]) -> bool:
+    """Whether an entry's flags are two independent signals: two signal families (`SIGNAL_FAMILY`), or two finders
+    of the person-approval family when one of their leads is at least DEPENDENT_FLOOR (review carbon 2: an
+    unregistered-payee lead is built from the same own or over-limit approval, so two weak ones are one signal)."""
+    if len(flags) < 2:
+        return False
+    families = {SIGNAL_FAMILY.get(f, f) for f in flags}
+    if len(families) >= 2:
+        return True
+    return max(float(f.get("strength") or 0.0) for f in flags.values()) >= DEPENDENT_FLOOR
 
 
 class _MemoHeld:
@@ -498,7 +541,7 @@ def _t1(ctx: _Ctx) -> list[_Cand]:
             by_target.setdefault(flag["target"], {}).setdefault(finder, set()).add(entry)
     coincide: dict[str, list[str]] = {}
     for entry in sorted(ctx.flags):
-        if len(ctx.flags[entry]) < 2:
+        if not _coincide(ctx.flags[entry]):
             continue
         targets = sorted({f["target"] for f in ctx.flags[entry].values()})
         target = max(targets, key=lambda t: (sum(1 for f in ctx.flags[entry].values() if f["target"] == t), t))
@@ -513,8 +556,8 @@ def _t1(ctx: _Ctx) -> list[_Cand]:
         hyps = list({h.hypothesis_id: h for e in entries for h in ctx.hyps_of_entry.get(e, [])}.values())
         if hyps and all(ctx.closed(h) for h in hyps):
             continue
-        if any(h.hypothesis_id in ctx.held_subjects for h in hyps):
-            continue
+        if any(h.hypothesis_id in ctx.held_subjects and not _several_parties(h, ctx) for h in hyps):
+            continue  # (a hypothesis over several counterparties is held for one of them, not this target)
         fresh = [e for e in entries if not ctx.held.held(e)]
         if not fresh:
             continue
@@ -543,6 +586,10 @@ def _t1(ctx: _Ctx) -> list[_Cand]:
                      f"signals at once: {', '.join(entries[:6])}")
         out.append(cand)
     return out
+
+
+def _several_parties(h: Hypothesis, ctx: "_Ctx") -> bool:
+    return any(len(ctx.lead_map[r.lead_id].counterparties) > 1 for r in h.leads if r.lead_id in ctx.lead_map)
 
 
 def _finder_order(entry: str, flags: dict[str, dict], ctx: "_Ctx") -> tuple:
@@ -585,6 +632,52 @@ def _t2(ctx: _Ctx) -> list[_Cand]:
         cand.signals = [{"finder": lead.pattern, "lead_id": lead_id, "strength": lead.strength, "entry_id": pick,
                          "reason": lead.flagged_entry_ids.get(pick) or scheme_words(lead.pattern),
                          "rank": f"{info['rank']} of {info['of']} leads of this finder",
+                         "threshold": ctx.thresholds.get(lead.pattern, STRONG_FLOOR)}]
+        cand.expected = _expected(pick, lead.proving_document_kinds, ctx.signals)
+        out.append(cand)
+    return out
+
+
+def _rest_order(ctx: _Ctx) -> list[str]:
+    """Free ledger leads T2 does not take (not strong), best first: each finder's next lead before any finder's
+    following one (rank within its finder, then strength), so one noisy finder cannot hold the rest back."""
+    by_finder: dict[str, list[Lead]] = {}
+    for lead in ctx.leads:
+        if ledger_finder(lead.pattern):
+            by_finder.setdefault(lead.pattern, []).append(lead)
+    keyed = []
+    for pattern, items in by_finder.items():
+        for rank, lead in enumerate(sorted(items, key=lambda x: (-x.strength, x.lead_id))):
+            if lead.lead_id not in ctx.strong:
+                keyed.append(((rank, -lead.strength, lead.lead_id), lead.lead_id))
+    return [lead_id for _, lead_id in sorted(keyed)]
+
+
+def _t5(ctx: _Ctx) -> list[_Cand]:
+    """T5 (review carbon 1 / neon 3): the single signals outside T2 - below their finder's top decile or under the
+    floor (e.g. pay after a final payslip, capped at 0.3) - reachable within an explicit budget, in `_rest_order`."""
+    out, seen = [], set()
+    for i, lead_id in enumerate(_rest_order(ctx)):
+        lead = ctx.lead_map[lead_id]
+        h = ctx.hyp_of_lead.get(lead_id)
+        if h is None or ctx.closed(h) or h.hypothesis_id in ctx.held_subjects:
+            continue
+        key = subject_key(h, ctx.lead_map)
+        if key in seen:
+            continue
+        fresh = [e for e in lead.entry_ids if not ctx.held.held(e) and e not in ctx.reversed]
+        if not fresh:
+            continue
+        seen.add(key)
+        pick = _yield_order(fresh, lead.proving_document_kinds, ctx.signals,
+                            flagged=set(lead.flagged_entry_ids) or None)[0]
+        cand = _Cand(pick, "T5", (i, lead_id))
+        cand.score, cand.finder, cand.target = lead.strength, lead.pattern, key
+        cand.hyps = [h] + [x for x in ctx.fresh_hyps(pick) if x.hypothesis_id != h.hypothesis_id]
+        cand.lead_ids = [lead_id]
+        cand.signals = [{"finder": lead.pattern, "lead_id": lead_id, "strength": lead.strength, "entry_id": pick,
+                         "reason": lead.flagged_entry_ids.get(pick) or scheme_words(lead.pattern),
+                         "rank": f"rest rank {i + 1}",
                          "threshold": ctx.thresholds.get(lead.pattern, STRONG_FLOOR)}]
         cand.expected = _expected(pick, lead.proving_document_kinds, ctx.signals)
         out.append(cand)
@@ -783,6 +876,10 @@ def _reason(cand: _Cand, ctx: _Ctx) -> str:
                 f"{kind.replace('_', ' ')}, which the case against {who} over {words} still needs.")
     h = cand.hyps[0] if cand.hyps else None
     words = scheme_words(h.scheme) if h else scheme_words(cand.finder)
+    if cand.tier == "T5":
+        what = f"the file of {subject}" if cand.target_text and h and _subject_text(h, []) else "a ledger pattern"
+        return (f"Entry {cand.entry_id} opens {what}, suspected of {words}; its signal is not among the strongest of "
+                f"its kind, and it is asked because every stronger one has been and budget for the rest remains.")
     also = len(cand.hyps) - 1
     shared = (f", and the same entry also covers {also} other suspicion{'s' if also > 1 else ''} about it"
               if also > 0 else "")
@@ -836,7 +933,7 @@ def _solved_only(cand: _Cand, ctx: _Ctx) -> str:
 def _tiered(leads, cases, held, held_kinds, person_entries, parked, signals) -> tuple[_Ctx, list[_Cand]]:
     ctx = _Ctx(leads, cases, held, held_kinds, person_entries, parked, signals)
     out, seen = [], set()
-    for tier, build in (("T1", _t1), ("T2", _t2), ("T3", _t3), ("T_COVER", _tcover), ("T4", _t4)):
+    for tier, build in (("T1", _t1), ("T2", _t2), ("T3", _t3), ("T_COVER", _tcover), ("T4", _t4), ("T5", _t5)):
         for cand in sorted(build(ctx), key=lambda c: c.rank):
             if cand.entry_id in seen:
                 continue
@@ -877,14 +974,21 @@ def _select(cands: list[_Cand], ctx: _Ctx, n: int, batch: int) -> list[_Cand]:
     sweep budget."""
     out: list[_Cand] = []
     hyps: set[str] = set()
+    targets: set[str] = set()
     finders: dict[str, int] = {}
-    sweep = cover = 0
+    sweep = cover = rest = 0
     for cand in cands:
         if len(out) >= n:
             break
         ids = {h.hypothesis_id for h in cand.hyps}
         if ids & hyps:
             continue
+        if cand.tier in TARGET_TIERS and cand.target in targets:
+            continue  # one entry per target in a batch, whichever tier (review carbon 4); the next batch decides
+        if cand.tier == "T5":
+            if rest >= ctx.signals.rest_budget:
+                continue
+            rest += 1
         if cand.tier == "T2" and finders.get(cand.finder, 0) >= per_finder(batch):
             continue
         if cand.tier == "T4":
@@ -897,6 +1001,8 @@ def _select(cands: list[_Cand], ctx: _Ctx, n: int, batch: int) -> list[_Cand]:
             cover += 1
         if cand.tier == "T2":
             finders[cand.finder] = finders.get(cand.finder, 0) + 1
+        if cand.tier in TARGET_TIERS:
+            targets.add(cand.target)
         hyps |= ids
         out.append(cand)
     return out
@@ -929,13 +1035,15 @@ def _select_probe(cands: list[_Cand], ctx: _Ctx, n: int) -> list[_Cand]:
     hyps: set[str] = set()
     sources: set[str] = set()
     learned = set(ctx.signals.learned_families)
-    spent = {"T4": 0, "T_COVER": 0}
-    budgets = {"T4": ctx.signals.sweep_budget, "T_COVER": ctx.signals.cover_budget}
+    spent = {"T4": 0, "T_COVER": 0, "T5": 0}
+    budgets = {"T4": ctx.signals.sweep_budget, "T_COVER": ctx.signals.cover_budget, "T5": ctx.signals.rest_budget}
+    targets: set[str] = set()
     for family, members in families.items():
         if len(out) >= limit:
             break
         allowed = [c for c in members if not ({h.hypothesis_id for h in c.hyps} & hyps)
-                   and (c.tier not in budgets or spent[c.tier] < budgets[c.tier])]
+                   and (c.tier not in budgets or spent[c.tier] < budgets[c.tier])
+                   and not (c.tier in TARGET_TIERS and c.target in targets)]
         if not allowed:
             continue
 
@@ -947,6 +1055,8 @@ def _select_probe(cands: list[_Cand], ctx: _Ctx, n: int) -> list[_Cand]:
         if pick.tier in spent:
             spent[pick.tier] += 1
         hyps |= {h.hypothesis_id for h in pick.hyps}
+        if pick.tier in TARGET_TIERS:
+            targets.add(pick.target)
         sources.add(ctx.signals.entry_family.get(pick.entry_id, ""))
         pick.note = (pick.note + "; " if pick.note else "") + f"probe: first look at the family {family}"
         out.append(pick)
@@ -1013,6 +1123,8 @@ def _budgeted(cand: _Cand, ctx: _Ctx) -> bool:
         return ctx.signals.sweep_budget > 0
     if cand.tier == "T_COVER":
         return ctx.signals.cover_budget > 0
+    if cand.tier == "T5":
+        return ctx.signals.rest_budget > 0
     return True
 
 
@@ -1063,11 +1175,12 @@ def plan(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, n: int, *,
     sim = _Simulated(gateway)
     parked = dict(parked or {})
     signals = signals or Signals()
-    budget, cover = signals.sweep_budget, signals.cover_budget
+    budget, cover, rest = signals.sweep_budget, signals.cover_budget, signals.rest_budget
     out: list[Choice] = []
     first = True
     while len(out) < n:
-        step_signals = Signals(**{**signals.__dict__, "sweep_budget": budget, "cover_budget": cover})
+        step_signals = Signals(**{**signals.__dict__, "sweep_budget": budget, "cover_budget": cover,
+                                  "rest_budget": rest})
         found = batch(leads, cases, sim, min(batch_size, n - len(out)), strategy=strategy, seed=seed,
                       held_kinds=held_kinds, person_entries=person_entries, parked=parked, signals=step_signals,
                       probe=probe and first and strategy == "utility")
@@ -1083,6 +1196,8 @@ def plan(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, n: int, *,
                 budget -= 1
             if choice.tier == "T_COVER":
                 cover -= 1
+            if choice.tier == "T5":
+                rest -= 1
     return out
 
 
@@ -1093,6 +1208,7 @@ def skipped(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, *,
     with no second finder on any of its entries, a held or decided subject, or (sweep) no budget."""
     ctx = _Ctx(leads, cases, gateway, held_kinds, None, None, signals)
     served = {h for c in planned or [] for h in c.hypothesis_ids}
+    rest_rank = {lead_id: i + 1 for i, lead_id in enumerate(_rest_order(ctx))}
     out = []
     for lead in sorted(leads, key=lambda x: (x.pattern, -x.strength, x.lead_id)):
         if not ledger_finder(lead.pattern):
@@ -1110,7 +1226,8 @@ def skipped(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, *,
         else:
             why = (f"weak single signal: strength {lead.strength:.3f} below this finder's threshold {threshold:.3f} "
                    f"(top decile of its {sum(1 for x in leads if x.pattern == lead.pattern)} leads, floor "
-                   f"{STRONG_FLOOR}), and no entry of it is flagged by a second finder")
+                   f"{STRONG_FLOOR}), and no entry of it is flagged by a second finder; rest rank "
+                   f"{rest_rank.get(lead.lead_id, 0)} (bought in that order with --rest-budget)")
         out.append({"lead_id": lead.lead_id, "finder": lead.pattern, "strength": lead.strength,
                     "entry_id": lead.request_entry_id, "target": subject_key(h, ctx.lead_map),
                     "hypothesis_id": h.hypothesis_id, "reason": why})
@@ -1177,7 +1294,8 @@ def budget(planned: list[Choice], *, cover: bool = False) -> list[dict]:
     """Per tier: the number of targets and the units they would cost (one unit per entry); T_COVER is listed when
     `cover` or any planned pick is of it."""
     rows = []
-    tiers = TIERS + (("T_COVER",) if cover or any(c.tier == "T_COVER" for c in planned) else ())
+    tiers = TIERS + (("T_COVER",) if cover or any(c.tier == "T_COVER" for c in planned) else ()) \
+        + (("T5",) if any(c.tier == "T5" for c in planned) else ())
     for tier in tiers:
         picks = [c for c in planned if c.tier == tier]
         rows.append({"tier": tier, "name": TIER_NAMES[tier], "targets": len({c.justification.get("target_key")

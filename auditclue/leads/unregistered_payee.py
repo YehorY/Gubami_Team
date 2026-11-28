@@ -401,14 +401,14 @@ def _payments(db, people: PeopleGraph) -> dict:
 def delegation_windows(db, people: PeopleGraph) -> tuple[dict[str, list[tuple[date, date]]] | None, str | None]:
     """Person id -> [(from, to)] of the delegations made to them, as the people graph reads the delegations table
     (`auditclue.registers.read_delegations`: columns by header meaning, dates in any common form; the gate reads the
-    same windows). (None, reason) when the table is missing, empty or unreadable."""
+    same windows). (None, reason) when the table is missing or unreadable; ({}, None) when it has no row."""
     if "delegations" not in table_columns(db):
         return None, "no delegations table in the free records"
-    if not people.delegations:
-        return None, "the delegations table is empty"
     problem = people.register_problems.get("delegations")
     if problem:
         return None, f"the delegations table is unreadable: {problem}"
+    if not people.delegations:
+        return {}, None  # the table is there with no row: the company granted no delegation (not unreadable)
     windows = {pid: spans for pid, spans in people.delegation_windows().items() if people.by_id(pid)}
     if not windows:
         return None, "no row of the delegations table names a staff member with a validity window"

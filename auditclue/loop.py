@@ -90,7 +90,7 @@ class Investigation:
                  llm=None, dry_run: bool = False, allow_final: bool = False, seed: int = 0, db=None,
                  transport=None, extra_leads: list[Lead] | None = None, batch: int = 1,
                  export_dir: Path | None = None, dry_batches: int = DRY_BATCHES, sweep_budget: int = 0,
-                 prune_cases: bool = True, cover_budget: int = 0, probe: bool = False,
+                 prune_cases: bool = True, cover_budget: int = 0, probe: bool = False, rest_budget: int = 0,
                  breaker_units: int = BREAKER_UNITS):
         from auditclue.pbc import PbcGateway
 
@@ -138,6 +138,8 @@ class Investigation:
         # task 39: coverage tier, reversal netting, circuit breakers, probe
         self.cover_budget = max(0, int(cover_budget))  # T_COVER requests allowed over the dataset's life
         self.cover_used = self._load_tier_used("T_COVER")
+        self.rest_budget = max(0, int(rest_budget))  # T5 requests (single signals T2 does not take) over the life
+        self.rest_used = self._load_tier_used("T5")
         self.cover_strata: list[dict] = []
         self.cover_notes: list[str] = []
         self.reversed: dict[str, str] = {}
@@ -283,6 +285,14 @@ class Investigation:
             self.cover_strata, self.reversed = [], {}
             self.notes.append(f"selector: coverage strata not loaded ({type(exc).__name__}: {str(exc)[:160]})")
 
+    def reload_counts(self) -> None:
+        """Budgets used and gap requests, again from the step log (after `finish_open_steps` wrote the steps a crash
+        left open; review neon 5 / carbon 5)."""
+        self.parked = self._load_parked()
+        self.sweep_used = self._load_sweep_used()
+        self.cover_used = self._load_tier_used("T_COVER")
+        self.rest_used = self._load_tier_used("T5")
+
     def unit_events(self) -> list[dict]:
         """Task 39: per requested unit {key, productive, entry_id} in order, and {unpause: key} lines."""
         out = []
@@ -363,6 +373,7 @@ class Investigation:
                        sweep_budget=max(0, self.sweep_budget - self.sweep_used), entry_family=self.entry_family,
                        entry_date=self.entry_date, family_kinds=kinds, learned_families=learned,
                        cover=self.cover_strata, cover_budget=max(0, self.cover_budget - self.cover_used),
+                       rest_budget=max(0, self.rest_budget - self.rest_used),
                        reversed=self.reversed, paused=self.paused())
 
     def _load_parked(self) -> dict[str, int]:
@@ -471,7 +482,7 @@ class Investigation:
 
     def _meta(self) -> dict:
         return {"dataset": self.dataset, "strategy": self.strategy, "seed": self.seed, "unit_cap": self.gateway.unit_cap,
-                "sweep_budget": self.sweep_budget, "cover_budget": self.cover_budget,
+                "sweep_budget": self.sweep_budget, "cover_budget": self.cover_budget, "rest_budget": self.rest_budget,
                 "llm": self.llm is not None}
 
     def _log_lines(self) -> list[dict]:
@@ -549,8 +560,8 @@ class Investigation:
             self.mismatches = self._crosscheck()
         with self._timed(timing, "cases"):
             self.cases = self._build()
-        if not self.dry_run:
-            self.finish_open_steps()
+        if not self.dry_run and self.finish_open_steps():
+            self.reload_counts()  # the finished steps' requests count against the budgets and gap limits
         self.prepared = True
         self.timing = timing
         with self._timed(timing, "export"):
@@ -694,6 +705,8 @@ class Investigation:
                 self.parked[c.gap_key] = self.parked.get(c.gap_key, 0) + 1
             if c.tier == "T4" and c.entry_id in requested:
                 self.sweep_used += 1
+            if c.tier == "T5" and c.entry_id in requested:
+                self.rest_used += 1
             if c.tier == "T_COVER" and c.entry_id in requested:
                 self.cover_used += 1
         outcomes = self._unit_outcomes(choices, requested, cases_before)
@@ -762,8 +775,17 @@ class Investigation:
                 links += 1
         severe = sum(1 for m in self.mismatches if (m.check, m.description) not in known_mismatches
                      and float(getattr(m, "severity_hint", 0.0) or 0.0) >= MISMATCH_PROGRESS)
-        return {"status_changes": sum(1 for c in changes if c["from"] != "new"), "mismatches_added": severe,
-                "person_links_added": links}
+
+        def asked(cases: dict) -> set:
+            return {(k, str(r.get("kind")), str(r.get("subject_person") or r.get("subject_party") or ""))
+                    for k, c in cases.items() for r in getattr(c, "document_requests", None) or []}
+
+        # a case file first built after a batch (pruning keeps none for empty weak hypotheses) that is already decided
+        # moved as much as an existing one; a new document request is a gap one document could settle (review carbon 6)
+        moved = sum(1 for c in changes if c["from"] != "new" or c["to"] in ("cleared", "strong_candidate", "ready",
+                                                                             "held"))
+        return {"status_changes": moved, "mismatches_added": severe, "person_links_added": links,
+                "requests_added": len(asked(after) - asked(before))}
 
     def _stop(self, reason: str, text: str, batches: list[dict]) -> None:
         self.stop_reason = f"{reason}: {text}"

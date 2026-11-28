@@ -563,7 +563,7 @@ def _fake_steps(inv, batches, monkeypatch):
     monkeypatch.setattr(inv, "step", step)
 
 
-DRY = {"status_changes": 0, "mismatches_added": 0, "person_links_added": 0}
+DRY = {"status_changes": 0, "mismatches_added": 0, "person_links_added": 0, "requests_added": 0}
 
 
 def _stops(root):
