@@ -157,10 +157,12 @@ def counters(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:
                     fact_ids=[f.fact_id], ref={"type": "document", "document_id": f.document_id, "locator": f.locator},
                     because=f"a held document explains the booking ({f.doc_kind} {f.document_id}: \"{f.quote}\")",
                     question=f"{f.doc_kind} {f.document_id} explains the booking: \"{f.quote}\""))
-    # approved HR action explaining the payment
+    # approved HR action explaining the payment. Task 44: an HR action explains pay to the employee it concerns, never
+    # pay that went into an account held by someone else
+    elsewhere = _paid_to_another_holder(ctx, set(hyp.entry_ids))
     for f in ctx.related:
         text = " ".join([f.quote, *f.details.values()])
-        if f.kind == "approved_by" and set(f.entry_ids) & set(hyp.entry_ids) and HR_WORDS.search(text):
+        if f.kind == "approved_by" and set(f.entry_ids) & set(hyp.entry_ids) and HR_WORDS.search(text) and not elsewhere:
             action = f.details.get("HR action") or HR_WORDS.search(text).group(0)
             out.append(CounterFact(
                 counter_id=_cid("hr", hyp.hypothesis_id, f.fact_id), kind="hr_action", clears=True, fact_ids=[f.fact_id],
@@ -259,6 +261,22 @@ def counters(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:
             break
     out += _unreadable_registers(case, ctx)
     return list({c.counter_id: c for c in out}.values())
+
+
+def _paid_to_another_holder(ctx: HypContext, entries: set[str]) -> bool:
+    """A payment on these entries went into an account an established holder record names someone other than the
+    person or party the payment is for (pay of one employee into another person's account)."""
+    idx = ctx.index
+    for account, pays in idx.payments.items():
+        mine = [p for p in pays if idx.is_payment_fact(p) and set(p.entry_ids) & entries]
+        if not mine:
+            continue
+        payees = {r for p in mine for r in idx.payment_records(p)}
+        for h in idx.holders.get(account, []):
+            if h.kind == "account_holder" and resolved(h) and payees and normalise(h.person_id) not in payees \
+                    and normalise(h.subject_name or "") not in payees:
+                return True
+    return False
 
 
 RIGHTS_CHECKS = ("bank_change_before_payment", "leaver_paid_or_reactivated")  # the cross-checks reading access rights

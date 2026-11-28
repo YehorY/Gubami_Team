@@ -650,3 +650,95 @@ def test_a_no_cash_finding_on_an_entry_a_cash_lead_flags_still_gets_its_own_no_c
 
     assert any(c.hypothesis.no_cash and any(x.check == "costs_booked_as_asset" for x in c.hypothesis.mismatches)
                for c in cases)
+
+
+# ---------------------------------------------------------------- training suite (Task 43): T10, T12, T07/T08
+
+
+def _ghost_pay(holder_pid, *, holder_name=None):
+    """A leaver's pay (TECH) into an account; AP17 changed the leaver's payroll bank reference to it; APPR17 approved
+    a rehire of the leaver. `holder_pid`: who the bank names as the account's holder."""
+    acct = "ACCT-917000004401"
+    row = {"Changed by": f"{name17(AP17)} ({AP17})", "Record": TECH, "Field": "payroll_bank_ref",
+           "Old value": "ACCT-917000004400", "New value": acct}
+    hr = {"HR action": "rehire", "Effective on": "2025-05-01", "Approved by": f"{name17(APPR17)} ({APPR17})"}
+    return [lf("d44-slip", "payslip", "employee", "Employee", person=TECH, cp="PAYSLIP-44"),
+            lf("d44-slip", "payslip", "payee_account", "Paid to account", person=TECH, cp="PAYSLIP-44", value=acct),
+            lf("d44-slip", "payslip", "amount", "Net pay", person=TECH, cp="PAYSLIP-44", value="2631.28"),
+            lf("d44-ech", "entry_change_history", "changed_by", "Changed by", person=AP17, cp=TECH,
+               value="payroll_bank_ref", details=row),
+            lf("d44-ech", "entry_change_history", "approved_by", "Approved by", person=APPR17, details=hr),
+            lf("d44-ah", "account_holder", "bank_account", "Account", cp=acct, value=acct),
+            lf("d44-ah", "account_holder", "account_holder", "Account holder", person=holder_pid,
+               name=holder_name or name17(holder_pid), cp=acct, resolution="name")]
+
+
+def test_an_approved_rehire_never_explains_pay_into_an_account_someone_else_holds():
+    cases = run17(_ghost_pay(AP17))
+    assert "cleared" not in statuses(cases, AP17)
+    assert statuses(cases, AP17) & {"strong_candidate", "held", "ready"}
+
+
+def test_an_approved_rehire_still_explains_pay_into_the_employees_own_account():
+    cases = run17(_ghost_pay(TECH))
+    assert not statuses(cases, AP17) & NOT_DECIDED
+    assert not statuses(cases, TECH) & NOT_DECIDED
+
+
+def _own_card(holder_pid):
+    """A wire owed to a card issuer into an account the bank names `holder_pid` as holder of; GLACCT keyed it."""
+    acct = "ACCT-917000004410"
+    row = {"Date": "2025-02-08", "Journal entry": W1, "Paid out": "31469.09"}
+    return [lf("d44-wire", "wire_instruction", "amount", "Amount", cp="WIRE-44", value="31469.09"),
+            lf("d44-wire", "wire_instruction", "beneficiary", "Beneficiary name", name="Lumera Card Services",
+               cp="WIRE-44"),
+            lf("d44-wire", "wire_instruction", "payee_account", "Beneficiary account", cp="WIRE-44", value=acct),
+            lf("d44-bs", "bank_statement", "bank_counterparty", "Counterparty", person=holder_pid, cp="ACCT-917999",
+               details=row, resolution="name"),
+            lf("d44-bs", "bank_statement", "bank_account", "Account", cp="ACCT-917999", value=acct, details=row),
+            lf("d44-ah", "account_holder", "bank_account", "Account", cp=acct, value=acct),
+            lf("d44-ah", "account_holder", "account_holder", "Account holder", person=holder_pid, cp=acct,
+               resolution="name"),
+            lf("d44-ps", "payee_setup", "bank_account", "Account", cp=acct, value=acct),
+            lf("d44-ps", "payee_setup", "entered_by", "Account entered on that payment by", person=GLACCT, cp=acct)]
+
+
+def test_money_owed_to_a_card_issuer_wired_into_the_keyers_own_account_is_routed_even_where_the_bank_row_names_them():
+    case_statuses = statuses(run17(_own_card(GLACCT)), GLACCT)
+    assert case_statuses & {"strong_candidate", "held", "ready"}
+
+
+def test_a_card_issuers_own_account_keyed_by_the_clerk_stays_down():
+    assert not statuses(run17(_own_card(AP17)), GLACCT) & NOT_DECIDED  # the holder is someone else, not GLACCT
+
+
+def test_household_ownership_of_the_counterparty_without_a_disclosure_is_own_benefit():
+    from test_cases import personnel
+
+    facts = personnel(GLACCT, home="5 Canal Row; Portwick", contact=("Ilka R. Brannigan", "spouse"))
+    facts += [lf("d44-reg", "registry_extract", "owner_of", "Name", name="Ilka R. Brannigan", cp=WIRE_PAYEE,
+                 value="40 percent", resolution="id")]
+    facts = [f.model_copy(update={"person_id": None, "resolution": None}) if f.doc_kind == "registry_extract" else f
+             for f in facts]
+    from auditclue.cases import CaseFile, Hypothesis
+    from auditclue.gate import AccountIndex, HypContext, components
+
+    people = staff17()
+    idx = AccountIndex(facts, people)
+    hyp = Hypothesis(hypothesis_id="H-44", subject_id="", subject_kind="supplier", scheme="fast_payment",
+                     subject_name=WIRE_PAYEE, lead_ids=[], entry_ids=[W1])
+    case = CaseFile(person_id=GLACCT, hypothesis_id="H-44", lead_id="", hypothesis=hyp, person_name=name17(GLACCT))
+    ctx = HypContext(related=facts, facts={f.fact_id: f for f in facts}, mismatches=[], all_mismatches=[],
+                     people=people, entry_people={}, repetition={}, motive_ids=set(), index=idx, ledger_rows=[],
+                     motives=[], motive_links=[])
+    found, _, _ = components(case, ctx)
+    assert [c.route for c in found if c.name == "own_benefit"] == ["household_ownership"]
+
+    declared = staff17([{"filed_on": "2019-01-01", "employee": f"{name17(GLACCT)} ({GLACCT})", "supplier": WIRE_PAYEE,
+                         "nature": "spouse is a member"}])
+    from auditclue.roles import derive_roles
+
+    case.roles = derive_roles([W1], "", "supplier", WIRE_PAYEE, facts, declared).roles.get(GLACCT, [])
+    ctx.people, ctx.index = declared, AccountIndex(facts, declared)
+    found, _, _ = components(case, ctx)
+    assert not [c for c in found if c.route == "household_ownership"]  # the timely disclosure: no benefit

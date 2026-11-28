@@ -517,9 +517,15 @@ class AccountIndex:
         return {acc for acc, records in self.payee_records().items() if records & names}
 
     def own_pay_entries(self, pid: str, account: str) -> set[str]:
-        """Entries of the person's own pay or claims into the account: never scheme entries."""
-        return {e for p in self.payments.get(account, []) if normalise(pid) in self.payment_records(p)
-                for e in self.entries_of(p)}
+        """Entries of the person's own pay or claims into the account: never scheme entries. Task 44: only a payment
+        document (an amount, or a bank-statement row) pays them; a payee setup or holder record naming them does not."""
+        pays = [p for p in self.payments.get(account, []) if self.is_payment_fact(p)]
+        own = {e for p in pays if normalise(pid) in self.payment_records(p) for e in self.entries_of(p)}
+        # an entry whose own payment document pays someone else is not their pay, even where the bank row names them
+        # as the receiving holder (task 44)
+        others = {e for p in pays if (r := self.payment_records(p)) and normalise(pid) not in r
+                  and not any(self.is_staff(x) for x in r) for e in self.entries_of(p)}
+        return own - others
 
     def payment_days(self, doc: str) -> set:
         from auditclue.registers import to_day
@@ -761,6 +767,12 @@ class AccountIndex:
                                        f"overrode the {thing} on the payment ({f.doc_kind} {f.document_id})", True,
                                        acts=[f], kind="override", knowing=False, entries=set(p.entry_ids)))
         return out
+
+    def registry_links(self) -> list[Fact]:
+        """Every owner/director fact (a registry's member or director rows, staff or not), listed once per index."""
+        if "_registry_links" not in self.__dict__:
+            self._registry_links = [x for xs in self.by_doc.values() for x in xs if x.kind in ("owner_of", "director")]
+        return self._registry_links
 
     def entries_of(self, f: Fact) -> list[str]:
         """The entries a payment fact establishes. A bank-statement row belongs to the journal entry the row
@@ -1321,6 +1333,28 @@ def components(case: "CaseFile", ctx: HypContext) -> tuple[list[Component], dict
             if facts:
                 out.append(_comp("own_benefit", "ownership", f"{who} owns or directs {hyp.subject_name or hyp.subject_id} "
                                  f"with no dated disclosure filed before the first payment", facts, tie))
+    elif hyp.subject_id or hyp.subject_name:
+        # task 44: the same for a member of the person's household (a household contact on their own personnel file,
+        # by exact name) who owns or directs the counterparty, with no timely disclosure (field guide: "the registry
+        # names her as the supplier's only member ... she declared no interest")
+        from auditclue.gate_counters import timely_disclosure
+
+        names = {normalise(x) for x in (hyp.subject_id, hyp.subject_name) if x}
+        names |= idx.party_names(idx.record_of(names)) if names else set()
+        contacts, _, contact_facts = idx.household(pid)
+        links = [f for f in idx.registry_links() if established(f) and normalise(f.subject_name or "") in contacts
+                 and normalise(f.counterparty or "") in names]
+        if links and not timely_disclosure(case, ctx):
+            link = links[0]
+            contact = next((c for c in contact_facts if normalise(c.subject_name or c.details.get("Contact", ""))
+                            == normalise(link.subject_name or "")), None)
+            tie = sorted({e for c in out if c.name == "contradiction" for e in c.scheme_entry_ids})
+            relation = (contact.details.get("Relationship") or contact.value or "household member") if contact else \
+                "household member"
+            out.append(_comp("own_benefit", "household_ownership", f"{who}'s {relation} {link.subject_name} is "
+                             f"{link.kind.replace('_of', '')} of {hyp.subject_name or hyp.subject_id} ({link.doc_kind} "
+                             f"{link.document_id}), with no dated disclosure filed before the first payment",
+                             [link, *([contact] if contact else [])], tie))
     if hyp.no_cash:
         out += route_b(case, ctx, out, reasons)
     unique, seen_keys = [], set()
