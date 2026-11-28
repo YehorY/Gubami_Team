@@ -40,6 +40,7 @@ PATTERN = "period_shift"
 AMOUNT_TOL = 0.02
 PAIR_MAX_DAYS = 60
 SINGLE_CAP = 0.3
+MIN_STRENGTH = 0.05
 LIKELY = 0.1  # a crossing count this likely by chance is capped like a single pair
 BUNCH_MIN = 4
 LEVELS = ("month", "quarter", "year")
@@ -158,6 +159,8 @@ def _group_lead(label, members, cal, periods, typical, people, owner_ids, kind_l
     single = len(hits) == 1
     if single or by_chance > LIKELY:
         score = min(score, SINGLE_CAP)
+    if score < MIN_STRENGTH:
+        return None  # as likely as not by chance: not worth a lead
     hits.sort(key=lambda h: -h[0]["sale"]["value"])
     entry_ids = [e for m, _ in hits for e in (m["sale"]["row"]["entry_number"], m["rev"]["row"]["entry_number"])]
     kinds = {m["sale"]["kind"] for m, _ in hits}
@@ -259,6 +262,7 @@ def find(db, people: PeopleGraph) -> tuple[list[Lead], list[str]]:
         return {k: sum(1 for n in sizes if n >= k) for k in range(1, max(sizes, default=0) + 1)}
 
     party_tested, owner_tested = tested_counts(by_party), tested_counts(by_owner)
+    by_id = books.rows_by_id(db)
     leads = []
     for (key, label), members in by_party.items():
         owners = {m["sale"]["row"]["memo_person"] for m in members} - {""}
@@ -266,7 +270,7 @@ def find(db, people: PeopleGraph) -> tuple[list[Lead], list[str]]:
         lead = _group_lead(label, members, cal, periods, typical, people, owners, kind, party_tested)
         if lead:
             # name only owners of the crossing sales
-            crossing_owners = {books.rows_by_id(db)[e]["memo_person"] for e in lead.entry_ids} - {""}
+            crossing_owners = {by_id[e]["memo_person"] for e in lead.entry_ids} - {""}
             lead.candidate_person_ids = [p for p in lead.candidate_person_ids if p in crossing_owners]
             leads.append(lead)
     for owner, members in by_owner.items():
