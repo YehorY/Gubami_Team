@@ -445,3 +445,15 @@ def test_the_export_command(monkeypatch, tmp_path):
     monkeypatch.setattr(cli, "load_settings", lambda: Settings(token="", gemini_keys=[]))
     cli.main(["export", "practice", "--out", str(tmp_path / "x")])
     assert seen == {"dataset": "practice", "out": tmp_path / "x"}
+
+
+def test_a_counter_fact_without_a_citable_source_stays_visible_as_a_gap(run):
+    from auditclue.gate_counters import CounterFact
+
+    inv, out, _, _, _ = run
+    case = next(c for c in inv.cases if c.status == "open")
+    case.counter.append(CounterFact(counter_id="cf-test", kind="llm_explanation",
+                                    question="An innocent explanation the reviewer must check.", ref={}))
+    adapter.export(inv, out)
+    hyp = next(h for h in snapshot_of(out)["hypotheses"] if h["hypothesis_id"] == case.hypothesis_id)
+    assert any("An innocent explanation the reviewer must check." in g for g in hyp["gaps"])

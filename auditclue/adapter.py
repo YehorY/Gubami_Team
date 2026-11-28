@@ -847,6 +847,8 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
                                 + (f" about {req['subject_person']}" if req.get("subject_person") else "")
                                 + (f": {req['reason']}" if req.get("reason") else ""))
             gaps += [f"open check: {q}" for q in c.open_checks]
+            gaps += [f"counter-fact with no citable source: {k.question}" for k in c.counter
+                     if f"{c.person_id}|{k.counter_id}" not in counter_ids]
             # hidden links on this person's edge to the subject
             for k in c.counter:
                 eid = counter_ids.get(f"{c.person_id}|{k.counter_id}")
