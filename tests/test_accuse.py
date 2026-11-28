@@ -45,10 +45,10 @@ def fact(doc, doc_kind, kind, entries, person=None, quote=None, counterparty=Non
                 locator=f"{kind} {doc} {value}")
 
 
-def comp(name, summary, fact_ids, document_ids, entry_ids):
+def comp(name, summary, fact_ids, document_ids, entry_ids, route="test"):
     """A Component across gate versions (newer ones carry a route and scheme_entry_ids)."""
     fields = Component.model_fields
-    extra = {"route": "test"} if "route" in fields else {}
+    extra = {"route": route} if "route" in fields else {}
     key = "entry_ids" if "entry_ids" in fields else "scheme_entry_ids"
     return Component(name=name, summary=summary, fact_ids=fact_ids, document_ids=document_ids,
                      **{key: entry_ids}, **extra)
@@ -718,7 +718,7 @@ def two_leg_case():
 def test_reasoning_order_did_then_documents_then_not_an_error_then_not_to_blame():
     case, facts, clerk = two_leg_case()
     _, text = built(case, facts, clerk)
-    did, shows = text.index("What Lior S. Benwick did"), text.index("The documents show")
+    did, shows = text.index("What the records show Lior S. Benwick did"), text.index("The documents show")
     knew, blame = text.index("This is not an error"), text.index("Odo T. Marrick only keyed")
     assert did < shows < knew < blame
     assert "Further documents" not in text
@@ -745,8 +745,8 @@ def test_compact_mode_keeps_the_act_and_every_leg():
     by_id = {f.fact_id: f for f in facts}
     entries = accuse.select_entries(case, by_id, people())
     text = accuse._template(case, people(), by_id, entries, [], [clerk], [], None, compact=2)
-    assert "What Lior S. Benwick did" in text and "ACCT-555" in text and "ACCT-556" in text
-    assert "only keyed" not in text
+    assert "What the records show Lior S. Benwick did" in text and "ACCT-555" in text and "ACCT-556" in text
+    assert text.count("only keyed") <= 1  # shortened, not dropped
 
 
 def test_a_forbidden_word_in_a_quote_drops_the_sentence_not_letters():
@@ -860,3 +860,88 @@ def test_contract_violations_in_authorisations_are_damage(tmp_path, bad):
         r["finding_ids"], r["fingerprints"] = [{"id": "F-1"}], {"F-1": fp}
     with pytest.raises(accuse.ApprovalsDamaged):
         accuse.load_approvals(approvals_path=write_rows(tmp_path, [r], otp=False), run_id=RUN)
+
+
+# ------------------------------------------------------------------ fix round 2: reasoning a judge reads
+
+
+def judged_case():
+    """A redirected-pay case as the gate words it: a routing leg, the same leg in a check's words, a benefit, a
+    knowing act, the person's own message and two cited entries with the gate's reasons."""
+    case, facts, clerk = ghost_case()
+    words = ("The new account is on the record now; please make sure every payment for Kenji goes there from this "
+             "month on, including the arrears for May and June that were held back while the record was being set "
+             "up, and tell me once it is done so I can confirm with him.")
+    msg = fact("doc-msg", "entry_correspondence", "statement", [GHOST_PAY], CULPRIT, quote=words, value=words,
+               name="Lior S. Benwick", counterparty="Odo T. Marrick (p-90002)")
+    facts.append(msg)
+    by = {f.document_id: f for f in facts}
+    case.components = [
+        comp("contradiction", "payments owed to p-90004 went to account acct-555, held by Mei R. Oaks, their household "
+                              "contact (Lior S. Benwick)", [by["doc-ps2"].fact_id, by["doc-ch1"].fact_id],
+             ["doc-ps2", "doc-ch1"], [GHOST_PAY, GHOST_PAY2], route="routed_account"),
+        comp("contradiction", "Account ACCT-555 is on file or paid for Kenji Q. Shade (p-90004, Production technician), "
+                              "but the bank details on file name Mei R. Oaks (a name not on the staff list) as the account "
+                              "holder", [by["doc-ah"].fact_id], ["doc-ah"], [GHOST_PAY], route="payee_account_held_by_other"),
+        comp("own_benefit", "Lior S. Benwick created the record that is paid into it (entry_change_history doc-ch1); the "
+                            "account is held by Mei R. Oaks, their household contact",
+             [by["doc-ch1"].fact_id, by["doc-pf"].fact_id], ["doc-ch1", "doc-pf"], [GHOST_PAY], route="arranged_routing"),
+        comp("knowledge", "Lior S. Benwick personally routed p-90004's money to an account held by Mei R. Oaks, their "
+                          "household contact; that cannot be done unknowingly", [by["doc-ch1"].fact_id], ["doc-ch1"],
+             [GHOST_PAY], route="self_dealing"),
+        comp("knowledge", "the cross-check shows Lior S. Benwick was told or asserted something the documents "
+                          "contradict", [msg.fact_id], ["doc-msg"], [GHOST_PAY], route="told_or_asserted"),
+    ]
+    case.received.append("doc-msg")
+    case.scheme_entry_reasons = {GHOST_PAY: "payslip doc-ps2 pays acct-555 for p-90004",
+                                 GHOST_PAY2: "payee_account_held_by_other: Account ACCT-555 is on file or paid for "
+                                             "Kenji Q. Shade (p-90004), but the bank details on file name Mei R. Oaks"}
+    return case, facts, clerk, words
+
+
+def test_the_persons_own_words_are_never_cut_while_characters_are_spare():
+    case, facts, clerk, words = judged_case()
+    _, text = built(case, facts, clerk)
+    assert len(text) < 4000 and words in text
+
+
+def test_the_opening_sentence_claims_nothing_the_documents_do_not_show():
+    case, facts, clerk, _ = judged_case()
+    _, text = built(case, facts, clerk)
+    opening = accuse._sentences(text)[0]
+    assert "account" in opening and "Lior S. Benwick" in opening
+    assert "paid twice" not in opening and "unusual" not in opening
+
+
+def test_each_cited_entry_is_explained_in_a_clause():
+    case, facts, clerk, _ = judged_case()
+    payload, text = built(case, facts, clerk)
+    for entry in payload["transaction_ids"]:
+        assert re.search(re.escape(entry) + r"[^.;]{0,20}(is|pays|paid|records)", text), entry
+
+
+def test_no_sentence_repeats_a_leg_in_check_wording():
+    case, facts, clerk, _ = judged_case()
+    _, text = built(case, facts, clerk)
+    for check_words in ("is on file or paid for", "a name not on the staff list", "cross-check", "their household contact ("):
+        assert check_words not in text, check_words
+    assert text.count("ACCT-555") <= 4
+
+
+def test_references_are_unambiguous():
+    case, facts, clerk, _ = judged_case()
+    _, text = built(case, facts, clerk)
+    assert "a household contact of Lior S. Benwick" in text
+    assert "their household contact" not in text
+
+
+def test_one_sentence_on_extent_from_the_ledger():
+    case, facts, clerk, _ = judged_case()
+    rows = LEDGER_ROWS + [{"entry_number": f"PR-08{i}", "posting_date": f"2025-0{8 + i // 10}-{10 + i % 10}",
+                           "source": "Payroll", "document_number": f"PAYSLIP-8{i}",
+                           "memo": f"Payroll employee 700004"} for i in range(3)]
+    text = accuse.write_reasoning(case, people(), facts=facts, around=[clerk], ledger=accuse.ListLedger(rows))
+    assert re.search(r"the ledger shows (3|three) further", text), text
+    payload = accuse.build_payload(case, people(), text, facts=facts, received=set(case.received),
+                                   ledger=accuse.ListLedger(rows))
+    assert not set(payload["transaction_ids"]) & {"PR-080", "PR-081", "PR-082", "PR-0000"}
