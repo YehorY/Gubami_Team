@@ -40,6 +40,22 @@ describe("locateCsv", () => {
     });
   });
 
+  it("takes the first empty record as the end of a records preamble (CRLF)", () => {
+    const records = parseCsv(
+      ["Record,Register of disclosed outside interests", 'Source,"Mockridge Fabrication, Inc."', "", "Filed on,Person,Interest", "2024-01-02,A,x", "2024-04-15,B,y"].join("\r\n"),
+    );
+    expect(locateCsv(records, { type: "row", row: 2, row_key: "2024-04-15" })).toMatchObject({ header: 3, row: 5 });
+  });
+
+  it("reads the row of a field ref into a CSV from its note", () => {
+    const doc = parseCsv(["Record,Payroll register", "", "Employee no,Name,Pay account", "1,A,x", "2,B,y"].join("\n"));
+    expect(locateCsv(doc, { type: "field", field: "Pay account", document_value: "…y", note: "row 2 (B) vs row 1 (A)" })).toEqual({
+      header: 2,
+      row: 4,
+      column: 2,
+    });
+  });
+
   it("finds a cell by its value when nothing else is given", () => {
     expect(locateCsv(rows, { type: "field", quote: "…3318" })).toEqual({ header: 0, row: 1, column: 3 });
   });

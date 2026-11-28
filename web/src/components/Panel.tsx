@@ -237,7 +237,7 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
               </div>
             ))}
             {findings.map((f) => (
-              <FindingCard key={f.finding_id} finding={f} />
+              <FindingCard key={f.finding_id} finding={f} open={actions.openSource} />
             ))}
           </section>
           </div>
@@ -697,7 +697,28 @@ function Decision(props: {
 }
 
 /** The prepared accusation, read-only. The decision on it sits in the case header. */
-function FindingCard({ finding: f }: { finding: Finding }) {
+/** IDs as links to their source, comma-separated, so the text reads exactly as it will be sent. */
+export function IdLinks({ ids, title, onOpen }: { ids: string[]; title: string; onOpen: (id: string) => void }) {
+  return (
+    <>
+      {ids.map((id, i) => (
+        <span key={id}>
+          {i > 0 && ", "}
+          <button
+            type="button"
+            title={title}
+            onClick={() => onOpen(id)}
+            className="font-mono underline decoration-line2 underline-offset-2 hover:decoration-ink"
+          >
+            {id}
+          </button>
+        </span>
+      ))}
+    </>
+  );
+}
+
+function FindingCard({ finding: f, open }: { finding: Finding; open: (target: ViewerTarget) => void }) {
   const passed = f.verification_status === "passed";
 
   return (
@@ -740,12 +761,24 @@ function FindingCard({ finding: f }: { finding: Finding }) {
             <dd className="font-mono">{f.accusation.employee_id}</dd>
             <dt className="text-ink3">Entry IDs</dt>
             <dd className="font-mono">
-              {f.accusation.transaction_ids.join(", ")}
+              <IdLinks
+                ids={f.accusation.transaction_ids}
+                title="Open the ledger lines"
+                onOpen={(id) => open({ ref: { type: "entries", entry_ids: [id] } })}
+              />
               <Within n={f.accusation.transaction_ids.length} range={ACCUSATION_LIMITS.entries} unit="entries" />
             </dd>
             <dt className="text-ink3">Document IDs</dt>
             <dd className="font-mono">
-              {f.accusation.document_ids.join(", ") || "none"}
+              {f.accusation.document_ids.length === 0 ? (
+                "none"
+              ) : (
+                <IdLinks
+                  ids={f.accusation.document_ids}
+                  title="Open the document"
+                  onOpen={(id) => open({ documentId: id })}
+                />
+              )}
               <Within n={f.accusation.document_ids.length} range={ACCUSATION_LIMITS.documents} unit="documents" />
             </dd>
             <dt className="text-ink3">Reasoning</dt>

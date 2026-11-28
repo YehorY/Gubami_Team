@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Backend } from "@/data/backend";
 import type { Ref, Snapshot } from "@/domain/contract";
 import { locateCsv, parseCsv } from "@/domain/highlight";
-import { formatRef, humanize, money } from "@/domain/view";
+import { findNode, formatRef, humanize, money } from "@/domain/view";
 import { Caps, docStatus, smallButton, type ViewerTarget } from "./ui";
 
 interface Props {
@@ -64,7 +64,6 @@ export function DocViewer({ snapshot, backend, target, onClose }: Props) {
   const loading = !!viewUrl && !current;
   const id = doc?.document_id ?? ref?.document_id ?? ref?.file ?? target.entryId ?? "reference";
   const entries = ref?.type === "entries" ? (ref.entry_ids ?? []) : [];
-  const currency = snapshot.labels.currency;
   const reference = ref
     ? formatRef(ref)
     : `${target.entryId} · ${doc?.request_id ? `request ${doc.request_id}` : "requested document"}`;
@@ -108,7 +107,7 @@ export function DocViewer({ snapshot, backend, target, onClose }: Props) {
             ) : current?.kind === "csv" ? (
               <CsvTable text={current.text ?? ""} reference={ref} />
             ) : current?.kind === "html" ? (
-              <HtmlPage title={id} html={current.text ?? ""} quote={ref?.quote ?? ref?.passage ?? ref?.document_value} />
+              <HtmlPage title={id} html={current.text ?? ""} quote={ref?.quote ?? ref?.passage?.replace(/…$/, "") ?? ref?.document_value} />
             ) : current?.kind === "other" ? (
               <iframe
                 title={id}
@@ -125,25 +124,10 @@ export function DocViewer({ snapshot, backend, target, onClose }: Props) {
                 </span>
               </div>
             ) : entries.length > 0 ? (
-              <div className="w-full bg-paper font-mono text-xs shadow-sheet">
-                <div className="grid grid-cols-[1.5fr_1fr_1fr_1fr] border-b border-line bg-paper2 font-semibold">
-                  {["entry_id", "date", "invoice_no", "amount"].map((h) => (
-                    <span key={h} className="px-2 py-1.5">
-                      {h}
-                    </span>
-                  ))}
-                </div>
-                {entries.map((entryId) => {
-                  const e = snapshot.entries.find((x) => x.entry_id === entryId);
-                  return (
-                    <div key={entryId} className="grid grid-cols-[1.5fr_1fr_1fr_1fr] border-b border-line">
-                      <span className="px-2 py-1.5">{entryId}</span>
-                      <span className="px-2 py-1.5">{e?.date ?? "—"}</span>
-                      <span className="px-2 py-1.5">{e?.invoice_no ?? "—"}</span>
-                      <span className="px-2 py-1.5">{e ? money(e.amount, currency, true) : "—"}</span>
-                    </div>
-                  );
-                })}
+              <div className="flex w-full flex-col gap-3">
+                {entries.map((entryId) => (
+                  <LedgerEntry key={entryId} snapshot={snapshot} entryId={entryId} />
+                ))}
               </div>
             ) : (
               <div className="flex min-h-[420px] w-[560px] flex-col gap-3.5 bg-paper px-11 py-10 text-base shadow-sheet">
@@ -237,6 +221,57 @@ export function DocViewer({ snapshot, backend, target, onClose }: Props) {
   );
 }
 
+/** One ledger entry as the ledger holds it: header, the preparer's memo, and every line. */
+function LedgerEntry({ snapshot, entryId }: { snapshot: Snapshot; entryId: string }) {
+  const e = snapshot.entries.find((x) => x.entry_id === entryId);
+  const currency = snapshot.labels.currency;
+  const name = (id: string | null | undefined) => (id ? (findNode(snapshot, id)?.label ?? id) : "none on record");
+  if (!e) {
+    return (
+      <div className="bg-paper px-3 py-2 font-mono text-xs shadow-sheet">
+        {entryId} · <span className="font-sans text-ink3">not in this snapshot</span>
+      </div>
+    );
+  }
+  return (
+    <div className="bg-paper text-xs shadow-sheet">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 border-b border-line bg-paper2 px-3 py-1.5">
+        <span className="font-mono font-semibold">{e.entry_id}</span>
+        <span className="font-mono">{e.date}</span>
+        {e.source && <span>{e.source}</span>}
+        {e.invoice_no && <span className="font-mono">invoice {e.invoice_no}</span>}
+        <span className="flex-1" />
+        <span className="font-mono font-semibold">{money(e.amount, currency, true)}</span>
+      </div>
+      {e.memo && (
+        <div className="border-b border-line px-3 py-1.5 text-sm">
+          <span className="text-ink3">Memo · </span>“{e.memo}”
+          <span className="ml-1 text-xs text-ink3">(what the preparer typed; context, not evidence)</span>
+        </div>
+      )}
+      <div className="flex flex-wrap gap-x-4 border-b border-line px-3 py-1.5 text-ink2">
+        <span>preparer {name(e.preparer_id)}</span>
+        <span>approver {name(e.approver_id)}</span>
+        {e.subject_id && <span>subject {findNode(snapshot, e.subject_id)?.label ?? e.subject_id}</span>}
+      </div>
+      {e.lines && e.lines.length > 0 && (
+        <table className="w-full border-collapse font-mono">
+          <tbody>
+            {e.lines.map((line) => (
+              <tr key={line.line_id} className="border-b border-line last:border-0">
+                <td className="px-3 py-1 text-ink3">{line.line_id}</td>
+                <td className="px-3 py-1">{line.account}</td>
+                <td className="px-3 py-1 text-right">{line.debit != null ? money(line.debit, currency, true) : ""}</td>
+                <td className="px-3 py-1 text-right">{line.credit != null ? money(line.credit, currency, true) : ""}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  );
+}
+
 interface LoadedFile {
   viewUrl: string;
   kind: "csv" | "html" | "other" | "error";
@@ -302,12 +337,20 @@ function markHtml(html: string, quote: string | null | undefined): { html: strin
   let found = false;
   if (quote) {
     const walker = parsed.createTreeWalker(parsed.body, NodeFilter.SHOW_TEXT);
+    const squash = (s: string) => s.replace(/\s+/g, "");
     for (let node = walker.nextNode(); node && !found; node = walker.nextNode()) {
-      const at = (node.nodeValue ?? "").indexOf(quote);
+      const value = node.nodeValue ?? "";
+      let at = value.indexOf(quote);
+      let length = quote.length;
+      // The contract's passage rule is whitespace-insensitive: then mark the whole text node.
+      if (at < 0 && squash(quote) && squash(value).includes(squash(quote))) {
+        at = 0;
+        length = value.length;
+      }
       if (at < 0) continue;
       const range = parsed.createRange();
       range.setStart(node, at);
-      range.setEnd(node, at + quote.length);
+      range.setEnd(node, at + length);
       const mark = parsed.createElement("mark");
       mark.id = "cited";
       mark.setAttribute("style", "background:#ffe9a3;outline:2px solid #15181c;padding:0 2px");
