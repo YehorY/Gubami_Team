@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { Backend } from "@/data/backend";
+import type { Backend, EngineView } from "@/data/backend";
 import type { Snapshot } from "@/domain/contract";
 import { humanize, nextBatch } from "@/domain/view";
 import { backendSearch, Caps, useLocationSearch } from "./ui";
@@ -79,6 +79,16 @@ function Culprits({ snapshot }: { snapshot: Snapshot }) {
   );
 }
 
+/** "Powered by ClickHouse: 107,930 ledger lines · 166 queries · 19.0 s" — only the parts it has. */
+export function engineLine(e: EngineView): string | null {
+  const parts = [
+    e.ledger_lines != null ? `${e.ledger_lines.toLocaleString("en-US")} ledger lines` : null,
+    e.queries.count > 0 ? `${e.queries.count.toLocaleString("en-US")} queries` : null,
+    e.queries.total_ms > 0 ? `${(e.queries.total_ms / 1000).toFixed(1)} s` : null,
+  ].filter(Boolean);
+  return parts.length ? `Powered by ClickHouse: ${parts.join(" · ")}` : null;
+}
+
 interface Props {
   snapshot: Snapshot;
   backend: Backend;
@@ -90,6 +100,23 @@ interface Props {
 export function Header({ snapshot, backend, view, onView, onOpenTray }: Props) {
   const [healthOpen, setHealthOpen] = useState(false);
   const search = useLocationSearch();
+  // GET /engine: cheap but it re-reads the query journal, so once a minute is plenty.
+  const [engine, setEngine] = useState<EngineView | null>(null);
+  useEffect(() => {
+    let alive = true;
+    const pull = () =>
+      backend.engine().then(
+        (e) => alive && setEngine(e),
+        () => undefined, // the pill is decoration; an error leaves the last value
+      );
+    void pull();
+    const timer = window.setInterval(pull, 60_000);
+    return () => {
+      alive = false;
+      window.clearInterval(timer);
+    };
+  }, [backend]);
+  const engineText = engine ? engineLine(engine) : null;
   useEffect(() => {
     if (!healthOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setHealthOpen(false);
@@ -125,10 +152,19 @@ export function Header({ snapshot, backend, view, onView, onOpenTray }: Props) {
           </div>
           <div className="text-sm text-ink3">
             {snapshot.dataset}
-            {stage0.ledger_lines != null && (
-              <span title="The ledger is loaded and queried in embedded ClickHouse (chDB) before any document is bought.">
-                {" "}· {stage0.ledger_lines.toLocaleString("en-US")} ledger lines · ClickHouse (chDB)
+            {engineText ? (
+              <span
+                className="ml-1.5 rounded-sm border border-line2 px-1.5 py-px text-xs text-ink2"
+                title={`${engine?.engine ?? "ClickHouse"}${engine?.version ? ` ${engine.version}` : ""}: the ledger is loaded and queried before any document is bought.`}
+              >
+                {engineText}
               </span>
+            ) : (
+              stage0.ledger_lines != null && (
+                <span title="The ledger is loaded and queried in embedded ClickHouse (chDB) before any document is bought.">
+                  {" "}· {stage0.ledger_lines.toLocaleString("en-US")} ledger lines · ClickHouse (chDB)
+                </span>
+              )
             )}{" "}
             · {stage0.entries.toLocaleString("en-US")} entries · {labels.currency}
             {labels.person_level ? "" : " · no person-level data"}

@@ -133,6 +133,33 @@ describe("http backend, polling and paths", () => {
   });
 });
 
+describe("engine and research routes", () => {
+  it("reads GET /engine and treats 503 as no panel", async () => {
+    stubFetch(503, { error: { code: "engine_unavailable", message: "No dataset known yet." } });
+    expect(await createHttpBackend("http://x").engine()).toBeNull();
+  });
+
+  it("hides a scheme brief on 404 and posts exactly the description", async () => {
+    stubFetch(404, { error: { code: "not_found", message: "No research brief for this scheme." } });
+    expect(await createHttpBackend("http://x").schemeBrief("price_drift")).toBeNull();
+    const calls = stubFetch(200, { query: "q", check: { result: "passed", rule: null }, cached: false, results: [], summary: null, notice: "n" });
+    await createHttpBackend("http://x").researchLookup("payments to a vendor with no address");
+    expect(calls[0]).toMatchObject({
+      url: "http://x/research/lookup",
+      method: "POST",
+      body: { description: "payments to a vendor with no address" },
+    });
+  });
+
+  it("reports a blocked lookup with its rule", async () => {
+    stubFetch(400, { error: { code: "unsafe_query", message: "query contains a name from the case", details: { rule: "case_name" } } });
+    await expect(createHttpBackend("http://x").researchLookup("Mockvale")).rejects.toMatchObject({
+      code: "unsafe_query",
+      details: { rule: "case_name" },
+    });
+  });
+});
+
 describe("mock backend, server rules", () => {
   it("refuses a review of text the auditor did not see", async () => {
     const backend = createMockBackend();

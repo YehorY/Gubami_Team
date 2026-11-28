@@ -82,6 +82,15 @@ export interface LookupResult {
   notice: string;
 }
 
+/** `GET /engine` (task 33): the embedded ClickHouse panel. Read-only; poll rarely. */
+export interface EngineView {
+  engine: string;
+  version: string | null;
+  tables: { name: string; rows: number; bytes: number }[];
+  queries: { count: number; total_ms: number; slowest: { label: string; ms: number; rows: number; sql: string }[] };
+  ledger_lines: number | null;
+}
+
 /** Everything the UI needs from the investigation backend (contract §5 and API_CONTRACT.md). */
 export interface Backend {
   kind: "mock" | "live" | "snapshot";
@@ -102,6 +111,8 @@ export interface Backend {
   /** Records an auditor's promotion of a strong candidate. Sends nothing and authorises nothing. */
   promote(hypothesisId: string, body: PromoteRequest): Promise<{ notice?: string }>;
   revokePromotion(hypothesisId: string, body: RevokeRequest): Promise<void>;
+  /** The ClickHouse panel, or null when the backend has none yet (503 engine_unavailable). */
+  engine(): Promise<EngineView | null>;
   /** The scheme brief, or null when there is none (404) or this backend has no research. */
   schemeBrief(scheme: string): Promise<SchemeBrief | null>;
   /** A generic web lookup behind the server's case-name firewall. Never prefilled from the case. */
@@ -275,6 +286,14 @@ export function createHttpBackend(base: string, token: string | null = null): Ba
     async revokePromotion(hypothesisId, body) {
       await json("POST", `/candidates/${encodeURIComponent(hypothesisId)}/promotion/revoke`, body);
     },
+    async engine() {
+      try {
+        return (await (await request(`${root}/engine`)).json()) as EngineView;
+      } catch (e) {
+        if (e instanceof ApiError && (e.status === 503 || e.status === 404)) return null;
+        throw e;
+      }
+    },
     async schemeBrief(scheme) {
       try {
         return (await (await request(`${root}/research/schemes/${encodeURIComponent(scheme)}`)).json()) as SchemeBrief;
@@ -328,6 +347,7 @@ export function createSnapshotBackend(
     withdraw: readOnly,
     promote: readOnly,
     revokePromotion: readOnly,
+    engine: async () => null,
     schemeBrief: async () => null,
     researchLookup: readOnly,
     documentUrl: (viewUrl) => (documentsBase && viewUrl ? documentsBase + viewUrl : null),
@@ -576,6 +596,16 @@ export function createMockBackend(
       c!.promoted = false;
       snapshot.findings = snapshot.findings.filter((f) => !(f.hypothesis_id === hypothesisId && f.person_id === body.person_id));
       setState(hypothesisId, body.person_id, "SUSPICION");
+    },
+    async engine() {
+      // Sample figures for the mock board only.
+      return {
+        engine: "ClickHouse (chDB embedded, mock data)",
+        version: null,
+        tables: [{ name: "ledger_lines", rows: snapshot.stage0.ledger_lines ?? 0, bytes: 0 }],
+        queries: { count: 0, total_ms: 0, slowest: [] },
+        ledger_lines: snapshot.stage0.ledger_lines ?? null,
+      };
     },
     async schemeBrief(scheme) {
       return MOCK_BRIEFS[scheme] ?? null;
