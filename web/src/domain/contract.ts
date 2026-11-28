@@ -1,4 +1,5 @@
 // Frontend contract v0.2. Field names are frozen by the contract; do not rename.
+// The executable version is auditclue/contract.py; tests/golden holds files that pass it.
 
 export type State =
   | "UNFLAGGED"
@@ -19,13 +20,13 @@ export interface Ref {
   file?: string;
   row?: number | null;
   note?: string;
-  page?: number;
+  page?: number | null;
   passage?: string;
   entry_ids?: string[];
   document_id?: string;
   field?: string;
-  document_value?: string;
-  registry_value?: string;
+  document_value?: string | null;
+  registry_value?: string | null;
 }
 
 export interface Policy {
@@ -111,6 +112,9 @@ export interface Hypothesis {
   counter_evidence: Evidence[];
   gaps: string[];
   policy_refs: string[];
+  /** Evidence ids of this hypothesis that cite a disclosure or delegation record. */
+  disclosure_refs?: string[];
+  delegation_refs?: string[];
 }
 
 export interface DocumentRecord {
@@ -134,6 +138,7 @@ export interface Finding {
   failed_checks: string[];
   suspected_exposure?: number;
   verified_loss?: number | null;
+  policy_refs?: string[];
   accusation: {
     name: string;
     employee_id: string;
@@ -159,7 +164,7 @@ export interface PracticeResult {
 export interface Accusation {
   accusation_id: string | null;
   finding_id: string;
-  status: string;
+  status: "not_sent" | "sent" | "failed" | "withdrawn";
   sent_at: string | null;
   twofa_mode: TwofaMode;
   practice_result: PracticeResult | null;
@@ -201,7 +206,22 @@ export interface Snapshot {
   hypotheses: Hypothesis[];
   documents: DocumentRecord[];
   findings: Finding[];
+  requests?: DocumentRequest[];
   accusations: Accusation[];
+}
+
+/** One paid ask for the documents behind one to three entries. */
+export interface DocumentRequest {
+  request_id: string;
+  api_request_id: string | null;
+  step: number;
+  entry_ids: string[];
+  hypothesis_ids: string[];
+  selection_reason: string;
+  units: number;
+  charged: boolean;
+  cache_hit: boolean;
+  is_control: boolean;
 }
 
 /** One line of run.jsonl. Fields beyond the common four depend on `type`. */

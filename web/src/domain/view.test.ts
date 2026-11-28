@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { RunEvent, Snapshot } from "./contract";
-import { buildSteps, formatRef, pointsChange, roleLines } from "./view";
+import type { Hypothesis, RunEvent, Snapshot } from "./contract";
+import { buildSteps, formatRef, pointsChange, roleLines, scatterZones } from "./view";
 
 // Run log lines taken from the contract (§3).
 const runlog: RunEvent[] = [
@@ -110,5 +110,26 @@ describe("roleLines", () => {
     expect(roleLines({ preparer: 1, approver: 0, beneficiary: 0, interested_party: false })).toEqual([
       "preparer of 1 entry",
     ]);
+  });
+});
+
+describe("scatterZones", () => {
+  const h = (state: string, points: number, exposure: number) =>
+    ({ state, evidence_points: points, severity: { suspected_exposure: exposure } }) as unknown as Hypothesis;
+
+  it("draws the points line at the weakest hypothesis that reached review", () => {
+    const zones = scatterZones([
+      h("ACCUSED", 44, 61_200),
+      h("READY_FOR_REVIEW", 39, 29_400),
+      h("SUSPICION", 17, 84_000),
+      h("WITHDRAWN", 10, 5_000),
+    ]);
+    expect(zones.points).toBe(39);
+    expect(zones.exposure).toBe((29_400 + 61_200) / 2);
+  });
+
+  it("draws no points line before anything reaches review", () => {
+    expect(scatterZones([h("SUSPICION", 17, 84_000)])).toEqual({ points: null, exposure: 84_000 });
+    expect(scatterZones([])).toEqual({ points: null, exposure: null });
   });
 });

@@ -1,4 +1,4 @@
-import type { Edge, GraphNode, Ref, RunEvent, Snapshot, State } from "./contract";
+import type { Edge, GraphNode, Hypothesis, Ref, RunEvent, Snapshot, State } from "./contract";
 
 // Display helpers. Nothing here computes scores, severity or states: it only
 // arranges what the snapshot and the run log already say.
@@ -88,7 +88,7 @@ export interface RankItem {
 
 export interface StepCard {
   n: number;
-  kind: "request" | "control" | "rejected" | "limited";
+  kind: "request" | "control" | "rejected" | "limited" | "queued";
   hypothesisIds: string[];
   entryIds: string[];
   reason: string;
@@ -113,7 +113,10 @@ type Loose = Record<string, unknown>;
 const list = <T,>(value: unknown): T[] => (Array.isArray(value) ? (value as T[]) : []);
 const text = (value: unknown): string => (typeof value === "string" ? value : "");
 
-/** One card per paid or rejected request, built from the run log (contract §3). */
+/**
+ * One card per request the run made: paid, rejected, or held back by a rate limit
+ * and still queued. Built from the run log (contract §3).
+ */
 export function buildSteps(runlog: RunEvent[], snapshot: Snapshot): StepCard[] {
   const byStep = new Map<number, RunEvent[]>();
   for (const event of runlog) {
@@ -140,25 +143,31 @@ export function buildSteps(runlog: RunEvent[], snapshot: Snapshot): StepCard[] {
     const find = (type: string) => events.find((e) => e.type === type);
     const request = find("request");
     const rejected = find("pbc_rejected");
-    if (!request && !rejected) continue;
-    const base = request ?? rejected!;
     const limited = find("rate_limited");
+    const base = request ?? rejected ?? limited;
+    if (!base) continue;
     const unreadable = find("extraction_failed");
+    const retry = typeof limited?.retry_after_s === "number" ? ` · retry after ${limited.retry_after_s} s` : "";
 
-    const kind: StepCard["kind"] = !request
-      ? "rejected"
-      : request.is_control
+    const kind: StepCard["kind"] = request
+      ? request.is_control
         ? "control"
         : limited
           ? "limited"
-          : "request";
-    const banner = !request
-      ? `Request rejected by the organisers · ${humanize(text(rejected!.reason) || text(rejected!.code))} · 0 units charged`
-      : unreadable
-        ? `Document unreadable · ${text(unreadable.document_id) || text(unreadable.entry_id)} · recorded as a gap`
-        : limited
-          ? "Rate limited by the organisers · retried"
-          : null;
+          : "request"
+      : rejected
+        ? "rejected"
+        : "queued";
+    const banner =
+      kind === "queued"
+        ? `Rate limited by the organisers · request queued, not sent${retry} · 0 units charged`
+        : kind === "rejected"
+          ? `Request rejected by the organisers · ${humanize(text(rejected!.reason) || text(rejected!.code))} · 0 units charged`
+          : unreadable
+            ? `Document unreadable · ${text(unreadable.document_id) || text(unreadable.entry_id)} · recorded as a gap`
+            : limited
+              ? "Rate limited by the organisers · retried"
+              : null;
 
     const documents = find("documents");
     const docs = [
@@ -181,7 +190,11 @@ export function buildSteps(runlog: RunEvent[], snapshot: Snapshot): StepCard[] {
     const change =
       events.find((e) => e.type === "state_change" && typeof e.evidence_points_after === "number") ??
       find("state_change");
-    const hypothesisIds = list<string>(base.hypothesis_ids);
+    // A queued request has no request event yet; its hypotheses are the ones it moved.
+    const hypothesisIds =
+      kind === "queued"
+        ? events.filter((e) => e.type === "state_change").map((e) => text(e.hypothesis_id))
+        : list<string>(base.hypothesis_ids);
     const active = new Set([...hypothesisIds, text(change?.hypothesis_id)]);
 
     const before = rankingAt(n);
@@ -249,4 +262,25 @@ export function pointsChange(
     }
   }
   return null;
+}
+
+const REACHED_REVIEW = new Set<string>(["READY_FOR_REVIEW", "APPROVED_FOR_SUBMISSION", "ACCUSED"]);
+
+/**
+ * Where the scatter splits into zones. The contract sets no points threshold,
+ * so the vertical line is the weakest hypothesis that actually reached review
+ * (null if none has); the horizontal line is the median suspected exposure.
+ */
+export function scatterZones(hypotheses: Hypothesis[]): { points: number | null; exposure: number | null } {
+  const reviewed = hypotheses.filter((h) => REACHED_REVIEW.has(h.state)).map((h) => h.evidence_points);
+  const exposures = hypotheses.map((h) => h.severity.suspected_exposure).sort((a, b) => a - b);
+  const mid = exposures.length >> 1;
+  return {
+    points: reviewed.length ? Math.min(...reviewed) : null,
+    exposure: !exposures.length
+      ? null
+      : exposures.length % 2
+        ? exposures[mid]
+        : (exposures[mid - 1] + exposures[mid]) / 2,
+  };
 }

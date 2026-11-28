@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { StepCard } from "@/domain/view";
+import { humanize, type StepCard } from "@/domain/view";
 import { Caps, docStatus, smallButton, StateChip } from "./ui";
 
 const KIND_LABEL: Record<StepCard["kind"], string> = {
@@ -9,13 +9,14 @@ const KIND_LABEL: Record<StepCard["kind"], string> = {
   control: "control request",
   rejected: "request rejected",
   limited: "request, rate limited",
+  queued: "request queued",
 };
 
 const plural = (n: number) => `${n} unit${n === 1 ? "" : "s"}`;
 
 function unitsLine(step: StepCard): string {
   if (step.kind === "control") return `Control request · ${plural(step.units)} of budget`;
-  if (step.kind === "rejected") return "0 units charged";
+  if (step.kind === "rejected" || step.kind === "queued") return "0 units charged";
   if (step.cacheHit) return "Cache hit · 0 units charged";
   return `${plural(step.units)} charged`;
 }
@@ -23,17 +24,21 @@ function unitsLine(step: StepCard): string {
 function tickLabel(step: StepCard): string {
   if (step.kind === "control") return "control";
   if (step.kind === "rejected") return "✕ rejected";
+  if (step.kind === "queued") return "⏸ queued";
+  if (step.cacheHit) return "cache";
   return `${step.kind === "limited" ? "↻ " : ""}+${step.units}`;
 }
 
 interface Props {
   steps: StepCard[];
   live: boolean;
+  /** Why the run ended, from `run_end`; null while it runs or if it never said. */
+  stopReason: string | null;
   current: number;
   onStep: (index: number) => void;
 }
 
-export function RunFeed({ steps, live, current, onStep }: Props) {
+export function RunFeed({ steps, live, stopReason, current, onStep }: Props) {
   // Variant 3 ("calm"): the step card opens on demand.
   const [open, setOpen] = useState(false);
   const step = steps[current];
@@ -50,7 +55,7 @@ export function RunFeed({ steps, live, current, onStep }: Props) {
             ? "no steps"
             : live
               ? "● live · new steps arrive here"
-              : `finished · ${steps.length} steps · scrub back to any step`}
+              : `${stopReason ? `stopped: ${humanize(stopReason)}` : "finished"} · ${steps.length} steps · scrub back to any step`}
         </span>
         <button type="button" className={smallButton} disabled={current <= 0} onClick={() => onStep(current - 1)}>
           ← Back
@@ -149,7 +154,9 @@ function Card({ step }: { step: StepCard }) {
             );
           })}
           {step.docs.length === 0 && (
-            <span className="text-[12.5px] text-ink3">No documents. The request was not accepted.</span>
+            <span className="text-[12.5px] text-ink3">
+              {step.kind === "queued" ? "No documents yet. The request has not been sent." : "No documents. The request was not accepted."}
+            </span>
           )}
         </div>
         <div className={column}>

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Hypothesis, RunEvent, Snapshot } from "@/domain/contract";
-import { findNode, humanize, money, pointsChange, stateLine, stateStyle } from "@/domain/view";
+import { findNode, humanize, money, pointsChange, scatterZones, stateLine, stateStyle } from "@/domain/view";
 import { StateChip } from "./ui";
 
 interface Props {
@@ -165,6 +165,9 @@ function Scatter({ snapshot, hypotheses, selectedId, onSelect }: Props) {
   const yTicks = Array.from({ length: hi - lo + 1 }, (_, i) => lo + i);
   const xTicks = Array.from({ length: 6 }, (_, i) => (xMax / 5) * i);
   const y = (exposure: number) => ((Math.log10(Math.max(1, exposure)) - lo) / (hi - lo)) * 100;
+  const zones = scatterZones(hypotheses);
+  const zx = zones.points === null ? null : (zones.points / xMax) * 100;
+  const zy = zones.exposure === null ? null : y(zones.exposure);
 
   return (
     <div className="grid min-h-0 flex-1 grid-cols-[72px_1fr] grid-rows-[1fr_44px] pt-5 pr-7 pb-2 pl-3">
@@ -190,6 +193,44 @@ function Scatter({ snapshot, hypotheses, selectedId, onSelect }: Props) {
             style={{ bottom: `${((t - lo) / (hi - lo)) * 100}%` }}
           />
         ))}
+        {zx !== null && zy !== null && (
+          <>
+            <div
+              className="absolute top-0 left-0 bg-orange-bg/60"
+              style={{ width: `${zx}%`, height: `${100 - zy}%` }}
+            />
+            <div
+              className="absolute top-0 right-0 bg-green-bg/50"
+              style={{ width: `${100 - zx}%`, height: `${100 - zy}%` }}
+            />
+            <ZoneLabel className="top-2 left-3" tone="text-orange">
+              Worth digging · high stakes, weak support
+            </ZoneLabel>
+            <ZoneLabel className="top-2 right-3 text-right" tone="text-green">
+              Ready for review · high stakes
+            </ZoneLabel>
+            <ZoneLabel className="bottom-2 left-3" tone="text-ink3">
+              Low priority
+            </ZoneLabel>
+            <ZoneLabel className="right-3 bottom-2 text-right" tone="text-ink3">
+              Supported · small amounts
+            </ZoneLabel>
+          </>
+        )}
+        {zx !== null && (
+          <div className="absolute inset-y-0 border-l border-dashed border-ink3" style={{ left: `${zx}%` }}>
+            <span className="absolute bottom-8 left-1.5 bg-surface px-1 font-mono text-[11px] whitespace-nowrap text-ink2">
+              {zones.points} pts · weakest that reached review
+            </span>
+          </div>
+        )}
+        {zy !== null && zones.exposure !== null && (
+          <div className="absolute inset-x-0 border-t border-dashed border-ink3" style={{ bottom: `${zy}%` }}>
+            <span className="absolute right-1.5 bottom-1 bg-surface px-1 font-mono text-[11px] whitespace-nowrap text-ink2">
+              median exposure {money(zones.exposure, currency)}
+            </span>
+          </div>
+        )}
         {hypotheses.map((h) => {
           const s = stateStyle(h.state);
           const right = h.evidence_points > xMax / 2;
@@ -243,6 +284,16 @@ function Scatter({ snapshot, hypotheses, selectedId, onSelect }: Props) {
         </span>
       </div>
     </div>
+  );
+}
+
+function ZoneLabel({ className, tone, children }: { className: string; tone: string; children: string }) {
+  return (
+    <span
+      className={`pointer-events-none absolute text-[11px] font-semibold tracking-[0.06em] uppercase ${tone} ${className}`}
+    >
+      {children}
+    </span>
   );
 }
 

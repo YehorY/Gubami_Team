@@ -1,4 +1,4 @@
-import type { Finding, Profile, RunEvent, Snapshot, State, TwofaMode } from "@/domain/contract";
+import type { Accusation, Finding, Profile, RunEvent, Snapshot, State, TwofaMode } from "@/domain/contract";
 import { createMockRunlog, createMockSnapshot } from "./mock";
 
 /** Everything the UI needs from the investigation backend (contract §5). */
@@ -17,13 +17,15 @@ export interface Backend {
 
 /**
  * `?api=<base>` talks to the backend; `?snapshot=<url>[&runlog=<url>]` shows
- * files read-only; otherwise the mock, with `?profile=final` and
- * `?twofa=offline` to rehearse the final flow.
+ * files read-only; `?golden` shows the backend's golden mocks read-only;
+ * otherwise the mock, with `?profile=final` and `?twofa=offline` to rehearse
+ * the final flow.
  */
 export function backendFromLocation(search: string): Backend {
   const params = new URLSearchParams(search);
   const api = params.get("api");
   if (api) return createHttpBackend(api);
+  if (params.has("golden")) return createSnapshotBackend("/golden/snapshot.json", "/golden/run.jsonl", "/golden");
   const snapshot = params.get("snapshot");
   if (snapshot) return createSnapshotBackend(snapshot, params.get("runlog"));
   return createMockBackend({
@@ -83,7 +85,12 @@ export function createHttpBackend(base: string): Backend {
   };
 }
 
-export function createSnapshotBackend(snapshotUrl: string, runlogUrl: string | null): Backend {
+/** Read-only files. With `documentsBase`, a document's `view_url` is opened under it. */
+export function createSnapshotBackend(
+  snapshotUrl: string,
+  runlogUrl: string | null,
+  documentsBase: string | null = null,
+): Backend {
   const readOnly = async () => {
     throw new Error("This is a read-only snapshot. Connect a backend with ?api= to review or accuse.");
   };
@@ -99,7 +106,7 @@ export function createSnapshotBackend(snapshotUrl: string, runlogUrl: string | n
     requestOtp: readOnly,
     accuse: readOnly,
     withdraw: readOnly,
-    documentUrl: () => null,
+    documentUrl: (viewUrl) => (documentsBase && viewUrl ? documentsBase + viewUrl : null),
   };
 }
 
@@ -155,7 +162,7 @@ export function createMockBackend(
         const found = Math.max(0, ...snapshot.accusations.map((a) => a.practice_result?.found ?? 0)) + 1;
         const id = `acc_${String(snapshot.accusations.filter((a) => a.accusation_id).length + 1).padStart(4, "0")}`;
         const record = snapshot.accusations.find((a) => a.finding_id === f.finding_id);
-        const sent = {
+        const sent: Accusation = {
           accusation_id: id,
           finding_id: f.finding_id,
           status: "sent",

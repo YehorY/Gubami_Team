@@ -93,7 +93,8 @@ export function App() {
     openSource: setSource,
     openTray: () => setTrayOpen(true),
   };
-  const live = backend.kind === "live" && !runlog.some((e) => e.type === "run_end");
+  const end = runlog.find((e) => e.type === "run_end");
+  const live = backend.kind === "live" && !end;
 
   return (
     <div className="relative flex h-screen min-w-[1360px] flex-col overflow-hidden bg-bg text-ink">
@@ -116,6 +117,7 @@ export function App() {
       <RunFeed
         steps={steps}
         live={live}
+        stopReason={typeof end?.stop_reason === "string" ? end.stop_reason : null}
         current={Math.min(stepIndex ?? steps.length - 1, steps.length - 1)}
         onStep={setStepIndex}
       />
