@@ -236,6 +236,16 @@ SAME_INVOICE = [
     ("INV-1001", "INV-10012", False),
     ("RENT-JAN", "RENT-FEB", False),
     ("", "INV-1", False),
+    # round 3: substituted letters are different invoices, added letters are re-keys
+    ("RENT-JAN-2025", "RENT-FEB-2025", False),
+    ("RENT-JAN-2025", "RENT-JUN-2025", False),
+    ("RET-NOV-2025", "RET-DEC-2025", False),
+    ("DN-1001A", "DN-1001B", False),
+    ("INV-1001", "INV-1001A", True),
+    ("A720787", "A720787-1", True),
+    ("A720787R", "A720787-1", True),
+    ("INV-5", "INV-5-1", True),
+    ("INV-5", "INV-50", False),
 ]
 
 
@@ -357,12 +367,13 @@ def test_few_referenced_payments_are_reported_degraded(tmp_path_factory):
 
 
 def test_roles_inferred_in_a_mixed_cash_book(tmp_path_factory):
-    _, _, report = run(
+    _, skipped, report = run(
         tmp_path_factory, *both_tables("source = 'Cash Book'", PAYMENTS),
         "INSERT INTO entries (entry_number, posting_date, source, memo, amount) SELECT concat('CB-', "
         "toString(number)), toDate('2025-03-01'), 'Cash Book', 'Customer receipt', 50 FROM numbers(300)")
     assert report["roles"]["payment_sources"] == ["Cash Book"]
     assert report["roles"]["method"] == "inferred"
+    assert skipped == []  # unrelated receipts in the cash book are not "payments without a reference"
 
 
 def test_split_degraded_without_roles(tmp_path_factory):
@@ -447,3 +458,54 @@ def test_invoice_reposted_under_rekeyed_number_and_paid_twice_is_a_duplicate(tmp
     assert sorted(lead.entry_ids) == ["AP-9901", "AP-9902", "CD-9901", "CD-9902"]
     assert lead.request_entry_id == "AP-9902"
     assert "posted twice" in lead.summary
+
+
+# ---------------------------------------------------------------- round 3
+
+def test_month_named_references_are_not_duplicates(tmp_path_factory):
+    months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN"]
+
+    def build(led):
+        for i, m in enumerate(months):  # paid without an invoice entry
+            led.payment(f"CD-98{i:02d}", 40 + 30 * i, MOSS[1], f"RENT-{m}-2025", "2500.00")
+        for i, m in enumerate(months):  # keyword-less memos, invoice posted after the payment
+            led.entry(f"CD-97{i:02d}", 40 + 30 * i, "Cash Disbursements", f"PAYREF-97{i}",
+                      f"PMT {XYLO[1].upper()} / RENT-{m}-2025", "2600.00", "AP 001 Accounts payable", "CASH 001 Cash")
+            led.invoice(f"AP-97{i:02d}", 45 + 30 * i, XYLO[1], f"RENT-{m}-2025", "2600.00")
+    leads, _, _ = run(tmp_path_factory, *scenario(build))
+    assert leads_for(leads, "duplicate_payment", MOSS) == []
+    assert leads_for(leads, "duplicate_payment", XYLO) == []
+
+
+def test_letter_substituted_pairs_with_own_invoices_are_not_duplicates(tmp_path_factory):
+    def build(led):
+        for i, n in enumerate(["RET-NOV-2025", "RET-DEC-2025"]):
+            led.invoice(f"AP-98{i:02d}", 10 + 30 * i, MOSS[1], n, "2500.00")
+            led.payment(f"CD-98{i:02d}", 40 + 30 * i, MOSS[1], n, "2500.00")
+        for i, n in enumerate(["DN-1001A", "DN-1001B"]):
+            led.invoice(f"AP-97{i:02d}", 10 + 30 * i, XYLO[1], n, "2600.00")
+            led.payment(f"CD-97{i:02d}", 40 + 30 * i, XYLO[1], n, "2600.00")
+    leads, _, _ = run(tmp_path_factory, *scenario(build))
+    assert leads_for(leads, "duplicate_payment", MOSS) == []
+    assert leads_for(leads, "duplicate_payment", XYLO) == []
+
+
+def test_triple_repost_is_a_duplicate(tmp_path_factory):
+    def build(led):
+        for i, n in enumerate(["A720787", "A720787R", "A720787-1"]):
+            led.invoice(f"AP-990{i}", 10 + 8 * i, MOSS[1], n, "3000.00")
+            led.payment(f"CD-990{i}", 40 + 10 * i, MOSS[1], n, "3000.00")
+    leads, _, _ = run(tmp_path_factory, *scenario(build))
+    (lead,) = leads_for(leads, "duplicate_payment", MOSS)
+    assert sorted(lead.entry_ids) == ["AP-9900", "AP-9901", "AP-9902", "CD-9900", "CD-9901", "CD-9902"]
+    assert lead.summary.startswith(f"{MOSS[1]} ({MOSS[0]}): 2 unreversed")
+
+
+def test_slash_joined_payment_memos_still_link(tmp_path_factory):
+    memo = ("if(match(memo, '^AP pymt'), concat('AP pymt - ', extract(memo, ' - (.*) inv '), '/', "
+            "extract(memo, ' inv (.*)$')), memo)")
+    leads, skipped, _ = run(tmp_path_factory, *both_tables(f"memo = {memo}", PAYMENTS))
+    assert skipped == []
+    for pattern in ("fast_payment", "duplicate_payment"):
+        found = [lead for lead in leads if lead.pattern == pattern]
+        assert [sorted(lead.entry_ids) for lead in found] == [sorted(minicase.PLANTED[pattern])], pattern

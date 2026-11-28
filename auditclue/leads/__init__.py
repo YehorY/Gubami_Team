@@ -245,7 +245,8 @@ def party_cte(prefix: str, table: str, id_column: str, entry_columns: set[str]) 
 
     `{prefix}_entries` columns: entry_number, posting_date, source, document_number (upper-cased),
     memo, amount (Decimal), preparer_id, approver_id ('' when missing), party_id, party_name,
-    inv (explicit invoice number, upper-cased, or ''), tokens (upper-cased memo tokens holding a digit).
+    inv (explicit invoice number, upper-cased, or ''), tokens (upper-cased memo tokens holding a
+    digit; split on whitespace, and again on / ; , ( ) so "Name/INV-110" yields INV-110).
     For prefix "cp" the party columns are also exposed as supplier_id / supplier_name.
     """
     preparer = "e.preparer_id" if "preparer_id" in entry_columns else "''"
@@ -288,7 +289,8 @@ def party_cte(prefix: str, table: str, id_column: str, entry_columns: set[str]) 
            if(match(inv_raw, '[0-9]'), inv_raw, '') AS inv,
            arrayFilter(t -> length(t) >= 3 AND match(t, '[0-9]'),
                        arrayMap(t -> upper(replaceRegexpAll(t, '^[^A-Za-z0-9]+|[^A-Za-z0-9]+$', '')),
-                                splitByWhitespace(e.memo))) AS tokens
+                                arrayDistinct(arrayConcat(splitByWhitespace(e.memo),
+                                                          splitByRegexp('[\\s/;,()]+', e.memo))))) AS tokens
     FROM entries AS e
     INNER JOIN {p}_match AS m ON e.entry_number = m.entry_number
 )"""
@@ -561,8 +563,8 @@ def _weighted(report: dict, sources: list[str], key: str) -> tuple[float, int]:
 
 def payments_health(report: dict) -> str | None:
     """Degraded when no invoice/payment roles were found, when payments rarely link to invoices
-    (< DEGRADED_BELOW), or when payments carry an invoice reference far less often than invoices
-    carry a document number (< half that share): re-keyed numbers then go unseen."""
+    (< DEGRADED_BELOW), or when supplier-matched payment entries carry an invoice reference far less
+    often than invoices carry a document number (< half that share): re-keyed numbers then go unseen."""
     roles = report["roles"]
     if not roles["payment_sources"] or not roles["invoice_sources"]:
         return "no invoice or payment ledger source could be identified"
@@ -570,10 +572,12 @@ def payments_health(report: dict) -> str | None:
     if linked < DEGRADED_BELOW:
         return (f"only {linked:.0%} of {total} entries in payment sources {roles['payment_sources']} "
                 f"could be linked to an invoice entry")
-    referenced, _ = _weighted(report, roles["payment_sources"], "payments_referenced")
+    referenced_all, _ = _weighted(report, roles["payment_sources"], "payments_referenced")
+    matched, _ = _weighted(report, roles["payment_sources"], "supplier_matched")
+    referenced = referenced_all / matched if matched else 0.0  # among supplier payments only
     numbered, _ = _weighted(report, roles["invoice_sources"], "documents_numbered")
     if referenced < 0.5 * numbered:
-        return (f"only {referenced:.0%} of payment entries carry an invoice reference, while {numbered:.0%} "
+        return (f"only {referenced:.0%} of supplier payment entries carry an invoice reference, while {numbered:.0%} "
                 f"of invoice entries carry a document number")
     return None
 

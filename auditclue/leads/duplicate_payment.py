@@ -33,6 +33,7 @@ from auditclue.people import PeopleGraph
 
 PATTERN = "duplicate_payment"
 CASH_RATIO = 5
+SUFFIX_DIGITS = 2  # a re-key counter (-1, /2) may be this long even after a short number
 
 PROVING = ["supplier_invoice", "ap_voucher", "payment_instruction", "payment_confirmation", "bank_statement",
            "vendor_master", "payee_setup", "account_holder", "entry_change_history"]
@@ -48,13 +49,24 @@ def _digit_runs(number: str) -> list[str]:
     return re.findall(r"[0-9]+", number)
 
 
+def _letters(number: str) -> str:
+    return re.sub(r"[^A-Z]", "", number)
+
+
+def _is_subsequence(short: str, long_: str) -> bool:
+    it = iter(long_)
+    return all(ch in it for ch in short)
+
+
 def same_invoice(a: str, b: str) -> bool:
     """True when two invoice references name the same invoice.
 
-    Letters are ignored, fused or separated, before or after (INV-5001 ~ RINV-5001,
-    IN915557 ~ IN915557R, A697258 ~ CR-A697258). The digit runs must be equal, or the shorter list
-    must be a prefix of the longer one with every added run shorter than the main (longest) shared
-    run - a numeric suffix after a separator (INV-1001-1, INV-1001/2, INV-4001-001). Different digit
+    Letters may be added, fused or separated, before or after the number, but not substituted: one
+    reference's letters must appear in order inside the other's (INV-5001 ~ RINV-5001,
+    IN915557 ~ IN915557R, A697258 ~ CR-A697258; RENT-JAN-2025 !~ RENT-FEB-2025, DN-1001A !~ DN-1001B).
+    The digit runs must be equal, or the shorter list must be a prefix of the longer one with every
+    added run either shorter than the main (longest) shared run or at most SUFFIX_DIGITS long - a
+    numeric suffix after a separator (INV-1001-1, INV-1001/2, INV-4001-001, INV-5-1). Different digit
     sequences are different invoices: 2025-0001 !~ 2025-0002, RET-1001/1 !~ RET-1001/2,
     INV-1 !~ INV-10, INV-1001 !~ INV-10012, 2025-0001 !~ 2025. References without digits must be
     equal after dropping punctuation and case (RENT-JAN ~ rent jan).
@@ -64,13 +76,16 @@ def same_invoice(a: str, b: str) -> bool:
     if not da or not db:
         alnum_a, alnum_b = re.sub(r"[^A-Z0-9]", "", a), re.sub(r"[^A-Z0-9]", "", b)
         return bool(alnum_a) and not da and not db and alnum_a == alnum_b
+    la, lb = _letters(a), _letters(b)
+    if not (_is_subsequence(la, lb) or _is_subsequence(lb, la)):
+        return False
     if da == db:
         return True
     short, long_ = (da, db) if len(da) < len(db) else (db, da)
     if len(short) == len(long_) or long_[:len(short)] != short:
         return False
     main = max(len(run) for run in short)
-    return all(len(run) < main for run in long_[len(short):])
+    return all(len(run) < main or len(run) <= SUFFIX_DIGITS for run in long_[len(short):])
 
 
 def _compatible(p: dict, q: dict) -> bool:
@@ -159,11 +174,28 @@ def _families(payments: list[dict]) -> list[list[dict]]:
     return families
 
 
+def _is_series(family: list[dict]) -> bool:
+    """Three or more invoice entries whose numbers extend one base number by distinct numeric
+    suffixes (C-7001, C-7001-2, C-7001-3). A letter-only variant (A720787R) in the family means
+    re-keying, not an instalment plan."""
+    linked = {p["invoice_entry"]: p["ref"] for p in family if p["invoice_entry"]}
+    if len(linked) < 3:
+        return False
+    refs = list(linked.values())
+    base = min(refs, key=lambda r: len(_digit_runs(r.upper())))
+    base_digits = _digit_runs(base.upper())
+    suffixes = [tuple(_digit_runs(r.upper())) for r in refs if r != base]
+    if any(len(d) <= len(base_digits) for d in suffixes):  # same digits as the base: a letter re-key
+        return False
+    return len(set(suffixes)) == len(suffixes)
+
+
 def _clusters(payments: list[dict]) -> list[list[dict]]:
     """Same-invoice clusters of one (supplier, amount) group.
 
-    A family of related numbers linked to three or more distinct invoice entries is a series
-    (contract instalments C-7001, C-7001-2, C-7001-3 ...): each invoice entry is its own invoice,
+    A family of related numbers linked to three or more distinct invoice entries whose numbers
+    extend one base by distinct numeric suffixes is a series (contract instalments C-7001,
+    C-7001-2, C-7001-3 ...; see `_is_series`): each invoice entry is its own invoice,
     and a payment without an invoice entry joins the first cluster it is compatible with. A family
     with at most two invoice entries is one invoice - possibly itself posted twice under a re-keyed
     number, which is the duplicate scheme, not an instalment plan.
@@ -171,7 +203,7 @@ def _clusters(payments: list[dict]) -> list[list[dict]]:
     clusters: list[list[dict]] = []
     for family in _families(sorted(payments, key=lambda q: q["posting_date"])):
         family.sort(key=lambda q: q["posting_date"])
-        if len({p["invoice_entry"] for p in family if p["invoice_entry"]}) <= 2:
+        if not _is_series(family):
             clusters.append(family)
             continue
         parts: list[list[dict]] = []
