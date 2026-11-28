@@ -1168,3 +1168,113 @@ def test_runlog_without_fcntl_warns_and_appends(tmp_path, monkeypatch):
         assert log.append(_end(0)) == 1
     assert log.append(_end(1)) == 2
     assert [e["seq"] for e in log.read()] == [1, 2]
+
+
+# --- contract 0.3 fix round 2 -----------------------------------------------------------------
+
+
+def _move_h031_entries(s: dict, date: str) -> None:
+    for e in s["entries"]:
+        if e["entry_id"] in _hyp(s, "H-031")["entry_ids"]:
+            e["date"] = date
+
+
+def test_declared_late_required_when_entries_are_dated(golden_snapshot):
+    broken = copy.deepcopy(golden_snapshot)
+    _move_h031_entries(broken, "2024-01-10")  # before the filing date 2024-04-15: late
+    del _link(broken, "EV-041")["declared_late"]
+    problems = check_references(Snapshot.model_validate(broken))
+    assert any("declared_late" in p and "EV-041" in p for p in problems), problems
+
+
+def test_declared_late_must_be_absent_without_dated_entries(golden_snapshot):
+    broken = copy.deepcopy(golden_snapshot)
+    h031 = _hyp(broken, "H-031")
+    gone = set(h031["entry_ids"])
+    h031["entry_ids"] = []
+    for h in broken["hypotheses"]:
+        for ev in h["supporting_evidence"] + h["counter_evidence"]:
+            if ev["ref"]["type"] == "entries":
+                ev["ref"]["entry_ids"] = [x for x in ev["ref"]["entry_ids"] if x not in gone] or ["GJ-2025-0099101"]
+    problems = check_references(Snapshot.model_validate(broken))
+    assert any("declared_late" in p and "no dated entries" in p for p in problems), problems
+    del _link(broken, "EV-041")["declared_late"]
+    assert not any("declared_late" in p for p in check_references(Snapshot.model_validate(broken)))
+
+
+@pytest.mark.parametrize("passage", [
+    "Limit: 500.00 per claim (see POL-EXP).",   # the document rule: tags removed
+    "Limit: 500 .00 per claim ( see POL-EXP).",  # the spaced variant
+    "Limit:500.00 per claim(see POL-EXP).",
+    "A B", "AB",                                 # glued table cells
+    "per claim (see…",                           # a cut passage
+])
+def test_passage_locator_is_whitespace_insensitive(tmp_path, passage):
+    from auditclue.contract import passage_found, record_text
+
+    page = tmp_path / "p.html"
+    page.write_text("<p>Limit: <b>500</b>.00 per claim (<em>see</em> POL-EXP).</p>"
+                    "<table><tr><td>A</td><td>B</td></tr></table>", encoding="utf-8")
+    assert passage_found(passage, record_text(page))
+
+
+def test_passage_locator_still_rejects_other_text(tmp_path):
+    from auditclue.contract import passage_found, record_text
+
+    page = tmp_path / "p.html"
+    page.write_text("<p>Limit: <b>500</b>.00 per claim</p>", encoding="utf-8")
+    assert not passage_found("Limit: 600.00 per claim", record_text(page))
+    assert not passage_found("…", record_text(page))
+
+
+def _root_with(tmp_path: Path, rel: str, data: bytes) -> Path:
+    import shutil
+
+    root = tmp_path / "records"
+    shutil.copytree(RECORDS, root)
+    (root / rel).parent.mkdir(parents=True, exist_ok=True)
+    (root / rel).write_bytes(data)
+    with open(root / "index.csv", "ab") as f:
+        f.write(f"{rel},policy,X,Test\r\n".encode())
+    return root
+
+
+def _with_passage_ref(snapshot: dict, rel: str) -> dict:
+    s = copy.deepcopy(snapshot)
+    ref = _evidence(s, "EV-042")["ref"]
+    ref.update(file=rel, view_url="/records/" + rel)
+    return s
+
+
+@pytest.mark.parametrize("rel,data,expected", [
+    ("policy/EMPTY.pdf", b"%PDF-1.4\n%%EOF\n", "policy/EMPTY.pdf"),            # broken PDF
+    ("policy/LATIN.html", "<p>Café</p>".encode("latin-1"), "policy/LATIN.html"),  # not UTF-8
+])
+def test_unreadable_record_files_are_reported_not_raised(tmp_path, golden_snapshot, rel, data, expected):
+    root = _root_with(tmp_path, rel, data)
+    problems = check_references(Snapshot.model_validate(_with_passage_ref(golden_snapshot, rel)), records_root=root)
+    assert any(expected in p for p in problems), problems
+
+
+def test_record_without_text_is_reported(tmp_path, golden_snapshot):
+    rel = "policy/BLANK.html"
+    root = _root_with(tmp_path, rel, b"<html><body><img src='scan.png'></body></html>")
+    problems = check_references(Snapshot.model_validate(_with_passage_ref(golden_snapshot, rel)), records_root=root)
+    assert any("no text" in p and rel in p for p in problems), problems
+
+
+def test_row_without_row_key_is_reported_with_root(golden_snapshot):
+    broken = copy.deepcopy(golden_snapshot)
+    ref = _evidence(broken, "EV-007")["ref"]
+    ref["row"] = 1
+    del ref["row_key"]
+    assert check_references(Snapshot.model_validate(broken)) == []
+    problems = check_references(Snapshot.model_validate(broken), records_root=RECORDS)
+    assert any("row_key" in p and "EV-007" in p for p in problems), problems
+
+
+def test_records_csv_with_bom_parses(tmp_path):
+    from auditclue.contract import read_records_csv
+
+    preamble, header, rows = read_records_csv("﻿Record,X\r\n\r\nA,B\r\n1,2\r\n")
+    assert preamble == [["Record", "X"]] and header == ["A", "B"] and rows == [["1", "2"]]

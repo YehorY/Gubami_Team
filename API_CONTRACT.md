@@ -42,9 +42,10 @@ The pydantic models in `auditclue/contract.py` are the executable version of the
    - **`row_key`** is the first cell of that row, so the viewer can check it highlighted the right row. It is a check, not an ID, and may repeat in other files (e.g. a date). Use `row` to find the row.
    - A ref with `row: null` (e.g. "no match") has no `row_key`; open the file without highlighting.
    - **Passage locator rule:**
-     - Take the file's text: for HTML, tags removed (and `<style>`/`<script>` content), entities decoded; for PDF, the text layer; for other files, the text as is.
-     - Collapse every run of whitespace to one space.
-     - `passage`, whitespace-collapsed, is a verbatim substring of that text. A trailing `…` marks a cut and is not part of the match.
+     - Take the file's text: for HTML, replace every tag with a single space (drop `<style>`/`<script>` content) and decode entities; for PDF, use the text layer; for other files, use the text as is.
+     - Drop a trailing `…` from `passage`; it marks a cut.
+     - Remove **all** whitespace from both the passage and the text. The passage must then be a substring of the text.
+     - So matching is whitespace-insensitive. Example: `<p>Limit: <b>500</b>.00 per claim (<em>see</em> POL-EXP).</p>` contains `Limit: 500.00 per claim (see POL-EXP).`, and `<td>A</td><td>B</td>` contains both `A B` and `AB`.
      - The golden passages are whole `<p>` contents.
    - **Route `GET /records/{path}`** (implemented with the other routes in Task 11b):
      - It returns the file from the records zip with its content type: `text/csv` for `.csv`, `text/html` for `.html`, `application/pdf` for `.pdf`.
@@ -53,13 +54,14 @@ The pydantic models in `auditclue/contract.py` are the executable version of the
    - The backend's `check_references(snapshot, records_root=...)` checks every record ref against the files before a snapshot is written:
      - the file is listed in the index and present;
      - `row` is within the data rows;
-     - `row_key` equals that row's first cell;
+     - `row_key` is present whenever `row` is set (a row without it cannot be verified and is reported), and equals that row's first cell;
+     - a record file that cannot be read (not UTF-8, broken PDF) or has no text is reported, never skipped.
      - the passage is found by the locator rule.
 3. **Declared links:** `edges[].hidden_links[]` gains `declared`, `declared_on` and `declared_late`. `declared` is **tri-state**:
 
    | `declared` | Meaning | UI |
    |---|---|---|
-   | `true` | On the disclosures register. `declared_on` (`YYYY-MM-DD`) is required and equals the `row_key` (Filed on date) of the register row its evidence cites; that evidence is always a `row` ref into `disclosures/…` with a non-null `row`. | "declared on <date>"; add "late" when `declared_late: true` |
+   | `true` | On the disclosures register. `declared_on` (`YYYY-MM-DD`) is required and equals the `row_key` (Filed on date) of the register row its evidence cites; that evidence is always a `row` ref into `disclosures/…` with a non-null `row`. | "declared on <date>"; add "late" when `declared_late: true`; when `declared_late` is absent, say "timing not determinable", never "on time" |
    | `false` | Register checked, link not on it | hidden |
    | absent | Not checked (every 0.2 snapshot) | "not checked", never "hidden" |
 
@@ -67,7 +69,9 @@ The pydantic models in `auditclue/contract.py` are the executable version of the
    { "type": "declared_interest", "evidence_id": "EV-041", "declared": true, "declared_on": "2024-04-15", "declared_late": false }
    { "type": "shares_pay_account", "evidence_id": "EV-032", "declared": false }
    ```
-   - **`declared_late`** (optional, only with `declared: true`) is true when `declared_on` is after the date of the first entry of the hypothesis that holds the cited evidence.
+   - **`declared_late`** (only with `declared: true`) is true when `declared_on` is after the date of the first entry of the hypothesis that holds the cited evidence, and false otherwise.
+     - It is **always present** when that hypothesis has dated entries.
+     - It is **absent only** when the hypothesis has no dated entries. Absent means "timing not determinable", never "on time".
    - `declared` means "on the register", not "cleared". A late declaration clears no one, so always show `declared_on`.
    - The field name stays `hidden_links` (names are frozen). Label the list "links". In golden 0.3 data every link carries `declared`.
 4. **Why not this person:** `hypotheses[].persons[]` gains `not_responsible_reason` (one plain, non-blank sentence) and `not_responsible_evidence_ids` (a non-empty list of evidence IDs of the same hypothesis).
@@ -76,7 +80,7 @@ The pydantic models in `auditclue/contract.py` are the executable version of the
      "not_responsible_reason": "Declared the interest on 2024-04-15, before the first payment.",
      "not_responsible_evidence_ids": ["EV-041"] }
    ```
-   - `not_responsible_evidence_ids` is only sent together with a reason.
+   - `not_responsible_evidence_ids` is only sent together with a reason. It lists the evidence the sentence refers to, which may include supporting evidence. Example: EV-032, the payroll register line showing that p-99908 holds the account, is cited by p-99908's reason.
    - Neither key is ever present on the person of a finding on that hypothesis.
    - Neither key is present on any candidate of a hypothesis where nothing has been read yet: no served document on its entries, and no document (`field`) or record (`row`/`passage`) ref among its evidence. Golden H-040 has no reasons.
    - Golden data covers every reason style: the clerk who only keyed the entries, a declared interest, a delegation on record, and the account holder who is a household contact of the payee.
@@ -91,7 +95,7 @@ The pydantic models in `auditclue/contract.py` are the executable version of the
 | `tests/golden/records/company/{authority-matrix,staff-directory,supplier-list}.csv`, `delegations/all.csv`, `disclosures/all.csv` | Registers with a preamble block, a blank line, then header and rows, CRLF like the real records. Every `row` ref in the golden snapshot points here. |
 | `tests/golden/records/policy/POL-PAY.html` | HTML policy page; both `passage` refs point here. |
 | `tests/golden/documents/doc-99990000000000000a01__payee_setup-ACCT-999900004471.html` | HTML (EV-014) |
-| `tests/golden/documents/doc-99990000000000000c01__payroll_register-2025-07.csv` | CSV, CRLF (EV-031, EV-032) |
+| `tests/golden/documents/doc-99990000000000000c01__payroll_register-2025-07.csv` | CSV, CRLF. Columns: `Employee no, Name, Department, Pay date, Gross pay, Net pay, Pay account, Home address`. Cited by EV-031 (`field: "Pay account"`) and EV-032 (`field: "Home address"`) |
 | `tests/golden/documents/doc-99990000000000000b01__expense_receipt-99601.pdf` | PDF with a text layer (EV-070) |
 | `tests/golden/documents/doc-99990000000000000b02__rent_invoice-99505.pdf` | PDF from the control sample (EV-060) |
 

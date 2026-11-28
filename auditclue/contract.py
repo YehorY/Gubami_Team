@@ -33,9 +33,11 @@ gate keys by `contract_version`, so a "0.2" snapshot carrying 0.3 keys also vali
 - `row` / `passage` refs: `file` is a safe records path (`check_record_path`); `row` >= 1 is the
   data row after the header (preamble lines, the blank line and the header are not counted);
   `view_url` = `records_view_url(file)`; `row_key` = first cell of the cited row. Records CSVs
-  may be CRLF or LF (`read_records_csv`). A passage is located by `passage_found`.
+  may be CRLF or LF (`read_records_csv`). A passage is located by `passage_found`
+  (whitespace-insensitive substring of `record_text`).
 - `hidden_links[].declared` is tri-state: true = on the disclosures register (needs `declared_on`,
-  equal to the cited register row's `row_key`; optional `declared_late`); false = register
+  equal to the cited register row's `row_key`; `declared_late` present exactly when the link's
+  hypothesis has dated entries); false = register
   checked, not on it; absent = not checked.
 - `hypotheses[].persons[].not_responsible_reason` (non-blank) / `not_responsible_evidence_ids`
   (needs a reason): never on the person of a finding on that hypothesis, never on a hypothesis
@@ -737,7 +739,7 @@ def read_records_csv(text: str) -> tuple[list[list[str]], list[str], list[list[s
     The preamble is every record before the first empty record (blank line); the next record is
     the header. A file with no blank line (the records `index.csv`) has an empty preamble.
     """
-    records = list(csv.reader(io.StringIO(text, newline="")))
+    records = list(csv.reader(io.StringIO(text.removeprefix("\ufeff"), newline="")))
     if [] in records:
         cut = records.index([])
         preamble, rest = records[:cut], records[cut + 1:]
@@ -748,9 +750,9 @@ def read_records_csv(text: str) -> tuple[list[list[str]], list[str], list[list[s
 
 
 def record_text(path: Path) -> str:
-    """The text a `passage` is located in: HTML with tags (and <style>/<script>) removed and
-    entities decoded, PDF text layer (needs pypdf), other files as is; whitespace runs collapsed
-    to one space."""
+    """The text a `passage` is located in: HTML with every tag replaced by a space (<style>/<script>
+    content dropped) and entities decoded, PDF text layer (needs pypdf), other files as is;
+    whitespace runs collapsed to one space. Match with `passage_found`."""
     from html.parser import HTMLParser
 
     path = Path(path)
@@ -783,10 +785,12 @@ def record_text(path: Path) -> str:
 
 
 def passage_found(passage: str, text: str) -> bool:
-    """Locator rule: the passage (a trailing "…" marks a cut and is dropped), whitespace-collapsed,
-    is a verbatim substring of `record_text`."""
-    needle = " ".join(passage.removesuffix("…").split())
-    return bool(needle) and needle in text
+    """The one locator rule (also in API_CONTRACT.md): `text` is `record_text` (every tag counts as a
+    space, entities decoded); drop a trailing "…" from the passage (it marks a cut), then remove
+    all whitespace from both; the passage must be a substring of the text. Matching is
+    whitespace-insensitive, so it does not matter whether a tag boundary had a space or not."""
+    needle = "".join(passage.strip().removesuffix("…").split())
+    return bool(needle) and needle in "".join(text.split())
 
 
 def _utc_now() -> str:
@@ -907,12 +911,16 @@ def check_references(snapshot: Snapshot, records_root: Path | None = None) -> li
     if records_root is not None:
         index_path = Path(records_root) / "index.csv"
         if index_path.is_file():
-            listed = {r[0] for r in read_records_csv(index_path.read_bytes().decode("utf-8"))[2] if r}
+            try:
+                listed = {r[0] for r in read_records_csv(index_path.read_bytes().decode("utf-8"))[2] if r}
+            except (UnicodeDecodeError, csv.Error) as exc:
+                problems.append(f"records index.csv cannot be read ({exc})")
+                listed = set()
         else:
             problems.append(f"records root {str(records_root)!r} has no index.csv")
             listed = set()
     tables: dict[str, list[list[str]]] = {}
-    texts: dict[str, str] = {}
+    texts: dict[str, str | None] = {}
 
     def check_record_file(where: str, ref: RowRef | PassageRef) -> None:
         assert listed is not None and records_root is not None
@@ -927,8 +935,15 @@ def check_references(snapshot: Snapshot, records_root: Path | None = None) -> li
             if ref.row is None:
                 return
             if ref.file not in tables:
-                tables[ref.file] = read_records_csv(path.read_bytes().decode("utf-8"))[2]
+                try:
+                    tables[ref.file] = read_records_csv(path.read_bytes().decode("utf-8"))[2]
+                except (UnicodeDecodeError, csv.Error) as exc:
+                    tables[ref.file] = []
+                    problems.append(f"{where}: cannot read {ref.file!r} as a UTF-8 CSV ({exc})")
+                    return
             rows = tables[ref.file]
+            if ref.row_key is None:
+                problems.append(f"{where}: row {ref.row} of {ref.file!r} has no row_key, so it cannot be verified")
             if ref.row > len(rows):
                 problems.append(f"{where}: row {ref.row} beyond the {len(rows)} data rows of {ref.file!r}")
             elif ref.row_key is not None and rows[ref.row - 1][0] != ref.row_key:
@@ -938,10 +953,15 @@ def check_references(snapshot: Snapshot, records_root: Path | None = None) -> li
             if ref.file not in texts:
                 try:
                     texts[ref.file] = record_text(path)
-                except ImportError:
-                    texts[ref.file] = ""
-                    problems.append(f"{where}: cannot read {ref.file!r} (pypdf missing)")
-            if texts[ref.file] and not passage_found(ref.passage, texts[ref.file]):
+                except Exception as exc:  # broken PDF, not UTF-8, pypdf missing: report, never raise
+                    texts[ref.file] = None
+                    problems.append(f"{where}: cannot read {ref.file!r} ({type(exc).__name__}: {exc})")
+            text = texts[ref.file]
+            if text is None:
+                return
+            if not text.strip():
+                problems.append(f"{where}: {ref.file!r} has no text to locate the passage in")
+            elif not passage_found(ref.passage, text):
                 problems.append(f"{where}: passage {ref.passage[:40]!r} not found in {ref.file!r}")
 
     def index(kind: str, ids: list[str]) -> set[str]:
@@ -975,7 +995,7 @@ def check_references(snapshot: Snapshot, records_root: Path | None = None) -> li
     entry_dates = {e.entry_id: e.date for e in snapshot.entries}
     served_entries = {d.entry_id for d in snapshot.documents if d.document_id is not None}
 
-    def nothing_read_checked(h: Hypothesis) -> bool:
+    def something_read(h: Hypothesis) -> bool:
         """True when something was read for `h`: a served document on its entries, or a document
         (`field`) or record (`row` / `passage`) ref among its evidence."""
         if any(x in served_entries for x in h.entry_ids):
@@ -1024,11 +1044,16 @@ def check_references(snapshot: Snapshot, records_root: Path | None = None) -> li
                 problems.append(f"{w}: declared_on {link.declared_on!r} differs from the cited row_key "
                                 f"{ref.row_key!r} ({link.evidence_id})")
             dates = [entry_dates[x] for x in home.entry_ids if x in entry_dates]
-            if link.declared_late is not None and dates and link.declared_on is not None:
-                late = link.declared_on > min(dates)
-                if link.declared_late != late:
-                    problems.append(f"{w}: declared_late={link.declared_late} but declared_on "
-                                    f"{link.declared_on} vs first cited entry {min(dates)}")
+            if not dates:
+                if link.declared_late is not None:
+                    problems.append(f"{w}: declared_late set on {link.evidence_id} but its hypothesis "
+                                    f"{home.hypothesis_id} has no dated entries (leave it out)")
+            elif link.declared_late is None:
+                problems.append(f"{w}: declared_late missing on {link.evidence_id}; its hypothesis "
+                                f"{home.hypothesis_id} has dated entries, so the timing must be stated")
+            elif link.declared_on is not None and link.declared_late != (link.declared_on > min(dates)):
+                problems.append(f"{w}: declared_late={link.declared_late} on {link.evidence_id} but declared_on "
+                                f"{link.declared_on} vs first cited entry {min(dates)}")
     for en in snapshot.entries:
         w = f"entry {en.entry_id}"
         need(w, "subject_id", en.subject_id, subjects)
@@ -1051,7 +1076,7 @@ def check_references(snapshot: Snapshot, records_root: Path | None = None) -> li
             carries = p.not_responsible_reason is not None or p.not_responsible_evidence_ids is not None
             if carries and p.person_id in accused_here:
                 problems.append(f"{w}: person {p.person_id!r} has a finding here but carries not_responsible_*")
-            if carries and not nothing_read_checked(h):
+            if carries and not something_read(h):
                 problems.append(f"{w}: person {p.person_id!r} carries not_responsible_* but nothing has been "
                                 "read for this hypothesis (no document or record)")
         for kind, items in (("supporting", h.supporting_evidence), ("counter", h.counter_evidence)):
