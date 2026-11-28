@@ -611,6 +611,9 @@ function noFindingLines(snapshot: Snapshot, h: Hypothesis, findings: Finding[]):
     : lines;
 }
 
+const canReviewLater = (f: Finding, backend: Backend) =>
+  f.verification_status === "passed" && f.external_status === "not_accused" && !backend.readOnly;
+
 /** The auditor's one action on a case, kept at the top where it cannot be missed. */
 function Decision(props: {
   snapshot: Snapshot;
@@ -632,6 +635,7 @@ function Decision(props: {
   const sent = f.external_status === "accused";
   const decision = f.review.decision;
   const done = sent || withdrawn || decision != null;
+  const reconsider = decision === "approved" && !sent && !withdrawn && canReviewLater(f, backend);
   const canReview = passed && !backend.readOnly;
 
   async function submit(kind: "approved" | "rejected") {
@@ -703,16 +707,31 @@ function Decision(props: {
           </div>
         </div>
         {done ? (
-          <div
-            className="rounded border-[1.5px] px-3 py-1.5 text-base font-semibold"
-            style={{
-              color: doneBox.color,
-              borderColor: doneBox.color,
-              background: doneBox.bg,
-              textDecoration: doneBox.strike ? "line-through" : "none",
-            }}
-          >
-            {doneBox.text}
+          <div className="flex items-center gap-2.5">
+            <div
+              className="rounded border-[1.5px] px-3 py-1.5 text-base font-semibold"
+              style={{
+                color: doneBox.color,
+                borderColor: doneBox.color,
+                background: doneBox.bg,
+                textDecoration: doneBox.strike ? "line-through" : "none",
+              }}
+            >
+              {doneBox.text}
+            </div>
+            {/* Approved but not sent: rejecting it still stops it (and revokes a pending authorisation). */}
+            {reconsider && pending !== "reject" && (
+              <button
+                type="button"
+                onClick={() => {
+                  setReason("");
+                  setPending("reject");
+                }}
+                className={`${primary} border-ink bg-surface`}
+              >
+                Reject…
+              </button>
+            )}
           </div>
         ) : (
           !pending && (
@@ -767,7 +786,7 @@ function Decision(props: {
           </div>
         </div>
       )}
-      {!done && pending === "reject" && (
+      {(!done || reconsider) && pending === "reject" && (
         <div className="flex flex-col gap-2 border-t border-line pt-2.5">
           <label htmlFor={`reason-${f.finding_id}`} className="text-base">
             Reject <strong>{f.finding_id}</strong>. A reason is required.

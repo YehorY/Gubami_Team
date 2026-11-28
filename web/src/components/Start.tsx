@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useSyncExternalStore } from "react";
-import { TOKEN_KEY } from "@/data/backend";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { probeHealth, TOKEN_KEY } from "@/data/backend";
 import { Caps } from "./ui";
 
 const delay = (ms: number) => ({ animationDelay: `${ms}ms` });
@@ -85,14 +85,51 @@ function Enter() {
       return "";
     }
   });
-  const [open, setOpen] = useState(api !== "");
+  const [open, setOpen] = useState(api !== "" || new URLSearchParams(search).has("reason"));
   const address = api.trim();
+  const unauthorized = new URLSearchParams(search).get("reason") === "unauthorized";
+  const [health, setHealth] = useState<{ address: string; text: string; ok: boolean } | null>(null);
+
+  // GET /health needs no token: say "connected" or "cannot reach the backend" before the board opens.
+  useEffect(() => {
+    if (!/^https?:\/\/\S+$/.test(address)) return;
+    const abort = new AbortController();
+    const timer = window.setTimeout(() => {
+      probeHealth(address, abort.signal).then(
+        (h) =>
+          setHealth({
+            address,
+            ok: h.status === "ok",
+            text: `Connected · contract ${h.contract_version ?? "?"} · ${h.profile ?? "no snapshot yet"} · token ${
+              h.auth === "disabled" ? "not required (local)" : "required"
+            }`,
+          }),
+        (e: unknown) =>
+          !abort.signal.aborted &&
+          setHealth({
+            address,
+            ok: false,
+            text: `Cannot reach the backend${e instanceof Error && e.message ? `: ${e.message}` : ""}`,
+          }),
+      );
+    }, 400);
+    return () => {
+      abort.abort();
+      window.clearTimeout(timer);
+    };
+  }, [address]);
+  const shownHealth = health && health.address === address ? health : null;
 
   function enter() {
-    if (!address) return router.push(`/board${search}`);
+    if (!address) {
+      const kept = new URLSearchParams(search);
+      kept.delete("reason");
+      return router.push(`/board${kept.size ? `?${kept}` : ""}`);
+    }
+    const secret = token.trim();
     try {
       // The token stays in this tab's storage. It is never written into the link.
-      if (token) window.sessionStorage.setItem(TOKEN_KEY, token);
+      if (secret) window.sessionStorage.setItem(TOKEN_KEY, secret);
       else window.sessionStorage.removeItem(TOKEN_KEY);
     } catch {
       // Storage can be unavailable; the board then asks the backend without a token.
@@ -123,6 +160,11 @@ function Enter() {
         </span>
       </div>
 
+      {unauthorized && (
+        <p className="text-[14px] font-semibold text-red">
+          The backend refused the access token (401). Enter it again.
+        </p>
+      )}
       <div className="flex flex-col gap-3">
         <button
           type="button"
@@ -157,6 +199,11 @@ function Enter() {
                 className="rounded border border-line2 bg-surface px-2.5 py-2 font-mono text-[13px]"
               />
             </label>
+            {shownHealth && (
+              <p className={`col-span-2 text-[13px] font-semibold ${shownHealth.ok ? "text-green" : "text-red"}`}>
+                {shownHealth.text}
+              </p>
+            )}
             <p className="col-span-2 text-[12.5px] text-pretty text-ink3">
               The token is kept for this browser tab only and is never put into a link. Leave the
               address empty to look at sample data.

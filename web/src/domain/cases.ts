@@ -17,8 +17,15 @@ export const CASE_GROUPS: { id: CaseGroupId; title: string; filter: string; hint
 
 export function caseGroup(snapshot: Snapshot, h: Hypothesis): CaseGroupId {
   switch (h.state) {
-    case "READY_FOR_REVIEW":
+    case "READY_FOR_REVIEW": {
+      // The server records a review at once but moves the hypothesis only at the next export.
+      const findings = snapshot.findings.filter((f) => f.hypothesis_id === h.hypothesis_id);
+      if (findings.some((f) => f.authorization || (f.review?.decision === "approved" && f.external_status === "not_accused"))) {
+        return "approved";
+      }
+      if (findings.length > 0 && findings.every((f) => f.review?.decision === "rejected")) return "open";
       return "ready";
+    }
     case "APPROVED_FOR_SUBMISSION":
       return "approved";
     case "ACCUSED":
@@ -33,7 +40,25 @@ export function caseGroup(snapshot: Snapshot, h: Hypothesis): CaseGroupId {
   return "open";
 }
 
-const fold = (s: string) => s.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
+const byRank = (a: Hypothesis, b: Hypothesis) =>
+  (a.rank ?? Number.MAX_SAFE_INTEGER) - (b.rank ?? Number.MAX_SAFE_INTEGER) || a.hypothesis_id.localeCompare(b.hypothesis_id);
+const byExposure = (a: Hypothesis, b: Hypothesis) =>
+  b.severity.suspected_exposure - a.severity.suspected_exposure || byRank(a, b);
+
+/**
+ * Hypotheses in the order the case list shows them: by group, then by exposure for decided groups
+ * (their ranking score is 0 once nothing more is worth requesting) and by rank for open ones.
+ */
+export function orderCases(snapshot: Snapshot, hypotheses: Hypothesis[]): Hypothesis[] {
+  const order = new Map(CASE_GROUPS.map((g, i) => [g.id, i]));
+  const ranked = new Set<CaseGroupId>(["open", "strong"]);
+  return hypotheses
+    .map((h) => ({ h, g: caseGroup(snapshot, h) }))
+    .sort((a, b) => order.get(a.g)! - order.get(b.g)! || (ranked.has(a.g) ? byRank(a.h, b.h) : byExposure(a.h, b.h)))
+    .map((x) => x.h);
+}
+
+const fold =(s: string) => s.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
 
 /** Every word of the query appears in the case's subject, scheme, IDs or the names of its people. */
 export function matchesSearch(snapshot: Snapshot, h: Hypothesis, query: string): boolean {

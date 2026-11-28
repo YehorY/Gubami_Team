@@ -32,17 +32,16 @@ export function CaseList({ snapshot, hypotheses, selectedId, onSelect }: Props) 
   const [filter, setFilter] = useState<CaseGroupId | "all">("all");
   const [query, setQuery] = useState("");
 
+  // `hypotheses` arrive in display order (orderCases); each is grouped once per render.
+  const groupOf = new Map(hypotheses.map((h) => [h.hypothesis_id, caseGroup(snapshot, h)]));
   const counts = new Map<CaseGroupId, number>();
-  for (const h of hypotheses) {
-    const g = caseGroup(snapshot, h);
-    counts.set(g, (counts.get(g) ?? 0) + 1);
-  }
+  for (const g of groupOf.values()) counts.set(g, (counts.get(g) ?? 0) + 1);
   const visible = hypotheses.filter(
-    (h) => (filter === "all" || caseGroup(snapshot, h) === filter) && matchesSearch(snapshot, h, query),
+    (h) => (filter === "all" || groupOf.get(h.hypothesis_id) === filter) && matchesSearch(snapshot, h, query),
   );
   const groups = CASE_GROUPS.map((g) => ({
     ...g,
-    items: visible.filter((h) => caseGroup(snapshot, h) === g.id),
+    items: visible.filter((h) => groupOf.get(h.hypothesis_id) === g.id),
   })).filter((g) => g.items.length > 0);
 
   const chip = (id: CaseGroupId | "all", label: string, n: number) => (

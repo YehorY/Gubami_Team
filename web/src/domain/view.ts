@@ -40,12 +40,13 @@ export const humanize = (value: string) => value.replaceAll("_", " ");
 
 export function money(amount: number | null | undefined, currency = "USD", cents = false): string {
   if (amount == null) return "—";
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency,
-    minimumFractionDigits: cents ? 2 : 0,
-    maximumFractionDigits: cents ? 2 : 0,
-  }).format(amount);
+  const digits = { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 };
+  try {
+    return new Intl.NumberFormat("en-US", { style: "currency", currency, ...digits }).format(amount);
+  } catch {
+    // Not an ISO 4217 code: show the number and the label as given, rather than crash the board.
+    return `${new Intl.NumberFormat("en-US", digits).format(amount)} ${currency}`;
+  }
 }
 
 const plural = (n: number, word: string, many = `${word}s`) => `${n} ${n === 1 ? word : many}`;

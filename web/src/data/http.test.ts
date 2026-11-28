@@ -102,6 +102,37 @@ describe("http backend", () => {
   });
 });
 
+describe("http backend, polling and paths", () => {
+  it("asks the run log only for what is new and skips torn lines", async () => {
+    const urls: string[] = [];
+    let round = 0;
+    vi.stubGlobal("fetch", async (url: string) => {
+      urls.push(url);
+      if (url.endsWith("/snapshot")) return new Response(JSON.stringify({ run_id: "r1" }));
+      round++;
+      const body = round === 1 ? '{"seq":1,"type":"run_start"}\n{"seq":2,"ty' : '{"seq":2,"type":"stage0"}\n{"seq":3,"type":"ranking"}';
+      return new Response(body);
+    });
+    const backend = createHttpBackend("http://x");
+    expect((await backend.load()).runlog.map((e) => e.seq)).toEqual([1]);
+    expect((await backend.load()).runlog.map((e) => e.seq)).toEqual([1, 2, 3]);
+    expect(urls.filter((u) => u.includes("runlog"))).toEqual([
+      "http://x/runlog?after_seq=0",
+      "http://x/runlog?after_seq=1",
+    ]);
+  });
+
+  it("never sends the token to a view_url that is not a path on the backend", async () => {
+    const calls = stubFetch(200, {});
+    const backend = createHttpBackend("http://x", "secret");
+    await expect(backend.fetchDocument("//evil.example/a")).rejects.toThrow();
+    await expect(backend.fetchDocument("https://evil.example/a")).rejects.toThrow();
+    expect(calls).toHaveLength(0);
+    await backend.fetchDocument("/records/company/staff-directory.csv");
+    expect(calls[0]).toMatchObject({ url: "http://x/records/company/staff-directory.csv", headers: { authorization: "Bearer secret" } });
+  });
+});
+
 describe("mock backend, server rules", () => {
   it("refuses a review of text the auditor did not see", async () => {
     const backend = createMockBackend();

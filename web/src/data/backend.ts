@@ -109,6 +109,9 @@ export function backendFromLocation(search: string): Backend {
   if (params.has("golden")) return createSnapshotBackend("/golden/snapshot.json", "/golden/run.jsonl", "/golden");
   const snapshot = params.get("snapshot");
   if (snapshot) return createSnapshotBackend(snapshot, params.get("runlog"));
+  // A configured backend is never silently replaced by sample data; `?mock` asks for it explicitly.
+  const configured = process.env.NEXT_PUBLIC_API_URL?.trim();
+  if (configured && !params.has("mock")) return createHttpBackend(configured, storedToken());
   return createMockBackend({
     profile: params.get("profile") === "final" ? "final" : "practice",
     twofa: params.get("twofa") === "offline" ? "offline" : "vonage",
@@ -139,11 +142,37 @@ async function send(url: string, init?: RequestInit): Promise<Response> {
   return response;
 }
 
-function parseRunlog(body: string): RunEvent[] {
+/** JSONL (or a JSON array). A torn or invalid line is left out, as the server does. */
+export function parseRunlog(body: string): RunEvent[] {
   const trimmed = body.trim();
   if (!trimmed) return [];
-  if (trimmed.startsWith("[")) return JSON.parse(trimmed) as RunEvent[];
-  return trimmed.split("\n").filter(Boolean).map((line) => JSON.parse(line) as RunEvent);
+  if (trimmed.startsWith("[")) {
+    try {
+      return JSON.parse(trimmed) as RunEvent[];
+    } catch {
+      // fall through: read it line by line
+    }
+  }
+  return trimmed.split("\n").flatMap((line) => {
+    if (!line.trim()) return [];
+    try {
+      const event = JSON.parse(line) as RunEvent;
+      return event && typeof event === "object" && typeof event.seq === "number" ? [event] : [];
+    } catch {
+      return [];
+    }
+  });
+}
+
+/**
+ * A `view_url` from the snapshot is a path on the API (`/documents/…`, `/records/…`). Anything else
+ * (an absolute or protocol-relative URL, a backslash) would carry the bearer token elsewhere: refused.
+ */
+export function checkViewUrl(viewUrl: string): string {
+  if (!/^\/(?![/\\])/.test(viewUrl) || viewUrl.includes("\\")) {
+    throw new ApiError(0, "bad_view_url", "This reference does not point to a file on the backend.");
+  }
+  return viewUrl;
 }
 
 export function createHttpBackend(base: string, token: string | null = null): Backend {
@@ -167,15 +196,29 @@ export function createHttpBackend(base: string, token: string | null = null): Ba
       headers: { "content-type": "application/json" },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
+  // The run log is append-only and never renumbered: keep what we have and ask only for what is new.
+  let events: RunEvent[] = [];
+  let runId: string | null = null;
   return {
     kind: "live",
     readOnly: false,
     async load() {
-      const [snapshot, runlog] = await Promise.all([
+      const after = events.length ? events[events.length - 1].seq : 0;
+      const [snapshot, fresh] = await Promise.all([
         request(`${root}/snapshot`).then((r) => r.json() as Promise<Snapshot>),
-        request(`${root}/runlog?after_seq=0`).then((r) => r.text()).then(parseRunlog),
+        request(`${root}/runlog?after_seq=${after}`).then((r) => r.text()).then(parseRunlog),
       ]);
-      return { snapshot, runlog };
+      if (runId !== null && snapshot.run_id !== runId) {
+        // Another run is being served: start the log over.
+        runId = snapshot.run_id;
+        events = parseRunlog(await (await request(`${root}/runlog?after_seq=0`)).text());
+        return { snapshot, runlog: events };
+      }
+      runId = snapshot.run_id;
+      const last = events.length ? events[events.length - 1].seq : -Infinity;
+      const added = fresh.filter((e) => e.seq > last).sort((a, b) => a.seq - b.seq);
+      if (added.length) events = [...events, ...added];
+      return { snapshot, runlog: events };
     },
     async review(findingId, decision, reason, fingerprint) {
       await json("POST", `/findings/${encodeURIComponent(findingId)}/review`, {
@@ -202,9 +245,23 @@ export function createHttpBackend(base: string, token: string | null = null): Ba
     async revokePromotion(hypothesisId, body) {
       await json("POST", `/candidates/${encodeURIComponent(hypothesisId)}/promotion/revoke`, body);
     },
-    documentUrl: (viewUrl) => (viewUrl ? root + viewUrl : null),
-    fetchDocument: async (viewUrl) => (await request(root + viewUrl)).blob(),
+    documentUrl: (viewUrl) => (viewUrl && /^\/(?![/\\])/.test(viewUrl) ? root + viewUrl : null),
+    fetchDocument: async (viewUrl) => (await request(root + checkViewUrl(viewUrl))).blob(),
   };
+}
+
+export interface Health {
+  status: string;
+  contract_version?: string;
+  profile?: Profile | null;
+  auth?: "required" | "disabled";
+}
+
+/** `GET /health`, without a token: "connected" or "cannot reach the backend" before opening the board. */
+export async function probeHealth(base: string, signal?: AbortSignal): Promise<Health> {
+  const response = await fetch(`${base.trim().replace(/\/+$/, "")}/health`, { cache: "no-store", signal });
+  if (!response.ok) throw await errorFrom(response);
+  return (await response.json()) as Health;
 }
 
 /** Read-only files. With `documentsBase`, a document's `view_url` is opened under it. */

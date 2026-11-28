@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { backendFromLocation, type Backend } from "@/data/backend";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ApiError, backendFromLocation, type Backend } from "@/data/backend";
+import { orderCases } from "@/domain/cases";
 import type { RunEvent, Snapshot } from "@/domain/contract";
 import { buildSteps } from "@/domain/view";
 import { AccuseDialog } from "./AccuseDialog";
@@ -16,54 +17,90 @@ import type { ViewerTarget } from "./ui";
 
 const POLL_MS = 5000;
 
+const urlParam = (key: string) =>
+  typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get(key);
+
+/** The start screen, keeping the backend address so the auditor only re-enters the token. */
+function startScreenUrl(): string {
+  const params = new URLSearchParams();
+  const api = urlParam("api");
+  if (api) params.set("api", api);
+  params.set("reason", "unauthorized");
+  return `/?${params}`;
+}
+
 export function App() {
   const [backend] = useState<Backend | null>(() =>
     typeof window === "undefined" ? null : backendFromLocation(window.location.search),
   );
   const [data, setData] = useState<{ snapshot: Snapshot; runlog: RunEvent[] } | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  // The case on screen stays put while the run reorders the list; it lives in the URL (?case=, ?view=).
+  const [selectedId, setSelectedId] = useState<string | null>(() => urlParam("case"));
   const [stepIndex, setStepIndex] = useState<number | null>(null);
   const [source, setSource] = useState<ViewerTarget | null>(null);
   const [trayOpen, setTrayOpen] = useState(false);
-  const [view, setView] = useState<View>("cases");
+  const [view, setView] = useState<View>(() => {
+    const v = urlParam("view");
+    return v === "scatter" || v === "graph" ? v : "cases";
+  });
+  // One load at a time, in order: a slow poll never overwrites a newer answer.
+  const queue = useRef<Promise<void>>(Promise.resolve());
+  const stopped = useRef(false);
 
-  const reload = useCallback(async () => {
-    if (!backend) return;
-    try {
-      setData(await backend.load());
-      setError(null);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
-    }
+  const reload = useCallback(() => {
+    const next = queue.current.then(async () => {
+      if (!backend || stopped.current) return;
+      try {
+        const loaded = await backend.load();
+        setData(loaded);
+        setError(null);
+        // Pin the first case the list shows (the strongest ready case), once.
+        setSelectedId(
+          (prev) => prev ?? orderCases(loaded.snapshot, loaded.snapshot.hypotheses)[0]?.hypothesis_id ?? null,
+        );
+      } catch (e) {
+        if (e instanceof ApiError && e.status === 401) {
+          // contract: on 401 go back to the start screen, and stop asking.
+          stopped.current = true;
+          window.location.assign(startScreenUrl());
+          return;
+        }
+        setError(e instanceof Error ? e.message : String(e));
+      }
+    });
+    queue.current = next;
+    return next;
   }, [backend]);
 
   useEffect(() => {
     if (!backend) return;
     let alive = true;
-    const pull = () =>
-      backend.load().then(
-        (loaded) => {
-          if (!alive) return;
-          setData(loaded);
-          setError(null);
-        },
-        (e: unknown) => alive && setError(e instanceof Error ? e.message : String(e)),
-      );
-    void pull();
+    let timer: number | null = null;
     // A live run replaces the snapshot after every step; the mock never changes on its own.
-    const timer = backend.kind === "mock" ? null : window.setInterval(pull, POLL_MS);
+    const tick = () =>
+      void reload().then(() => {
+        if (alive && backend.kind !== "mock" && !stopped.current) timer = window.setTimeout(tick, POLL_MS);
+      });
+    tick();
     return () => {
       alive = false;
-      if (timer) window.clearInterval(timer);
+      if (timer) window.clearTimeout(timer);
     };
-  }, [backend]);
+  }, [backend, reload]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (selectedId) params.set("case", selectedId);
+    else params.delete("case");
+    if (view !== "cases") params.set("view", view);
+    else params.delete("view");
+    const query = params.toString();
+    window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}`);
+  }, [selectedId, view]);
 
   const hypotheses = useMemo(
-    () =>
-      [...(data?.snapshot.hypotheses ?? [])].sort(
-        (a, b) => (a.rank ?? Number.MAX_SAFE_INTEGER) - (b.rank ?? Number.MAX_SAFE_INTEGER),
-      ),
+    () => (data ? orderCases(data.snapshot, data.snapshot.hypotheses ?? []) : []),
     [data],
   );
   const steps = useMemo(() => (data ? buildSteps(data.runlog, data.snapshot) : []), [data]);

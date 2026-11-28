@@ -5,7 +5,7 @@ import { useState } from "react";
 import type { Backend } from "@/data/backend";
 import type { Snapshot } from "@/domain/contract";
 import { humanize, nextBatch } from "@/domain/view";
-import { Caps } from "./ui";
+import { backendSearch, Caps, useLocationSearch } from "./ui";
 
 export type View = "cases" | "scatter" | "graph";
 const VIEWS: [View, string][] = [
@@ -38,7 +38,7 @@ export function ProfileStrip({ snapshot, mock }: { snapshot: Snapshot; mock?: bo
 
 /** How many culprits the organisers have confirmed so far, as they last reported it. */
 function Culprits({ snapshot }: { snapshot: Snapshot }) {
-  const sent = snapshot.accusations.filter((a) => a.status !== "not_sent").length;
+  const sent = snapshot.accusations.filter((a) => a.status === "sent" || a.status === "withdrawn").length;
   const results = snapshot.accusations.flatMap((a) => (a.practice_result ? [a.practice_result] : []));
   const latest = results.length ? results.reduce((a, b) => (b.found >= a.found ? b : a)) : null;
 
@@ -89,13 +89,14 @@ interface Props {
 
 export function Header({ snapshot, backend, view, onView, onOpenTray }: Props) {
   const [healthOpen, setHealthOpen] = useState(false);
+  const search = useLocationSearch();
   const { budget, stage0, labels } = snapshot;
   const practice = snapshot.profile !== "final";
   const percent = (rate: number) => `${(rate * 100).toFixed(1).replace(/\.0$/, "")}%`;
   // Authorised findings wait for the pipeline; they never go into the next batch again.
   const approved = nextBatch(snapshot).length;
   const waiting = snapshot.findings.filter((f) => f.authorization && f.external_status === "not_accused").length;
-  const sent = snapshot.accusations.filter((a) => a.status !== "not_sent").length;
+  const sent = snapshot.accusations.filter((a) => a.status === "sent" || a.status === "withdrawn").length;
   const quiet = "flex-none rounded-md border border-line2 bg-surface px-2.5 py-1.5 text-sm text-ink2";
 
   return (
@@ -156,7 +157,7 @@ export function Header({ snapshot, backend, view, onView, onOpenTray }: Props) {
                 ? "Sent accusations"
                 : "Nothing to send"}
         </button>
-        <Link href="/guide" className={quiet}>
+        <Link href={`/guide${backendSearch(search)}`} className={quiet}>
           Guide
         </Link>
         <button type="button" onClick={() => setHealthOpen(!healthOpen)} aria-expanded={healthOpen} className={quiet}>

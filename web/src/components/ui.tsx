@@ -1,5 +1,24 @@
+import { useSyncExternalStore } from "react";
 import type { Ref } from "@/domain/contract";
 import { stateStyle } from "@/domain/view";
+
+const noSubscribe = () => () => {};
+
+/**
+ * The page's query string (`?api=…`, `?golden`, …), so links between /board and /guide keep the
+ * backend they were opened with. Empty during server rendering.
+ */
+export function useLocationSearch(): string {
+  return useSyncExternalStore(noSubscribe, () => window.location.search, () => "");
+}
+
+/** `?case=` and `?view=` belong to one board; the backend parameters travel. */
+export function backendSearch(search: string): string {
+  const params = new URLSearchParams(search);
+  for (const key of ["case", "view", "reason"]) params.delete(key);
+  const out = params.toString();
+  return out ? `?${out}` : "";
+}
 
 export function StateChip({ state, large }: { state: string; large?: boolean }) {
   const s = stateStyle(state);
