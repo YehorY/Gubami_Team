@@ -7,6 +7,11 @@ A call and its use are separate: `read_document_step` / `read_messages_step` mak
 Gemini's whole structured reading (stored in the cache as `llm_reading`); `document_reading_facts` /
 `message_reading_facts` turn a stored reading into facts against the current parse, and `reconcile`
 compares them with the parser's facts. So a new parser re-reconciles from the stored reading with no call.
+
+A document with no usable text layer (an image, or a PDF whose extracted text is under 20 characters)
+has no text to check Gemini's quotes against. It is read twice, by two different models with the same
+schema and prompt (`SECOND_STEP`); `two_readings_facts` establishes a fact only when both readings give
+it (see `_same_reading`). Text documents keep the parser + Gemini rule above.
 """
 
 import hashlib
@@ -17,6 +22,7 @@ from typing import Any
 from pydantic import BaseModel
 
 from auditclue.facts import ACTOR_KINDS, FACT_KINDS, Fact
+from auditclue.gemini import LlmUnavailable
 from auditclue.models import Document
 from auditclue.reader_common import (
     SENDER_LABELS,
@@ -101,19 +107,63 @@ def _mime(doc: Document) -> str:
     return known.get(doc.path.suffix.lower()) or (doc.content_type or "application/octet-stream")
 
 
-def _reading(llm, result: "LlmExtraction", data: bytes, sent: str, prompt: str | None = None) -> dict:
-    """Gemini's whole reading as stored in the cache: the model, when, a hash of the bytes the reading
-    is of (the document file), what was sent, and every fact Gemini returned (before any filtering)."""
-    return {"model": str(getattr(llm, "model", None) or type(llm).__name__),
+SECOND_STEP = "second_reading"  # the cache key of the second, independent reading of a document with no text
+MIN_TEXT = 20  # extracted text shorter than this (after `clean`) is no text layer
+
+
+class NoIndependentModel(LlmUnavailable):
+    """No model is left for this reading (every configured model was used or excluded). Not transient."""
+
+
+def no_text_layer(doc, parsed) -> bool:
+    """An image, or a PDF whose extracted text is too short to check a quote against (a scan)."""
+    fmt = _format(doc)
+    return fmt == "image" or (fmt == "pdf" and (parsed is None or len(clean(parsed.text)) < MIN_TEXT))
+
+
+def model_name(llm) -> str:
+    return str(getattr(llm, "model", None) or type(llm).__name__)
+
+
+def model_chain(llm, first: str | None = None, avoid=()) -> list[str]:
+    """The models to try for one reading, in order: `first` (default: the primary), then the primary, the
+    second and the fallback models the LLM declares; never one in `avoid`, never one twice."""
+    names = [first or model_name(llm), model_name(llm), getattr(llm, "second_model", None),
+             *(getattr(llm, "fallback_models", None) or ())]
+    return [name for name in dict.fromkeys(n for n in names if n) if name not in set(avoid)]
+
+
+def model_kwargs(llm, name: str) -> dict:
+    """Name a model in the call only when it is not the LLM's own (a single-model LLM takes no `model`)."""
+    return {} if name == model_name(llm) else {"model": name}
+
+
+def ask(llm, parts: list, schema, model: str | None = None, avoid=()) -> tuple[Any, str]:
+    """One reading: (result, the model that produced it). A `RetryingLlm` retries and falls back to the
+    next model (`extract_reading`); any other LLM is asked once, on the first model of the chain."""
+    if hasattr(llm, "extract_reading"):
+        return llm.extract_reading(parts, schema, model=model, avoid=avoid)
+    names = model_chain(llm, model, avoid)
+    if not names:
+        raise NoIndependentModel("no model left for an independent reading")
+    return llm.extract(parts, schema, **model_kwargs(llm, names[0])), names[0]
+
+
+def _reading(llm, result: "LlmExtraction", data: bytes, sent: str, prompt: str | None = None,
+             model: str | None = None) -> dict:
+    """Gemini's whole reading as stored in the cache: the model that produced it, when, a hash of the bytes
+    the reading is of (the document file), what was sent, and every fact Gemini returned (unfiltered)."""
+    return {"model": model or model_name(llm),
             "read_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "sha256": hashlib.sha256(data).hexdigest(), "sent": sent,
             **({"prompt": prompt} if prompt else {}),
             "facts": [item.model_dump(mode="json") for item in result.facts]}
 
 
-def read_document_step(doc, parsed, llm) -> dict:
-    """One call: Gemini reads the whole document (PDF and image bytes as such, other types as text)
-    against the fact schema. Returns the reading to store (see `_reading`)."""
+def read_document_step(doc, parsed, llm, *, model: str | None = None, avoid=()) -> dict:
+    """One reading: Gemini reads the whole document (PDF and image bytes as such, other types as text)
+    against the fact schema. Returns the reading to store (see `_reading`). `model`: the model to start
+    with (default: the primary); `avoid`: models that must not produce this reading."""
     fmt = _format(doc)
     data = doc.path.read_bytes()
     if fmt in ("pdf", "image"):
@@ -121,9 +171,16 @@ def read_document_step(doc, parsed, llm) -> dict:
     else:
         content = data.decode("utf-8", errors="replace")
     task = DOCUMENT_TASK.format(kind=_Builder(doc, parsed or Parsed()).kind, filename=doc.filename)
-    result = llm.extract([task, content], LlmExtraction)
+    result, used = ask(llm, [task, content], LlmExtraction, model=model, avoid=avoid)
     return _reading(llm, result, data, f"{fmt} bytes" if fmt in ("pdf", "image") else "document text",
-                    prompt=PROMPT_VERSION)
+                    prompt=PROMPT_VERSION, model=used)
+
+
+def read_second_step(doc, parsed, llm, first: dict) -> dict:
+    """The independent second reading of a document with no text layer: the same schema and prompt, by a
+    model other than the one that made `first` (the second model, else the next fallback)."""
+    return read_document_step(doc, parsed, llm, model=getattr(llm, "second_model", None),
+                              avoid={first.get("model")} - {None})
 
 
 def document_reading_facts(doc, parsed, reading: dict, *, verify: bool = True) -> list[Fact]:
@@ -181,6 +238,45 @@ def _on_one_line(quote: str, lines: list[list[str]]) -> bool:
                 if position == len(tokens):
                     return True
     return False
+
+
+TWO_READINGS = "two readings"  # the locator mark of a fact both readings of a text-less document gave
+
+
+def _same_reading(a: Fact, b: Fact) -> bool:
+    """Two readings give the same fact: the same kind and person (`_agree`: names by the name rule, a
+    `field` only under the same label) and exactly the same normalised value and date (a date one reading
+    gives and the other does not is no disagreement: the established fact then carries no date)."""
+    return (_agree(a, b) and _squash(a.value or "") == _squash(b.value or "")
+            and (a.date is None or b.date is None or a.date == b.date))
+
+
+def two_readings_facts(doc, parsed, first: dict, second: dict) -> tuple[list[Fact], list[str]]:
+    """Facts of a document with no text layer from its two stored readings. A fact both give (one-to-one,
+    in reading order) is established (not unverified, not on review; its locator carries `TWO_READINGS`);
+    a counterparty or date only one reading gives is dropped from it. A fact only one reading gives is
+    kept with `needs_review=True`. A pure function of the two readings."""
+    a = document_reading_facts(doc, parsed, first)
+    b = document_reading_facts(doc, parsed, second)
+    used: set[int] = set()
+    agreed, only_one, warnings = [], [], []
+    for fact in a:
+        partner = next((i for i, other in enumerate(b) if i not in used and _same_reading(fact, other)), None)
+        if partner is None:
+            only_one.append(fact)
+            continue
+        used.add(partner)
+        other = b[partner]
+        counterparty = fact.counterparty if same_name(fact.counterparty or "", other.counterparty or "") else None
+        data = {**fact.model_dump(), "fact_id": "", "locator": f"{fact.locator} ({TWO_READINGS})",
+                "counterparty": counterparty, "date": fact.date if fact.date == other.date else None,
+                "unverified_quote": False, "needs_review": False}
+        agreed.append(Fact.model_validate(data))
+    only_one += [fact for i, fact in enumerate(b) if i not in used]
+    for fact in only_one:
+        warnings.append(f"review: only one of the two readings gives {fact.kind} "
+                        f"{fact.subject_name or fact.value!r}")
+    return agreed + [f.model_copy(update={"needs_review": True}) for f in only_one], warnings
 
 
 def complement(parser_facts: list[Fact], llm_facts: list[Fact]) -> list[Fact]:

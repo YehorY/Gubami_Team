@@ -1846,3 +1846,246 @@ def test_two_employees_in_two_columns_the_other_name_is_not_established(tmp_path
     assert not [f for f in facts if f.kind == "employee" and not f.needs_review]
     assert not [f for f in facts if f.subject_name == "Bob C. Sample" and f.kind == "employee"
                 and f.source == "llm" and not f.needs_review]
+
+
+# --- task 24: documents with no text layer are established by two independent readings ------------
+
+from auditclue.crosschecks import run_crosschecks  # noqa: E402
+
+
+class TwoModelLlm:
+    """A fake Gemini with a primary, a second and fallback models. `answers[model]` is that model's reading;
+    `failing[model]` is the error that model raises on every call. Thread-safe call log of model names."""
+
+    def __init__(self, answers: dict[str, list[dict]], failing: dict | None = None, *, model="fake-pro",
+                 second_model="fake-flash", fallback_models=("fake-spare",)):
+        import threading
+
+        self.answers, self.failing = answers, dict(failing or {})
+        self.model, self.second_model, self.fallback_models = model, second_model, list(fallback_models)
+        self.calls: list[str] = []
+        self.lock = threading.Lock()
+
+    def extract(self, parts, schema, model=None):
+        name = model or self.model
+        with self.lock:
+            self.calls.append(name)
+        if name in self.failing:
+            raise self.failing[name]
+        return schema.model_validate({"facts": self.answers.get(name, [])})
+
+
+CLAIM_FORM = """<html><head><title>Expense claim form EC-77</title></head><body>
+<div class="lk-name">Quillmere Tools Ltd</div>
+<table class="kv"><tr><th>Claim</th><td>EC-77</td></tr><tr><th>Submitted on</th><td>2025-04-24</td></tr></table>
+<table class="kv wide ruled"><tr><th>Claimant</th><td>Ann B. Example</td></tr><tr><th>Person ID</th><td>p-00001</td></tr>
+<tr><th>Approved by</th><td>Bob C. Sample (p-00002)</td></tr><tr><th>Reimbursed on</th><td>2025-04-29</td></tr></table>
+<table class="lines"><thead><tr><th>Line</th><th>Category</th><th>Merchant</th><th>Expense date</th><th>Claimed</th>
+<th>Note</th></tr></thead><tbody>
+<tr><td>1</td><td>Travel</td><td>Roadmile Rentals</td><td>2025-04-05</td><td>88.40</td><td>-</td></tr>
+</tbody></table></body></html>"""
+
+
+def receipt_reading(total="USD 63.25", merchant="Roadmile Rentals"):
+    return [{"kind": "issuer", "subject_name": merchant, "quote": merchant},
+            {"kind": "field", "label": "Receipt No.", "value": "R5550001", "quote": "Receipt No. R5550001"},
+            {"kind": "date", "label": "Date", "value": "5 April 2025", "quote": "Date 5 April 2025"},
+            {"kind": "amount", "label": "Total", "value": total, "quote": f"Total {total}"}]
+
+
+def image_doc(tmp_path: Path, name="expense_receipt-77.1.jpg") -> Document:
+    path = tmp_path / name
+    path.write_bytes(b"\xff\xd8\xff\xe0 not really a photo of a receipt")
+    return Document(document_id="doc-" + name.split(".")[0].replace("_", "-"), filename=name, path=path,
+                    content_type="image/jpeg", entry_ids=["E1"])
+
+
+def claim_doc(tmp_path: Path) -> Document:
+    return make_doc(tmp_path, "claim_form-77.html", CLAIM_FORM, "text/html")
+
+
+def settled(fact) -> bool:  # the gate's and the cross-checks' rule (no resolution needed)
+    return not fact.needs_review and not fact.unverified_quote
+
+
+def test_image_with_two_agreeing_readings_is_established_and_the_claim_check_fires(tmp_path):
+    receipt = image_doc(tmp_path)
+    llm = TwoModelLlm({"fake-pro": receipt_reading(), "fake-flash": receipt_reading()})
+    facts = read_document(receipt, STAFF, llm, cache_dir=tmp_path / "facts")
+    assert llm.calls == ["fake-pro", "fake-flash"]
+    total = only(facts, "amount")
+    assert settled(total) and total.value == "63.25" and "two readings" in total.locator
+    assert settled(only(facts, "issuer")) and only(facts, "issuer").subject_name == "Roadmile Rentals"
+    cached = read_cached(tmp_path, receipt)
+    assert cached["llm_pending"] is False and cached["llm_steps"] == ["document", "second_reading"]
+    assert {step: r["model"] for step, r in cached["llm_reading"].items()} == {"document": "fake-pro",
+                                                                               "second_reading": "fake-flash"}
+    claim = read_document(claim_doc(tmp_path), STAFF, None)
+    found = [m for m in run_crosschecks(claim + facts, None, None) if m.check == "claim_above_receipt"]
+    assert len(found) == 1 and "88.40" in found[0].description and "63.25" in found[0].description
+
+
+def test_disagreeing_amount_needs_review_and_raises_no_mismatch(tmp_path):
+    receipt = image_doc(tmp_path)
+    llm = TwoModelLlm({"fake-pro": receipt_reading("USD 63.25"), "fake-flash": receipt_reading("USD 68.25")})
+    facts = read_document(receipt, STAFF, llm, cache_dir=tmp_path / "facts")
+    totals = [f for f in facts if f.kind == "amount"]
+    assert totals and not any(settled(f) for f in totals)
+    assert settled(only(facts, "issuer"))  # what the two readings agree on is still established
+    claim = read_document(claim_doc(tmp_path), STAFF, None)
+    assert not [m for m in run_crosschecks(claim + facts, None, None) if m.check == "claim_above_receipt"]
+
+
+def test_readings_agree_on_names_by_the_name_rule_and_on_dates_exactly(tmp_path):
+    receipt = image_doc(tmp_path)
+    first = receipt_reading() + [{"kind": "claimed_by", "subject_name": "Ann B. Example", "quote": "Ann B. Example"}]
+    second = receipt_reading() + [{"kind": "claimed_by", "subject_name": "ann b.  example", "quote": "ann b. example"}]
+    second[2] = {**second[2], "value": "6 April 2025"}
+    facts = read_document(receipt, STAFF, TwoModelLlm({"fake-pro": first, "fake-flash": second}))
+    claimants = [f for f in facts if f.kind == "claimed_by"]
+    assert len(claimants) == 1 and settled(claimants[0]) and claimants[0].person_id == "p-00001"
+    assert not any(settled(f) for f in facts if f.kind == "date")
+
+
+def test_one_reading_missing_leaves_the_image_pending_and_the_next_run_completes_it(tmp_path):
+    receipt = image_doc(tmp_path)
+    broken = TwoModelLlm({"fake-pro": receipt_reading()},
+                         failing={"fake-flash": ValueError("400 bad"), "fake-spare": ValueError("400 bad")})
+    facts = read_document(receipt, STAFF, broken, cache_dir=tmp_path / "facts")
+    cached = read_cached(tmp_path, receipt)
+    assert cached["llm_pending"] is True and set(cached["llm_reading"]) == {"document"}
+    assert facts and not any(settled(f) for f in facts)
+    llm = TwoModelLlm({"fake-pro": receipt_reading(), "fake-flash": receipt_reading()})
+    facts = read_document(receipt, STAFF, llm, cache_dir=tmp_path / "facts")
+    assert llm.calls == ["fake-flash"] and settled(only(facts, "amount"))
+    assert read_cached(tmp_path, receipt)["llm_pending"] is False
+
+
+def test_an_llm_with_a_single_model_gives_no_second_reading(tmp_path):
+    receipt = image_doc(tmp_path)
+    facts = read_document(receipt, STAFF, FakeLlm(receipt_reading()), cache_dir=tmp_path / "facts")
+    cached = read_cached(tmp_path, receipt)
+    assert cached["llm_pending"] is True and set(cached["llm_reading"]) == {"document"}
+    assert only(facts, "amount").unverified_quote is True
+
+
+def test_image_only_pdf_is_read_twice(tmp_path):
+    doc = blank_pdf_doc(tmp_path)
+    reading = [{"kind": "amount", "label": "Total", "quote": "Total 5.00", "value": "5.00"}]
+    llm = TwoModelLlm({"fake-pro": reading, "fake-flash": reading})
+    facts = read_document(doc, PEOPLE, llm, cache_dir=tmp_path / "facts")
+    assert llm.calls == ["fake-pro", "fake-flash"] and settled(only(facts, "amount"))
+
+
+def test_text_documents_keep_the_parser_and_gemini_rule(tmp_path):
+    doc = fixture_doc("supplier_invoice-28949")
+    gemini = [{"kind": "approved_by", "subject_name": "Someone Q. Invented", "quote": "Someone Q. Invented"}]
+    two = TwoModelLlm({"fake-pro": gemini, "fake-flash": gemini})
+    with_two = read_document(doc, PEOPLE, two, cache_dir=tmp_path / "two")
+    with_one = read_document(doc, PEOPLE, FakeLlm(gemini), cache_dir=tmp_path / "one")
+    assert two.calls == ["fake-pro"]
+    assert set(json.loads((tmp_path / "two" / f"{doc.document_id}.json").read_text())["llm_reading"]) == {"document"}
+    assert [f.model_dump() for f in with_two] == [f.model_dump() for f in with_one]
+
+
+def test_a_429_after_the_retries_falls_back_to_the_next_model(tmp_path, monkeypatch):
+    monkeypatch.setattr(reader, "_sleep", lambda seconds: None)
+    receipt = image_doc(tmp_path)
+    llm = TwoModelLlm({"fake-flash": receipt_reading(), "fake-spare": receipt_reading()},
+                      failing={"fake-pro": Http429("429 RESOURCE_EXHAUSTED")})
+    budget = reader._LlmBudget(llm, 100)
+    facts = read_document(receipt, STAFF, reader.RetryingLlm(budget), cache_dir=tmp_path / "facts")
+    assert llm.calls == ["fake-pro"] * 3 + ["fake-flash", "fake-spare"]  # two retries, then the next models
+    models = {step: r["model"] for step, r in read_cached(tmp_path, receipt)["llm_reading"].items()}
+    assert models == {"document": "fake-flash", "second_reading": "fake-spare"}  # never one model twice
+    assert settled(only(facts, "amount")) and budget.calls == 5
+
+
+def test_every_model_failing_leaves_the_document_pending(tmp_path, monkeypatch):
+    monkeypatch.setattr(reader, "_sleep", lambda seconds: None)
+    receipt = image_doc(tmp_path)
+    error = Http503("503 UNAVAILABLE")
+    llm = TwoModelLlm({}, failing={"fake-pro": error, "fake-flash": error, "fake-spare": error})
+    read_document(receipt, STAFF, reader.RetryingLlm(llm), cache_dir=tmp_path / "facts")
+    cached = read_cached(tmp_path, receipt)
+    assert cached["llm_pending"] is True and cached["llm_error"] == "Http503" and not cached["llm_reading"]
+    assert len(llm.calls) == 9
+
+
+def test_the_call_budget_also_caps_the_fallback_models(tmp_path, monkeypatch):
+    monkeypatch.setattr(reader, "_sleep", lambda seconds: None)
+    receipt = image_doc(tmp_path)
+    llm = TwoModelLlm({}, failing={"fake-pro": Http429("429"), "fake-flash": Http429("429")})
+    budget = reader._LlmBudget(llm, 4)
+    read_document(receipt, STAFF, reader.RetryingLlm(budget), cache_dir=tmp_path / "facts")
+    assert len(llm.calls) == 4 and read_cached(tmp_path, receipt)["llm_pending"] is True
+
+
+def test_two_readings_reconcile_again_offline_with_the_same_result(tmp_path, monkeypatch):
+    receipt = image_doc(tmp_path)
+    second = receipt_reading("USD 68.25") + [{"kind": "address", "value": "1 Mill Lane", "quote": "1 Mill Lane"}]
+    llm = TwoModelLlm({"fake-pro": receipt_reading(), "fake-flash": second})
+    first_run = read_document(receipt, STAFF, llm, cache_dir=tmp_path / "facts")
+    monkeypatch.setattr(reader, "READER_VERSION", reader.READER_VERSION + 1)
+    again = read_document(receipt, STAFF, ExplodingLlm(), cache_dir=tmp_path / "facts")
+    assert [f.model_dump() for f in again] == [f.model_dump() for f in first_run] and len(llm.calls) == 2
+    from auditclue.reader_llm import two_readings_facts
+
+    cached = read_cached(tmp_path, receipt)
+    runs = {json.dumps([f.model_dump() for f in two_readings_facts(
+        receipt, None, cached["llm_reading"]["document"], cached["llm_reading"]["second_reading"])[0]])
+        for _ in range(3)}
+    assert len(runs) == 1
+
+
+def test_image_reading_in_a_concurrent_run_counts_two_calls(tmp_path, monkeypatch):
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    documents = tmp_path / "practice" / "documents"
+    documents.mkdir(parents=True)
+    receipt = image_doc(documents)
+    stored = documents / f"{receipt.document_id}__{receipt.filename}"
+    receipt.path.rename(stored)
+    (tmp_path / "practice" / "state").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "practice" / "state" / "pbc.jsonl").write_text(json.dumps(
+        {"entry_ids": ["E1"], "units": 1, "status": "ready", "documents": [
+            {"document_id": receipt.document_id, "filename": receipt.filename, "content_type": "image/jpeg",
+             "download_path": "/x", "sha256": None}]}) + "\n")
+    llm = TwoModelLlm({"fake-pro": receipt_reading(), "fake-flash": receipt_reading()})
+    facts = read_all("practice", STAFF, llm, llm_workers=2)
+    assert sorted(llm.calls) == ["fake-flash", "fake-pro"] and settled(only(facts, "amount"))
+
+
+def test_a_first_reading_made_with_an_older_prompt_is_read_again_before_the_two_count(tmp_path):
+    receipt = image_doc(tmp_path)
+    read_document(receipt, STAFF, TwoModelLlm({"fake-pro": receipt_reading(), "fake-flash": receipt_reading()}),
+                  cache_dir=tmp_path / "facts")
+    path = tmp_path / "facts" / f"{receipt.document_id}.json"
+    cached = json.loads(path.read_text())
+    del cached["llm_reading"]["document"]["prompt"]  # as stored by an earlier reader
+    cached["reader_version"] = 0
+    path.write_text(json.dumps(cached))
+    offline = read_document(receipt, STAFF, None, cache_dir=tmp_path / "facts")
+    assert not any(settled(f) for f in offline) and read_cached(tmp_path, receipt)["llm_pending"] is True
+    llm = TwoModelLlm({"fake-pro": receipt_reading(), "fake-flash": receipt_reading()})
+    facts = read_document(receipt, STAFF, llm, cache_dir=tmp_path / "facts")
+    assert llm.calls == ["fake-pro"] and settled(only(facts, "amount"))
+    stored = read_cached(tmp_path, receipt)
+    from auditclue.reader_llm import PROMPT_VERSION
+
+    assert stored["llm_pending"] is False and stored["llm_reading"]["document"]["prompt"] == PROMPT_VERSION
+
+
+def test_a_failed_re_reading_keeps_the_older_first_reading(tmp_path):
+    receipt = image_doc(tmp_path)
+    read_document(receipt, STAFF, TwoModelLlm({"fake-pro": receipt_reading(), "fake-flash": receipt_reading()}),
+                  cache_dir=tmp_path / "facts")
+    path = tmp_path / "facts" / f"{receipt.document_id}.json"
+    cached = json.loads(path.read_text())
+    del cached["llm_reading"]["document"]["prompt"]
+    cached["reader_version"] = 0
+    path.write_text(json.dumps(cached))
+    broken = TwoModelLlm({}, failing={"fake-pro": ValueError("400 bad"), "fake-spare": ValueError("400 bad")})
+    read_document(receipt, STAFF, broken, cache_dir=tmp_path / "facts")
+    stored = read_cached(tmp_path, receipt)
+    assert stored["llm_pending"] is True and set(stored["llm_reading"]) == {"document", "second_reading"}
+    assert "prompt" not in stored["llm_reading"]["document"]

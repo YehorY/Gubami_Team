@@ -61,7 +61,9 @@ def test_falls_back_to_next_key_on_quota_error():
     assert client.extract(["x"], Answer).text == "ok"
     assert [entry[0] for entry in log] == ["key-one", "key-two"]
     assert client.extract(["y"], Answer).text == "ok"
-    assert log[-1][0] == "key-two"  # stays on the working key
+    assert log[-1][0] == "key-two"  # the next request starts on the next key and it works
+    assert client.extract(["z"], Answer).text == "ok"
+    assert [entry[0] for entry in log[-2:]] == ["key-one", "key-two"]  # key-one is tried again, then key-two
 
 
 def test_all_keys_exhausted_raises_without_leaking_keys():
@@ -152,3 +154,67 @@ def test_default_client_has_a_request_timeout(monkeypatch):
     monkeypatch.setattr(google.genai, "Client", Client)
     gemini._default_factory("key-x")
     assert seen["http_options"]["timeout"] >= 60_000
+
+
+# --- task 24: key rotation, configurable models --------------------------------------------------
+
+
+def test_keys_rotate_per_request_instead_of_latching_on_one():
+    log = []
+    client = GeminiClient(SETTINGS, client_factory=factory(log))
+    for _ in range(4):
+        client.extract(["x"], Answer)
+    assert [entry[0] for entry in log] == ["key-one", "key-two", "key-one", "key-two"]
+
+
+def test_rotation_is_even_across_threads():
+    import threading
+
+    log = []
+    client = GeminiClient(SETTINGS, client_factory=factory(log))
+    threads = [threading.Thread(target=client.extract, args=(["x"], Answer)) for _ in range(10)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    keys = [entry[0] for entry in log]
+    assert keys.count("key-one") == keys.count("key-two") == 5
+
+
+def test_models_are_configurable_and_a_request_may_name_one():
+    from auditclue.config import Settings
+
+    settings = Settings(token="t", gemini_keys=["key-one"], gemini_model="model-alpha",
+                        gemini_second_model="model-beta", gemini_fallback_models=["model-gamma"])
+    log = []
+    client = GeminiClient(settings, client_factory=factory(log))
+    assert (client.model, client.second_model, client.fallback_models) == ("model-alpha", "model-beta",
+                                                                          ["model-gamma"])
+    client.extract(["x"], Answer)
+    client.extract(["x"], Answer, model="model-gamma")
+    assert [entry[1] for entry in log] == ["model-alpha", "model-gamma"]
+    assert GeminiClient(settings, model="model-delta", client_factory=factory([])).model == "model-delta"
+
+
+def test_default_models_are_two_different_models():
+    client = GeminiClient(SETTINGS, client_factory=factory([]))
+    assert client.model == DEFAULT_MODEL and client.second_model and client.second_model != client.model
+    assert client.model not in client.fallback_models and client.second_model not in client.fallback_models
+
+
+def test_models_come_from_the_environment(tmp_path, monkeypatch):
+    from auditclue.config import load_settings
+
+    for name in ("GEMINI_MODEL", "GEMINI_SECOND_MODEL", "GEMINI_FALLBACK_MODELS"):
+        monkeypatch.delenv(name, raising=False)
+    env = tmp_path / ".env"
+    env.write_text("GEMINI_API_KEY=invented-key\nGEMINI_MODEL=model-alpha\nGEMINI_SECOND_MODEL=model-beta\n"
+                   "GEMINI_FALLBACK_MODELS=model-gamma, model-delta\n")
+    settings = load_settings(env)
+    assert (settings.gemini_model, settings.gemini_second_model) == ("model-alpha", "model-beta")
+    assert settings.gemini_fallback_models == ["model-gamma", "model-delta"]
+    plain = tmp_path / "plain.env"
+    plain.write_text("GEMINI_API_KEY=invented-key\n")
+    defaults = load_settings(plain)
+    assert defaults.gemini_model == DEFAULT_MODEL and defaults.gemini_second_model != DEFAULT_MODEL
+    assert "invented-key" not in repr(settings)

@@ -4,7 +4,9 @@ HTML, CSV and text PDFs are parsed in code (reader_html / reader_csv / reader_pd
 values, tables and messages; reader_common maps labels to fact kinds). Gemini reads a document the
 code cannot read (no usable labels: scanned or unknown PDF, images, unknown types), one the parser
 was unsure about, every PDF (reconciled with the parser under strict agreement), and free-text
-message bodies. Facts are cached per document in `data/<dataset>/state/facts/<document_id>.json`,
+message bodies. A document with no text layer (an image, a scanned PDF) is read twice, by two
+different models, and a fact is established only where the two readings agree (reader_llm.
+two_readings_facts). Facts are cached per document in `data/<dataset>/state/facts/<document_id>.json`,
 together with Gemini's whole reading (`llm_reading`: model, time, sha256 of the bytes read, every
 fact returned); facts are a pure function of the parser's output and that reading, so a new reader
 version re-reconciles with no call. LLM steps run concurrently (`--llm-workers`, default 6).
@@ -53,25 +55,32 @@ from auditclue.reader_facts import (
 )
 from auditclue.reader_html import parse_html
 from auditclue.reader_llm import (
+    SECOND_STEP,
     LlmFact,
+    NoIndependentModel,
     _format,
     _squash,
     attributed_to,
     complement,
     document_reading_facts,
     message_reading_facts,
+    model_chain,
+    model_kwargs,
     names_person,
+    no_text_layer,
     read_document_step,
     read_messages_step,
+    read_second_step,
     reconcile,
+    two_readings_facts,
 )
 from auditclue.reader_pdf import parse_pdf_text, pdf_pages
 
 __all__ = ["READER_VERSION", "Fact", "PeopleLike", "PersonLike", "PersonResolver", "doc_kind", "is_signatory",
            "normalise_amount", "normalise_date", "read_all", "read_document"]
 
-READER_VERSION = 9
-LLM_STEPS = ("document", "messages")
+READER_VERSION = 10
+LLM_STEPS = ("document", SECOND_STEP, "messages")
 DEFAULT_LLM_WORKERS = 6
 LLM_RETRIES = 2  # more tries per document after a 429, a 5xx or a timeout
 LLM_BACKOFF_SECONDS = 5.0
@@ -114,7 +123,11 @@ def _combine(doc: Document, parsed: Parsed | None, builder: _Builder, readings: 
     """The document's facts from the parser's facts and Gemini's stored readings. A pure function: a new
     parser (or reader version) gives its facts again from the same stored readings, with no call."""
     facts, notes = builder.facts, []
-    if "document" in needed and "document" in readings:
+    if SECOND_STEP in needed and _paired(readings):
+        # no text layer: the two independent readings establish what both give
+        both, notes = two_readings_facts(doc, parsed, readings["document"], readings[SECOND_STEP])
+        facts = complement(facts, both)
+    elif "document" in needed and "document" in readings:
         document_facts = document_reading_facts(doc, parsed, readings["document"])
         if reconciling:
             whole = document_reading_facts(doc, parsed, readings["document"], verify=False)
@@ -131,6 +144,14 @@ def _combine(doc: Document, parsed: Parsed | None, builder: _Builder, readings: 
     message_facts = (message_reading_facts(doc, parsed, readings["messages"])
                      if "messages" in needed and "messages" in readings and parsed is not None else [])
     return facts + message_facts, notes
+
+
+def _paired(readings: dict) -> bool:
+    """Both readings of a document with no text layer are stored, made with the same prompt (the same
+    schema and system prompt are sent on every call). A first reading made with an older prompt is
+    read again before the two count."""
+    return ("document" in readings and SECOND_STEP in readings
+            and readings["document"].get("prompt") == readings[SECOND_STEP].get("prompt"))
 
 
 def _extract(doc: Document, llm, readings: dict | None = None) -> _Result:
@@ -151,24 +172,38 @@ def _extract(doc: Document, llm, readings: dict | None = None) -> _Result:
     # controller ruling: every PDF is read by the parser AND Gemini, and the two are reconciled
     reconciling = unsure or is_pdf
     needed = {"document"} if not usable or reconciling else set()
+    needed |= {"document", SECOND_STEP} if no_text_layer(doc, parsed) else set()
     needed |= {"messages"} if parsed is not None and any(m.body for m in parsed.messages) else set()
     readings = dict(readings or {})
     error = None
+    stale = None
+    if SECOND_STEP in needed and "document" in readings and SECOND_STEP in readings and not _paired(readings) \
+            and llm is not None:
+        stale = readings.pop("document")  # made with another prompt than the second reading: read it again
     missing = [step for step in LLM_STEPS if step in needed and step not in readings]
     if missing and llm is not None:
         try:
             for step in missing:
-                reader_step = read_document_step if step == "document" else read_messages_step
-                readings[step] = reader_step(doc, parsed, llm)
+                if step == SECOND_STEP:
+                    readings[step] = read_second_step(doc, parsed, llm, readings["document"])
+                elif step == "document" and SECOND_STEP in readings:
+                    readings[step] = read_document_step(doc, parsed, llm,
+                                                        avoid={readings[SECOND_STEP].get("model")} - {None})
+                else:
+                    reader_step = read_document_step if step == "document" else read_messages_step
+                    readings[step] = reader_step(doc, parsed, llm)
         except LlmUnavailable as failure:
             error = type(failure).__name__
         except Exception as failure:  # noqa: BLE001 - one failing call must not stop a run over thousands of documents
             error = type(failure).__name__
             print(f"LLM failed on {doc.document_id} ({error}: {str(failure)[:200]}); left pending", file=sys.stderr)
+    if stale is not None and "document" not in readings:
+        readings["document"] = stale  # the new reading failed: keep the old one
     facts, notes = _combine(doc, parsed, builder, readings, needed, reconciling, is_pdf)
     done = needed & set(readings)
-    return _Result(facts, pending=not needed <= done, used=bool(done), warnings=warnings + notes, parsed=parsed,
-                   steps=sorted(done), readings=readings, error=error)
+    unpaired = SECOND_STEP in needed and not _paired(readings)
+    return _Result(facts, pending=not needed <= done or unpaired, used=bool(done), warnings=warnings + notes,
+                   parsed=parsed, steps=sorted(done), readings=readings, error=error)
 
 
 def _sha256(path: Path) -> str:
@@ -259,49 +294,77 @@ def read_document(doc: Document, people: PeopleLike | None, llm=None, *, cache_d
     return facts
 
 
-class _LlmBudget:
-    """Counts LLM calls (thread-safe) and lets at most `limit` through, then reports the LLM unavailable."""
+class _Wrapper:
+    """Passes the wrapped LLM's models through (`model`, `second_model`, `fallback_models`)."""
+
+    llm = None
+
+    @property
+    def model(self):
+        return getattr(self.llm, "model", None) or type(self.llm).__name__
+
+    @property
+    def second_model(self):
+        return getattr(self.llm, "second_model", None)
+
+    @property
+    def fallback_models(self):
+        return list(getattr(self.llm, "fallback_models", None) or ())
+
+
+class _LlmBudget(_Wrapper):
+    """Counts LLM calls (thread-safe) and lets at most `limit` through, then reports the LLM unavailable.
+    Every try counts, also a retry and a try on a fallback model."""
 
     def __init__(self, llm, limit: float):
         self.llm, self.limit, self.calls = llm, limit, 0
         self._lock = threading.Lock()
 
-    @property
-    def model(self):
-        return getattr(self.llm, "model", None) or type(self.llm).__name__
-
-    def extract(self, parts, schema):
+    def extract(self, parts, schema, **kwargs):
         with self._lock:
             if self.calls >= self.limit:
                 raise LlmUnavailable("LLM call budget for this run is spent")
             self.calls += 1
-        return self.llm.extract(parts, schema)
+        return self.llm.extract(parts, schema, **kwargs)
 
 
 _sleep = time.sleep
 
 
-class RetryingLlm:
-    """At most `retries` more tries (for one document) after a 429, a 5xx or a timeout, with a short
-    backoff. The client's own key fallback on 429 happens inside each try."""
+class RetryingLlm(_Wrapper):
+    """One reading of one document: at most `retries` more tries on a model after a 429, a 5xx or a
+    timeout, with a short backoff; then the next model of the chain (primary, second, fallbacks; see
+    `reader_llm.model_chain`) with the same retries. The client's own key rotation on 429 happens inside
+    each try. Any other error, or a spent call budget, ends the reading at once. A model that failed
+    after its retries is not tried again for this document (its second reading goes straight on)."""
 
     def __init__(self, llm, retries: int = LLM_RETRIES, backoff: float = LLM_BACKOFF_SECONDS):
-        self.llm, self.retries_left, self.backoff, self.used = llm, retries, backoff, 0
+        self.llm, self.retries, self.backoff = llm, retries, backoff
+        self.failed_models: set[str] = set()
 
-    @property
-    def model(self):
-        return getattr(self.llm, "model", None) or type(self.llm).__name__
+    def extract(self, parts, schema, model: str | None = None):
+        return self.extract_reading(parts, schema, model=model)[0]
 
-    def extract(self, parts, schema):
-        while True:
-            try:
-                return self.llm.extract(parts, schema)
-            except Exception as error:
-                if self.retries_left <= 0 or not is_transient(error):
-                    raise
-                self.retries_left -= 1
-                _sleep(self.backoff * 2 ** self.used)
-                self.used += 1
+    def extract_reading(self, parts, schema, *, model: str | None = None, avoid=()):
+        """(result, the model that produced it)."""
+        names = model_chain(self.llm, model, set(avoid) | self.failed_models)
+        if not names:
+            raise NoIndependentModel("no model left for an independent reading")
+        for position, name in enumerate(names):
+            tries = 0
+            while True:
+                try:
+                    return self.llm.extract(parts, schema, **model_kwargs(self.llm, name)), name
+                except Exception as error:
+                    if not is_transient(error):
+                        raise
+                    if tries >= self.retries:
+                        self.failed_models.add(name)
+                        if position == len(names) - 1:
+                            raise
+                        break  # the next model
+                    _sleep(self.backoff * 2 ** tries)
+                    tries += 1
 
 
 def held_documents(dataset: str) -> list[Document]:

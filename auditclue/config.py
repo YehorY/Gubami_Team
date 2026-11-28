@@ -12,6 +12,12 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 DATASETS = ("practice", "final")
 CASE_SUBDIRS = ("raw", "records", "documents", "db", "state")
 DEFAULT_BASE_URL = "https://audit-clue.exe.xyz"
+# Gemini models (all listed for this key on 28 Nov). The primary reads every document; a document with no
+# text layer (photo, scan) is read a second time by a DIFFERENT model; on 429/5xx/timeout after the
+# retries a reading falls back to the next model of [primary, second, *fallbacks] it has not used.
+DEFAULT_GEMINI_MODEL = "gemini-3.1-pro-preview"  # an explicit name: the -latest aliases 404 on some API versions
+DEFAULT_GEMINI_SECOND_MODEL = "gemini-3.8-flash"
+DEFAULT_GEMINI_FALLBACK_MODELS = ("gemini-3.5-flash", "gemini-2.5-pro")
 
 
 class Settings(BaseModel):
@@ -21,6 +27,9 @@ class Settings(BaseModel):
     gemini_keys: list[str] = Field(repr=False)
     base_url: str = DEFAULT_BASE_URL
     tavily_key: str = Field(default="", repr=False)
+    gemini_model: str = DEFAULT_GEMINI_MODEL
+    gemini_second_model: str = DEFAULT_GEMINI_SECOND_MODEL
+    gemini_fallback_models: list[str] = Field(default_factory=lambda: list(DEFAULT_GEMINI_FALLBACK_MODELS))
     # Second factor for the auditor's accusation batch (auditclue.api). "offline" is the default;
     # "vonage" sends a real SMS through Vonage Verify v2 and must be chosen explicitly.
     twofa_mode: Literal["offline", "vonage"] = "offline"
@@ -44,6 +53,10 @@ def load_settings(env_path: Path | None = None) -> Settings:
         gemini_keys=[key for key in keys if key],
         base_url=values.get("AUDIT_CLUE_BASE_URL") or DEFAULT_BASE_URL,
         tavily_key=values.get("TAVILY_API_KEY", ""),
+        gemini_model=values.get("GEMINI_MODEL") or DEFAULT_GEMINI_MODEL,
+        gemini_second_model=values.get("GEMINI_SECOND_MODEL") or DEFAULT_GEMINI_SECOND_MODEL,
+        gemini_fallback_models=[name.strip() for name in values["GEMINI_FALLBACK_MODELS"].split(",") if name.strip()]
+        if values.get("GEMINI_FALLBACK_MODELS") else list(DEFAULT_GEMINI_FALLBACK_MODELS),
         twofa_mode=values.get("AUDIT_CLUE_TWOFA") or "offline",
         vonage_api_key=values.get("VONAGE_API_KEY", ""),
         vonage_api_secret=values.get("VONAGE_API_SECRET", ""),

@@ -1,8 +1,11 @@
 """Gemini client for structured extraction. It reads documents; it never judges anyone.
 
-Keys come from `Settings.gemini_keys` (first key first); on a 429 / quota error the client moves to
-the next key and stays there. Keys are never printed, logged or put in exception messages.
-One client may be shared by several threads (the reader runs its LLM steps concurrently).
+Keys come from `Settings.gemini_keys` and rotate per request (request n starts on key n mod k); on a
+429 / quota error the request moves on to the next key. Keys are never printed, logged or put in
+exception messages. One client may be shared by several threads (the reader runs its LLM steps
+concurrently). Models come from Settings (`gemini_model`, `gemini_second_model`,
+`gemini_fallback_models`); a request may name one (`extract(..., model=...)`). Falling back to another
+model after a request's retries is the reader's job (reader.RetryingLlm), so it knows which model read.
 """
 
 import threading
@@ -11,9 +14,9 @@ from typing import Any
 
 from pydantic import BaseModel
 
-from auditclue.config import Settings
+from auditclue.config import DEFAULT_GEMINI_MODEL, Settings
 
-DEFAULT_MODEL = "gemini-3.1-pro-preview"  # an explicit name: the -latest aliases 404 on some API versions
+DEFAULT_MODEL = DEFAULT_GEMINI_MODEL  # an explicit name: the -latest aliases 404 on some API versions
 REQUEST_TIMEOUT_MS = 240_000  # one document read; a hung request must not hold a worker for ever
 
 SYSTEM_PROMPT = """You read company documents for an audit and extract facts as structured data.
@@ -76,16 +79,18 @@ class GeminiClient:
         self,
         settings: Settings,
         *,
-        model: str = DEFAULT_MODEL,
+        model: str | None = None,
         client_factory: Callable[[str], Any] | None = None,
     ):
         if not settings.gemini_keys:
             raise ValueError("no Gemini API key configured (GEMINI_API_KEY)")
-        self.model = model
+        self.model = model or settings.gemini_model
+        self.second_model = settings.gemini_second_model
+        self.fallback_models = list(settings.gemini_fallback_models)
         self._keys = list(settings.gemini_keys)
         self._factory = client_factory or _default_factory
         self._clients: dict[int, Any] = {}
-        self._current = 0
+        self._requests = 0
         self._lock = threading.Lock()
 
     def __repr__(self) -> str:
@@ -97,7 +102,7 @@ class GeminiClient:
                 self._clients[index] = self._factory(self._keys[index])
             return self._clients[index]
 
-    def extract(self, parts: list, schema: type[BaseModel]) -> BaseModel:
+    def extract(self, parts: list, schema: type[BaseModel], *, model: str | None = None) -> BaseModel:
         from google.genai import types
 
         contents = [self._part(part, types) for part in parts]
@@ -107,17 +112,19 @@ class GeminiClient:
             response_schema=schema,
             temperature=0.0,
         )
-        for index in range(self._current, len(self._keys)):
+        with self._lock:
+            start = self._requests % len(self._keys)
+            self._requests += 1
+        for step in range(len(self._keys)):
+            index = (start + step) % len(self._keys)
             try:
                 response = self._client(index).models.generate_content(
-                    model=self.model, contents=contents, config=config
+                    model=model or self.model, contents=contents, config=config
                 )
             except Exception as error:  # noqa: BLE001 - the SDK raises several error types
                 if _is_quota_error(error):
                     continue
                 raise
-            with self._lock:
-                self._current = max(self._current, index)
             parsed = getattr(response, "parsed", None)
             if isinstance(parsed, schema):
                 return parsed
