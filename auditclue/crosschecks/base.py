@@ -34,6 +34,9 @@ SETTLEMENT = "final settlement: one severance or final pay shortly after leaving
 REHIRE = "documented re-hire or extension: check the HR actions and the personnel file"
 CHANGE_REQUEST = "authorised request: check the change request (form, ticket, call-back) behind the change"
 SPLIT = "split or partial payment: check for further bank rows, fees or currency conversion"
+SETTLEMENT_RUN = ("status set to active to process an approved final settlement: confirm it was set back and nothing "
+                  "was paid after")
+NOT_LATE = "declared after onboarding but before any payment: confirm the timing against the disclosures policy"
 
 # People who DID something on a document (the lead candidates); every other role is context.
 ACTING_KINDS = frozenset({
@@ -50,9 +53,87 @@ PLAIN_DECIMAL = re.compile(r"^-?\d+(\.\d+)?$")  # the reader's normalised amount
 TOTAL_WORDS = (("net",), ("total",), ("amount", "due", "debited", "credited"))  # by priority
 NOT_TOTAL_WORDS = ("deduction", "sub", "tax")
 PAYMENT_DATE_WORDS = ("value", "payment", "pay date", "paid", "reimburs", "settle")
-LEAVING_WORDS = ("leave", "leaver", "left", "terminat", "exit")
-ACTIVE_WORDS = ("active", "reinstat")
-REHIRE_WORDS = ("hire", "reinstat", "extension")
+# Whole-word vocabularies (matched on word tokens, never substrings: "inactive" is not "active").
+LEAVING_STATUS = {"leaver", "left", "terminated", "termination", "resigned", "dismissed", "retired", "exited"}
+ACTIVE_STATUS = {"active", "reinstated", "rehired"}
+LEAVING_ACTIONS = {"termination", "terminated", "resignation", "dismissal", "retirement", "leaver", "redundancy"}
+REHIRE_ACTIONS = {"rehire", "rehired", "reinstatement", "reinstated", "reengagement", "extension"}
+SETTLEMENT_ACTIONS = {"severance", "settlement", "final"}
+NEGATED_ACTIONS = {"withdrawn", "withdraw", "cancelled", "canceled", "rescinded", "reversed", "revoked", "void"}
+# A label defines leaving only when it is a leave/termination date, not a leave of absence ("Parental leave from").
+LEAVING_LABELS = ({"leave", "date"}, {"leaving", "date"}, {"termination", "date"}, {"termination"},
+                  {"last", "working", "day"})
+# Knowledge: what a message must be about to count as the person having been told of the contradiction.
+CLAIM_TOPIC = ({"receipt", "receipts"}, {"differ", "differs", "different", "mismatch", "exceeds", "higher", "more"})
+SIGNED_TOPIC = ({"signed", "sign", "accepted", "received"}, {"myself", "himself", "herself", "themselves", "own"})
+
+
+def words(text: str | None) -> set[str]:
+    """Lower-case word tokens (letters only): 'payroll_status' -> {'payroll', 'status'}."""
+    return set(re.findall(r"[a-z]+", (text or "").casefold()))
+
+
+def leaving_label(label: str | None) -> bool:
+    return words(label) in [set(w) for w in LEAVING_LABELS]
+
+
+def about(text: str | None, topic: tuple[set[str], ...]) -> bool:
+    """True when the text has at least one word from every group of the topic."""
+    tokens = words(text)
+    return all(tokens & group for group in topic)
+
+
+# --- severity ----------------------------------------------------------------------------------
+# Every check scores a mismatch from three explicit components (the confirmed pattern so far is all three):
+#   contradiction  0..1  a document contradicts the booking or another document about money, quantity,
+#                        account or date (strength of the contradiction; 0 = none)
+#   benefit        bool  a person the documents identify exactly is paid, reimbursed or owns the counterparty
+#   knowledge      bool  a statement or message shows that person was told, or said, something inconsistent
+# plus, for patterns without a contradiction, `conduct` (the base of a conduct-only pattern), `adjust`
+# (negative signals: shared household, own account, reversal...) and `explained` (an approved action, a
+# recorded reason, a valid delegation or a timely disclosure accounts for it). Combination:
+#   contradiction + benefit + knowledge  0.80 .. 0.95
+#   contradiction + benefit              0.60 .. 0.75
+#   contradiction + knowledge            0.50 .. 0.65
+#   contradiction only                   0.30 .. 0.50
+#   no contradiction: conduct (capped at CONDUCT_CAP), +0.15 with benefit (cap 0.60), +0.10 with knowledge
+#   explained                            capped at EXPLAINED_CAP
+CONDUCT_CAP = 0.45
+EXPLAINED_CAP = 0.35
+
+
+@dataclass
+class Severity:
+    contradiction: float = 0.0
+    benefit: bool = False
+    knowledge: bool = False
+    conduct: float = 0.0
+    adjust: float = 0.0
+    explained: bool = False
+
+    def score(self) -> float:
+        c = max(0.0, min(1.0, self.contradiction))
+        if c > 0:
+            if self.benefit and self.knowledge:
+                s = 0.80 + 0.15 * c
+            elif self.benefit:
+                s = 0.60 + 0.15 * c
+            elif self.knowledge:
+                s = 0.50 + 0.15 * c
+            else:
+                s = 0.30 + 0.20 * c
+        else:
+            s = min(self.conduct, CONDUCT_CAP) + (0.10 if self.knowledge else 0.0)
+            s = min(s + 0.15, 0.60) if self.benefit else min(s, CONDUCT_CAP)
+        s += self.adjust
+        if self.explained:
+            s = min(s, EXPLAINED_CAP)
+        return round(max(0.01, min(1.0, s)), 3)
+
+    def components(self) -> dict:
+        return {"contradiction": round(self.contradiction, 3), "benefit": self.benefit, "knowledge": self.knowledge,
+                "explained": self.explained, "conduct_only": self.contradiction <= 0,
+                "conduct": round(self.conduct, 3), "adjust": round(self.adjust, 3)}
 
 
 class Mismatch(BaseModel):
@@ -72,6 +153,7 @@ class Mismatch(BaseModel):
     description: str
     innocent_checks: list[str] = Field(default_factory=list)
     severity_hint: float = Field(ge=0.0, le=1.0)
+    severity_components: dict = Field(default_factory=dict)  # see Severity: contradiction, benefit, knowledge, ...
 
 
 @dataclass
@@ -258,6 +340,21 @@ class Ledger:
             f"AND posting_date >= toDate({self._q(row['posting_date'])}) AND (match(memo, {pattern}){same_doc}) "
             f"ORDER BY posting_date, entry_number LIMIT 5")
         return [r["entry_number"] for r in found]
+
+    def entries_mentioning(self, token: str, after: date) -> list[dict]:
+        """Ledger entries after a date whose memo names the token as a whole word (e.g. an employee number)."""
+        pattern = self._q(r"(^|[^0-9A-Za-z])" + re.escape(token) + r"($|[^0-9A-Za-z])")
+        rows = self._query(f"SELECT entry_number, toString(posting_date) AS day, memo FROM entries "
+                           f"WHERE posting_date > toDate({self._q(after.isoformat())}) AND match(memo, {pattern}) "
+                           f"ORDER BY entries.posting_date, entry_number LIMIT 20")
+        return [{"entry_number": r["entry_number"], "posting_date": r["day"], "memo": r["memo"]} for r in rows]
+
+    def first_entry_naming(self, name: str) -> dict | None:
+        """The earliest ledger entry whose memo names this party exactly."""
+        rows = self._query(f"SELECT entry_number, toString(posting_date) AS day, memo FROM entries "
+                           f"WHERE position(memo, {self._q(name)}) > 0 ORDER BY entries.posting_date, entry_number LIMIT 1")
+        return {"entry_number": rows[0]["entry_number"], "posting_date": rows[0]["day"], "memo": rows[0]["memo"]} \
+            if rows else None
 
     def rights(self) -> dict[str, list[str]]:
         """Access rights by normalised title (empty when the records have none)."""

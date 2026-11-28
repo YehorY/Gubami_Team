@@ -63,7 +63,17 @@ def run_crosschecks_report(facts: list[Fact], db, people: PeopleGraph | None) ->
             run.skipped[name] = "needs fact kind(s) " + "; ".join(missing) + ": none in the facts"
             continue
         run.ran.append(name)
-        run.mismatches.extend(spec.func(ctx))
+        merged: dict[tuple[str, str], Mismatch] = {}
+        for m in spec.func(ctx):  # the same finding read from two rows or two copies of a document: one mismatch
+            key = (m.check, m.description)
+            if key in merged:
+                kept = merged[key]
+                for field_name in ("fact_ids", "document_ids", "entry_ids"):
+                    values = getattr(kept, field_name)
+                    values += [v for v in getattr(m, field_name) if v not in values]
+            else:
+                merged[key] = m
+        run.mismatches.extend(merged.values())
     run.notes = {k: v for k, v in ctx.notes.items() if v}
     run.mismatches.sort(key=lambda m: (-m.severity_hint, m.check, m.document_ids))
     return run
@@ -107,6 +117,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  skipped {name}: {why}")
     for m in run.mismatches:
         print(f"\n[{m.severity_hint:.2f}] {m.check}: {m.description}")
+        print(f"  components {m.severity_components}")
         print(f"  entries {m.entry_ids}  documents {m.document_ids}")
         print(f"  candidates {m.person_roles}  context {m.context_roles}  names {m.names}")
         print(f"  innocent checks: {m.innocent_checks}")

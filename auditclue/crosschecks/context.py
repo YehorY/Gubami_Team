@@ -25,6 +25,8 @@ from auditclue.crosschecks.base import (
     MasterAccount,
     Mismatch,
     Payment,
+    Severity,
+    about,
     fact_date,
     has_word,
     row_key,
@@ -32,7 +34,7 @@ from auditclue.crosschecks.base import (
     to_date,
 )
 from auditclue.facts import Fact
-from auditclue.people import PeopleGraph, normalise
+from auditclue.people import PeopleGraph, normalise, ref_id
 
 
 def established(fact: Fact) -> bool:
@@ -194,13 +196,41 @@ class Context:
 
     # --- building a mismatch -----------------------------------------------------------------
 
-    def mismatch(self, check: str, facts: list[Fact], description: str, severity: float,
+    # --- knowledge: what statements and messages show a person was told, or said ----------------
+
+    def _addressee(self, fact: Fact) -> str | None:
+        """The person a statement or message is addressed to (its counterparty), when identified."""
+        pid = ref_id(fact.counterparty or "")
+        if pid and self.person_name(pid):
+            return pid
+        matches = self.name_matches(fact.counterparty)
+        return matches[0] if len(matches) == 1 else None
+
+    def told(self, pid: str, topic) -> list[Fact]:
+        """Statements by someone else, addressed to this person, about the topic; with this person's replies."""
+        found = []
+        for f in self.by_kind.get("statement", []):
+            teller = self.resolve(f)
+            if teller and teller != pid and self._addressee(f) == pid and about(f.value, topic):
+                found.append(f)
+                found += [r for r in self.by_kind.get("statement", []) if self.resolve(r) == pid
+                          and self._addressee(r) == teller and (r.date or "") >= (f.date or "") and r not in found]
+        return sorted(found, key=lambda f: (f.date or "", f.locator))
+
+    def said(self, pid: str, topic) -> list[Fact]:
+        """Statements made by this person about the topic."""
+        return [f for f in self.by_kind.get("statement", []) if self.resolve(f) == pid and about(f.value, topic)]
+
+    def mismatch(self, check: str, facts: list[Fact], description: str, severity: Severity,
                  innocent: list[str], *, persons: list[tuple[str, str]] = (), context: list[tuple[str, str]] = (),
                  names: list[str] = (), counterparties: list[str] = (), entries: list[str] = (),
-                 doc_context: bool = True, auto_persons: bool = True) -> Mismatch:
+                 doc_context: bool = True, auto_persons: bool = True, context_facts: list[Fact] = ()) -> Mismatch:
         """Candidates: people the cited facts show acting (ACTING_KINDS) plus `persons`. Everyone else named
         on the cited facts, or in the header of the documents, is context."""
         facts = [f for f in facts if f is not None]
+        context_facts = [f for f in context_facts if f is not None]
+        context = list(context) + [(self.resolve(f), f.kind) for f in context_facts if self.resolve(f)]
+        facts = facts + [f for f in context_facts if f not in facts]
         fact_ids = list(dict.fromkeys(f.fact_id for f in facts))
         docs = list(dict.fromkeys(f.document_id for f in facts))
         entry_ids: dict[str, None] = {}
@@ -216,7 +246,9 @@ class Context:
 
         for pid, role in persons:
             add(roles, pid, role)
-        for f in facts if auto_persons else []:
+        for f in (facts if auto_persons else []):
+            if f in context_facts:
+                continue
             pid = self.resolve(f)
             if pid and f.kind in ACTING_KINDS:
                 add(roles, pid, f.kind)
@@ -239,7 +271,7 @@ class Context:
             names=list(dict.fromkeys(n for n in names if n)),
             counterparties=list(dict.fromkeys(c for c in counterparties if c)),
             description=description, innocent_checks=list(dict.fromkeys(innocent)),
-            severity_hint=round(max(0.0, min(1.0, severity)), 3),
+            severity_hint=severity.score(), severity_components=severity.components(),
         )
 
     # --- derived indexes (computed once) -----------------------------------------------------
@@ -288,8 +320,9 @@ class Context:
                     found.append(MasterAccount(pid, f.value, f))
                     continue
                 doc = f.document_id
-                if self.doc_has(doc, "amount") or self.doc_has(doc, "payee_account"):
-                    continue
+                if self.doc_has(doc, "amount") or self.doc_has(doc, "payee_account") or any(
+                        g.kind == "date" and has_word(g.label, PAYMENT_DATE_WORDS) for g in self.doc_facts(doc)):
+                    continue  # a transaction document (it has a payment/value date): its reference is not a party
                 if f.counterparty and any(g.kind == "field" and g.value == f.counterparty for g in self.doc_facts(doc)):
                     found.append(MasterAccount(f.counterparty, f.value, f))
             return found
@@ -377,7 +410,9 @@ class Context:
             found = []
             for kind in ("account_holder", "payee_name"):
                 for f in self.by_kind.get(kind, []):
-                    if f.subject_name and f.counterparty in self.known_accounts() and not self.is_payment_doc(f.document_id):
+                    if not f.subject_name or not re.search(r"[A-Z]", f.subject_name):
+                        continue  # placeholder text such as "name as keyed on the payment" is not a name
+                    if f.counterparty in self.known_accounts() and not self.is_payment_doc(f.document_id):
                         address = next((g for g in self.doc_facts(f.document_id)
                                         if g.kind == "address" and g.counterparty == f.counterparty and g.value), None)
                         found.append(Holder(f.counterparty, f.subject_name, self.resolve(f), f, address))
