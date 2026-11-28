@@ -215,17 +215,40 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
                     r["entry_number"], r["document_id"], "proxy_approval_recorded")
 
     # Map each AP invoice entry <-> its paired Cash Disbursements payment entry(s) on the same (subject_key, invoice)
-    paired_by_entry: dict[str, list[str]] = defaultdict(list)
-    inv_groups: dict[tuple[str, str], list[str]] = defaultdict(list)
+    paired_by_entry: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    inv_groups: dict[tuple[str, str], list[tuple[str, str]]] = defaultdict(list)
     for r in rows(db, "SELECT ep.subject_key AS sk, ep.invoice AS inv, ep.entry_number AS en, ep.pattern_id AS pat, e.source AS src "
                       "FROM entry_parties AS ep INNER JOIN entries AS e ON e.entry_number = ep.entry_number "
                       "WHERE ep.subject_key != '' AND ep.invoice != '' AND e.source IN ('Accounts Payable', 'Cash Disbursements') "
                       "AND positionCaseInsensitiveUTF8(ep.pattern_id, 'void') = 0 ORDER BY ep.entry_number"):
-        inv_groups[(r["sk"], r["inv"])].append(r["en"])
+        inv_groups[(r["sk"], r["inv"])].append((r["en"], r["src"]))
     for ens_grp in inv_groups.values():
         if len(ens_grp) > 1:
-            for en in ens_grp:
-                paired_by_entry[en] = [other for other in ens_grp if other != en]
+            for en, _src in ens_grp:
+                paired_by_entry[en] = [(other_en, other_src) for other_en, other_src in ens_grp if other_en != en]
+
+    # For `duplicate_amount`, identify ONLY the later duplicate copy/copies of each (subject_id, amount) cluster
+    # (the earliest invoice in a cluster is the original purchase; only subsequent copies + their payments are duplicate payouts).
+    from datetime import date as dt_date
+    dup_window = int(cfg.rule("duplicate_amount").get("window_days", 30)) if "duplicate_amount" in (cfg.rules or {}) else 30
+    later_dup_by_hyp: dict[str, list[str]] = defaultdict(list)
+    dup_clusters: dict[tuple[str, float], list[tuple[str, str]]] = defaultdict(list)
+    for r in rows(db, "SELECT f.subject_id AS sid, f.entry_number AS en, toFloat64(e.amount) AS amt, toString(e.posting_date) AS d "
+                      "FROM flags AS f INNER JOIN entries AS e ON e.entry_number = f.entry_number "
+                      "WHERE f.rule_id = 'duplicate_amount' ORDER BY sid, amt, d, en"):
+        dup_clusters[(r["sid"], float(r["amt"]))].append((r["d"], r["en"]))
+    for (sid, _amt), items in dup_clusters.items():
+        cluster_anchor: dt_date | None = None
+        for d_str, en in items:
+            cur_d = dt_date.fromisoformat(d_str)
+            if cluster_anchor is None or (cur_d - cluster_anchor).days > dup_window:
+                cluster_anchor = cur_d  # first (legitimate) invoice of this window cluster
+            else:
+                later_dup_by_hyp[f"counterparty:{sid}"].append(en)
+    other_non_dup_by_hyp: dict[str, list[str]] = defaultdict(list)
+    for r in rows(db, "SELECT concat(subject_type, ':', subject_id) AS h, entry_number FROM flags "
+                      "WHERE rule_id NOT IN ('duplicate_amount', 'split_purchases', 'fast_payment', 'off_cycle_payment') ORDER BY entry_number"):
+        other_non_dup_by_hyp[r["h"]].append(r["entry_number"])
 
     # Effective date of supplier bank-account changes from vendor_change_history: (subject_key, acct_norm) -> YYYY-MM-DD
     vendor_change_eff: dict[tuple[str, str], str] = {}
@@ -523,35 +546,44 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
             claim_docs = [d for e in tx for d in docs_by_entry.get(e, [])]
             documents = list(dict.fromkeys([e["document_id"] for e in support if e["field"] == "claim_above_receipt" and e["document_id"]] + claim_docs))[:max_tx]
             documents = documents[:max_docs]
-        else:
-            # Always put document-backed proving entries of the subject FIRST, then remaining hypothesis entries,
-            # and for counterparty AP entries, expand each invoice/payment with its paired payment/invoice on the same invoice number!
+        elif hyp["subject_type"] == "counterparty" and "duplicate_amount" in rules_on_h:
+            # Duplicate-payment scheme: cite ONLY the later duplicate copy of each cluster + its paired payment
+            # (never the first original invoice, and never unrelated non-duplicate invoices of the same supplier!),
+            # plus any explicit unsupported-payment flags (e.g. payment_without_invoice).
             eff_cutoff = interest_acct_eff.get((h, p))
-            base_hyp_entries = hyp_own_entries
+            dup_seeds = list(dict.fromkeys(later_dup_by_hyp.get(h, []) + other_non_dup_by_hyp.get(h, [])))
             if eff_cutoff:
-                after_eff = [e for e in hyp_own_entries if entry_dates.get(e, "9999-99-99") >= eff_cutoff]
+                after_eff = [e for e in dup_seeds if entry_dates.get(e, "9999-99-99") >= eff_cutoff]
                 if after_eff:
-                    base_hyp_entries = after_eff
+                    dup_seeds = after_eff
+            dup_sorted = sorted(dup_seeds, key=lambda e: (e not in docs_by_entry, -amounts.get(e, 0.0), e))
+            expanded: list[str] = []
+            seen_en: set[str] = set()
+            for e in dup_sorted:
+                if e not in seen_en:
+                    expanded.append(e)
+                    seen_en.add(e)
+                for pe, pe_src in paired_by_entry.get(e, ()):
+                    if pe not in seen_en and pe_src == "Cash Disbursements":
+                        expanded.append(pe)
+                        seen_en.add(pe)
+            own_entries = expanded or hyp_own_entries
+            tx = own_entries[:max_tx]
+        elif hyp["subject_type"] == "counterparty" and "unregistered_payee" not in rules_on_h and proving_entries:
+            # Registered supplier without duplicate_amount (e.g. split_purchases / fast_payment): cite ONLY the
+            # entries directly backed by held documents so unverified ledger entries do not dilute the payload.
+            proving_sorted = sorted(proving_entries, key=lambda e: (-len(docs_by_entry.get(e, ())), -amounts.get(e, 0.0), e))
+            own_entries = proving_sorted
+            tx = own_entries[:max_tx]
+        else:
+            # Unregistered phantom payees and employee payroll leads: put document-backed proving entries FIRST,
+            # followed by the remaining flagged entries of the scheme.
             proving_sorted = sorted(proving_entries, key=lambda e: (-len(docs_by_entry.get(e, ())), -amounts.get(e, 0.0), e))
             rest_sorted = sorted(
-                [e for e in base_hyp_entries if e not in set(proving_sorted)],
+                [e for e in hyp_own_entries if e not in set(proving_sorted)],
                 key=lambda e: (e not in docs_by_entry, -entry_flag_count.get(e, 0), -amounts.get(e, 0.0), e),
             )
-            seed_entries = proving_sorted + rest_sorted
-            if hyp["subject_type"] == "counterparty":
-                expanded: list[str] = []
-                seen_en: set[str] = set()
-                for e in seed_entries:
-                    if e not in seen_en:
-                        expanded.append(e)
-                        seen_en.add(e)
-                    for pe in paired_by_entry.get(e, ()):
-                        if pe not in seen_en and (not eff_cutoff or entry_dates.get(pe, "9999-99-99") >= eff_cutoff):
-                            expanded.append(pe)
-                            seen_en.add(pe)
-                own_entries = expanded
-            else:
-                own_entries = seed_entries
+            own_entries = proving_sorted + rest_sorted
             tx = own_entries[:max_tx]
 
         # 3-component oracle-free gate (hardened against all 3 adversarial spoof paths):

@@ -244,7 +244,8 @@ def test_s7_payload_is_one_accusation_per_person(run):
     assert s7["metrics"]["ready_persons"] == ["p-002"]
     payload = next(p for p in s7["metrics"]["payloads"] if p["employee_id"] == "p-002")
     assert payload["name"] == "Bob Controller" and payload["employee_id"] == "p-002"
-    assert payload["transaction_ids"] == ["E09", "E10", "E08"]
+    # E09 is the first (original) invoice; only the later duplicate copy E10 + unsupported payment E08 are cited
+    assert payload["transaction_ids"] == ["E10", "E08"]
     assert 50 <= len(payload["reasoning"]) <= 4000
     evidence = query("SELECT kind, source, level, person_id FROM evidence WHERE hypothesis_id = 'counterparty:declared agency' AND kind = 'counter'")
     assert evidence == [{"kind": "counter", "source": "registry", "level": 0, "person_id": "p-004"}]
@@ -268,8 +269,8 @@ def test_s7_blocks_people_already_shown_wrong_and_scores_feedback(run):
         s7 = json.loads((rerun.path / "S7.summary.json").read_text())["metrics"]
         assert s7["feedback"]["answered_people"] == 2 and s7["feedback"]["correct_people"] == 1
         assert s7["feedback"]["wrong_people_we_would_still_send"] == ["p-005"]
-        # p-002 is answered correct in this feedback: ALREADY_FOUND, so no new draft for them (Quick Supplier E06 + paired invoice E05)
-        assert [p["transaction_ids"] for p in s7["payloads"]] == [["E06", "E05"]]
+        # p-002 is answered correct in this feedback: ALREADY_FOUND, so no new draft for them (Quick Supplier cites doc-backed E06 only)
+        assert [p["transaction_ids"] for p in s7["payloads"]] == [["E06"]]
         # S4 lifecycle must NOT mark the whole hypothesis CLEARED just because one person was SHOWN_WRONG
         run_pipeline("practice", ("S4",), cfg=loose_interest)
         lc = {r["hypothesis_id"]: r["lifecycle"] for r in query("SELECT hypothesis_id, lifecycle FROM ranking")}
@@ -889,8 +890,8 @@ def test_all_three_interest_gate_bypasses_are_blocked(tmp_path, monkeypatch):
         "E71,2,L-72,L-72,04/01/2025,Accounts Payable,E71,Known Supplier Co inv 701,AP 001,,900.00,Ann Clerk,Bob Controller,posted,Example Co,EX1,p-001,p-002\n"
         "E72,1,L-73,L-73,04/03/2025,Accounts Payable,E72,Known Supplier Co inv 702,OFFICE 001,900.00,,Ann Clerk,Bob Controller,posted,Example Co,EX1,p-001,p-002\n"
         "E72,2,L-74,L-74,04/03/2025,Accounts Payable,E72,Known Supplier Co inv 702,AP 001,,900.00,Ann Clerk,Bob Controller,posted,Example Co,EX1,p-001,p-002\n"
-        "E73,1,L-75,L-75,04/10/2025,Cash Disbursements,E73,AP pymt - Known Supplier Co inv 701,AP 001,900.00,,Ann Clerk,Bob Controller,posted,Example Co,EX1,p-001,p-002\n"
-        "E73,2,L-76,L-76,04/10/2025,Cash Disbursements,E73,AP pymt - Known Supplier Co inv 701,CASH 001,,900.00,Ann Clerk,Bob Controller,posted,Example Co,EX1,p-001,p-002\n"
+        "E73,1,L-75,L-75,04/10/2025,Cash Disbursements,E73,AP pymt - Known Supplier Co inv 702,AP 001,900.00,,Ann Clerk,Bob Controller,posted,Example Co,EX1,p-001,p-002\n"
+        "E73,2,L-76,L-76,04/10/2025,Cash Disbursements,E73,AP pymt - Known Supplier Co inv 702,CASH 001,,900.00,Ann Clerk,Bob Controller,posted,Example Co,EX1,p-001,p-002\n"
     )
     with gzip.open(case / "raw" / "ledger.csv.gz", "wb") as dst:
         dst.write(ledger.encode("utf-8"))
@@ -939,13 +940,23 @@ def test_all_three_interest_gate_bypasses_are_blocked(tmp_path, monkeypatch):
     f = query("SELECT state, components, transaction_ids FROM findings WHERE finding_id = 'counterparty:known supplier co|p-002'")[0]
     assert f["state"] == "STRONG_CANDIDATE"
     assert "knowledge" not in f["components"]
-    # Also verify paired payment E73 was automatically attached alongside flagged invoice E71!
-    assert "E71" in f["transaction_ids"] and "E73" in f["transaction_ids"]
+    # Only the second (duplicate) copy E72 + its paired payment E73 are cited; original invoice E71 is excluded!
+    assert f["transaction_ids"] == ["E72", "E73"]
 
 
-def test_s2_detects_stale_policy_mismatch_against_policy_html(tmp_path, monkeypatch):
-    """If POL-EXP.html on disk states USD 1,000.00 while config still has 500.0, S2 fails loudly with policies_match_records."""
+def test_s2_detects_stale_policy_mismatch_against_real_practice_policy_htmls(tmp_path, monkeypatch):
+    """Tests all 6 mutations against the REAL practice policy HTMLs (which contain CSS `--hw:500` and `60pt` in `<style>`):
+    1) Second approval 500 -> 750: error
+    2) Receipt required 60 -> 25: error
+    3) Payment runs + Friday: error
+    4) Payment runs Tue/Thu -> Mon/Wed: error
+    5) Goods on shipment -> on delivery: error
+    6) Renamed/missing policy file: warning only (does NOT fail S2)."""
     from auditclue.checks import InvariantError
+
+    real_policy_dir = Path(__file__).parents[1] / "data" / "practice" / "records" / "policy"
+    if not real_policy_dir.is_dir():
+        pytest.skip("data/practice/records/policy not present")
 
     monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
     monkeypatch.delenv("AUDIT_CLUE_ENV_FILE", raising=False)
@@ -954,11 +965,55 @@ def test_s2_detects_stale_policy_mismatch_against_policy_html(tmp_path, monkeypa
     with open(S2 / "ledger.csv", "rb") as src, gzip.open(case / "raw" / "ledger.csv.gz", "wb") as dst:
         shutil.copyfileobj(src, dst)
     shutil.copytree(S2 / "records", case / "records")
-    (case / "records" / "policy").mkdir(parents=True, exist_ok=True)
-    (case / "records" / "policy" / "POL-PAY.html").write_text("<html><body>Tuesday and Thursday</body></html>", encoding="utf-8")
-    (case / "records" / "policy" / "POL-REV.html").write_text("<html><body>on shipment</body></html>", encoding="utf-8")
-    # Changed Second approval from 500.00 -> 1,000.00!
-    (case / "records" / "policy" / "POL-EXP.html").write_text("<html><body>USD 1,000.00 and USD 60.00</body></html>", encoding="utf-8")
     final_cfg = load_case_config("final")
-    with pytest.raises(InvariantError, match="policies_match_records"):
-        run_pipeline("final", ("S0", "S1", "S2"), cfg=final_cfg)
+
+    def reset_policies():
+        if (case / "records" / "policy").exists():
+            shutil.rmtree(case / "records" / "policy")
+        shutil.copytree(real_policy_dir, case / "records" / "policy")
+
+    # Baseline: unmodified real practice HTMLs pass S0-S2 cleanly
+    reset_policies()
+    ok_run = run_pipeline("final", ("S0", "S1", "S2"), cfg=final_cfg)
+    assert ok_run.manifest["status"] == "ok"
+
+    # 1. Second approval 500 -> 750 (must NOT be fooled by CSS --hw:500!)
+    reset_policies()
+    exp_p = case / "records" / "policy" / "POL-EXP.html"
+    exp_p.write_text(exp_p.read_text(encoding="utf-8").replace("USD 500.00", "USD 750.00"), encoding="utf-8")
+    with pytest.raises(InvariantError, match="expense_second_approval_from"):
+        run_pipeline("final", ("S2",), cfg=final_cfg)
+
+    # 2. Receipt required 60 -> 25 (must NOT be fooled by CSS 60pt!)
+    reset_policies()
+    exp_p.write_text(exp_p.read_text(encoding="utf-8").replace("USD 60.00", "USD 25.00"), encoding="utf-8")
+    with pytest.raises(InvariantError, match="expense_receipt_required_from"):
+        run_pipeline("final", ("S2",), cfg=final_cfg)
+
+    # 3. Payment runs: add Friday ("Tuesday, Thursday and Friday") -> exact day-set mismatch!
+    reset_policies()
+    pay_p = case / "records" / "policy" / "POL-PAY.html"
+    pay_p.write_text(pay_p.read_text(encoding="utf-8").replace("Tuesday and Thursday", "Tuesday, Thursday and Friday"), encoding="utf-8")
+    with pytest.raises(InvariantError, match="payment_run_weekdays"):
+        run_pipeline("final", ("S2",), cfg=final_cfg)
+
+    # 4. Payment runs: Tue/Thu -> Mon/Wed
+    reset_policies()
+    pay_p.write_text(pay_p.read_text(encoding="utf-8").replace("Tuesday and Thursday", "Monday and Wednesday"), encoding="utf-8")
+    with pytest.raises(InvariantError, match="payment_run_weekdays"):
+        run_pipeline("final", ("S2",), cfg=final_cfg)
+
+    # 5. Goods revenue: on shipment -> on delivery
+    reset_policies()
+    rev_p = case / "records" / "policy" / "POL-REV.html"
+    rev_p.write_text(rev_p.read_text(encoding="utf-8").replace("on shipment", "on delivery"), encoding="utf-8")
+    with pytest.raises(InvariantError, match="goods_revenue_on_shipment"):
+        run_pipeline("final", ("S2",), cfg=final_cfg)
+
+    # 6. Renamed policy file -> warning only, S2 does NOT stop!
+    reset_policies()
+    exp_p.rename(case / "records" / "policy" / "POL-TRAVEL.html")
+    warn_run = run_pipeline("final", ("S2",), cfg=final_cfg)
+    assert warn_run.manifest["status"] == "ok"
+    s2_checks = {c["name"]: c for c in json.loads((warn_run.path / "S2.summary.json").read_text())["checks"]}
+    assert s2_checks["policy_files_present"]["severity"] == "warn" and not s2_checks["policy_files_present"]["ok"]

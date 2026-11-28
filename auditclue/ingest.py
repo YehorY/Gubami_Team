@@ -1,8 +1,10 @@
 """Load a dataset's ledger and records CSVs into its persistent chDB database."""
 
 import csv
+import gc
 import json
 import re
+import time
 import zipfile
 from pathlib import Path
 
@@ -104,7 +106,17 @@ def read_record_csv(path: Path) -> tuple[dict[str, str], list[dict[str, str]]]:
 
 def open_db(dataset: str) -> chs.Session:
     """Open the dataset's persistent chDB session (caller closes it)."""
-    return chs.Session(str(case_dir(dataset) / "db"))
+    path = str(case_dir(dataset) / "db")
+    gc.collect()
+    for attempt in range(3):
+        try:
+            return chs.Session(path)
+        except RuntimeError:
+            if attempt == 2:
+                raise
+            gc.collect()
+            time.sleep(0.05 * (attempt + 1))
+    raise AssertionError("unreachable")
 
 
 def _record_files(records: Path) -> dict[str, Path]:
