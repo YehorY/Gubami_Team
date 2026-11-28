@@ -1,4 +1,4 @@
-"""Tests for the frontend contract v0.2 models, run log writer and golden mock files."""
+"""Tests for the frontend contract (v0.3, still accepting v0.2) models, run log writer and golden mocks."""
 
 import copy
 import hashlib
@@ -412,6 +412,7 @@ def test_golden_snapshot_validates_and_round_trips(golden_snapshot):
 
 def test_golden_snapshot_references_resolve(golden_snapshot):
     assert check_references(Snapshot.model_validate(golden_snapshot)) == []
+    assert check_references(Snapshot.model_validate(golden_snapshot), records_root=GOLDEN / "records") == []
 
 
 def test_check_references_reports_dangling_ids(golden_snapshot):
@@ -798,13 +799,9 @@ RECORDS = GOLDEN / "records"
 
 def _records_rows(rel: str) -> list[list[str]]:
     """Data rows of a records CSV: after the preamble block, the blank line and the header."""
-    import csv
-    import io
+    from auditclue.contract import read_records_csv
 
-    text = (RECORDS / rel).read_text(encoding="utf-8")
-    _preamble, table = text.split("\n\n", 1)
-    rows = list(csv.reader(io.StringIO(table)))
-    return [r for r in rows[1:] if r]
+    return read_records_csv((RECORDS / rel).read_bytes().decode("utf-8"))[2]
 
 
 def _all_refs(snapshot: dict) -> list[dict]:
@@ -851,22 +848,157 @@ def test_declared_on_needs_declared_true(contract_snapshot):
         Snapshot.model_validate(s)
 
 
-def test_check_references_v03_rules(golden_snapshot):
+def _hyp(snapshot: dict, hid: str) -> dict:
+    return next(h for h in snapshot["hypotheses"] if h["hypothesis_id"] == hid)
+
+
+def _person(h: dict, pid: str) -> dict:
+    return next(p for p in h["persons"] if p["person_id"] == pid)
+
+
+def _evidence(snapshot: dict, eid: str) -> dict:
+    return next(ev for h in snapshot["hypotheses"] for ev in h["supporting_evidence"] + h["counter_evidence"]
+                if ev["evidence_id"] == eid)
+
+
+def _link(snapshot: dict, eid: str) -> dict:
+    return next(link for e in snapshot["edges"] for link in e["hidden_links"] if link["evidence_id"] == eid)
+
+
+def _set_reason(s, hid, pid, reason="x", ids=None):
+    p = _person(_hyp(s, hid), pid)
+    p["not_responsible_reason"] = reason
+    if ids is not None:
+        p["not_responsible_evidence_ids"] = ids
+
+
+REF_MUTATIONS = {
+    # name: (mutation, expected substring in a problem); each checked with records_root
+    "finding_person_reason": (lambda s: _set_reason(s, "H-021", "p-99901", "Not me."), "p-99901"),
+    "finding_person_empty_ids": (lambda s: _person(_hyp(s, "H-021"), "p-99901").update(
+        not_responsible_reason="Cleared.", not_responsible_evidence_ids=["EV-002"]), "p-99901"),
+    "foreign_evidence_id": (lambda s: _person(_hyp(s, "H-021"), "p-99902").update(
+        not_responsible_evidence_ids=["EV-041"]), "EV-041"),
+    "reason_on_unread_hypothesis": (lambda s: _set_reason(s, "H-040", "p-99905", "Approved in the close."),
+                                    "H-040"),
+    "wrong_view_url": (lambda s: _evidence(s, "EV-041")["ref"].update(view_url="/records/elsewhere.csv"),
+                       "/records/elsewhere.csv"),
+    "row_key_on_null_row": (lambda s: _evidence(s, "EV-002")["ref"].update(row_key="x"), "row_key"),
+    "missing_record_file": (lambda s: _evidence(s, "EV-041")["ref"].update(
+        file="disclosures/nope.csv", view_url="/records/disclosures/nope.csv"), "disclosures/nope.csv"),
+    "row_out_of_range": (lambda s: _evidence(s, "EV-041")["ref"].update(row=999), "999"),
+    "row_key_mismatch": (lambda s: (_evidence(s, "EV-041")["ref"].update(row_key="1999-01-01"),
+                                    _link(s, "EV-041").update(declared_on="1999-01-01")), "1999-01-01"),
+    "passage_not_in_file": (lambda s: _evidence(s, "EV-042")["ref"].update(
+        passage="Nothing like this is in the policy."), "Nothing like this"),
+    "passage_file_missing": (lambda s: _evidence(s, "EV-042")["ref"].update(
+        file="policy/NOPE.html", view_url="/records/policy/NOPE.html"), "policy/NOPE.html"),
+    "declared_link_not_on_register": (lambda s: _link(s, "EV-014").update(
+        declared=True, declared_on="2024-04-15"), "EV-014"),
+    "declared_on_differs_from_row": (lambda s: _link(s, "EV-041").update(declared_on="2025-12-31"),
+                                     "2025-12-31"),
+    "declared_late_wrong": (lambda s: _link(s, "EV-041").update(declared_late=True), "declared_late"),
+}
+
+
+@pytest.mark.parametrize("name", sorted(REF_MUTATIONS))
+def test_check_references_reports_each_rule(golden_snapshot, name):
+    mutate, expected = REF_MUTATIONS[name]
+    assert check_references(Snapshot.model_validate(golden_snapshot), records_root=RECORDS) == []
     broken = copy.deepcopy(golden_snapshot)
-    h021 = next(h for h in broken["hypotheses"] if h["hypothesis_id"] == "H-021")
-    culprit = next(p for p in h021["persons"] if p["person_id"] == "p-99901")
-    culprit["not_responsible_reason"] = "Not me."
-    clerk = next(p for p in h021["persons"] if p["person_id"] == "p-99902")
-    clerk["not_responsible_evidence_ids"] = ["EV-041"]  # exists, but on another hypothesis
-    row_ref = next(r for r in _all_refs(broken) if r["type"] == "row" and r["row"] is not None)
-    row_ref["view_url"] = "/records/elsewhere.csv"
-    null_row = next(r for r in _all_refs(broken) if r["type"] == "row" and r["row"] is None)
-    null_row["row_key"] = "x"
-    joined = "\n".join(check_references(Snapshot.model_validate(broken)))
-    assert "p-99901" in joined and "not_responsible" in joined
-    assert "EV-041" in joined
-    assert "/records/elsewhere.csv" in joined
-    assert "row_key" in joined
+    mutate(broken)
+    problems = check_references(Snapshot.model_validate(broken), records_root=RECORDS)
+    assert any(expected in p for p in problems), problems
+
+
+def test_check_references_without_root_skips_file_checks(golden_snapshot):
+    broken = copy.deepcopy(golden_snapshot)
+    _evidence(broken, "EV-041")["ref"]["row"] = 999
+    assert check_references(Snapshot.model_validate(broken)) == []
+
+
+@pytest.mark.parametrize("path", [
+    "", "../../etc/passwd", "/etc/passwd", "..\\..\\secret.csv", "C:\\Windows\\win.ini", "C:/x.csv",
+    "./a.csv", "a//b.csv", "a/./b.csv", "a/../b.csv", "a/\x00b", "a/b\nc.csv", "dir/",
+])
+def test_unsafe_record_paths_rejected(contract_snapshot, path):
+    from auditclue.contract import records_view_url
+
+    contract_snapshot["policies"][0]["ref"]["file"] = path
+    with pytest.raises(ValidationError):
+        Snapshot.model_validate(contract_snapshot)
+    contract_snapshot["policies"][0]["ref"]["file"] = "company/authority-matrix.csv"
+    contract_snapshot["policies"][1]["ref"]["file"] = path
+    with pytest.raises(ValidationError):
+        Snapshot.model_validate(contract_snapshot)
+    with pytest.raises(ValueError):
+        records_view_url(path)
+
+
+@pytest.mark.parametrize("row", [0, -3])
+def test_record_row_below_one_rejected(contract_snapshot, row):
+    contract_snapshot["policies"][0]["ref"]["row"] = row
+    with pytest.raises(ValidationError):
+        Snapshot.model_validate(contract_snapshot)
+
+
+@pytest.mark.parametrize("path,url", [
+    ("disclosures/all.csv", "/records/disclosures/all.csv"),
+    ("dir with space/Zürich ñ.csv", "/records/dir%20with%20space/Z%C3%BCrich%20%C3%B1.csv"),
+    ("a%2Fb?#.csv", "/records/a%252Fb%3F%23.csv"),
+])
+def test_records_view_url_encodes_and_round_trips(path, url):
+    from urllib.parse import unquote
+
+    from auditclue.contract import records_view_url
+
+    assert records_view_url(path) == url
+    assert unquote(url.removeprefix("/records/")) == path
+
+
+def test_records_csv_parser_accepts_crlf_and_lf():
+    from auditclue.contract import read_records_csv
+
+    text = "Record,Supplier list\r\nSource,X\r\n\r\nSupplier ID,Name\r\ns-1,A\r\ns-2,B\r\n"
+    for t in (text, text.replace("\r\n", "\n")):
+        preamble, header, rows = read_records_csv(t)
+        assert preamble == [["Record", "Supplier list"], ["Source", "X"]]
+        assert header == ["Supplier ID", "Name"] and rows == [["s-1", "A"], ["s-2", "B"]]
+    preamble, header, rows = read_records_csv("path,kind\r\na.csv,company\r\n")  # index: no preamble
+    assert preamble == [] and header == ["path", "kind"] and rows == [["a.csv", "company"]]
+
+
+def test_golden_csv_files_use_crlf_like_the_real_records():
+    csvs = list(RECORDS.rglob("*.csv")) + list((GOLDEN / "documents").glob("*.csv"))
+    assert csvs
+    for path in csvs:
+        raw = path.read_bytes()
+        assert b"\r\n" in raw and raw.replace(b"\r\n", b"").count(b"\n") == 0, path
+
+
+@pytest.mark.parametrize("person", [
+    {"person_id": "p", "roles": ["approver"], "not_responsible_reason": ""},
+    {"person_id": "p", "roles": ["approver"], "not_responsible_reason": "   "},
+    {"person_id": "p", "roles": ["approver"], "not_responsible_evidence_ids": ["EV-1"]},
+    {"person_id": "p", "roles": ["approver"], "not_responsible_reason": "x", "not_responsible_evidence_ids": []},
+])
+def test_not_responsible_shape_rules(person):
+    from auditclue.contract import HypothesisPerson
+
+    with pytest.raises(ValidationError):
+        HypothesisPerson.model_validate(person)
+
+
+@pytest.mark.parametrize("link", [
+    {"type": "t", "evidence_id": "E", "declared": True},
+    {"type": "t", "evidence_id": "E", "declared": False, "declared_late": False},
+    {"type": "t", "evidence_id": "E", "declared_late": True},
+])
+def test_hidden_link_declared_shape_rules(link):
+    from auditclue.contract import HiddenLink
+
+    with pytest.raises(ValidationError):
+        HiddenLink.model_validate(link)
 
 
 def test_golden_is_contract_03(golden_snapshot):
@@ -877,8 +1009,9 @@ def test_golden_is_contract_03(golden_snapshot):
 def test_golden_record_refs_resolve_to_record_files(golden_snapshot):
     from urllib.parse import quote
 
-    index = (RECORDS / "index.csv").read_text(encoding="utf-8").splitlines()
-    listed = {line.split(",", 1)[0] for line in index[1:] if line}
+    from auditclue.contract import read_records_csv
+
+    listed = {r[0] for r in read_records_csv((RECORDS / "index.csv").read_bytes().decode("utf-8"))[2]}
     refs = [r for r in _all_refs(golden_snapshot) if r["type"] in ("row", "passage")]
     kinds = set()
     for ref in refs:
@@ -888,17 +1021,20 @@ def test_golden_record_refs_resolve_to_record_files(golden_snapshot):
         kinds.add(Path(ref["file"]).suffix)
         if ref["type"] == "row" and ref["row"] is not None:
             rows = _records_rows(ref["file"])
+            assert 1 <= ref["row"] <= len(rows), ref
             assert rows[ref["row"] - 1][0] == ref["row_key"], ref
         if ref["type"] == "row" and ref["row"] is None:
             assert "row_key" not in ref
         if ref["type"] == "passage":
-            assert ref["passage"] in (RECORDS / ref["file"]).read_text(encoding="utf-8")
+            from auditclue.contract import record_text
+
+            assert ref["passage"] in record_text(RECORDS / ref["file"])
     assert {".csv", ".html"} <= kinds
     for rel in listed:
         assert (RECORDS / rel).is_file(), rel
         if rel.endswith(".csv"):
-            head = (RECORDS / rel).read_text(encoding="utf-8").split("\n\n", 1)[0]
-            assert head.startswith("Record,")
+            preamble = read_records_csv((RECORDS / rel).read_bytes().decode("utf-8"))[0]
+            assert preamble and preamble[0][0] == "Record"
 
 
 def test_golden_csv_notes_name_the_right_rows(golden_snapshot):
@@ -909,11 +1045,10 @@ def test_golden_csv_notes_name_the_right_rows(golden_snapshot):
             ref = ev["ref"]
             if ref["type"] != "field" or not docs[ref["document_id"]]["filename"].endswith(".csv"):
                 continue
-            text = (GOLDEN / "documents" / docs[ref["document_id"]]["filename"]).read_text(encoding="utf-8")
-            import csv
-            import io
+            from auditclue.contract import read_records_csv
 
-            table = list(csv.reader(io.StringIO(text.split("\n\n", 1)[1])))[1:]
+            raw = (GOLDEN / "documents" / docs[ref["document_id"]]["filename"]).read_bytes()
+            table = read_records_csv(raw.decode("utf-8"))[2]
             for n, name in re.findall(r"row (\d+) \(([^)]+)\)", ref.get("note", "")):
                 assert table[int(n) - 1][1] == name, (ev["evidence_id"], n, name)
                 checked += 1
@@ -922,8 +1057,10 @@ def test_golden_csv_notes_name_the_right_rows(golden_snapshot):
 
 def test_golden_hidden_links_declared_and_undeclared(golden_snapshot):
     links = [link for e in golden_snapshot["edges"] for link in e["hidden_links"]]
-    assert any(link.get("declared") is True and link.get("declared_on") for link in links)
-    assert any(not link.get("declared") for link in links)
+    assert any(link.get("declared") is True and link.get("declared_on") and "declared_late" in link
+               for link in links)
+    assert any(link.get("declared") is False for link in links)
+    assert all("declared" in link for link in links)  # 0.3 golden always says whether the register was checked
 
 
 def test_golden_not_responsible_reasons(golden_snapshot):
@@ -939,6 +1076,8 @@ def test_golden_not_responsible_reasons(golden_snapshot):
                 assert p.get("not_responsible_reason"), key
             if p.get("not_responsible_reason"):
                 reasons.append(p["not_responsible_reason"])
+    h040 = _hyp(golden_snapshot, "H-040")
+    assert not any("not_responsible_reason" in p or "not_responsible_evidence_ids" in p for p in h040["persons"])
     text = "\n".join(reasons)
     for kind in ("Keyed the entries", "Declared the interest", "delegation on record", "household contact"):
         assert kind in text, kind
@@ -1000,6 +1139,9 @@ def test_golden_names_do_not_leak_into_practice_data(golden_snapshot):
             assert parts[-1] not in real_surnames, n["label"]
             assert tuple(parts[:2]) not in real_first_init, n["label"]
             assert n["person_id"] not in real_ids and n["employee_no"] not in real_ids
+        elif n["subject_kind"] == "employee":
+            parts = n["label"].split()
+            assert parts[-1] not in real_surnames and tuple(parts[:2]) not in real_first_init, n["label"]
         else:
             assert n["label"].split()[0] not in real_company_words, n["label"]
     for rel in ("company/supplier-list.csv", "customer-list.csv"):

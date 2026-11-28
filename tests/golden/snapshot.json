@@ -257,7 +257,8 @@
       "hidden_links": [
         {
           "type": "supplier_bank_matches_employee",
-          "evidence_id": "EV-014"
+          "evidence_id": "EV-014",
+          "declared": false
         }
       ]
     },
@@ -292,7 +293,8 @@
       "hidden_links": [
         {
           "type": "payee_bank_matches_employee",
-          "evidence_id": "EV-031"
+          "evidence_id": "EV-031",
+          "declared": false
         }
       ]
     },
@@ -350,7 +352,8 @@
           "type": "declared_interest",
           "evidence_id": "EV-041",
           "declared": true,
-          "declared_on": "2024-04-15"
+          "declared_on": "2024-04-15",
+          "declared_late": false
         }
       ]
     },
@@ -1167,15 +1170,15 @@
           "kind": "supporting",
           "source": "document",
           "level": 3,
-          "summary": "Account …7719 is held jointly by p-99903 and p-99908, who live at the payee's registered address",
+          "summary": "Payroll register: p-99908 is paid into account …7719 like p-99903, and has the payee's home address (14 Testbury Lane)",
           "ref": {
             "type": "field",
             "document_id": "doc-99990000000000000c01",
             "page": null,
-            "field": "Pay account",
-            "document_value": "…7719",
-            "registry_value": "…7719",
-            "note": "row 8 (Emery U. Samplewood) vs row 3 (Casey L. Placeholder)"
+            "field": "Home address",
+            "document_value": "14 Testbury Lane",
+            "registry_value": null,
+            "note": "row 8 (Emery U. Samplewood) vs row 9 (Morgan E. Phantomly)"
           }
         }
       ],
@@ -1377,8 +1380,7 @@
           "person_id": "p-99905",
           "roles": [
             "approver"
-          ],
-          "not_responsible_reason": "Approved the December sales entries in the normal close; no document shows an interest."
+          ]
         }
       ],
       "supporting_evidence": [
@@ -1465,7 +1467,7 @@
           "kind": "counter",
           "source": "registry",
           "level": 3,
-          "summary": "Avery N. Testwell declared in 2024 that a relative owns Brightmock Cleaning LLC; the controller approved the declaration",
+          "summary": "Avery N. Testwell declared on 2024-04-15 that a close relative owns Brightmock Cleaning LLC",
           "ref": {
             "type": "row",
             "file": "disclosures/all.csv",
@@ -1508,7 +1510,7 @@
       "content_type": "text/csv",
       "status": "served",
       "parsed_by": "csv",
-      "sha256": "ec63d09bd858c119923a6a2e18c9fc29f76e6da03f9bc17dd45acf691e05984a",
+      "sha256": "ee9e1e46644e7f7b0b27a01f23a612ce0d50de79568d47becd2a26defe98a9d5",
       "view_url": "/documents/doc-99990000000000000c01"
     },
     {

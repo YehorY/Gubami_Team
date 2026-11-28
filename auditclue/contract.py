@@ -27,19 +27,25 @@ Shapes proposed by backend, not in contract examples:
 - `evidence_id`s are unique across the whole snapshot (`check_references` enforces it).
 - `topsis_score` / `rank` are nullable in the model; the golden data never uses null.
 
-Contract 0.3 additions (all optional keys; a 0.2 snapshot still validates):
-- `entries[].memo`: the ledger's Memo column, verbatim.
-- `row` / `passage` refs: `view_url` = `/records/<path, each segment URL-encoded>`; `row` refs also
-  `row_key` = first cell of the cited row. `row` is the 1-based index of the data row after the
-  header row (preamble lines, the blank line and the header are not counted).
-- `hidden_links[].declared` / `declared_on`: a link with `declared: true` is a declared interest
-  (not hidden); without `declared`, or with `declared: false`, it is hidden.
-- `hypotheses[].persons[].not_responsible_reason` / `not_responsible_evidence_ids`: why a
-  candidate is not accused; never set on the person of a finding on that hypothesis.
+Contract 0.3 additions (all optional keys; a 0.2 snapshot still validates, and the models do not
+gate keys by `contract_version`, so a "0.2" snapshot carrying 0.3 keys also validates):
+- `entries[].memo`: the Memo column of the entry's first ledger line, verbatim (context, not evidence).
+- `row` / `passage` refs: `file` is a safe records path (`check_record_path`); `row` >= 1 is the
+  data row after the header (preamble lines, the blank line and the header are not counted);
+  `view_url` = `records_view_url(file)`; `row_key` = first cell of the cited row. Records CSVs
+  may be CRLF or LF (`read_records_csv`). A passage is located by `passage_found`.
+- `hidden_links[].declared` is tri-state: true = on the disclosures register (needs `declared_on`,
+  equal to the cited register row's `row_key`; optional `declared_late`); false = register
+  checked, not on it; absent = not checked.
+- `hypotheses[].persons[].not_responsible_reason` (non-blank) / `not_responsible_evidence_ids`
+  (needs a reason): never on the person of a finding on that hypothesis, never on a hypothesis
+  where nothing has been read.
 """
 
 from __future__ import annotations
 
+import csv
+import io
 import json
 import os
 import re
@@ -114,6 +120,33 @@ IsoDate = Annotated[str, AfterValidator(_check_date)]
 Timestamp = Annotated[str, AfterValidator(_check_timestamp)]
 
 
+def check_record_path(value: str) -> str:
+    """A records path as listed in the records index: relative, `/`-separated, no `.`/`..`/empty
+    segment, no backslash, drive letter or control character. Raises ValueError otherwise."""
+    if not value:
+        raise ValueError("record path is empty")
+    if value.startswith("/") or re.match(r"[A-Za-z]:", value):
+        raise ValueError(f"record path must be relative: {value!r}")
+    if "\\" in value or any(ord(c) < 32 or ord(c) == 127 for c in value):
+        raise ValueError(f"record path has a backslash or control character: {value!r}")
+    if any(seg in ("", ".", "..") for seg in value.split("/")):
+        raise ValueError(f"record path has an empty, '.' or '..' segment: {value!r}")
+    return value
+
+
+RecordPath = Annotated[str, AfterValidator(check_record_path)]
+RecordRow = Annotated[int, Field(ge=1)]
+
+
+def _non_blank(value: str) -> str:
+    if not value.strip():
+        raise ValueError("must not be blank")
+    return value
+
+
+NonBlank = Annotated[str, AfterValidator(_non_blank)]
+
+
 class _Model(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     _optional_keys: ClassVar[tuple[str, ...]] = ()
@@ -141,8 +174,8 @@ class _Model(BaseModel):
 
 class RowRef(_Model):
     type: Literal["row"]
-    file: str  # path relative to the records root, exactly as in the records index.csv
-    row: int | None  # 1-based data row after the header (preamble, blank line, header not counted)
+    file: RecordPath  # path relative to the records root, exactly as in the records index.csv
+    row: RecordRow | None  # 1-based data row after the header (preamble, blank line, header not counted)
     note: str | None = None
     view_url: str | None = None  # 0.3: /records/<path>
     row_key: str | None = None  # 0.3: first cell of the cited row
@@ -166,7 +199,7 @@ class FieldRef(_Model):
 
 class PassageRef(_Model):
     type: Literal["passage"]
-    file: str
+    file: RecordPath
     page: int | None
     passage: str
     note: str | None = None
@@ -251,13 +284,18 @@ class EdgeRoles(_Model):
 class HiddenLink(_Model):
     type: str
     evidence_id: str
-    declared: bool | None = None  # 0.3: true = declared interest on the disclosures register
-    declared_on: IsoDate | None = None  # 0.3: only with declared: true
+    # 0.3, tri-state: true = on the disclosures register; false = register checked, not on it;
+    # absent = not checked (never render absent as hidden).
+    declared: bool | None = None
+    declared_on: IsoDate | None = None  # required with declared: true (the register row's date)
+    declared_late: bool | None = None  # only with declared: true; filed after the first cited entry
 
     @model_validator(mode="after")
-    def _declared_on_needs_declared(self) -> HiddenLink:
-        if self.declared_on is not None and self.declared is not True:
-            raise ValueError("declared_on is only allowed with declared: true")
+    def _declared_rules(self) -> HiddenLink:
+        if self.declared is True and self.declared_on is None:
+            raise ValueError("declared: true needs declared_on")
+        if self.declared is not True and (self.declared_on is not None or self.declared_late is not None):
+            raise ValueError("declared_on / declared_late are only allowed with declared: true")
         return self
 
 
@@ -305,8 +343,14 @@ class Severity(_Model):
 class HypothesisPerson(_Model):
     person_id: str
     roles: list[Role]
-    not_responsible_reason: str | None = None  # 0.3: one plain sentence
-    not_responsible_evidence_ids: list[str] | None = None  # 0.3: evidence of the same hypothesis
+    not_responsible_reason: NonBlank | None = None  # 0.3: one plain sentence
+    not_responsible_evidence_ids: Annotated[list[str], Field(min_length=1)] | None = None  # 0.3
+
+    @model_validator(mode="after")
+    def _evidence_needs_reason(self) -> HypothesisPerson:
+        if self.not_responsible_evidence_ids is not None and self.not_responsible_reason is None:
+            raise ValueError("not_responsible_evidence_ids needs not_responsible_reason")
+        return self
 
 
 class Evidence(_Model):
@@ -682,8 +726,67 @@ def _flock(f: Any, lock: bool) -> None:
 
 
 def records_view_url(path: str) -> str:
-    """`view_url` of a records file: `/records/` + the path with each segment URL-encoded."""
-    return "/records/" + quote(path, safe="/")
+    """`view_url` of a records file: `/records/` + the path with each segment URL-encoded.
+    Raises ValueError for an unsafe path (see `check_record_path`)."""
+    return "/records/" + quote(check_record_path(path), safe="/")
+
+
+def read_records_csv(text: str) -> tuple[list[list[str]], list[str], list[list[str]]]:
+    """(preamble, header, data rows) of a records CSV, CRLF or LF.
+
+    The preamble is every record before the first empty record (blank line); the next record is
+    the header. A file with no blank line (the records `index.csv`) has an empty preamble.
+    """
+    records = list(csv.reader(io.StringIO(text, newline="")))
+    if [] in records:
+        cut = records.index([])
+        preamble, rest = records[:cut], records[cut + 1:]
+    else:
+        preamble, rest = [], records
+    rest = [r for r in rest if r]
+    return preamble, (rest[0] if rest else []), rest[1:]
+
+
+def record_text(path: Path) -> str:
+    """The text a `passage` is located in: HTML with tags (and <style>/<script>) removed and
+    entities decoded, PDF text layer (needs pypdf), other files as is; whitespace runs collapsed
+    to one space."""
+    from html.parser import HTMLParser
+
+    path = Path(path)
+    if path.suffix.lower() in (".html", ".htm"):
+        parts: list[str] = []
+
+        class _Strip(HTMLParser):
+            skip = 0
+
+            def handle_starttag(self, tag, attrs):  # noqa: ANN001
+                self.skip += tag in ("style", "script")
+
+            def handle_endtag(self, tag):  # noqa: ANN001
+                self.skip -= tag in ("style", "script") and self.skip > 0
+
+            def handle_data(self, data):  # noqa: ANN001
+                if not self.skip:
+                    parts.append(data)
+
+        parser = _Strip(convert_charrefs=True)
+        parser.feed(path.read_text(encoding="utf-8"))
+        text = " ".join(parts)
+    elif path.suffix.lower() == ".pdf":
+        from pypdf import PdfReader
+
+        text = " ".join(page.extract_text() or "" for page in PdfReader(path).pages)
+    else:
+        text = path.read_bytes().decode("utf-8", errors="replace")
+    return " ".join(text.split())
+
+
+def passage_found(passage: str, text: str) -> bool:
+    """Locator rule: the passage (a trailing "…" marks a cut and is dropped), whitespace-collapsed,
+    is a verbatim substring of `record_text`."""
+    needle = " ".join(passage.removesuffix("…").split())
+    return bool(needle) and needle in text
 
 
 def _utc_now() -> str:
@@ -784,15 +887,62 @@ class RunLog:
 # --- reference checker ------------------------------------------------------------------------
 
 
-def check_references(snapshot: Snapshot) -> list[str]:
+def check_references(snapshot: Snapshot, records_root: Path | None = None) -> list[str]:
     """Every ID the snapshot cites must resolve to an object in the same snapshot.
 
     Returns human-readable problems (empty list = consistent). Covers person, subject, entry,
     request, hypothesis, finding, document, evidence, policy and accusation IDs, duplicates, and
-    a few structural rules the contract states (evidence kind matches its list, an accusation
-    preview names the finding's person, a finding's person is a candidate on its hypothesis).
+    the structural rules of the contract: evidence kind matches its list, an accusation preview
+    names the finding's person, a finding's person is a candidate on its hypothesis and carries
+    no `not_responsible_*`, no `not_responsible_*` on a hypothesis where nothing has been read,
+    a declared link cites a disclosures-register row whose `row_key` is `declared_on`, and
+    `declared_late` agrees with the first cited entry's date.
+
+    With `records_root` (the directory holding the records `index.csv`), every `row` / `passage`
+    ref is also checked against the files: listed in the index, present, `row` within the data
+    rows, `row_key` equal to that row's first cell, passage found by the locator rule.
     """
     problems: list[str] = []
+    listed: set[str] | None = None
+    if records_root is not None:
+        index_path = Path(records_root) / "index.csv"
+        if index_path.is_file():
+            listed = {r[0] for r in read_records_csv(index_path.read_bytes().decode("utf-8"))[2] if r}
+        else:
+            problems.append(f"records root {str(records_root)!r} has no index.csv")
+            listed = set()
+    tables: dict[str, list[list[str]]] = {}
+    texts: dict[str, str] = {}
+
+    def check_record_file(where: str, ref: RowRef | PassageRef) -> None:
+        assert listed is not None and records_root is not None
+        if ref.file not in listed:
+            problems.append(f"{where}: record file {ref.file!r} not listed in the records index")
+            return
+        path = Path(records_root) / ref.file
+        if not path.is_file():
+            problems.append(f"{where}: record file {ref.file!r} not found")
+            return
+        if isinstance(ref, RowRef):
+            if ref.row is None:
+                return
+            if ref.file not in tables:
+                tables[ref.file] = read_records_csv(path.read_bytes().decode("utf-8"))[2]
+            rows = tables[ref.file]
+            if ref.row > len(rows):
+                problems.append(f"{where}: row {ref.row} beyond the {len(rows)} data rows of {ref.file!r}")
+            elif ref.row_key is not None and rows[ref.row - 1][0] != ref.row_key:
+                problems.append(f"{where}: row_key {ref.row_key!r} but row {ref.row} of {ref.file!r} "
+                                f"starts with {rows[ref.row - 1][0]!r}")
+        else:
+            if ref.file not in texts:
+                try:
+                    texts[ref.file] = record_text(path)
+                except ImportError:
+                    texts[ref.file] = ""
+                    problems.append(f"{where}: cannot read {ref.file!r} (pypdf missing)")
+            if texts[ref.file] and not passage_found(ref.passage, texts[ref.file]):
+                problems.append(f"{where}: passage {ref.passage[:40]!r} not found in {ref.file!r}")
 
     def index(kind: str, ids: list[str]) -> set[str]:
         seen: set[str] = set()
@@ -820,6 +970,18 @@ def check_references(snapshot: Snapshot) -> list[str]:
         e.evidence_id for h in snapshot.hypotheses for e in h.supporting_evidence + h.counter_evidence
     ])
     persons_by_hyp = {h.hypothesis_id: {p.person_id for p in h.persons} for h in snapshot.hypotheses}
+    evidence_home = {e.evidence_id: (h, e) for h in snapshot.hypotheses
+                     for e in h.supporting_evidence + h.counter_evidence}
+    entry_dates = {e.entry_id: e.date for e in snapshot.entries}
+    served_entries = {d.entry_id for d in snapshot.documents if d.document_id is not None}
+
+    def nothing_read_checked(h: Hypothesis) -> bool:
+        """True when something was read for `h`: a served document on its entries, or a document
+        (`field`) or record (`row` / `passage`) ref among its evidence."""
+        if any(x in served_entries for x in h.entry_ids):
+            return True
+        return any(isinstance(ev.ref, (FieldRef, RowRef, PassageRef))
+                   for ev in h.supporting_evidence + h.counter_evidence)
 
     def need(where: str, kind: str, value: str | None, known: set[str]) -> None:
         if value is not None and value not in known:
@@ -836,6 +998,8 @@ def check_references(snapshot: Snapshot) -> list[str]:
                 problems.append(f"{where}: view_url {ref.view_url!r} is not {records_view_url(ref.file)!r}")
             if isinstance(ref, RowRef) and ref.row is None and ref.row_key is not None:
                 problems.append(f"{where}: row_key {ref.row_key!r} set on a ref with row null")
+            if listed is not None:
+                check_record_file(where, ref)
 
     for n in snapshot.nodes:
         own = n.person_id if isinstance(n, PersonNode) else n.subject_id
@@ -849,6 +1013,22 @@ def check_references(snapshot: Snapshot) -> list[str]:
         need(w, "subject_id", e.subject_id, subjects)
         for link in e.hidden_links:
             need(w, "evidence_id", link.evidence_id, evidence)
+            if link.declared is not True or link.evidence_id not in evidence_home:
+                continue
+            home, ev = evidence_home[link.evidence_id]
+            ref = ev.ref
+            if not (isinstance(ref, RowRef) and ref.file.startswith("disclosures/") and ref.row is not None):
+                problems.append(f"{w}: declared link {link.evidence_id} does not cite a disclosures-register row")
+                continue
+            if link.declared_on != ref.row_key:
+                problems.append(f"{w}: declared_on {link.declared_on!r} differs from the cited row_key "
+                                f"{ref.row_key!r} ({link.evidence_id})")
+            dates = [entry_dates[x] for x in home.entry_ids if x in entry_dates]
+            if link.declared_late is not None and dates and link.declared_on is not None:
+                late = link.declared_on > min(dates)
+                if link.declared_late != late:
+                    problems.append(f"{w}: declared_late={link.declared_late} but declared_on "
+                                    f"{link.declared_on} vs first cited entry {min(dates)}")
     for en in snapshot.entries:
         w = f"entry {en.entry_id}"
         need(w, "subject_id", en.subject_id, subjects)
@@ -868,8 +1048,12 @@ def check_references(snapshot: Snapshot) -> list[str]:
             for x in p.not_responsible_evidence_ids or []:
                 need(f"{w} person {p.person_id} not_responsible_evidence_ids", "evidence_id (own)", x,
                      evidence_by_hyp[h.hypothesis_id])
-            if p.person_id in accused_here and (p.not_responsible_reason or p.not_responsible_evidence_ids):
+            carries = p.not_responsible_reason is not None or p.not_responsible_evidence_ids is not None
+            if carries and p.person_id in accused_here:
                 problems.append(f"{w}: person {p.person_id!r} has a finding here but carries not_responsible_*")
+            if carries and not nothing_read_checked(h):
+                problems.append(f"{w}: person {p.person_id!r} carries not_responsible_* but nothing has been "
+                                "read for this hypothesis (no document or record)")
         for kind, items in (("supporting", h.supporting_evidence), ("counter", h.counter_evidence)):
             for ev in items:
                 if ev.kind != kind:

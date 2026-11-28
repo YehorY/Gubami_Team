@@ -11,41 +11,74 @@ The pydantic models in `auditclue/contract.py` are the executable version of the
 
 ## Changes in 0.3
 
-`contract_version` is now `"0.3"`. All four additions are **optional keys**: a 0.2 snapshot is still valid, and code that ignores them keeps working. Like every optional key, they are left out rather than sent as `null`.
+`contract_version` is now `"0.3"`. The models accept `"0.2"` and `"0.3"` and do not gate keys by version, so a `"0.2"` snapshot carrying 0.3 keys also validates. All additions are **optional keys**: a 0.2 snapshot is still valid, and code that ignores them keeps working. Like every optional key, they are left out rather than sent as `null`.
 
-1. **Entry memo:** `entries[].memo` is the ledger's Memo column, verbatim.
+1. **Entry memo:** `entries[].memo` is the Memo column of the entry's **first ledger line**, verbatim.
+   - It is what the preparer typed. Show it for context; it is not evidence, and no golden evidence cites a memo.
+   - Full example:
    ```json
-   { "entry_id": "GJ-2025-0099505", "...": "...", "memo": "Stubbard Properties Ltd rent March 2025 SP-0325" }
+   { "entry_id": "GJ-2025-0099505", "date": "2025-03-03", "source": "Accounts Payable",
+     "subject_id": "S:Stubbard Properties Ltd", "invoice_no": "SP-0325", "amount": 12000.0,
+     "preparer_id": "p-99902", "approver_id": "p-99905", "rule_ids": ["duplicate_payments"],
+     "requested": true, "request_id": "R-008",
+     "lines": [ { "line_id": "JEL-00990050", "account": "RENT 001 Rent expense", "debit": 12000.0, "credit": null },
+                { "line_id": "JEL-00990051", "account": "AP 001 Accounts payable", "debit": null, "credit": 12000.0 } ],
+     "memo": "Stubbard Properties Ltd rent March 2025 SP-0325" }
    ```
 2. **Company records by path:** `row` and `passage` refs gain `view_url`, and `row` refs also gain `row_key`.
    ```json
    { "type": "row", "file": "disclosures/all.csv", "row": 2, "view_url": "/records/disclosures/all.csv", "row_key": "2024-04-15" }
    { "type": "passage", "file": "policy/POL-PAY.html", "page": null, "passage": "Supplier invoices are paid on 30-day terms unless the supplier list states otherwise.", "view_url": "/records/policy/POL-PAY.html" }
    ```
-   - `file` is the path relative to the records root, exactly as in the records `index.csv`.
-   - `view_url` is `/records/` plus that path, with each segment URL-encoded and the `/` kept.
-   - `row` is the **1-based index of the data row after the header row**. Records CSVs start with `Key,Value` preamble lines, then a blank line, then the header. The preamble lines, the blank line and the header are not counted, so `row: 1` is the first line after the header.
-   - `row_key` is the first cell of that row, so the viewer can check it highlighted the right row. It is a check, not an ID, and may repeat in other files (e.g. a date). Use `row` to find the row.
+   - **`file`** is the path relative to the records root, exactly as in the records `index.csv`.
+   - **Path rules** (enforced by the model, so an unsafe path never reaches the snapshot):
+     - not empty and relative: no leading `/`, no drive letter such as `C:`;
+     - `/` is the only separator: no backslash;
+     - no empty, `.` or `..` segment;
+     - no NUL or other control characters.
+   - **`view_url`** is `/records/` plus that path, each segment URL-encoded with `/` kept: `dir with space/Zürich ñ.csv` → `/records/dir%20with%20space/Z%C3%BCrich%20%C3%B1.csv`.
+   - **`row`** (>= 1, or null) is the **1-based index of the data row after the header row**. A records CSV is `Key,Value` preamble lines, then one blank line, then the header, then the data rows. The preamble lines, the blank line and the header are not counted, so `row: 1` is the first record after the header.
+   - **Line endings:** the real records CSVs use **CRLF**, and so do the golden ones. Parse with a CSV reader that accepts both CRLF and LF, and take the first empty record as the end of the preamble. Do not split the text on `"\n\n"`: that finds nothing in a CRLF file. The records `index.csv` has no preamble; its first line is the header. HTML records use LF.
+   - **`row_key`** is the first cell of that row, so the viewer can check it highlighted the right row. It is a check, not an ID, and may repeat in other files (e.g. a date). Use `row` to find the row.
    - A ref with `row: null` (e.g. "no match") has no `row_key`; open the file without highlighting.
-   - Route `GET /records/{path}` (implemented with the other routes in Task 11b):
+   - **Passage locator rule:**
+     - Take the file's text: for HTML, tags removed (and `<style>`/`<script>` content), entities decoded; for PDF, the text layer; for other files, the text as is.
+     - Collapse every run of whitespace to one space.
+     - `passage`, whitespace-collapsed, is a verbatim substring of that text. A trailing `…` marks a cut and is not part of the match.
+     - The golden passages are whole `<p>` contents.
+   - **Route `GET /records/{path}`** (implemented with the other routes in Task 11b):
      - It returns the file from the records zip with its content type: `text/csv` for `.csv`, `text/html` for `.html`, `application/pdf` for `.pdf`.
-     - It returns `404` for any path not listed in the records `index.csv`. Paths are matched exactly against the index, so `..`, absolute paths and other traversal never resolve.
+     - It serves only paths listed in the records `index.csv`, plus `index.csv` itself (`GET /records/index.csv`), matched exactly. Anything else is `404`, so traversal never resolves.
      - With this route the API has 8 routes.
-3. **Declared links:** `edges[].hidden_links[]` gains `declared` (bool) and `declared_on` (`YYYY-MM-DD`, only with `declared: true`).
+   - The backend's `check_references(snapshot, records_root=...)` checks every record ref against the files before a snapshot is written:
+     - the file is listed in the index and present;
+     - `row` is within the data rows;
+     - `row_key` equals that row's first cell;
+     - the passage is found by the locator rule.
+3. **Declared links:** `edges[].hidden_links[]` gains `declared`, `declared_on` and `declared_late`. `declared` is **tri-state**:
+
+   | `declared` | Meaning | UI |
+   |---|---|---|
+   | `true` | On the disclosures register. `declared_on` (`YYYY-MM-DD`) is required and equals the `row_key` (Filed on date) of the register row its evidence cites; that evidence is always a `row` ref into `disclosures/…` with a non-null `row`. | "declared on <date>"; add "late" when `declared_late: true` |
+   | `false` | Register checked, link not on it | hidden |
+   | absent | Not checked (every 0.2 snapshot) | "not checked", never "hidden" |
+
    ```json
-   { "type": "declared_interest", "evidence_id": "EV-041", "declared": true, "declared_on": "2024-04-15" }
+   { "type": "declared_interest", "evidence_id": "EV-041", "declared": true, "declared_on": "2024-04-15", "declared_late": false }
    { "type": "shares_pay_account", "evidence_id": "EV-032", "declared": false }
    ```
-   - An item without `declared`, or with `declared: false`, is hidden.
-   - The field name stays `hidden_links` (names are frozen). The UI should label the list "links" and mark only the undeclared ones as hidden.
-4. **Why not this person:** `hypotheses[].persons[]` gains `not_responsible_reason` (one plain sentence) and `not_responsible_evidence_ids` (evidence IDs of the same hypothesis).
+   - **`declared_late`** (optional, only with `declared: true`) is true when `declared_on` is after the date of the first entry of the hypothesis that holds the cited evidence.
+   - `declared` means "on the register", not "cleared". A late declaration clears no one, so always show `declared_on`.
+   - The field name stays `hidden_links` (names are frozen). Label the list "links". In golden 0.3 data every link carries `declared`.
+4. **Why not this person:** `hypotheses[].persons[]` gains `not_responsible_reason` (one plain, non-blank sentence) and `not_responsible_evidence_ids` (a non-empty list of evidence IDs of the same hypothesis).
    ```json
    { "person_id": "p-99904", "roles": ["approver", "interested_party"],
      "not_responsible_reason": "Declared the interest on 2024-04-15, before the first payment.",
      "not_responsible_evidence_ids": ["EV-041"] }
    ```
-   - The person of a finding on that hypothesis never has these keys.
-   - On a hypothesis that is still open with no finding yet (e.g. H-040), the open suspect has none either. Other candidates there may have a reason.
+   - `not_responsible_evidence_ids` is only sent together with a reason.
+   - Neither key is ever present on the person of a finding on that hypothesis.
+   - Neither key is present on any candidate of a hypothesis where nothing has been read yet: no served document on its entries, and no document (`field`) or record (`row`/`passage`) ref among its evidence. Golden H-040 has no reasons.
    - Golden data covers every reason style: the clerk who only keyed the entries, a declared interest, a delegation on record, and the account holder who is a household contact of the payee.
 
 ## Golden mocks
@@ -54,11 +87,11 @@ The pydantic models in `auditclue/contract.py` are the executable version of the
 |---|---|
 | `tests/golden/snapshot.json` | Full snapshot (contract 0.3, §2) after step 11: 8 people, 6 counterparties (supplier, employee, customer, landlord), 13 edges, 15 entries with memos, 7 hypotheses covering every state except `UNFLAGGED` and `WITHDRAWN`, 5 findings (passed / failed / approved / rejected / pending), 5 requests (one control, one cache hit), 5 documents (HTML, CSV, two PDFs, one unavailable), 3 accusations (one with `practice_result`) |
 | `tests/golden/run.jsonl` | Run log (§3), 64 events: before/after cards for steps 5, 7, 8 (control), 9, 10 (cache hit); `pbc_rejected` (step 6); `rate_limited` (step 11); verify; reviews (approved and rejected); accusation; `run_end` |
-| `tests/golden/records/index.csv` | Records index, same layout as the records zip. Lists the 6 record files below. |
-| `tests/golden/records/company/{authority-matrix,staff-directory,supplier-list}.csv`, `delegations/all.csv`, `disclosures/all.csv` | Registers with a preamble block, a blank line, then header and rows. Every `row` ref in the golden snapshot points here. |
+| `tests/golden/records/index.csv` | Records index, same layout as the records zip (CRLF, no preamble). Lists the 6 record files below. |
+| `tests/golden/records/company/{authority-matrix,staff-directory,supplier-list}.csv`, `delegations/all.csv`, `disclosures/all.csv` | Registers with a preamble block, a blank line, then header and rows, CRLF like the real records. Every `row` ref in the golden snapshot points here. |
 | `tests/golden/records/policy/POL-PAY.html` | HTML policy page; both `passage` refs point here. |
 | `tests/golden/documents/doc-99990000000000000a01__payee_setup-ACCT-999900004471.html` | HTML (EV-014) |
-| `tests/golden/documents/doc-99990000000000000c01__payroll_register-2025-07.csv` | CSV (EV-031) |
+| `tests/golden/documents/doc-99990000000000000c01__payroll_register-2025-07.csv` | CSV, CRLF (EV-031, EV-032) |
 | `tests/golden/documents/doc-99990000000000000b01__expense_receipt-99601.pdf` | PDF with a text layer (EV-070) |
 | `tests/golden/documents/doc-99990000000000000b02__rent_invoice-99505.pdf` | PDF from the control sample (EV-060) |
 

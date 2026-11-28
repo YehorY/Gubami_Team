@@ -1,4 +1,4 @@
-"""Build the golden mock files for the frontend (contract v0.2).
+"""Build the golden mock files for the frontend (contract v0.3).
 
     uv run python tests/golden/build_golden.py          # rewrites tests/golden/
 
@@ -37,6 +37,7 @@ from auditclue.contract import (  # noqa: E402
     RunLog,
     Snapshot,
     check_references,
+    read_records_csv,
     records_view_url,
     write_snapshot,
 )
@@ -99,17 +100,17 @@ CSV_TEXT = """Record,Payroll register
 Source,"Mockridge Fabrication, Inc."
 Number,2025-07
 
-Employee no,Name,Department,Pay date,Gross pay,Net pay,Pay account
-900001,Dana Q. Mockford,Purchasing,2025-07-31,7400.00,5480.00,ACCT-999900004471
-900002,Robin X. Sampleton,Finance,2025-07-31,4300.00,3310.00,ACCT-999900002208
-900003,Casey L. Placeholder,Payroll,2025-07-31,5100.00,3890.00,ACCT-999900007719
-900004,Avery N. Testwell,Facilities,2025-07-31,6200.00,4650.00,ACCT-999900003315
-900005,Riley B. Examplestein,Finance,2025-07-31,9800.00,7010.00,ACCT-999900005562
-900006,Sasha Y. Dummyworth,Sales,2025-07-31,6900.00,5120.00,ACCT-999900006640
-900007,Jesse K. Mockwell,Sales,2025-07-31,4800.00,3700.00,ACCT-999900008826
-900008,Emery U. Samplewood,Operations,2025-07-31,3900.00,3050.00,ACCT-999900007719
-900017,Morgan E. Phantomly,Operations,2025-07-31,5450.00,4200.00,ACCT-999900007719
-"""
+Employee no,Name,Department,Pay date,Gross pay,Net pay,Pay account,Home address
+900001,Dana Q. Mockford,Purchasing,2025-07-31,7400.00,5480.00,ACCT-999900004471,3 Quillmock Close
+900002,Robin X. Sampleton,Finance,2025-07-31,4300.00,3310.00,ACCT-999900002208,27 Samplemouth Road
+900003,Casey L. Placeholder,Payroll,2025-07-31,5100.00,3890.00,ACCT-999900007719,14 Testbury Lane
+900004,Avery N. Testwell,Facilities,2025-07-31,6200.00,4650.00,ACCT-999900003315,8 Ironmock Gardens
+900005,Riley B. Examplestein,Finance,2025-07-31,9800.00,7010.00,ACCT-999900005562,51 Plainmock Avenue
+900006,Sasha Y. Dummyworth,Sales,2025-07-31,6900.00,5120.00,ACCT-999900006640,2 Dummyfield Mews
+900007,Jesse K. Mockwell,Sales,2025-07-31,4800.00,3700.00,ACCT-999900008826,19 Fauxbridge Street
+900008,Emery U. Samplewood,Operations,2025-07-31,3900.00,3050.00,ACCT-999900007719,14 Testbury Lane
+900017,Morgan E. Phantomly,Operations,2025-07-31,5450.00,4200.00,ACCT-999900007719,14 Testbury Lane
+""".replace("\n", "\r\n")  # CRLF, like the real document and records CSVs
 
 
 # --- company records (invented, in the layout of the records zip) -----------------------------
@@ -120,10 +121,10 @@ SOURCE = "Mockridge Fabrication, Inc."
 def _register(preamble: list[tuple[str, str]], header: list[str], rows: list[list[str]]) -> str:
     """A records CSV: `Key,Value` preamble lines, a blank line, then the header and data rows."""
     buf = io.StringIO()
-    w = csv.writer(buf, lineterminator="\n")
+    w = csv.writer(buf, lineterminator="\r\n")  # CRLF, like the real records zip
     for row in preamble:
         w.writerow(row)
-    buf.write("\n")
+    buf.write("\r\n")
     w.writerow(header)
     w.writerows(rows)
     return buf.getvalue()
@@ -223,13 +224,12 @@ RECORDS_INDEX = _register([], ["path", "kind", "subject ids", "title"], [
     ["delegations/all.csv", "delegations", "all", "Delegations register"],
     ["disclosures/all.csv", "disclosures", "all", "Disclosures register"],
     ["policy/POL-PAY.html", "policy", "POL-PAY", "Company policy"],
-]).lstrip("\n")
+]).removeprefix("\r\n")
 
 
 def _table(text: str) -> list[list[str]]:
     """Data rows of a CSV with a preamble block (as in the records zip and the payroll register)."""
-    rows = list(csv.reader(io.StringIO(text.split("\n\n", 1)[1])))
-    return [r for r in rows[1:] if r]
+    return read_records_csv(text)[2]
 
 
 def _row_no(text: str, column: int, value: str) -> int:
@@ -522,10 +522,11 @@ def _hypotheses() -> list[dict]:
                      "document_value": "…7719", "registry_value": "…7719",
                      "note": _payroll_note("Morgan E. Phantomly", "Casey L. Placeholder")}),
                 _ev("EV-032", "supporting", "document", 3,
-                    "Account …7719 is held jointly by p-99903 and p-99908, who live at the payee's registered address",
-                    {"type": "field", "document_id": DOC_CSV_ID, "page": None, "field": "Pay account",
-                     "document_value": "…7719", "registry_value": "…7719",
-                     "note": _payroll_note("Emery U. Samplewood", "Casey L. Placeholder")}),
+                    "Payroll register: p-99908 is paid into account …7719 like p-99903, and has the payee's "
+                    "home address (14 Testbury Lane)",
+                    {"type": "field", "document_id": DOC_CSV_ID, "page": None, "field": "Home address",
+                     "document_value": "14 Testbury Lane", "registry_value": None,
+                     "note": _payroll_note("Emery U. Samplewood", "Morgan E. Phantomly")}),
             ],
             "counter_evidence": [],
             "gaps": [],
@@ -584,8 +585,7 @@ def _hypotheses() -> list[dict]:
             "severity": {"suspected_exposure": 58200.0, "verified_loss": None, "duration_days": 1,
                          "flagged_entry_count": 2},
             "persons": [_cand("p-99906", ["preparer"]),
-                        _cand("p-99905", ["approver"], "Approved the December sales entries in the normal close; "
-                              "no document shows an interest.")],
+                        _cand("p-99905", ["approver"])],  # nothing read yet: no one is cleared
             "supporting_evidence": [
                 _ev("EV-050", "supporting", "history", 1,
                     "Two sales on 30 and 31 December make up 41% of the year's revenue from Fauxton Retail Group",
@@ -611,8 +611,7 @@ def _hypotheses() -> list[dict]:
             ],
             "counter_evidence": [
                 _ev("EV-041", "counter", "registry", 3,
-                    "Avery N. Testwell declared in 2024 that a relative owns Brightmock Cleaning LLC; "
-                    "the controller approved the declaration",
+                    "Avery N. Testwell declared on 2024-04-15 that a close relative owns Brightmock Cleaning LLC",
                     _row_ref("disclosures/all.csv", "2024-04-15")),
                 _ev("EV-042", "counter", "registry", 3,
                     "Payments policy sets 7-day terms for weekly cleaning contracts, so the payments were on time",
@@ -719,16 +718,16 @@ def build_snapshot(sha: dict[str, str]) -> dict:
         ],
         "edges": [
             _edge("p-99901", MOCKVALE, entries, "READY_FOR_REVIEW", approver=4, interested=True,
-                  hidden=[{"type": "supplier_bank_matches_employee", "evidence_id": "EV-014"}]),
+                  hidden=[{"type": "supplier_bank_matches_employee", "evidence_id": "EV-014", "declared": False}]),
             _edge("p-99902", MOCKVALE, entries, "UNFLAGGED", preparer=4),
             _edge("p-99903", PHANTOM, entries, "ACCUSED", preparer=3, interested=True,
-                  hidden=[{"type": "payee_bank_matches_employee", "evidence_id": "EV-031"}]),
+                  hidden=[{"type": "payee_bank_matches_employee", "evidence_id": "EV-031", "declared": False}]),
             _edge("p-99905", PHANTOM, entries, "UNFLAGGED", approver=3),
             _edge("p-99908", PHANTOM, entries, "UNFLAGGED", beneficiary=3, count=3, total=12600.0,
                   hidden=[{"type": "shares_pay_account", "evidence_id": "EV-032", "declared": False}]),
             _edge("p-99904", BRIGHT, entries, "CLEARED_FOR_HYPOTHESIS", approver=2, interested=True,
                   hidden=[{"type": "declared_interest", "evidence_id": "EV-041", "declared": True,
-                           "declared_on": "2024-04-15"}]),
+                           "declared_on": "2024-04-15", "declared_late": False}]),
             _edge("p-99902", BRIGHT, entries, "UNFLAGGED", preparer=2),
             _edge("p-99906", FAUXTON, entries, "EVIDENCE_REQUESTED", preparer=2),
             _edge("p-99905", FAUXTON, entries, "UNFLAGGED", approver=2),
@@ -964,7 +963,7 @@ def build(out_dir: Path = HERE) -> None:
         (records / rel).write_bytes(text.encode("utf-8"))
 
     snapshot = Snapshot.model_validate(build_snapshot({name: _sha(data) for name, data in files.items()}))
-    problems = check_references(snapshot)
+    problems = check_references(snapshot, records_root=records)
     if problems:
         raise SystemExit("golden snapshot has dangling references:\n" + "\n".join(problems))
     write_snapshot(snapshot, out_dir)
