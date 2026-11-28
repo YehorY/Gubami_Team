@@ -1,22 +1,68 @@
 # API contract: pointer for the frontend
 
 The contract itself (Frontend Contract v0.2, field names frozen) is shared in the team; it is not
-in this repo. This page only says where the mocks are, what the backend decided on its own, and
-what looks inconsistent in the contract. The pydantic models in `auditclue/contract.py` are the
-executable version of the contract.
+in this repo. This page says:
+- what changed in 0.3;
+- where the mocks are;
+- what the backend decided on its own;
+- what looks inconsistent in the contract.
+
+The pydantic models in `auditclue/contract.py` are the executable version of the contract.
+
+## Changes in 0.3
+
+`contract_version` is now `"0.3"`. All four additions are **optional keys**: a 0.2 snapshot is still valid, and code that ignores them keeps working. Like every optional key, they are left out rather than sent as `null`.
+
+1. **Entry memo:** `entries[].memo` is the ledger's Memo column, verbatim.
+   ```json
+   { "entry_id": "GJ-2025-0099505", "...": "...", "memo": "Stubbard Properties Ltd rent March 2025 SP-0325" }
+   ```
+2. **Company records by path:** `row` and `passage` refs gain `view_url`, and `row` refs also gain `row_key`.
+   ```json
+   { "type": "row", "file": "disclosures/all.csv", "row": 2, "view_url": "/records/disclosures/all.csv", "row_key": "2024-04-15" }
+   { "type": "passage", "file": "policy/POL-PAY.html", "page": null, "passage": "Supplier invoices are paid on 30-day terms unless the supplier list states otherwise.", "view_url": "/records/policy/POL-PAY.html" }
+   ```
+   - `file` is the path relative to the records root, exactly as in the records `index.csv`.
+   - `view_url` is `/records/` plus that path, with each segment URL-encoded and the `/` kept.
+   - `row` is the **1-based index of the data row after the header row**. Records CSVs start with `Key,Value` preamble lines, then a blank line, then the header. The preamble lines, the blank line and the header are not counted, so `row: 1` is the first line after the header.
+   - `row_key` is the first cell of that row, so the viewer can check it highlighted the right row. It is a check, not an ID, and may repeat in other files (e.g. a date). Use `row` to find the row.
+   - A ref with `row: null` (e.g. "no match") has no `row_key`; open the file without highlighting.
+   - Route `GET /records/{path}` (implemented with the other routes in Task 11b):
+     - It returns the file from the records zip with its content type: `text/csv` for `.csv`, `text/html` for `.html`, `application/pdf` for `.pdf`.
+     - It returns `404` for any path not listed in the records `index.csv`. Paths are matched exactly against the index, so `..`, absolute paths and other traversal never resolve.
+     - With this route the API has 8 routes.
+3. **Declared links:** `edges[].hidden_links[]` gains `declared` (bool) and `declared_on` (`YYYY-MM-DD`, only with `declared: true`).
+   ```json
+   { "type": "declared_interest", "evidence_id": "EV-041", "declared": true, "declared_on": "2024-04-15" }
+   { "type": "shares_pay_account", "evidence_id": "EV-032", "declared": false }
+   ```
+   - An item without `declared`, or with `declared: false`, is hidden.
+   - The field name stays `hidden_links` (names are frozen). The UI should label the list "links" and mark only the undeclared ones as hidden.
+4. **Why not this person:** `hypotheses[].persons[]` gains `not_responsible_reason` (one plain sentence) and `not_responsible_evidence_ids` (evidence IDs of the same hypothesis).
+   ```json
+   { "person_id": "p-99904", "roles": ["approver", "interested_party"],
+     "not_responsible_reason": "Declared the interest on 2024-04-15, before the first payment.",
+     "not_responsible_evidence_ids": ["EV-041"] }
+   ```
+   - The person of a finding on that hypothesis never has these keys.
+   - On a hypothesis that is still open with no finding yet (e.g. H-040), the open suspect has none either. Other candidates there may have a reason.
+   - Golden data covers every reason style: the clerk who only keyed the entries, a declared interest, a delegation on record, and the account holder who is a household contact of the payee.
 
 ## Golden mocks
 
 | File | What |
 |---|---|
-| `tests/golden/snapshot.json` | Full snapshot (§2) after step 11: 7 people, 6 counterparties (supplier, employee, customer, landlord), 12 edges, 15 entries, 7 hypotheses covering every state except `UNFLAGGED` and `WITHDRAWN`, 5 findings (passed / failed / approved / rejected / pending), 5 requests (one control, one cache hit), 5 documents (HTML, CSV, two PDFs, one unavailable), 3 accusations (one with `practice_result`) |
-| `tests/golden/run.jsonl` | Run log (§3), 63 events: before/after cards for steps 5, 7, 8 (control), 9, 10 (cache hit); `pbc_rejected` (step 6); `rate_limited` (step 11); verify; reviews (approved and rejected); accusation; `run_end` |
+| `tests/golden/snapshot.json` | Full snapshot (contract 0.3, §2) after step 11: 8 people, 6 counterparties (supplier, employee, customer, landlord), 13 edges, 15 entries with memos, 7 hypotheses covering every state except `UNFLAGGED` and `WITHDRAWN`, 5 findings (passed / failed / approved / rejected / pending), 5 requests (one control, one cache hit), 5 documents (HTML, CSV, two PDFs, one unavailable), 3 accusations (one with `practice_result`) |
+| `tests/golden/run.jsonl` | Run log (§3), 64 events: before/after cards for steps 5, 7, 8 (control), 9, 10 (cache hit); `pbc_rejected` (step 6); `rate_limited` (step 11); verify; reviews (approved and rejected); accusation; `run_end` |
+| `tests/golden/records/index.csv` | Records index, same layout as the records zip. Lists the 6 record files below. |
+| `tests/golden/records/company/{authority-matrix,staff-directory,supplier-list}.csv`, `delegations/all.csv`, `disclosures/all.csv` | Registers with a preamble block, a blank line, then header and rows. Every `row` ref in the golden snapshot points here. |
+| `tests/golden/records/policy/POL-PAY.html` | HTML policy page; both `passage` refs point here. |
 | `tests/golden/documents/doc-99990000000000000a01__payee_setup-ACCT-999900004471.html` | HTML (EV-014) |
 | `tests/golden/documents/doc-99990000000000000c01__payroll_register-2025-07.csv` | CSV (EV-031) |
 | `tests/golden/documents/doc-99990000000000000b01__expense_receipt-99601.pdf` | PDF with a text layer (EV-070) |
 | `tests/golden/documents/doc-99990000000000000b02__rent_invoice-99505.pdf` | PDF from the control sample (EV-060) |
 
-Each document is served at `view_url` = `/documents/<document_id>`.
+Each document is served at `view_url` = `/documents/<document_id>`; each record file at `view_url` = `/records/<path>`.
 
 The mock case:
 
@@ -28,13 +74,14 @@ The mock case:
 | H-070 | expense_claims | APPROVED_FOR_SUBMISSION | Approved, not yet sent. |
 | H-060 | duplicate_payments | SUSPICION | Found by control request R-008, then cache-hit request R-010. Finding F-006 passed, the auditor rejected it with a reason, and the hypothesis went back to SUSPICION. |
 | H-040 | period_end_sales | EVIDENCE_REQUESTED | Its request was rate-limited and the run stopped. |
-| H-031 | fast_payment | CLEARED_FOR_HYPOTHESIS | Cleared by a declared interest (EV-041 from `disclosures/all.csv`). |
+| H-031 | fast_payment | CLEARED_FOR_HYPOTHESIS | Cleared by a declared interest (EV-041 from `disclosures/all.csv`) and the payments policy's 7-day terms (EV-042). |
 
 All names and IDs are invented.
 
 Regenerate: `uv run python tests/golden/build_golden.py`. Check: `uv run pytest -q tests/test_contract.py`. The tests check that:
 - every file validates against the models;
-- every ID the snapshot cites resolves inside it;
+- every ID the snapshot cites resolves inside it, including `not_responsible_evidence_ids`;
+- every `row`/`passage` ref resolves to a record file listed in the index, with the right `row_key` or passage text;
 - the run log's state changes chain up to the snapshot states;
 - ranks and budget agree between the log and the snapshot;
 - the builder reproduces the files byte for byte.
@@ -46,6 +93,7 @@ Regenerate: `uv run python tests/golden/build_golden.py`. Check: `uv run pytest 
 - **`withdrawal` event:** `{"seq","ts","run_id","type":"withdrawal","finding_id":"F-004","accusation_id":"acc_...","http_status":200,"reason":"..."|null}`
 - **`accusations[].status`:** `not_sent | sent | failed | withdrawn`. The contract shows only `not_sent`.
 - **`disclosure_refs` / `delegation_refs`:** lists of `evidence_id`s of the same hypothesis that cite a disclosure or delegation record. The contract shows only `[]`.
+- **Counter-evidence may clear one person rather than the scheme.** Example: EV-072, the delegation that clears H-070's approver; it is listed in `delegation_refs` and in that person's `not_responsible_evidence_ids`.
 - **`evidence_id` is unique across the whole snapshot,** not just within one hypothesis.
 - **`topsis_score` / `rank`:** nullable in the model, never null in golden data. `rank` is 1..N over all hypotheses, ordered by `topsis_score`.
 - **Nullable where the examples show a value but real data can lack one:**
@@ -63,11 +111,16 @@ Regenerate: `uv run python tests/golden/build_golden.py`. Check: `uv run pytest 
   - A request that serves only cached documents has `cache_hit: true`, `charged: false`, `units: 0`.
   - `budget.spent` includes control units; `control_spent` counts them separately.
   - An entry requested twice keeps the first `request_id`.
-- **Row highlighting in CSV documents is not in the contract.** A `field` ref into a CSV locates the row only in its free-text `note` (e.g. "row 7 (...) vs row 3 (...)").
+  - An `EVIDENCE_REQUESTED` hypothesis may have **no row in `requests[]`**. Example: H-040, whose request was rate-limited. `requests[]` lists only requests that reached the API or the cache.
+  - **Which findings get an `accusations[]` row:** every finding that passed verification and was not rejected in review (F-002 sent, F-004 pending review, F-007 approved and waiting for the batch). A failed finding (F-005) or a rejected one (F-006) has no row.
+  - A hypothesis can appear after its rule first reported 0. The control sample found H-060, the rule was re-run, and a second `rule_result` for `duplicate_payments` (1 hypothesis) follows the control pick's comparison.
+  - A TOPSIS score changes only when the hypothesis's evidence changes. That is visible as a `state_change` with different `evidence_points_before` / `evidence_points_after` between two rankings.
+- **`comparison.fields[].match` is the backend's normalised verdict,** not string equality. Example: `"SP-0325"` vs `"SP-325"` is `match: true`, because both are the same invoice number with and without the leading zero. Show both values as they are.
+- **Row highlighting in CSV documents is not in the contract.** A `field` ref into a CSV locates the row only in its free-text `note` (e.g. "row 9 (Morgan E. Phantomly) vs row 3 (Casey L. Placeholder)"). This is unlike records refs, which have `row` / `row_key` since 0.3.
 
 ## Inconsistencies and open questions in the contract
 
-1. **Route count.** §5 says "7 routes" but its table lists 6. The 7th, `POST /accusations/otp`, is only in a bullet below the table. Count: `GET /snapshot`, `GET /runlog`, `GET /documents/{id}`, `POST /findings/{id}/review`, `POST /accusations/otp`, `POST /accusations`, `DELETE /accusations/{id}` = 7.
+1. **Route count.** §5 says "7 routes" but its table lists 6. The 7th, `POST /accusations/otp`, is only in a bullet below the table. Count: `GET /snapshot`, `GET /runlog`, `GET /documents/{id}`, `POST /findings/{id}/review`, `POST /accusations/otp`, `POST /accusations`, `DELETE /accusations/{id}` = 7. With `GET /records/{path}` (0.3) there are 8.
 2. **`profile` placement.** §0 says the budget gains "`floor` and `profile`"; the §2 example puts `profile` at the snapshot top level and not in `budget`. We follow §2.
 3. **`accusations[].status`** has no enum in §1 (see proposal above).
 4. **"The finding becomes `WITHDRAWN`"** (§5 DELETE), but findings have no `state`. Our reading: the finding's `external_status` becomes `withdrawn`, the accusation's `status` becomes `withdrawn`, and the hypothesis/edges/nodes take state `WITHDRAWN`.
@@ -75,7 +128,7 @@ Regenerate: `uv run python tests/golden/build_golden.py`. Check: `uv run pytest 
 6. **`practice_result.message`** appears in the §2 note but not in the §3 `accusation` event, so it is optional.
 7. **The §2 example does not resolve its own references:** H-022 (in `requests`) is not in `hypotheses`; GJ-2025-0021902, GJ-2025-0022015 and GJ-2025-0021880 are not in `entries`. §2 says an unresolvable ref never reaches the snapshot, so a real snapshot must include them. The golden snapshot resolves everything.
 8. **Question: is `ranking.top` a top-N cut?** We assume yes: it lists the first N of the full ranking, and every hypothesis in the snapshot keeps an integer `rank` and its `topsis_score`, including READY_FOR_REVIEW, ACCUSED and CLEARED ones (as the §2 example does for H-021). Golden ranking events list the top 5.
-9. **`row` and `passage` refs have no route.** They carry `file` (a records path such as `company/authority-matrix.csv` or `disclosures/all.csv`), not a `document_id`, but §4 only serves `/documents/{document_id}`, while §2 says every ref is clickable. Needs either a records route or a `document_id` on those refs. Not decided here.
+9. **Resolved in 0.3: `row` and `passage` refs had no route.** They carry `file`, a records path, not a `document_id`, and §4 served only documents. 0.3 adds `GET /records/{path}` and `ref.view_url` (see "Changes in 0.3").
 10. **`page` for CSV.** §4 says `field`/`passage` refs carry `page`; a CSV has no pages, so `page` is null there.
 11. **Not mock data:** `labels.company` in the §2 example is the real company name from the practice data, despite "mock names do not occur in the practice data". Golden uses "Mockridge Fabrication, Inc.".
 12. **ID formats.** The example uses `doc_8f2a41`; the practice API uses `doc-` plus 20 hex characters, with filenames `<document_id>__<kind>-<subject>.<ext>`. Golden follows the real format. Treat all IDs as opaque strings and URL-encode them: `subject_id` contains `:` and spaces, `edge_id` contains `|`.

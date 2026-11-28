@@ -2,13 +2,14 @@
 
     uv run python tests/golden/build_golden.py          # rewrites tests/golden/
 
-Writes `snapshot.json`, `run.jsonl` and four sample documents (`documents/*.html`, `*.csv`,
-two small generated `*.pdf`). Everything is invented: people `p-999xx`, company "Mockridge
+Writes `snapshot.json`, `run.jsonl`, four sample documents (`documents/*.html`, `*.csv`,
+two small generated `*.pdf`) and the company records the `row` / `passage` refs point to
+(`records/index.csv` plus CSV registers with a preamble block, and one HTML policy page). Everything is invented: people `p-999xx`, company "Mockridge
 Fabrication, Inc.", suppliers "Mockvale Supply Co" etc. Nothing comes from data/practice/.
 Output is deterministic (fixed timestamps), and every file is validated by `auditclue.contract`
 before it is written.
 
-The mock case (profile `practice`, snapshot after step 11, ranks 1..7 by TOPSIS score):
+The mock case (contract 0.3, profile `practice`, snapshot after step 11, ranks 1..7 by TOPSIS score):
 - H-021 phantom_supplier, Mockvale Supply Co: READY_FOR_REVIEW, finding F-004 passed, review
   pending. Dana Q. Mockford approved; Robin X. Sampleton (AP clerk) keyed every entry but has
   no interest and stays grey ("the clerk next to the culprit").
@@ -23,14 +24,22 @@ The mock case (profile `practice`, snapshot after step 11, ranks 1..7 by TOPSIS 
 
 from __future__ import annotations
 
+import csv
 import hashlib
+import io
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent))
 
-from auditclue.contract import RunLog, Snapshot, check_references, write_snapshot  # noqa: E402
+from auditclue.contract import (  # noqa: E402
+    RunLog,
+    Snapshot,
+    check_references,
+    records_view_url,
+    write_snapshot,
+)
 
 RUN_ID = "2026-11-28T09-00-00Z"
 DOC_HTML_ID = "doc-99990000000000000a01"
@@ -96,10 +105,155 @@ Employee no,Name,Department,Pay date,Gross pay,Net pay,Pay account
 900003,Casey L. Placeholder,Payroll,2025-07-31,5100.00,3890.00,ACCT-999900007719
 900004,Avery N. Testwell,Facilities,2025-07-31,6200.00,4650.00,ACCT-999900003315
 900005,Riley B. Examplestein,Finance,2025-07-31,9800.00,7010.00,ACCT-999900005562
-900006,Quinn D. Dummyworth,Sales,2025-07-31,6900.00,5120.00,ACCT-999900006640
+900006,Sasha Y. Dummyworth,Sales,2025-07-31,6900.00,5120.00,ACCT-999900006640
 900007,Jesse K. Mockwell,Sales,2025-07-31,4800.00,3700.00,ACCT-999900008826
+900008,Emery U. Samplewood,Operations,2025-07-31,3900.00,3050.00,ACCT-999900007719
 900017,Morgan E. Phantomly,Operations,2025-07-31,5450.00,4200.00,ACCT-999900007719
 """
+
+
+# --- company records (invented, in the layout of the records zip) -----------------------------
+
+SOURCE = "Mockridge Fabrication, Inc."
+
+
+def _register(preamble: list[tuple[str, str]], header: list[str], rows: list[list[str]]) -> str:
+    """A records CSV: `Key,Value` preamble lines, a blank line, then the header and data rows."""
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    for row in preamble:
+        w.writerow(row)
+    buf.write("\n")
+    w.writerow(header)
+    w.writerows(rows)
+    return buf.getvalue()
+
+
+def _company(title: str) -> list[tuple[str, str]]:
+    return [("Record", title), ("Source", SOURCE), ("Number", title)]
+
+
+def _paged(title: str, number: str) -> list[tuple[str, str]]:
+    return [("Record", title), ("Source", SOURCE), ("Number", number), ("Filter", "all"), ("Page", "1"),
+            ("Further pages", "no")]
+
+
+SITE = "Mockridge Works"
+PAY_TERMS = "Supplier invoices are paid on 30-day terms unless the supplier list states otherwise."
+WEEKLY_TERMS = "Cleaning and facilities suppliers on weekly service contracts are paid within 7 days of invoice."
+POLICY_HTML = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>POL-PAY Payments and bank details policy</title>
+<style>
+body{{font-family:Georgia,serif;font-size:11pt;color:#1c1e21;margin:36pt;max-width:44em}}
+h1{{font-size:16pt;margin:0 0 4pt}} h2{{font-size:12pt;margin:16pt 0 4pt}}
+.meta{{font-size:8pt;color:#676c74}}
+</style>
+</head>
+<body>
+<div class="meta">{SOURCE} &middot; Company policy POL-PAY &middot; version 3, effective 2024-01-01</div>
+<h1>Payments and bank details policy</h1>
+<h2>1. Payment terms</h2>
+<p>{PAY_TERMS}</p>
+<p>{WEEKLY_TERMS}</p>
+<h2>2. Bank details</h2>
+<p>Changes to supplier bank details require a call-back to a number on file before the first payment.</p>
+<p>A payee may not be set up by the person who requests the purchase.</p>
+<p class="meta">Mock record for frontend development. All names and numbers are invented.</p>
+</body>
+</html>
+"""
+
+RECORD_FILES = {
+    "company/authority-matrix.csv": _register(_company("Authority matrix"), ["Role", "Title", "Approval limit", "Scope"], [
+        ["ceo", "Chief executive officer", "Unlimited", "all"],
+        ["cfo", "Chief financial officer", "Unlimited", "all"],
+        ["controller", "Financial controller", "250000.00", "own function"],
+        ["key_account_mgr", "Key account manager", "25000.00", "own function"],
+        ["facilities_mgr", "Facilities manager", "15000.00", "own function"],
+        ["purchasing_mgr", "Purchasing manager", "10000.00", "own function"],
+        ["ap_spec", "Accounts payable specialist", "0.00", "own function"],
+        ["payroll_admin", "Payroll administrator", "0.00", "own function"],
+    ]),
+    "company/staff-directory.csv": _register(
+        _company("Staff directory"), ["Person ID", "Employee no", "Name", "Title", "Department", "Site", "Manager"], [
+            ["p-99901", "900001", "Dana Q. Mockford", "Purchasing manager", "Purchasing", SITE, "p-99905"],
+            ["p-99902", "900002", "Robin X. Sampleton", "Accounts payable specialist", "Finance", SITE, "p-99905"],
+            ["p-99903", "900003", "Casey L. Placeholder", "Payroll administrator", "Finance", SITE, "p-99905"],
+            ["p-99904", "900004", "Avery N. Testwell", "Facilities manager", "Facilities", SITE, "p-99905"],
+            ["p-99905", "900005", "Riley B. Examplestein", "Controller", "Finance", SITE, ""],
+            ["p-99906", "900006", "Sasha Y. Dummyworth", "Key account manager", "Sales", SITE, "p-99905"],
+            ["p-99907", "900007", "Jesse K. Mockwell", "Field sales representative", "Sales", SITE, "p-99906"],
+            ["p-99908", "900008", "Emery U. Samplewood", "Warehouse operative", "Operations", SITE, "p-99904"],
+        ]),
+    "company/supplier-list.csv": _register(_company("Supplier list"), ["Supplier ID", "Name", "Category", "City"], [
+        ["supplier-99911", "Plainmock Fasteners LLC", "goods", "Samplemouth"],
+        ["supplier-99914", "Quillmock Papers Ltd", "goods", "Testbury Cross"],
+        ["supplier-99922", "Ironmock Tooling Co", "goods", "Samplemouth"],
+        ["supplier-99931", "Brightmock Cleaning LLC", "services", "Testbury Cross"],
+        ["supplier-99937", "Fauxbridge Couriers Ltd", "services", "Samplemouth"],
+        ["supplier-99940", "Dummyfield Packaging Co", "goods", "Testbury Cross"],
+    ]),
+    "delegations/all.csv": _register(
+        _paged("Register of delegated approval authority", "Delegations register"),
+        ["From", "To", "Valid from", "Valid to", "Scope"], [
+            ["Dana Q. Mockford (p-99901)", "Avery N. Testwell (p-99904)", "2025-08-04", "2025-08-15",
+             "purchase approvals up to 5000.00 during leave"],
+            ["Riley B. Examplestein (p-99905)", "Sasha Y. Dummyworth (p-99906)", "2025-02-03", "2025-11-28",
+             "expense claims up to 2000.00"],
+        ]),
+    "disclosures/all.csv": _register(
+        _paged("Register of disclosed outside interests", "Disclosures register"),
+        ["Filed on", "Employee", "Supplier", "Supplier ID", "Nature"], [
+            ["2023-11-02", "Dana Q. Mockford (p-99901)", "Ironmock Tooling Co", "supplier-99922",
+             "Former employer, no current interest"],
+            ["2024-04-15", "Avery N. Testwell (p-99904)", "Brightmock Cleaning LLC", "supplier-99931",
+             "Close relative is the owner"],
+            ["2025-01-09", "Sasha Y. Dummyworth (p-99906)", "Fauxbridge Couriers Ltd", "supplier-99937",
+             "Shareholding under 1%"],
+        ]),
+    "policy/POL-PAY.html": POLICY_HTML,
+}
+RECORDS_INDEX = _register([], ["path", "kind", "subject ids", "title"], [
+    ["company/authority-matrix.csv", "company", "", "Authority matrix"],
+    ["company/staff-directory.csv", "company", "", "Staff directory"],
+    ["company/supplier-list.csv", "company", "", "Supplier list"],
+    ["delegations/all.csv", "delegations", "all", "Delegations register"],
+    ["disclosures/all.csv", "disclosures", "all", "Disclosures register"],
+    ["policy/POL-PAY.html", "policy", "POL-PAY", "Company policy"],
+]).lstrip("\n")
+
+
+def _table(text: str) -> list[list[str]]:
+    """Data rows of a CSV with a preamble block (as in the records zip and the payroll register)."""
+    rows = list(csv.reader(io.StringIO(text.split("\n\n", 1)[1])))
+    return [r for r in rows[1:] if r]
+
+
+def _row_no(text: str, column: int, value: str) -> int:
+    return next(i for i, r in enumerate(_table(text), 1) if r[column] == value)
+
+
+def _row_ref(path: str, key: str) -> dict:
+    """`row` ref to the data row whose first cell is `key` (1-based, after the header)."""
+    assert sum(r[0] == key for r in _table(RECORD_FILES[path])) == 1, (path, key)
+    return {"type": "row", "file": path, "row": _row_no(RECORD_FILES[path], 0, key),
+            "view_url": records_view_url(path), "row_key": key}
+
+
+def _no_match_ref(path: str) -> dict:
+    return {"type": "row", "file": path, "row": None, "note": "no match", "view_url": records_view_url(path)}
+
+
+def _passage_ref(path: str, passage: str) -> dict:
+    assert passage in RECORD_FILES[path]
+    return {"type": "passage", "file": path, "page": None, "passage": passage, "view_url": records_view_url(path)}
+
+
+def _payroll_note(name: str, other: str) -> str:
+    return (f"row {_row_no(CSV_TEXT, 1, name)} ({name}) vs row {_row_no(CSV_TEXT, 1, other)} ({other})")
 
 
 RECEIPT_LINES = [
@@ -198,6 +352,29 @@ def _entries() -> list[dict]:
     ]
 
 
+MEMOS = {
+    "GJ-2025-0099101": "Mockvale Supply Co inv MV-0417 office supplies",
+    "GJ-2025-0099102": "Mockvale Supply Co inv MV-0422 office supplies",
+    "GJ-2025-0099103": "Mockvale Supply Co inv MV-0430 office supplies",
+    "GJ-2025-0099104": "Mockvale Supply Co inv MV-0446 office supplies",
+    "GJ-2025-0099201": "Payroll 2025-07 emp 900017",
+    "GJ-2025-0099202": "Payroll 2025-08 emp 900017",
+    "GJ-2025-0099203": "Payroll 2025-09 emp 900017",
+    "GJ-2025-0099301": "Fauxton Retail Group INV-S-7781 year-end order",
+    "GJ-2025-0099302": "Fauxton Retail Group INV-S-7782 year-end order",
+    "GJ-2025-0099401": "Brightmock Cleaning LLC BC-1102 weekly cleaning Feb",
+    "GJ-2025-0099402": "Brightmock Cleaning LLC BC-1131 weekly cleaning Mar",
+    "GJ-2025-0099505": "Stubbard Properties Ltd rent March 2025 SP-0325",
+    "GJ-2025-0099506": "Stubbard Properties rent SP-325",
+    "GJ-2025-0099601": "Expense claim EC-99071 hotel, client visit",
+    "GJ-2025-0099602": "Expense claim EC-99083 travel",
+}
+
+
+def _entries_with_memo() -> list[dict]:
+    return [{**e, "memo": MEMOS[e["entry_id"]]} for e in _entries()]
+
+
 def _person(pid, name, no, title, risk, state) -> dict:
     return {"node_id": pid, "kind": "person", "label": name, "person_id": pid, "employee_no": no,
             "title": title, "risk_points": risk, "state": state}
@@ -218,7 +395,7 @@ def _edge(pid, sid, entries, state, preparer=0, approver=0, beneficiary=0, inter
         "entry_count": count if count is not None else len(mine),
         "total_amount": total if total is not None else round(sum(e["amount"] for e in mine), 2),
         "state": state,
-        "hidden_links": [{"type": t, "evidence_id": ev} for t, ev in hidden],
+        "hidden_links": list(hidden),
     }
 
 
@@ -265,8 +442,21 @@ F007_REASONING = (
 )
 
 
+CLERK = ("Keyed the entries as accounts payable specialist; no document shows a request, receipt, "
+         "instruction or interest.")
+
+
+def _cand(pid: str, roles: list[str], reason: str | None = None, evidence: list[str] | None = None) -> dict:
+    p = {"person_id": pid, "roles": roles}
+    if reason:
+        p["not_responsible_reason"] = reason
+    if evidence:
+        p["not_responsible_evidence_ids"] = evidence
+    return p
+
+
 def _hypotheses() -> list[dict]:
-    no_supplier = {"type": "row", "file": "company/supplier-list.csv", "row": None, "note": "no match"}
+    no_supplier = _no_match_ref("company/supplier-list.csv")
     return [
         {
             "hypothesis_id": "H-021", "subject_id": MOCKVALE, "scheme": "phantom_supplier",
@@ -274,8 +464,8 @@ def _hypotheses() -> list[dict]:
             "evidence_points": 39,
             "severity": {"suspected_exposure": 39150.0, "verified_loss": 39150.0, "duration_days": 40,
                          "flagged_entry_count": 4},
-            "persons": [{"person_id": "p-99901", "roles": ["approver", "interested_party"]},
-                        {"person_id": "p-99902", "roles": ["preparer"]}],
+            "persons": [_cand("p-99901", ["approver", "interested_party"]),
+                        _cand("p-99902", ["preparer"], CLERK)],
             "supporting_evidence": [
                 _ev("EV-002", "supporting", "registry", 3,
                     "Supplier paid 4 times in 2025 but absent from the supplier list", no_supplier),
@@ -293,18 +483,17 @@ def _hypotheses() -> list[dict]:
         },
         {
             "hypothesis_id": "H-022", "subject_id": MOCKVALE, "scheme": "split_purchases",
-            "entry_ids": MV_ENTRIES, "state": "SUSPICION", "topsis_score": 0.77, "rank": 2,
+            "entry_ids": MV_ENTRIES, "state": "SUSPICION", "topsis_score": 0.62, "rank": 4,
             "evidence_points": 18,
             "severity": {"suspected_exposure": 39150.0, "verified_loss": None, "duration_days": 40,
                          "flagged_entry_count": 4},
-            "persons": [{"person_id": "p-99901", "roles": ["approver"]},
-                        {"person_id": "p-99902", "roles": ["preparer"]}],
+            "persons": [_cand("p-99901", ["approver"]), _cand("p-99902", ["preparer"], CLERK)],
             "supporting_evidence": [
                 _ev("EV-006", "supporting", "history", 2,
                     "Four invoices of 9,650 to 9,900 in six weeks, each just under the 10,000 approval limit",
                     _entries_ref(*MV_ENTRIES)),
                 _ev("EV-007", "supporting", "registry", 3, "Purchasing manager approval limit is 10,000 USD",
-                    {"type": "row", "file": "company/authority-matrix.csv", "row": 6}),
+                    _row_ref("company/authority-matrix.csv", "purchasing_mgr")),
             ],
             "counter_evidence": [],
             "gaps": ["No document shows the four invoices belong to one purchase"],
@@ -312,21 +501,31 @@ def _hypotheses() -> list[dict]:
         },
         {
             "hypothesis_id": "H-009", "subject_id": PHANTOM, "scheme": "ghost_payroll",
-            "entry_ids": PAY_ENTRIES, "state": "ACCUSED", "topsis_score": 0.74, "rank": 3,
+            "entry_ids": PAY_ENTRIES, "state": "ACCUSED", "topsis_score": 0.74, "rank": 2,
             "evidence_points": 41,
             "severity": {"suspected_exposure": 12600.0, "verified_loss": 12600.0, "duration_days": 61,
                          "flagged_entry_count": 3},
-            "persons": [{"person_id": "p-99903", "roles": ["preparer", "interested_party"]},
-                        {"person_id": "p-99905", "roles": ["approver"]}],
+            "persons": [
+                _cand("p-99903", ["preparer", "interested_party"]),
+                _cand("p-99905", ["approver"], "Approved the monthly payroll run as a whole; the payee line was "
+                      "keyed by p-99903 and no document shows an interest."),
+                _cand("p-99908", ["beneficiary"], "Holds the account, but no document shows this person arranged "
+                      "the payment; household contact of the payee.", ["EV-032"]),
+            ],
             "supporting_evidence": [
                 _ev("EV-030", "supporting", "registry", 3,
                     "Payee employee no 900017 is not in the personnel register",
-                    {"type": "row", "file": "company/staff-directory.csv", "row": None, "note": "no match"}),
+                    _no_match_ref("company/staff-directory.csv")),
                 _ev("EV-031", "supporting", "document", 4,
                     "Payroll register pays Morgan E. Phantomly into the account on which p-99903 is paid",
                     {"type": "field", "document_id": DOC_CSV_ID, "page": None, "field": "Pay account",
                      "document_value": "…7719", "registry_value": "…7719",
-                     "note": "row 7 (Morgan E. Phantomly) vs row 3 (Casey L. Placeholder)"}),
+                     "note": _payroll_note("Morgan E. Phantomly", "Casey L. Placeholder")}),
+                _ev("EV-032", "supporting", "document", 3,
+                    "Account …7719 is held jointly by p-99903 and p-99908, who live at the payee's registered address",
+                    {"type": "field", "document_id": DOC_CSV_ID, "page": None, "field": "Pay account",
+                     "document_value": "…7719", "registry_value": "…7719",
+                     "note": _payroll_note("Emery U. Samplewood", "Casey L. Placeholder")}),
             ],
             "counter_evidence": [],
             "gaps": [],
@@ -334,12 +533,13 @@ def _hypotheses() -> list[dict]:
         },
         {
             "hypothesis_id": "H-070", "subject_id": CLAIMANT, "scheme": "expense_claims",
-            "entry_ids": CLAIM_ENTRIES, "state": "APPROVED_FOR_SUBMISSION", "topsis_score": 0.69, "rank": 4,
+            "entry_ids": CLAIM_ENTRIES, "state": "APPROVED_FOR_SUBMISSION", "topsis_score": 0.69, "rank": 3,
             "evidence_points": 33,
             "severity": {"suspected_exposure": 2800.0, "verified_loss": 1000.0, "duration_days": 14,
                          "flagged_entry_count": 2},
-            "persons": [{"person_id": "p-99907", "roles": ["preparer", "beneficiary"]},
-                        {"person_id": "p-99906", "roles": ["approver"]}],
+            "persons": [_cand("p-99907", ["preparer", "beneficiary"]),
+                        _cand("p-99906", ["approver"], "Approved under a delegation on record from 2025-02-03 to "
+                              "2025-11-28.", ["EV-072"])],
             "supporting_evidence": [
                 _ev("EV-070", "supporting", "document", 4, "Hotel receipt totals 412.00; the claim paid 1,412.00",
                     {"type": "field", "document_id": DOC_RECEIPT_ID, "page": 1, "field": "total",
@@ -348,9 +548,14 @@ def _hypotheses() -> list[dict]:
                     "Two claims in two weeks, each over three times the claimant's 2025 monthly average",
                     _entries_ref(*CLAIM_ENTRIES)),
             ],
-            "counter_evidence": [],
+            "counter_evidence": [
+                _ev("EV-072", "counter", "registry", 3,
+                    "p-99906 approved the claims under the controller's delegation for expense claims up to "
+                    "2,000.00 (2025-02-03 to 2025-11-28); this clears the approver, not the claimant",
+                    _row_ref("delegations/all.csv", "Riley B. Examplestein (p-99905)")),
+            ],
             "gaps": ["GJ-2025-0099602: receipt not requested"],
-            "policy_refs": [], "disclosure_refs": [], "delegation_refs": [],
+            "policy_refs": [], "disclosure_refs": [], "delegation_refs": ["EV-072"],
         },
         {
             "hypothesis_id": "H-060", "subject_id": STUBBARD, "scheme": "duplicate_payments",
@@ -358,8 +563,7 @@ def _hypotheses() -> list[dict]:
             "evidence_points": 22,
             "severity": {"suspected_exposure": 12000.0, "verified_loss": 12000.0, "duration_days": 14,
                          "flagged_entry_count": 2},
-            "persons": [{"person_id": "p-99905", "roles": ["approver"]},
-                        {"person_id": "p-99902", "roles": ["preparer"]}],
+            "persons": [_cand("p-99905", ["approver"]), _cand("p-99902", ["preparer"], CLERK)],
             "supporting_evidence": [
                 _ev("EV-060", "supporting", "document", 3,
                     "Rent invoice SP-0325 was paid on 3 and 17 March 2025; the second payment was keyed as SP-325",
@@ -379,8 +583,9 @@ def _hypotheses() -> list[dict]:
             "topsis_score": 0.52, "rank": 6, "evidence_points": 9,
             "severity": {"suspected_exposure": 58200.0, "verified_loss": None, "duration_days": 1,
                          "flagged_entry_count": 2},
-            "persons": [{"person_id": "p-99906", "roles": ["preparer"]},
-                        {"person_id": "p-99905", "roles": ["approver"]}],
+            "persons": [_cand("p-99906", ["preparer"]),
+                        _cand("p-99905", ["approver"], "Approved the December sales entries in the normal close; "
+                              "no document shows an interest.")],
             "supporting_evidence": [
                 _ev("EV-050", "supporting", "history", 1,
                     "Two sales on 30 and 31 December make up 41% of the year's revenue from Fauxton Retail Group",
@@ -396,8 +601,9 @@ def _hypotheses() -> list[dict]:
             "topsis_score": 0.44, "rank": 7, "evidence_points": 4,
             "severity": {"suspected_exposure": 7300.0, "verified_loss": None, "duration_days": 27,
                          "flagged_entry_count": 2},
-            "persons": [{"person_id": "p-99904", "roles": ["approver", "interested_party"]},
-                        {"person_id": "p-99902", "roles": ["preparer"]}],
+            "persons": [_cand("p-99904", ["approver", "interested_party"],
+                              "Declared the interest on 2024-04-15, before the first payment.", ["EV-041"]),
+                        _cand("p-99902", ["preparer"], CLERK)],
             "supporting_evidence": [
                 _ev("EV-040", "supporting", "history", 2,
                     "Paid 2 and 3 days after invoice against 30-day terms; approver is related to the owner",
@@ -407,10 +613,10 @@ def _hypotheses() -> list[dict]:
                 _ev("EV-041", "counter", "registry", 3,
                     "Avery N. Testwell declared in 2024 that a relative owns Brightmock Cleaning LLC; "
                     "the controller approved the declaration",
-                    {"type": "row", "file": "disclosures/all.csv", "row": 7}),
+                    _row_ref("disclosures/all.csv", "2024-04-15")),
                 _ev("EV-042", "counter", "registry", 3,
-                    "Supplier list sets 7-day terms for Brightmock Cleaning LLC, so the payments were on time",
-                    {"type": "row", "file": "company/supplier-list.csv", "row": 41}),
+                    "Payments policy sets 7-day terms for weekly cleaning contracts, so the payments were on time",
+                    _passage_ref("policy/POL-PAY.html", WEEKLY_TERMS)),
             ],
             "gaps": [],
             "policy_refs": ["payment_terms_days"], "disclosure_refs": ["EV-041"], "delegation_refs": [],
@@ -445,7 +651,7 @@ SELECT = {
     "R-005": "Top hypothesis H-009 (TOPSIS 0.66); one payroll entry is enough to see the pay account",
     "R-007": "Top open hypothesis H-021 (TOPSIS 0.64; H-009 is already citable); entries serve 2 open hypotheses on the same supplier",
     "R-008": "Control sample: random unflagged entry (1 of 30 reserved units)",
-    "R-009": "H-070 (TOPSIS 0.55): highest open hypothesis with no document yet; H-021, H-022 and H-009 are covered",
+    "R-009": "H-070 (TOPSIS 0.55): highest open hypothesis with no document yet; H-021, H-009 and H-022 are covered",
     "R-010": "H-060 (TOPSIS 0.58): rent invoice already cached from control pick R-008, no unit charged",
 }
 
@@ -472,9 +678,9 @@ def _served(doc_id, request_id, entry_id, filename, content_type, parsed_by, sha
 
 
 def build_snapshot(sha: dict[str, str]) -> dict:
-    entries = _entries()
+    entries = _entries_with_memo()
     return {
-        "contract_version": "0.2",
+        "contract_version": "0.3",
         "run_id": RUN_ID,
         "generated_at": "2026-11-28T09:24:10Z",
         "profile": "practice",
@@ -488,12 +694,11 @@ def build_snapshot(sha: dict[str, str]) -> dict:
                    "active_rules": ACTIVE_RULES, "disabled_rules": DISABLED_RULES},
         "policies": [
             {"policy_id": "approval_limit:controller", "value": 250000.0, "source": "registry",
-             "ref": {"type": "row", "file": "company/authority-matrix.csv", "row": 4}},
+             "ref": _row_ref("company/authority-matrix.csv", "controller")},
             {"policy_id": "approval_limit:purchasing_manager", "value": 10000.0, "source": "registry",
-             "ref": {"type": "row", "file": "company/authority-matrix.csv", "row": 6}},
+             "ref": _row_ref("company/authority-matrix.csv", "purchasing_mgr")},
             {"policy_id": "payment_terms_days", "value": 30, "source": "config",
-             "ref": {"type": "passage", "file": "company/policy-pay.pdf", "page": 2,
-                     "passage": "Supplier invoices are paid on 30-day terms unless the supplier list states otherwise."}},
+             "ref": _passage_ref("policy/POL-PAY.html", PAY_TERMS)},
             {"policy_id": "expense_receipt_threshold", "value": None, "source": "unknown", "ref": None},
         ],
         "nodes": [
@@ -502,8 +707,9 @@ def build_snapshot(sha: dict[str, str]) -> dict:
             _person("p-99903", "Casey L. Placeholder", "900003", "Payroll administrator", 41, "ACCUSED"),
             _person("p-99904", "Avery N. Testwell", "900004", "Facilities manager", 4, "CLEARED_FOR_HYPOTHESIS"),
             _person("p-99905", "Riley B. Examplestein", "900005", "Controller", 22, "SUSPICION"),
-            _person("p-99906", "Quinn D. Dummyworth", "900006", "Key account manager", 9, "EVIDENCE_REQUESTED"),
+            _person("p-99906", "Sasha Y. Dummyworth", "900006", "Key account manager", 9, "EVIDENCE_REQUESTED"),
             _person("p-99907", "Jesse K. Mockwell", "900007", "Field sales representative", 33, "APPROVED_FOR_SUBMISSION"),
+            _person("p-99908", "Emery U. Samplewood", "900008", "Warehouse operative", 0, "UNFLAGGED"),
             _subject(MOCKVALE, "supplier", False, 39, "READY_FOR_REVIEW"),
             _subject(PHANTOM, "employee", False, 41, "ACCUSED"),
             _subject(BRIGHT, "supplier", True, 4, "CLEARED_FOR_HYPOTHESIS"),
@@ -513,13 +719,16 @@ def build_snapshot(sha: dict[str, str]) -> dict:
         ],
         "edges": [
             _edge("p-99901", MOCKVALE, entries, "READY_FOR_REVIEW", approver=4, interested=True,
-                  hidden=[("supplier_bank_matches_employee", "EV-014")]),
+                  hidden=[{"type": "supplier_bank_matches_employee", "evidence_id": "EV-014"}]),
             _edge("p-99902", MOCKVALE, entries, "UNFLAGGED", preparer=4),
             _edge("p-99903", PHANTOM, entries, "ACCUSED", preparer=3, interested=True,
-                  hidden=[("payee_bank_matches_employee", "EV-031")]),
+                  hidden=[{"type": "payee_bank_matches_employee", "evidence_id": "EV-031"}]),
             _edge("p-99905", PHANTOM, entries, "UNFLAGGED", approver=3),
+            _edge("p-99908", PHANTOM, entries, "UNFLAGGED", beneficiary=3, count=3, total=12600.0,
+                  hidden=[{"type": "shares_pay_account", "evidence_id": "EV-032", "declared": False}]),
             _edge("p-99904", BRIGHT, entries, "CLEARED_FOR_HYPOTHESIS", approver=2, interested=True,
-                  hidden=[("declared_interest", "EV-041")]),
+                  hidden=[{"type": "declared_interest", "evidence_id": "EV-041", "declared": True,
+                           "declared_on": "2024-04-15"}]),
             _edge("p-99902", BRIGHT, entries, "UNFLAGGED", preparer=2),
             _edge("p-99906", FAUXTON, entries, "EVIDENCE_REQUESTED", preparer=2),
             _edge("p-99905", FAUXTON, entries, "UNFLAGGED", approver=2),
@@ -580,9 +789,9 @@ def _top(*items: tuple[str, float]) -> list[dict]:
 
 RANK_5 = _top(("H-009", 0.66), ("H-021", 0.64), ("H-022", 0.62), ("H-070", 0.55), ("H-040", 0.52))
 RANK_6 = _top(("H-009", 0.74), ("H-021", 0.64), ("H-022", 0.62), ("H-070", 0.55), ("H-040", 0.52))
-RANK_8 = _top(("H-021", 0.81), ("H-022", 0.77), ("H-009", 0.74), ("H-070", 0.55), ("H-040", 0.52))
-RANK_9 = _top(("H-021", 0.81), ("H-022", 0.77), ("H-009", 0.74), ("H-060", 0.58), ("H-070", 0.55))
-RANK_10 = _top(("H-021", 0.81), ("H-022", 0.77), ("H-009", 0.74), ("H-070", 0.69), ("H-060", 0.58))
+RANK_8 = _top(("H-021", 0.81), ("H-009", 0.74), ("H-022", 0.62), ("H-070", 0.55), ("H-040", 0.52))
+RANK_9 = _top(("H-021", 0.81), ("H-009", 0.74), ("H-022", 0.62), ("H-060", 0.58), ("H-070", 0.55))
+RANK_10 = _top(("H-021", 0.81), ("H-009", 0.74), ("H-070", 0.69), ("H-022", 0.62), ("H-060", 0.58))
 
 
 def _sc(hid: str, frm: str, to: str, step: int | None = None, before: int | None = None,
@@ -637,8 +846,9 @@ def build_events() -> list[tuple[str, dict]]:
                                   "document_id": DOC_CSV_ID,
                                   "fields": [field("Pay account", "…7719", "…7719", True,
                                                    "ghost employee paid into the payroll administrator's account")],
-                                  "evidence_ids": ["EV-031"],
-                                  "roles_added": [{"person_id": "p-99903", "role": "interested_party"}]}),
+                                  "evidence_ids": ["EV-031", "EV-032"],
+                                  "roles_added": [{"person_id": "p-99903", "role": "interested_party"},
+                                                  {"person_id": "p-99908", "role": "beneficiary"}]}),
         ("2026-11-28T09:02:06Z", _sc("H-009", "EVIDENCE_REQUESTED", "SUSPICION", 5, 14, 41)),
         # step 6: a rejected request changes no score
         ("2026-11-28T09:02:07Z", {"type": "ranking", "step": 6, "top": RANK_6, "dropped_criteria": []}),
@@ -673,6 +883,7 @@ def build_events() -> list[tuple[str, dict]]:
                                   "fields": [field("invoice_no", "SP-0325", "SP-325", True,
                                                    "same rent invoice paid again on GJ-2025-0099506")],
                                   "evidence_ids": ["EV-060"], "roles_added": []}),
+        ("2026-11-28T09:03:47Z", {"type": "rule_result", "rule_id": "duplicate_payments", "flags": 2, "hypotheses": 1}),
         ("2026-11-28T09:03:47Z", _sc("H-060", "UNFLAGGED", "SUSPICION", 8, 0, 22)),
         # step 9: before/after card for R-009
         ("2026-11-28T09:03:48Z", {"type": "ranking", "step": 9, "top": RANK_9, "dropped_criteria": []}),
@@ -747,6 +958,10 @@ def build(out_dir: Path = HERE) -> None:
     }
     for name, data in files.items():
         (docs / name).write_bytes(data)
+    records = out_dir / "records"
+    for rel, text in {"index.csv": RECORDS_INDEX, **RECORD_FILES}.items():
+        (records / rel).parent.mkdir(parents=True, exist_ok=True)
+        (records / rel).write_bytes(text.encode("utf-8"))
 
     snapshot = Snapshot.model_validate(build_snapshot({name: _sha(data) for name, data in files.items()}))
     problems = check_references(snapshot)

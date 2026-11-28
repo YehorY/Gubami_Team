@@ -1,4 +1,4 @@
-"""Frontend contract v0.2: typed snapshot and run-log models, writers and a reference checker.
+"""Frontend contract v0.3: typed snapshot and run-log models, writers and a reference checker.
 
 Source of truth: `docs/frontend_contract_v0.md` (enums §1, snapshot §2, run log §3). Field names
 are frozen and copied from it exactly. This module stands alone: it imports nothing else from
@@ -26,19 +26,30 @@ Shapes proposed by backend, not in contract examples:
   disclosure or delegation record (the contract shows only empty lists).
 - `evidence_id`s are unique across the whole snapshot (`check_references` enforces it).
 - `topsis_score` / `rank` are nullable in the model; the golden data never uses null.
+
+Contract 0.3 additions (all optional keys; a 0.2 snapshot still validates):
+- `entries[].memo`: the ledger's Memo column, verbatim.
+- `row` / `passage` refs: `view_url` = `/records/<path, each segment URL-encoded>`; `row` refs also
+  `row_key` = first cell of the cited row. `row` is the 1-based index of the data row after the
+  header row (preamble lines, the blank line and the header are not counted).
+- `hidden_links[].declared` / `declared_on`: a link with `declared: true` is a declared interest
+  (not hidden); without `declared`, or with `declared: false`, it is hidden.
+- `hypotheses[].persons[].not_responsible_reason` / `not_responsible_evidence_ids`: why a
+  candidate is not accused; never set on the person of a finding on that hypothesis.
 """
 
 from __future__ import annotations
 
-import fcntl
 import json
 import os
 import re
 import tempfile
 import threading
+import warnings
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Annotated, Any, ClassVar, Literal, Union
+from urllib.parse import quote
 
 from pydantic import (
     AfterValidator,
@@ -51,7 +62,8 @@ from pydantic import (
     model_validator,
 )
 
-CONTRACT_VERSION = "0.2"
+CONTRACT_VERSION = "0.3"
+SUPPORTED_VERSIONS = ("0.2", "0.3")
 DEFAULT_OUT_DIR = Path(__file__).resolve().parent.parent / "out"
 
 # --- §1 enums ---------------------------------------------------------------------------------
@@ -129,9 +141,11 @@ class _Model(BaseModel):
 
 class RowRef(_Model):
     type: Literal["row"]
-    file: str
-    row: int | None
+    file: str  # path relative to the records root, exactly as in the records index.csv
+    row: int | None  # 1-based data row after the header (preamble, blank line, header not counted)
     note: str | None = None
+    view_url: str | None = None  # 0.3: /records/<path>
+    row_key: str | None = None  # 0.3: first cell of the cited row
 
 
 class EntriesRef(_Model):
@@ -156,6 +170,7 @@ class PassageRef(_Model):
     page: int | None
     passage: str
     note: str | None = None
+    view_url: str | None = None  # 0.3: /records/<path>
 
 
 Ref = Annotated[Union[RowRef, EntriesRef, FieldRef, PassageRef], Field(discriminator="type")]
@@ -236,6 +251,14 @@ class EdgeRoles(_Model):
 class HiddenLink(_Model):
     type: str
     evidence_id: str
+    declared: bool | None = None  # 0.3: true = declared interest on the disclosures register
+    declared_on: IsoDate | None = None  # 0.3: only with declared: true
+
+    @model_validator(mode="after")
+    def _declared_on_needs_declared(self) -> HiddenLink:
+        if self.declared_on is not None and self.declared is not True:
+            raise ValueError("declared_on is only allowed with declared: true")
+        return self
 
 
 class Edge(_Model):
@@ -269,6 +292,7 @@ class Entry(_Model):
     requested: bool
     request_id: str | None
     lines: list[Line]
+    memo: str | None = None  # 0.3: the ledger's Memo column, verbatim
 
 
 class Severity(_Model):
@@ -281,6 +305,8 @@ class Severity(_Model):
 class HypothesisPerson(_Model):
     person_id: str
     roles: list[Role]
+    not_responsible_reason: str | None = None  # 0.3: one plain sentence
+    not_responsible_evidence_ids: list[str] | None = None  # 0.3: evidence of the same hypothesis
 
 
 class Evidence(_Model):
@@ -399,7 +425,7 @@ class Accusation(_Model):
 
 
 class Snapshot(_Model):
-    contract_version: Literal["0.2"]
+    contract_version: Literal["0.2", "0.3"]
     run_id: str
     generated_at: Timestamp
     profile: Profile
@@ -638,6 +664,28 @@ def dump_event(event: BaseModel) -> dict[str, Any]:
 # --- writers ----------------------------------------------------------------------------------
 
 
+_FCNTL_WARNED = False
+
+
+def _flock(f: Any, lock: bool) -> None:
+    """Exclusive inter-process lock where `fcntl` exists (POSIX); elsewhere warn once and go on."""
+    global _FCNTL_WARNED
+    try:
+        import fcntl
+    except ImportError:
+        if lock and not _FCNTL_WARNED:
+            _FCNTL_WARNED = True
+            warnings.warn("fcntl unavailable: RunLog has no inter-process lock on this platform",
+                          RuntimeWarning, stacklevel=3)
+        return
+    fcntl.flock(f.fileno(), fcntl.LOCK_EX if lock else fcntl.LOCK_UN)
+
+
+def records_view_url(path: str) -> str:
+    """`view_url` of a records file: `/records/` + the path with each segment URL-encoded."""
+    return "/records/" + quote(path, safe="/")
+
+
 def _utc_now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -672,7 +720,7 @@ class RunLog:
     writes one flushed, fsynced JSON line; `read(after_seq)` returns lines with `seq > after_seq`.
 
     One writer process is the supported setup. As a guard, `append` holds an exclusive
-    `fcntl.flock` on the file and re-reads the last `seq` under it, so a second writer (another
+    `fcntl.flock` on the file (POSIX only; elsewhere it warns once and runs without it) and re-reads the last `seq` under it, so a second writer (another
     process or another `RunLog` on the same file) can never assign a `seq` twice. A torn last line
     (a crash mid-write) is skipped by `read` and terminated with a newline before the next append.
     """
@@ -706,7 +754,7 @@ class RunLog:
         EVENT_ADAPTER.validate_python(data)  # fail before taking the lock or touching the file
         self.out_dir.mkdir(parents=True, exist_ok=True)
         with self._lock, open(self.path, "a+b") as f:
-            fcntl.flock(f.fileno(), fcntl.LOCK_EX)
+            _flock(f, True)
             try:
                 f.seek(0)
                 content = f.read().decode("utf-8", errors="replace")
@@ -723,7 +771,7 @@ class RunLog:
                 f.flush()
                 os.fsync(f.fileno())
             finally:
-                fcntl.flock(f.fileno(), fcntl.LOCK_UN)
+                _flock(f, False)
         return seq
 
     def read(self, after_seq: int = 0) -> list[dict[str, Any]]:
@@ -783,6 +831,11 @@ def check_references(snapshot: Snapshot) -> list[str]:
                 need(where, "entry_id", x, entries)
         elif isinstance(ref, FieldRef):
             need(where, "document_id", ref.document_id, documents)
+        elif isinstance(ref, (RowRef, PassageRef)):
+            if ref.view_url is not None and ref.view_url != records_view_url(ref.file):
+                problems.append(f"{where}: view_url {ref.view_url!r} is not {records_view_url(ref.file)!r}")
+            if isinstance(ref, RowRef) and ref.row is None and ref.row_key is not None:
+                problems.append(f"{where}: row_key {ref.row_key!r} set on a ref with row null")
 
     for n in snapshot.nodes:
         own = n.person_id if isinstance(n, PersonNode) else n.subject_id
@@ -809,8 +862,14 @@ def check_references(snapshot: Snapshot) -> list[str]:
         need(w, "subject_id", h.subject_id, subjects)
         for x in h.entry_ids:
             need(w, "entry_id", x, entries)
+        accused_here = {f.person_id for f in snapshot.findings if f.hypothesis_id == h.hypothesis_id}
         for p in h.persons:
             need(w, "person_id", p.person_id, persons)
+            for x in p.not_responsible_evidence_ids or []:
+                need(f"{w} person {p.person_id} not_responsible_evidence_ids", "evidence_id (own)", x,
+                     evidence_by_hyp[h.hypothesis_id])
+            if p.person_id in accused_here and (p.not_responsible_reason or p.not_responsible_evidence_ids):
+                problems.append(f"{w}: person {p.person_id!r} has a finding here but carries not_responsible_*")
         for kind, items in (("supporting", h.supporting_evidence), ("counter", h.counter_evidence)):
             for ev in items:
                 if ev.kind != kind:

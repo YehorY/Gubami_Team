@@ -1,5 +1,5 @@
 {
-  "contract_version": "0.2",
+  "contract_version": "0.3",
   "run_id": "2026-11-28T09-00-00Z",
   "generated_at": "2026-11-28T09:24:10Z",
   "profile": "practice",
@@ -62,7 +62,9 @@
       "ref": {
         "type": "row",
         "file": "company/authority-matrix.csv",
-        "row": 4
+        "row": 3,
+        "view_url": "/records/company/authority-matrix.csv",
+        "row_key": "controller"
       }
     },
     {
@@ -72,7 +74,9 @@
       "ref": {
         "type": "row",
         "file": "company/authority-matrix.csv",
-        "row": 6
+        "row": 6,
+        "view_url": "/records/company/authority-matrix.csv",
+        "row_key": "purchasing_mgr"
       }
     },
     {
@@ -81,9 +85,10 @@
       "source": "config",
       "ref": {
         "type": "passage",
-        "file": "company/policy-pay.pdf",
-        "page": 2,
-        "passage": "Supplier invoices are paid on 30-day terms unless the supplier list states otherwise."
+        "file": "policy/POL-PAY.html",
+        "page": null,
+        "passage": "Supplier invoices are paid on 30-day terms unless the supplier list states otherwise.",
+        "view_url": "/records/policy/POL-PAY.html"
       }
     },
     {
@@ -147,7 +152,7 @@
     {
       "node_id": "p-99906",
       "kind": "person",
-      "label": "Quinn D. Dummyworth",
+      "label": "Sasha Y. Dummyworth",
       "person_id": "p-99906",
       "employee_no": "900006",
       "title": "Key account manager",
@@ -163,6 +168,16 @@
       "title": "Field sales representative",
       "risk_points": 33,
       "state": "APPROVED_FOR_SUBMISSION"
+    },
+    {
+      "node_id": "p-99908",
+      "kind": "person",
+      "label": "Emery U. Samplewood",
+      "person_id": "p-99908",
+      "employee_no": "900008",
+      "title": "Warehouse operative",
+      "risk_points": 0,
+      "state": "UNFLAGGED"
     },
     {
       "node_id": "S:Mockvale Supply Co",
@@ -297,6 +312,27 @@
       "hidden_links": []
     },
     {
+      "edge_id": "p-99908|S:Morgan E. Phantomly",
+      "person_id": "p-99908",
+      "subject_id": "S:Morgan E. Phantomly",
+      "roles": {
+        "preparer": 0,
+        "approver": 0,
+        "beneficiary": 3,
+        "interested_party": false
+      },
+      "entry_count": 3,
+      "total_amount": 12600.0,
+      "state": "UNFLAGGED",
+      "hidden_links": [
+        {
+          "type": "shares_pay_account",
+          "evidence_id": "EV-032",
+          "declared": false
+        }
+      ]
+    },
+    {
       "edge_id": "p-99904|S:Brightmock Cleaning LLC",
       "person_id": "p-99904",
       "subject_id": "S:Brightmock Cleaning LLC",
@@ -312,7 +348,9 @@
       "hidden_links": [
         {
           "type": "declared_interest",
-          "evidence_id": "EV-041"
+          "evidence_id": "EV-041",
+          "declared": true,
+          "declared_on": "2024-04-15"
         }
       ]
     },
@@ -451,7 +489,8 @@
           "debit": null,
           "credit": 9850.0
         }
-      ]
+      ],
+      "memo": "Mockvale Supply Co inv MV-0417 office supplies"
     },
     {
       "entry_id": "GJ-2025-0099102",
@@ -481,7 +520,8 @@
           "debit": null,
           "credit": 9900.0
         }
-      ]
+      ],
+      "memo": "Mockvale Supply Co inv MV-0422 office supplies"
     },
     {
       "entry_id": "GJ-2025-0099103",
@@ -511,7 +551,8 @@
           "debit": null,
           "credit": 9650.0
         }
-      ]
+      ],
+      "memo": "Mockvale Supply Co inv MV-0430 office supplies"
     },
     {
       "entry_id": "GJ-2025-0099104",
@@ -541,7 +582,8 @@
           "debit": null,
           "credit": 9750.0
         }
-      ]
+      ],
+      "memo": "Mockvale Supply Co inv MV-0446 office supplies"
     },
     {
       "entry_id": "GJ-2025-0099201",
@@ -570,7 +612,8 @@
           "debit": null,
           "credit": 4200.0
         }
-      ]
+      ],
+      "memo": "Payroll 2025-07 emp 900017"
     },
     {
       "entry_id": "GJ-2025-0099202",
@@ -599,7 +642,8 @@
           "debit": null,
           "credit": 4200.0
         }
-      ]
+      ],
+      "memo": "Payroll 2025-08 emp 900017"
     },
     {
       "entry_id": "GJ-2025-0099203",
@@ -628,7 +672,8 @@
           "debit": null,
           "credit": 4200.0
         }
-      ]
+      ],
+      "memo": "Payroll 2025-09 emp 900017"
     },
     {
       "entry_id": "GJ-2025-0099301",
@@ -657,7 +702,8 @@
           "debit": null,
           "credit": 31400.0
         }
-      ]
+      ],
+      "memo": "Fauxton Retail Group INV-S-7781 year-end order"
     },
     {
       "entry_id": "GJ-2025-0099302",
@@ -686,7 +732,8 @@
           "debit": null,
           "credit": 26800.0
         }
-      ]
+      ],
+      "memo": "Fauxton Retail Group INV-S-7782 year-end order"
     },
     {
       "entry_id": "GJ-2025-0099401",
@@ -715,7 +762,8 @@
           "debit": null,
           "credit": 3650.0
         }
-      ]
+      ],
+      "memo": "Brightmock Cleaning LLC BC-1102 weekly cleaning Feb"
     },
     {
       "entry_id": "GJ-2025-0099402",
@@ -744,7 +792,8 @@
           "debit": null,
           "credit": 3650.0
         }
-      ]
+      ],
+      "memo": "Brightmock Cleaning LLC BC-1131 weekly cleaning Mar"
     },
     {
       "entry_id": "GJ-2025-0099505",
@@ -773,7 +822,8 @@
           "debit": null,
           "credit": 12000.0
         }
-      ]
+      ],
+      "memo": "Stubbard Properties Ltd rent March 2025 SP-0325"
     },
     {
       "entry_id": "GJ-2025-0099506",
@@ -802,7 +852,8 @@
           "debit": null,
           "credit": 12000.0
         }
-      ]
+      ],
+      "memo": "Stubbard Properties rent SP-325"
     },
     {
       "entry_id": "GJ-2025-0099601",
@@ -831,7 +882,8 @@
           "debit": null,
           "credit": 1412.0
         }
-      ]
+      ],
+      "memo": "Expense claim EC-99071 hotel, client visit"
     },
     {
       "entry_id": "GJ-2025-0099602",
@@ -860,7 +912,8 @@
           "debit": null,
           "credit": 1388.0
         }
-      ]
+      ],
+      "memo": "Expense claim EC-99083 travel"
     }
   ],
   "hypotheses": [
@@ -896,7 +949,8 @@
           "person_id": "p-99902",
           "roles": [
             "preparer"
-          ]
+          ],
+          "not_responsible_reason": "Keyed the entries as accounts payable specialist; no document shows a request, receipt, instruction or interest."
         }
       ],
       "supporting_evidence": [
@@ -910,7 +964,8 @@
             "type": "row",
             "file": "company/supplier-list.csv",
             "row": null,
-            "note": "no match"
+            "note": "no match",
+            "view_url": "/records/company/supplier-list.csv"
           }
         },
         {
@@ -965,8 +1020,8 @@
         "GJ-2025-0099104"
       ],
       "state": "SUSPICION",
-      "topsis_score": 0.77,
-      "rank": 2,
+      "topsis_score": 0.62,
+      "rank": 4,
       "evidence_points": 18,
       "severity": {
         "suspected_exposure": 39150.0,
@@ -985,7 +1040,8 @@
           "person_id": "p-99902",
           "roles": [
             "preparer"
-          ]
+          ],
+          "not_responsible_reason": "Keyed the entries as accounts payable specialist; no document shows a request, receipt, instruction or interest."
         }
       ],
       "supporting_evidence": [
@@ -1014,7 +1070,9 @@
           "ref": {
             "type": "row",
             "file": "company/authority-matrix.csv",
-            "row": 6
+            "row": 6,
+            "view_url": "/records/company/authority-matrix.csv",
+            "row_key": "purchasing_mgr"
           }
         }
       ],
@@ -1039,7 +1097,7 @@
       ],
       "state": "ACCUSED",
       "topsis_score": 0.74,
-      "rank": 3,
+      "rank": 2,
       "evidence_points": 41,
       "severity": {
         "suspected_exposure": 12600.0,
@@ -1059,6 +1117,17 @@
           "person_id": "p-99905",
           "roles": [
             "approver"
+          ],
+          "not_responsible_reason": "Approved the monthly payroll run as a whole; the payee line was keyed by p-99903 and no document shows an interest."
+        },
+        {
+          "person_id": "p-99908",
+          "roles": [
+            "beneficiary"
+          ],
+          "not_responsible_reason": "Holds the account, but no document shows this person arranged the payment; household contact of the payee.",
+          "not_responsible_evidence_ids": [
+            "EV-032"
           ]
         }
       ],
@@ -1073,7 +1142,8 @@
             "type": "row",
             "file": "company/staff-directory.csv",
             "row": null,
-            "note": "no match"
+            "note": "no match",
+            "view_url": "/records/company/staff-directory.csv"
           }
         },
         {
@@ -1089,7 +1159,23 @@
             "field": "Pay account",
             "document_value": "…7719",
             "registry_value": "…7719",
-            "note": "row 7 (Morgan E. Phantomly) vs row 3 (Casey L. Placeholder)"
+            "note": "row 9 (Morgan E. Phantomly) vs row 3 (Casey L. Placeholder)"
+          }
+        },
+        {
+          "evidence_id": "EV-032",
+          "kind": "supporting",
+          "source": "document",
+          "level": 3,
+          "summary": "Account …7719 is held jointly by p-99903 and p-99908, who live at the payee's registered address",
+          "ref": {
+            "type": "field",
+            "document_id": "doc-99990000000000000c01",
+            "page": null,
+            "field": "Pay account",
+            "document_value": "…7719",
+            "registry_value": "…7719",
+            "note": "row 8 (Emery U. Samplewood) vs row 3 (Casey L. Placeholder)"
           }
         }
       ],
@@ -1109,7 +1195,7 @@
       ],
       "state": "APPROVED_FOR_SUBMISSION",
       "topsis_score": 0.69,
-      "rank": 4,
+      "rank": 3,
       "evidence_points": 33,
       "severity": {
         "suspected_exposure": 2800.0,
@@ -1129,6 +1215,10 @@
           "person_id": "p-99906",
           "roles": [
             "approver"
+          ],
+          "not_responsible_reason": "Approved under a delegation on record from 2025-02-03 to 2025-11-28.",
+          "not_responsible_evidence_ids": [
+            "EV-072"
           ]
         }
       ],
@@ -1163,13 +1253,30 @@
           }
         }
       ],
-      "counter_evidence": [],
+      "counter_evidence": [
+        {
+          "evidence_id": "EV-072",
+          "kind": "counter",
+          "source": "registry",
+          "level": 3,
+          "summary": "p-99906 approved the claims under the controller's delegation for expense claims up to 2,000.00 (2025-02-03 to 2025-11-28); this clears the approver, not the claimant",
+          "ref": {
+            "type": "row",
+            "file": "delegations/all.csv",
+            "row": 2,
+            "view_url": "/records/delegations/all.csv",
+            "row_key": "Riley B. Examplestein (p-99905)"
+          }
+        }
+      ],
       "gaps": [
         "GJ-2025-0099602: receipt not requested"
       ],
       "policy_refs": [],
       "disclosure_refs": [],
-      "delegation_refs": []
+      "delegation_refs": [
+        "EV-072"
+      ]
     },
     {
       "hypothesis_id": "H-060",
@@ -1200,7 +1307,8 @@
           "person_id": "p-99902",
           "roles": [
             "preparer"
-          ]
+          ],
+          "not_responsible_reason": "Keyed the entries as accounts payable specialist; no document shows a request, receipt, instruction or interest."
         }
       ],
       "supporting_evidence": [
@@ -1269,7 +1377,8 @@
           "person_id": "p-99905",
           "roles": [
             "approver"
-          ]
+          ],
+          "not_responsible_reason": "Approved the December sales entries in the normal close; no document shows an interest."
         }
       ],
       "supporting_evidence": [
@@ -1320,13 +1429,18 @@
           "roles": [
             "approver",
             "interested_party"
+          ],
+          "not_responsible_reason": "Declared the interest on 2024-04-15, before the first payment.",
+          "not_responsible_evidence_ids": [
+            "EV-041"
           ]
         },
         {
           "person_id": "p-99902",
           "roles": [
             "preparer"
-          ]
+          ],
+          "not_responsible_reason": "Keyed the entries as accounts payable specialist; no document shows a request, receipt, instruction or interest."
         }
       ],
       "supporting_evidence": [
@@ -1355,7 +1469,9 @@
           "ref": {
             "type": "row",
             "file": "disclosures/all.csv",
-            "row": 7
+            "row": 2,
+            "view_url": "/records/disclosures/all.csv",
+            "row_key": "2024-04-15"
           }
         },
         {
@@ -1363,11 +1479,13 @@
           "kind": "counter",
           "source": "registry",
           "level": 3,
-          "summary": "Supplier list sets 7-day terms for Brightmock Cleaning LLC, so the payments were on time",
+          "summary": "Payments policy sets 7-day terms for weekly cleaning contracts, so the payments were on time",
           "ref": {
-            "type": "row",
-            "file": "company/supplier-list.csv",
-            "row": 41
+            "type": "passage",
+            "file": "policy/POL-PAY.html",
+            "page": null,
+            "passage": "Cleaning and facilities suppliers on weekly service contracts are paid within 7 days of invoice.",
+            "view_url": "/records/policy/POL-PAY.html"
           }
         }
       ],
@@ -1390,7 +1508,7 @@
       "content_type": "text/csv",
       "status": "served",
       "parsed_by": "csv",
-      "sha256": "202a912df15e91e1d332cf337d00a60c10b88688987e06efa235702871e2cf5c",
+      "sha256": "ec63d09bd858c119923a6a2e18c9fc29f76e6da03f9bc17dd45acf691e05984a",
       "view_url": "/documents/doc-99990000000000000c01"
     },
     {
@@ -1673,7 +1791,7 @@
       "hypothesis_ids": [
         "H-070"
       ],
-      "selection_reason": "H-070 (TOPSIS 0.55): highest open hypothesis with no document yet; H-021, H-022 and H-009 are covered",
+      "selection_reason": "H-070 (TOPSIS 0.55): highest open hypothesis with no document yet; H-021, H-009 and H-022 are covered",
       "units": 1,
       "charged": true,
       "cache_hit": false,
