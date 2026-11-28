@@ -634,11 +634,9 @@ def test_a_delegation_on_either_day_of_a_dual_dated_wire_still_excuses_it(window
 
 
 # ---------------------------------------------------------------- a no-cash finding on an entry a cash lead also flags
-# (neon 4b). Real, NOT fixed tonight: the fix is a second hunk in cases.attach_mismatches (Task 37's file); see the
-# Task 44 report. Strict xfail: it fails loudly once fixed, so the marker is removed with the fix.
+# (neon 4b): cases.attach_mismatches gives it its own route-B hypothesis as well
 
 
-@pytest.mark.xfail(strict=True, reason="neon 4b: a no-cash mismatch attached to a cash hypothesis gets no route-B case")
 def test_a_no_cash_finding_on_an_entry_a_cash_lead_flags_still_gets_its_own_no_cash_case():
     from auditclue.models import Lead
 
@@ -742,3 +740,110 @@ def test_household_ownership_of_the_counterparty_without_a_disclosure_is_own_ben
     ctx.people, ctx.index = declared, AccountIndex(facts, declared)
     found, _, _ = components(case, ctx)
     assert not [c for c in found if c.route == "household_ownership"]  # the timely disclosure: no benefit
+
+
+# ---------------------------------------------------------------- reader_common: dates and amounts (follow-up)
+
+
+@pytest.mark.parametrize("text,want", [("02/13/2025", "2025-02-13"), ("13/02/2025", "2025-02-13"),
+                                        ("2025-02-13", "2025-02-13"), ("13 Feb 2025", "2025-02-13"),
+                                        ("04/03/2025", "2025-04-03"), ("31.03.2025", "2025-03-31")])
+def test_a_date_alone_reads_as_today_unless_its_own_value_shows_the_order(text, want, ledger_order):
+    from auditclue.reader_common import normalise_date
+
+    assert normalise_date(text) == want
+
+
+def test_a_documents_own_dates_decide_the_order_of_its_ambiguous_ones(ledger_order):
+    from auditclue.reader_common import document_day_order, normalise_date, reading_order
+
+    assert document_day_order("Shipped 28/03/2025\nOrdered 04/03/2025") is True
+    assert document_day_order("Shipped 03/28/2025\nOrdered 04/03/2025") is False
+    assert document_day_order("Dated 4 March 2025. Paid 04/03/2025") is True  # a written day-first date
+    assert document_day_order("Dated March 4, 2025. Paid 04/03/2025") is False
+    assert document_day_order("Paid 04/03/2025") is None
+    with reading_order(True):
+        assert normalise_date("04/03/2025") == "2025-03-04"
+        assert normalise_date("03/28/2025") == "2025-03-28"  # its own value still wins
+    assert normalise_date("04/03/2025") == "2025-04-03"
+
+
+def test_a_documents_dates_follow_the_ledgers_order_when_the_document_shows_none(ledger_order):
+    from auditclue.reader_common import normalise_date
+
+    ledger_order.use_ledger_order(True)
+    assert normalise_date("04/03/2025") == "2025-03-04"
+
+
+@pytest.mark.parametrize("text,want", [("USD 3,229.20", "3229.20"), ("63.25", "63.25"), ("$63.25", "63.25"),
+                                        ("€ 1.234,50", "1234.50"), ("(120.00)", "-120.00"), ("63.25 EUR", "63.25"),
+                                        ("£1,200.00", "1200.00"), ("1.234", "1.234"), ("30", None), ("2025", None),
+                                        ("USD 30", "30")])
+def test_amounts_with_symbols_codes_separators_and_brackets(text, want):
+    from auditclue.reader_common import normalise_amount
+
+    assert normalise_amount(text) == want
+
+
+def test_a_scanned_receipt_with_a_dollar_total_agrees_across_two_readings(tmp_path):
+    m1 = [{"kind": "amount", "label": "Total", "value": "$63.25", "quote": "$63.25"}]
+    m2 = [{"kind": "amount", "label": "Total", "value": "USD 63.25", "quote": "63.25"}]
+    facts = read_document(image_doc(tmp_path), R_PEOPLE, TwoModelLlm({"fake-pro": m1, "fake-flash": m2}))
+
+    assert [f.value for f in facts if f.kind == "amount" and settled(f)] == ["63.25"]
+
+
+def test_a_day_first_document_reads_its_ambiguous_dates_day_first(tmp_path):
+    from test_reader import make_doc
+
+    html = ("<html><body><table class='kv'><tr><th>Dispatch</th><td>DN-4401</td></tr>"
+            "<tr><th>Ordered on</th><td>28/02/2025</td></tr><tr><th>Shipped on</th><td>04/03/2025</td></tr>"
+            "</table></body></html>")
+    facts = read_document(make_doc(tmp_path, "dispatch_record-4401.html", html, "text/html"), R_PEOPLE, None)
+
+    assert {f.label: f.value for f in facts if f.kind == "date"} == {"Ordered on": "2025-02-28",
+                                                                     "Shipped on": "2025-03-04"}
+
+
+# ---------------------------------------------------------------- a register hold at 09:30: shown, then resolved
+# by the operator setting and a rebuild (carbon 1 follow-up)
+
+from test_adapter import copy_records, investigation  # noqa: E402
+from test_loop import FakePbc, _claim_entry  # noqa: E402
+import minicase  # noqa: E402
+
+# two columns that name staff, neither headed as the declaring employee: the reader cannot tell which one declares
+RENAMED = ("ALTER TABLE disclosures ADD COLUMN w String DEFAULT employee", "ALTER TABLE disclosures UPDATE w = employee WHERE 1",
+           "ALTER TABLE disclosures RENAME COLUMN employee TO x")
+
+
+def test_a_renamed_disclosures_register_is_shown_with_its_file_and_reads_again_with_the_operator_setting(
+        tmp_path_factory, tmp_path, monkeypatch):
+    import json
+
+    from auditclue import adapter
+
+    with minicase.session(tmp_path_factory, *minicase.insert_entries(_claim_entry), *RENAMED) as db:
+        monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path / "data"))
+        copy_records(tmp_path / "data" / "practice" / "records")
+        pbc = FakePbc()
+        inv = investigation(db, pbc)
+        inv.prepare()
+        inv.run()
+        assert "AUDIT_CLUE_REGISTER_COLUMNS" in inv.people.register_problems["disclosures"]
+        held = [c for c in inv.cases if any(k.kind == "unreadable_register" for k in c.counter)]
+        assert held
+        adapter.export(inv, tmp_path / "out")
+        snap = json.loads((tmp_path / "out" / "snapshot.json").read_text(encoding="utf-8"))
+        refs = [e["ref"] for h in snap["hypotheses"] for e in h["counter_evidence"]
+                if "disclosures register" in e.get("summary", "")]
+        assert refs and refs[0]["type"] == "row" and refs[0]["file"].startswith("disclosures/"), (
+            [h.get("evidence") for h in snap["hypotheses"]][:2], list(snap["hypotheses"][0]))
+        inv.close()
+
+        monkeypatch.setenv("AUDIT_CLUE_REGISTER_COLUMNS", '{"disclosures": {"employee": "x"}}')
+        again = investigation(db, pbc)
+        again.prepare()
+        assert again.people.register_problems == {}
+        assert not [c for c in again.cases if any(k.kind == "unreadable_register" for k in c.counter)]
+        again.close()

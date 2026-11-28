@@ -253,6 +253,21 @@ def _mismatch_lead(m: MismatchRef) -> Lead:
                 strength=m.severity_hint, innocent_checks=list(m.innocent_checks), summary=m.description)
 
 
+def _own_hypothesis(m: MismatchRef, hits: list[Hypothesis]) -> bool:
+    """Task 44: a finding that shares entries with hypotheses about something else also stands as its own: a no-cash
+    finding when none of them is a no-cash scheme (its route-B case would be lost), and a finding that names a person
+    and a party by name when none of them is about that party (an undisclosed tie to a landlord found on a payroll
+    entry)."""
+    if NO_CASH.search(m.check) and not any(h.no_cash for h in hits):
+        return True
+    parties = [c for c in m.counterparties if c and not re.search(r"\d", c)]
+    if not m.persons or not parties:
+        return False
+    from auditclue.roles import matches_subject
+
+    return not any(matches_subject(c, h.subject_id, h.subject_name) for h in hits for c in parties)
+
+
 def attach_mismatches(hyps: list[Hypothesis], mismatches: list[MismatchRef],
                       people: PeopleGraph | None = None) -> list[Hypothesis]:
     """Attach each mismatch to every hypothesis sharing an entry; an unattached one becomes a hypothesis
@@ -263,7 +278,7 @@ def attach_mismatches(hyps: list[Hypothesis], mismatches: list[MismatchRef],
         for h in hits:
             h.mismatches.append(m)
             h.candidate_person_ids = list(dict.fromkeys([*h.candidate_person_ids, *m.persons, *m.context_persons]))
-        if not hits:
+        if not hits or _own_hypothesis(m, hits):
             loose.append(m)
     by_lead = {}
     new = group_leads([_mismatch_lead(m) for m in loose], people)

@@ -305,7 +305,7 @@ def _unreadable_registers(case: "CaseFile", ctx: HypContext) -> list[CounterFact
         name = register.replace("_", " ")
         out.append(CounterFact(
             counter_id=_cid("register", pid, hyp.hypothesis_id, register), kind="unreadable_register", clears=False,
-            source="registry", level=2, ref={"type": "register", "file": register},
+            source="registry", level=2, ref={"type": "row", "file": register, "row": None, "note": problem},
             question=f"The {name} register is present but could not be read ({problem}); whether it clears "
                      f"{case.person_name or pid} is unknown until someone reads it"))
     return out

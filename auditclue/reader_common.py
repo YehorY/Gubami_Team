@@ -6,7 +6,9 @@ messages. They never decide what a label means; `label_kind` / `column_kind` bel
 formats alike.
 """
 
+import contextvars
 import re
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
@@ -76,8 +78,66 @@ def is_empty(text: str | None) -> bool:
     return clean(text or "").casefold() in EMPTY_VALUES
 
 
+# task 44: the day/month order of the document being read (`reading_order`), for numeric dates whose own value does
+# not show it; None: the ledger's detected order (`auditclue.registers`), else month first as before
+_READING_ORDER: contextvars.ContextVar[bool | None] = contextvars.ContextVar("reading_order", default=None)
+_NUMERIC = re.compile(r"(?<![\d/.-])(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})(?!\d)")
+_MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?"
+_DAY_MONTH = re.compile(rf"\b\d{{1,2}}\.? {_MONTH},? \d{{4}}\b", re.IGNORECASE)
+_MONTH_DAY = re.compile(rf"\b{_MONTH} \d{{1,2}}, \d{{4}}\b", re.IGNORECASE)
+
+
+def document_day_order(text: str) -> bool | None:
+    """How a document writes its numeric dates: True day first, False month first, None when it does not show it or
+    contradicts itself. Evidence: a numeric date with a part above 12, else a date written with its month in words
+    ("4 March 2025" day first, "March 4, 2025" month first)."""
+    parts = [(int(a), int(b)) for a, b, _ in _NUMERIC.findall(text or "")]
+    first, second = any(a > 12 for a, _ in parts), any(b > 12 for _, b in parts)
+    if first != second:
+        return first
+    if first and second:
+        return None
+    day, month = bool(_DAY_MONTH.search(text or "")), bool(_MONTH_DAY.search(text or ""))
+    return day if day != month else None
+
+
+@contextmanager
+def reading_order(day_first: bool | None):
+    """Numeric dates read while inside follow `day_first` when their own value does not show the order."""
+    token = _READING_ORDER.set(day_first)
+    try:
+        yield
+    finally:
+        _READING_ORDER.reset(token)
+
+
+def _numeric_date(value: str) -> str | None:
+    match = re.fullmatch(r"(\d{1,2})([/.])(\d{1,2})\2(\d{4})", value)
+    if not match:
+        return None
+    a, b, year = int(match.group(1)), int(match.group(3)), int(match.group(4))
+    if a > 12 and b > 12:
+        return None
+    if a > 12 or b > 12:
+        day_first = a > 12
+    else:
+        day_first = _READING_ORDER.get()
+        if day_first is None:
+            from auditclue.registers import _LEDGER  # the ledger's detected order (ingest_summary.json)
+
+            ledger = _LEDGER["day_first"]  # None: slashes month first, as before; dots day first (registers' rule)
+            day_first = ledger if ledger is not None else match.group(2) == "."
+    day, month = (a, b) if day_first else (b, a)
+    try:
+        return datetime(year, month, day).date().isoformat()
+    except ValueError:
+        return None
+
+
 def normalise_date(text: str) -> str | None:
-    """ISO date (`YYYY-MM-DD`) or timestamp (`YYYY-MM-DDTHH:MM`), or None if `text` is not one."""
+    """ISO date (`YYYY-MM-DD`) or timestamp (`YYYY-MM-DDTHH:MM`), or None if `text` is not one. A slashed numeric date
+    (task 44): the order its own value shows, else its document's (`reading_order`), else the ledger's, else month
+    first."""
     value = clean(text)
     for fmt in _TIMESTAMP_FORMATS:
         try:
@@ -85,11 +145,13 @@ def normalise_date(text: str) -> str | None:
         except ValueError:
             pass
     for fmt in _DATE_FORMATS:
+        if fmt == "%m/%d/%Y":
+            continue
         try:
             return datetime.strptime(value, fmt).date().isoformat()
         except ValueError:
             pass
-    return None
+    return _numeric_date(value)
 
 
 def normalise_amount(text: str) -> str | None:
@@ -97,7 +159,7 @@ def normalise_amount(text: str) -> str | None:
     A bare integer (`30`, `2025`) counts only with a currency written before it."""
     match = _AMOUNT.match(clean(text))
     if not match:
-        return None
+        return _other_amount(clean(text))
     currency, number = match.group("cur"), match.group("num")
     if not currency and "." not in number and "," not in number:
         return None
@@ -105,6 +167,27 @@ def normalise_amount(text: str) -> str | None:
         return str(Decimal(number.replace(",", "")))
     except InvalidOperation:
         return None
+
+
+_SYMBOL_OR_CODE = re.compile(r"[$€£¥₹]|\b[A-Z]{3}\b")
+
+
+def _other_amount(value: str) -> str | None:
+    """Task 44: an amount the plain form does not cover, read with ingest's tested parser (auditclue.parsing): a
+    currency symbol or a trailing code ("$63.25", "63.25 EUR"), brackets for a negative, a decimal comma when the value
+    shows one ("1.234,50"). A bare whole number still needs a currency."""
+    from auditclue.parsing import COMMA_EVIDENCE, parse_amount
+
+    if not value or not re.search(r"\d", value) or ID_LIKE.match(value) or re.search(r"[A-Za-z]-?\d|\d-?[A-Za-z]", value):
+        return None  # a reference ("BAY-20", "INV-2025") or a code glued to digits is no amount
+    decimal = "," if re.search(COMMA_EVIDENCE, value) else "."
+    amount = parse_amount(value, decimal)
+    if amount is None:
+        return None
+    digits = re.sub(r"[^0-9.,]", "", value)
+    if not _SYMBOL_OR_CODE.search(value) and not re.search(r"[.,]\d{1,2}$", digits):
+        return None  # a bare whole number ("30", "2025") is no amount without a currency
+    return str(amount)
 
 
 def norm_label(label: str) -> str:

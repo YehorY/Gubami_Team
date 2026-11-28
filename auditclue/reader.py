@@ -42,10 +42,12 @@ from auditclue.reader_common import (
     KNOWN_FIELD_LABELS,
     LABEL_KINDS,
     Parsed,
+    document_day_order,
     is_signatory,
     norm_label,
     normalise_amount,
     normalise_date,
+    reading_order,
 )
 from auditclue.reader_csv import parse_csv
 from auditclue.reader_facts import (
@@ -216,6 +218,24 @@ def _paired(readings: dict) -> bool:
 
 
 def _extract(doc: Document, llm, readings: dict | None = None) -> _Result:
+    """`_extract_from` with the document's numeric dates read in the day/month order the document itself shows
+    (task 44: `reader_common.document_day_order`, else the ledger's, else month first)."""
+    parsed = _parse(doc)
+    order = document_day_order(parsed.text if parsed is not None else "")
+    with reading_order(order):
+        if order is not None and order != _fallback_day_first():
+            parsed = _parse(doc)  # parsed again: its numeric dates read in the document's own order
+        return _extract_from(doc, parsed, llm, readings)
+
+
+def _fallback_day_first() -> bool:
+    """The order an ambiguous slashed date takes outside any document: the ledger's, else month first."""
+    from auditclue.registers import _LEDGER
+
+    return bool(_LEDGER["day_first"])
+
+
+def _extract_from(doc: Document, parsed: Parsed | None, llm, readings: dict | None = None) -> _Result:
     """Facts with written-ID resolution only (staff-list checks follow in `apply_people`).
 
     The LLM reads the whole document when the code cannot read it (its facts complement the parser's),
@@ -223,7 +243,6 @@ def _extract(doc: Document, llm, readings: dict | None = None) -> _Result:
     `reconcile`); it also reads message bodies. `readings`: Gemini's readings stored for these very bytes;
     a step with a stored reading needs no call. A failing call leaves its step undone (pending).
     """
-    parsed = _parse(doc)
     usable = _usable(parsed)
     # whatever the parser found is kept, even when it is too little to call the document read
     builder = build(doc, parsed) if parsed is not None else _Builder(doc, Parsed())
