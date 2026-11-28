@@ -63,6 +63,11 @@ def scenario():
                                   [("loss", 650.0, 0), ("stock", 0, 650.0)], preparer="p-213")
     e["net_receipt"] = book.multi(date(2025, 5, 5), "Receipts", "RC-9", "Deposit - Tamber Rigs Co",
                                   [("cash", 9975.0, 0), ("upkeep", 25.0, 0), ("ar", 0, 10000.0)])
+    e["far_sale"] = book.sale(date(2025, 1, 10), "Varrow Mining Inc", "9102", 17000.0)
+    e["far_credit"] = book.credit(date(2025, 9, 1), "Varrow Mining Inc", 17000.0)
+    e["ar_bill"] = book.invoice(date(2025, 6, 24), "Brightmop Cleaning Co", 1700.0, "ar")
+    e["cash_bill"] = book.invoice(date(2025, 6, 23), "Brightmop Cleaning Co", 1600.0, "cash")
+    e["mixed"] = book.invoice(date(2025, 6, 22), "Corvane Machine Works", 9000.0, "equip")
     return book, e
 
 
@@ -141,6 +146,16 @@ def facts_for(e):
         F("w4", "journal_voucher", "approved_by", "Approved by", entries=[e["wo_approved"]], pid="p-220",
           name="Sam K. Chief"),
         F("w5", "journal_voucher", "field", "Purpose", entries=[e["net_receipt"]], value="Customer receipt"),
+        # mutation guards: a credit long after its sale, running costs on cash/receivables, one line of several
+        F("c6", "credit_note", "field", "Customer invoice", entries=[e["far_credit"]], value=e["far_sale"]),
+        F("i7", "supplier_invoice", "line", "Description", entries=[e["ar_bill"]], value="Cleaning hours",
+          details={"Description": "Cleaning hours"}),
+        F("i8", "supplier_invoice", "line", "Description", entries=[e["cash_bill"]], value="Cleaning hours",
+          details={"Description": "Cleaning hours"}),
+        F("i9", "supplier_invoice", "line", "Description", entries=[e["mixed"]], value="Cleaning hours",
+          details={"Description": "Cleaning hours"}, ),
+        F("i9", "supplier_invoice", "line", "Description", entries=[e["mixed"]], value="Vacuum test rig",
+          details={"Description": "Vacuum test rig"}),
     ]
 
 
@@ -242,3 +257,9 @@ def test_without_a_ledger_the_checks_are_skipped():
     run = run_crosschecks_report([F("d1", "credit_note", "date", "Date", entries=["X"], value="2025-01-01",
                                     day="2025-01-01")], None, None)
     assert all(name in run.skipped for name in CHECKS)
+
+
+def test_guards_credit_horizon_cash_and_receivables_and_mixed_invoices(result):
+    run, e = result
+    assert e["far_credit"] not in flagged(run, "credit_after_period_no_return")
+    assert {e["ar_bill"], e["cash_bill"], e["mixed"]}.isdisjoint(flagged(run, "costs_booked_as_asset"))

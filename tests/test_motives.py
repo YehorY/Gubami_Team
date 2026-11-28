@@ -232,3 +232,58 @@ def test_held_incentive_statements_in_html_and_pdf_are_read(tmp_path):
     assert pdf and pdf[0].reported == 655100.0 and pdf[0].period == "2025-Q3"
     assert ("p-202", "paid_on") in [(p.person_id, p.role) for p in pdf[0].persons]
     assert any("doc-3__incentive_statement-p-203.pdf" in n for n in notes)
+
+
+STATEMENT_CREDITED = """Record,Incentive statement with credited invoices
+Source,Quillon Works Ltd
+Employee,Lea E. Quell
+Person ID,p-204
+
+Period,Prior year booked,Target,Booked,Payout,Paid in,Credited after the period,Clawback due,Clawback period
+2025-Q4,900000.00,1000000.00,1012000.00,5000.00,2026-01,{credited},0.00,None recorded
+
+Invoices credited after the period
+Period,Invoice,Net amount,Credit note journal,Credited on
+2025-Q4,INV-777,{credited},JE-90001,2026-01-06
+"""
+
+
+@pytest.mark.parametrize(("credited", "missed"), [("15000.00", True), ("4000.00", False)])
+def test_documented_cutoff_test_from_the_incentive_statement(tmp_path, credited, missed):
+    (tmp_path / "incentives").mkdir()
+    (tmp_path / "incentives" / "p-204.csv").write_text(STATEMENT_CREDITED.format(credited=credited))
+    found, _ = motives.load_motives(tmp_path)
+    (m,) = [m for m in found if m.kind == "incentive"]
+    assert m.credited_after == float(credited)
+    assert m.missed_without is missed     # Booked >= Target > Booked - credited after the period
+    assert "JE-90001" in m.entry_ids and "INV-777" in m.entry_ids
+
+
+def test_statement_cutoff_test_attaches_to_a_lead_on_the_credited_entries(tmp_path_factory, tmp_path):
+    (tmp_path / "incentives").mkdir()
+    book, planted, _, _ = link_book()
+    (tmp_path / "incentives" / "p-204.csv").write_text(
+        STATEMENT_CREDITED.format(credited="15000.00").replace("JE-90001", planted))
+    found, _ = motives.load_motives(tmp_path)
+    lead = lead_of([planted])
+    with minicase.session(tmp_path_factory, *(sc.setup_sql() + book.sql())) as db:
+        links, _ = motives.link_leads([lead], found, db)
+    attached = [k for k in links if k.attached and k.kind == "incentive"]
+    assert attached and attached[0].missed_without and "credited after the period" in attached[0].reasoning
+
+
+@pytest.mark.parametrize(("label", "start", "end"), [
+    ("Q4 2025", date(2025, 10, 1), date(2025, 12, 31)),
+    ("2025-Q4", date(2025, 10, 1), date(2025, 12, 31)),
+    ("Test date 2025-12-31", date(2025, 10, 1), date(2025, 12, 31)),
+    ("as at 2025-11-30", date(2025, 11, 1), date(2025, 11, 30)),
+    ("2025-03", date(2025, 3, 1), date(2025, 3, 31)),
+])
+def test_period_labels(label, start, end):
+    _, s, e = motives.parse_period(label)
+    assert (s, e) == (start, end)
+
+
+def test_fiscal_quarter_labels_follow_the_fiscal_year():
+    _, s, e = motives.parse_period("Q1 2026", fy_start_month=7)
+    assert (s, e) == (date(2025, 7, 1), date(2025, 9, 30))

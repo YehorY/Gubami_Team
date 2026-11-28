@@ -471,3 +471,46 @@ def test_output_is_capped_with_a_note():
     kept = books.cap_leads(leads, notes, "x", limit=40)
     assert len(kept) == 40 and kept[0].strength == 0.59
     assert notes and "20 weaker" in notes[0]
+
+
+# ---------------------------------------------------------------- fix round 1: lags from the data, many customers
+
+
+def test_shift_with_a_realistic_credit_lag_is_found(tmp_path_factory):
+    """Sales 2-14 days before the quarter end, credited 5-19 days after it: the window is not fixed."""
+    book, *_ = period_book(date(2025, 1, 1), planted=False)
+    ids = []
+    for q, end in enumerate(quarter_ends(date(2025, 1, 1))[:3]):
+        for k, (before, after) in enumerate(((2, 5), (9, 13), (14, 19))):
+            cust = ("Tamber Rigs Co", "Yelland Ores Co")[(q + k) % 2]
+            s = book.sale(end - timedelta(days=before), cust, "9104", 30000.0 + 100 * q + k)
+            c = book.credit(end + timedelta(days=after), cust, 30000.0 + 100 * q + k)
+            ids += [s, c]
+    leads, _ = run_finder(tmp_path_factory, period_shift, sc.setup_sql() + book.sql())
+    owner = [lead for lead in leads if lead.candidate_person_ids == ["p-204"] and not lead.counterparties]
+    assert owner and owner[0].strength > 0.5
+    assert len(set(ids) & set(owner[0].entry_ids)) >= 12
+
+
+def test_many_customers_with_ordinary_returns_give_no_strong_lead(tmp_path_factory):
+    customers = [(f"cust-{i:03d}", f"Quarry Number {i} Co") for i in range(300)]
+    book = sc.Book(date(2025, 1, 1))
+    book.opening()
+    for i, (_, name) in enumerate(customers):
+        for k in range(8):
+            d = date(2025, 1, 3) + timedelta(days=int(book.r() * 350))
+            amount = round(1000 + book.r() * 9000, 2)
+            book.sale(d, name, ("9101", "9102", "9103")[i % 3], amount)
+            if book.r() < 0.06 * 8 / 2:
+                book.credit(d + timedelta(days=4 + int(book.r() * 26)), name, amount)
+    leads, _ = run_finder(tmp_path_factory, period_shift, sc.setup_sql(customers=customers) + book.sql())
+    assert [lead for lead in leads if lead.strength > 0.3] == []
+
+
+def test_a_single_crossing_pair_is_weak_however_large(tmp_path_factory):
+    book, *_ = period_book(date(2025, 1, 1), planted=False)
+    end = quarter_ends(date(2025, 1, 1))[1]
+    s = book.sale(end - timedelta(days=1), "Tamber Rigs Co", "9104", 900000.0)
+    book.credit(end + timedelta(days=2), "Tamber Rigs Co", 900000.0)
+    leads, _ = run_finder(tmp_path_factory, period_shift, sc.setup_sql() + book.sql())
+    assert all(lead.strength <= 0.3 for lead in leads if s in lead.entry_ids)

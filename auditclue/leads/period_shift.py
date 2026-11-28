@@ -1,22 +1,22 @@
 """period_shift: sales (or cost credits) booked just before a period end and reversed just after.
 
 Periods are the ledger's own fiscal months, quarters and years (`books.fiscal_calendar`). The window
-"last/first days" of a period is W = max(3, min(10, round(length / 6))) days: 5 for a month, 10 for a
-quarter or a year.
+"last days" of a period, used by the bunching signal, is W = max(3, min(10, round(length / 6))) days.
 
 Signal 1 - cut-off reversal (tag `cutoff_reversal`). A pair is a profit-raising entry s (revenue
 credited, or expense credited) and a later entry r that takes the same amount back (|r| within
 AMOUNT_TOL of s), for the same counterparty (customer from the customer list, else the memo's first
 words) or with r's memo citing s's entry or document number, within PAIR_MAX_DAYS. A pair crosses a
-period end when s lies in the last W days of a period and r in the first W days of the next. For a
-group (one customer, and one sales owner = the person whose employee number the memo names), the
-number of crossing pairs k is compared with the number expected if the group's pairs fell anywhere in
-the year: E = sum over the group's pairs of p(gap), p(g) = max(0, min(g, 2W - g)) / length. by_chance
-= min(1, 3 * min over month/quarter/year of P(Poisson(E) >= k)). Genuine returns, spread over the
-year, cross period ends about as often as expected; a correction inside the period never crosses.
-strength = common strength(1 - by_chance, reversed amount, typical sale, k) * (1 - by_chance); a single
-crossing pair, or a count with by_chance above LIKELY, is capped at SINGLE_CAP. Owner leads are kept only when they span two or more
-customers (otherwise the customer lead says the same).
+period end when s is booked in a period and r falls in the next one: the credit lag is whatever the
+data shows, not a fixed window. For a group (one customer, and one sales owner = the person whose
+employee number the memo names), the number of crossing pairs k is compared with the number expected
+if the group's pairs fell anywhere in the year: E = sum over the group's pairs of p(gap), p(g) =
+min(g, length) / length. by_chance = min(1, 3 * m_k * min over month/quarter/year of P(Poisson(E) >= k)),
+m_k being the number of groups of that kind with at least k pairs (so many customers with ordinary
+returns do not produce a lead by luck). strength = common strength(1 - by_chance, reversed amount,
+typical sale, k) * (1 - by_chance); a single crossing pair, or a count with by_chance above LIKELY, is
+capped at SINGLE_CAP. Owner leads are kept only when they span two or more customers (otherwise the
+customer lead says the same).
 
 Signal 2 - end-of-period bunching (tag `end_of_period_share`). For a sales owner and a quarter or year,
 the share of their sales invoices dated in its last W days is compared with the larger of their own
@@ -115,22 +115,24 @@ def _pairs(rows, parties) -> list[dict]:
 
 
 def _crossing(pair, cal: books.Calendar, level: str, periods) -> books.Period | None:
+    """The period whose end the pair straddles: booked in it, taken back in the next one."""
     s, r = pair["sale"]["row"]["date"], pair["rev"]["row"]["date"]
-    for p in periods:
+    for i, p in enumerate(periods):
         if p.start <= s <= p.end:
-            w = window(p)
-            if s > p.end - timedelta(days=w) and p.end < r <= p.end + timedelta(days=w):
+            nxt = periods[i + 1] if i + 1 < len(periods) else None
+            if r > p.end and (nxt is None or r <= nxt.end):
                 return p
             return None
     return None
 
 
 def _p(gap: int, period: books.Period) -> float:
-    w = window(period)
-    return max(0, min(gap, 2 * w - gap)) / period.days
+    """Chance that a pair this far apart, placed at random, straddles one end of a period of this length."""
+    return min(max(gap, 0), period.days) / period.days
 
 
-def _group_lead(label, members, cal, periods, typical, people, owner_ids, kind_label) -> Lead | None:
+def _group_lead(label, members, cal, periods, typical, people, owner_ids, kind_label,
+                tested: dict[int, int] | None = None) -> Lead | None:
     best = None
     for level in LEVELS:
         plist = periods[level]
@@ -148,7 +150,9 @@ def _group_lead(label, members, cal, periods, typical, people, owner_ids, kind_l
     if best is None:
         return None
     prob, level, hits, expected = best
-    by_chance = min(1.0, 3 * prob)
+    # corrected for the three period lengths and for the groups that had as many pairs to cross
+    competing = max(1, (tested or {}).get(len(hits), 1))
+    by_chance = min(1.0, 3 * prob * competing)
     total = sum(m["sale"]["value"] for m, _ in hits)
     score = strength(1 - by_chance, total, typical, len(hits)) * (1 - by_chance)
     single = len(hits) == 1
@@ -250,11 +254,16 @@ def find(db, people: PeopleGraph) -> tuple[list[Lead], list[str]]:
         owner = m["sale"]["row"]["memo_person"]
         if owner and m["sale"]["kind"] == "revenue":
             by_owner[owner].append(m)
+    def tested_counts(groups) -> dict[int, int]:
+        sizes = [len(m) for m in groups.values()]
+        return {k: sum(1 for n in sizes if n >= k) for k in range(1, max(sizes, default=0) + 1)}
+
+    party_tested, owner_tested = tested_counts(by_party), tested_counts(by_owner)
     leads = []
     for (key, label), members in by_party.items():
         owners = {m["sale"]["row"]["memo_person"] for m in members} - {""}
         kind = "Customer" if not key.startswith("family:") else "Memo family"
-        lead = _group_lead(label, members, cal, periods, typical, people, owners, kind)
+        lead = _group_lead(label, members, cal, periods, typical, people, owners, kind, party_tested)
         if lead:
             # name only owners of the crossing sales
             crossing_owners = {books.rows_by_id(db)[e]["memo_person"] for e in lead.entry_ids} - {""}
@@ -262,7 +271,7 @@ def find(db, people: PeopleGraph) -> tuple[list[Lead], list[str]]:
             leads.append(lead)
     for owner, members in by_owner.items():
         label = people.describe(owner) if people.by_id(owner) else owner
-        lead = _group_lead(label, members, cal, periods, typical, people, {owner}, "Sales owner")
+        lead = _group_lead(label, members, cal, periods, typical, people, {owner}, "Sales owner", owner_tested)
         if lead is None:
             continue
         parties_hit = {m["party"] for m in members if m["sale"]["row"]["entry_number"] in lead.entry_ids}

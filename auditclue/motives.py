@@ -92,6 +92,10 @@ class Motive(BaseModel):
     source_path: str
     location: str
     origin: Literal["records", "documents"] = "records"
+    # incentive statements that list sales credited after the period (the documented cut-off test)
+    credited_after: float | None = None
+    missed_without: bool | None = None  # Booked >= Target > Booked - credited_after
+    entry_ids: list[str] = Field(default_factory=list)  # the credit (and invoice) references listed
 
 
 class MotiveLink(BaseModel):
@@ -217,10 +221,23 @@ def parse_period(label: str | None, fy_start_month: int = 1) -> tuple[str | None
         return date(year_label, 1, 1) if fy_start_month == 1 else date(year_label - 1, fy_start_month, 1)
 
     m = re.search(r"(?:FY\s?)?(\d{4})\s*[-/ ]?\s*Q([1-4])", text, re.I)
-    if m:
-        start = month_start(fy_start(int(m.group(1))).year, fy_start(int(m.group(1))).month + 3 * (int(m.group(2)) - 1))
+    m2 = None if m else re.search(r"\bQ([1-4])\s*[-/ ]?\s*(?:FY\s?)?(\d{4})\b", text, re.I)
+    if m or m2:
+        year, q = (int(m.group(1)), int(m.group(2))) if m else (int(m2.group(2)), int(m2.group(1)))
+        start = month_start(fy_start(year).year, fy_start(year).month + 3 * (q - 1))
         end = month_start(start.year, start.month + 3) - timedelta(days=1)
-        return m.group(0), start, end
+        return f"{year}-Q{q}", start, end
+    d = re.search(r"\b(\d{4})-(\d{2})-(\d{2})\b", text)
+    if d:  # a test date: the quarter it ends, else its month
+        day = date(int(d.group(1)), int(d.group(2)), int(d.group(3)))
+        for q in range(4):
+            for year in (day.year, day.year + 1):
+                start = month_start(fy_start(year).year, fy_start(year).month + 3 * q)
+                end = month_start(start.year, start.month + 3) - timedelta(days=1)
+                if end == day:
+                    return f"{year}-Q{q + 1}", start, end
+        start = date(day.year, day.month, 1)
+        return f"{day.year}-{day.month:02d}", start, month_start(day.year, day.month + 1) - timedelta(days=1)
     m = re.search(r"\b(\d{4})-(\d{2})\b", text)
     if m and 1 <= int(m.group(2)) <= 12:
         start = date(int(m.group(1)), int(m.group(2)), 1)
@@ -362,6 +379,13 @@ def _from_tables(header: dict[str, str], tables, rel: str, fy: int, origin: str)
     `administers` it."""
     record = " ".join([header.get("Record", ""), rel])
     incentive = bool(re.search(r"incentive|bonus|commission|plan", record, re.I))
+    credited_refs = []  # references in a table of invoices credited after the period
+    for title, cols, rows, _ in tables:
+        if re.search(r"credited", title or "", re.I) or any(re.search(r"credit note|journal", c, re.I) for c in cols):
+            for row in rows:
+                for j, c in enumerate(cols):
+                    if j < len(row) and re.search(r"journal|invoice|credit note", c, re.I) and re.search(r"\d", row[j]):
+                        credited_refs.append(row[j].strip())
     out = []
     for title, cols, rows, first_line in tables:
         t = next((j for j, c in enumerate(cols) if TARGET_HEAD.match(c)), None)
@@ -393,8 +417,17 @@ def _from_tables(header: dict[str, str], tables, rel: str, fy: int, origin: str)
                 (v for kk, v in header.items() if PERIOD_LABEL.match(kk)), None)
             subject = header.get("Person ID") or next((row[j] for j, c in enumerate(cols)
                                                        if SUBJECT_LABEL.match(c) and row[j]), "") or title
-            out.append(_make(kind, metric, "min", threshold, _num(row[a]), period_label, fy, subject, persons, rel,
-                             f"line {first_line + k}: " + ",".join(row), origin))
+            motive = _make(kind, metric, "min", threshold, _num(row[a]), period_label, fy, subject, persons, rel,
+                           f"line {first_line + k}: " + ",".join(row), origin)
+            ccol = next((j for j, c in enumerate(cols) if re.match(r"credited after", c, re.I)), None)
+            if ccol is not None and _num(row[ccol]) is not None:
+                credited = _num(row[ccol])
+                booked = motive.reported
+                motive.credited_after = credited
+                if booked is not None:
+                    motive.missed_without = booked >= threshold > booked - credited
+                motive.entry_ids = list(dict.fromkeys(credited_refs)) if credited else []
+            out.append(motive)
     return out
 
 
@@ -587,7 +620,23 @@ def link_leads(leads, motives: list[Motive], db) -> tuple[list[MotiveLink], list
         entries = [by_id[e] for e in lead.entry_ids if e in by_id]
         reasons = []
         attached_any = False
+        refs = set(lead.entry_ids) | {r["document_number"] for r in entries if r["document_number"]}
         for m in usable:
+            if m.missed_without and refs & set(m.entry_ids):  # the statement's own cut-off test names these
+                reasoning = (f"{m.kind} {m.metric} ({m.period}, {m.source_path}): booked {m.reported:,.2f} against a "
+                             f"target of {m.threshold:,.2f}; {m.credited_after:,.2f} of it was credited after the period "
+                             f"({', '.join(sorted(refs & set(m.entry_ids)))} among them), so without those sales "
+                             f"the target would have been missed")
+                links.append(MotiveLink(lead_id=lead.lead_id, motive_id=m.motive_id, kind=m.kind, metric=m.metric,
+                                        period=m.period, effect=m.credited_after, base=m.reported, reported=m.reported,
+                                        reported_without=m.reported - m.credited_after, threshold=m.threshold,
+                                        direction=m.direction, missed_without=True, headroom_used=None, attached=True,
+                                        reasoning=reasoning))
+                attached_any = True
+                lead.tags = [*lead.tags, f"motive: {m.motive_id}"]
+                who = ", ".join(f"{p.person_id} ({p.role})" for p in m.persons if p.role != "administers")
+                lead.summary = f"{lead.summary} Motive: {reasoning}; persons on it: {who or 'nobody named'}."
+                continue
             inside = [r for r in entries if m.period_start <= r["date"] <= m.period_end]
             if not inside:
                 continue
