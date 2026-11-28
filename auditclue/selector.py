@@ -194,12 +194,24 @@ def _expected_kinds(h: Hypothesis, leads: dict[str, Lead], held_kinds: dict[str,
     return list(dict.fromkeys(kinds))
 
 
-def _subject_held(hyps: list[Hypothesis], held: HeldLike, held_kinds: dict[str, set[str]] | None) -> set[str]:
-    held_subjects = {key for key, kinds in (held_kinds or {}).items() if kinds}
+def _subject_held(hyps: list[Hypothesis], held: HeldLike, held_kinds: dict[str, set[str]] | None,
+                  lead_map: dict[str, Lead] | None = None) -> set[str]:
+    """Hypothesis ids whose subject's file is held: an entry of the same subject is held, or the main document
+    kind this hypothesis' leads expect (the first proving kind, e.g. the claim form) is already held about the
+    subject (any kind if they expect none)."""
+    by_key: dict[str, list[Hypothesis]] = {}
     for h in hyps:
-        if any(held.held(e) for e in h.entry_ids):
-            held_subjects.add(subject_key(h))
-    return held_subjects
+        by_key.setdefault(subject_key(h), []).append(h)
+    out = set()
+    for key, members in by_key.items():
+        entry_held = any(held.held(e) for h in members for e in h.entry_ids)
+        kinds = (held_kinds or {}).get(key, set())
+        for h in members:
+            expected = {lead_map[r.lead_id].proving_document_kinds[0] for r in h.leads
+                        if lead_map and r.lead_id in lead_map and lead_map[r.lead_id].proving_document_kinds}
+            if entry_held or (kinds and (not expected or kinds & expected)):
+                out.add(h.hypothesis_id)
+    return out
 
 
 def _base_scores(hyps: list[Hypothesis], by_hyp: dict[str, list[CaseFile]]) -> dict[str, float]:
@@ -224,13 +236,13 @@ def _candidates(leads: list[Lead], cases: list[CaseFile], held: HeldLike,
     lead_map = _lead_map(leads)
     base = _base_scores(hyps, by_hyp)
     cut = floor(base)
-    held_subjects = _subject_held(hyps, held, held_kinds)
+    held_subjects = _subject_held(hyps, held, held_kinds, lead_map)
     cands: dict[str, _Candidate] = {}
     for h in hyps:
         score = base[h.hypothesis_id]
         order = _ordered_entries(h, lead_map)
         hcases = by_hyp.get(h.hypothesis_id, [])
-        if score > 0 and subject_key(h) in held_subjects:
+        if score > 0 and h.hypothesis_id in held_subjects:
             # the subject's file is held: only a named gap justifies another entry of it
             for c in sorted(hcases, key=lambda c: c.status != "strong_candidate"):
                 if c.status in CLOSED:
@@ -259,7 +271,7 @@ def _candidates(leads: list[Lead], cases: list[CaseFile], held: HeldLike,
     # an entry chosen for one hypothesis also serves every other undecided, fresh hypothesis containing it
     for entry, cand in cands.items():
         for h in hyps:
-            if h in cand.hyps or base[h.hypothesis_id] <= 0 or subject_key(h) in held_subjects:
+            if h in cand.hyps or base[h.hypothesis_id] <= 0 or h.hypothesis_id in held_subjects:
                 continue
             if entry in h.entry_ids:
                 cand.score += base[h.hypothesis_id]

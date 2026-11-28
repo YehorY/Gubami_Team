@@ -44,6 +44,15 @@ def fact(doc, doc_kind, kind, entries, person=None, quote=None, counterparty=Non
                 locator=f"{kind} {doc} {value}")
 
 
+def comp(name, summary, fact_ids, document_ids, entry_ids):
+    """A Component across gate versions (newer ones carry a route and scheme_entry_ids)."""
+    fields = Component.model_fields
+    extra = {"route": "test"} if "route" in fields else {}
+    key = "entry_ids" if "entry_ids" in fields else "scheme_entry_ids"
+    return Component(name=name, summary=summary, fact_ids=fact_ids, document_ids=document_ids,
+                     **{key: entry_ids}, **extra)
+
+
 def ghost_facts():
     return [
         fact("doc-ch1", "entry_change_history", "changed_by", [GHOST_PAY], CULPRIT, counterparty=GHOST,
@@ -74,18 +83,17 @@ def ghost_case(status="ready", extra_docs=0):
                                     strength=0.9, entry_ids=[OWN_PAY, GHOST_PAY])],
                      candidate_person_ids=[CULPRIT, CLERK])
     comps = [
-        Component(name="contradiction", summary="account ACCT-555, put on p-90004 through Lior S. Benwick's act, "
+        comp("contradiction", "account ACCT-555, put on p-90004 through Lior S. Benwick's act, "
                                                 "belongs to Lior S. Benwick, not to the party it pays",
-                  fact_ids=[by["doc-ch1"].fact_id, by["doc-ps2"].fact_id, facts[4].fact_id],
-                  document_ids=["doc-ch1", "doc-ps1", "doc-ps2"], entry_ids=[OWN_PAY, GHOST_PAY]),
-        Component(name="own_benefit", summary="the money went to account ACCT-555, which earlier received their own "
+                  [by["doc-ch1"].fact_id, by["doc-ps2"].fact_id, facts[4].fact_id],
+                  ["doc-ch1", "doc-ps1", "doc-ps2"], [OWN_PAY, GHOST_PAY]),
+        comp("own_benefit", "the money went to account ACCT-555, which earlier received their own "
                                               "pay, and Lior S. Benwick arranged it (entry_change_history doc-ch1)",
-                  fact_ids=[by["doc-ch1"].fact_id, facts[4].fact_id, by["doc-pf"].fact_id],
-                  document_ids=["doc-ch1", "doc-pf", "doc-ps1"], entry_ids=[OWN_PAY, GHOST_PAY]),
-        Component(name="knowledge", summary="the same contradiction (payee_account_held_by_other) recurs for "
+                  [by["doc-ch1"].fact_id, facts[4].fact_id, by["doc-pf"].fact_id],
+                  ["doc-ch1", "doc-pf", "doc-ps1"], [OWN_PAY, GHOST_PAY]),
+        comp("knowledge", "the same contradiction (payee_account_held_by_other) recurs for "
                                             "Lior S. Benwick on 3 entries",
-                  fact_ids=[by["doc-ah"].fact_id, by["doc-ps2"].fact_id], document_ids=["doc-ah", "doc-ps2"],
-                  entry_ids=[OWN_PAY, GHOST_PAY]),
+                  [by["doc-ah"].fact_id, by["doc-ps2"].fact_id], ["doc-ah", "doc-ps2"], [OWN_PAY, GHOST_PAY]),
     ]
     for i in range(extra_docs):  # more documents than the API accepts
         f = fact(f"doc-x{i:02d}", "bank_statement", "bank_account", [GHOST_PAY], value="ACCT-555",

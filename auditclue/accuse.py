@@ -61,6 +61,7 @@ SCHEME_TEXT = {
     "fast_payment": "had invoices paid unusually fast",
     "split_purchases": "had purchases split under an approval limit",
     "phantom_supplier": "had goods accepted that stores never logged",
+    "payroll_outliers": "had unusual payroll payments made",
 }
 
 
@@ -138,6 +139,40 @@ def _facts_by_id(facts: Iterable[Fact] | dict[str, Fact]) -> dict[str, Fact]:
     return dict(facts) if isinstance(facts, dict) else {f.fact_id: f for f in facts}
 
 
+def component_entries(comp) -> list[str]:
+    """The entries a component ties to the scheme (`scheme_entry_ids` in newer gates, `entry_ids` before)."""
+    return list(getattr(comp, "scheme_entry_ids", None) or getattr(comp, "entry_ids", None) or [])
+
+
+CONTRADICTION_CHECKS = {"claim_above_receipt", "amount_vs_bank_or_ledger", "payment_account_vs_bank",
+                        "payee_account_vs_master", "payee_account_held_by_other", "leaver_paid_or_reactivated",
+                        "duplicate_payment", "same_invoice_paid_twice"}
+
+
+def _is_contradiction(m, pid: str) -> bool:
+    """Whether a mismatch contradicts the booking for this person, read defensively across gate versions."""
+    flag = getattr(m, "is_contradiction", None)
+    if isinstance(flag, bool):
+        return flag
+    per_person = m.components_for(pid) if hasattr(m, "components_for") else None
+    for components in (per_person, getattr(m, "severity_components", None)):
+        if isinstance(components, dict) and components.get("contradiction") is not None:
+            try:
+                return float(components["contradiction"]) >= 0.5
+            except (TypeError, ValueError):
+                pass
+    return m.check in CONTRADICTION_CHECKS
+
+
+def _with_case_facts(by_id: dict[str, Fact], cases: Iterable[CaseFile]) -> dict[str, Fact]:
+    """Add the facts newer case files carry for their components (`component_facts`)."""
+    out = dict(by_id)
+    for c in cases:
+        for f in getattr(c, "component_facts", None) or []:
+            out.setdefault(f.fact_id, f)
+    return out
+
+
 def _component_facts(case: CaseFile, by_id: dict[str, Fact]) -> list[tuple[str, Fact]]:
     return [(c.name, by_id[i]) for c in case.components for i in c.fact_ids if i in by_id and established(by_id[i])]
 
@@ -160,7 +195,7 @@ def rightful_entries(case: CaseFile, facts: Iterable[Fact]) -> set[str]:
     contradicted_own = {e for c in case.components if c.name == "own_benefit" for i in c.fact_ids if i in by_id
                         and by_id[i].kind == "claimed_by" and by_id[i].person_id == pid for e in by_id[i].entry_ids}
     for m in case.hypothesis.mismatches:
-        if m.is_contradiction and set(m.person_roles.get(pid, [])) & OWN_CLAIM_ROLES:
+        if _is_contradiction(m, pid) and set(m.person_roles.get(pid, [])) & OWN_CLAIM_ROLES:
             contradicted_own |= set(m.entry_ids)
     return own - contradicted_own
 
@@ -181,9 +216,9 @@ def _arranged_records(case: CaseFile, comp_facts: list[tuple[str, Fact]], people
 def select_entries(case: CaseFile, facts: Iterable[Fact] | dict[str, Fact], people: PeopleGraph, *,
                    also: Iterable[CaseFile] = (), ledger: LedgerLike | None = None) -> list[CitedEntry]:
     """Entries to cite, most strongly tied first, each with why; at most MAX_ENTRIES."""
-    by_id = _facts_by_id(facts)
-    all_facts = list(by_id.values())
     cases = [case, *also]
+    by_id = _with_case_facts(_facts_by_id(facts), cases)
+    all_facts = list(by_id.values())
     scored: dict[str, CitedEntry] = {}
 
     def add(entry: str, weight: float, why: str) -> None:
@@ -203,11 +238,14 @@ def select_entries(case: CaseFile, facts: Iterable[Fact] | dict[str, Fact], peop
         comp_facts = _component_facts(c, by_id)
         for name, f in comp_facts:  # an entry the component's own facts name
             for e in f.entry_ids:
-                if e in c.hypothesis.entry_ids or e in {x for comp in c.components for x in comp.entry_ids}:
+                if e in c.hypothesis.entry_ids or e in {x for comp in c.components for x in component_entries(comp)}:
                     add(e, COMPONENT_WEIGHT.get(name, 1.0), f"{name.replace('_', ' ')}: {f.doc_kind} {f.document_id}")
         for comp in c.components:
-            for e in comp.entry_ids:
+            for e in component_entries(comp):
                 add(e, COMPONENT_WEIGHT.get(comp.name, 1.0) / 2, f"{comp.name.replace('_', ' ')}: {_clean(comp.summary)}")
+        reasons = getattr(c, "scheme_entry_reasons", None) or {}
+        for e in getattr(c, "scheme_entry_ids", None) or []:
+            add(e, COMPONENT_WEIGHT["contradiction"], f"tied by the documents: {_clean(reasons.get(e, 'a payment fact'))}")
         direct = {e for _, f in comp_facts for e in f.entry_ids}
         for ref in sorted(c.hypothesis.leads, key=lambda r: -r.strength):
             if ledger is not None and DUPLICATE.search(ref.pattern):
@@ -257,7 +295,7 @@ def _originals(entry_ids: list[str], ledger: LedgerLike) -> set[str]:
 def select_documents(case: CaseFile, facts: Iterable[Fact] | dict[str, Fact], received: set[str], *,
                      also: Iterable[CaseFile] = ()) -> list[str]:
     """Documents holding the component facts, most decisive first (component weight x facts), received only."""
-    by_id = _facts_by_id(facts)
+    by_id = _with_case_facts(_facts_by_id(facts), [case, *also])
     weight: dict[str, float] = {}
     for c in [case, *also]:
         for comp in c.components:
@@ -278,7 +316,8 @@ def _words(pattern: str) -> str:
 
 def _clean(text: str) -> str:
     """Component summaries in plain words: no internal check names."""
-    text = re.sub(r"the cross-?check shows knowledge:\s*", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"the cross-?check shows( knowledge:)?\s*", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"cross-?checks?", "comparison", text, flags=re.IGNORECASE)
     text = SNAKE.sub(lambda m: "" if m.group(0).startswith("(") else m.group(0).replace("_", " "), text)
     text = re.sub(r"\s+", " ", text).replace(" ,", ",").replace("( ", "(").strip()
     return text
@@ -314,7 +353,8 @@ def _template(case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact], entri
     doc_kind = {f.document_id: f.doc_kind for f in by_id.values()}
     facts = list(by_id.values())
     limit = 1 if compact else 3
-    schemes = list(dict.fromkeys(SCHEME_TEXT.get(c.hypothesis.scheme, _words(c.hypothesis.scheme)) for c in cases))
+    schemes = list(dict.fromkeys(SCHEME_TEXT.get(c.hypothesis.scheme, f"is responsible for the {_words(c.hypothesis.scheme)}")
+                                 for c in cases))
     subjects = list(dict.fromkeys(c.hypothesis.subject_name or c.hypothesis.subject_id for c in cases
                                   if c.hypothesis.subject_name or c.hypothesis.subject_id))
     out = [f"{name} ({case.person_id}{', ' + title if title else ''}) {' and '.join(schemes)}"
@@ -432,8 +472,8 @@ def write_reasoning(case: CaseFile, people: PeopleGraph, llm=None, *, facts: Ite
                     received: set[str] | None = None) -> str:
     """The reasoning judges read: a deterministic template from the case's established facts, optionally
     reworded by `llm` (kept only if it carries exactly the same IDs and names and stays in range)."""
-    by_id = _facts_by_id(facts)
     also, around = list(also), list(around)
+    by_id = _with_case_facts(_facts_by_id(facts), [case, *also])
     received = set(case.received) if received is None else set(received)
     for c in also:
         received |= set(c.received)

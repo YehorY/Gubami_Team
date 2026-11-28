@@ -176,9 +176,12 @@ def test_ranking_lists_hypotheses_with_scores(leads):
 def test_a_person_whose_file_is_held_is_not_opened_again():
     claims = [lead("claim-P", "expense_claims", ["EX-5", "EX-6"], 0.9, candidates=("p-007",)),
               lead("fast-B", "fast_payment", ["AP-2"], 0.4, SUP_B)]
-    held_kinds = {"person:p-007": {"personnel_file", "claims_list"}}
+    claims[0].proving_document_kinds = ["claim_form", "personnel_file"]
+    held_kinds = {"person:p-007": {"claim_form", "personnel_file"}}
     choice = next_request(claims, [], FakeGateway(), held_kinds=held_kinds)
     assert choice.entry_id == "AP-2"
+    only_file = {"person:p-007": {"personnel_file"}}  # the claims themselves are not held yet
+    assert next_request(claims, [], FakeGateway(), held_kinds=only_file).entry_id == "EX-5"
 
 
 def test_static_takes_one_request_entry_per_lead(leads):

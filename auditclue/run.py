@@ -67,6 +67,307 @@ def cmd_pbc_resolve(args: argparse.Namespace) -> None:
     print("units", gateway.units_used())
 
 
+# ---------------------------------------------------------------- investigation commands
+
+
+def _llm(args: argparse.Namespace, settings):
+    if getattr(args, "no_llm", False) or not settings.gemini_keys:
+        return None
+    from auditclue.gemini import GeminiClient
+
+    return GeminiClient(settings)
+
+
+def _investigation(args: argparse.Namespace, *, spend: bool = False):
+    from auditclue.loop import Investigation
+
+    settings = load_settings()
+    if spend and args.dataset == "final" and not args.allow_final:
+        print("refusing: dataset final needs --allow-final", file=sys.stderr)
+        sys.exit(2)
+    unit_cap = args.unit_cap if spend else 0
+    dry_run = getattr(args, "dry_run", False) or not spend
+    llm = _llm(args, settings) if spend else None
+    return Investigation(args.dataset, settings, unit_cap=unit_cap, strategy=getattr(args, "strategy", "utility"),
+                         llm=llm, dry_run=dry_run, allow_final=getattr(args, "allow_final", False),
+                         seed=getattr(args, "seed", 0))
+
+
+def _print_timing(timing: dict) -> None:
+    print("timing " + " ".join(f"{k}={v:.2f}s" for k, v in timing.items()))
+
+
+def cmd_coverage(args: argparse.Namespace) -> None:
+    import json
+
+    from auditclue.ingest import open_db
+    from auditclue.leads import coverage
+
+    db = open_db(args.dataset)
+    try:
+        print(json.dumps(coverage(db), indent=1, default=str))
+    finally:
+        db.close()
+
+
+def cmd_leads(args: argparse.Namespace) -> None:
+    from auditclue.ingest import open_db
+    from auditclue.leads import run_all
+    from auditclue.people import PeopleGraph
+
+    db = open_db(args.dataset)
+    try:
+        leads, notes = run_all(db, PeopleGraph.load(db))
+    finally:
+        db.close()
+    for lead in leads:
+        print(f"{lead.strength:.3f} {lead.pattern} request {lead.request_entry_id} entries {len(lead.entry_ids)} "
+              f"counterparties {', '.join(lead.counterparties) or '-'} candidates {', '.join(lead.candidate_person_ids) or '-'}")
+        print(f"      {lead.summary}")
+    for note in notes:
+        print("note", note)
+    print(f"{len(leads)} leads")
+
+
+def _print_state(inv) -> None:
+    state = inv.state()
+    print(f"units {state['units_used']} (cap {state['unit_cap']}); leads {state['leads']}; facts {state['facts']}; "
+          f"mismatches {state['mismatches']}; cases {state['cases']} {state['statuses']}")
+    for row in state["ready"]:
+        print(f"  ready: {row['person']} ({row['person_id']}) {row['scheme']} {row['hypothesis_id']}")
+    if state["stop_reason"]:
+        print("stopped:", state["stop_reason"])
+
+
+def cmd_prepare(args: argparse.Namespace) -> None:
+    inv = _investigation(args)
+    try:
+        _print_timing(inv.prepare())
+        _print_state(inv)
+    finally:
+        inv.close()
+
+
+def _print_step(result) -> None:
+    choice = result.choice
+    print(f"step {result.step}: {choice['entry_id']} (score {choice['score']}) {choice['reason']}")
+    if result.dry_run:
+        print("  dry run: nothing requested")
+        return
+    for doc in result.documents:
+        print(f"  document {doc['document_id']} {doc['kind']} ({doc['parsed_by']})")
+    print(f"  new facts {result.new_facts}; mismatches added {len(result.mismatches_added)}; units {result.units_used}")
+    for change in result.status_changes:
+        if change["to"] in ("ready", "strong_candidate", "held") or change["from"] in ("ready", "strong_candidate"):
+            print(f"  {change['person']} ({change['person_id']}) {change['scheme']}: {change['from']} -> {change['to']}"
+                  f" ({change['why'][:160]})")
+    other = [c for c in result.status_changes if c["to"] not in ("ready", "strong_candidate", "held")
+             and c["from"] not in ("ready", "strong_candidate")]
+    if other:
+        print(f"  {len(other)} other status changes " + str(dict(__import__('collections').Counter(
+            f"{c['from']}->{c['to']}" for c in other))))
+    _print_timing(result.timing)
+
+
+def cmd_step(args: argparse.Namespace) -> None:
+    from auditclue.pbc import PbcError
+
+    inv = _investigation(args, spend=True)
+    try:
+        _print_timing(inv.prepare())
+        result = inv.step()
+        if result is None:
+            print("no step:", inv.stop_reason)
+        else:
+            _print_step(result)
+    except PbcError as exc:
+        _fail(exc)
+    except KeyboardInterrupt:
+        print("interrupted: the PBC log is durable; run again to resume", file=sys.stderr)
+        sys.exit(130)
+    finally:
+        inv.close()
+
+
+def cmd_run(args: argparse.Namespace) -> None:
+    from auditclue.pbc import PbcError
+
+    inv = _investigation(args, spend=True)
+    try:
+        _print_timing(inv.prepare())
+        inv.run(max_steps=args.max_steps, on_step=_print_step)
+        _print_state(inv)
+    except PbcError as exc:
+        _fail(exc)
+    except KeyboardInterrupt:
+        print("interrupted: the PBC log is durable and every finished step is logged; run again to resume",
+              file=sys.stderr)
+        sys.exit(130)
+    finally:
+        inv.close()
+
+
+def cmd_plan(args: argparse.Namespace) -> None:
+    from auditclue.selector import plan
+
+    inv = _investigation(args)
+    try:
+        inv.prepare()
+        for strategy in args.strategy or ["utility", "static", "random"]:
+            print(f"== {strategy}")
+            for i, choice in enumerate(plan(inv.leads, inv.cases, inv.gateway, args.n, strategy=strategy,
+                                            seed=args.seed, held_kinds=inv.held_kinds()), start=1):
+                print(f"{i:2}. {choice.entry_id} score {choice.score:.3f}: {choice.reason}")
+    finally:
+        inv.close()
+
+
+def _case_lines(case) -> list[str]:
+    from auditclue.accuse import component_entries
+
+    lines = [f"{case.person_name or case.person_id} ({case.person_id}, {case.title}) | {case.hypothesis.scheme} "
+             f"{case.hypothesis.subject_name or case.hypothesis.subject_id} {case.hypothesis_id} | {case.status}"]
+    received = set(case.received)
+    for comp in case.components:
+        docs = ", ".join(d + ("" if d in received else " (not received)") for d in comp.document_ids)
+        lines.append(f"    {comp.name}: {comp.summary[:300]} [documents: {docs}] [entries: {', '.join(component_entries(comp)[:6])}]")
+    for counter in case.counter:
+        answered = case.answers.get(counter.counter_id) or getattr(counter, "answer", "")
+        state = "answered" if answered else ("clears" if getattr(counter, "clears", False) else "open")
+        lines.append(f"    counter {counter.counter_id} {counter.kind} ({state}): {counter.question[:200]}")
+    for gap in case.gaps:
+        lines.append(f"    gap: {gap[:250]}")
+    if case.not_to_blame:
+        lines.append(f"    not to blame: {case.not_to_blame}")
+    return lines
+
+
+def cmd_cases(args: argparse.Namespace) -> None:
+    inv = _investigation(args)
+    try:
+        inv.prepare()
+        cases = [c for c in inv.cases if not args.status or c.status == args.status]
+        for case in sorted(cases, key=lambda c: (c.status != "ready", c.person_id, c.hypothesis_id)):
+            print("\n".join(_case_lines(case)))
+        print(f"{len(cases)} cases")
+    finally:
+        inv.close()
+
+
+def accuse_ready(inv, *, send: bool = False, allow_final: bool = False, confirm: bool = False, llm=None,
+                 transport=None) -> list[dict]:
+    """Print the payload for every person with a ready case; with `send`, send them (guarded by
+    `auditclue.accuse.send`). Returns the API responses of what was sent."""
+    import json
+
+    from auditclue import accuse
+    from auditclue.cases import load_pbc_log
+
+    received, _ = load_pbc_log(inv.state_dir / "pbc.jsonl")
+    ledger = accuse.DbLedger(inv.db)
+    facts = {f.fact_id: f for f in inv.facts}
+    by_person: dict[str, list] = {}
+    for case in inv.cases:
+        if case.status == "ready":
+            by_person.setdefault(case.person_id, []).append(case)
+    responses = []
+    for pid, cases in by_person.items():
+        hyps = {c.hypothesis_id for c in cases}
+        around = [c for c in inv.cases if c.hypothesis_id in hyps and c.person_id != pid]
+        try:
+            reasoning = accuse.write_reasoning(cases[0], inv.people, llm, facts=facts, around=around, also=cases[1:],
+                                               ledger=ledger, received=received)
+            payload = accuse.build_payload(cases[0], inv.people, reasoning, facts=facts, received=received,
+                                           also=cases[1:], ledger=ledger)
+        except ValueError as exc:
+            print(f"# {cases[0].person_name} ({pid}): no payload: {exc}")
+            continue
+        why = accuse.entry_reasons(cases[0], inv.people, facts=facts, also=cases[1:], ledger=ledger)
+        print(f"# {payload['name']} ({pid}): {len(payload['transaction_ids'])} entries, "
+              f"{len(payload['document_ids'])} documents, hypotheses {', '.join(sorted(hyps))}")
+        for entry in payload["transaction_ids"]:
+            print(f"#   {entry}: {why.get(entry, '')[:160]}")
+        print(json.dumps(payload, indent=1, ensure_ascii=False))
+        if not send:
+            continue
+        try:
+            response = accuse.send(inv.dataset, payload, inv.settings, case=cases[0], also=cases[1:],
+                                   allow_final=allow_final, confirm=confirm, transport=transport)
+        except (accuse.AccuseRefused, accuse.AccuseError) as exc:
+            print(f"# not sent: {exc}")
+            continue
+        print("# response:", json.dumps(response, ensure_ascii=False))
+        responses.append(response)
+    if not by_person:
+        print("# no ready case")
+    return responses
+
+
+def cmd_accuse(args: argparse.Namespace) -> None:
+    if args.send and args.dataset == "final" and not (args.allow_final and args.confirm):
+        print("refusing: sending on final needs --allow-final and --confirm", file=sys.stderr)
+        sys.exit(2)
+    inv = _investigation(args)
+    try:
+        inv.prepare()
+        llm = _llm(argparse.Namespace(no_llm=not args.reword), inv.settings)
+        accuse_ready(inv, send=args.send, allow_final=args.allow_final, confirm=args.confirm, llm=llm)
+    finally:
+        inv.close()
+
+
+def cmd_score(args: argparse.Namespace) -> None:
+    from auditclue import accuse
+
+    result = accuse.score(args.dataset, load_settings())
+    print(f"found {result['found']} of {result['culprits']}; wrong {result['wrong']}; units {result['units']}")
+    for row in result["accusations"]:
+        mark = {True: "correct", False: "wrong", None: "pending"}[row["correct"]]
+        matched = f" {row['entries_matched']}/{row['entries_cited']} entries" if row["entries_matched"] else ""
+        print(f"  {row['at'] or '-'} {row['name'] or '?'}: {mark}{matched} ({row['entries']} entries cited, "
+              f"{row['source']})")
+
+
+def _investigation_parsers(commands) -> None:
+    for name, func, text in (("coverage", cmd_coverage, "ledger coverage report (free)"),
+                             ("leads", cmd_leads, "ledger leads (free)"),
+                             ("prepare", cmd_prepare, "everything computable without spending"),
+                             ("score", cmd_score, "practice score from both accusation logs")):
+        sub = commands.add_parser(name, help=text)
+        sub.add_argument("dataset", choices=DATASETS)
+        sub.set_defaults(func=func)
+    for name, func, text in (("step", cmd_step, "one selector choice, request, read and rebuild (metered)"),
+                             ("run", cmd_run, "steps until the selector stops or the cap is reached (metered)")):
+        sub = commands.add_parser(name, help=text)
+        sub.add_argument("dataset", choices=DATASETS)
+        sub.add_argument("--unit-cap", type=int, required=True, help="maximum total units ever spent on this dataset")
+        sub.add_argument("--dry-run", action="store_true", help="choose but request nothing")
+        sub.add_argument("--no-llm", action="store_true", help="read documents without Gemini (PDFs stay pending)")
+        sub.add_argument("--allow-final", action="store_true", help="permit requests to dataset final")
+        sub.add_argument("--strategy", choices=("utility", "static", "random"), default="utility")
+        sub.add_argument("--seed", type=int, default=0)
+        if name == "run":
+            sub.add_argument("--max-steps", type=int, default=None)
+        sub.set_defaults(func=func)
+    plan_parser = commands.add_parser("plan", help="the next choices per strategy, requesting nothing")
+    plan_parser.add_argument("dataset", choices=DATASETS)
+    plan_parser.add_argument("--n", type=int, default=10)
+    plan_parser.add_argument("--strategy", choices=("utility", "static", "random"), action="append")
+    plan_parser.add_argument("--seed", type=int, default=0)
+    plan_parser.set_defaults(func=cmd_plan)
+    cases_parser = commands.add_parser("cases", help="case files with components, counters, gaps (free)")
+    cases_parser.add_argument("dataset", choices=DATASETS)
+    cases_parser.add_argument("--status", choices=("open", "strong_candidate", "ready", "cleared", "held"))
+    cases_parser.set_defaults(func=cmd_cases)
+    accuse_parser = commands.add_parser("accuse", help="print (or with --send, send) payloads for ready cases")
+    accuse_parser.add_argument("dataset", choices=DATASETS)
+    accuse_parser.add_argument("--send", action="store_true", help="send them (final also needs both flags below)")
+    accuse_parser.add_argument("--allow-final", action="store_true")
+    accuse_parser.add_argument("--confirm", action="store_true", help="confirm sending (final, or a repeated person)")
+    accuse_parser.add_argument("--reword", action="store_true", help="let Gemini reword the reasoning (checked)")
+    accuse_parser.set_defaults(func=cmd_accuse)
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="auditclue")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -90,6 +391,7 @@ def main(argv: list[str] | None = None) -> None:
     )
     resolve_parser.add_argument("--allow-final", action="store_true", help="permit dataset final")
     resolve_parser.set_defaults(func=cmd_pbc_resolve)
+    _investigation_parsers(commands)
     args = parser.parse_args(argv)
     args.func(args)
 
