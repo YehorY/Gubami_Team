@@ -433,6 +433,35 @@ def _money(value) -> str:
         return str(value or "").strip()
 
 
+def _entry_kind(row: dict | None) -> str:
+    """What a ledger entry is, from its source and memo: invoice, payment, payroll, claim, or '' (unknown)."""
+    if not row:
+        return ""
+    source, memo = str(row.get("source") or "").lower(), str(row.get("memo") or "")
+    if "payroll" in source:
+        return "payroll"
+    if "expense" in source:
+        return "claim"
+    if "payable" in source and not re.match(r"\s*AP pymt\b", memo, re.IGNORECASE):
+        return "invoice"
+    if re.search(r"disburse|payment|bank|cash", source + " " + memo, re.IGNORECASE):
+        return "payment"
+    return ""
+
+
+def _span(days: list[str]) -> str:
+    """'(7 Apr–8 Jul 2025)', '(on 2 Apr 2025)' or '(3 Dec 2024–8 Jan 2025)' for ISO dates."""
+    days = sorted(d[:10] for d in days if _day_text(d))
+    if not days:
+        return ""
+    first, last = _day_text(days[0]), _day_text(days[-1])
+    if first == last:
+        return f" (on {first})"
+    if days[0][:4] == days[-1][:4]:
+        first = first.rsplit(" ", 1)[0]
+    return f" ({first}–{last})"
+
+
 def _poss(name: str) -> str:
     return name + ("'" if name.endswith("s") else "'s")
 
@@ -477,9 +506,12 @@ class _Line:
     docs: list[str]
     weight: int = 0  # 0 the case itself (never dropped for length), 1 supporting, 2 detail
     words: bool = False  # the person's own words: never dropped
+    tie: bool = False  # the tie between the person and the money: its documents are never dropped
+    records: str = ""  # a free record cited by its records-zip path and row
 
     def render(self) -> str:
-        cite = f" [{', '.join(self.docs)}]" if self.docs else ""
+        refs = [*self.docs, *([self.records] if self.records else [])]
+        cite = f" [{', '.join(refs)}]" if refs else ""
         return f"{self.text}{cite}."
 
 
@@ -487,8 +519,11 @@ class _Story:
     """The established facts of one person's cases, deduplicated across document copies, in a stable order."""
 
     def __init__(self, case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact], docs: list[str],
-                 also: list[CaseFile], entries: list[str], ledger: LedgerLike | None):
+                 also: list[CaseFile], entries: list[str], ledger: LedgerLike | None,
+                 received: set[str] | None = None):
         self.case, self.people, self.ledger, self.entries = case, people, ledger, entries
+        self.allowed = set(received) if received is not None else \
+            {d for c in [case, *also] for d in c.received}  # only documents the payload can list are cited
         self.pid = case.person_id
         person = people.by_id(self.pid)
         self.name = (person.name if person else "") or case.person_name or self.pid
@@ -512,12 +547,14 @@ class _Story:
         self.on_doc: dict[str, list[Fact]] = {}
         for f in raw:
             self.on_doc.setdefault(f.document_id, []).append(f)
+        self.doc_of_fact: dict[str, str] = {}
         self.held: dict[str, list[Fact]] = {}  # every established fact of the held documents, by document
         self.by_ref: dict[str, list[Fact]] = {}  # ... and by the reference they are about (counterparty)
         self.alone: dict[str, list[Fact]] = {}  # ... and by entry, for facts of a document requested for one entry
         for f in by_id.values():
             if established(f):
                 self.held.setdefault(f.document_id, []).append(f)
+                self.doc_of_fact[f.fact_id] = f.document_id
                 if f.counterparty:
                     self.by_ref.setdefault(f.counterparty, []).append(f)
                 if len(f.entry_ids) == 1:
@@ -836,6 +873,8 @@ class _Story:
                 tie = tie or "own"
             if tie:
                 self.tie_of[account] = tie
+            for ln in lines:
+                ln.tie = ln.weight == 0
             out += lines
         for f in self.facts:
             if f.kind in ("owner_of", "director") and (f.person_id == self.pid or any(
@@ -1020,24 +1059,25 @@ class _Story:
         "the entry for <party>"), with a document of that entry itself, never one of another entry."""
         row = (self.ledger.rows([entry]).get(entry) if self.ledger is not None else None) or {}
         number = str(row.get("document_number") or "").strip()
-        source, memo = str(row.get("source") or "").lower(), str(row.get("memo") or "")
+        memo = str(row.get("memo") or "")
+        kind = _entry_kind(row)
         amount = _money(row.get("amount"))
         day = _day_text(row.get("posting_date"))
         statement = next((f for f in self.facts if f.kind == "bank_account" and f.doc_kind == "bank_statement"
                           and f.details.get("Journal entry") == entry), None)
         party = self.entry_party(entry, reason, memo, statement)
-        cite = self.entry_document(entry, number, statement)
-        cite = f" [{cite}]" if cite else ""
-        if "payroll" in source:
+        self.entry_doc = self.entry_document(entry, number, statement)
+        cite = ""  # the entry's own document is cited by the caller, within the document limit
+        if kind == "payroll":
             person = next((self.who(f.person_id) for f in self.by_ref.get(number, []) if f.doc_kind == "payslip"
                            and f.person_id), "") or party
             return f"the payroll entry of {amount} for {person}" + (f" on {day}" if day else "") + cite
-        if "expense" in source:
+        if kind == "claim":
             return f"the expense claim {number} of {self.name} for {amount}{cite}"
-        if "payable" in source and not re.match(r"\s*AP pymt\b", memo, re.IGNORECASE):
+        if kind == "invoice":
             return f"the invoice {number} of {party} for {amount}{cite}" if party else \
                 f"the invoice {number} for {amount}{cite}"
-        if row and re.search(r"disburse|payment|bank|cash", source + " " + memo, re.IGNORECASE):
+        if kind == "payment":
             return f"the payment of {amount} to {party}" + (f" on {day}" if day else "") + cite if party else \
                 f"the payment of {amount}" + (f" on {day}" if day else "") + cite
         if statement is not None and not row:
@@ -1076,14 +1116,83 @@ class _Story:
         def rank(doc: str, kind: str) -> tuple:
             return (order.index(kind) if kind in order else len(order), self.doc_rank(doc))
         if number:
-            own = sorted({(f.document_id, f.doc_kind) for f in self.by_ref.get(number, [])}, key=lambda dk: rank(*dk))
+            own = sorted({(f.document_id, f.doc_kind) for f in self.by_ref.get(number, []) if f.document_id in self.allowed},
+                         key=lambda dk: rank(*dk))
             if own:
                 return own[0][0]
-        if statement is not None:
+        if statement is not None and statement.document_id in self.allowed:
             return statement.document_id
-        alone = sorted({(f.document_id, f.doc_kind) for f in self.alone.get(entry, []) if f.doc_kind in order},
+        alone = sorted({(f.document_id, f.doc_kind) for f in self.alone.get(entry, []) if f.doc_kind in order
+                        and f.document_id in self.allowed},
                        key=lambda dk: rank(*dk))
         return alone[0][0] if alone else ""
+
+    def amount_line(self) -> str:
+        """The documented total of the cited entries that represent money leaving (an invoice and its own payment
+        once), or for an overclaim the excess and the claim total; '' when the ledger amounts cannot be read."""
+        from decimal import Decimal, InvalidOperation
+
+        if self.ledger is None or not self.entries:
+            return ""
+        rows = self.ledger.rows(self.entries)
+        if len(rows) != len(set(self.entries)):
+            return ""
+        try:
+            amounts = {e: Decimal(str(r.get("amount")).replace(",", "")) for e, r in rows.items()}
+        except (InvalidOperation, ValueError):
+            return ""
+        kinds = {e: _entry_kind(r) for e, r in rows.items()}
+        if not all(kinds.values()) or not all(a.is_finite() for a in amounts.values()):
+            return ""
+        days = [str(r.get("posting_date") or "") for r in rows.values()]
+        if set(kinds.values()) == {"claim"}:
+            claimed = [f for f in self.mine("amount") if f.doc_kind == "claim_form"]
+            receipts = [f for f in self.facts if f.kind == "amount" and f.doc_kind == "expense_receipt"]
+            total = sum(amounts.values())
+            if len(rows) == 1 and len(claimed) == 1 and len(receipts) == 1:
+                try:
+                    excess = Decimal(claimed[0].value) - Decimal(receipts[0].value)
+                except (InvalidOperation, TypeError):
+                    excess = Decimal(0)
+                if excess > 0:
+                    number = next(iter(rows.values())).get("document_number") or ""
+                    return f"Amount: {excess:,.2f} above the receipt, on expense claim {number} of {total:,.2f} in all."
+            return f"Amount: {total:,.2f} documented over {len(rows)} {_many('expense claim', len(rows))}{_span(days)}."
+        invoices = {str(rows[e].get("document_number") or ""): e for e in rows if kinds[e] == "invoice"}
+        paid = {inv for e in rows if kinds[e] == "payment" for inv in invoices
+                if inv and re.search(rf"(?<![\w-]){re.escape(inv)}(?![\w-])", str(rows[e].get("memo") or ""))}
+        total = sum(a for e, a in amounts.items() if kinds[e] != "invoice" or
+                    str(rows[e].get("document_number") or "") not in paid)
+        count = {k: sum(1 for v in kinds.values() if v == k) for k in ("invoice", "payment", "payroll")}
+        parts = []
+        if paid:
+            n = len(paid)
+            parts.append(f"{n} {_many('invoice', n)} and {'their payments' if n > 1 else 'its payment'}")
+        if count["invoice"] - len(paid):
+            parts.append(f"{count['invoice'] - len(paid)} {_many('invoice', count['invoice'] - len(paid))}")
+        if count["payment"] - len(paid):
+            parts.append(f"{count['payment'] - len(paid)} {_many('payment', count['payment'] - len(paid))}")
+        if count["payroll"]:
+            parts.append(f"{count['payroll']} {_many('payroll entry', count['payroll'])}")
+        return f"Amount: {total:,.2f} documented over {_join(parts)}{_span(days)}."
+
+    def motive_lines(self) -> list[_Line]:
+        """A documented target the cited entries were needed to reach (route B), cited by its records path and row
+        when the case's reference carries one; no brackets otherwise."""
+        out = []
+        for c in self.cases:
+            for comp in c.components:
+                if comp.name != "motive" or getattr(comp, "route", "") != "target_motive":
+                    continue
+                m = re.match(r"^.+? certifies, is measured by or paid on (?P<what>.+?); without the contradicted "
+                             r"entries the threshold would have been missed \((?P<ref>[^;)]*)", comp.summary or "")
+                if not m:
+                    continue
+                ref = re.match(r"^(?P<path>[\w./-]+/[\w.-]+\.\w+)(?:\s+(?P<where>.+))?$", m.group("ref").strip())
+                records = f"{ref.group('path')} {ref.group('where') or ''}".strip() if ref else ""
+                out.append(_Line(f"{self.name} certifies, is measured by or is paid on {m.group('what')}; without the "
+                                 f"cited entries the threshold would have been missed", [], records=records))
+        return out
 
     # -------------------------------------------------- who is not to blame
 
@@ -1107,6 +1216,16 @@ class _Story:
         if trap:
             out.append(trap)
             approved = [a for a in approved if a != trapped]
+        cleared = self.cleared(around, body)
+        for i, (because, (names, source)) in enumerate(cleared.items()):
+            if short and i:
+                break
+            shown = names[:2] if short else names[:4]
+            more = len(names) - len(shown)
+            who = ", ".join(shown) + f" and {more} {'other' if more == 1 else 'others'}" if more else _join(shown)
+            out.append(f"{who}: {because}" + (f" [{source}]." if source else "."))
+        named = {n for names, _ in cleared.values() for n in names}
+        keyed, approved, changed = ([n for n in group if n not in named] for group in (keyed, approved, changed))
         if short:  # the detail goes first: one name per group and no look-alike
             keyed, approved, changed = keyed[:1], approved[:1], changed[:1]
         parts = []
@@ -1126,6 +1245,37 @@ class _Story:
         if look:
             out.append(look)
         return " ".join(out)
+
+    def cleared(self, around: list[CaseFile], body: str) -> dict[str, tuple[list[str], str]]:
+        """People around the case whom the gate cleared with a documented reason (a valid delegation, an outside
+        owner, a passive holder, a clerk who keyed on request): reason -> (names, source). Declared interests are
+        the look-alike sentence instead. Only for cases whose subject the text names."""
+        out: dict[str, tuple[list[str], str]] = {}
+        for other in around:
+            subject = other.hypothesis.subject_name or other.hypothesis.subject_id
+            if other.person_id == self.pid or other.status != "cleared" or not subject or subject not in body:
+                continue
+            for c in other.counter:
+                if not c.clears or c.answered_by or not c.because or c.kind == "declared_interest":
+                    continue
+                because = c.because.strip().rstrip(".")
+                who = self.who(other.person_id) if other.person_id in self.names else other.person_name
+                names, source = out.setdefault(because, ([], self.source_of(c)))
+                if who not in names:
+                    names.append(who)
+                break  # one reason per person
+        return out
+
+    def source_of(self, c) -> str:
+        """Where a clearing fact stands: its document (when it can be listed) or its records-zip path and row."""
+        ref = c.ref or {}
+        path, row = str(ref.get("file") or ""), ref.get("row")
+        if ref.get("type") == "row" and "/" in path and re.fullmatch(r"[\w./-]+\.\w+", path):
+            return f"{path} row {row}" if row else path
+        docs = [ref.get("document_id")] if ref.get("document_id") else []
+        docs += [self.doc_of_fact[i] for i in c.fact_ids if i in self.doc_of_fact]
+        docs = [d for d in dict.fromkeys(docs) if d in self.allowed]
+        return ", ".join(docs[:2])
 
     def trap(self, approved: list[str]) -> tuple[str, str]:
         """An approver whose name the person put on the approvals themselves (a change-log row)."""
@@ -1157,7 +1307,7 @@ class _Story:
                 path, row = str(ref.get("file") or ""), ref.get("row")
                 if ref.get("type") == "row" and "/" in path and re.fullmatch(r"[\w./-]+\.\w+", path):
                     return f"{text} [{path}" + (f" row {row}]." if row else "].")
-                if ref.get("type") == "document" and ref.get("document_id"):
+                if ref.get("type") == "document" and ref.get("document_id") in self.allowed:
                     return f"{text} [{ref['document_id']}]."
                 return f"{text}" + (f" (row {row})." if row else ".")
         return ""
@@ -1205,43 +1355,110 @@ class _Story:
         return f"{who} {SCHEME_TEXT.get(scheme, 'made the bookings set out below')}."
 
 
+DOC_REF = re.compile(r"doc-[A-Za-z0-9]+")
+
+
+def _strip_unlisted(text: str, keep: set[str]) -> str:
+    """Remove every document id not in `keep` from the bracketed citations (and brackets left empty)."""
+    def fix(m: re.Match) -> str:
+        refs = [r.strip() for r in m.group(1).split(",")]
+        refs = [r for r in refs if not DOC_REF.fullmatch(r) or r in keep]
+        return f" [{', '.join(refs)}]" if refs else ""
+    return re.sub(r" \[([^\]\n]*)\]", fix, text)
+
+
 def _template(case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact], entries: list[CitedEntry],
               docs: list[str], around: list[CaseFile], also: list[CaseFile], ledger: LedgerLike | None,
-              compact: int = 0, extent: str = "") -> str:
+              compact: int = 0, extent: str = "", received: set[str] | None = None) -> str:
     """The reasoning, in the organiser's shape: an opening sentence; "What the records show:" one numbered fact per
-    sentence, each ending with its document; "Why this is not an error:"; "Entries:"; "Extent:"; "Not to blame:".
-    `compact` 1 shortens who is not to blame, 2 also drops detail lines (a tie already shown another way), 3 the
-    extent, 4 supporting facts too; the person's own words and the tie between the person and the money stay."""
+    sentence, each ending with its document; "Why this is not an error:"; "Entries:"; "Amount:"; "Extent:"; "Not to
+    blame:". `compact` 1 shortens who is not to blame, 2 also drops detail lines (a tie already shown another way), 3
+    the extent, 4 supporting facts too; the person's own words and the tie between the person and the money stay.
+    Only documents the payload can list are cited, at most MAX_DOCUMENTS: past that, bank-statement copies of a fact
+    another document shows go first, then second copies, then supporting facts (never the tie or the words)."""
     ids = [e.entry_id for e in entries]
-    story = _Story(case, people, by_id, docs, also, ids, ledger)
+    story = _Story(case, people, by_id, docs, also, ids, ledger, received)
     acts = story.acts()
     money = story.money()
     ties = story.ties()
     words = story.words()
-    lines = acts + money + ties + words + story.others()
+    lines = acts + money + story.motive_lines() + ties + words + story.others()
     lines = [ln for ln in lines if not FORBIDDEN.search(ln.text)]
     lines = [ln for ln in lines if ln.words or ln.weight < {2: 2, 3: 2, 4: 1}.get(compact, 3)]
-    out = [story.opening(case.hypothesis.scheme)]
-    out.append("What the records show:\n" + "\n".join(f"{i}. {ln.render()}" for i, ln in enumerate(lines, start=1)))
-    why = [s for s in story.why() if not FORBIDDEN.search(s)]
-    if why:
-        out.append("Why this is not an error: " + " ".join(why))
+    kept = []
+    for ln in lines:  # never a document the payload cannot list
+        listed = [d for d in ln.docs if d in story.allowed]
+        if ln.docs and not listed and not ln.words and not ln.records:
+            continue
+        ln.docs = listed
+        kept.append(ln)
+    lines = kept
     reasons: dict[str, str] = {}
     for c in [case, *also]:
         reasons.update(getattr(c, "scheme_entry_reasons", None) or {})
-    clauses = [f"{e}: {story.entry_clause(e, reasons.get(e, ''), set(docs))}" for e in ids]
-    if clauses:
-        out.append("Entries:\n" + "\n".join(f"- {c}." for c in clauses))
+    items = []
+    for e in ids:
+        clause = story.entry_clause(e, reasons.get(e, ""), set(docs))
+        items.append([e, clause, story.entry_doc])
+    out = [story.opening(case.hypothesis.scheme)]
+    why = [s for s in story.why() if not FORBIDDEN.search(s)]
+    amount = story.amount_line()
+    head = "\n".join([out[0], *(ln.text for ln in lines)])
+    blame = story.not_to_blame(around, head, short=compact >= 1)
+    blame = " ".join(x for x in _sentences(blame) if not FORBIDDEN.search(x)) if blame else ""
+
+    def kind(doc: str) -> str:
+        return next((f.doc_kind for f in story.held.get(doc, [])), "")
+
+    def cited() -> list[str]:
+        found = [d for ln in lines for d in ln.docs] + [i[2] for i in items if i[2]] + DOC_REF.findall(blame)
+        return list(dict.fromkeys(found))
+
+    if len(cited()) > MAX_DOCUMENTS:  # 1: bank-statement copies of a fact another document shows
+        for ln in lines:
+            if not (ln.tie or ln.words) and len(ln.docs) > 1:
+                ln.docs = [d for d in ln.docs if kind(d) != "bank_statement"] or ln.docs[:1]
+        for i in items:
+            if i[2] and kind(i[2]) == "bank_statement":
+                i[2] = ""
+    if len(cited()) > MAX_DOCUMENTS:  # 2: second copies
+        for ln in lines:
+            if not (ln.tie or ln.words):
+                ln.docs = ln.docs[:1]
+    keep: list[str] = []
+    if len(cited()) > MAX_DOCUMENTS:  # 3: supporting facts, by weight; the tie and the words keep theirs
+        keep = list(dict.fromkeys(d for ln in lines if ln.tie or ln.words for d in ln.docs))
+        for ln in sorted((ln for ln in lines if not (ln.tie or ln.words)), key=lambda ln: ln.weight):
+            if len(set(keep) | set(ln.docs)) <= MAX_DOCUMENTS:
+                keep = list(dict.fromkeys(keep + ln.docs))
+        lines = [ln for ln in lines if ln.tie or ln.words or not ln.docs or set(ln.docs) <= set(keep)]
+        for i in items:
+            if i[2] and i[2] not in keep:
+                if len(keep) < MAX_DOCUMENTS:
+                    keep.append(i[2])
+                else:
+                    i[2] = ""
+        for d in DOC_REF.findall(blame):
+            if d not in keep and len(keep) < MAX_DOCUMENTS:
+                keep.append(d)
+        blame = _strip_unlisted(blame, set(keep))
+    out.append("What the records show:\n" + "\n".join(f"{n}. {ln.render()}" for n, ln in enumerate(lines, start=1)))
+    if why:
+        out.append("Why this is not an error: " + " ".join(why))
+    if items:
+        out.append("Entries:\n" + "\n".join(f"- {e}: {clause}" + (f" [{doc}]." if doc else ".")
+                                             for e, clause, doc in items))
+    if amount:
+        out.append(amount)
     if extent and compact < 3:
         out.append("Extent: " + _sentence(extent))
-    body = "\n".join(out)
-    blame = story.not_to_blame(around, body, short=compact >= 1)
-    if blame and not FORBIDDEN.search(blame):
+    if blame:
         out.append("Not to blame: " + blame)
     text = "\n".join(line for part in out for line in part.split("\n") if not FORBIDDEN.search(line))
     text = _outside_quotes(text, lambda s: _with_names(_restore_ids(s, list(by_id.values())),
                                                        _id_names(people, [case, *also], list(by_id.values()))))
-    return _ids_once(text)
+    listed = [d for d in dict.fromkeys(DOC_REF.findall(text)) if d in story.allowed][:MAX_DOCUMENTS]
+    return _ids_once(_strip_unlisted(text, set(listed)))
 
 
 def extent_sentence(case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact], cited: list[str],
@@ -1353,7 +1570,8 @@ def write_reasoning(case: CaseFile, people: PeopleGraph, llm=None, *, facts: Ite
     docs = select_documents(case, by_id, received, also=also)
     extent = extent_sentence(case, people, by_id, [e.entry_id for e in entries], also=also, ledger=ledger)
     for compact in (0, 1, 2, 3, 4):  # past the target: shorter "not to blame", then detail; past the limit: more
-        text = _template(case, people, by_id, entries, docs, around, also, ledger, compact=compact, extent=extent)
+        text = _template(case, people, by_id, entries, docs, around, also, ledger, compact=compact, extent=extent,
+                         received=received)
         if len(text) <= (min(limit, TARGET_REASONING) if compact < 2 else limit):
             break
     if len(text) > limit:  # still too long: whole lines go from the end, never the person's own words
@@ -1410,9 +1628,10 @@ def build_payload(case: CaseFile, people: PeopleGraph, reasoning: str, *, facts:
         raise ValueError(f"reasoning must be {MIN_REASONING}-{MAX_REASONING} characters, got {len(reasoning)}")
     by_id = _facts_by_id(facts)
     entries = [e.entry_id for e in select_entries(case, by_id, people, also=also, ledger=ledger)]
-    docs = select_documents(case, by_id, set(received), also=also)
-    mentioned = [d for d in docs if d in reasoning]
-    docs = mentioned or docs  # every cited document sits next to the claim it supports in the reasoning
+    ranked = select_documents(case, by_id, set(received), also=also)
+    cited = [d for d in dict.fromkeys(DOC_REF.findall(reasoning)) if d in set(received)]
+    # every document the reasoning cites, most decisive first (the reasoning cites at most MAX_DOCUMENTS)
+    docs = [d for d in ranked if d in cited] + [d for d in cited if d not in ranked] or ranked
     if not entries:
         raise ValueError("no entry ties this person to the scheme")
     if not docs:

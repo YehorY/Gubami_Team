@@ -1264,7 +1264,7 @@ ROUTED_LEDGER = [
     {"entry_number": ROUTED_PAY, "posting_date": "2025-02-20", "source": "Accounts Payable", "document_number": "INV-77",
      "memo": "Brackwell Tools Ltd inv INV-77", "amount": "500"},
     {"entry_number": ROUTED_PAY2, "posting_date": "2025-03-01", "source": "Cash Disbursements",
-     "document_number": "PAYREF-0102", "memo": "AP pymt - Brackwell Tools Ltd inv INV-77", "amount": "1200"},
+     "document_number": "PAYREF-0102", "memo": "AP pymt - Brackwell Tools Ltd inv INV-77", "amount": "500"},
 ]
 
 
@@ -1280,10 +1280,11 @@ def routed_with_entry_documents():
 
 def test_t22b_entry_lines_say_what_the_entry_is_from_the_ledger_and_cite_its_own_document():
     case, facts, around = routed_with_entry_documents()
+    case.received += ["doc-inv", "doc-pi2"]
     text = accuse.write_reasoning(case, people(), facts=facts, around=around, ledger=accuse.ListLedger(ROUTED_LEDGER))
     entries = text.split("Entries:", 1)[1].split("Not to blame:", 1)[0]
     assert "- AP-0101: the invoice INV-77 of Brackwell Tools Ltd for 500.00 [doc-inv]." in entries
-    assert "- AP-0102: the payment of 1200.00 to Brackwell Tools Ltd on 1 Mar 2025 [doc-pi2]." in entries
+    assert "- AP-0102: the payment of 500.00 to Brackwell Tools Ltd on 1 Mar 2025 [doc-pi2]." in entries
     assert "doc-pi]" not in entries  # the payment instruction of another entry is never this entry's document
 
 
@@ -1361,3 +1362,129 @@ def test_t22b_the_whole_message_body_is_quoted():
     case.received.append("doc-mail")
     _, text = built(case, facts, clerk)
     assert f'"{body}"' in text and text.count("I signed the receipts myself.") == 1
+
+
+# ------------------------------------------------------------------ task 22c: documents, motives, cleared people, amount
+
+
+def cited_docs(text):
+    return list(dict.fromkeys(re.findall(r"doc-\w+", text)))
+
+
+def test_t22c_every_cited_document_is_in_the_payload_and_back():
+    case, facts, around = routed_with_entry_documents()
+    case.received += ["doc-inv", "doc-pi2"]
+    ledger = accuse.ListLedger(ROUTED_LEDGER)
+    text = accuse.write_reasoning(case, people(), facts=facts, around=around, ledger=ledger)
+    payload = accuse.build_payload(case, people(), text, facts=facts, received=set(case.received), ledger=ledger)
+    assert set(payload["document_ids"]) == set(cited_docs(text))
+    assert {"doc-inv", "doc-pi2"} <= set(payload["document_ids"])
+
+
+def test_t22c_a_document_not_received_is_never_cited():
+    case, facts, around = routed_with_entry_documents()  # doc-inv and doc-pi2 are held facts but not received
+    text = accuse.write_reasoning(case, people(), facts=facts, around=around, ledger=accuse.ListLedger(ROUTED_LEDGER))
+    assert "doc-inv" not in text and "doc-pi2" not in text
+    assert set(cited_docs(text)) <= set(case.received)
+
+
+def many_entries_case(n=30):
+    case, facts, around = routed_case()
+    rows = []
+    for i in range(n):
+        entry, number = f"AP-1{i:03d}", f"INV-9{i:03d}"
+        doc = f"doc-inv{i:03d}"
+        facts.append(fact(doc, "supplier_invoice", "amount", [entry], counterparty=number, value="10.00",
+                          label="Total", quote=f"Total: 10.00 {i}"))
+        rows.append({"entry_number": entry, "posting_date": f"2025-04-{1 + i % 28:02d}", "source": "Accounts Payable",
+                     "document_number": number, "memo": f"Brackwell Tools Ltd inv {number}", "amount": "10"})
+        case.received.append(doc)
+    case.scheme_entry_ids = [ROUTED_PAY, ROUTED_PAY2] + [r["entry_number"] for r in rows]
+    return case, facts, around, accuse.ListLedger(ROUTED_LEDGER + rows)
+
+
+def test_t22c_at_most_twenty_documents_and_the_tie_and_words_keep_theirs():
+    case, facts, around, ledger = many_entries_case()
+    text = accuse.write_reasoning(case, people(), facts=facts, around=around, ledger=ledger)
+    payload = accuse.build_payload(case, people(), text, facts=facts, received=set(case.received), ledger=ledger)
+    assert len(cited_docs(text)) <= accuse.MAX_DOCUMENTS
+    assert set(payload["document_ids"]) == set(cited_docs(text))
+    assert {"doc-ah", "doc-pf", "doc-msg"} <= set(cited_docs(text))  # the tie and the person's own words
+    assert f'"{ROUTED_WORDS}" [doc-msg]' in text
+
+
+def motive_case(summary_ref):
+    case, facts, around = routed_case()
+    case.components.append(comp("motive", "Lior S. Benwick certifies, is measured by or paid on covenant net leverage "
+                                          "(FY2025); without the contradicted entries the threshold would have been "
+                                          f"missed ({summary_ref}; leverage 3.4 instead of 3.6)", [], [],
+                                [ROUTED_PAY], route="target_motive"))
+    return accuse.write_reasoning(case, people(), facts=facts, around=around)
+
+
+def test_t22c_a_target_motive_cites_its_records_file_by_path_and_row():
+    text = motive_case("covenant_certificate/FY2025.csv row 2")
+    assert ("Lior S. Benwick certifies, is measured by or is paid on covenant net leverage (FY2025); without the cited "
+            "entries the threshold would have been missed [covenant_certificate/FY2025.csv row 2].") in text
+    assert "()" not in text and "[]" not in text
+
+
+def test_t22c_a_target_motive_without_a_path_has_no_brackets():
+    text = motive_case("the certificate")
+    line = next(ln for ln in numbered(text) if "covenant net leverage" in ln)
+    assert line.endswith("would have been missed.") and "()" not in text and "[]" not in text
+
+
+def test_t22c_cleared_people_with_their_reason_and_source_ahead_of_the_generic_sentence():
+    from auditclue.gate_counters import CounterFact
+
+    case, facts, around = routed_case()
+    boss = around[1]
+    boss.status = "cleared"
+    boss.counter = [CounterFact(counter_id="c-2", kind="delegation", clears=True, source="registry", level=2,
+                                question="A delegation from Ines Q. Dorr to p-90003 was valid",
+                                ref={"type": "row", "file": "delegations/all.csv", "row": 3},
+                                because="approved under a delegation from Ines Q. Dorr valid on 1 of 1 approval date(s) "
+                                        "(payments)")]
+    text = accuse.write_reasoning(case, people(), facts=facts, around=around)
+    blame = text.split("Not to blame:", 1)[1]
+    cleared = ("Basil K. Thorne (p-90003): approved under a delegation from Ines Q. Dorr valid on 1 of 1 approval "
+               "date(s) (payments) [delegations/all.csv row 3].")
+    assert cleared in blame and blame.index(cleared) < blame.index("keyed the entries as their job")
+    assert "Basil K. Thorne approved" not in blame  # not listed again in the generic sentence
+
+
+def test_t22c_amount_of_invoices_and_their_payments_counted_once():
+    case, facts, around = routed_with_entry_documents()
+    text = accuse.write_reasoning(case, people(), facts=facts, around=around, ledger=accuse.ListLedger(ROUTED_LEDGER))
+    amount = [ln for ln in text.splitlines() if ln.startswith("Amount:")]
+    assert amount == ["Amount: 500.00 documented over 1 invoice and its payment (20 Feb–1 Mar 2025)."]
+    assert text.index("Entries:") < text.index("Amount:")
+
+
+def test_t22c_amount_is_left_out_when_the_ledger_cannot_be_read():
+    assert "Amount:" not in routed_reasoning()
+    rows = [dict(r, amount="n/a") for r in ROUTED_LEDGER]
+    case, facts, around = routed_case()
+    assert "Amount:" not in accuse.write_reasoning(case, people(), facts=facts, around=around,
+                                                   ledger=accuse.ListLedger(rows))
+
+
+def test_t22c_amount_of_an_overclaim_is_the_excess_and_the_claim_total():
+    case, facts, clerk = ghost_case()
+    claim = fact("doc-claim", "claim_form", "claimed_by", [GHOST_PAY], CULPRIT, counterparty="EC-1",
+                 label="Claimant", quote="Claimant: Lior S. Benwick")
+    line = fact("doc-claim", "claim_form", "amount", [GHOST_PAY], CULPRIT, counterparty="Drivewell", value="96.58",
+                label="Claimed", quote="2 | Travel | Drivewell | 2025-04-05 | 96.58 | -")
+    line.details = {"Line": "2", "Merchant": "Drivewell", "Expense date": "2025-04-05", "Claimed": "96.58"}
+    receipt = fact("doc-rcpt", "expense_receipt", "amount", [GHOST_PAY], counterparty="R-1", value="71.36",
+                   label="Total", quote="Total: USD 71.36")
+    facts += [claim, line, receipt]
+    case.components = [comp("contradiction", "claim above receipt", [claim.fact_id, line.fact_id, receipt.fact_id],
+                            ["doc-claim", "doc-rcpt"], [GHOST_PAY], route="claim_above_receipt")]
+    case.received += ["doc-claim", "doc-rcpt"]
+    case.scheme_entry_ids = [GHOST_PAY]
+    rows = [{"entry_number": GHOST_PAY, "posting_date": "2025-04-29", "source": "Expense Claims",
+             "document_number": "EC-1", "memo": "Expense claim EC-1 employee 700001", "amount": "239.94"}]
+    text = accuse.write_reasoning(case, people(), facts=facts, around=[clerk], ledger=accuse.ListLedger(rows))
+    assert "Amount: 25.22 above the receipt, on expense claim EC-1 of 239.94 in all." in text.splitlines()
