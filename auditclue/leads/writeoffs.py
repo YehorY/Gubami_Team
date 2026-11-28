@@ -120,12 +120,15 @@ def find(db, people: PeopleGraph) -> tuple[list[Lead], list[str]]:
                 later_index[("code", c)].append(r)
     for i in losses:
         keys = ([("customer", i["customer"][0])] if i["customer"] else []) + [
-            ("code", c) for c in i["codes"] if code_freq[c] <= max(1, len(items) // 2)]
+            ("code", c) for c in sorted(i["codes"]) if code_freq[c] <= max(1, len(items) // 2)]
         for key in keys:
             after = [r for r in later_index.get(key, []) if 0 < (r["date"] - i["row"]["date"]).days <= FOLLOW_DAYS]
             if not after:
                 continue
-            r0 = after[0]
+            # a total order among the later entries: the one closest to the amount written off (the debt paid or
+            # sold again), cash received before a sale, then the earliest, then the entry number
+            r0 = min(after, key=lambda r: (abs(r["amount"] - i["loss"]), not (r["debited"] & types.cash), r["date"],
+                                           r["entry_number"]))
             label = f"{i['customer'][1]} ({i['customer'][0]})" if key[0] == "customer" else key[1]
             score = strength(1.0, i["loss"], typical, 1)
             summary = (f"{i['row']['entry_number']} on {i['row']['date']} writes off {money(i['loss'])} "
@@ -151,7 +154,7 @@ def find(db, people: PeopleGraph) -> tuple[list[Lead], list[str]]:
     for dim, keyfn in dims.items():
         groups = defaultdict(list)
         for i in items:
-            for v in keyfn(i):
+            for v in sorted(keyfn(i)):
                 groups[v].append(i)
         if not groups:
             continue
@@ -177,7 +180,7 @@ def find(db, people: PeopleGraph) -> tuple[list[Lead], list[str]]:
                 continue
             persons = [v] if dim == "person named in the memo" and people.by_id(v) else []
             label = people.describe(v) if dim in ("preparer", "person named in the memo") and people.by_id(v) else v
-            ids = [i["row"]["entry_number"] for i in sorted(lst, key=lambda i: -i["loss"])]
+            ids = [i["row"]["entry_number"] for i in sorted(lst, key=lambda i: (-i["loss"], i["row"]["entry_number"]))]
             who = ("Tied by the employee number in the memo." if persons else
                    "The preparer field alone does not make a candidate." if dim == "preparer" else
                    "The ledger ties no person to these entries beyond the preparer field, so no candidate.")
@@ -191,7 +194,7 @@ def find(db, people: PeopleGraph) -> tuple[list[Lead], list[str]]:
                                    proving_document_kinds=PROVING_AR if dim == "customer" else PROVING,
                                    innocent_checks=INNOCENT, summary=summary,
                                    tags=["writeoff_concentration", f"dimension: {dim}"]))
-    leads.sort(key=lambda lead: (-lead.strength, lead.lead_id))
+    leads.sort(key=lambda lead: (-lead.strength, lead.lead_id, lead.summary))
     kept: list[Lead] = []
     for lead in leads:
         ids = set(lead.entry_ids)

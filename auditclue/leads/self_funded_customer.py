@@ -85,7 +85,7 @@ def _links(db, columns) -> tuple[dict[tuple[str, str], str], list[str]]:
             if len(v) >= 5:
                 holders[(c, v)].add(key)
     links = {}
-    for (c, v), keys in holders.items():
+    for (c, v), keys in sorted(holders.items(), key=lambda kv: kv[0]):
         if len(keys) != 2:
             continue
         a, b = sorted(keys)
@@ -144,11 +144,11 @@ def find(db, people: PeopleGraph) -> tuple[list[Lead], list[str]]:
     span = max(1, (max(r["date"] for r in rows) - min(r["date"] for r in rows)).days)
     typical = books.median([r["amount"] for lst in receipts.values() for r in lst]) or 1.0
     all_receipts = sorted(((r["amount"], cid, r) for cid, lst in receipts.items() for r in lst),
-                          key=lambda x: x[0])
+                          key=lambda x: (x[0], x[2]["date"], x[2]["entry_number"], x[1]))
     amounts = [x[0] for x in all_receipts]
     stats = defaultdict(lambda: {"matching": 0, "hits": [], "used": set()})
     for payee, plist in payments.items():
-        for p in sorted(plist, key=lambda x: x["date"]):
+        for p in sorted(plist, key=lambda x: (x["date"], x["entry_number"])):
             lo = bisect.bisect_left(amounts, p["amount"] * (1 - AMOUNT_TOL))
             hi = bisect.bisect_right(amounts, p["amount"] * (1 + AMOUNT_TOL))
             for _, cid, r in all_receipts[lo:hi]:

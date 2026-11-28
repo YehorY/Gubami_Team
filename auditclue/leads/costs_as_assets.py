@@ -124,7 +124,7 @@ def find(db, people: PeopleGraph) -> tuple[list[Lead], list[str]]:
         score = strength(extremity, total, typical, len(flagged))
         if len(flagged) == 1 and not (flagged[0][2] and flagged[0][3]):
             score = min(score, SINGLE_CAP)
-        flagged.sort(key=lambda f: -f[1])
+        flagged.sort(key=lambda f: (-f[1], f[0]["date"], f[0]["entry_number"]))
         accounts = sorted({a for f in flagged for a in f[0]["debited"] & assets})
         listed = "; ".join(f"{f[0]['entry_number']} {f[0]['date']} {money(f[0]['amount'])}"
                            f"{' (end of ' + f[3] + ')' if f[3] else ''}"

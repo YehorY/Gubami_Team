@@ -96,9 +96,9 @@ def _pairs(rows, parties) -> list[dict]:
         if u["party"]:
             by_party[(u["kind"], u["party"][0])].append(u)
     for lst in by_party.values():
-        lst.sort(key=lambda u: u["row"]["date"])
+        lst.sort(key=lambda u: (u["row"]["date"], u["row"]["entry_number"]))
     used, pairs = set(), []
-    for d in sorted(downs, key=lambda x: x["row"]["date"]):
+    for d in sorted(downs, key=lambda x: (x["row"]["date"], x["row"]["entry_number"])):
         r = d["row"]
         target = -d["value"]
         cands = [by_ref[t.upper()] for t in r["memo_tokens"] if t.upper() in by_ref]
@@ -161,7 +161,7 @@ def _group_lead(label, members, cal, periods, typical, people, owner_ids, kind_l
         score = min(score, SINGLE_CAP)
     if score < MIN_STRENGTH:
         return None  # as likely as not by chance: not worth a lead
-    hits.sort(key=lambda h: -h[0]["sale"]["value"])
+    hits.sort(key=lambda h: (-h[0]["sale"]["value"], h[0]["sale"]["row"]["date"], h[0]["sale"]["row"]["entry_number"]))
     entry_ids = [e for m, _ in hits for e in (m["sale"]["row"]["entry_number"], m["rev"]["row"]["entry_number"])]
     kinds = {m["sale"]["kind"] for m, _ in hits}
     listed = "; ".join(f"{m['sale']['row']['entry_number']} {m['sale']['row']['date']} {money(m['sale']['value'])} "

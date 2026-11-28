@@ -29,6 +29,7 @@ the person a memo names by employee number (`memo_person`).
 from __future__ import annotations
 
 import calendar
+import json
 import re
 from collections import Counter, defaultdict
 from contextlib import contextmanager
@@ -133,10 +134,14 @@ def _chart_types(db: chs.Session, accounts: list[str], columns: dict[str, set[st
     type_col = next((c for c in TYPE_COLUMNS if c in chart), None)
     if type_col is None:
         return None
-    code_col = "account" if "account" in chart else next((c for c in chart if "account" in c or "code" in c), None)
+    code_col = "account" if "account" in chart else next((c for c in sorted(chart) if "account" in c or "code" in c), None)
     if code_col is None:
         return None
-    rows = query_rows(db, f"SELECT toString(`{code_col}`) AS code, toString(`{type_col}`) AS t FROM chart_of_accounts")
+    from auditclue.people import file_order
+
+    rows = [json.loads(line) for line in file_order(
+        db, f"SELECT toString(`{code_col}`) AS code, toString(`{type_col}`) AS t FROM chart_of_accounts").splitlines()
+        if line.strip()]
     chart_types = {}
     for row in rows:
         kind = next((k for rx, k in TYPE_VOCAB if rx.search(row["t"] or "")), None)
@@ -155,7 +160,7 @@ def _chart_types(db: chs.Session, accounts: list[str], columns: dict[str, set[st
 def chart_code(account: str, codes) -> str | None:
     """The longest chart code that appears in the ledger account string on word boundaries."""
     best = None
-    for code in codes:
+    for code in sorted(codes):
         if re.search(r"(?:^|\s)" + re.escape(code) + r"(?:\s|$)", account) and (best is None or len(code) > len(best)):
             best = code
     return best
@@ -196,7 +201,7 @@ FROM ledger_lines GROUP BY account""")
     net = {r["account"]: float(r["net"]) for r in rows}
     notes: list[str] = []
     opening = query_rows(db, f"""
-SELECT entry_number, min(posting_date) AS d, count() AS lines, groupUniqArray(toString(account)) AS accounts
+SELECT entry_number, min(posting_date) AS d, count() AS lines, arraySort(groupUniqArray(toString(account))) AS accounts
 FROM ledger_lines WHERE posting_date = (SELECT min(posting_date) FROM ledger_lines)
 GROUP BY entry_number ORDER BY lines DESC, entry_number LIMIT 1""")
     opening_row = opening[0] if opening and int(opening[0]["lines"]) >= OPENING_MIN_LINES else None
@@ -261,7 +266,7 @@ SELECT toString(account) AS account, uniqExact(entry_number) AS n FROM ledger_li
 WHERE debit > 0 AND account IN {_in(assets)}
   AND entry_number IN (SELECT entry_number FROM ledger_lines WHERE credit > 0 AND account IN {_in(revenue)})
   AND entry_number != {sql_str(types.opening_entry or '')}
-GROUP BY account ORDER BY n DESC LIMIT 1""")
+GROUP BY account ORDER BY n DESC, account LIMIT 1""")
         types.receivable = {rows[0]["account"]} if rows else set()
     if types.receivable:
         rows = query_rows(db, f"""
@@ -269,7 +274,7 @@ SELECT toString(account) AS account, uniqExact(entry_number) AS n FROM ledger_li
 WHERE debit > 0 AND account IN {_in(assets - types.receivable)}
   AND entry_number IN (SELECT entry_number FROM ledger_lines WHERE credit > 0 AND account IN {_in(types.receivable)})
   AND entry_number NOT IN (SELECT entry_number FROM ledger_lines WHERE debit > 0 AND account IN {_in(revenue)})
-GROUP BY account ORDER BY n DESC LIMIT 1""")
+GROUP BY account ORDER BY n DESC, account LIMIT 1""")
         types.cash = {rows[0]["account"]} if rows else set()
     if liabilities and assets:
         rows = query_rows(db, f"""
@@ -376,8 +381,8 @@ def _staff_numbers(db: chs.Session, columns: dict[str, set[str]]) -> dict[str, s
     staff = columns.get("staff", set())
     if not {"employee_no", "person_id"} <= staff:
         return {}
-    rows = query_rows(db, "SELECT trimBoth(employee_no) AS no, groupUniqArray(person_id) AS ids FROM staff "
-                          "WHERE trimBoth(employee_no) != '' GROUP BY no")
+    rows = query_rows(db, "SELECT trimBoth(employee_no) AS no, arraySort(groupUniqArray(person_id)) AS ids FROM staff "
+                          "WHERE trimBoth(employee_no) != '' GROUP BY no ORDER BY no")
     return {r["no"]: r["ids"][0] for r in rows if len(r["ids"]) == 1 and len(r["no"]) >= 3}
 
 
@@ -390,21 +395,21 @@ def entry_rows(db: chs.Session) -> list[dict]:
     columns = table_columns(db)
     rev, exp = types.of("revenue"), types.of("expense")
     line_cols = columns.get("ledger_lines", set())
-    source_expr = "any(toString(source))" if "source" in line_cols else "''"
+    source_expr = "min(toString(source))" if "source" in line_cols else "''"
     lines = query_rows(db, f"""
 SELECT entry_number, min(posting_date) AS d, {source_expr} AS source,
        toFloat64(sumIf(credit, account IN {_in(rev)}) - sumIf(debit, account IN {_in(rev)})) AS revenue_net,
        toFloat64(sumIf(debit, account IN {_in(exp)}) - sumIf(credit, account IN {_in(exp)})) AS expense_net,
        toFloat64(sum(debit)) AS amount,
-       groupUniqArrayIf(toString(account), debit > 0) AS debited,
-       groupUniqArrayIf(toString(account), credit > 0) AS credited,
+       arraySort(groupUniqArrayIf(toString(account), debit > 0)) AS debited,
+       arraySort(groupUniqArrayIf(toString(account), credit > 0)) AS credited,
        arraySort(groupArray((toString(account), toFloat64(debit), toFloat64(credit)))) AS legs
-FROM ledger_lines GROUP BY entry_number""")
+FROM ledger_lines GROUP BY entry_number ORDER BY entry_number""")
     ent_cols = columns.get("entries", set())
     pick = [c for c in ("memo", "document_number", "preparer_id", "approver_id", "source") if c in ent_cols]
     meta = {}
     if "entries" in columns and pick:
-        for r in query_rows(db, f"SELECT entry_number, {', '.join(pick)} FROM entries"):
+        for r in query_rows(db, f"SELECT entry_number, {', '.join(pick)} FROM entries ORDER BY entry_number"):
             meta[r["entry_number"]] = r
     numbers = _staff_numbers(db, columns)
     out = []

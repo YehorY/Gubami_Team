@@ -94,7 +94,7 @@ def _rows(db, where: str) -> list[dict]:
     return query_rows(db, f"""
 SELECT entry_number, toString(posting_date) AS posting_date, toString(source) AS source, memo,
        toFloat64(amount) AS amount, preparer_id, approver_id
-FROM entries WHERE {where}""")
+FROM entries WHERE {where} ORDER BY posting_date, entry_number""")
 
 
 def _person_approved(db, people: PeopleGraph) -> dict[str, int]:
@@ -173,7 +173,7 @@ def find_self_approval(db, people: PeopleGraph):
         if windows is None:
             caps.append("no delegation register could be read")
         score = min(raw, CAP) if caps else raw
-        outside.sort(key=lambda r: (float(r["amount"]), r["posting_date"]), reverse=True)
+        outside.sort(key=lambda r: (float(r["amount"]), r["posting_date"], r["entry_number"]), reverse=True)
         who = people.describe(pid)
         limit_text = ("no limit in the authority matrix for their title" if limit is None else
                       "unlimited authority" if math.isinf(limit) else f"an approval limit of {money(limit)}")
@@ -243,7 +243,7 @@ def find_over_limit(db, people: PeopleGraph):
         groups.setdefault(r["approver_id"], []).append(r)
     scored = []
     for pid, items in groups.items():
-        items.sort(key=lambda r: (float(r["amount"]), r["posting_date"]), reverse=True)
+        items.sort(key=lambda r: (float(r["amount"]), r["posting_date"], r["entry_number"]), reverse=True)
         parties: dict[str, tuple[str, bool]] = {}
         for r in items:
             key, label, unreg, _ = _counterparty(r, index, registry)

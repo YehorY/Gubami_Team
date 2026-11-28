@@ -62,17 +62,18 @@ period AS (
     SELECT min(posting_date) AS start, dateDiff('day', min(posting_date), max(posting_date)) + 1 AS span
     FROM entries
 )
-SELECT p.supplier_id AS supplier_id, any(p.supplier_name) AS supplier_name,
+SELECT p.supplier_id AS supplier_id, min(p.supplier_name) AS supplier_name,
        any(s.supplier_median) AS supplier_median, any(s.supplier_payments) AS supplier_payments,
        any(c.company_median) AS company_median, any(c.typical_amount) AS typical_amount,
        any(c.company_payments) AS company_payments,
        {FAST_RATIO} * least(any(s.supplier_median), any(c.company_median)) AS threshold,
        dateDiff('day', any(pd.start), any(f.first_date)) * 6 > any(pd.span) AS new_supplier,
-       arraySort(x -> (tupleElement(x, 3), -tupleElement(x, 4)),
+       arraySort(x -> (tupleElement(x, 3), -tupleElement(x, 4), tupleElement(x, 2), tupleElement(x, 1)),
                  groupArray((p.invoice_entry, p.entry_number, p.gap, p.amount, p.posting_date))) AS hits,
-       groupUniqArray(p.preparer_id) AS payment_preparers, groupUniqArray(p.approver_id) AS payment_approvers,
-       groupUniqArray(p.invoice_preparer) AS invoice_preparers,
-       groupUniqArray(p.invoice_approver) AS invoice_approvers
+       arraySort(groupUniqArray(p.preparer_id)) AS payment_preparers,
+       arraySort(groupUniqArray(p.approver_id)) AS payment_approvers,
+       arraySort(groupUniqArray(p.invoice_preparer)) AS invoice_preparers,
+       arraySort(groupUniqArray(p.invoice_approver)) AS invoice_approvers
 FROM pay AS p
 INNER JOIN supplier_stats AS s ON s.supplier_id = p.supplier_id
 INNER JOIN first_seen AS f ON f.supplier_id = p.supplier_id

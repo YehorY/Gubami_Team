@@ -78,12 +78,12 @@ def _sql(db, sources: list[str]) -> str:
 WITH {employee_cte(db)},
 claims_all AS (SELECT * FROM emp_entries WHERE source IN {sql_list(sources)}),
 claim_sides AS (
-    SELECT entry_number, groupUniqArrayIf(toString(account), credit > 0) AS credited,
-           groupUniqArrayIf(toString(account), debit > 0) AS debited
+    SELECT entry_number, arraySort(groupUniqArrayIf(toString(account), credit > 0)) AS credited,
+           arraySort(groupUniqArrayIf(toString(account), debit > 0)) AS debited
     FROM ledger_lines WHERE entry_number IN (SELECT entry_number FROM claims_all) GROUP BY entry_number
 ),
 payout AS (
-    SELECT argMax(account, c) AS account
+    SELECT argMax(account, (c, account)) AS account
     FROM (SELECT arrayJoin(credited) AS account, count() AS c FROM claim_sides GROUP BY account)
 )
 SELECT c.entry_number AS entry_number, toString(c.posting_date) AS posting_date, toFloat64(c.amount) AS a,
@@ -92,6 +92,7 @@ SELECT c.entry_number AS entry_number, toString(c.posting_date) AS posting_date,
        has(s.debited, (SELECT account FROM payout)) AS is_repayment
 FROM claims_all AS c INNER JOIN claim_sides AS s ON s.entry_number = c.entry_number
 WHERE has(s.credited, (SELECT account FROM payout)) OR has(s.debited, (SELECT account FROM payout))
+ORDER BY c.employee_no, c.posting_date, c.entry_number
 """
 
 
@@ -292,7 +293,7 @@ def _lead(r: dict, ctx: dict, people: PeopleGraph, fixed: set[float]) -> Lead:
     origin = ctx["origins"].get(level, "a level found from the amounts")
     if level not in fixed:
         origin += " (found from the amounts, not a policy text)"
-    request = max(band, key=lambda cl: (cl["a"], cl["posting_date"]))["entry_number"]
+    request = max(band, key=lambda cl: (cl["a"], cl["posting_date"], cl["entry_number"]))["entry_number"]
     who = people.describe(c.person_id) if people.by_id(c.person_id) else f"employee {c.no}"
     profile = {"cents": "amounts with cents, as on receipts", "whole": "whole amounts (allowance-like)",
                "all": "all amounts (this ledger records whole amounts, so allowances cannot be told apart)",
@@ -312,7 +313,7 @@ def _lead(r: dict, ctx: dict, people: PeopleGraph, fixed: set[float]) -> Lead:
            " The claim form and its receipts for the requested claim confirm or clear an overclaim.")
         + f" Candidate (hint, not an accusation): the claimant {who}."
     )
-    entry_ids = [request] + [cl["entry_number"] for cl in sorted(band, key=lambda cl: -cl["a"])][:10]
+    entry_ids = [request] + [cl["entry_number"] for cl in sorted(band, key=lambda cl: (-cl["a"], cl["posting_date"], cl["entry_number"]))][:10]
     return make_lead(
         PATTERN, entry_ids, request_entry_id=request, counterparties=[],
         candidate_person_ids=[c.person_id] if people.by_id(c.person_id) else [],

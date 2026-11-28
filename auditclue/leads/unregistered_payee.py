@@ -129,6 +129,15 @@ def _mixed_case(memos: list[str]) -> bool:
     return any(c.isupper() for c in letters) and any(c.islower() for c in letters)
 
 
+def _file_rows(db, sql: str) -> list[dict]:
+    """query_rows of a plain SELECT from one record table, in the record file's row order (people.file_order)."""
+    import json
+
+    from auditclue.people import file_order
+
+    return [json.loads(line) for line in file_order(db, sql).splitlines() if line.strip()]
+
+
 class Registry:
     """Supplier, customer and staff names (normalised) and staff employee numbers."""
 
@@ -142,7 +151,7 @@ class Registry:
                 self.missing.append(f"{table} list")
                 continue
             ident = id_col if id_col in cols else "name"
-            for row in query_rows(db, f"SELECT toString({ident}) AS i, toString(name) AS n FROM {table}"):
+            for row in _file_rows(db, f"SELECT toString({ident}) AS i, toString(name) AS n FROM {table}"):
                 if norm(row["n"]):
                     self.names.setdefault(norm(row["n"]), (kind, row["i"].strip(), row["n"].strip()))
         persons = people.persons()
@@ -238,7 +247,7 @@ WITH pay AS (
 )
 SELECT entry_number, toString(posting_date) AS posting_date, toString(source) AS source, memo,
        toFloat64(amount) AS amount, {prep} AS preparer_id, {appr} AS approver_id
-FROM entries WHERE entry_number IN (SELECT entry_number FROM pay)""")
+FROM entries WHERE entry_number IN (SELECT entry_number FROM pay) ORDER BY posting_date, entry_number""")
 
 
 def _prefixes(memos: list[list[str]]) -> dict[tuple, int]:
@@ -547,12 +556,12 @@ def _record_names(db) -> dict:
     other: list[str] = []
     ids: set[str] = set()
     notes: list[str] = []
-    for table, cols in columns.items():
+    for table, cols in sorted(columns.items()):
         if table in PARTY_TABLES:
             continue
         exprs = ", ".join(f"toString(`{c}`)" for c in sorted(cols))
         target = contract if CONTRACT_KINDS.search(table) else other
-        for row in query_rows(db, f"SELECT arrayStringConcat([{exprs}], ' | ') AS t FROM `{table}`"):
+        for row in _file_rows(db, f"SELECT arrayStringConcat([{exprs}], ' | ') AS t FROM `{table}`"):
             target.append(row["t"])
     out = {"contract": "", "other": " " + norm(" | ".join(other)) + " ", "ids": ids, "notes": notes}
     if "records_index" not in columns:
@@ -562,7 +571,7 @@ def _record_names(db) -> dict:
         return out
     cols = columns["records_index"]
     id_col = next((c for c in sorted(cols) if "subject" in c or c.endswith("ids")), None)
-    rows = query_rows(db, "SELECT " + ", ".join(f"toString(`{c}`) AS `{c}`" for c in sorted(cols))
+    rows = _file_rows(db, "SELECT " + ", ".join(f"toString(`{c}`) AS `{c}`" for c in sorted(cols))
                       + " FROM records_index")
     folder = _records_dir(db)
     unread = 0
@@ -699,7 +708,7 @@ def _unallowed(rows: list[dict], people: PeopleGraph, windows) -> tuple[list[dic
 
 
 def _lead(rows: list[dict], ctx: dict, people: PeopleGraph, windows) -> tuple[Lead, float, float]:
-    rows = sorted(rows, key=lambda r: (float(r["amount"]), r["posting_date"]), reverse=True)
+    rows = sorted(rows, key=lambda r: (float(r["amount"]), r["posting_date"], r["entry_number"]), reverse=True)
     name = rows[0]["payee"]
     total = sum(float(r["amount"]) for r in rows)
     flagged, over = _unallowed(rows, people, windows)
@@ -716,7 +725,7 @@ def _lead(rows: list[dict], ctx: dict, people: PeopleGraph, windows) -> tuple[Le
     self_ids = sorted({r["preparer_id"] for r in selfs})
     over_ids = sorted({r["approver_id"] for r in over})
     candidates = [p for p in dict.fromkeys(self_ids + over_ids) if people.by_id(p)]
-    request = max(flagged, key=lambda r: (float(r["amount"]), r["posting_date"]))
+    request = max(flagged, key=lambda r: (float(r["amount"]), r["posting_date"], r["entry_number"]))
     sources = sorted({r["source"] for r in rows})
     listed = "; ".join(f"{r['entry_number']} {r['posting_date']} {money(float(r['amount']))} prepared by "
                        f"{r['preparer_id'] or '-'}, approved by {r['approver_id'] or '-'}" for r in rows[:10])

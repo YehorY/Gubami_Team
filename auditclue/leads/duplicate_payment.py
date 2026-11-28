@@ -254,7 +254,7 @@ def sequential_suppliers(db, roles) -> tuple[set[str], str]:
     rows = query_rows(db, f"""
 WITH {counterparty_cte(db)}
 SELECT supplier_id, arrayMap(x -> tupleElement(x, 2),
-                             arraySort(x -> tupleElement(x, 1), groupArray((posting_date, document_number)))) AS numbers
+                             arraySort(groupArray((posting_date, document_number)))) AS numbers
 FROM cp_entries WHERE source IN {sql_list(roles.invoice_sources)} AND document_number != ''
 GROUP BY supplier_id""")
     tested, sequential, short = 0, set(), []
@@ -282,7 +282,7 @@ def _invoice_numbers(db, roles, supplier_ids: set[str]) -> dict[str, list[str]]:
         return {}
     rows = query_rows(db, f"""
 WITH {counterparty_cte(db)}
-SELECT supplier_id, groupUniqArray(document_number) AS numbers
+SELECT supplier_id, arraySort(groupUniqArray(document_number)) AS numbers
 FROM cp_entries
 WHERE source IN {sql_list(roles.invoice_sources)} AND document_number != ''
   AND supplier_id IN {sql_list(sorted(supplier_ids))}

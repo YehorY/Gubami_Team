@@ -120,7 +120,7 @@ def find(db, people: PeopleGraph) -> tuple[list[Lead], list[str]]:
         flagged[r["preparer_id"]].append((r, end, extremity, len(same)))
     leads = []
     for pid, items in flagged.items():
-        items.sort(key=lambda x: -x[0]["profit"])
+        items.sort(key=lambda x: (-x[0]["profit"], x[0]["date"], x[0]["entry_number"]))
         total = sum(x[0]["profit"] for x in items)
         score = strength(max(x[2] for x in items), total, typical, len(items))
         if len(items) == 1:

@@ -82,13 +82,13 @@ dominated AS (
     FROM base AS b INNER JOIN cells AS c
       ON c.source = b.source AND c.category = b.category AND c.band_top = b.band_top
 )
-SELECT supplier_id, any(supplier_name) AS supplier_name, count() AS n, sum(rate) AS expected,
+SELECT supplier_id, min(supplier_name) AS supplier_name, count() AS n, sum(rate) AS expected,
        countIf(by_person) AS k, sumIf(a, by_person) AS total,
        groupArrayIf((entry_number, posting_date, a, approver_id, preparer_id, category, band_top), by_person)
          AS exceptions,
        (SELECT count() FROM cells) AS cells, (SELECT medianExact(a) FROM dominated) AS typical,
        (SELECT countIf(by_person) FROM dominated) AS all_exceptions
-FROM dominated GROUP BY supplier_id
+FROM dominated GROUP BY supplier_id ORDER BY supplier_id
 """
 
 
@@ -109,11 +109,11 @@ def _lead(r: dict, tested: int, shares: dict[str, float], people: PeopleGraph) -
     p = min(1.0, chance(k, expected) * tested)
     if p >= SIGNIFICANT:
         return None
-    exceptions = sorted(r["exceptions"], key=lambda e: (float(e[2]), e[1]), reverse=True)
+    exceptions = sorted(r["exceptions"], key=lambda e: (float(e[2]), e[1], e[0]), reverse=True)
     approvers: dict[str, int] = {}
     for e in exceptions:
         approvers[e[3]] = approvers.get(e[3], 0) + 1
-    top, top_n = max(approvers.items(), key=lambda kv: kv[1])
+    top, top_n = max(approvers.items(), key=lambda kv: (kv[1], kv[0]))
     tied = top_n / k - shares.get(top, 0.0) >= APPROVER_EXCESS
     extremity = min(1.0, math.log10(max(k / expected, 1.0)))
     score = strength(extremity, float(r["total"]), float(r["typical"] or 1.0), k) * (1 - p)
@@ -157,7 +157,7 @@ def find(db, people: PeopleGraph):
     shares = _approver_shares(rows)
     tested = sum(1 for r in rows if int(r["k"]) >= 1) or 1
     leads = sorted((lead for r in rows if (lead := _lead(r, tested, shares, people)) is not None),
-                   key=lambda lead: -lead.strength)
+                   key=lambda lead: (-lead.strength, lead.lead_id))
     if len(leads) > MAX_LEADS:
         notes.append(f"{PATTERN}: note — {len(leads) - MAX_LEADS} weaker lead(s) dropped (cap {MAX_LEADS})")
         leads = leads[:MAX_LEADS]

@@ -128,7 +128,7 @@ def _lead_map(leads: list[Lead]) -> dict[str, Lead]:
 def _ordered_entries(h: Hypothesis, leads: dict[str, Lead]) -> list[str]:
     """The hypothesis' entries, best first: each lead's request entry by lead strength, then the rest in
     each lead's own order (finders put the most informative entry, the invoice, first)."""
-    refs = sorted(h.leads, key=lambda r: -r.strength)
+    refs = sorted(h.leads, key=lambda r: (-r.strength, r.lead_id))
     first = [leads[r.lead_id].request_entry_id for r in refs if r.lead_id in leads and leads[r.lead_id].request_entry_id]
     rest = [e for r in refs for e in (leads[r.lead_id].entry_ids if r.lead_id in leads else r.entry_ids)]
     return list(dict.fromkeys([*first, *rest, *h.entry_ids]))
@@ -192,7 +192,7 @@ class _Candidate:
 def _expected_kinds(h: Hypothesis, leads: dict[str, Lead], held_kinds: dict[str, set[str]] | None,
                     hyps: list[Hypothesis]) -> list[str]:
     kinds: list[str] = []
-    for ref in sorted(h.leads, key=lambda r: -r.strength):
+    for ref in sorted(h.leads, key=lambda r: (-r.strength, r.lead_id)):
         if ref.lead_id in leads:
             kinds += leads[ref.lead_id].proving_document_kinds
     if held_kinds:  # what entries about subjects of the same kind returned before

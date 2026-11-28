@@ -78,7 +78,8 @@ series AS (
 ),
 windows AS (
     SELECT supplier_id, supplier_name, approver_id, lim, posting_date, entry_number,
-           groupArray((entry_number, toString(posting_date), amount, preparer_id, approver_id)) OVER w AS members,
+           arraySort(x -> (x.2, x.1), groupArray((entry_number, toString(posting_date), amount, preparer_id, approver_id)) OVER w)
+             AS members,
            count() OVER w AS n, sum(amount) OVER w AS total
     FROM banded
     WINDOW w AS (PARTITION BY supplier_id, approver_id ORDER BY toUInt32(posting_date)
@@ -119,7 +120,7 @@ def _lead(row: dict, people: PeopleGraph) -> Lead:
         f"this supplier and approver sit in this band over {row['span_days']} days, so a cluster like this "
         f"has a {by_chance:.0%} chance of happening anyway. Entries: {listed}. {hint}"
     )
-    largest = max(members, key=lambda m: float(m[2]))[0]
+    largest = min(members, key=lambda m: (-float(m[2]), m[1], m[0]))[0]  # the largest; ties: the earliest
     return make_lead(
         PATTERN, [m[0] for m in members], request_entry_id=largest,
         counterparties=[counterparty_label(row["supplier_id"], row["supplier_name"])],

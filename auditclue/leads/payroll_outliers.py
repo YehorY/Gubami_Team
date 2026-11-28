@@ -69,7 +69,8 @@ def _sql(db, sources: list[str]) -> str:
     src = sql_list(sources)
     return f"""
 WITH {employee_cte(db)},
-staff_len AS (SELECT topK(1)(length(trimBoth(employee_no)))[1] AS len FROM staff WHERE trimBoth(employee_no) != ''),
+staff_len AS (SELECT argMax(l, (c, l)) AS len FROM (SELECT length(trimBoth(employee_no)) AS l, count() AS c FROM staff
+                                                 WHERE trimBoth(employee_no) != '' GROUP BY l)),
 unknown AS (
     SELECT e.entry_number AS entry_number, toString(e.source) AS source, e.posting_date AS posting_date,
            e.memo AS memo,
@@ -95,11 +96,12 @@ slips AS (
 ),
 finals AS (SELECT employee_no AS final_no, minIf(posting_date, is_final) AS final_date FROM slips
            GROUP BY employee_no HAVING countIf(is_final) > 0)
-SELECT s.employee_no AS employee_no, any(s.person_id) AS payee_id, any(s.name) AS payee_name,
-       any(s.title) AS payee_title, max(s.in_staff) AS in_staff,
+SELECT s.employee_no AS employee_no, argMax(s.person_id, (s.in_staff, s.person_id)) AS payee_id,
+       argMax(s.name, (s.in_staff, s.name)) AS payee_name,
+       argMax(s.title, (s.in_staff, s.title)) AS payee_title, max(s.in_staff) AS in_staff,
        countIf(NOT s.is_final) AS months, medianExactIf(s.net, NOT s.is_final) AS med_net,
        uniqExactIf(s.net, NOT s.is_final) AS distinct_net, sumIf(s.net, NOT s.is_final) AS total_net,
-       toString(min(s.month)) AS start_month, toString(max(s.month)) AS last_month, argMin(s.entry_number, s.posting_date) AS first_entry,
+       toString(min(s.month)) AS start_month, toString(max(s.month)) AS last_month, argMin(s.entry_number, (s.posting_date, s.entry_number)) AS first_entry,
        countIf(s.is_final) AS finals,
        countIf(f.final_no != '' AND s.posting_date > f.final_date AND NOT s.is_final) AS after_final
 FROM slips AS s LEFT JOIN finals AS f ON f.final_no = s.employee_no

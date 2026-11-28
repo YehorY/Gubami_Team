@@ -125,7 +125,7 @@ def run_all(db: chs.Session, people: PeopleGraph,
                 notes.extend(extra)
             except Exception as exc:  # one broken finder must not cost the others' leads
                 notes.append(f"{name}: failed — {_error(exc)}")
-    leads.sort(key=lambda lead: (-lead.strength, lead.pattern, lead.lead_id))
+    leads.sort(key=lambda lead: (-lead.strength, lead.pattern, lead.lead_id, lead.request_entry_id or "", lead.summary))
     return leads, notes
 
 
@@ -272,7 +272,7 @@ def party_cte(prefix: str, table: str, id_column: str, entry_columns: set[str]) 
     p = prefix
     return rf"""
 {p}_parties AS (
-    SELECT party_id, any(name) AS party_name, norm, splitByChar(' ', norm)[1] AS first_word
+    SELECT party_id, min(name) AS party_name, norm, splitByChar(' ', norm)[1] AS first_word
     FROM (
         SELECT trimBoth(toString({id_column})) AS party_id, trimBoth(name) AS name,
                {NORMALISE.format(x="name")} AS norm
@@ -301,7 +301,7 @@ def party_cte(prefix: str, table: str, id_column: str, entry_columns: set[str]) 
     SELECT e.entry_number AS entry_number, e.posting_date AS posting_date, toString(e.source) AS source,
            upper(trimBoth(e.document_number)) AS document_number, e.memo AS memo, e.amount AS amount,
            {preparer} AS preparer_id, {approver} AS approver_id,
-           tupleElement(m.best[1], 2) AS party_id, tupleElement(m.best[1], 3) AS party_name,
+           tupleElement(arraySort(m.best)[1], 2) AS party_id, tupleElement(arraySort(m.best)[1], 3) AS party_name,
            party_id AS supplier_id, party_name AS supplier_name,
            upper(replaceRegexpAll(extract(e.memo, {sql_str(INV_PATTERN)}), '[^A-Za-z0-9]+$', '')) AS inv_raw,
            if(match(inv_raw, '[0-9]'), inv_raw, '') AS inv,
@@ -338,9 +338,9 @@ def links_cte(invoice_sources: Iterable[str], payment_sources: Iterable[str],
     return f"""
 cp_invoices AS (
     SELECT supplier_id, document_number AS invoice_no, min(posting_date) AS invoice_date,
-           argMin(entry_number, posting_date) AS invoice_entry,
-           argMin(preparer_id, posting_date) AS invoice_preparer,
-           argMin(approver_id, posting_date) AS invoice_approver
+           argMin(entry_number, (posting_date, entry_number)) AS invoice_entry,
+           argMin(preparer_id, (posting_date, entry_number)) AS invoice_preparer,
+           argMin(approver_id, (posting_date, entry_number)) AS invoice_approver
     FROM cp_entries
     WHERE source IN {sql_list(invoice_sources)} AND document_number != ''
     GROUP BY supplier_id, document_number
@@ -372,8 +372,8 @@ def sides_cte(entry_filter: str, db: chs.Session | None = None) -> str:
     return f"""
 sides AS (
     SELECT entry_number,
-           groupUniqArrayIf(toString(account), credit > 0) AS credited,
-           groupUniqArrayIf(toString(account), debit > 0) AS debited
+           arraySort(groupUniqArrayIf(toString(account), credit > 0)) AS credited,
+           arraySort(groupUniqArrayIf(toString(account), debit > 0)) AS debited
     FROM ledger_lines
     WHERE entry_number IN ({entry_filter})
     GROUP BY entry_number
@@ -518,7 +518,7 @@ SELECT toString(e.source) AS source, uniqExact(e.entry_number) AS entries
        {"".join(", " + x for x in selects)}
 FROM entries AS e
 {chr(10).join(joins)}
-GROUP BY source ORDER BY entries DESC
+GROUP BY source ORDER BY entries DESC, source
 """
     sources = {}
     for row in query_rows(db, sql):

@@ -155,7 +155,7 @@ SELECT toString(e.source) AS source, uniqExact(e.entry_number) AS n,
 FROM entries AS e
 LEFT JOIN emp_entries AS m ON m.entry_number = e.entry_number
 {chr(10).join(joins)}
-GROUP BY source""")
+GROUP BY source ORDER BY source""")
     emp_sources = [
         r for r in rows
         if int(r["emp_n"]) >= EMP_MIN_SHARE * int(r["n"])
@@ -164,7 +164,7 @@ GROUP BY source""")
     ]
     regular = [r for r in emp_sources if r["cv"] is not None and r["gap_cv"] is not None
                and float(r["cv"]) <= PAY_MAX_CV and float(r["gap_cv"]) <= GAP_MAX_CV]
-    payroll = [max(regular, key=lambda r: int(r["emps"]))["source"]] if regular else []
+    payroll = [max(regular, key=lambda r: (int(r["emps"]), r["source"]))["source"]] if regular else []
     expense = sorted(r["source"] for r in emp_sources if r["source"] not in payroll)
     shares = {r["source"]: int(r["emp_n"]) / max(1, int(r["n"])) for r in rows}
     if payroll or expense:

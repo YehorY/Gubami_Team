@@ -339,7 +339,7 @@ def build_cases(leads: list[Lead], facts: list[Fact], people: PeopleGraph, *,
             person = people.by_id(pid)
             case = CaseFile(
                 person_id=pid, hypothesis_id=hyp.hypothesis_id, hypothesis=hyp,
-                lead_id=max(hyp.leads, key=lambda lr: lr.strength).lead_id if hyp.leads else "",
+                lead_id=min(hyp.leads, key=lambda lr: (-lr.strength, lr.lead_id)).lead_id if hyp.leads else "",
                 role=roles[0].role if roles else "", roles=roles, supporting=supporting, gaps=list(gaps),
                 motive_facts=own_motives,
                 received=sorted({f.document_id for f in supporting + own_motives if f.document_id in received}),
