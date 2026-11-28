@@ -1,0 +1,1242 @@
+{
+  "contract_version": "0.2",
+  "run_id": "2026-11-28T09-00-00Z",
+  "generated_at": "2026-11-28T09:21:30Z",
+  "profile": "practice",
+  "dataset": "practice",
+  "step": 8,
+  "labels": {
+    "company": "Mockridge Fabrication, Inc.",
+    "person_label": "Employee",
+    "subject_label": "Counterparty",
+    "currency": "USD",
+    "person_level": true
+  },
+  "budget": {
+    "unit": "entries",
+    "cap": 300,
+    "spent": 3,
+    "floor": 6,
+    "control_reserved": 30,
+    "control_spent": 0
+  },
+  "stage0": {
+    "ledger_lines": 107930,
+    "entries": 45165,
+    "parse_rate_by_source": {
+      "Accounts Payable": 0.998,
+      "Cash Disbursements": 1.0,
+      "Payroll": 1.0,
+      "Expense Claims": 1.0,
+      "Sales": 0.995
+    },
+    "active_rules": [
+      "phantom_supplier",
+      "fast_payment",
+      "split_purchases",
+      "duplicate_payments",
+      "ghost_payroll",
+      "period_end_sales"
+    ],
+    "disabled_rules": [
+      {
+        "rule_id": "price_drift",
+        "missing": [
+          "unit_price"
+        ]
+      },
+      {
+        "rule_id": "costs_as_assets",
+        "missing": [
+          "asset_register"
+        ]
+      }
+    ]
+  },
+  "policies": [
+    {
+      "policy_id": "approval_limit:controller",
+      "value": 250000.0,
+      "source": "registry",
+      "ref": {
+        "type": "row",
+        "file": "company/authority-matrix.csv",
+        "row": 4
+      }
+    },
+    {
+      "policy_id": "approval_limit:purchasing_manager",
+      "value": 10000.0,
+      "source": "registry",
+      "ref": {
+        "type": "row",
+        "file": "company/authority-matrix.csv",
+        "row": 6
+      }
+    },
+    {
+      "policy_id": "payment_terms_days",
+      "value": 30,
+      "source": "config",
+      "ref": {
+        "type": "passage",
+        "file": "company/policy-pay.pdf",
+        "page": 2,
+        "passage": "Supplier invoices are paid on 30-day terms unless the supplier list states otherwise."
+      }
+    },
+    {
+      "policy_id": "expense_receipt_threshold",
+      "value": null,
+      "source": "unknown",
+      "ref": null
+    }
+  ],
+  "nodes": [
+    {
+      "node_id": "p-99901",
+      "kind": "person",
+      "label": "Dana Q. Mockford",
+      "person_id": "p-99901",
+      "employee_no": "900001",
+      "title": "Purchasing manager",
+      "risk_points": 39,
+      "state": "READY_FOR_REVIEW"
+    },
+    {
+      "node_id": "p-99902",
+      "kind": "person",
+      "label": "Robin X. Sampleton",
+      "person_id": "p-99902",
+      "employee_no": "900002",
+      "title": "Accounts payable specialist",
+      "risk_points": 0,
+      "state": "UNFLAGGED"
+    },
+    {
+      "node_id": "p-99903",
+      "kind": "person",
+      "label": "Casey L. Placeholder",
+      "person_id": "p-99903",
+      "employee_no": "900003",
+      "title": "Payroll administrator",
+      "risk_points": 41,
+      "state": "ACCUSED"
+    },
+    {
+      "node_id": "p-99904",
+      "kind": "person",
+      "label": "Avery N. Testwell",
+      "person_id": "p-99904",
+      "employee_no": "900004",
+      "title": "Facilities manager",
+      "risk_points": 4,
+      "state": "CLEARED_FOR_HYPOTHESIS"
+    },
+    {
+      "node_id": "p-99905",
+      "kind": "person",
+      "label": "Riley B. Examplestein",
+      "person_id": "p-99905",
+      "employee_no": "900005",
+      "title": "Controller",
+      "risk_points": 0,
+      "state": "UNFLAGGED"
+    },
+    {
+      "node_id": "p-99906",
+      "kind": "person",
+      "label": "Quinn D. Dummyworth",
+      "person_id": "p-99906",
+      "employee_no": "900006",
+      "title": "Key account manager",
+      "risk_points": 9,
+      "state": "SUSPICION"
+    },
+    {
+      "node_id": "S:Mockvale Supply Co",
+      "kind": "subject",
+      "subject_kind": "supplier",
+      "label": "Mockvale Supply Co",
+      "subject_id": "S:Mockvale Supply Co",
+      "in_registry": false,
+      "risk_points": 39,
+      "state": "READY_FOR_REVIEW"
+    },
+    {
+      "node_id": "S:Morgan E. Phantomly",
+      "kind": "subject",
+      "subject_kind": "employee",
+      "label": "Morgan E. Phantomly",
+      "subject_id": "S:Morgan E. Phantomly",
+      "in_registry": false,
+      "risk_points": 41,
+      "state": "ACCUSED"
+    },
+    {
+      "node_id": "S:Brightmock Cleaning LLC",
+      "kind": "subject",
+      "subject_kind": "supplier",
+      "label": "Brightmock Cleaning LLC",
+      "subject_id": "S:Brightmock Cleaning LLC",
+      "in_registry": true,
+      "risk_points": 4,
+      "state": "CLEARED_FOR_HYPOTHESIS"
+    },
+    {
+      "node_id": "S:Fauxton Retail Group",
+      "kind": "subject",
+      "subject_kind": "customer",
+      "label": "Fauxton Retail Group",
+      "subject_id": "S:Fauxton Retail Group",
+      "in_registry": true,
+      "risk_points": 9,
+      "state": "SUSPICION"
+    },
+    {
+      "node_id": "S:Stubbard Properties Ltd",
+      "kind": "subject",
+      "subject_kind": "landlord",
+      "label": "Stubbard Properties Ltd",
+      "subject_id": "S:Stubbard Properties Ltd",
+      "in_registry": true,
+      "risk_points": 0,
+      "state": "UNFLAGGED"
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "p-99901|S:Mockvale Supply Co",
+      "person_id": "p-99901",
+      "subject_id": "S:Mockvale Supply Co",
+      "roles": {
+        "preparer": 0,
+        "approver": 4,
+        "beneficiary": 0,
+        "interested_party": true
+      },
+      "entry_count": 4,
+      "total_amount": 39150.0,
+      "state": "READY_FOR_REVIEW",
+      "hidden_links": [
+        {
+          "type": "supplier_bank_matches_employee",
+          "evidence_id": "EV-014"
+        }
+      ]
+    },
+    {
+      "edge_id": "p-99902|S:Mockvale Supply Co",
+      "person_id": "p-99902",
+      "subject_id": "S:Mockvale Supply Co",
+      "roles": {
+        "preparer": 4,
+        "approver": 0,
+        "beneficiary": 0,
+        "interested_party": false
+      },
+      "entry_count": 4,
+      "total_amount": 39150.0,
+      "state": "UNFLAGGED",
+      "hidden_links": []
+    },
+    {
+      "edge_id": "p-99903|S:Morgan E. Phantomly",
+      "person_id": "p-99903",
+      "subject_id": "S:Morgan E. Phantomly",
+      "roles": {
+        "preparer": 3,
+        "approver": 0,
+        "beneficiary": 0,
+        "interested_party": true
+      },
+      "entry_count": 3,
+      "total_amount": 12600.0,
+      "state": "ACCUSED",
+      "hidden_links": [
+        {
+          "type": "payee_bank_matches_employee",
+          "evidence_id": "EV-031"
+        }
+      ]
+    },
+    {
+      "edge_id": "p-99905|S:Morgan E. Phantomly",
+      "person_id": "p-99905",
+      "subject_id": "S:Morgan E. Phantomly",
+      "roles": {
+        "preparer": 0,
+        "approver": 3,
+        "beneficiary": 0,
+        "interested_party": false
+      },
+      "entry_count": 3,
+      "total_amount": 12600.0,
+      "state": "UNFLAGGED",
+      "hidden_links": []
+    },
+    {
+      "edge_id": "p-99904|S:Brightmock Cleaning LLC",
+      "person_id": "p-99904",
+      "subject_id": "S:Brightmock Cleaning LLC",
+      "roles": {
+        "preparer": 0,
+        "approver": 2,
+        "beneficiary": 0,
+        "interested_party": true
+      },
+      "entry_count": 2,
+      "total_amount": 7300.0,
+      "state": "CLEARED_FOR_HYPOTHESIS",
+      "hidden_links": [
+        {
+          "type": "declared_interest",
+          "evidence_id": "EV-041"
+        }
+      ]
+    },
+    {
+      "edge_id": "p-99902|S:Brightmock Cleaning LLC",
+      "person_id": "p-99902",
+      "subject_id": "S:Brightmock Cleaning LLC",
+      "roles": {
+        "preparer": 2,
+        "approver": 0,
+        "beneficiary": 0,
+        "interested_party": false
+      },
+      "entry_count": 2,
+      "total_amount": 7300.0,
+      "state": "UNFLAGGED",
+      "hidden_links": []
+    },
+    {
+      "edge_id": "p-99906|S:Fauxton Retail Group",
+      "person_id": "p-99906",
+      "subject_id": "S:Fauxton Retail Group",
+      "roles": {
+        "preparer": 2,
+        "approver": 0,
+        "beneficiary": 0,
+        "interested_party": false
+      },
+      "entry_count": 2,
+      "total_amount": 58200.0,
+      "state": "SUSPICION",
+      "hidden_links": []
+    },
+    {
+      "edge_id": "p-99905|S:Fauxton Retail Group",
+      "person_id": "p-99905",
+      "subject_id": "S:Fauxton Retail Group",
+      "roles": {
+        "preparer": 0,
+        "approver": 2,
+        "beneficiary": 0,
+        "interested_party": false
+      },
+      "entry_count": 2,
+      "total_amount": 58200.0,
+      "state": "UNFLAGGED",
+      "hidden_links": []
+    },
+    {
+      "edge_id": "p-99902|S:Stubbard Properties Ltd",
+      "person_id": "p-99902",
+      "subject_id": "S:Stubbard Properties Ltd",
+      "roles": {
+        "preparer": 12,
+        "approver": 0,
+        "beneficiary": 0,
+        "interested_party": false
+      },
+      "entry_count": 12,
+      "total_amount": 144000.0,
+      "state": "UNFLAGGED",
+      "hidden_links": []
+    },
+    {
+      "edge_id": "p-99905|S:Stubbard Properties Ltd",
+      "person_id": "p-99905",
+      "subject_id": "S:Stubbard Properties Ltd",
+      "roles": {
+        "preparer": 0,
+        "approver": 12,
+        "beneficiary": 0,
+        "interested_party": false
+      },
+      "entry_count": 12,
+      "total_amount": 144000.0,
+      "state": "UNFLAGGED",
+      "hidden_links": []
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "GJ-2025-0099101",
+      "date": "2025-06-12",
+      "source": "Accounts Payable",
+      "subject_id": "S:Mockvale Supply Co",
+      "invoice_no": "MV-0417",
+      "amount": 9850.0,
+      "preparer_id": "p-99902",
+      "approver_id": "p-99901",
+      "rule_ids": [
+        "phantom_supplier",
+        "split_purchases"
+      ],
+      "requested": true,
+      "request_id": "R-007",
+      "lines": [
+        {
+          "line_id": "JEL-00990010",
+          "account": "OFFICE 001 Office and supplies",
+          "debit": 9850.0,
+          "credit": null
+        },
+        {
+          "line_id": "JEL-00990011",
+          "account": "AP 001 Accounts payable",
+          "debit": null,
+          "credit": 9850.0
+        }
+      ]
+    },
+    {
+      "entry_id": "GJ-2025-0099102",
+      "date": "2025-06-19",
+      "source": "Accounts Payable",
+      "subject_id": "S:Mockvale Supply Co",
+      "invoice_no": "MV-0422",
+      "amount": 9900.0,
+      "preparer_id": "p-99902",
+      "approver_id": "p-99901",
+      "rule_ids": [
+        "phantom_supplier",
+        "split_purchases"
+      ],
+      "requested": true,
+      "request_id": "R-007",
+      "lines": [
+        {
+          "line_id": "JEL-00990012",
+          "account": "OFFICE 001 Office and supplies",
+          "debit": 9900.0,
+          "credit": null
+        },
+        {
+          "line_id": "JEL-00990013",
+          "account": "AP 001 Accounts payable",
+          "debit": null,
+          "credit": 9900.0
+        }
+      ]
+    },
+    {
+      "entry_id": "GJ-2025-0099103",
+      "date": "2025-06-26",
+      "source": "Accounts Payable",
+      "subject_id": "S:Mockvale Supply Co",
+      "invoice_no": "MV-0430",
+      "amount": 9650.0,
+      "preparer_id": "p-99902",
+      "approver_id": "p-99901",
+      "rule_ids": [
+        "phantom_supplier",
+        "split_purchases"
+      ],
+      "requested": false,
+      "request_id": null,
+      "lines": [
+        {
+          "line_id": "JEL-00990014",
+          "account": "OFFICE 001 Office and supplies",
+          "debit": 9650.0,
+          "credit": null
+        },
+        {
+          "line_id": "JEL-00990015",
+          "account": "AP 001 Accounts payable",
+          "debit": null,
+          "credit": 9650.0
+        }
+      ]
+    },
+    {
+      "entry_id": "GJ-2025-0099104",
+      "date": "2025-07-22",
+      "source": "Accounts Payable",
+      "subject_id": "S:Mockvale Supply Co",
+      "invoice_no": "MV-0446",
+      "amount": 9750.0,
+      "preparer_id": "p-99902",
+      "approver_id": "p-99901",
+      "rule_ids": [
+        "phantom_supplier",
+        "split_purchases"
+      ],
+      "requested": false,
+      "request_id": null,
+      "lines": [
+        {
+          "line_id": "JEL-00990016",
+          "account": "OFFICE 001 Office and supplies",
+          "debit": 9750.0,
+          "credit": null
+        },
+        {
+          "line_id": "JEL-00990017",
+          "account": "AP 001 Accounts payable",
+          "debit": null,
+          "credit": 9750.0
+        }
+      ]
+    },
+    {
+      "entry_id": "GJ-2025-0099201",
+      "date": "2025-07-31",
+      "source": "Payroll",
+      "subject_id": "S:Morgan E. Phantomly",
+      "invoice_no": null,
+      "amount": 4200.0,
+      "preparer_id": "p-99903",
+      "approver_id": "p-99905",
+      "rule_ids": [
+        "ghost_payroll"
+      ],
+      "requested": true,
+      "request_id": "R-005",
+      "lines": [
+        {
+          "line_id": "JEL-00990020",
+          "account": "PAYROLL 001 Salaries and wages",
+          "debit": 4200.0,
+          "credit": null
+        },
+        {
+          "line_id": "JEL-00990021",
+          "account": "CASH 001 Operating bank",
+          "debit": null,
+          "credit": 4200.0
+        }
+      ]
+    },
+    {
+      "entry_id": "GJ-2025-0099202",
+      "date": "2025-08-29",
+      "source": "Payroll",
+      "subject_id": "S:Morgan E. Phantomly",
+      "invoice_no": null,
+      "amount": 4200.0,
+      "preparer_id": "p-99903",
+      "approver_id": "p-99905",
+      "rule_ids": [
+        "ghost_payroll"
+      ],
+      "requested": false,
+      "request_id": null,
+      "lines": [
+        {
+          "line_id": "JEL-00990022",
+          "account": "PAYROLL 001 Salaries and wages",
+          "debit": 4200.0,
+          "credit": null
+        },
+        {
+          "line_id": "JEL-00990023",
+          "account": "CASH 001 Operating bank",
+          "debit": null,
+          "credit": 4200.0
+        }
+      ]
+    },
+    {
+      "entry_id": "GJ-2025-0099203",
+      "date": "2025-09-30",
+      "source": "Payroll",
+      "subject_id": "S:Morgan E. Phantomly",
+      "invoice_no": null,
+      "amount": 4200.0,
+      "preparer_id": "p-99903",
+      "approver_id": "p-99905",
+      "rule_ids": [
+        "ghost_payroll"
+      ],
+      "requested": false,
+      "request_id": null,
+      "lines": [
+        {
+          "line_id": "JEL-00990024",
+          "account": "PAYROLL 001 Salaries and wages",
+          "debit": 4200.0,
+          "credit": null
+        },
+        {
+          "line_id": "JEL-00990025",
+          "account": "CASH 001 Operating bank",
+          "debit": null,
+          "credit": 4200.0
+        }
+      ]
+    },
+    {
+      "entry_id": "GJ-2025-0099301",
+      "date": "2025-12-30",
+      "source": "Sales",
+      "subject_id": "S:Fauxton Retail Group",
+      "invoice_no": "INV-S-7781",
+      "amount": 31400.0,
+      "preparer_id": "p-99906",
+      "approver_id": "p-99905",
+      "rule_ids": [
+        "period_end_sales"
+      ],
+      "requested": false,
+      "request_id": null,
+      "lines": [
+        {
+          "line_id": "JEL-00990030",
+          "account": "AR 001 Accounts receivable",
+          "debit": 31400.0,
+          "credit": null
+        },
+        {
+          "line_id": "JEL-00990031",
+          "account": "REV 001 Product sales",
+          "debit": null,
+          "credit": 31400.0
+        }
+      ]
+    },
+    {
+      "entry_id": "GJ-2025-0099302",
+      "date": "2025-12-31",
+      "source": "Sales",
+      "subject_id": "S:Fauxton Retail Group",
+      "invoice_no": "INV-S-7782",
+      "amount": 26800.0,
+      "preparer_id": "p-99906",
+      "approver_id": "p-99905",
+      "rule_ids": [
+        "period_end_sales"
+      ],
+      "requested": false,
+      "request_id": null,
+      "lines": [
+        {
+          "line_id": "JEL-00990032",
+          "account": "AR 001 Accounts receivable",
+          "debit": 26800.0,
+          "credit": null
+        },
+        {
+          "line_id": "JEL-00990033",
+          "account": "REV 001 Product sales",
+          "debit": null,
+          "credit": 26800.0
+        }
+      ]
+    },
+    {
+      "entry_id": "GJ-2025-0099401",
+      "date": "2025-03-04",
+      "source": "Accounts Payable",
+      "subject_id": "S:Brightmock Cleaning LLC",
+      "invoice_no": "BC-1102",
+      "amount": 3650.0,
+      "preparer_id": "p-99902",
+      "approver_id": "p-99904",
+      "rule_ids": [
+        "fast_payment"
+      ],
+      "requested": false,
+      "request_id": null,
+      "lines": [
+        {
+          "line_id": "JEL-00990040",
+          "account": "FAC 001 Cleaning and facilities",
+          "debit": 3650.0,
+          "credit": null
+        },
+        {
+          "line_id": "JEL-00990041",
+          "account": "AP 001 Accounts payable",
+          "debit": null,
+          "credit": 3650.0
+        }
+      ]
+    },
+    {
+      "entry_id": "GJ-2025-0099402",
+      "date": "2025-03-31",
+      "source": "Accounts Payable",
+      "subject_id": "S:Brightmock Cleaning LLC",
+      "invoice_no": "BC-1131",
+      "amount": 3650.0,
+      "preparer_id": "p-99902",
+      "approver_id": "p-99904",
+      "rule_ids": [
+        "fast_payment"
+      ],
+      "requested": false,
+      "request_id": null,
+      "lines": [
+        {
+          "line_id": "JEL-00990042",
+          "account": "FAC 001 Cleaning and facilities",
+          "debit": 3650.0,
+          "credit": null
+        },
+        {
+          "line_id": "JEL-00990043",
+          "account": "AP 001 Accounts payable",
+          "debit": null,
+          "credit": 3650.0
+        }
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "hypothesis_id": "H-021",
+      "subject_id": "S:Mockvale Supply Co",
+      "scheme": "phantom_supplier",
+      "entry_ids": [
+        "GJ-2025-0099101",
+        "GJ-2025-0099102",
+        "GJ-2025-0099103",
+        "GJ-2025-0099104"
+      ],
+      "state": "READY_FOR_REVIEW",
+      "topsis_score": 0.81,
+      "rank": null,
+      "evidence_points": 39,
+      "severity": {
+        "suspected_exposure": 39150.0,
+        "verified_loss": 39150.0,
+        "duration_days": 40,
+        "flagged_entry_count": 4
+      },
+      "persons": [
+        {
+          "person_id": "p-99901",
+          "roles": [
+            "approver",
+            "interested_party"
+          ]
+        },
+        {
+          "person_id": "p-99902",
+          "roles": [
+            "preparer"
+          ]
+        }
+      ],
+      "supporting_evidence": [
+        {
+          "evidence_id": "EV-002",
+          "kind": "supporting",
+          "source": "registry",
+          "level": 3,
+          "summary": "Supplier paid 4 times in 2025 but absent from the supplier list",
+          "ref": {
+            "type": "row",
+            "file": "company/supplier-list.csv",
+            "row": null,
+            "note": "no match"
+          }
+        },
+        {
+          "evidence_id": "EV-005",
+          "kind": "supporting",
+          "source": "history",
+          "level": 2,
+          "summary": "Paid 3 days after invoice against 30-day terms",
+          "ref": {
+            "type": "entries",
+            "entry_ids": [
+              "GJ-2025-0099101",
+              "GJ-2025-0099103"
+            ]
+          }
+        },
+        {
+          "evidence_id": "EV-014",
+          "kind": "supporting",
+          "source": "document",
+          "level": 4,
+          "summary": "Supplier bank account equals the payroll account of p-99901",
+          "ref": {
+            "type": "field",
+            "document_id": "doc-99990000000000000a01",
+            "page": 1,
+            "field": "bank_account",
+            "document_value": "…4471",
+            "registry_value": "…4471"
+          }
+        }
+      ],
+      "counter_evidence": [],
+      "gaps": [
+        "GJ-2025-0099102: invoice unavailable"
+      ],
+      "policy_refs": [
+        "payment_terms_days"
+      ],
+      "disclosure_refs": [],
+      "delegation_refs": []
+    },
+    {
+      "hypothesis_id": "H-022",
+      "subject_id": "S:Mockvale Supply Co",
+      "scheme": "split_purchases",
+      "entry_ids": [
+        "GJ-2025-0099101",
+        "GJ-2025-0099102",
+        "GJ-2025-0099103",
+        "GJ-2025-0099104"
+      ],
+      "state": "SUSPICION",
+      "topsis_score": 0.77,
+      "rank": 1,
+      "evidence_points": 18,
+      "severity": {
+        "suspected_exposure": 39150.0,
+        "verified_loss": null,
+        "duration_days": 40,
+        "flagged_entry_count": 4
+      },
+      "persons": [
+        {
+          "person_id": "p-99901",
+          "roles": [
+            "approver"
+          ]
+        },
+        {
+          "person_id": "p-99902",
+          "roles": [
+            "preparer"
+          ]
+        }
+      ],
+      "supporting_evidence": [
+        {
+          "evidence_id": "EV-006",
+          "kind": "supporting",
+          "source": "history",
+          "level": 2,
+          "summary": "Four invoices of 9,650 to 9,900 in six weeks, each just under the 10,000 approval limit",
+          "ref": {
+            "type": "entries",
+            "entry_ids": [
+              "GJ-2025-0099101",
+              "GJ-2025-0099102",
+              "GJ-2025-0099103",
+              "GJ-2025-0099104"
+            ]
+          }
+        },
+        {
+          "evidence_id": "EV-007",
+          "kind": "supporting",
+          "source": "registry",
+          "level": 3,
+          "summary": "Purchasing manager approval limit is 10,000 USD",
+          "ref": {
+            "type": "row",
+            "file": "company/authority-matrix.csv",
+            "row": 6
+          }
+        }
+      ],
+      "counter_evidence": [],
+      "gaps": [],
+      "policy_refs": [
+        "approval_limit:purchasing_manager"
+      ],
+      "disclosure_refs": [],
+      "delegation_refs": []
+    },
+    {
+      "hypothesis_id": "H-009",
+      "subject_id": "S:Morgan E. Phantomly",
+      "scheme": "ghost_payroll",
+      "entry_ids": [
+        "GJ-2025-0099201",
+        "GJ-2025-0099202",
+        "GJ-2025-0099203"
+      ],
+      "state": "ACCUSED",
+      "topsis_score": 0.74,
+      "rank": null,
+      "evidence_points": 41,
+      "severity": {
+        "suspected_exposure": 12600.0,
+        "verified_loss": 12600.0,
+        "duration_days": 61,
+        "flagged_entry_count": 3
+      },
+      "persons": [
+        {
+          "person_id": "p-99903",
+          "roles": [
+            "preparer",
+            "interested_party"
+          ]
+        },
+        {
+          "person_id": "p-99905",
+          "roles": [
+            "approver"
+          ]
+        }
+      ],
+      "supporting_evidence": [
+        {
+          "evidence_id": "EV-030",
+          "kind": "supporting",
+          "source": "registry",
+          "level": 3,
+          "summary": "Payee employee no 900017 is not in the personnel register",
+          "ref": {
+            "type": "row",
+            "file": "company/staff-directory.csv",
+            "row": null,
+            "note": "no match"
+          }
+        },
+        {
+          "evidence_id": "EV-031",
+          "kind": "supporting",
+          "source": "document",
+          "level": 4,
+          "summary": "Payroll register pays Morgan E. Phantomly into the account on which p-99903 is paid",
+          "ref": {
+            "type": "field",
+            "document_id": "doc-99990000000000000c01",
+            "page": null,
+            "field": "Pay account",
+            "document_value": "…7719",
+            "registry_value": "…7719",
+            "note": "row 7 (Morgan E. Phantomly) vs row 3 (Casey L. Placeholder)"
+          }
+        }
+      ],
+      "counter_evidence": [],
+      "gaps": [],
+      "policy_refs": [],
+      "disclosure_refs": [],
+      "delegation_refs": []
+    },
+    {
+      "hypothesis_id": "H-031",
+      "subject_id": "S:Brightmock Cleaning LLC",
+      "scheme": "fast_payment",
+      "entry_ids": [
+        "GJ-2025-0099401",
+        "GJ-2025-0099402"
+      ],
+      "state": "CLEARED_FOR_HYPOTHESIS",
+      "topsis_score": 0.44,
+      "rank": null,
+      "evidence_points": 4,
+      "severity": {
+        "suspected_exposure": 7300.0,
+        "verified_loss": null,
+        "duration_days": 27,
+        "flagged_entry_count": 2
+      },
+      "persons": [
+        {
+          "person_id": "p-99904",
+          "roles": [
+            "approver",
+            "interested_party"
+          ]
+        },
+        {
+          "person_id": "p-99902",
+          "roles": [
+            "preparer"
+          ]
+        }
+      ],
+      "supporting_evidence": [
+        {
+          "evidence_id": "EV-040",
+          "kind": "supporting",
+          "source": "history",
+          "level": 2,
+          "summary": "Paid 2 and 3 days after invoice against 30-day terms; approver is related to the owner",
+          "ref": {
+            "type": "entries",
+            "entry_ids": [
+              "GJ-2025-0099401",
+              "GJ-2025-0099402"
+            ]
+          }
+        }
+      ],
+      "counter_evidence": [
+        {
+          "evidence_id": "EV-041",
+          "kind": "counter",
+          "source": "registry",
+          "level": 3,
+          "summary": "Avery N. Testwell declared in 2024 that a relative owns Brightmock Cleaning LLC; the controller approved the declaration",
+          "ref": {
+            "type": "row",
+            "file": "disclosures/declarations-of-interest.csv",
+            "row": 7
+          }
+        },
+        {
+          "evidence_id": "EV-042",
+          "kind": "counter",
+          "source": "registry",
+          "level": 3,
+          "summary": "Supplier list sets 7-day terms for Brightmock Cleaning LLC, so the payments were on time",
+          "ref": {
+            "type": "row",
+            "file": "company/supplier-list.csv",
+            "row": 41
+          }
+        }
+      ],
+      "gaps": [],
+      "policy_refs": [
+        "payment_terms_days"
+      ],
+      "disclosure_refs": [
+        "EV-041"
+      ],
+      "delegation_refs": []
+    },
+    {
+      "hypothesis_id": "H-040",
+      "subject_id": "S:Fauxton Retail Group",
+      "scheme": "period_end_sales",
+      "entry_ids": [
+        "GJ-2025-0099301",
+        "GJ-2025-0099302"
+      ],
+      "state": "SUSPICION",
+      "topsis_score": 0.49,
+      "rank": 2,
+      "evidence_points": 9,
+      "severity": {
+        "suspected_exposure": 58200.0,
+        "verified_loss": null,
+        "duration_days": 1,
+        "flagged_entry_count": 2
+      },
+      "persons": [
+        {
+          "person_id": "p-99906",
+          "roles": [
+            "preparer"
+          ]
+        },
+        {
+          "person_id": "p-99905",
+          "roles": [
+            "approver"
+          ]
+        }
+      ],
+      "supporting_evidence": [
+        {
+          "evidence_id": "EV-050",
+          "kind": "supporting",
+          "source": "history",
+          "level": 1,
+          "summary": "Two sales on 30 and 31 December make up 41% of the year's revenue from Fauxton Retail Group",
+          "ref": {
+            "type": "entries",
+            "entry_ids": [
+              "GJ-2025-0099301",
+              "GJ-2025-0099302"
+            ]
+          }
+        }
+      ],
+      "counter_evidence": [],
+      "gaps": [
+        "GJ-2025-0099301: document request rejected (no_evidence)"
+      ],
+      "policy_refs": [],
+      "disclosure_refs": [],
+      "delegation_refs": []
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "doc-99990000000000000c01",
+      "request_id": "R-005",
+      "entry_id": "GJ-2025-0099201",
+      "filename": "doc-99990000000000000c01__payroll_register-2025-07.csv",
+      "content_type": "text/csv",
+      "status": "served",
+      "parsed_by": "csv",
+      "sha256": "a1a4011a22eae2635920345cbefa9dcc91980a4f5b73c3bdb415460587eddb40",
+      "view_url": "/documents/doc-99990000000000000c01"
+    },
+    {
+      "document_id": "doc-99990000000000000a01",
+      "request_id": "R-007",
+      "entry_id": "GJ-2025-0099101",
+      "filename": "doc-99990000000000000a01__payee_setup-ACCT-999900004471.html",
+      "content_type": "text/html",
+      "status": "served",
+      "parsed_by": "html",
+      "sha256": "a60914b8b90f6f6c956725829e7ece9b83bd1179fc0375571033c61387556864",
+      "view_url": "/documents/doc-99990000000000000a01"
+    },
+    {
+      "document_id": null,
+      "request_id": "R-007",
+      "entry_id": "GJ-2025-0099102",
+      "filename": null,
+      "content_type": null,
+      "status": "unavailable",
+      "parsed_by": "none",
+      "reason": "Invoice not on file"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F-002",
+      "hypothesis_id": "H-009",
+      "person_id": "p-99903",
+      "responsibility_basis": [
+        "interested_party",
+        "preparer"
+      ],
+      "verification_status": "passed",
+      "failed_checks": [],
+      "suspected_exposure": 12600.0,
+      "verified_loss": 12600.0,
+      "policy_refs": [],
+      "accusation": {
+        "name": "Casey L. Placeholder",
+        "employee_id": "p-99903",
+        "transaction_ids": [
+          "GJ-2025-0099201",
+          "GJ-2025-0099202",
+          "GJ-2025-0099203"
+        ],
+        "document_ids": [
+          "doc-99990000000000000c01"
+        ],
+        "reasoning": "Casey L. Placeholder (p-99903), payroll administrator, keyed three monthly payroll payments (July to September 2025, 12,600.00 USD) to Morgan E. Phantomly, employee no 900017, who is not in the personnel register. Payroll register doc-99990000000000000c01 shows those payments going to account ACCT-999900007719, the same account on which Casey L. Placeholder is paid."
+      },
+      "review": {
+        "decision": "approved",
+        "reason": null,
+        "at": "2026-11-28T09:18:40Z"
+      },
+      "external_status": "accused",
+      "accusation_id": "acc_9999a002"
+    },
+    {
+      "finding_id": "F-004",
+      "hypothesis_id": "H-021",
+      "person_id": "p-99901",
+      "responsibility_basis": [
+        "interested_party",
+        "approver"
+      ],
+      "verification_status": "passed",
+      "failed_checks": [],
+      "suspected_exposure": 39150.0,
+      "verified_loss": 39150.0,
+      "policy_refs": [
+        "payment_terms_days"
+      ],
+      "accusation": {
+        "name": "Dana Q. Mockford",
+        "employee_id": "p-99901",
+        "transaction_ids": [
+          "GJ-2025-0099101",
+          "GJ-2025-0099102",
+          "GJ-2025-0099103",
+          "GJ-2025-0099104"
+        ],
+        "document_ids": [
+          "doc-99990000000000000a01"
+        ],
+        "reasoning": "Dana Q. Mockford (p-99901), purchasing manager, approved 4 payments in June and July 2025 (39,150.00 USD) to Mockvale Supply Co, a supplier not on the company's supplier list. Payee setup record doc-99990000000000000a01 shows the supplier's bank account ACCT-999900004471, the account on which Dana Q. Mockford is paid. She requested the payee setup herself."
+      },
+      "review": {
+        "decision": null,
+        "reason": null,
+        "at": null
+      },
+      "external_status": "not_accused",
+      "accusation_id": null
+    }
+  ],
+  "requests": [
+    {
+      "request_id": "R-005",
+      "api_request_id": "pbc_9999A005",
+      "step": 5,
+      "entry_ids": [
+        "GJ-2025-0099201"
+      ],
+      "hypothesis_ids": [
+        "H-009"
+      ],
+      "selection_reason": "Top hypothesis H-009 (TOPSIS 0.74); one payroll entry is enough to see the pay account",
+      "units": 1,
+      "charged": true,
+      "cache_hit": false,
+      "is_control": false
+    },
+    {
+      "request_id": "R-007",
+      "api_request_id": "pbc_9999A007",
+      "step": 7,
+      "entry_ids": [
+        "GJ-2025-0099101",
+        "GJ-2025-0099102"
+      ],
+      "hypothesis_ids": [
+        "H-021",
+        "H-022"
+      ],
+      "selection_reason": "Top hypothesis H-021 (TOPSIS 0.81); entries serve 2 open hypotheses on the same supplier",
+      "units": 2,
+      "charged": true,
+      "cache_hit": false,
+      "is_control": false
+    }
+  ],
+  "accusations": [
+    {
+      "accusation_id": "acc_9999a002",
+      "finding_id": "F-002",
+      "status": "sent",
+      "sent_at": "2026-11-28T09:18:44Z",
+      "twofa_mode": "vonage",
+      "practice_result": {
+        "correct": true,
+        "found": 1,
+        "culprits": 6,
+        "wrong": 0,
+        "entries_matched": 3,
+        "entries_cited": 3,
+        "message": "Correct: 1 of 6 culprits found, 3 of 3 cited entries match."
+      }
+    },
+    {
+      "accusation_id": null,
+      "finding_id": "F-004",
+      "status": "not_sent",
+      "sent_at": null,
+      "twofa_mode": "vonage",
+      "practice_result": null
+    }
+  ]
+}
