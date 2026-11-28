@@ -507,3 +507,31 @@ def test_final_preview_file_needs_the_offline_flag_and_a_typed_employee_id(mini,
     assert not [r for r in sent if r.method == "POST"] and asked
     responses = cli.accuse_ready(inv, accept_offline_approval=True, ask=lambda prompt: "1005", **common)
     assert len(responses) == 1 and len([r for r in sent if r.method == "POST"]) == 1
+
+
+def test_the_cap_mid_batch_logs_what_was_bought_and_finishes_the_step(mini):
+    db, root = mini
+    pbc = FakePbc()
+    inv = investigation(db, pbc, unit_cap=2, batch=3)
+    results = inv.run()
+    assert len(results) == 1 and results[0].requested == pbc.requested and len(pbc.requested) == 2
+    assert "unit cap" in inv.stop_reason and "unit cap" in " ".join(results[0].problems.values())
+    rows = [json.loads(line) for line in (root / "practice" / "state" / "steps.jsonl").read_text().splitlines()]
+    done = [r for r in rows if r["type"] == "step"]
+    assert done[-1]["requested"] == pbc.requested and done[-1]["units_used"] == 2 and done[-1]["units_before"] == 0
+
+
+class Forbidden(FakePbc):
+    def handler(self, request):
+        if request.url.path == "/api/practice/pbc" and CLAIM_ENTRY in json.loads(request.content)["transaction_ids"]:
+            return httpx.Response(403, json={"code": "FORBIDDEN", "message": "not for this entry"})
+        return super().handler(request)
+
+
+def test_a_plain_403_on_one_entry_is_refused_and_skipped(mini):
+    db, root = mini
+    pbc = Forbidden()
+    inv = investigation(db, pbc)
+    results = inv.run()
+    assert results and "refused" in results[0].problems[CLAIM_ENTRY] and len(results) > 1
+    assert CLAIM_ENTRY in inv.refused

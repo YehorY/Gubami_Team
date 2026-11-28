@@ -258,3 +258,10 @@ def test_leads_with_the_same_subject_share_one_file():
         item.subject = "employee 145397"
     chosen = [c.entry_id for c in plan(pay, [], FakeGateway(), 10)]
     assert chosen == ["PR-1"]
+
+
+def test_a_document_request_is_parked_per_document_not_per_case(leads):
+    cases = [requesting(leads, lid, person=f"p-0{i}", requests=[PF]) for i, lid in enumerate(["split-C", "fast-B"])]
+    entries = staff_entries({"p-077": [f"PR-7{i}" for i in range(10)]})
+    chosen = plan(leads, cases, FakeGateway(), 10, person_entries=entries)
+    assert sum(1 for c in chosen if c.entry_id.startswith("PR-7")) == 2

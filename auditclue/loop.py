@@ -424,8 +424,13 @@ class Investigation:
             try:
                 documents += self.gateway.request([entry])
                 requested.append(entry)
-            except UnitCapExceeded:
-                raise
+            except UnitCapExceeded as exc:  # what was bought so far stands; the rest of the batch waits
+                if not requested:
+                    raise
+                self.stop_reason = f"unit cap: {exc}"
+                for rest in entries[entries.index(entry):]:
+                    problems[rest] = "not requested: unit cap reached"
+                break
             except UnknownTransaction as exc:
                 self._refuse(entry, f"unknown transaction: {str(exc)[:160]}")
                 problems[entry] = "refused: unknown transaction"
@@ -436,6 +441,9 @@ class Investigation:
                 elif "more than 50 documents" in str(exc):
                     self._refuse(entry, "too broad: more than 50 documents")
                     problems[entry] = "refused: too broad"
+                elif re.match(r"HTTP (400|403|404|422) from POST", str(exc)):  # a plain refusal of this one entry
+                    self._refuse(entry, f"refused: {str(exc)[:160]}")
+                    problems[entry] = f"refused: {str(exc)[:120]}"
                 else:
                     raise
             record = next((r for r in reversed(self.gateway.log()) if entry in r.get("entry_ids", [])), None)
@@ -555,6 +563,8 @@ class Investigation:
             results.append(result)
             if on_step is not None:
                 on_step(result)
+            if self.stop_reason.startswith("unit cap"):
+                break
         if max_steps is not None and len(results) >= max_steps and not self.stop_reason:
             self.stop_reason = f"max steps ({max_steps}) done"
         return results

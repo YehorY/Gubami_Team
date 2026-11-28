@@ -158,7 +158,7 @@ def _gaps(c: CaseFile, h: Hypothesis, order: list[str], held: HeldLike, held_kin
         kind, subject = str(req.get("kind") or ""), str(req.get("subject_person") or "")
         if not kind or not subject or kind in (held_kinds or {}).get(f"person:{subject}", set()):
             continue
-        key = f"{c.person_id}|{c.hypothesis_id}|{kind}|{subject}"
+        key = f"document|{kind}|{subject}"  # parked per requested document, whichever cases want it
         if parked.get(key, 0) >= GAP_LIMIT or person_entries is None:
             continue
         entries = [e for e in person_entries(subject) if not held.held(e)]
