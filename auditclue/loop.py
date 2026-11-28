@@ -40,6 +40,7 @@ from auditclue.models import Lead
 from auditclue.people import PeopleGraph
 from auditclue.roles import established, resolved
 from auditclue.selector import Choice, Signals, Strategy, batch as select_batch, ranking, subject_key, why_stopped
+from auditclue.selector import BREAKER_UNITS, breaker_state, choice_breaker_key, unit_productive
 
 STEPS_LOG = "steps.jsonl"
 REFUSED_LOG = "refused.jsonl"
@@ -67,6 +68,8 @@ class StepResult(BaseModel):
     units_used: int = 0
     timing: dict[str, float] = Field(default_factory=dict)
     progress: dict[str, int] = Field(default_factory=dict)  # status_changes, mismatches_added, person_links_added
+    unit_outcomes: list[dict] = Field(default_factory=list)  # task 39: {entry_id, key, productive} per requested unit
+    probe: bool = False  # task 39: this batch was the probe batch
     dry_run: bool = False
     at: str = ""
 
@@ -87,7 +90,8 @@ class Investigation:
                  llm=None, dry_run: bool = False, allow_final: bool = False, seed: int = 0, db=None,
                  transport=None, extra_leads: list[Lead] | None = None, batch: int = 1,
                  export_dir: Path | None = None, dry_batches: int = DRY_BATCHES, sweep_budget: int = 0,
-                 prune_cases: bool = True):
+                 prune_cases: bool = True, cover_budget: int = 0, probe: bool = False,
+                 breaker_units: int = BREAKER_UNITS):
         from auditclue.pbc import PbcGateway
 
         if dataset == "final" and not allow_final and not dry_run:
@@ -131,6 +135,15 @@ class Investigation:
         self.sweep: list[dict] = []  # unregistered payees that are no lead (`sweep_candidates`)
         self.entry_family: dict[str, str] = {}
         self.entry_date: dict[str, str] = {}
+        # task 39: coverage tier, reversal netting, circuit breakers, probe
+        self.cover_budget = max(0, int(cover_budget))  # T_COVER requests allowed over the dataset's life
+        self.cover_used = self._load_tier_used("T_COVER")
+        self.cover_strata: list[dict] = []
+        self.cover_notes: list[str] = []
+        self.reversed: dict[str, str] = {}
+        self.probe = probe
+        self._probing = False
+        self.breaker_units = int(breaker_units)
 
     # ------------------------------------------------------------ helpers
 
@@ -244,6 +257,48 @@ class Investigation:
             used += sum(1 for c in row.get("choices") or [] if c.get("tier") == "T4" and c.get("entry_id") in requested)
         return used
 
+    def _load_tier_used(self, tier: str) -> int:
+        """Requests of one tier made so far, from the step log (task 39: T_COVER)."""
+        used = 0
+        for row in self._log_lines():
+            if row.get("type", "step") != "step":
+                continue
+            requested = set(row.get("requested") or [])
+            used += sum(1 for c in row.get("choices") or [] if c.get("tier") == tier and c.get("entry_id") in requested)
+        return used
+
+    def _load_coverage(self) -> None:
+        """Task 39: the ledger strata for T_COVER and the clean reversal pairs (`auditclue.cover`); a failure is a
+        note (the tiers then work without coverage or netting)."""
+        try:
+            from auditclue import cover
+
+            found = cover.coverage_inputs(self.db, self.people)
+            self.cover_strata, self.reversed = found["strata"], found["reversed"]
+            self.cover_notes = list(found["notes"]) + [
+                f"{len(found['reversed'])} entries cleanly reversed are not requested by T2/T_COVER; "
+                f"{len(found['kept'])} revenue reversal(s) across a period end kept"]
+        except Exception as exc:  # noqa: BLE001
+            self.cover_strata, self.reversed = [], {}
+            self.notes.append(f"selector: coverage strata not loaded ({type(exc).__name__}: {str(exc)[:160]})")
+
+    def unit_events(self) -> list[dict]:
+        """Task 39: per requested unit {key, productive, entry_id} in order, and {unpause: key} lines."""
+        out = []
+        for row in self._log_lines():
+            if row.get("type") == "unpause":
+                out.append({"unpause": row.get("key")})
+            elif row.get("type", "step") == "step":
+                out += [dict(u) for u in row.get("unit_outcomes") or []]
+        return out
+
+    def paused(self) -> dict[str, str]:
+        return breaker_state(self.unit_events(), self.breaker_units)
+
+    def unpause(self, key: str) -> None:
+        """Resume a paused finder or tier (a human decision, logged)."""
+        self._append_line({"type": "unpause", "key": key, "at": _now()})
+
     def _load_signals(self) -> None:
         """The free inputs of the selector beyond the leads: per-entry flags below a finder's lead threshold, the payee
         sweep list and each entry's ledger source and date. A failure is a note; the tiers then work on the leads."""
@@ -305,7 +360,9 @@ class Investigation:
         kinds, learned = self.family_kinds()
         return Signals(entry_flags=self.entry_flags, sweep=self.sweep,
                        sweep_budget=max(0, self.sweep_budget - self.sweep_used), entry_family=self.entry_family,
-                       entry_date=self.entry_date, family_kinds=kinds, learned_families=learned)
+                       entry_date=self.entry_date, family_kinds=kinds, learned_families=learned,
+                       cover=self.cover_strata, cover_budget=max(0, self.cover_budget - self.cover_used),
+                       reversed=self.reversed, paused=self.paused())
 
     def _load_parked(self) -> dict[str, int]:
         counts: dict[str, int] = {}
@@ -413,7 +470,7 @@ class Investigation:
 
     def _meta(self) -> dict:
         return {"dataset": self.dataset, "strategy": self.strategy, "seed": self.seed, "unit_cap": self.gateway.unit_cap,
-                "sweep_budget": self.sweep_budget,
+                "sweep_budget": self.sweep_budget, "cover_budget": self.cover_budget,
                 "llm": self.llm is not None}
 
     def _log_lines(self) -> list[dict]:
@@ -479,6 +536,8 @@ class Investigation:
             self.leads += self.extra_leads
         with self._timed(timing, "signals"):
             self._load_signals()
+        with self._timed(timing, "coverage"):
+            self._load_coverage()
         with self._timed(timing, "motives"):
             self._load_motives()
         with self._timed(timing, "download"):
@@ -503,13 +562,20 @@ class Investigation:
         found = self._choose(1)
         return found[0] if found else None
 
+    def probe_due(self) -> bool:
+        """Task 39: the probe batch is due when asked for and no batch of this dataset was a probe or bought yet."""
+        return self.probe and not any(r.get("probe") or r.get("requested") for r in self._log_lines()
+                                      if r.get("type", "step") == "step")
+
     def _choose(self, n: int) -> list[Choice]:
         """Up to n choices, each for a different hypothesis, in tier order (`auditclue.selector.batch`)."""
+        self._probing = self.probe_due() and not self._dry_held
         held = self._held()
         kinds = self.held_kinds()
         signals = self.signals()
         out = select_batch(self.leads, self.cases, held, n, strategy=self.strategy, seed=self.seed, held_kinds=kinds,
-                           person_entries=self.person_entries, parked=dict(self.parked), signals=signals)
+                           person_entries=self.person_entries, parked=dict(self.parked), signals=signals,
+                           probe=self._probing)
         if not out:
             self.stop_reason = why_stopped(self.leads, self.cases, held, held_kinds=kinds,
                                            person_entries=self.person_entries, parked=self.parked, signals=signals)
@@ -589,6 +655,7 @@ class Investigation:
         self._append_line({"type": "intent", "step": number, "at": _now(), **self._meta(), "choice": choice_rows[0],
                            "choices": choice_rows, "units_before": units_before, "ranking_before": before_rank})
         before = self._statuses()
+        cases_before = list(self.cases)
         known_docs = {f.document_id for f in self.facts}
         known_facts = {f.fact_id for f in self.facts}
         known_mismatches = {(m.check, m.description) for m in self.mismatches}
@@ -625,6 +692,9 @@ class Investigation:
                 self.parked[c.gap_key] = self.parked.get(c.gap_key, 0) + 1
             if c.tier == "T4" and c.entry_id in requested:
                 self.sweep_used += 1
+            if c.tier == "T_COVER" and c.entry_id in requested:
+                self.cover_used += 1
+        outcomes = self._unit_outcomes(choices, requested, cases_before)
         after = self._statuses()
         changes = []
         for key, case in after.items():
@@ -653,11 +723,25 @@ class Investigation:
                             new_facts=len({f.fact_id for f in self.facts} - known_facts), mismatches_added=added,
                             ranking_before=before_rank, ranking_after=after_rank, status_changes=changes,
                             units_before=units_before, units_used=self.gateway.units_used(), timing=timing, at=_now(),
-                            meta=self._meta(), progress=progress)
+                            meta=self._meta(), progress=progress, unit_outcomes=outcomes,
+                            probe=self._probing)
         self._log_step(result)
         with self._timed(result.timing, "export"):
             self.export()
         return result
+
+    def _unit_outcomes(self, choices: list[Choice], requested: list[str], cases_before: list[CaseFile]) -> list[dict]:
+        """Task 39: per requested unit, whether its documents produced an established contradiction or a new own-act
+        fact on any case (`auditclue.selector.unit_productive`), keyed for the circuit breaker."""
+        docs: dict[str, set[str]] = {}
+        for record in self.gateway.log():
+            entries = record.get("entry_ids") or []
+            if len(entries) == 1:
+                docs.setdefault(entries[0], set()).update(d.get("document_id") for d in record.get("documents") or [])
+        facts = {f.fact_id: f for f in self.facts}
+        return [{"entry_id": c.entry_id, "key": choice_breaker_key(c),
+                 "productive": unit_productive(docs.get(c.entry_id, set()), cases_before, self.cases, facts)}
+                for c in choices if c.entry_id in requested]
 
     def _progress(self, before: dict, after: dict, changes: list[dict], known_facts: set[str],
                   known_mismatches: set) -> dict[str, int]:

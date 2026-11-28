@@ -93,7 +93,8 @@ def _investigation(args: argparse.Namespace, *, spend: bool = False):
                          llm=llm, dry_run=dry_run, allow_final=getattr(args, "allow_final", False),
                          seed=getattr(args, "seed", 0), batch=getattr(args, "batch", 1),
                          export_dir=_export_dir(args) if spend else None,
-                         dry_batches=getattr(args, "dry_batches", 3), sweep_budget=getattr(args, "sweep_budget", 0))
+                         dry_batches=getattr(args, "dry_batches", 3), sweep_budget=getattr(args, "sweep_budget", 0),
+                         cover_budget=getattr(args, "cover_budget", 0), probe=getattr(args, "probe", False))
 
 
 def _export_dir(args: argparse.Namespace) -> Path | None:
@@ -167,6 +168,9 @@ def _print_state(inv) -> None:
         print(f"entries the API refused: {state['refused']}")
     if state["stop_reason"]:
         print("stopped:", state["stop_reason"])
+    paused = inv.paused() if hasattr(inv, "paused") else {}  # task 39: circuit breakers
+    for why in sorted(paused.values()):
+        print(why)
 
 
 def cmd_prepare(args: argparse.Namespace) -> None:
@@ -207,6 +211,7 @@ def cmd_step(args: argparse.Namespace) -> None:
     from auditclue.pbc import PbcError
 
     inv = _investigation(args, spend=True)
+    _unpause(inv, args)
     try:
         _print_timing(inv.prepare())
         result = inv.step()
@@ -229,6 +234,7 @@ def cmd_run(args: argparse.Namespace) -> None:
     inv = _investigation(args, spend=True)
     print(f"verify server usage before raising the cap: the cap ({args.unit_cap}) is checked against the local log "
           f"only (GET /api/{args.dataset}/usage shows what the server counted)")
+    _unpause(inv, args)
     try:
         _print_timing(inv.prepare())
         inv.run(max_steps=args.max_steps, on_step=_print_step)
@@ -257,6 +263,39 @@ def _justification_lines(choice) -> list[str]:
     return lines
 
 
+def _print_coverage(inv, signals) -> None:  # task 39
+    strata = getattr(inv, "cover_strata", None) or []
+    print(f"  coverage strata: {len(strata)}; budget {getattr(inv, 'cover_budget', 0)} "
+          f"({getattr(inv, 'cover_used', 0)} used)" + "".join(f", {s['key']} {s['size']}" for s in strata))
+    for note in getattr(inv, "cover_notes", None) or []:
+        print(f"    note: {note}")
+    for why in sorted(signals.paused.values()):
+        print(f"  {why}")
+
+
+def _print_people(inv) -> None:  # task 39: per-person rollup, for humans (the tiers do not read it)
+    from auditclue.cover import people_rollup
+    from auditclue.selector import Signals, _entry_flags
+
+    rows = people_rollup(inv.db, inv.people, inv.leads, _entry_flags(inv.leads, Signals(
+        entry_flags=inv.entry_flags, sweep=inv.sweep)))
+    print(f"people ({len(rows)}; distinct weak signals, acts outside their department, senior journals):")
+    for i, r in enumerate(rows, start=1):
+        print(f"{i:2}. {r['name'] or r['person_id']} ({r['person_id']}, {r['title']}, {r['department']}) score "
+              f"{r['score']}: {r['weak_flags']} finder(s) {', '.join(r['finders'][:6]) or '-'}; outside department "
+              f"{r['outside_department']}; senior journals {r['senior_journals']}; best entry {r['best_entry'] or '-'}"
+              f" ({r['why']})")
+
+
+def _unpause(inv, args) -> None:
+    keys = getattr(args, "unpause", None) or []
+    if not keys or getattr(inv, "dry_run", True):
+        return
+    for key in keys:
+        inv.unpause(key)
+        print(f"unpaused {key}")
+
+
 def cmd_plan(args: argparse.Namespace) -> None:
     from auditclue.selector import budget, plan, skipped
 
@@ -264,11 +303,13 @@ def cmd_plan(args: argparse.Namespace) -> None:
     try:
         inv.prepare()
         signals = inv.signals()
+        if getattr(args, "people", False):
+            _print_people(inv)
         for strategy in args.strategy or ["utility", "static", "random"]:
             print(f"== {strategy}")
             chosen = plan(inv.leads, inv.cases, inv._held(), args.n, strategy=strategy, seed=args.seed,
                           held_kinds=inv.held_kinds(), person_entries=inv.person_entries, parked=inv.parked,
-                          signals=signals, batch_size=args.batch)
+                          signals=signals, batch_size=args.batch, probe=getattr(args, "probe", False) and inv.probe_due())
             for i, choice in enumerate(chosen, start=1):
                 tier = f"{choice.tier} " if choice.tier else ""
                 print(f"{i:2}. {tier}{choice.entry_id} score {choice.score:.3f}: {choice.reason}")
@@ -277,11 +318,12 @@ def cmd_plan(args: argparse.Namespace) -> None:
             if strategy != "utility":
                 continue
             print("budget (one unit per entry; T3 grows as documents arrive, T4 needs --sweep-budget):")
-            for row in budget(chosen):
+            for row in budget(chosen, cover=True):
                 print(f"  {row['tier']} {row['name']}: {row['targets']} target(s), {row['units']} unit(s)")
             sweep = sum(1 for r in inv.sweep if r.get("lookalike") is None)
             print(f"  payee sweep list: {sweep} unexplained unregistered payee(s); budget {inv.sweep_budget} "
                   f"({inv.sweep_used} used)")
+            _print_coverage(inv, signals)
             if args.show_skipped:
                 rows = skipped(inv.leads, inv.cases, inv._held(), held_kinds=inv.held_kinds(), signals=signals,
                                planned=chosen)
@@ -741,6 +783,13 @@ def _investigation_parsers(commands) -> None:
         sub.add_argument("--batch", type=int, default=5, help="entries requested per step before one rebuild "
                                                                "(each for a different hypothesis; 1 = one at a time)")
         sub.add_argument("--export-dir", type=Path, help="run directory for the API server (default: out/<dataset>)")
+        sub.add_argument("--cover-budget", type=int, default=0, help="coverage requests (tier T_COVER: entries no "
+                                                                     "finder flags, per ledger stratum) allowed over "
+                                                                     "the dataset's life (default 0)")
+        sub.add_argument("--probe", action="store_true", help="the first batch of the dataset buys one entry per "
+                                                              "scheme family (at most 8)")
+        sub.add_argument("--unpause", action="append", default=[], metavar="FINDER",
+                         help="resume a finder or tier the circuit breaker paused (logged; repeatable)")
         sub.add_argument("--sweep-budget", type=int, default=0, help="payee-sweep requests allowed over the dataset's "
                                                                      "life (tier T4; default 0 = no sweep)")
         sub.add_argument("--no-export", action="store_true", help="do not write the run directory")
@@ -763,6 +812,11 @@ def _investigation_parsers(commands) -> None:
     plan_parser.add_argument("--batch", type=int, default=5, help="plan in batches of this size (as `run --batch`)")
     plan_parser.add_argument("--sweep-budget", type=int, default=0, help="payee-sweep requests to plan (tier T4)")
     plan_parser.add_argument("--show-skipped", action="store_true", help="list the leads that are not bought, and why")
+    plan_parser.add_argument("--cover-budget", type=int, default=0, help="coverage requests to plan (tier T_COVER)")
+    plan_parser.add_argument("--probe", action="store_true", help="plan the first batch as the probe batch (one "
+                                                                   "entry per scheme family, at most 8)")
+    plan_parser.add_argument("--people", action="store_true", help="list the 15 people with the most distinct weak "
+                                                                    "signals (free; not used by the tiers)")
     plan_parser.set_defaults(func=cmd_plan)
     cases_parser = commands.add_parser("cases", help="case files with components, counters, gaps (free)")
     cases_parser.add_argument("dataset", choices=DATASETS)
