@@ -2174,3 +2174,12 @@ def test_related_facts_index_equals_checking_every_fact():
         docs = {f.document_id for f in facts if entry_set & set(f.entry_ids)}
         brute = [f for f in facts if f.document_id in docs or matches_subject(f.counterparty, sid, sname)]
         assert related_facts(list(entries), sid, sname, facts) == brute
+
+
+def test_related_facts_index_follows_a_list_changed_in_place():
+    from auditclue.roles import related_facts
+
+    facts = l1_facts()
+    first = related_facts([W1], "", "", facts)
+    facts[0] = lf("d18-new", "wire_instruction", "field", "Note", entries=(W1,), cp="WIRE-917", value="x")
+    assert related_facts([W1], "", "", facts) != first and facts[0] in related_facts([W1], "", "", facts)

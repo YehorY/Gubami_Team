@@ -96,10 +96,59 @@ def matches_subject(text: str | None, subject_id: str, subject_name: str) -> boo
 
 
 def related_facts(entry_ids: list[str], subject_id: str, subject_name: str, facts: list[Fact]) -> list[Fact]:
-    """Facts of any document returned for a hypothesis entry, plus facts naming the subject."""
-    entries = set(entry_ids)
-    docs = {f.document_id for f in facts if entries & set(f.entry_ids)}
-    return [f for f in facts if f.document_id in docs or matches_subject(f.counterparty, subject_id, subject_name)]
+    """Facts of any document returned for a hypothesis entry, plus facts naming the subject. The fact list is indexed
+    once (per list object) and reused for every hypothesis: same result, in the same order, as checking every fact."""
+    index = _RelatedIndex.of(facts)
+    return index.related(entry_ids, subject_id, subject_name)
+
+
+class _RelatedIndex:
+    """Entry -> fact positions of their documents, and counterparty forms -> fact positions, for `related_facts`."""
+
+    _last: "_RelatedIndex | None" = None
+
+    def __init__(self, facts: list[Fact]):
+        self.facts, self.snapshot = facts, list(facts)  # the snapshot keeps the indexed fact objects alive
+        doc_positions: dict[str, list[int]] = {}
+        self.entry_docs: dict[str, set[str]] = {}
+        self.exact: dict[str, list[int]] = {}  # normalise(counterparty) -> positions
+        self.ref: dict[str, list[int]] = {}  # ref_id(counterparty) -> positions
+        self.bare: dict[str, list[int]] = {}  # normalise(counterparty without a trailing "(...)") -> positions
+        for i, f in enumerate(facts):
+            doc_positions.setdefault(f.document_id, []).append(i)
+            for e in f.entry_ids:
+                self.entry_docs.setdefault(e, set()).add(f.document_id)
+            text = f.counterparty
+            if text:
+                self.exact.setdefault(normalise(text), []).append(i)
+                rid = ref_id(text)
+                if rid:
+                    self.ref.setdefault(rid, []).append(i)
+                self.bare.setdefault(normalise(re.sub(r"\s*\([^()]*\)\s*$", "", text)), []).append(i)
+        self.doc_positions = doc_positions
+
+    @classmethod
+    def of(cls, facts: list[Fact]) -> "_RelatedIndex":
+        last = cls._last
+        # reused only for the very same list holding the very same fact objects (a list changed in place is re-indexed)
+        if last is None or last.facts is not facts or len(last.snapshot) != len(facts) \
+                or any(a is not b for a, b in zip(last.snapshot, facts)):
+            cls._last = last = cls(facts)
+        return last
+
+    def related(self, entry_ids, subject_id: str, subject_name: str) -> list[Fact]:
+        positions: set[int] = set()
+        for e in set(entry_ids):
+            for doc in self.entry_docs.get(e, ()):
+                positions.update(self.doc_positions[doc])
+        if subject_id or subject_name:  # the same tests as `matches_subject`
+            if subject_id:
+                positions.update(self.exact.get(normalise(subject_id), ()))
+                positions.update(self.ref.get(subject_id, ()))
+            if subject_name:
+                positions.update(self.exact.get(normalise(subject_name), ()))
+                positions.update(self.bare.get(normalise(subject_name), ()))
+        return [self.facts[i] for i in sorted(positions)]
 
 
 def established(fact: Fact) -> bool:

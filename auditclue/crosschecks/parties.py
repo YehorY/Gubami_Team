@@ -110,7 +110,15 @@ def _owned_supplier(ctx: Context, pid: str, *docs) -> list:
 
 
 def _entity_ids(ctx: Context, registry_doc: str) -> set[str]:
-    """IDs of the party a registry extract is about: master records quoting its registration number."""
+    """IDs of the party a registry extract is about: master records quoting its registration number (computed once per
+    registry document and run)."""
+    cache = ctx._cached("entity_ids", dict)
+    if registry_doc not in cache:
+        cache[registry_doc] = _entity_ids_uncached(ctx, registry_doc)
+    return set(cache[registry_doc])
+
+
+def _entity_ids_uncached(ctx: Context, registry_doc: str) -> set[str]:
     facts = ctx.doc_facts(registry_doc)
     refs = {f.counterparty for f in facts if f.counterparty}
     numbers = {f.value for f in facts if f.kind == "field" and not f.details and f.value in refs}
@@ -125,7 +133,16 @@ def _entity_ids(ctx: Context, registry_doc: str) -> set[str]:
 
 
 def _first_payment(ctx: Context, entity: str, ids: set[str]) -> tuple[date | None, str]:
-    """The earliest payment to the entity in the documents held or the ledger, and where it was seen."""
+    """The earliest payment to the entity in the documents held or the ledger, and where it was seen (computed once per
+    entity and ids per run)."""
+    cache = ctx._cached("first_payment", dict)
+    key = (entity, frozenset(ids))
+    if key not in cache:
+        cache[key] = _first_payment_uncached(ctx, entity, ids)
+    return cache[key]
+
+
+def _first_payment_uncached(ctx: Context, entity: str, ids: set[str]) -> tuple[date | None, str]:
     wanted = normalise(entity)
     found = [(p.day, f"the first payment in the documents held ({p.entry or p.document_id})") for p in ctx.payments()
              if p.day and p.source != "account_record" and (p.payee_key in ids or normalise(p.payee_name or "") == wanted)]
@@ -145,6 +162,15 @@ def _first_payment(ctx: Context, entity: str, ids: set[str]) -> tuple[date | Non
 
 
 def _onboarding(ctx: Context, ids: set[str]) -> date | None:
+    """The earliest onboarding date on documents about these party IDs (computed once per ids per run)."""
+    cache = ctx._cached("onboarding", dict)
+    key = frozenset(ids)
+    if key not in cache:
+        cache[key] = _onboarding_uncached(ctx, ids)
+    return cache[key]
+
+
+def _onboarding_uncached(ctx: Context, ids: set[str]) -> date | None:
     days = []
     for doc in ctx.by_doc:
         facts = ctx.doc_facts(doc)
