@@ -314,3 +314,88 @@ def test_copies_of_one_invoice_count_once(item_master):
     copy = [f.model_copy(update={"document_id": "d-copy"}) for f in invoice("PO-71", "E71", "INV-71")]
     found, _ = run(facts + copy, B1, db=item_master)
     assert all(not m.persons for m in found)
+
+
+# --- B2: one receipt claimed twice ----------------------------------------------------------------
+
+B2 = "receipt_claimed_twice"
+
+
+def claim(ref, entry, pid, lines, *, submitted="2025-05-02", approver="p-24"):
+    doc, e = f"d-cl-{ref}", (entry,)
+    facts = [F(doc, "claimed_by", "Claimant", kind_of="claim_form", entries=e, name=NAME[pid], pid=pid, cp=ref),
+             F(doc, "date", "Submitted on", kind_of="claim_form", entries=e, cp=ref, value=submitted, day=submitted),
+             F(doc, "approved_by", "Approved by", kind_of="claim_form", entries=e, name=NAME[approver], pid=approver,
+               cp=ref)]
+    for i, (merchant, day, amount) in enumerate(lines, 1):
+        facts.append(F(doc, "amount", "Claimed", kind_of="claim_form", entries=e, name=NAME[pid], pid=pid, cp=merchant,
+                       value=amount, day=day, loc=f"lines 1 row {i} col Claimed",
+                       details={"Line": str(i), "Merchant": merchant, "Expense date": day, "Claimed": amount}))
+    return facts
+
+
+def receipt(doc, entries, merchant, day, total, number):
+    e = tuple(entries)
+    facts = [F(doc, "issuer", "Issuer", kind_of="expense_receipt", entries=e, name=merchant, cp=number or doc),
+             F(doc, "date", "Date", kind_of="expense_receipt", entries=e, cp=number or doc, value=day, day=day),
+             F(doc, "amount", "Total", kind_of="expense_receipt", entries=e, cp=number or doc, value=total)]
+    if number:
+        facts.append(F(doc, "field", "Receipt No.", kind_of="expense_receipt", entries=e, cp=number, value=number))
+    return facts
+
+
+MEAL = ("Corran Grill", "2025-04-11", "86.40")
+
+
+def test_same_receipt_number_on_two_claims_of_one_person():
+    facts = claim("EC-31", "E31", "p-25", [MEAL], submitted="2025-04-15") + receipt("d-r1", ["E31"], *MEAL, "R-5501")
+    facts += claim("EC-38", "E38", "p-25", [MEAL], submitted="2025-05-20") + receipt("d-r2", ["E38"], *MEAL, "R-5501")
+    found, _ = run(facts, B2)
+    assert len(found) == 1
+    m = found[0]
+    assert m.persons == ["p-25"]
+    assert m.person_components["p-25"]["benefit"] is True
+    assert m.severity_components["contradiction"] > 0
+    assert m.entry_ids == ["E38"] and "E31" in m.context_entry_ids
+    assert "p-24" in m.context_persons
+
+
+def test_one_receipt_document_on_claims_of_two_people_names_the_later_claimant():
+    facts = claim("EC-31", "E31", "p-25", [MEAL], submitted="2025-04-15")
+    facts += claim("EC-40", "E40", "p-21", [MEAL], submitted="2025-04-30")
+    facts += receipt("d-r1", ["E31", "E40"], *MEAL, None)
+    m = run(facts, B2)[0][0]
+    assert m.persons == ["p-21"]
+    assert "p-25" in m.context_persons
+
+
+def test_two_meals_at_the_same_merchant_and_amount_on_different_dates_are_quiet():
+    other = ("Corran Grill", "2025-04-18", "86.40")
+    facts = claim("EC-31", "E31", "p-25", [MEAL]) + receipt("d-r1", ["E31"], *MEAL, "R-5501")
+    facts += claim("EC-38", "E38", "p-25", [other]) + receipt("d-r2", ["E38"], *other, "R-5502")
+    assert run(facts, B2)[0] == []
+
+
+def test_same_merchant_date_and_amount_with_different_receipt_numbers_is_quiet():
+    facts = claim("EC-31", "E31", "p-25", [MEAL]) + receipt("d-r1", ["E31"], *MEAL, "R-5501")
+    facts += claim("EC-38", "E38", "p-21", [MEAL]) + receipt("d-r2", ["E38"], *MEAL, "R-5502")
+    assert run(facts, B2)[0] == []
+
+
+def test_repaid_second_claim_is_explained():
+    facts = claim("EC-31", "E31", "p-25", [MEAL], submitted="2025-04-15") + receipt("d-r1", ["E31"], *MEAL, "R-5501")
+    facts += claim("EC-38", "E38", "p-25", [MEAL], submitted="2025-05-20") + receipt("d-r2", ["E38"], *MEAL, "R-5501")
+    facts += [F("d-adj", "field", "Claim", kind_of="claim_adjustment_note", entries=("E44",), cp="ADJ-1", value="EC-38"),
+              F("d-adj", "amount", "Repaid", kind_of="claim_adjustment_note", entries=("E44",), cp="ADJ-1",
+                value="86.40")]
+    m = run(facts, B2)[0][0]
+    assert m.severity_hint <= 0.35
+    assert m.person_components["p-25"]["benefit"] is False
+
+
+def test_two_identical_lines_of_one_claim_with_one_receipt_is_unresolved():
+    facts = claim("EC-31", "E31", "p-25", [MEAL, MEAL]) + receipt("d-r1", ["E31"], *MEAL, "R-5501")
+    m = run(facts, B2)[0][0]
+    assert m.severity_components["unresolved"]
+    assert m.severity_components["conduct_only"] is True
+    assert m.severity_hint <= 0.3

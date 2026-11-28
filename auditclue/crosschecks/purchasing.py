@@ -596,3 +596,124 @@ def invoice_price_above_standard(ctx: Context) -> list[Mismatch]:
                          doc_context=False, counterparties=[inv.label or ""], scheme_entries=ctx.doc_entries(inv.doc))
         found.append(m)
     return found
+
+
+# --- B2: one receipt claimed twice ------------------------------------------------------------------
+
+B2 = "receipt_claimed_twice"
+
+
+def _receipt_identity(ctx: Context, doc: str) -> tuple | None:
+    """(number, merchant, date, total) of a held receipt; number None when the receipt shows none."""
+    from auditclue.crosschecks.amounts import _receipt_total
+
+    facts = ctx.doc_facts(doc)
+    merchant = next((normalise(f.subject_name) for f in facts if f.kind == "issuer" and f.subject_name), None)
+    day = next((d for f in facts if f.kind == "date" and not f.details and (d := fact_date(f))), None)
+    total, _ = _receipt_total(ctx, doc)
+    number = next((f.value.strip() for f in facts if f.kind == "field" and not f.details and f.value
+                   and RECEIPT_NO_LABEL.search(f.label or "")), None)
+    if merchant is None or day is None or total is None:
+        return None
+    return number, merchant, day, total
+
+
+def _submitted(ctx: Context, doc: str) -> date | None:
+    return next((d for f in ctx.doc_facts(doc) if f.kind == "date" and not f.details
+                 and re.search(r"submit|claim", f.label or "", re.I) and (d := fact_date(f))), None)
+
+
+@crosscheck(B2, needs=(("claimed_by",), ("issuer",), ("amount",)),
+            summary="One receipt (same number, merchant, date and total) is claimed on two claim lines.")
+def receipt_claimed_twice(ctx: Context) -> list[Mismatch]:
+    """The same receipt - one held receipt document, or two held receipts with the same receipt number, merchant,
+    date and total - is paired with two claim lines (two claims, or two lines of one claim)."""
+    from auditclue.crosschecks.amounts import _line_amounts, _pair_receipts, _repayments
+
+    uses: dict[tuple, list] = defaultdict(list)  # identity -> [(claim doc, line, receipt doc, claimant fact)]
+    unnumbered: dict[tuple, set[str]] = defaultdict(set)
+    seen = set()
+    for claimant in ctx.by_kind.get("claimed_by", []):
+        doc = claimant.document_id
+        if doc in seen:
+            continue
+        seen.add(doc)
+        for line, receipt in _pair_receipts(ctx, doc, _line_amounts(ctx, doc)):
+            ident = _receipt_identity(ctx, receipt)
+            if ident is None:
+                continue
+            number, merchant, day, total = ident
+            key = ("number", number, merchant, day, total) if number else ("doc", receipt)
+            if not number:
+                unnumbered[(merchant, day, total)].add(receipt)
+            uses[key].append((doc, line, receipt, claimant))
+    found = []
+    for doc in seen:  # two identical lines of one claim with only one receipt held for them: unresolved
+        lines = _line_amounts(ctx, doc)
+        paired = {id(line) for line, _ in _pair_receipts(ctx, doc, lines)}
+        groups = defaultdict(list)
+        for line in lines:
+            groups[(normalise(line.counterparty or ""), fact_date(line), to_amount(line.value))].append(line)
+        for (merchant, day, amount), same in groups.items():
+            if len(same) < 2 or not merchant or day is None or sum(id(x) in paired for x in same) != 1:
+                continue
+            claimant = next(f for f in ctx.by_kind.get("claimed_by", []) if f.document_id == doc)
+            pid = ctx.resolve(claimant)
+            text = (f"Unresolved: claim {claimant.counterparty or doc} has {len(same)} lines for {same[0].counterparty} on "
+                    f"{day} of {money(amount)} each, but only one receipt for them is held; request the claim's receipts "
+                    f"before treating it as one receipt claimed twice.")
+            m = ctx.mismatch(B2, same + [claimant], text, Severity(conduct=0.3), INNOCENT_RECEIPT + [MISSING],
+                             persons=[(pid, "claimed_by")] if pid else [], auto_persons=False, doc_context=False,
+                             counterparties=[claimant.counterparty or doc], scheme_entries=ctx.doc_entries(doc))
+            m.severity_components["unresolved"] = "second receipt not held"
+            m.severity_components["request_entry_id"] = next(iter(ctx.doc_entries(doc)), None)
+            found.append(m)
+    for (merchant, day, total), receipts in unnumbered.items():
+        if len(receipts) > 1:
+            ctx.note(B2, f"{len(receipts)} held receipts from {merchant} on {day} for {money(total)} carry no receipt "
+                         f"number, so whether they are one receipt or two is not shown")
+    for key, rows in uses.items():
+        distinct = list(dict.fromkeys((doc, row_key(line)) for doc, line, _, _ in rows))
+        if len(distinct) < 2:
+            continue
+        rows = sorted(rows, key=lambda r: (_submitted(ctx, r[0]) or date.max, r[3].counterparty or "", r[1].locator))
+        first, later = rows[0], rows[1:]
+        claimants = [ctx.resolve(r[3]) for r in rows]
+        number = key[1] if key[0] == "number" else None
+        merchant = next((f.subject_name for f in ctx.doc_facts(first[2]) if f.kind == "issuer"), "the merchant")
+        total = _receipt_identity(ctx, first[2])[3]
+        claims = ", ".join(f"{r[3].counterparty or r[0]} line {r[1].details.get('Line') or '?'} "
+                           f"({money(to_amount(r[1].value) or Decimal(0))})" for r in rows)
+        text = (f"Receipt {number or first[2]} from {merchant} dated {fact_date(first[1]) or '?'} for {money(total)} is "
+                f"claimed {len(distinct)} times: {claims}")
+        severity = Severity(contradiction=0.7)
+        repaid = [f for r in later for f in _repayments(ctx, r[0], r[3].counterparty)
+                  if (a := to_amount(f.value)) is not None and a >= (to_amount(r[1].value) or Decimal(0))]
+        if repaid:
+            text += f"; a later document naming the claim records {money(to_amount(repaid[0].value))}"
+            severity.explained = True
+        persons, context, personal = [], [], {}
+        for r, pid in zip(rows, claimants):
+            if not pid:
+                continue
+            if r in later:
+                persons.append((pid, "claimed_again"))
+                personal[pid] = {"benefit": not severity.explained}
+            elif pid not in {c for c, _ in persons}:
+                context.append((pid, "claimed_first"))
+        if claimants[0] and claimants[0] in {p for p, _ in persons}:
+            text += f"; both claims are by {ctx.describe(claimants[0])}"
+        elif persons:
+            text += ("; claimed first by " + (ctx.describe(claimants[0]) if claimants[0] else "an unidentified claimant")
+                     + ", then by " + ", ".join(ctx.describe(p) for p, _ in persons))
+        approvers = [(f_pid, "approved_claim") for r in rows for f in ctx.actors(r[0])
+                     if f.kind == "approved_by" and (f_pid := ctx.resolve(f))]
+        facts = [r[1] for r in rows] + [r[3] for r in rows] + [f for r in rows for f in ctx.doc_facts(r[2])
+                                                                 if f.kind == "field" and RECEIPT_NO_LABEL.search(f.label or "")]
+        facts += repaid
+        scheme = [e for r in later for e in ctx.doc_entries(r[0])]
+        found.append(ctx.mismatch(B2, facts, text + ".", severity, INNOCENT_RECEIPT, persons=persons,
+                                  context=context + approvers, auto_persons=False, doc_context=False,
+                                  counterparties=[merchant, number or first[2]], scheme_entries=scheme,
+                                  person_components=personal))
+    return found
