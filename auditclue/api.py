@@ -379,7 +379,7 @@ def _served_type(declared: str | None, path: Path) -> str:
     return main if main in SERVED_TYPES else "application/octet-stream"
 
 
-def _file_response(path: Path, declared_type: str | None, inline: bool) -> Response:
+def _file_response(path: Path, declared_type: str | None, inline: bool, content: bytes | None = None) -> Response:
     main = _served_type(declared_type, path)
     if inline and main == "text/csv":
         main = "text/plain"  # browsers download text/csv; ?inline=1 lets an iframe show it
@@ -392,7 +392,7 @@ def _file_response(path: Path, declared_type: str | None, inline: bool) -> Respo
     }
     if main != "application/pdf":
         headers["Content-Security-Policy"] = SANDBOX_CSP
-    return Response(content=path.read_bytes(), media_type=media, headers=headers)
+    return Response(content=path.read_bytes() if content is None else content, media_type=media, headers=headers)
 
 
 # --- approvals file ---------------------------------------------------------------------------
@@ -1092,10 +1092,11 @@ def create_app(
         path = _safe_file(documents_dir, name) if name and "/" not in name else None
         if path is None:
             raise ApiError(404, "not_found", "No such document.")
-        if doc.sha256 is not None and hashlib.sha256(path.read_bytes()).hexdigest() != doc.sha256:
+        content = path.read_bytes()  # read once: the bytes checked are the bytes served
+        if doc.sha256 is not None and hashlib.sha256(content).hexdigest() != doc.sha256:
             log.error("document %s does not match its sha256 in the snapshot", document_id)
             raise ApiError(409, "document_changed", "The cached document does not match the snapshot's sha256.")
-        return _file_response(path, doc.content_type, inline)
+        return _file_response(path, doc.content_type, inline, content)
 
     @app.get("/records/{path:path}")
     def get_record(path: str, inline: bool = False) -> Response:

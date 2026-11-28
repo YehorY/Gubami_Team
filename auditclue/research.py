@@ -51,6 +51,7 @@ import csv
 import functools
 import hashlib
 import json
+import os
 import re
 import sys
 import threading
@@ -721,7 +722,9 @@ class TavilySearch:
             for item in response.json().get("results", [])
         ]
         self.cache_dir.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps({"query": query, "results": results}, indent=2, ensure_ascii=False) + "\n")
+        tmp = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")  # task 31: never a torn file
+        tmp.write_text(json.dumps({"query": query, "results": results}, indent=2, ensure_ascii=False) + "\n")
+        os.replace(tmp, path)
         return self._keep(results)
 
 
