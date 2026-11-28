@@ -446,8 +446,22 @@ def _entry_flags(leads: list[Lead], signals: Signals) -> dict[str, dict[str, dic
     return out
 
 
+class _MemoHeld:
+    """`held` answered once per entry within one selection (the gateway's answer cannot change meanwhile)."""
+
+    def __init__(self, held: HeldLike):
+        self._held, self._memo = held, {}
+
+    def held(self, entry_id: str) -> bool:
+        found = self._memo.get(entry_id)
+        if found is None:
+            found = self._memo[entry_id] = bool(self._held.held(entry_id))
+        return found
+
+
 class _Ctx:
     def __init__(self, leads, cases, held, held_kinds, person_entries, parked, signals):
+        held = held if isinstance(held, _MemoHeld) else _MemoHeld(held)
         self.leads, self.cases, self.held = leads, cases, held
         self.held_kinds, self.person_entries = held_kinds or {}, person_entries
         self.parked, self.signals = parked or {}, signals or Signals()
@@ -582,16 +596,19 @@ def _t3(ctx: _Ctx) -> list[_Cand]:
     cases = sorted(ctx.cases, key=lambda c: (c.status != "strong_candidate", -_strength(c.hypothesis), c.person_id,
                                             c.hypothesis_id))
     hyps = {h.hypothesis_id: h for h in ctx.hyps}
+    orders: dict[str, list[str]] = {}
     for c in cases:
         if c.status in CLOSED:
             continue
         h = hyps.get(c.hypothesis_id, c.hypothesis)
-        order = _ordered_entries(h, ctx.lead_map)
+        order = orders.get(h.hypothesis_id)
+        if order is None:
+            order = orders[h.hypothesis_id] = _ordered_entries(h, ctx.lead_map)
         for entries, kind, subject, key in _gaps(c, h, order, ctx.held, ctx.held_kinds, ctx.person_entries,
                                                  ctx.parked, ctx.lead_map):
             if key in by_key:
                 cand = by_key[key]
-                if h not in cand.hyps:
+                if h.hypothesis_id not in {x.hypothesis_id for x in cand.hyps}:
                     cand.hyps.append(h)
                 continue
             if kind == "knowledge":
@@ -1174,6 +1191,10 @@ def ranking(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, *, top:
             parked: dict[str, int] | None = None, signals: Signals | None = None) -> list[dict]:
     """Hypotheses by their best requestable entry now: tier first, then value (0 when nothing is worth asking)."""
     ctx, cands = _tiered(leads, cases, gateway, held_kinds, person_entries, parked, signals)
+    return _ranking_rows(ctx, cands, top)
+
+
+def _ranking_rows(ctx: _Ctx, cands: list[_Cand], top: int | None) -> list[dict]:
     best: dict[str, tuple[int, float, str, str]] = {}
     for cand in cands:
         for h in cand.hyps:
@@ -1184,13 +1205,31 @@ def ranking(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, *, top:
     rows = []
     for h in ctx.hyps:
         _, score, entry, tier = best.get(h.hypothesis_id, (len(ORDER), 0.0, "", ""))
+        rows.append((h, {"hypothesis_id": h.hypothesis_id, "score": round(score, 4), "base": ctx.base[h.hypothesis_id],
+                         "entry_id": entry, "tier": tier}))
+    rows.sort(key=lambda hr: (ORDER.index(hr[1]["tier"]) if hr[1]["tier"] else len(ORDER), -hr[1]["score"],
+                              -hr[1]["base"], hr[1]["hypothesis_id"]))
+    out = []
+    for h, row in rows[:top] if top else rows:  # the subject and statuses only for the rows returned
         statuses = sorted({c.status for c in ctx.by_hyp.get(h.hypothesis_id, [])})
-        rows.append({"hypothesis_id": h.hypothesis_id, "score": round(score, 4), "base": ctx.base[h.hypothesis_id],
-                     "entry_id": entry, "tier": tier, "subject": subject_key(h, ctx.lead_map),
-                     "subject_kind": h.subject_kind, "scheme": h.scheme, "statuses": statuses})
-    rows.sort(key=lambda r: (ORDER.index(r["tier"]) if r["tier"] else len(ORDER), -r["score"], -r["base"],
-                             r["hypothesis_id"]))
-    return rows[:top] if top else rows
+        row.update({"subject": subject_key(h, ctx.lead_map), "subject_kind": h.subject_kind, "scheme": h.scheme,
+                    "statuses": statuses})
+        out.append(row)
+    return out
+
+
+def batch_ranked(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, n: int, *, top: int | None = None,
+                 strategy: Strategy = "utility", seed: int = 0, held_kinds: dict[str, set[str]] | None = None,
+                 person_entries=None, parked: dict[str, int] | None = None, signals: Signals | None = None,
+                 probe: bool = False) -> tuple[list[Choice], list[dict]]:
+    """`batch` and `ranking` (top `top`) of the same state from one pass over the tiers."""
+    ctx, cands = _tiered(leads, cases, gateway, held_kinds, person_entries, parked, signals)
+    rows = _ranking_rows(ctx, cands, top)
+    if strategy != "utility":
+        return batch(leads, cases, gateway, n, strategy=strategy, seed=seed, held_kinds=held_kinds,
+                     person_entries=person_entries, parked=parked, signals=signals), rows
+    chosen = _select_probe(cands, ctx, n) if probe else _select(cands, ctx, n, n)
+    return [_choice(c, ctx) for c in chosen], rows
 
 
 def why_stopped(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, *,

@@ -40,7 +40,7 @@ from auditclue.models import Lead
 from auditclue.people import PeopleGraph
 from auditclue.roles import established, resolved
 from auditclue.selector import Choice, Signals, Strategy, batch as select_batch, ranking, subject_key, why_stopped
-from auditclue.selector import BREAKER_UNITS, breaker_state, choice_breaker_key, unit_productive
+from auditclue.selector import BREAKER_UNITS, batch_ranked, breaker_state, choice_breaker_key, unit_productive
 
 STEPS_LOG = "steps.jsonl"
 REFUSED_LOG = "refused.jsonl"
@@ -143,6 +143,7 @@ class Investigation:
         self.reversed: dict[str, str] = {}
         self.probe = probe
         self._probing = False
+        self._last_rank: list[dict] = []
         self.breaker_units = int(breaker_units)
 
     # ------------------------------------------------------------ helpers
@@ -573,9 +574,10 @@ class Investigation:
         held = self._held()
         kinds = self.held_kinds()
         signals = self.signals()
-        out = select_batch(self.leads, self.cases, held, n, strategy=self.strategy, seed=self.seed, held_kinds=kinds,
-                           person_entries=self.person_entries, parked=dict(self.parked), signals=signals,
-                           probe=self._probing)
+        # one pass over the tiers gives the batch and the ranking before it (step logs both)
+        out, self._last_rank = batch_ranked(self.leads, self.cases, held, n, top=RANKING_TOP, strategy=self.strategy,
+                                            seed=self.seed, held_kinds=kinds, person_entries=self.person_entries,
+                                            parked=dict(self.parked), signals=signals, probe=self._probing)
         if not out:
             self.stop_reason = why_stopped(self.leads, self.cases, held, held_kinds=kinds,
                                            person_entries=self.person_entries, parked=self.parked, signals=signals)
@@ -636,7 +638,7 @@ class Investigation:
             download_errors = {}
         with self._timed(timing, "select"):
             choices = self._choose(max(1, batch or self.batch))
-            before_rank = self._rank() if choices else []
+            before_rank = self._last_rank if choices else []
         if not choices:
             return None
         number = self._next_step_number()
