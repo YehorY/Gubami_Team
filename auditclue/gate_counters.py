@@ -262,6 +262,8 @@ def counters(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:
 
 
 RIGHTS_CHECKS = ("bank_change_before_payment", "leaver_paid_or_reactivated")  # the cross-checks reading access rights
+OWN_PAY = re.compile(r"expense_claim|ghost_payroll|payroll|allowance", re.IGNORECASE)  # the person's own claim or pay
+INTEREST_ROLES = {"owner_or_director", "declared_interest", "undeclared_interest", "account_holder"}
 
 
 def _unreadable_registers(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:
@@ -275,6 +277,12 @@ def _unreadable_registers(case: "CaseFile", ctx: HypContext) -> list[CounterFact
         if register == "authority_matrix" and not (hyp.control_violation or "approver" in case.role_names()):
             continue
         if register == "access_rights" and not any(m.check in RIGHTS_CHECKS for m in ctx.mismatches):
+            continue
+        # task 44: a person's own claim or pay is cleared by no disclosure, nor by a delegation unless they approved
+        own_pay = bool(OWN_PAY.search(hyp.scheme)) and not case.role_names() & INTEREST_ROLES
+        if register == "disclosures" and own_pay:
+            continue
+        if register == "delegations" and own_pay and "approver" not in case.role_names():
             continue
         name = register.replace("_", " ")
         out.append(CounterFact(

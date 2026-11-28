@@ -29,6 +29,7 @@ B1 + B3 without B2 is `strong_candidate`. Route B never weakens route A: a compl
 Counter-facts live in `auditclue.gate_counters`, evidence and not-to-blame in `auditclue.gate_evidence`.
 """
 
+import bisect
 import hashlib
 import re
 from dataclasses import dataclass, field
@@ -95,25 +96,57 @@ INSTRUCTS = re.compile(
     re.IGNORECASE)
 
 
+# task 44 (outside review): "Could you please update ... ?" is a request, not a question; "please check / verify /
+# look into" asks for a check, not for a payment; "pay X instead of Y" asserts X only
+POLITE_REQUEST = re.compile(r"^\W*(can|could|would|will)\s+you\s+(please\s+|kindly\s+)?(update|change|pay|use|set|"
+                            r"switch|send|remit|amend|process|enter|wire|transfer|route|book|release)\b", re.IGNORECASE)
+CHECK_ONLY = re.compile(r"\b(check|verify|confirm|look into|look at|review|investigate|query|validate|double[- ]check)\b",
+                        re.IGNORECASE)
+ACTION = re.compile(r"\b(use|pay|change|update|switch|send|remit|route|set|enter|process|wire|transfer|amend|book|"
+                    r"release|paid|changed|updated|switched|moved|keyed|added|amended|goes|go)\b", re.IGNORECASE)
+CONTRAST = re.compile(r"\b(?:instead of|rather than)\b", re.IGNORECASE)
+
+
+def _instructs(sentence: str) -> bool:
+    """The sentence asks for or asserts an act, not only a check ('Please look into this')."""
+    return bool(INSTRUCTS.search(sentence) or POLITE_REQUEST.search(sentence)) and not (
+        CHECK_ONLY.search(sentence) and not ACTION.search(CHECK_ONLY.sub(" ", sentence)))
+
+
 def own_assertions(f: Fact) -> list[str]:
     """The parts of the person's own message or statement that instruct or assert (task 23): the body's own
-    sentences (quoted text, forwarded or replied-to messages cut off) that are not questions, not negated and not
-    acknowledgements, plus the subject; empty when none of them instructs or asserts, when the message is a forward,
-    or when its From names someone else."""
+    sentences (quoted text, forwarded or replied-to messages cut off) that instruct or assert and are not questions,
+    not negated and not mere acknowledgements, plus the subject when no sentence of the body was a question or a
+    negation; empty when none of them instructs or asserts, when the message is a forward, or when its From names
+    someone else. Task 44: a polite request ("Could you please update ...?") and an instruction after a thank-you
+    count; only what comes before "instead of / rather than" is asserted; a request only to check counts as none."""
     subject = (f.details.get("Subject") or (f.value if f.kind == "sent_message" else "") or "").strip()
     sender = f.details.get("From") or ""
-    if sender and f.person_id and f.person_id not in sender and normalise(f.subject_name or "") not in normalise(sender):
+    name = normalise(f.subject_name or "")
+    if sender and f.person_id and f.person_id not in sender and (not name or name not in normalise(sender)):
         return []
     body = f.quote or ""
     if FORWARD.search(subject) or FORWARD.search(body):
         return []
     cut = QUOTED_TAIL.search(body)
     body = QUOTED.sub(" ", body[:cut.start()] if cut else body)
-    kept = [s.strip() for s in SENTENCE_END.split(body) if s and s.strip()]
-    kept = [s for s in kept if not QUESTION.search(s) and not NEGATED.search(s) and not ACKNOWLEDGED.search(s)]
-    if not any(INSTRUCTS.search(s) for s in kept):
+    kept, doubted = [], False
+    for s in (s.strip() for s in SENTENCE_END.split(body) if s and s.strip()):
+        if CONTRAST.search(s):  # the rejected alternative names an account too: the subject no longer counts
+            s, doubted = CONTRAST.split(s, 1)[0].strip(), True
+        ack = ACKNOWLEDGED.search(s)
+        if ack:
+            s = s[ack.end():].strip(" ,:;-")
+            if not s or not _instructs(s):
+                continue  # "Noted, thanks: ..." acknowledges; "Thanks, please pay ..." still instructs
+        if (QUESTION.search(s) and not POLITE_REQUEST.search(s)) or NEGATED.search(s):
+            doubted = True
+            continue
+        if _instructs(s):
+            kept.append(s)
+    if not kept:
         return []
-    if subject and not QUESTION.search(subject) and not NEGATED.search(subject):
+    if subject and not doubted and not QUESTION.search(subject) and not NEGATED.search(subject):
         kept.append(subject)
     return kept
 
@@ -488,7 +521,7 @@ class AccountIndex:
         return {e for p in self.payments.get(account, []) if normalise(pid) in self.payment_records(p)
                 for e in self.entries_of(p)}
 
-    def payment_day(self, doc: str):
+    def payment_days(self, doc: str) -> set:
         from auditclue.registers import to_day
 
         days = set()
@@ -497,6 +530,10 @@ class AccountIndex:
                 day = to_day(f.value or f.date)
                 if day is not None:
                     days.add(day)
+        return days
+
+    def payment_day(self, doc: str):
+        days = self.payment_days(doc)
         return days.pop() if len(days) == 1 else None
 
     def not_another_party(self, pid: str, record: str) -> str:
@@ -576,7 +613,9 @@ class AccountIndex:
         names = self.party_names(record)
         contacts, _, _ = self.household(pid)
         owners = set()
-        for f in [x for xs in self.by_person.values() for x in xs if x.kind in ("owner_of", "director")]:
+        if "_owner_facts" not in self.__dict__:  # task 44, speed: the registry links, listed once per index
+            self._owner_facts = [x for xs in self.by_person.values() for x in xs if x.kind in ("owner_of", "director")]
+        for f in self._owner_facts:
             if normalise(f.counterparty or "") in names and (f.person_id == pid or self.is_household(pid, f.person_id)):
                 owners.add(f.person_id)
         if not owners or self.people is None:
@@ -650,9 +689,13 @@ class AccountIndex:
                     own["approved_by"] = self._recorded_in_others_name(pid, docs)
                 if not own["prepared_by"] or not own["approved_by"]:
                     continue
-                day = self.payment_day(p.document_id)
-                if day is None or (self.people is not None and self.people.delegations_to(pid, day)):
+                days = sorted(self.payment_days(p.document_id))
+                covered = [d for d in days if self.people is not None and self.people.delegations_to(pid, d)]
+                if not days or covered:
                     continue  # self-approval under a valid delegation is the confirmed innocent pattern
+                # task 44: a voucher with a posting and a value date is no undated payment; any of its days under a
+                # delegation still excuses it
+                day = days[0]
                 out.append(Arrangement(account, self.record_of(records), own["approved_by"][0],
                                        f"prepared and approved the payment themselves ({p.doc_kind} {p.document_id}, "
                                        f"{day.isoformat()}, no valid delegation)", True,
@@ -764,7 +807,15 @@ class AccountIndex:
         return ""
 
     def payment_records(self, f: Fact) -> set[str]:
-        """Who the payment is for: the payslip/claim employee, or the party named on the same document."""
+        """Who the payment is for: the payslip/claim employee, or the party named on the same document. Computed once
+        per fact for the index's life (one build; task 44, speed)."""
+        cache = self.__dict__.setdefault("_payment_records_cache", {})
+        found = cache.get(id(f))
+        if found is None or found[0] is not f:
+            found = cache[id(f)] = (f, frozenset(self._payment_records(f)))
+        return set(found[1])
+
+    def _payment_records(self, f: Fact) -> set[str]:
         if resolved(f) and f.kind == "payee_account":
             return {normalise(f.person_id)}
         out = set()
@@ -852,7 +903,13 @@ class AccountIndex:
         for f in self.by_person.get(pid, []):
             if f.kind not in kinds:
                 continue
-            text = normalise(" ".join([f.counterparty or "", f.value or "", f.quote, *f.details.values()]))
+            if f.kind in ("sent_message", "statement"):  # task 44: only what the person instructs or asserts (task 23)
+                said = own_assertions(f)
+                if not said:
+                    continue
+                text = normalise(" ".join(said))
+            else:
+                text = normalise(" ".join([f.counterparty or "", f.value or "", f.quote, *f.details.values()]))
             if record in text or (account and account in text.replace(" ", "")):
                 out.append(f)
         return out
@@ -939,6 +996,10 @@ def scheme_entries(facts: list[Fact], entries: list[str], index: AccountIndex, p
     return [e for e in dict.fromkeys(out) if e not in own]
 
 
+# task 44: cross-checks whose contradiction is the invoice line itself (no payment fact among the cited facts)
+LINE_CHECKS = {"invoice_price_above_standard"}
+
+
 def is_judgement(m: MismatchRef) -> bool:
     """A cross-check that marks its finding `judgement` (task 19b: split orders, one receipt on two claims, a price
     above standard without a tie, a count the movements do not support): a documented contradiction whose
@@ -958,7 +1019,7 @@ def read_mismatch(m: MismatchRef, pid: str, facts: dict[str, Fact], index: Accou
         return None
     claims = [f for f in cited if f.kind == "claimed_by"]
     reading = Reading(facts=est, scheme=scheme_entries(est, m.entry_ids, index, pid, own_claim=bool(claims),
-                                                       any_kind=any_kind))
+                                                       any_kind=any_kind or m.check in LINE_CHECKS))
     if claims and is_judgement(m):  # task 26: one receipt on two claims is no claim-above-receipt comparison
         own = {e for f in claims if established(f) and resolved(f) and f.person_id == pid for e in f.entry_ids}
         reading.scheme = [e for e in reading.scheme if e in own]
@@ -1049,6 +1110,23 @@ def repayments(m: MismatchRef, reading: Reading, pid: str, facts: dict[str, Fact
     return out
 
 
+def _voided_rows(index: AccountIndex, ledger_rows: list[dict]) -> tuple[list[dict], str, list[int]]:
+    """(the ledger rows whose memo voids, cancels or reverses something, their memos joined by newlines, each memo's
+    start offset), once per set of rows (task 44, speed: `voided` ran this scan for every case). Cached on the index,
+    which lives for one build; the key is the rows themselves (the same row objects, in the same order)."""
+    key = (len(ledger_rows), id(ledger_rows[0]) if ledger_rows else 0, id(ledger_rows[-1]) if ledger_rows else 0)
+    cache = index.__dict__.setdefault("_voided_cache", {})
+    if key not in cache:
+        rows = [row for row in ledger_rows if VOIDED.search(str(row.get("memo", "")))]
+        memos = [str(row.get("memo", "")) for row in rows]
+        starts, at = [], 0
+        for memo in memos:
+            starts.append(at)
+            at += len(memo) + 1
+        cache[key] = (rows, "\n".join(memos), starts)
+    return cache[key]
+
+
 def voided(entries: set[str], facts: dict[str, Fact], index: AccountIndex, ledger_rows: list[dict]) -> list[Repayment]:
     """A document or ledger row that voids, cancels, reverses or returns an entry of the scheme (I1)."""
     out = []
@@ -1056,11 +1134,20 @@ def voided(entries: set[str], facts: dict[str, Fact], index: AccountIndex, ledge
         if set(index.entries_of(f) or f.entry_ids) & entries:
             out.append(Repayment(True, f"{f.doc_kind} {f.document_id}: status {f.value}", [f.fact_id], list(f.entry_ids),
                                  "reversal"))
-    for row in ledger_rows:
+    wanted = sorted(e for e in entries if e)
+    if not wanted or not ledger_rows:
+        return out
+    rows, text, starts = _voided_rows(index, ledger_rows)
+    if any("\n" in e for e in wanted):  # never in an entry id; the plain scan keeps the rule exact if it were
+        hit = [i for i, row in enumerate(rows) if any(e in str(row.get("memo", "")) for e in wanted)]
+    else:  # a memo holds an entry id exactly when one search over the joined memos finds it inside that memo
+        pattern = re.compile("|".join(re.escape(e) for e in wanted))
+        hit = sorted({bisect.bisect_right(starts, m.start()) - 1 for m in pattern.finditer(text)})
+    for i in hit:
+        row = rows[i]
         memo = str(row.get("memo", ""))
-        if VOIDED.search(memo) and any(e in memo for e in entries):
-            out.append(Repayment(True, f"ledger {row.get('entry_number')} '{memo}'", [], [row.get("entry_number")],
-                                 "reversal"))
+        out.append(Repayment(True, f"ledger {row.get('entry_number')} '{memo}'", [], [row.get("entry_number")],
+                             "reversal"))
     return out
 
 
@@ -1329,8 +1416,8 @@ def route_b(case: "CaseFile", ctx: HypContext, found: list[Component], reasons: 
             continue
         if f.document_id in contra_docs and f.kind not in ("sent_message", "statement"):
             continue  # a signature on the document showing the true state is knowledge, not the booking act
-        if f.kind in ("sent_message", "statement") and not INSTRUCTING.search(f.quote):
-            continue
+        if f.kind in ("sent_message", "statement") and not INSTRUCTING.search(" ".join(own_assertions(f))):
+            continue  # task 44: the instruction must be the person's own words (own_assertions, task 23)
         acts.append(f)
     if acts and tie:
         kinds = {"sent_message": "a verbatim instruction", "statement": "a verbatim instruction",

@@ -423,7 +423,7 @@ class _Index:
                 mk, ik, sk, rk, dk, qk = keys[sig]
                 if not mk or not ik or not d.get(ik):
                     continue
-                r = {"doc": doc, "day": to_date(d.get(dk)) if dk else fact_date(f), "kind": d.get(mk) or "",
+                r = {"doc": doc, "day": to_date(d.get(dk), doc) if dk else fact_date(f), "kind": d.get(mk) or "",
                      "site": (d.get(sk) or "").strip() if sk else "", "item": d[ik].strip(),
                      "qty": _first_number(d.get(qk)) if qk else None,
                      "ref": (d.get(rk) or "").strip() if rk else "", "fact": f}

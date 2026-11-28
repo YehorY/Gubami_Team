@@ -49,7 +49,7 @@ def hr_rows(ctx: Context) -> dict[str, list]:
     """HR action rows per employee: approvals in a table with an action column and an effective date."""
     rows: dict[str, list] = {}
     for f in ctx.by_kind.get("approved_by", []):
-        if not f.details or _cell(f.details, "action") is None or to_date(_cell(f.details, "effective")) is None:
+        if not f.details or _cell(f.details, "action") is None or _effective(f) is None:
             continue
         for pid in sorted(ctx.doc_subjects(f.document_id)):
             rows.setdefault(pid, []).append(f)
@@ -61,7 +61,7 @@ def _action(f) -> set[str]:
 
 
 def _effective(f) -> date | None:
-    return to_date(_cell(f.details, "effective"))
+    return to_date(_cell(f.details, "effective"), f.document_id)
 
 
 def _hr_amount(f) -> Decimal | None:
@@ -88,7 +88,7 @@ def _leaving(ctx: Context, rows: dict[str, list]) -> dict[str, tuple[date, list,
     for f in ctx.by_kind.get("changed_by", []):
         if leaving_label(f.value) and ctx.person_name(f.counterparty):
             _, new = _old_new_text(f.details)
-            add(f.counterparty, to_date(new), f, f"{f.value} set to {new} by {f.subject_name} on {f.date}")
+            add(f.counterparty, to_date(new, f.document_id), f, f"{f.value} set to {new} by {f.subject_name} on {f.date}")
     for pid, fs in rows.items():
         for f in fs:
             # leaving only when the action type as a whole means leaving, or when a leave date / leaving status

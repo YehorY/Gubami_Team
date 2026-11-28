@@ -30,6 +30,8 @@ from pydantic import BaseModel, Field
 from auditclue.facts import Fact
 from auditclue.people import PeopleGraph, normalise, ref_id
 
+ID_SHAPE = re.compile(r"^[A-Za-z]+-[\w.-]*\d[\w.-]*$")  # a party id ("supplier-00123"), not a name
+
 VERY_STRONG, STRONG, MEDIUM, WEAK, NONE = "very_strong", "strong", "medium", "weak", "none"
 RANK = {VERY_STRONG: 4, STRONG: 3, MEDIUM: 2, WEAK: 1, NONE: 0}
 
@@ -275,8 +277,10 @@ def derive_roles(entry_ids: list[str], subject_id: str, subject_kind: str, subje
         for index, row in enumerate(people.disclosures, start=1):
             pid = ref_id(row.get("employee", ""))
             supplier_id = (row.get("supplier_id") or "").strip()
+            # task 44: by name unless the row and the hypothesis carry two different party ids
+            other_id = bool(supplier_id.strip("-") and ID_SHAPE.match(subject_id or "") and supplier_id != subject_id)
             if pid and ((subject_id and supplier_id == subject_id)
-                        or (not supplier_id.strip("-") and matches_subject(row.get("supplier"), "", subject_name))):
+                        or (not other_id and matches_subject(row.get("supplier"), "", subject_name))):
                 add(pid, "declared_interest", registry={"file": "disclosures", "row": index, "note": row.get("nature", ""),
                                                         "filed_on": row.get("filed_on", "")})
 

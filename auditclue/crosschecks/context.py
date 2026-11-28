@@ -54,6 +54,10 @@ class Context:
         self.facts = facts
         self.people = people
         self.ledger = Ledger(db) if db is not None else None
+        if db is not None:
+            from auditclue.registers import adopt_ledger_order
+
+            adopt_ledger_order(db)  # task 44: document dates follow the ledger's detected day/month order
         self.by_id = {f.fact_id: f for f in facts}
         self.by_doc: dict[str, list[Fact]] = defaultdict(list)
         self.by_kind: dict[str, list[Fact]] = defaultdict(list)
@@ -61,6 +65,13 @@ class Context:
             self.by_doc[f.document_id].append(f)
             if established(f):
                 self.by_kind[f.kind].append(f)
+        from auditclue.crosschecks.base import DOC_DAY_ORDER
+        from auditclue.registers import doc_day_order
+
+        for doc, doc_facts in self.by_doc.items():  # task 44: the day/month order each document's dates show
+            order = doc_day_order([v for f in doc_facts for v in (f.value, f.date, *f.details.values())])
+            if order is not None:
+                DOC_DAY_ORDER[doc] = order
         self.kinds = set(self.by_kind)
         # The shape of the ledger's entry IDs (digits masked), learnt from the facts: AB-2031-0000123 -> AB-0000-0000000
         self.entry_shapes = {re.sub(r"\d", "0", e) for f in facts for e in f.entry_ids}
@@ -574,7 +585,7 @@ class Context:
                 old, new = self._old_new(row[0].details)
                 if not new or (old is None and new not in known):
                     continue
-                days = [d for v in row[0].details.values() if (d := to_date(v))]
+                days = [d for v in row[0].details.values() if (d := to_date(v, doc))]
                 day = min(days) if days else None
                 if (new, day) in seen:
                     continue

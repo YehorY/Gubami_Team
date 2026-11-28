@@ -61,7 +61,13 @@ ADVANCE = re.compile(r"advance|bill[- _]?and[- _]?hold|prepay", re.I)
 TERM_START_KEY = re.compile(r"term start|valid from|start date|effective from", re.I)
 TERM_END_KEY = re.compile(r"term end|valid to|valid until|end date|expir\w*", re.I)
 INSTRUCT = re.compile(r"\b(release|dated?|this (month|quarter|period|year)|before the (month|quarter|year)|"
-                      r"book (it|this)|count(s)? (this|in))\b", re.I)
+                      r"book (it|this)|count(s)? (this|in)|overrid\w*)\b", re.I)
+# task 44: an instruction to book a cost as an asset names no period ("Please capitalise INV-1 as plant")
+CAPITALISE_INSTRUCT = re.compile(r"\b(capitali[sz]\w*|capex|fixed assets?|asset account|asset register|"
+                                 r"(code|book|post|put)\b.{0,40}\b(asset|plant|equipment|capital|project)\w*)", re.I)
+ASSET_INSTRUCT = re.compile(f"{INSTRUCT.pattern}|{CAPITALISE_INSTRUCT.pattern}", re.I)
+ORDER_REF_LABEL = re.compile(r"order|invoice|\bpo\b|\bso\b|reference|ref\b|document n", re.I)
+REF_SHAPE = re.compile(r"^[A-Za-z]{1,6}-[\w.-]*\d[\w.-]*$")
 RELEASE_FIELD = re.compile(r"release|hold|status|posting|date", re.I)
 CREDIT_HORIZON_DAYS = 120  # a credit this long after its sale is no longer "just after" the period
 UNRESOLVED_SEVERITY = 0.3
@@ -161,12 +167,12 @@ GROUP BY entry_number ORDER BY entry_number""")
                     tied |= set(self.by_ref.get(f.value.strip().upper(), []))
             for e in tied:
                 self.docs_of[e].append(doc)
-        self.messages = []  # (text, person) of established messages and statements
+        self.messages = []  # (text, person) of established messages and statements (filtered per check)
         for kind in ("sent_message", "statement"):
             for f in ctx.by_kind.get(kind, []):
                 pid = ctx.resolve(f)
                 text = " ".join([f.quote or "", f.value or ""] + list((f.details or {}).values()))
-                if pid and INSTRUCT.search(text):
+                if pid:
                     self.messages.append((text, pid))
         self._routine = None
         self._relieved = None
@@ -221,12 +227,19 @@ def _unresolved(m, missing: str, entry: str):
     return m
 
 
-def _instructors(ctx: Context, row: dict) -> list[tuple[str, str]]:
-    """People whose established message or statement names this entry and asks to release, date or book it."""
+def _instructors(ctx: Context, row: dict, asks=INSTRUCT) -> list[tuple[str, str]]:
+    """People whose established message or statement names this entry and asks to release, date or book it (`asks`).
+    Task 44: the entry is also named by the order or invoice references its own documents carry (the sales order a
+    billing release is about, the PO of a capitalised invoice)."""
     ix = ctx._cache["periods_index"]
-    refs = [r for r in ({row["entry"]} | ({row["doc"]} if row["doc"] else set())) if r]
-    pattern = re.compile(r"(^|[^0-9A-Za-z])(" + "|".join(re.escape(r) for r in refs) + r")($|[^0-9A-Za-z])")
-    found = [(pid, "instructed") for text, pid in ix.messages if pattern.search(text)]
+    refs = {r for r in ({row["entry"]} | ({row["doc"]} if row["doc"] else set())) if r}
+    for doc in ix.docs_of.get(row["entry"], []):
+        for f in ctx.doc_facts(doc):
+            items = (list(f.details.items()) if f.details else [(f.label or "", f.value or "")]) \
+                if f.kind in ("field", "line") else []
+            refs |= {v.strip() for k, v in items if v and ORDER_REF_LABEL.search(k or "") and REF_SHAPE.match(v.strip())}
+    pattern = re.compile(r"(^|[^0-9A-Za-z])(" + "|".join(re.escape(r) for r in sorted(refs)) + r")($|[^0-9A-Za-z])")
+    found = [(pid, "instructed") for text, pid in ix.messages if asks.search(text) and pattern.search(text)]
     return list(dict.fromkeys(found))
 
 
@@ -248,7 +261,7 @@ def _ship_dates(ctx: Context, docs: list[str]) -> list:
         for f in ctx.doc_facts(doc):
             if f.details:
                 for k, v in f.details.items():
-                    if SHIP_LABEL.search(k) and not NOT_SHIP.search(k) and (day := to_date(v)):
+                    if SHIP_LABEL.search(k) and not NOT_SHIP.search(k) and (day := to_date(v, doc)):
                         out.append((day, f, k))
             elif f.kind == "date" and SHIP_LABEL.search(f.label or "") and not NOT_SHIP.search(f.label or ""):
                 if day := fact_date(f):
@@ -275,8 +288,8 @@ def _contracts(ctx: Context, docs: list[str]) -> list[tuple]:
             ctype = next((v for k, v in f.details.items() if CONTRACT_TYPE_KEY.search(k)), None)
             if not ctype:
                 continue
-            start = next((to_date(v) for k, v in f.details.items() if TERM_START_KEY.search(k)), None)
-            end = next((to_date(v) for k, v in f.details.items() if TERM_END_KEY.search(k)), None)
+            start = next((to_date(v, doc) for k, v in f.details.items() if TERM_START_KEY.search(k)), None)
+            end = next((to_date(v, doc) for k, v in f.details.items() if TERM_END_KEY.search(k)), None)
             out.append((ctype, start, end, f))
     return out
 
@@ -337,6 +350,12 @@ def revenue_before_delivery(ctx: Context):
         else:
             text += " No request to release or date this invoice is on file, so no candidate."
         cited = [f for _, f, _ in late][:3] + ([contracts[0][3]] if contracts else [])
+        if not any(entry in f.entry_ids for f in cited):
+            # task 44: a delivery note may sit on the cost entry only; cite one fact that ties the documents to the
+            # booked entry itself (from a document with no override or release on it: that act stays the decision)
+            tying = [f for d in docs for f in ctx.doc_facts(d) if entry in f.entry_ids]
+            acted = {f.document_id for d in docs for f in ctx.doc_facts(d) if f.kind in ("overridden_by", "released_by")}
+            cited += ([f for f in tying if f.document_id not in acted] or tying)[:1]
         out.append(ctx.mismatch("revenue_before_delivery", cited, text, Severity(contradiction=strength),
                                 CUTOFF_INNOCENT, persons=instructors + overriders,
                                 context=[r for r in releasers if r[0] not in {p for p, _ in overriders}],
@@ -407,22 +426,37 @@ def _descriptions(ctx: Context, docs: list[str]) -> list:
     return found
 
 
-def _expense_coding(ix: _Index, ctx: Context, docs: list[str]) -> list:
-    """Held facts of the entry's own documents (never a message) that code the cost to an expense account of the
-    chart (by its code or name) or call it an operating expense."""
+def _names_account(value: str, account: str) -> bool:
+    """The coding names this chart account: its whole name, or its leading code (a token with a digit, never a
+    word such as "Plant" of "Plant maintenance")."""
+    code = account.split()[0] if account.split() else ""
+    return account.casefold() in value.casefold() or (any(ch.isdigit() for ch in code) and bool(re.search(
+        rf"(?<![\w-]){re.escape(code)}(?![\w-])", value)))
+
+
+def _expense_coding(ix: _Index, ctx: Context, docs: list[str], row: dict | None = None) -> list[tuple]:
+    """(fact, label, value) of held facts of the entry's own documents (never a message) that code the cost to an
+    expense account of the chart (by its code or its name) or call it an operating expense. Task 44: a table row's
+    coding column counts too; a coding that names a fixed-asset account, or an expense account the entry itself
+    debits, is no contradiction."""
+    debited = set(row["debited"]) if row else set()
+    expense = [a for a in sorted(ix.exp) if a.strip() and a not in debited]
+    fixed = [a for a in sorted(ix.fixed) if a.strip()]
     found = []
     for d in docs:
         for f in ctx.doc_facts(d):
-            if f.kind in MESSAGE_KINDS or f.kind not in ("field", "line") or not CODING_LABEL.search(f.label or ""):
+            if f.kind in MESSAGE_KINDS or f.kind not in ("field", "line"):
                 continue
-            value = (f.value or "").strip()
-            if not value:
-                continue
-            named = any(a.casefold() in value.casefold() or (a.split()[0] and re.search(
-                rf"(?<![\w-]){re.escape(a.split()[0])}(?![\w-])", value)) for a in sorted(ix.exp) if a.strip())
-            if named or OPEX_WORDS.search(value):
-                found.append(f)
-    return sorted(found, key=lambda f: (f.document_id, f.fact_id))
+            items = ([(k, v) for k, v in f.details.items() if CODING_LABEL.search(k)] if f.details else
+                     [(f.label, f.value)] if CODING_LABEL.search(f.label or "") else [])
+            for label, v in items:
+                value = (v or "").strip()
+                if not value or any(_names_account(value, a) for a in fixed):
+                    continue
+                if any(_names_account(value, a) for a in expense) or OPEX_WORDS.search(value):
+                    found.append((f, label, value))
+                    break
+    return sorted(found, key=lambda x: (x[0].document_id, x[0].fact_id))
 
 
 @crosscheck("costs_booked_as_asset", needs=(("line", "field"), ("ledger",)))
@@ -448,16 +482,16 @@ def costs_booked_as_asset(ctx: Context):
         amount = sum(d for a, d, _ in row["legs"] if a in fixed)
         listed = "; ".join(v for v, _ in lines[:4])
         assets = ", ".join(sorted(row["debited"] & fixed))
-        coded = _expense_coding(ix, ctx, docs)
-        instructors = _instructors(ctx, row)
+        coded = _expense_coding(ix, ctx, docs, row)
+        instructors = _instructors(ctx, row, ASSET_INSTRUCT)
         if coded:  # task 26: the entry's own voucher or invoice codes it to an expense account: a contradiction
-            f0 = coded[0]
+            f0, label0, value0 = coded[0]
             text = (f"{entry} debits asset account {assets} with {amount:,.2f}, while the held invoice lines read as "
                     f"running costs ({listed}) and the {f0.doc_kind.replace('_', ' ')} codes it to "
-                    f"{f0.label or 'account'} {f0.value}; no capital approval is held."
+                    f"{label0 or 'account'} {value0}; no capital approval is held."
                     + (" Instructed by " + ", ".join(ctx.describe(p) for p, _ in instructors) + "." if instructors
                        else " No request to book it as an asset is on file, so no candidate."))
-            out.append(ctx.mismatch("costs_booked_as_asset", coded[:2] + [f for _, f in lines[:3]], text,
+            out.append(ctx.mismatch("costs_booked_as_asset", [f for f, _, _ in coded[:2]] + [f for _, f in lines[:3]], text,
                                     Severity(contradiction=0.6), ASSET_INNOCENT, persons=instructors,
                                     auto_persons=False, scheme_entries=[entry]))
             continue

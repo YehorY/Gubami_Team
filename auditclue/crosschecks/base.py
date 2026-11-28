@@ -243,11 +243,18 @@ def to_amount(text: str | None) -> Decimal | None:
     return value if value.is_finite() else None
 
 
-def to_date(text: str | None) -> date | None:
-    """A date from a document or register cell: ISO first, else any form the shared parser reads (task 23)."""
-    from auditclue.registers import to_day
+# task 44: document id -> the day/month order its numeric dates show (`registers.doc_day_order`), set by the Context
+# from the document's own values. Document ids are content hashes, so an entry never goes stale.
+DOC_DAY_ORDER: dict[str, bool] = {}
 
-    return to_day(text)
+
+def to_date(text: str | None, doc: str | None = None) -> date | None:
+    """A date from a document or register cell: ISO first, else any form the shared parser reads (task 23). `doc`:
+    the document the cell comes from; a numeric date that does not show its own day/month order follows the order
+    the rest of that document shows (task 44), else the ledger's."""
+    from auditclue.registers import to_day_in
+
+    return to_day_in(text, DOC_DAY_ORDER.get(doc) if doc else None)
 
 
 def period_start(text: str | None) -> date | None:
@@ -263,7 +270,8 @@ def money(value: Decimal) -> str:
 
 
 def fact_date(fact: Fact) -> date | None:
-    return to_date(fact.date) or (to_date(fact.value) if fact.kind == "date" else None)
+    return to_date(fact.date, fact.document_id) or (to_date(fact.value, fact.document_id) if fact.kind == "date"
+                                                    else None)
 
 
 def row_key(fact: Fact) -> str:

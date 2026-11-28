@@ -17,6 +17,7 @@ it (see `_same_reading`). Text documents keep the parser + Gemini rule above.
 import hashlib
 import re
 from datetime import UTC, datetime
+from decimal import Decimal, InvalidOperation
 from typing import Any
 
 from pydantic import BaseModel
@@ -243,12 +244,52 @@ def _on_one_line(quote: str, lines: list[list[str]]) -> bool:
 TWO_READINGS = "two readings"  # the locator mark of a fact both readings of a text-less document gave
 
 
+def _same_value(a: Fact, b: Fact) -> bool:
+    """The same normalised value; amounts by their number ("100" and "100.00" are one amount)."""
+    if a.kind == "amount":
+        try:
+            return Decimal(a.value or "") == Decimal(b.value or "")
+        except InvalidOperation:
+            pass
+    return _squash(a.value or "") == _squash(b.value or "")
+
+
 def _same_reading(a: Fact, b: Fact) -> bool:
     """Two readings give the same fact: the same kind and person (`_agree`: names by the name rule, a
     `field` only under the same label) and exactly the same normalised value and date (a date one reading
-    gives and the other does not is no disagreement: the established fact then carries no date)."""
-    return (_agree(a, b) and _squash(a.value or "") == _squash(b.value or "")
-            and (a.date is None or b.date is None or a.date == b.date))
+    gives and the other does not is no disagreement: the established fact then carries no date). Task 44: a
+    value, a date or a party also only under the same label (a Subtotal is no Total, a Bill-to no Supplier), and
+    two readings that give nothing (no value, no name) never agree."""
+    if not _agree(a, b):
+        return False
+    if (a.kind not in ACTOR_KINDS or a.kind == "party") and norm_label(a.label or "") != norm_label(b.label or ""):
+        return False
+    if not ((a.value or "").strip() or (a.subject_name or "").strip()):
+        return False
+    return _same_value(a, b) and (a.date is None or b.date is None or a.date == b.date)
+
+
+def _entity_links(doc, parsed, agreed: list[tuple[Fact, Fact]]) -> dict[int, str | None]:
+    """Task 44: the registered entity each agreed owner/director link of a text-less document is attached to, or
+    None (then it needs review). With one entity row both readings give, every link the readings do not attach
+    elsewhere is that entity's; with none, both readings must name the same entity on the link itself (a link
+    whose entity a reading left out carries the file's reference, which is no entity)."""
+    reference = _Builder(doc, parsed or Parsed()).reference
+    entities = {_squash(f.subject_name or f.value or ""): clean(f.subject_name or f.value or "")
+                for f, _ in agreed if _is_entity_row(f) and (f.subject_name or f.value)}
+    out: dict[int, str | None] = {}
+    for i, (fact, other) in enumerate(agreed):
+        if fact.kind not in ENTITY_KINDS:
+            continue
+        given = [c for c in (fact.counterparty, other.counterparty) if c and c != reference]
+        if len(entities) == 1:
+            entity = next(iter(entities.values()))
+            out[i] = entity if all(same_name(c, entity) for c in given) else None
+        elif not entities and len(given) == 2 and same_name(given[0], given[1]):
+            out[i] = given[0]
+        else:
+            out[i] = None
+    return out
 
 
 def two_readings_facts(doc, parsed, first: dict, second: dict) -> tuple[list[Fact], list[str]]:
@@ -259,18 +300,27 @@ def two_readings_facts(doc, parsed, first: dict, second: dict) -> tuple[list[Fac
     a = document_reading_facts(doc, parsed, first)
     b = document_reading_facts(doc, parsed, second)
     used: set[int] = set()
-    agreed, only_one, warnings = [], [], []
+    pairs, only_one, warnings = [], [], []
     for fact in a:
         partner = next((i for i, other in enumerate(b) if i not in used and _same_reading(fact, other)), None)
         if partner is None:
             only_one.append(fact)
             continue
         used.add(partner)
-        other = b[partner]
+        pairs.append((fact, b[partner]))
+    entity_of = _entity_links(doc, parsed, pairs)
+    agreed = []
+    for i, (fact, other) in enumerate(pairs):
         counterparty = fact.counterparty if same_name(fact.counterparty or "", other.counterparty or "") else None
+        review = False
+        if i in entity_of:  # an owner/director link: only on the entity both readings give (task 44)
+            counterparty, review = entity_of[i] or fact.counterparty, entity_of[i] is None
+            if review:
+                warnings.append(f"review: {fact.kind} {fact.subject_name!r}: the two readings do not give one "
+                                f"registered entity for it")
         data = {**fact.model_dump(), "fact_id": "", "locator": f"{fact.locator} ({TWO_READINGS})",
                 "counterparty": counterparty, "date": fact.date if fact.date == other.date else None,
-                "unverified_quote": False, "needs_review": False}
+                "unverified_quote": False, "needs_review": review}
         agreed.append(Fact.model_validate(data))
     only_one += [fact for i, fact in enumerate(b) if i not in used]
     for fact in only_one:

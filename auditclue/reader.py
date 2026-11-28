@@ -60,6 +60,7 @@ from auditclue.reader_facts import (
 )
 from auditclue.reader_html import parse_html
 from auditclue.reader_llm import (
+    PROMPT_VERSION,
     SECOND_STEP,
     TWO_READINGS,
     LlmFact,
@@ -85,7 +86,7 @@ from auditclue.reader_pdf import parse_pdf_text, pdf_pages
 __all__ = ["READER_VERSION", "Fact", "PeopleLike", "PersonLike", "PersonResolver", "doc_kind", "is_signatory",
            "normalise_amount", "normalise_date", "read_all", "read_document"]
 
-READER_VERSION = 11
+READER_VERSION = 12
 LLM_STEPS = ("document", SECOND_STEP, "messages")
 DEFAULT_LLM_WORKERS = 6
 DEFAULT_LLM_MAX_ATTEMPTS = 3  # batches whose LLM steps failed before a document is marked unreadable
@@ -162,6 +163,9 @@ def _combine(doc: Document, parsed: Parsed | None, builder: _Builder, readings: 
     `parserless` (`without_parser`): what Gemini alone reads is established only by the two readings; the
     parser's own facts follow their usual rule (a PDF's are reconciled with the first reading)."""
     facts, notes = builder.facts, []
+    scan = SECOND_STEP in needed and not parserless  # no text layer: what the parser read is a few stray words
+    if scan:  # task 44: never established by the parser alone; the two readings decide
+        facts = [f.model_copy(update={"needs_review": True}) for f in facts]
     if SECOND_STEP in needed and _paired(readings):
         # no text layer, or no parser: the two independent readings establish what both give
         both, notes = two_readings_facts(doc, parsed, readings["document"], readings[SECOND_STEP])
@@ -171,7 +175,15 @@ def _combine(doc: Document, parsed: Parsed | None, builder: _Builder, readings: 
             checked, more = reconcile(facts, first, primary_id=builder.primary_id if is_pdf else None, pdf=is_pdf,
                                       reading=whole, text=parsed.text if parsed is not None else None)
             facts, notes = [f for f in checked if f.source != "llm"], more + notes
-        facts = complement(facts, both)
+        if scan:  # an agreed fact replaces the parser's copy of it (which is on review)
+            agreed = {(f.kind, _squash(f.subject_name or ""), _squash(f.value or "")) for f in both}
+            facts = [f for f in facts if (f.kind, _squash(f.subject_name or ""), _squash(f.value or "")) not in agreed]
+            facts = facts + both
+        else:
+            facts = complement(facts, both)
+    elif scan and "document" in readings:  # one reading of a scan establishes nothing (task 44)
+        first = document_reading_facts(doc, parsed, readings["document"])
+        facts = complement(facts, [f.model_copy(update={"needs_review": True}) for f in first])
     elif "document" in needed and "document" in readings:
         document_facts = document_reading_facts(doc, parsed, readings["document"])
         if parserless:  # one reading of a document no parser reads establishes nothing on its own
@@ -197,8 +209,10 @@ def _paired(readings: dict) -> bool:
     """Both readings of a document with no text layer are stored, made with the same prompt (the same
     schema and system prompt are sent on every call). A first reading made with an older prompt is
     read again before the two count."""
-    return ("document" in readings and SECOND_STEP in readings
-            and readings["document"].get("prompt") == readings[SECOND_STEP].get("prompt"))
+    first, second = readings.get("document"), readings.get(SECOND_STEP)
+    return (first is not None and second is not None and first.get("prompt") == second.get("prompt")
+            # task 44: two readings by two models, both named (one model read twice is one reading)
+            and bool(first.get("model")) and bool(second.get("model")) and first.get("model") != second.get("model"))
 
 
 def _extract(doc: Document, llm, readings: dict | None = None) -> _Result:
@@ -225,9 +239,12 @@ def _extract(doc: Document, llm, readings: dict | None = None) -> _Result:
     readings = dict(readings or {})
     error = None
     stale = None
-    if SECOND_STEP in needed and "document" in readings and SECOND_STEP in readings and not _paired(readings) \
-            and llm is not None:
-        stale = readings.pop("document")  # made with another prompt than the second reading: read it again
+    if SECOND_STEP in needed and "document" in readings and llm is not None and (
+            (SECOND_STEP in readings and not _paired(readings))
+            or (SECOND_STEP not in readings and readings["document"].get("prompt") != PROMPT_VERSION)):
+        # made with another prompt (or model) than the second reading, or with an older prompt than the second would
+        # be made with (task 44): read it again
+        stale = readings.pop("document")
     missing = [step for step in LLM_STEPS if step in needed and step not in readings]
     if missing and llm is not None:
         try:

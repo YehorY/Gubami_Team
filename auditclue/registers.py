@@ -12,14 +12,21 @@ never pass for "no delegation" or "no disclosure". Here:
   present but unreadable (unknown columns, unparseable dates, a day/month order the file contradicts).
 """
 
+import json
+import os
 import re
 from collections.abc import Callable
 from datetime import date
+from pathlib import Path
 
 from auditclue.reader_common import normalise_date
 
-LEDGER_DAY_FIRST = False  # auditclue.ingest reads ledger dates with parseDateTimeBestEffortUS: month first
-NUMERIC_DATE = re.compile(r"^\s*(\d{1,2})[./-](\d{1,2})[./-](\d{4})\s*$")
+LEDGER_DAY_FIRST = False  # without an ingest summary: month first, as ingest read the practice ledger
+# task 44: the ledger's day/month order as ingest detected it (state/ingest_summary.json, `adopt_ledger_order`)
+_LEDGER = {"day_first": None}
+OVERRIDE_REGISTER_COLUMNS = "AUDIT_CLUE_REGISTER_COLUMNS"  # '{"delegations": {"grantee": "<header>", ...}}'
+OVERRIDE_DATE_ORDER = "AUDIT_CLUE_DATE_ORDER"  # ingest's setting: dmy | mdy when the data does not show it
+NUMERIC_DATE = re.compile(r"^\s*(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})\s*$")
 ISO_PREFIX = re.compile(r"^\s*\d{4}-\d{2}-\d{2}")
 EXTRA_FORMATS = ("%d-%b-%Y", "%d-%B-%Y", "%d %B, %Y", "%d %b, %Y", "%b %d %Y", "%B %d %Y", "%d. %B %Y", "%d. %b %Y",
                  "%Y/%m/%d", "%Y.%m.%d")
@@ -31,7 +38,8 @@ OPEN_END = EMPTY | {"open", "open-ended", "open ended", "ongoing", "until revoke
 GRANTOR = re.compile(r"(^|_)(by|from|grantor|delegator|delegating|principal|for|on_behalf\w*|owner)($|_)")
 GRANTEE = re.compile(r"(^|_)(to|delegate|delegatee|grantee|deputy|acting|recipient|substitute|proxy|holder)($|_)")
 START = re.compile(r"from|start|begin|effective|commenc")
-END = re.compile(r"(^|_)(to|end|ends|until|till|expir\w*|through|thru)($|_)")
+END = re.compile(r"(^|_)(to|end|ends|until|till|expir\w*|through|thru|termin\w*|stop\w*|revok\w*|ceas\w*|"
+                 r"cancel\w*|withdrawn|last)($|_)")
 SCOPE = re.compile(r"scope|purpose|remit|area|authority|description|limit|reason|note|detail")
 # disclosures
 EMPLOYEE = re.compile(r"employee|staff|person|declar|filer|name|(^|_)by($|_)")
@@ -40,6 +48,8 @@ PARTY = re.compile(r"supplier|vendor|party|company|entity|counterpart|business|o
 PARTY_ID = re.compile(r"(^|_)(id|no|number|code|ref)($|_)")
 NATURE = re.compile(r"nature|interest|type|description|detail|relationship|kind")
 ID_VALUE = re.compile(r"^[A-Za-z]+-[\w.-]*\d[\w.-]*$")
+# task 44: an id column of the register's own rows (a disclosure or form number), never the party's id
+OWN_ID = re.compile(r"disclos|declar|form|case|record|filing|entry|request|ticket|referen|serial|row|line")
 # authority matrix
 TITLE = re.compile(r"(^|_)(title|position|job|job_title|designation|grade)($|_)")
 LIMIT = re.compile(r"limit|threshold|ceiling|max|authority|amount")
@@ -48,9 +58,41 @@ LIMIT = re.compile(r"limit|threshold|ceiling|max|authority|amount")
 # ---------------------------------------------------------------- dates
 
 
+def use_ledger_order(day_first: bool | None) -> None:
+    """The ledger's day/month order for numeric dates whose own values do not show it (None: not known)."""
+    _LEDGER["day_first"] = day_first
+
+
+def ledger_order_of(db) -> bool | None:
+    """The day/month order ingest detected for this case's ledger (`date_format` dmy / mdy in
+    <case>/state/ingest_summary.json, next to the session's <case>/db), else ingest's AUDIT_CLUE_DATE_ORDER
+    setting; None when neither says (an ISO or written ledger shows no order)."""
+    session = getattr(db, "_session", db)
+    path = getattr(session, "_path", None)
+    fmt = None
+    if path:
+        try:
+            summary = json.loads((Path(path).parent / "state" / "ingest_summary.json").read_text(encoding="utf-8"))
+            fmt = (summary.get("ledger") or {}).get("date_format")
+        except (OSError, ValueError, AttributeError):
+            fmt = None
+    if fmt not in ("dmy", "mdy"):
+        fmt = (os.environ.get(OVERRIDE_DATE_ORDER) or "").strip().lower() or fmt
+    return {"dmy": True, "mdy": False}.get(fmt)
+
+
+def adopt_ledger_order(db) -> bool | None:
+    """Read the case's ledger order (`ledger_order_of`) and use it from now on; returns it. Called where a case's
+    session is opened for reading people and cross-checks (`PeopleGraph.load`, the cross-check Context)."""
+    order = ledger_order_of(db)
+    use_ledger_order(order)
+    return order
+
+
 def day_order(values) -> bool | None:
     """How a file writes numeric d/m/y dates: True day first, False month first, None when its values contradict
-    each other (a first part above 12 in one value and a second part above 12 in another)."""
+    each other (a first part above 12 in one value and a second part above 12 in another). When its values do not
+    show it: the ledger's detected order (task 44), else dotted dates are day first, else month first."""
     parts = [m for v in values if (m := NUMERIC_DATE.match(str(v or "")))]
     first = any(int(m.group(1)) > 12 for m in parts)
     second = any(int(m.group(2)) > 12 for m in parts)
@@ -58,6 +100,8 @@ def day_order(values) -> bool | None:
         return None
     if first or second:
         return first
+    if _LEDGER["day_first"] is not None:
+        return _LEDGER["day_first"]
     if any("." in m.group(0) for m in parts):
         return True
     return LEDGER_DAY_FIRST
@@ -78,6 +122,7 @@ def parse_date(text, day_first: bool = False) -> date | None:
     m = NUMERIC_DATE.match(value)
     if m:
         a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        y += 2000 if y < 100 else 0  # a two-digit year, as ingest reads one
         d, mo = (a, b) if day_first else (b, a)
         try:
             return date(y, mo, d)
@@ -115,6 +160,27 @@ def to_day(text) -> date | None:
     return parse_date(value, LEDGER_DAY_FIRST if order is None else order)
 
 
+def doc_day_order(values) -> bool | None:
+    """The order a whole document writes its numeric dates in, from all its values (`day_order`); None when the
+    document shows none or contradicts itself (then each value is read alone, `to_day`)."""
+    parts = [m for v in values if (m := NUMERIC_DATE.match(str(v or "")))]
+    first = any(int(m.group(1)) > 12 for m in parts)
+    second = any(int(m.group(2)) > 12 for m in parts)
+    return first if first != second else None
+
+
+def to_day_in(text, day_first: bool | None) -> date | None:
+    """`to_day`, but a numeric date that does not show its own order follows `day_first` (its document's order,
+    `doc_day_order`) when that is known."""
+    if day_first is None or isinstance(text, date) or text is None:
+        return to_day(text)
+    value = str(text).strip()
+    if ISO_PREFIX.match(value) or not NUMERIC_DATE.match(value):
+        return to_day(text)
+    own = doc_day_order([value])
+    return parse_date(value, day_first if own is None else own)
+
+
 # ---------------------------------------------------------------- registers
 
 
@@ -148,11 +214,42 @@ def _iso(value, day_first) -> str:
 def _with_id(value, pid) -> str:
     """The cell as a "Name (id)" reference when it named a staff member by name only."""
     text = str(value or "").strip()
-    return text if not pid or pid in text else f"{text} ({pid})"
+    return text if not pid or f"({pid})" in text else f"{text} ({pid})"  # a bare id or number gets its "(id)" too
 
 
 def _order(rows, cols) -> bool | None:
     return day_order([v for c in cols for v in _values(rows, c)])
+
+
+HINT = (f"; name its columns with {OVERRIDE_REGISTER_COLUMNS}, e.g. "
+        '\'{"delegations": {"grantee": "<header>", "grantor": "<header>", "start": "<header>", "end": "<header>"}, '
+        '"disclosures": {"employee": "<header>", "filed": "<header>", "party": "<header>", "party_id": "<header>"}}\'')
+
+
+def _forced(register: str, columns: list[str]) -> tuple[dict[str, str | None], str | None]:
+    """The operator's column names for this register (`AUDIT_CLUE_REGISTER_COLUMNS`, task 44): role -> the column
+    as the register has it ("" or null: the register has no such column); (roles, problem)."""
+    text = os.environ.get(OVERRIDE_REGISTER_COLUMNS) or ""
+    if not text.strip():
+        return {}, None
+    try:
+        given = (json.loads(text) or {}).get(register) or {}
+        if not isinstance(given, dict):
+            raise ValueError
+    except (ValueError, AttributeError):
+        return {}, f"{OVERRIDE_REGISTER_COLUMNS} is not a JSON object of register -> {{role: column}}"
+    by_key = {key(c): c for c in columns}
+    out: dict[str, str | None] = {}
+    for role, header in given.items():
+        if header in (None, ""):
+            out[str(role)] = None
+            continue
+        col = header if header in columns else by_key.get(key(str(header)))
+        if col is None:
+            return {}, (f"{OVERRIDE_REGISTER_COLUMNS} names column '{header}' for {role}, which the {register} "
+                        f"register does not have (columns: {', '.join(columns)})")
+        out[str(role)] = col
+    return out, None
 
 
 def read_delegations(rows: list[dict], person_of: Callable[[str], str | None]
@@ -166,34 +263,53 @@ def read_delegations(rows: list[dict], person_of: Callable[[str], str | None]
         return [], [], None
     columns = _columns(rows)
     names = ", ".join(columns)
+    forced, problem = _forced("delegations", columns)
+    if problem:
+        return rows, [], problem
     person_cols = [c for c in columns if _share(rows, c, lambda v: person_of(v) is not None) >= 0.8]
+    person_cols = list(dict.fromkeys([*person_cols, *(forced[r] for r in ("grantee", "grantor") if forced.get(r))]))
     grantees = [c for c in person_cols if GRANTEE.search(key(c)) and not GRANTOR.search(key(c))]
     grantors = [c for c in person_cols if GRANTOR.search(key(c))]
-    if len(grantees) == 1:
+    if "grantee" in forced:
+        grantee = forced["grantee"]
+    elif len(grantees) == 1:
         grantee = grantees[0]
     elif len(person_cols) == 2 and len(grantors) == 1:
         grantee = next(c for c in person_cols if c != grantors[0])
     elif len(person_cols) == 1 and not grantors:
         grantee = person_cols[0]
     else:
-        return rows, [], f"cannot tell who received each delegation (the grantee column) (columns: {names})"
-    grantor = next((c for c in person_cols if c != grantee), None)
+        return rows, [], f"cannot tell who received each delegation (the grantee column) (columns: {names}){HINT}"
+    if grantee is None:
+        return rows, [], f"{OVERRIDE_REGISTER_COLUMNS} names no grantee column (columns: {names})"
     others = [c for c in columns if c not in person_cols]
+    # task 44: a column naming people (a grantor column with a former employee in it) is never a date column
+    naming = [c for c in others if c not in forced.values() and _share(rows, c, lambda v: person_of(v) is not None) > 0]
+    grantor = forced.get("grantor", next((c for c in person_cols if c != grantee), None)
+                         or next((c for c in naming if GRANTOR.search(key(c))), None))
+    others = [c for c in others if c not in naming]
     order = _order(rows, others)
     if order is None:
-        return rows, [], f"its dates are written both day-first and month-first (columns: {names})"
+        return rows, [], f"its dates are written both day-first and month-first (columns: {names}){HINT}"
     dated = [c for c in others if _share(rows, c, lambda v: parse_date(v, order) is not None) >= 0.8]
-    start = next((c for c in others if START.search(key(c))), None)
-    end = next((c for c in others if c != start and END.search(key(c))), None)
-    if start is None and end is None:
+    start = forced["start"] if "start" in forced else next((c for c in others if START.search(key(c))), None)
+    end = forced["end"] if "end" in forced else next(
+        (c for c in others if c != start and END.search(key(c))), None)
+    if start is None and end is None and not ({"start", "end"} & set(forced)):
         start, end = (dated + [None, None])[:2]
     if start is None and end is None:
-        return rows, [], f"no column gives when a delegation is valid (columns: {names})"
+        return rows, [], f"no column gives when a delegation is valid (columns: {names}){HINT}"
+    unexplained = [c for c in dated if c not in (start, end)]
+    if (start is None or end is None) and unexplained and not ({"start", "end"} <= set(forced)):
+        # task 44: one bound by its header and another date column whose meaning is unknown: never an open end
+        return rows, [], (f"column '{unexplained[0]}' holds dates, but whether it is where a delegation starts or ends "
+                          f"is not clear (columns: {names}){HINT}")
     for col, allowed in ((start, EMPTY | {"open"}), (end, OPEN_END)):
         bad = _bad_dates(rows, col, order, allowed) if col else []
         if bad:
-            return rows, [], f"column '{col}' has dates that cannot be read (e.g. '{bad[0]}')"
-    scope = next((c for c in others if c not in (start, end) and SCOPE.search(key(c))), None)
+            return rows, [], f"column '{col}' has dates that cannot be read (e.g. '{bad[0]}'){HINT}"
+    scope = forced["scope"] if "scope" in forced else next(
+        (c for c in others if c not in (start, end) and SCOPE.search(key(c))), None)
     out, windows = [], []
     for index, r in enumerate(rows):
         pid = person_of(str(r.get(grantee, "") or ""))
@@ -219,29 +335,39 @@ def read_disclosures(rows: list[dict], person_of: Callable[[str], str | None]) -
         return [], None
     columns = _columns(rows)
     names = ", ".join(columns)
+    forced, problem = _forced("disclosures", columns)
+    if problem:
+        return rows, problem
     person_cols = [c for c in columns if _share(rows, c, lambda v: person_of(v) is not None) >= 0.8]
     named = [c for c in person_cols if EMPLOYEE.search(key(c))]
-    employee = person_cols[0] if len(person_cols) == 1 else (named[0] if len(named) == 1 else None)
+    employee = forced["employee"] if "employee" in forced else (
+        person_cols[0] if len(person_cols) == 1 else (named[0] if len(named) == 1 else None))
     if employee is None:
-        return rows, f"cannot tell which column names the declaring employee (columns: {names})"
-    others = [c for c in columns if c not in person_cols]
+        return rows, f"cannot tell which column names the declaring employee (columns: {names}){HINT}"
+    others = [c for c in columns if c not in person_cols and c != employee]
     order = _order(rows, others)
     if order is None:
-        return rows, f"its dates are written both day-first and month-first (columns: {names})"
-    filed = next((c for c in others if FILED.search(key(c))), None) or next(
+        return rows, f"its dates are written both day-first and month-first (columns: {names}){HINT}"
+    filed = forced["filed"] if "filed" in forced else next((c for c in others if FILED.search(key(c))), None) or next(
         (c for c in others if _share(rows, c, lambda v: parse_date(v, order) is not None) >= 0.8), None)
     if filed is None:
-        return rows, f"no column gives when a disclosure was filed (columns: {names})"
+        return rows, f"no column gives when a disclosure was filed (columns: {names}){HINT}"
     bad = _bad_dates(rows, filed, order, EMPTY)
     if bad:
-        return rows, f"column '{filed}' has dates that cannot be read (e.g. '{bad[0]}')"
+        return rows, f"column '{filed}' has dates that cannot be read (e.g. '{bad[0]}'){HINT}"
     rest = [c for c in others if c != filed]
-    party_id = next((c for c in rest if PARTY.search(key(c)) and PARTY_ID.search(key(c))), None) or next(
-        (c for c in rest if _share(rows, c, ID_VALUE.match) >= 0.8), None)
-    party = next((c for c in rest if c != party_id and PARTY.search(key(c))), None)
+    # task 44: an id-shaped column is the party's id only when its header names no id of the register's own rows
+    # (disclosure_id, form_no, case_ref: never the supplier)
+    party_id = forced["party_id"] if "party_id" in forced else (
+        next((c for c in rest if PARTY.search(key(c)) and PARTY_ID.search(key(c))), None) or next(
+            (c for c in rest if _share(rows, c, ID_VALUE.match) >= 0.8 and not PARTY_ID.search(key(c))
+             and not OWN_ID.search(key(c))), None))
+    party = forced["party"] if "party" in forced else next(
+        (c for c in rest if c != party_id and PARTY.search(key(c))), None)
     if party is None and party_id is None:
-        return rows, f"no column names the party the interest is in (columns: {names})"
-    nature = next((c for c in rest if c not in (party, party_id) and NATURE.search(key(c))), None)
+        return rows, f"no column names the party the interest is in (columns: {names}){HINT}"
+    nature = forced["nature"] if "nature" in forced else next(
+        (c for c in rest if c not in (party, party_id) and NATURE.search(key(c))), None)
     out = []
     for r in rows:
         who = str(r.get(employee, "") or "")
@@ -292,5 +418,6 @@ def access_rights_problem(columns: set[str] | None) -> str | None:
     return (f"no {' or '.join(missing)} column (columns: {', '.join(sorted(columns))})" if missing else None)
 
 
-__all__ = ["LEDGER_DAY_FIRST", "access_rights_problem", "day_order", "parse_date", "read_authority",
-           "read_delegations", "read_disclosures", "to_day"]
+__all__ = ["LEDGER_DAY_FIRST", "OVERRIDE_REGISTER_COLUMNS", "access_rights_problem", "adopt_ledger_order", "day_order",
+           "doc_day_order", "ledger_order_of", "parse_date", "read_authority", "read_delegations", "read_disclosures",
+           "to_day", "to_day_in", "use_ledger_order"]

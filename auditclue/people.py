@@ -10,6 +10,7 @@ form, as ISO); one that is present but unreadable is listed in `register_problem
 import json
 import re
 import sys
+from collections import Counter
 from datetime import date
 from decimal import Decimal, InvalidOperation
 
@@ -83,6 +84,9 @@ class PeopleGraph:
                  authority: list[dict]):
         self._by_id = {p.person_id: p for p in persons}
         self._by_name: dict[str, list[Person]] = {}
+        numbers = [(p.employee_no.strip(), p.person_id) for p in persons if (p.employee_no or "").strip()]
+        counts = Counter(n for n, _ in numbers)
+        self._by_number = {n: pid for n, pid in numbers if counts[n] == 1}  # an ambiguous number names no one
         for person in persons:
             self._by_name.setdefault(normalise(person.name), []).append(person)
         self.register_problems: dict[str, str] = {}  # register -> why it is present but cannot be read
@@ -103,6 +107,9 @@ class PeopleGraph:
 
     @classmethod
     def load(cls, db: chs.Session) -> "PeopleGraph":
+        from auditclue.registers import adopt_ledger_order
+
+        adopt_ledger_order(db)  # task 44: register dates follow the ledger's day/month order as ingest detected it
         columns = table_columns(db)
         persons = [
             Person(
@@ -127,10 +134,16 @@ class PeopleGraph:
         return graph
 
     def _person_of(self, value: str) -> str | None:
-        """The staff id a register cell names: its "(id)" reference, else an exact staff name."""
+        """The staff id a register cell names: its "(id)" reference, else an exact staff name, else (task 44) a bare
+        staff id or employee number."""
         pid = ref_id(value or "")
         if pid:
             return pid
+        bare = (value or "").strip()
+        if bare in self._by_id:
+            return bare
+        if bare and bare in self._by_number:
+            return self._by_number[bare]
         person = self.by_name(value or "") if (value or "").strip() else None
         return person.person_id if person else None
 
@@ -154,12 +167,19 @@ class PeopleGraph:
         return [row for row in self.disclosures if ref_id(row.get("employee", "")) == person_id]
 
     def disclosures_on_supplier(self, supplier_id: str, supplier_name: str = "") -> list[dict]:
-        """Disclosures naming this supplier by id (or, when the id column is blank, by exact name)."""
+        """Disclosures naming this supplier by id, or by exact name unless the row names another supplier id (task 44:
+        a row with both name and id still matches a supplier known by name only)."""
         name = normalise(supplier_name)
+        wanted = (supplier_id or "").strip()
+
+        def other_id(row) -> bool:
+            given = row.get("supplier_id", "").strip()
+            return bool(given.strip("-") and wanted and given != wanted and re.match(r"^[A-Za-z]+-[\w.-]*\d", wanted))
+
         return [
             row for row in self.disclosures
-            if (row.get("supplier_id", "").strip() == supplier_id)
-            or (name and not row.get("supplier_id", "").strip() and normalise(row.get("supplier", "")) == name)
+            if (wanted and row.get("supplier_id", "").strip() == wanted)
+            or (name and not other_id(row) and normalise(row.get("supplier", "")) == name)
         ]
 
     def delegations_to(self, person_id: str, on: date) -> list[dict]:
