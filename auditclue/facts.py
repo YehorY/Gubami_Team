@@ -146,4 +146,4 @@ class Fact(BaseModel):
             key = "|".join(
                 str(part or "") for part in (self.document_id, self.kind, self.locator, self.subject_name, self.value)
             )
-            self.fact_id = "fact-" + hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]
+            self.fact_id = "fact-" + hashlib.sha1(key.encode("utf-8"), usedforsecurity=False).hexdigest()[:16]
