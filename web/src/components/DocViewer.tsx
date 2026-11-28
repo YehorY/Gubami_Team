@@ -31,7 +31,9 @@ export function DocViewer({ snapshot, backend, target, onClose }: Props) {
   );
   const status = docStatus(doc?.status ?? "served");
   const unavailable = doc?.status === "unavailable";
-  const url = doc && !unavailable ? backend.documentUrl(doc.view_url) : null;
+  // A requested document, or (contract 0.3) a file from the company records by its path.
+  const url =
+    doc && !unavailable ? backend.documentUrl(doc.view_url) : ref?.view_url ? backend.documentUrl(ref.view_url) : null;
   const id = doc?.document_id ?? ref?.document_id ?? ref?.file ?? target.entryId ?? "reference";
   const entries = ref?.type === "entries" ? (ref.entry_ids ?? []) : [];
   const currency = snapshot.labels.currency;
@@ -141,6 +143,11 @@ export function DocViewer({ snapshot, backend, target, onClose }: Props) {
             <div>
               <Caps>Reference</Caps>
               <div className="font-mono text-sm">{reference}</div>
+              {ref?.row_key && (
+                <div className="text-xs text-ink3">
+                  row starts with <span className="font-mono text-ink">{ref.row_key}</span>
+                </div>
+              )}
             </div>
             {ref?.type === "field" && (
               <div className="flex flex-col gap-1.5 rounded border border-line2 px-3 py-2.5">

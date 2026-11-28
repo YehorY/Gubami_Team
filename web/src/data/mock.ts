@@ -37,7 +37,7 @@ function hypothesis(
   state: State,
   rank: number | null,
   severity: [number, number | null, number, number],
-  persons: [string, string[]][],
+  persons: [id: string, roles: string[], notResponsibleReason?: string, evidenceIds?: string[]][],
   evidence: Evidence[],
   gaps: string[] = [],
   entry_ids: string[] = [],
@@ -58,7 +58,11 @@ function hypothesis(
       duration_days: severity[2],
       flagged_entry_count: severity[3],
     },
-    persons: persons.map(([person_id, roles]) => ({ person_id, roles })),
+    persons: persons.map(([person_id, roles, reason, ids]) => ({
+      person_id,
+      roles,
+      ...(reason ? { not_responsible_reason: reason, not_responsible_evidence_ids: ids ?? [] } : {}),
+    })),
     supporting_evidence: evidence.filter((e) => e.kind === "supporting"),
     counter_evidence: evidence.filter((e) => e.kind === "counter"),
     gaps,
@@ -92,7 +96,7 @@ const edge = (
   roles: [number, number, boolean],
   total_amount: number,
   state: State,
-  hidden_links: { type: string; evidence_id?: string }[] = [],
+  hidden_links: { type: string; evidence_id?: string; declared?: boolean; declared_on?: string }[] = [],
 ) => ({
   edge_id: `${person_id}|${subject_id}`,
   person_id,
@@ -153,7 +157,7 @@ export function createMockSnapshot(): Snapshot {
       edge(ROBIN, MOCKVALE, [11, 0, false], 107800, "UNFLAGGED"),
       edge(ROBIN, BRIGHTWELL, [3, 0, false], 18750, "UNFLAGGED"),
       edge(LEE, BRIGHTWELL, [0, 3, false], 18750, "EVIDENCE_REQUESTED"),
-      edge(LEE, KESSLER, [0, 4, false], 12600, "CLEARED_FOR_HYPOTHESIS"),
+      edge(LEE, KESSLER, [0, 4, true], 12600, "CLEARED_FOR_HYPOTHESIS", [{ type: "relative_works_at_supplier", declared: true, declared_on: "2024-03-11" }]),
       edge(CASEY, HARLAN, [0, 6, false], 61200, "ACCUSED"),
       edge(ROBIN, HARLAN, [6, 0, false], 61200, "UNFLAGGED"),
       edge(MORGAN, GHOST, [14, 14, false], 84000, "SUSPICION"),
@@ -169,6 +173,7 @@ export function createMockSnapshot(): Snapshot {
       source: "Accounts Payable",
       subject_id: MOCKVALE,
       invoice_no: invoice_no as string,
+      memo: `AP pymt - Mockvale Supply Co inv ${invoice_no as string}`,
       amount: 9800,
       preparer_id: ROBIN,
       approver_id: DANA,
@@ -180,7 +185,7 @@ export function createMockSnapshot(): Snapshot {
     hypotheses: [
       hypothesis(
         "H-021", MOCKVALE, "phantom_supplier", "READY_FOR_REVIEW", 1, [29400, 29400, 41, 3],
-        [[DANA, ["approver", "interested_party"]], [ROBIN, ["preparer"]]],
+        [[DANA, ["approver", "interested_party"]], [ROBIN, ["preparer"], "Keyed the invoices as part of the job: accounts payable enters what purchasing approves. No link to the supplier found."]],
         [
           ev("EV-002", "supporting", "registry", 3, "Supplier paid 11 times in 2025 but absent from the supplier list", { type: "row", file: "company/supplier-list.csv", row: null, note: "no matching row" }),
           ev("EV-005", "supporting", "history", 2, "Paid 3 days after invoice against 30-day terms", ledger(H021_ENTRIES)),

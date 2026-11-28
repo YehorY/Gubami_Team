@@ -225,7 +225,7 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
           </div>
 
           <div className="sticky top-6 flex flex-col gap-7">
-          <People snapshot={snapshot} hypothesis={h} />
+          <People snapshot={snapshot} hypothesis={h} open={actions.openSource} />
           <section className="flex flex-col gap-2">
             <SectionTitle
               title="Finding"
@@ -268,7 +268,16 @@ function Num({ value, label, hint }: { value: React.ReactNode; label: string; hi
   );
 }
 
-function People({ snapshot, hypothesis: h }: { snapshot: Snapshot; hypothesis: Hypothesis }) {
+function People({
+  snapshot,
+  hypothesis: h,
+  open,
+}: {
+  snapshot: Snapshot;
+  hypothesis: Hypothesis;
+  open: (target: ViewerTarget) => void;
+}) {
+  const evidence = [...h.supporting_evidence, ...h.counter_evidence];
   return (
     <section className="flex flex-col gap-2">
       <SectionTitle
@@ -293,7 +302,14 @@ function People({ snapshot, hypothesis: h }: { snapshot: Snapshot; hypothesis: H
             (f) => f.hypothesis_id === h.hypothesis_id && f.person_id === p.person_id,
           );
           // The evidence itself is in the lists on the left; a card says who, in what role, and how far.
-          const note = grey && !hasFinding ? "The trap: named on the ledger lines, no finding against them." : "";
+          // The backend's own sentence wins; the generic line is only a fallback.
+          const note =
+            p.not_responsible_reason ??
+            (grey && !hasFinding ? "The trap: named on the ledger lines, no finding against them." : "");
+          const reasons = (p.not_responsible_evidence_ids ?? []).flatMap(
+            (id) => evidence.find((e) => e.evidence_id === id) ?? [],
+          );
+          const links = edge?.hidden_links ?? [];
           return (
             <div
               key={p.person_id}
@@ -323,8 +339,31 @@ function People({ snapshot, hypothesis: h }: { snapshot: Snapshot; hypothesis: H
                   <span key={role}>{role}</span>
                 ))}
               </div>
-              {note && (
-                <div className="text-sm text-pretty">{note}</div>
+              {links.map((link) =>
+                link.declared ? (
+                  <div key={link.type} className="text-sm font-semibold text-green">
+                    Declared link: {humanize(link.type)}
+                    {link.declared_on ? `, ${link.declared_on}` : ""}
+                  </div>
+                ) : (
+                  <div key={link.type} className="text-sm font-semibold text-ink">
+                    ⚑ Hidden link: {humanize(link.type)}
+                  </div>
+                ),
+              )}
+              {note && <div className="text-sm text-pretty">{note}</div>}
+              {reasons.map(
+                (e) =>
+                  e.ref && (
+                    <button
+                      key={e.evidence_id}
+                      type="button"
+                      onClick={() => open({ ref: e.ref, summary: e.summary, level: e.level, source: e.source })}
+                      className="self-start text-left font-mono text-xs underline underline-offset-2"
+                    >
+                      {formatRef(e.ref)} · view ↗
+                    </button>
+                  ),
               )}
             </div>
           );
@@ -434,6 +473,7 @@ function Entries(props: { snapshot: Snapshot; hypothesis: Hypothesis; open: (tar
               <span className="flex-1" />
               <span className="font-mono text-sm font-semibold">{money(e.amount, currency, true)}</span>
             </button>
+            {e.memo && <div className="pl-5 text-sm text-pretty text-ink">“{e.memo}”</div>}
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 pl-5 text-xs text-ink2">
               {e.invoice_no && <span className="font-mono">{e.invoice_no}</span>}
               <span>preparer {name(e.preparer_id)}</span>

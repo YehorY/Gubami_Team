@@ -200,7 +200,7 @@ function Graph({ snapshot, hypotheses, selectedId, onSelect }: Props) {
           {edges.map((e) => {
             const [x1, y1] = position.get(e.person_id)!;
             const [x2, y2] = position.get(e.subject_id)!;
-            const hidden = e.hidden_links.length > 0;
+            const hidden = e.hidden_links.some((link) => !link.declared);
             return (
               <line
                 key={e.edge_id}
@@ -235,7 +235,7 @@ function Graph({ snapshot, hypotheses, selectedId, onSelect }: Props) {
               <div className="font-mono text-ink2">{money(e.total_amount, currency)}</div>
               {e.hidden_links.map((link) => (
                 <div key={link.type} className="max-w-[180px] font-semibold whitespace-normal">
-                  ⚑ hidden: {humanize(link.type)}
+                  {link.declared ? "declared" : "⚑ hidden"}: {humanize(link.type)}
                 </div>
               ))}
             </div>
