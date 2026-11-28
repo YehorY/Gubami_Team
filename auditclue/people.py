@@ -3,16 +3,20 @@
 Built from the record tables `staff`, `disclosures`, `delegations` and `authority_matrix`.
 Any of them may be missing; the graph is then simply emptier. Lookups never guess: a name
 matches only after whitespace/case normalisation, and a "Name (id)" reference resolves by id.
+The clearing registers are read by `auditclue.registers` (columns by header meaning, dates in any common
+form, as ISO); one that is present but unreadable is listed in `register_problems`, never read as empty.
 """
 
 import json
 import re
+import sys
 from datetime import date
 from decimal import Decimal, InvalidOperation
 
 from chdb import session as chs
 
 from auditclue.models import Person
+from auditclue.registers import access_rights_problem, read_authority, read_delegations, read_disclosures
 
 REF = re.compile(r"^\s*(?P<name>.*?)\s*\((?P<id>[^()]+)\)\s*$")
 UNLIMITED = {"unlimited", "no limit", "none (unlimited)"}
@@ -62,13 +66,6 @@ def _rows(db: chs.Session, table: str, columns: dict[str, set[str]]) -> list[dic
     return [json.loads(line) for line in data.splitlines()]
 
 
-def _parse_date(text: str) -> date | None:
-    try:
-        return date.fromisoformat(text.strip())
-    except (ValueError, AttributeError):
-        return None
-
-
 def parse_limit(text: str) -> Decimal | None:
     """'250000.00' -> Decimal, 'Unlimited' -> Infinity, anything else -> None."""
     cleaned = (text or "").replace(",", "").replace("$", "").strip()
@@ -88,8 +85,16 @@ class PeopleGraph:
         self._by_name: dict[str, list[Person]] = {}
         for person in persons:
             self._by_name.setdefault(normalise(person.name), []).append(person)
-        self.disclosures = disclosures
-        self.delegations = delegations
+        self.register_problems: dict[str, str] = {}  # register -> why it is present but cannot be read
+        self.disclosures, problem = read_disclosures(list(disclosures), self._person_of)
+        if problem:
+            self.register_problems["disclosures"] = problem
+        self.delegations, self._windows, problem = read_delegations(list(delegations), self._person_of)
+        if problem:
+            self.register_problems["delegations"] = problem
+        authority, problem = read_authority(list(authority), parse_limit)
+        if problem:
+            self.register_problems["authority_matrix"] = problem
         self._limits: dict[str, Decimal | None] = {}
         for row in authority:
             title = normalise(row.get("title", ""))
@@ -111,8 +116,23 @@ class PeopleGraph:
             for row in _rows(db, "staff", columns)
             if row.get("person_id", "").strip()
         ]
-        return cls(persons, _rows(db, "disclosures", columns), _rows(db, "delegations", columns),
-                   _rows(db, "authority_matrix", columns))
+        graph = cls(persons, _rows(db, "disclosures", columns), _rows(db, "delegations", columns),
+                    _rows(db, "authority_matrix", columns))
+        problem = access_rights_problem(columns.get("access_rights"))
+        if problem:
+            graph.register_problems["access_rights"] = problem
+        for register, why in sorted(graph.register_problems.items()):
+            print(f"WARNING: the {register} register is present but cannot be read ({why}); it is NOT read as "
+                  f"empty: every case it could clear is HELD until someone reads it", file=sys.stderr)
+        return graph
+
+    def _person_of(self, value: str) -> str | None:
+        """The staff id a register cell names: its "(id)" reference, else an exact staff name."""
+        pid = ref_id(value or "")
+        if pid:
+            return pid
+        person = self.by_name(value or "") if (value or "").strip() else None
+        return person.person_id if person else None
 
     def persons(self) -> list[Person]:
         return list(self._by_id.values())
@@ -144,14 +164,15 @@ class PeopleGraph:
 
     def delegations_to(self, person_id: str, on: date) -> list[dict]:
         """Delegations to this person valid on the given day (both ends inclusive)."""
-        result = []
-        for row in self.delegations:
-            if ref_id(row.get("to", "")) != person_id:
-                continue
-            start, end = _parse_date(row.get("valid_from", "")), _parse_date(row.get("valid_to", ""))
-            if (start is None or start <= on) and (end is None or on <= end):
-                result.append(row)
-        return result
+        return [self.delegations[index] for index, pid, start, end in self._windows
+                if pid == person_id and start <= on <= end]
+
+    def delegation_windows(self) -> dict[str, list[tuple[date, date]]]:
+        """Grantee id -> [(from, to)] of the delegations made to them (open ends as date.min / date.max)."""
+        out: dict[str, list[tuple[date, date]]] = {}
+        for _, pid, start, end in self._windows:
+            out.setdefault(pid, []).append((start, end))
+        return out
 
     def delegations_mentioning(self, *needles: str) -> list[dict]:
         """Delegations whose scope mentions any of the given texts (e.g. a supplier id or name)."""

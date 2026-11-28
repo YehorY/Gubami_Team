@@ -244,10 +244,10 @@ def to_amount(text: str | None) -> Decimal | None:
 
 
 def to_date(text: str | None) -> date | None:
-    try:
-        return date.fromisoformat(str(text)[:10])
-    except (ValueError, TypeError):
-        return None
+    """A date from a document or register cell: ISO first, else any form the shared parser reads (task 23)."""
+    from auditclue.registers import to_day
+
+    return to_day(text)
 
 
 def period_start(text: str | None) -> date | None:

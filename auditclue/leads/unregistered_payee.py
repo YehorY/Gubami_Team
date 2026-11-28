@@ -55,8 +55,8 @@ from pathlib import Path
 
 from auditclue.leads import finder, make_lead, money, query_rows, source_roles, sql_list, strength
 from auditclue.models import Lead
-from auditclue.people import PeopleGraph, ref_id, table_columns
-from auditclue.reader_common import normalise_date
+from auditclue.people import PeopleGraph, table_columns
+from auditclue.registers import parse_date  # noqa: F401 - the one shared parser
 
 PATTERN = "unregistered_payee"
 TEMPLATE_MIN = 3
@@ -397,100 +397,19 @@ def _payments(db, people: PeopleGraph) -> dict:
 
 # ---------------------------------------------------------------- shared: delegations
 
-GRANTOR = re.compile(r"(^|_)(by|from|grantor|delegator|delegating|principal|for|on_behalf\w*|owner)($|_)")
-GRANTEE = re.compile(r"(^|_)(to|delegate|delegatee|grantee|deputy|acting|recipient|substitute|proxy|holder)($|_)")
-START = re.compile(r"from|start|begin|effective|commenc")
-END = re.compile(r"(^|_)(to|end|ends|until|till|expir\w*|through|thru)($|_)")
-NUMERIC_DATE = re.compile(r"^\s*(\d{1,2})[./-](\d{1,2})[./-](\d{4})\s*$")
-
-
-def _day_first(values: list[str]) -> bool:
-    """How a table writes d/m/y dates: day first when a first part exceeds 12, month first when a second part
-    does, otherwise day first for dotted dates and month first (as the ledger is read) for the rest."""
-    parts = [NUMERIC_DATE.match(v) for v in values]
-    parts = [m for m in parts if m]
-    if any(int(m.group(1)) > 12 for m in parts):
-        return True
-    if any(int(m.group(2)) > 12 for m in parts):
-        return False
-    return any("." in m.group(0) for m in parts)
-
-
-def parse_date(text, day_first: bool = False) -> date | None:
-    value = str(text or "").strip()
-    m = NUMERIC_DATE.match(value)
-    if m:
-        a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
-        d, mo = (a, b) if day_first else (b, a)
-        try:
-            return date(y, mo, d)
-        except ValueError:
-            return None
-    iso = normalise_date(value)
-    try:
-        return date.fromisoformat(iso[:10]) if iso else None
-    except ValueError:
-        return None
-
 
 def delegation_windows(db, people: PeopleGraph) -> tuple[dict[str, list[tuple[date, date]]] | None, str | None]:
-    """Person id -> [(from, to)] of the delegations made to them, from the delegations table's own columns:
-    - the grantee is the staff-reference column whose header means "delegated to / delegate / deputy / acting";
-      a header meaning "delegated by / from / delegator / acting for" is the grantor; with two person columns and
-      one recognised role the other column has the other role; when the roles cannot be told apart the table is
-      unreadable (with the reason);
-    - the window: the date column named like from/start/effective and the one named like to/end/until/expires;
-      an end column that is blank (or not a date, "until revoked") leaves the window open; dates ISO, written,
-      or d/m/y with the day-first order read from the table's own values.
-    (None, reason) when the table is missing, empty or unreadable."""
+    """Person id -> [(from, to)] of the delegations made to them, as the people graph reads the delegations table
+    (`auditclue.registers.read_delegations`: columns by header meaning, dates in any common form; the gate reads the
+    same windows). (None, reason) when the table is missing, empty or unreadable."""
     if "delegations" not in table_columns(db):
         return None, "no delegations table in the free records"
-    rows = people.delegations
-    if not rows:
+    if not people.delegations:
         return None, "the delegations table is empty"
-    columns = list(rows[0].keys())
-
-    def values(col):
-        return [str(r.get(col, "")).strip() for r in rows if str(r.get(col, "")).strip()]
-
-    def share(col, test):
-        vals = values(col)
-        return sum(1 for v in vals if test(v)) / len(vals) if vals else 0.0
-
-    def person_of(value) -> str | None:
-        pid = ref_id(str(value))
-        if pid and people.by_id(pid):
-            return pid
-        p = people.by_name(str(value))
-        return p.person_id if p else None
-
-    day_first = _day_first([v for c in columns for v in values(c)])
-    person_cols = [c for c in columns if share(c, lambda v: person_of(v) is not None) >= 0.8]
-    date_cols = [c for c in columns if c not in person_cols
-                 and share(c, lambda v: parse_date(v, day_first) is not None) >= 0.8]
-    grantees = [c for c in person_cols if GRANTEE.search(c) and not GRANTOR.search(c)]
-    grantors = [c for c in person_cols if GRANTOR.search(c)]
-    if len(grantees) == 1:
-        grantee = grantees[0]
-    elif len(person_cols) == 2 and len(grantors) == 1:
-        grantee = next(c for c in person_cols if c != grantors[0])
-    elif len(person_cols) == 1 and not grantors:
-        grantee = person_cols[0]
-    else:
-        return None, (f"cannot tell the grantee column of the delegations table from the grantor column "
-                      f"(columns: {', '.join(columns)})")
-    if not date_cols:
-        return None, f"the delegations table has no readable date column (columns: {', '.join(columns)})"
-    start = next((c for c in date_cols if START.search(c)), date_cols[0])
-    end = next((c for c in columns if c not in person_cols and c != start and END.search(c)), None)
-    if end is None:
-        end = next((c for c in date_cols if c != start), None)
-    windows: dict[str, list[tuple[date, date]]] = {}
-    for r in rows:
-        pid, a = person_of(r.get(grantee, "")), parse_date(r.get(start), day_first)
-        b = parse_date(r.get(end), day_first) if end else None
-        if pid and (a or b):
-            windows.setdefault(pid, []).append((a or date.min, b or date.max))
+    problem = people.register_problems.get("delegations")
+    if problem:
+        return None, f"the delegations table is unreadable: {problem}"
+    windows = {pid: spans for pid, spans in people.delegation_windows().items() if people.by_id(pid)}
     if not windows:
         return None, "no row of the delegations table names a staff member with a validity window"
     return windows, None

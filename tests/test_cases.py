@@ -2183,3 +2183,129 @@ def test_related_facts_index_follows_a_list_changed_in_place():
     first = related_facts([W1], "", "", facts)
     facts[0] = lf("d18-new", "wire_instruction", "field", "Note", entries=(W1,), cp="WIRE-917", value="x")
     assert related_facts([W1], "", "", facts) != first and facts[0] in related_facts([W1], "", "", facts)
+
+
+# ---------------------------------------------------------------- task 23: clearing registers in any date format and
+# header wording; an unreadable clearing register holds; only an instructing or asserting own message is an own act.
+# All names, accounts and dates are invented.
+
+T23_FORMATS = {  # (in-window start, in-window end, out-of-window start, out-of-window end, timely filed, late filed)
+    "iso": ("2025-03-25", "2025-04-10", "2025-01-13", "2025-01-28", "2025-01-29", "2025-03-05"),
+    "us": ("03/25/2025", "04/10/2025", "01/13/2025", "01/28/2025", "01/29/2025", "03/05/2025"),
+    "eu_dotted": ("25.03.2025", "10.04.2025", "13.01.2025", "28.01.2025", "29.01.2025", "05.03.2025"),
+    "long_month": ("25 Mar 2025", "10 Apr 2025", "13 Jan 2025", "28 Jan 2025", "29 Jan 2025", "5 Mar 2025"),
+}
+T23_DELEGATION_HEADERS = {"canonical": ("from", "to", "valid_from", "valid_to", "scope"),
+                          "renamed": ("delegated_by", "delegate", "effective", "expires", "remit")}
+T23_DISCLOSURE_HEADERS = {"canonical": ("filed_on", "employee", "supplier", "supplier_id", "nature"),
+                          "renamed": ("date_filed", "declared_by", "vendor", "vendor_id", "interest")}
+
+
+def t23_delegation(start, end, headers="canonical"):
+    values = (f"{name17(APPR17)} ({APPR17})", f"{name17(GLACCT)} ({GLACCT})", start, end, "payments")
+    return dict(zip(T23_DELEGATION_HEADERS[headers], values))
+
+
+def t23_disclosure(filed, headers="canonical"):
+    values = (filed, f"{name17(TECH)} ({TECH})", PEL[0], PEL[1], "ownership, family or signing interest in supplier")
+    return dict(zip(T23_DISCLOSURE_HEADERS[headers], values))
+
+
+@pytest.mark.parametrize("headers", list(T23_DELEGATION_HEADERS))
+@pytest.mark.parametrize("fmt", list(T23_FORMATS))
+def test_t23_delegation_in_any_date_format_or_header_wording_clears_exactly_as_the_iso_original(fmt, headers):
+    a, b, early_a, early_b, _, _ = T23_FORMATS[fmt]
+    iso = T23_FORMATS["iso"]
+    covering = run17(l1_facts(), people=staff17(delegations=[t23_delegation(a, b, headers)]))
+    expired = run17(l1_facts(), people=staff17(delegations=[t23_delegation(early_a, early_b, headers)]))
+
+    assert statuses(covering, GLACCT) == statuses(run17(l1_facts(), people=staff17(
+        delegations=[t23_delegation(iso[0], iso[1])])), GLACCT)
+    assert not statuses(covering, GLACCT) & {"ready", "strong_candidate", "held"}
+    assert statuses(expired, GLACCT) == statuses(run17(l1_facts(), people=staff17(
+        delegations=[t23_delegation(iso[2], iso[3])])), GLACCT)
+    assert "ready" in statuses(expired, GLACCT)  # a delegation that had ended before the payment clears nothing
+
+
+@pytest.mark.parametrize("headers", list(T23_DISCLOSURE_HEADERS))
+@pytest.mark.parametrize("fmt", list(T23_FORMATS))
+def test_t23_disclosure_in_any_date_format_or_header_wording_clears_exactly_as_the_iso_original(fmt, headers):
+    *_, timely, late = T23_FORMATS[fmt]
+    iso = T23_FORMATS["iso"]
+    for filed, iso_filed in ((timely, iso[4]), (late, iso[5])):
+        got = run17(z_facts(own_act=True), people=staff17([t23_disclosure(filed, headers)]))
+        want = run17(z_facts(own_act=True), people=staff17([t23_disclosure(iso_filed)]))
+        assert statuses(got, TECH) == statuses(want, TECH), (fmt, headers, filed)
+        assert "ready" not in statuses(got, TECH)
+
+
+def t23_counters(cases, pid):
+    return [c for x in cases if x.person_id == pid for c in x.counter]
+
+
+@pytest.mark.parametrize("bad", [
+    {"a": f"{name17(APPR17)} ({APPR17})", "b": f"{name17(GLACCT)} ({GLACCT})", "c": "2025-03-25", "d": "2025-04-10"},
+    {"from": f"{name17(APPR17)} ({APPR17})", "to": f"{name17(GLACCT)} ({GLACCT})", "valid_from": "spring 2025",
+     "valid_to": "end of April", "scope": "payments"},
+], ids=["unknown_columns", "unparseable_dates"])
+def test_t23_an_unreadable_delegations_register_holds_and_never_reads_as_no_delegation(bad):
+    cases = run17(l1_facts(), people=staff17(delegations=[bad]))
+
+    assert "ready" not in statuses(cases, GLACCT)
+    assert "held" in statuses(cases, GLACCT)
+    assert any("delegations" in c.question and not c.clears for c in t23_counters(cases, GLACCT))
+
+
+def test_t23_an_unreadable_disclosures_register_holds_and_never_reads_as_no_disclosure():
+    bad = {"x": "sometime", "y": f"{name17(TECH)} ({TECH})", "z": PEL[0]}
+    cases = run17(z_facts(own_act=True), people=staff17([bad]))
+
+    assert "ready" not in statuses(cases, TECH)
+    assert any("disclosures" in c.question and not c.clears for c in t23_counters(cases, TECH))
+
+
+def test_t23_day_and_month_order_that_the_file_contradicts_holds():
+    rows = [t23_delegation("13/01/2025", "28/01/2025"), t23_delegation("03/25/2025", "04/10/2025")]
+    cases = run17(l1_facts(), people=staff17(delegations=rows))
+
+    assert "ready" not in statuses(cases, GLACCT)
+    assert any("delegations" in c.question and not c.clears for c in t23_counters(cases, GLACCT))
+
+
+def t23_message(text, subject="Bank details", pid=GLACCT, to=AP17):
+    return lf("d23-mail", "entry_correspondence", "sent_message", "From", person=pid, entries=(W1,),
+              cp=f"{name17(to)} ({to})", value=subject, date="2025-03-28", quote=text,
+              details={"Subject": subject, "From": f"{name17(pid)} ({pid})", "To": f"{name17(to)} ({to})"})
+
+
+T23_PASSIVE = dict(preparer=AP17, approver=APPR17)  # the holder neither prepared nor approved the wire
+
+
+def test_t23_an_instruction_by_the_holder_naming_the_payee_and_account_is_still_an_own_act():
+    text = f"Please pay {WIRE_PAYEE} into {L1_ACCT} from now on."
+    assert "ready" in statuses(run17(l1_facts(**T23_PASSIVE) + [t23_message(text)]), GLACCT)
+
+
+@pytest.mark.parametrize("text,subject", [
+    (f"Why did the bank details for {WIRE_PAYEE} change to {L1_ACCT}?", "Bank details"),
+    (f"Can you check whether {WIRE_PAYEE} really uses {L1_ACCT} now", "Bank details query"),
+    (f"Do not use {L1_ACCT} for {WIRE_PAYEE}.", "Bank details"),
+    (f"Please never pay {WIRE_PAYEE} into {L1_ACCT}.", "Bank details"),
+    (f"FYI, see below.\n-----Original message-----\nPlease pay {WIRE_PAYEE} into {L1_ACCT} from now on.",
+     f"Fwd: {WIRE_PAYEE} bank details"),
+    (f"Noted, thanks: {WIRE_PAYEE} bank account {L1_ACCT}.", "Re: Bank details"),
+    (f"Mira wrote: \"please pay {WIRE_PAYEE} into {L1_ACCT}\". Who approved that?", "Re: Bank details"),
+], ids=["question", "question_without_mark", "negated", "negated_please", "forwarded", "acknowledgement",
+        "reply_quoting_someone_else"])
+def test_t23_questions_negations_forwards_and_acknowledgements_are_not_own_acts(text, subject):
+    cases = run17(l1_facts(**T23_PASSIVE) + [t23_message(text, subject)])
+
+    assert not statuses(cases, GLACCT) & {"ready", "strong_candidate", "held"}, [
+        (c.status, c.reasons[:2]) for c in cases if c.person_id == GLACCT]
+
+
+def test_t23_an_instruction_written_by_someone_else_is_not_the_holders_act():
+    text = f"Please pay {WIRE_PAYEE} into {L1_ACCT} from now on."
+    cases = run17(l1_facts(**T23_PASSIVE) + [t23_message(text, pid=AP17, to=GLACCT)])
+
+    assert not statuses(cases, GLACCT) & {"ready", "strong_candidate", "held"}

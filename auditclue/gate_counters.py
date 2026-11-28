@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field
 
 from auditclue.gate import HypContext, _cid, read_mismatch, repayments, voided
 from auditclue.people import normalise
+from auditclue.registers import to_day
 from auditclue.roles import resolved
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -34,7 +35,7 @@ class CounterFact(BaseModel):
     counter_id: str
     kind: Literal["declared_interest", "delegation", "override_reason", "explained", "repayment", "reversal",
                   "hr_action", "household", "outside_owner", "stores_present", "admission", "same_name",
-                  "llm_explanation"]
+                  "llm_explanation", "unreadable_register"]
     question: str
     clears: bool = False  # a documented innocent explanation (not just a question)
     because: str = ""  # one clause for the not-to-blame sentence when it clears
@@ -47,10 +48,7 @@ class CounterFact(BaseModel):
 
 
 def _day(text) -> date | None:
-    try:
-        return date.fromisoformat(str(text)[:10])
-    except (TypeError, ValueError):
-        return None
+    return to_day(text)  # the one shared parser (ISO, written or numeric dates)
 
 
 def first_payment(case: "CaseFile", ctx: HypContext) -> date | None:
@@ -257,7 +255,32 @@ def counters(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:
                                    ref={"type": "document", "document_id": f.document_id, "locator": f.locator},
                                    question=f"{pid} called it an error and offered to correct it: \"{f.quote}\""))
             break
+    out += _unreadable_registers(case, ctx)
     return list({c.counter_id: c for c in out}.values())
+
+
+RIGHTS_CHECKS = ("bank_change_before_payment", "leaver_paid_or_reactivated")  # the cross-checks reading access rights
+
+
+def _unreadable_registers(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:
+    """A clearing register that is present but cannot be read is never "no delegation" or "no disclosure": every
+    case it could clear holds, with the register and the problem named (task 23). Delegations and disclosures can
+    clear any case; the authority matrix an approval; the access rights a bank-detail change or a leaver's pay."""
+    people, pid, hyp = ctx.people, case.person_id, case.hypothesis
+    problems = getattr(people, "register_problems", None) or {}
+    out = []
+    for register, problem in sorted(problems.items()):
+        if register == "authority_matrix" and not (hyp.control_violation or "approver" in case.role_names()):
+            continue
+        if register == "access_rights" and not any(m.check in RIGHTS_CHECKS for m in ctx.mismatches):
+            continue
+        name = register.replace("_", " ")
+        out.append(CounterFact(
+            counter_id=_cid("register", pid, hyp.hypothesis_id, register), kind="unreadable_register", clears=False,
+            source="registry", level=2, ref={"type": "register", "file": register},
+            question=f"The {name} register is present but could not be read ({problem}); whether it clears "
+                     f"{case.person_name or pid} is unknown until someone reads it"))
+    return out
 
 
 def _repayments(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:

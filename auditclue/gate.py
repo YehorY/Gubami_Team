@@ -71,6 +71,51 @@ ACTION_WORDS = ("action", "operation", "aktion", "change type", "event")
 META_WORDS = ("changed", "user", "geaendert", "geändert", "field", "feld", "attribute", "at", "time", "date", "request")
 TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{4,}[A-Za-z0-9]")
 BANK_DETAILS = re.compile(r"\b(bank|remittance|new account|account details|account number)\b", re.IGNORECASE)
+# task 23: an own message is an act about an account only where the person instructs or asserts it
+FORWARD = re.compile(r"^\s*(fw|fwd)\s*:|\bforwarded message\b|\bbegin forwarded\b", re.IGNORECASE | re.MULTILINE)
+QUOTED_TAIL = re.compile(r"-{2,}\s*original message|_{5,}|\bwrote\s*:|^\s*(from|sent)\s*:.*$|^\s*>",
+                         re.IGNORECASE | re.MULTILINE)
+QUOTED = re.compile(r"\"[^\"]*\"|“[^”]*”|«[^»]*»")
+SENTENCE_END = re.compile(r"(?<=[.!?;])\s+|\n+")
+QUESTION = re.compile(r"^\W*(why|what|when|who|whom|whose|which|where|how|is|are|was|were|did|do|does|has|have|had|"
+                      r"can|could|would|should|will|shall|may|might|any idea|wondering|i wonder|not sure)\b|\?\W*$",
+                      re.IGNORECASE)
+NEGATED = re.compile(r"\b(not|never|no longer|cannot|stop|cancel\w*|hold off|refrain|avoid|instead of|rather than|"
+                     r"reject\w*)\b|n't\b|n’t\b", re.IGNORECASE)
+ACKNOWLEDGED = re.compile(r"^\W*(noted|thanks|thank you|ok|okay|received|got it|understood|acknowledged|fyi|"
+                          r"for your information|see below)\b", re.IGNORECASE)
+INSTRUCTS = re.compile(
+    r"\b(please|kindly|pls|bitte)\b"
+    r"|^\W*(use|pay|change|update|switch|send|remit|route|set|enter|process|wire|transfer|amend|apply|book|release)\b"
+    r"|\b(i|we)\s+(have\s+|'ve\s+|’ve\s+)?(changed|updated|set|entered|switched|amended|moved|keyed|added)\b"
+    r"|\b(i|we)\s+(will|'ll|’ll)\s+(change|update|set|enter|switch|pay|send|use)\b"
+    r"|\b(has|have)\s+(been\s+)?(changed|updated|switched|moved)\b|\b(is|are)\s+now\b|\bnow\s+(uses?|banks?)\b"
+    r"|\b(new|updated|correct|current)\s+(bank|account|remittance|details)\b|\bgoing forward\b|\bfrom now on\b"
+    r"|\bwith immediate effect\b|\b(must|should|needs? to|is to|are to)\s+(be\s+)?(paid|go|goes|used?|sent|remitted)\b",
+    re.IGNORECASE)
+
+
+def own_assertions(f: Fact) -> list[str]:
+    """The parts of the person's own message or statement that instruct or assert (task 23): the body's own
+    sentences (quoted text, forwarded or replied-to messages cut off) that are not questions, not negated and not
+    acknowledgements, plus the subject; empty when none of them instructs or asserts, when the message is a forward,
+    or when its From names someone else."""
+    subject = (f.details.get("Subject") or (f.value if f.kind == "sent_message" else "") or "").strip()
+    sender = f.details.get("From") or ""
+    if sender and f.person_id and f.person_id not in sender and normalise(f.subject_name or "") not in normalise(sender):
+        return []
+    body = f.quote or ""
+    if FORWARD.search(subject) or FORWARD.search(body):
+        return []
+    cut = QUOTED_TAIL.search(body)
+    body = QUOTED.sub(" ", body[:cut.start()] if cut else body)
+    kept = [s.strip() for s in SENTENCE_END.split(body) if s and s.strip()]
+    kept = [s for s in kept if not QUESTION.search(s) and not NEGATED.search(s) and not ACKNOWLEDGED.search(s)]
+    if not any(INSTRUCTS.search(s) for s in kept):
+        return []
+    if subject and not QUESTION.search(subject) and not NEGATED.search(subject):
+        kept.append(subject)
+    return kept
 
 
 class MismatchRef(BaseModel):
@@ -443,15 +488,14 @@ class AccountIndex:
                 for e in self.entries_of(p)}
 
     def payment_day(self, doc: str):
-        from datetime import date as _date
+        from auditclue.registers import to_day
 
         days = set()
         for f in self.by_doc.get(doc, []):
             if f.kind == "date" and not f.details and re.search(r"value|payment|pay date|paid|posting", f.label or "", re.I):
-                try:
-                    days.add(_date.fromisoformat(str(f.value or f.date)[:10]))
-                except (TypeError, ValueError):
-                    continue
+                day = to_day(f.value or f.date)
+                if day is not None:
+                    days.add(day)
         return days.pop() if len(days) == 1 else None
 
     def not_another_party(self, pid: str, record: str) -> str:
@@ -539,14 +583,13 @@ class AccountIndex:
         days = [d for acc in self.paid_accounts(record) for p in self.payments.get(acc, [])
                 if self.is_payment_fact(p) and self.payment_records(p) & names and (d := self.payment_day(p.document_id))]
         first = min(days) if days else None
-        from datetime import date as _date
+        from auditclue.registers import to_day
 
         for who in sorted(owners | {pid}):
             for row in self.people.disclosures_of(who):
                 if normalise(row.get("supplier_id") or "") in names or normalise(row.get("supplier") or "") in names:
-                    try:
-                        filed = _date.fromisoformat(str(row.get("filed_on"))[:10])
-                    except ValueError:
+                    filed = to_day(row.get("filed_on"))
+                    if filed is None:
                         continue
                     if first is None or filed <= first:
                         return who, row
@@ -633,14 +676,19 @@ class AccountIndex:
                                        "themselves, with no stores entry", True, acts=[brought[0], asked[0], f],
                                        kind="own_goods", knowing=False, entries=set(f.entry_ids)))
         for f in [x for x in mine if x.kind in ("sent_message", "statement")]:
-            text = " ".join([f.value or "", f.quote, *f.details.values()])
-            squashed = normalise(text).replace(" ", "")
+            # only what the person themselves instructs or asserts about the account (task 23): never a question, a
+            # negation, a forward, an acknowledgement or someone else's words quoted in a reply
+            said = own_assertions(f)
+            if not said:
+                continue
             for account, records in self.payee_records().items():
                 record = self.record_of(records)
+                text = " ".join(said)
                 named = any(n and n in normalise(text) for n in self.party_names(record))
-                if account in squashed or (named and BANK_DETAILS.search(text)):
-                    out.append(Arrangement(account, record, f, f"instructed the use of the account by their own message "
-                                           f"({f.doc_kind} {f.document_id})", True, acts=[f], kind="instruction"))
+                if account not in normalise(text).replace(" ", "") and not (named and BANK_DETAILS.search(text)):
+                    continue
+                out.append(Arrangement(account, record, f, f"instructed the use of the account by their own message "
+                                       f"({f.doc_kind} {f.document_id})", True, acts=[f], kind="instruction"))
         return out
 
     def entries_of(self, f: Fact) -> list[str]:
