@@ -210,7 +210,7 @@ def document_reading_facts(doc, parsed, reading: dict, *, verify: bool = True) -
         _add_llm_fact(side, item, f"llm {item.label or item.kind}", unverified=haystack is None)
         if match:  # the stored quote stays as Gemini wrote it; the mark shows how it was found
             for fact in side.facts[before:]:
-                fact.details = {**fact.details, QUOTE_MATCH_KEY: match}
+                fact.quote_match = match
     return side.facts
 
 

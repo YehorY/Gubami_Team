@@ -1780,9 +1780,9 @@ def line_quote_facts(quote, kind="field"):
 def test_quote_with_its_tokens_in_order_on_one_line_is_kept_and_marked():
     facts = line_quote_facts("EMPLOYEE Ann B. Example")
     assert len(facts) == 1 and facts[0].quote == "EMPLOYEE Ann B. Example"
-    assert facts[0].details.get("quote_match") == "line"
+    assert facts[0].quote_match == "line" and "quote_match" not in facts[0].details
     plain = line_quote_facts("Department Finance")  # found as written: no mark
-    assert len(plain) == 1 and "quote_match" not in plain[0].details
+    assert len(plain) == 1 and plain[0].quote_match is None and "quote_match" not in plain[0].details
 
 
 def test_line_quote_rule_is_not_looser_than_one_line_in_order_all_tokens():
@@ -1800,7 +1800,7 @@ def test_a_person_beside_another_persons_label_is_not_established(tmp_path, monk
     facts = read_document(doc, STAFF, FakeLlm(wrong), cache_dir=tmp_path / "facts")
     assert not [f for f in facts if f.kind == "employee" and not f.needs_review]
     bob = [f for f in facts if f.kind == "employee" and f.source == "llm"]
-    assert bob and bob[0].details.get("quote_match") == "line" and bob[0].needs_review
+    assert bob and bob[0].quote_match == "line" and bob[0].needs_review
 
 
 # --- task 6e: a quote equal to a label/value pair the parser itself read ---------------------------
@@ -1824,7 +1824,7 @@ def test_quote_equal_to_a_parser_pair_across_lines_is_kept_marked_and_establishe
     assert attributed and not any(f.needs_review for f in attributed)
     cached = read_cached(tmp_path, doc)
     reading_facts = reader.document_reading_facts(doc, reader._parse(doc), cached["llm_reading"]["document"])
-    assert [f.details.get("quote_match") for f in reading_facts] == ["pair"]
+    assert [f.quote_match for f in reading_facts] == ["pair"]
 
 
 def test_quote_pairing_a_label_with_another_labels_value_is_rejected(tmp_path, monkeypatch):

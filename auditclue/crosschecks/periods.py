@@ -20,9 +20,12 @@ A document that is merely NOT HELD is never a contradiction. Such a finding is c
   account's routine flow, the amount being the expense leg, with no held count record or approval.
 
 Candidates come only from an established instruction about THIS entry's timing (a message or statement
-by the person that names the entry's invoice/entry number and asks to release, date or book it). The
-person who released a hold or changed the entry is context, never a candidate; nor are the ledger
-Preparer or a voucher's "Prepared by".
+by the person that names the entry's invoice/entry number and asks to release, date or book it) or, task 26,
+from their own override of the billing release (sales_order "Billing release overridden by") when no other
+person's written instruction names the entry. A person who changed the entry, or overrode the release on
+someone else's written instruction, is context; so are the ledger Preparer and a voucher's "Prepared by".
+costs_booked_as_asset is a contradiction (not unresolved) when the entry's own voucher or invoice codes the
+cost to an expense account of the chart; its candidates are the people whose instruction names the entry.
 
 Speed: everything the checks need from the ledger (the held entries, the entries their documents name,
 the routine flows) is read once per Context in a few queries limited to those entries; account types
@@ -48,6 +51,11 @@ CAPITALISABLE_WORDS = re.compile(r"\b(install\w*|commission\w*|freight[- ]in|con
 CAPITAL_WORDS = re.compile(r"\b(capital|capex|capitali[sz]\w*|asset register|fixed asset addition)\b", re.I)
 COUNT_WORDS = re.compile(r"\b(count\w*|disposal|scrap\w*|write-?off)\b", re.I)
 DESCRIPTION_KEY = re.compile(r"descr|item text|particulars", re.I)
+# task 26: the account a voucher or invoice codes the cost to ("Expense account: X200 Upkeep and cleaning")
+CODING_LABEL = re.compile(r"expense account|gl (account|code)|general ledger account|account cod\w*|nominal (account|code)|"
+                          r"cost (type|account)|coded to|charge to|booking account|expense type", re.I)
+OPEX_WORDS = re.compile(r"\b(operating expense|opex|revenue expenditure|period cost|running cost)\b", re.I)
+MESSAGE_KINDS = ("sent_message", "statement", "received_message")
 CONTRACT_TYPE_KEY = re.compile(r"contract type|agreement type|type of contract", re.I)
 ADVANCE = re.compile(r"advance|bill[- _]?and[- _]?hold|prepay", re.I)
 TERM_START_KEY = re.compile(r"term start|valid from|start date|effective from", re.I)
@@ -303,6 +311,11 @@ def revenue_before_delivery(ctx: Context):
         strength = 0.7 * share * (MONTH_WEIGHT if level == "month" else 1.0)
         releasers = _releasers(ctx, row, docs)
         instructors = _instructors(ctx, row)
+        # task 26: overriding the billing release is the person's own act on the booking, unless another person's
+        # written instruction names the entry (the clerk who overrode on instruction is then context)
+        told = {p for p, _ in instructors}
+        overriders = [(p, "overrode the release") for p, r in releasers if r == "released" and p not in told
+                      and not (told - {p})]
         period_label = ix.cal.period_of(row["date"], level).label
         text = (f"{entry} books revenue of {row['revenue']:,.2f} on {row['date']} in {period_label} (ends {end}), but "
                 f"the held dispatch {'records show' if len(ships) > 1 else 'record shows'} "
@@ -318,11 +331,16 @@ def revenue_before_delivery(ctx: Context):
             text += " Released or changed by " + ", ".join(f"{ctx.describe(p)} ({r})" for p, r in releasers) + "."
         if instructors:
             text += " Instructed by " + ", ".join(ctx.describe(p) for p, _ in instructors) + "."
+        elif overriders:
+            text += " No written request to release it is on file; the release was overridden by " + \
+                ", ".join(ctx.describe(p) for p, _ in overriders) + "."
         else:
             text += " No request to release or date this invoice is on file, so no candidate."
         cited = [f for _, f, _ in late][:3] + ([contracts[0][3]] if contracts else [])
         out.append(ctx.mismatch("revenue_before_delivery", cited, text, Severity(contradiction=strength),
-                                CUTOFF_INNOCENT, persons=instructors, context=releasers, auto_persons=False,
+                                CUTOFF_INNOCENT, persons=instructors + overriders,
+                                context=[r for r in releasers if r[0] not in {p for p, _ in overriders}],
+                                auto_persons=False,
                                 scheme_entries=[entry]))
     return out
 
@@ -389,6 +407,24 @@ def _descriptions(ctx: Context, docs: list[str]) -> list:
     return found
 
 
+def _expense_coding(ix: _Index, ctx: Context, docs: list[str]) -> list:
+    """Held facts of the entry's own documents (never a message) that code the cost to an expense account of the
+    chart (by its code or name) or call it an operating expense."""
+    found = []
+    for d in docs:
+        for f in ctx.doc_facts(d):
+            if f.kind in MESSAGE_KINDS or f.kind not in ("field", "line") or not CODING_LABEL.search(f.label or ""):
+                continue
+            value = (f.value or "").strip()
+            if not value:
+                continue
+            named = any(a.casefold() in value.casefold() or (a.split()[0] and re.search(
+                rf"(?<![\w-]){re.escape(a.split()[0])}(?![\w-])", value)) for a in sorted(ix.exp) if a.strip())
+            if named or OPEX_WORDS.search(value):
+                found.append(f)
+    return sorted(found, key=lambda f: (f.document_id, f.fact_id))
+
+
 @crosscheck("costs_booked_as_asset", needs=(("line", "field"), ("ledger",)))
 @_guard
 def costs_booked_as_asset(ctx: Context):
@@ -406,15 +442,30 @@ def costs_booked_as_asset(ctx: Context):
         if not lines or not all(RUNNING_COST_WORDS.search(v) for v, _ in lines) \
                 or any(CAPITALISABLE_WORDS.search(v) for v, _ in lines):
             continue
-        if any(CAPITAL_WORDS.search(f"{f.label or ''} {f.value or ''}") for d in docs for f in ctx.doc_facts(d)):
+        if any(CAPITAL_WORDS.search(f"{f.label or ''} {f.value or ''}") for d in docs for f in ctx.doc_facts(d)
+               if f.kind not in MESSAGE_KINDS):  # a request to capitalise is no capital approval (task 26)
             continue
         amount = sum(d for a, d, _ in row["legs"] if a in fixed)
         listed = "; ".join(v for v, _ in lines[:4])
-        text = (f"Unresolved: {entry} debits asset account {', '.join(sorted(row['debited'] & fixed))} with "
+        assets = ", ".join(sorted(row["debited"] & fixed))
+        coded = _expense_coding(ix, ctx, docs)
+        instructors = _instructors(ctx, row)
+        if coded:  # task 26: the entry's own voucher or invoice codes it to an expense account: a contradiction
+            f0 = coded[0]
+            text = (f"{entry} debits asset account {assets} with {amount:,.2f}, while the held invoice lines read as "
+                    f"running costs ({listed}) and the {f0.doc_kind.replace('_', ' ')} codes it to "
+                    f"{f0.label or 'account'} {f0.value}; no capital approval is held."
+                    + (" Instructed by " + ", ".join(ctx.describe(p) for p, _ in instructors) + "." if instructors
+                       else " No request to book it as an asset is on file, so no candidate."))
+            out.append(ctx.mismatch("costs_booked_as_asset", coded[:2] + [f for _, f in lines[:3]], text,
+                                    Severity(contradiction=0.6), ASSET_INNOCENT, persons=instructors,
+                                    auto_persons=False, scheme_entries=[entry]))
+            continue
+        text = (f"Unresolved: {entry} debits asset account {assets} with "
                 f"{amount:,.2f}, while the held invoice lines read as running costs ({listed}); no capital approval "
                 f"is held. Request it before treating this as a contradiction.")
         m = ctx.mismatch("costs_booked_as_asset", [f for _, f in lines[:4]], text,
-                         Severity(conduct=UNRESOLVED_SEVERITY), ASSET_INNOCENT, persons=[], auto_persons=False,
+                         Severity(conduct=UNRESOLVED_SEVERITY), ASSET_INNOCENT, persons=instructors, auto_persons=False,
                          scheme_entries=[entry])
         out.append(_unresolved(m, "capital approval", entry))
     return out

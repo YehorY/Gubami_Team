@@ -147,9 +147,11 @@ def counters(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:
     # route B: a held document explaining the booking (return note, capital approval, count sheet / scrap approval)
     if hyp.no_cash:
         tie = set(case.scheme_entry_ids)
+        # task 26: a document the person's own contradiction rests on (the disputed count sheet) never explains it
+        disputed = {d for c in case.components if c.name == "contradiction" for d in c.document_ids}
         for f in ctx.related:
             text = f"{f.doc_kind} {f.label or ''} {f.quote} {f.value or ''}"
-            if set(f.entry_ids) & tie and ROUTE_B_EXPLAINS.search(text):
+            if set(f.entry_ids) & tie and ROUTE_B_EXPLAINS.search(text) and f.document_id not in disputed:
                 out.append(CounterFact(
                     counter_id=_cid("explains-b", hyp.hypothesis_id, f.document_id), kind="explained", clears=True,
                     fact_ids=[f.fact_id], ref={"type": "document", "document_id": f.document_id, "locator": f.locator},

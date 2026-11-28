@@ -657,6 +657,7 @@ class AccountIndex:
                                        f"{day.isoformat()}, no valid delegation)", True,
                                        acts=[own["prepared_by"][0], own["approved_by"][0]], kind="self_approved",
                                        entries=set(p.entry_ids)))
+        out += self._overrides(pid, mine)
         onboarded = [f for f in mine if f.kind == "onboarded_by"]
         for f in [x for x in mine if x.kind == "received_by" and not x.details]:
             doc = self.by_doc.get(f.document_id, [])
@@ -689,6 +690,32 @@ class AccountIndex:
                     continue
                 out.append(Arrangement(account, record, f, f"instructed the use of the account by their own message "
                                        f"({f.doc_kind} {f.document_id})", True, acts=[f], kind="instruction"))
+        return out
+
+    def _overrides(self, pid: str, mine: list[Fact]) -> list["Arrangement"]:
+        """Task 26: the person's own override of a control on a payment's documents (ap_voucher 'Duplicate check
+        overridden by', a release or hold overridden) that got money owed to a non-employee payee into an account. The
+        override is an own act only: whether the account is tied to them is decided in `tied`, and an override is never
+        knowledge by itself (`knowing=False`)."""
+        out: list[Arrangement] = []
+        overrides = [f for f in mine if f.kind == "overridden_by" and not f.details]
+        if not overrides:
+            return out
+        for account in sorted(self.payments):
+            for p in self.payments[account]:
+                if not self.is_payment_fact(p) or not self.payee_of(p) or normalise(pid) in self.payment_records(p):
+                    continue
+                entries = set(self.entries_of(p) or p.entry_ids)
+                docs = {p.document_id} | {d for e in entries for d in self.entry_docs.get(e, ())}
+                done = [f for f in overrides if f.document_id in docs or set(f.entry_ids) & entries]
+                if not done:
+                    continue
+                f = min(done, key=lambda x: (x.document_id, x.fact_id))
+                thing = re.sub(r"\s*overridden by\s*$", "", f.label or "", flags=re.IGNORECASE).strip().lower() \
+                    or "control"
+                out.append(Arrangement(account, self.record_of(self.payee_of(p)), f,
+                                       f"overrode the {thing} on the payment ({f.doc_kind} {f.document_id})", True,
+                                       acts=[f], kind="override", knowing=False, entries=set(p.entry_ids)))
         return out
 
     def entries_of(self, f: Fact) -> list[str]:
@@ -857,8 +884,13 @@ class AccountIndex:
                     if any(record in self.payment_records(p) for p in payments):
                         out.append(Arrangement(acc, record, f, how[1], confirmed))
         for f in self.by_person.get(pid, []):
-            if f.kind == "entered_by" and self.account(f.counterparty):
-                account = self.account(f.counterparty)
+            if f.kind != "entered_by":
+                continue
+            # the account is the fact's own reference or, on a payment document ('Beneficiary account keyed manually
+            # by', task 26), the beneficiary account the same document gives
+            same_doc = [self.account(x.value) for x in self.by_doc.get(f.document_id, [])
+                        if x.kind == "payee_account" and not x.details and not resolved(x)]
+            for account in dict.fromkeys(a for a in [self.account(f.counterparty), *same_doc] if a in self.payments):
                 for p in self.payments.get(account, []):
                     if set(p.entry_ids) & set(f.entry_ids):
                         for record in sorted(self.payment_records(p)):
@@ -906,6 +938,13 @@ def scheme_entries(facts: list[Fact], entries: list[str], index: AccountIndex, p
     return [e for e in dict.fromkeys(out) if e not in own]
 
 
+def is_judgement(m: MismatchRef) -> bool:
+    """A cross-check that marks its finding `judgement` (task 19b: split orders, one receipt on two claims, a price
+    above standard without a tie, a count the movements do not support): a documented contradiction whose
+    benefit and knowledge no document shows. At most a strong candidate for a human (task 26)."""
+    return m.severity_components.get("route") == "judgement"
+
+
 def read_mismatch(m: MismatchRef, pid: str, facts: dict[str, Fact], index: AccountIndex,
                   any_kind: bool = False) -> Reading | None:
     """The person's material, unexplained contradiction in this mismatch, or None (with a note)."""
@@ -919,6 +958,10 @@ def read_mismatch(m: MismatchRef, pid: str, facts: dict[str, Fact], index: Accou
     claims = [f for f in cited if f.kind == "claimed_by"]
     reading = Reading(facts=est, scheme=scheme_entries(est, m.entry_ids, index, pid, own_claim=bool(claims),
                                                        any_kind=any_kind))
+    if claims and is_judgement(m):  # task 26: one receipt on two claims is no claim-above-receipt comparison
+        own = {e for f in claims if established(f) and resolved(f) and f.person_id == pid for e in f.entry_ids}
+        reading.scheme = [e for e in reading.scheme if e in own]
+        return reading
     if claims:  # R3: claim versus receipt must be material
         claim_docs = {f.document_id for f in claims}
         claimed = [_amount(f.value) for f in est if f.kind == "amount" and f.document_id in claim_docs]
@@ -1026,6 +1069,8 @@ def repetition_index(mismatches: list[MismatchRef], facts: dict[str, Fact], inde
     unrepaid contradictions by the person's own act (review 2, I2 and I3)."""
     out: dict[tuple[str, str], dict[frozenset, set[str]]] = {}
     for m in mismatches:
+        if is_judgement(m):
+            continue  # task 26: a judgement finding never gives knowledge, by repetition or otherwise
         for pid in sorted(set(m.persons) | set(m.person_components)):
             reading = read_mismatch(m, pid, facts, index)
             if not reading or not reading.facts or not reading.scheme:
@@ -1207,7 +1252,9 @@ SIGNED = re.compile(r"\bsign|accepted|unterschr", re.IGNORECASE)
 
 
 def _persons(value) -> set[str]:
-    return {p if isinstance(p, str) else _get(p, "person_id", "") for p in (value or [])} - {""}
+    """The persons a target is tied to; one who only administers it (approves, prepares the statement) never is."""
+    return {p if isinstance(p, str) else _get(p, "person_id", "") for p in (value or [])
+            if isinstance(p, str) or _get(p, "role", "") != "administers"} - {""}
 
 
 def _metric_material(reported, without) -> bool:
@@ -1291,9 +1338,12 @@ def route_b(case: "CaseFile", ctx: HypContext, found: list[Component], reasons: 
                  "released_by": "their release of the entry"}
         out.append(_comp("decision", "own_act", f"{who} made or instructed the booking: {kinds[acts[0].kind]} "
                          f"({acts[0].doc_kind} {acts[0].document_id}: \"{acts[0].quote}\")", acts[:3], tie))
-    # B3 knowledge: the document they held at the time shows the true state (they signed it)
+    # B3 knowledge: the document they held at the time shows the true state (they signed it). Task 26: never a
+    # document of a judgement finding (a count sheet they signed is the disputed record, not the true state)
+    judged = {m.check for m in ctx.mismatches if is_judgement(m)}
+    true_docs = {d for c in contra if c.route not in judged for d in c.document_ids}
     message_docs = {f.document_id for f in idx.by_person.get(pid, []) if f.kind in ("sent_message", "statement")}
-    signed = [f for f in idx.by_person.get(pid, []) if f.kind in SIGNED_KINDS and f.document_id in contra_docs - message_docs
+    signed = [f for f in idx.by_person.get(pid, []) if f.kind in SIGNED_KINDS and f.document_id in true_docs - message_docs
               and (f.kind in ("received_by", "counted_by") or SIGNED.search(f"{f.label or ''} {f.quote}"))]
     if signed and tie:
         out.append(_comp("knowledge", "held_true_document", f"{who} signed the document that shows the true state "
@@ -1388,6 +1438,18 @@ def gate(case: "CaseFile") -> tuple[bool, list[str]]:
     return (not reasons, reasons)
 
 
+def judged_contradiction(case: "CaseFile") -> bool:
+    """Task 26: a held contradiction of a `judgement` cross-check (split orders, one receipt on two claims, ...) that
+    names this person as its candidate (their own order or claim), resting on at least two held documents. It can make
+    a case a strong candidate, never ready: such a check never gives benefit or knowledge."""
+    checks = {m.check for m in case.hypothesis.mismatches if is_judgement(m) and case.person_id in m.persons
+              and not m.explained and not m.severity_components.get("unresolved")}
+    received = set(case.received)
+    comps = [c for c in case.components if c.name == "contradiction" and c.route in checks and c.scheme_entry_ids
+             and _held(c, received)]
+    return len({d for c in comps for d in c.document_ids if d in received}) >= 2
+
+
 def refresh(case: "CaseFile") -> "CaseFile":
     """Re-evaluate status, reasons, knowledge gaps and the not-to-blame sentence."""
     from auditclue.gate_evidence import not_to_blame
@@ -1419,12 +1481,20 @@ def refresh(case: "CaseFile") -> "CaseFile":
         case.status = "strong_candidate"  # route B without a documented target: shown, never auto-ready
         case.gaps.append("motive: a documented target (covenant, bonus or incentive plan, budget) that these entries "
                          "were needed to reach, tied to this person")
+    elif case.hypothesis.no_cash and {"contradiction", "decision", "motive"} <= have:
+        case.status = "strong_candidate"  # task 26: route B with the target and the act, knowledge for a human
+        case.gaps.append("knowledge: a message showing the person was told the true state and kept the booking, the "
+                         "same contradiction by their own act on three entries, or a document they signed showing it")
     elif {"contradiction", "own_benefit"} <= have:
         case.status = "strong_candidate"
         entries = ", ".join(case.scheme_entry_ids[:3])
         case.gaps.append(f"knowledge: a cross-check of correspondence for {entries} showing {case.person_name or case.person_id} "
                          f"was told and maintained it, or the same material contradiction by their own act on "
                          f"{REPEAT_MIN} scheme entries")
+    elif judged_contradiction(case):
+        case.status = "strong_candidate"  # task 26: a judgement finding by the person's own act, for a human only
+        case.gaps.append("judgement: the documents show the contradiction and the person's own act; no document shows "
+                         "a personal gain or that they knew, so only an auditor can decide")
     else:
         case.status = "open"
     case.reasons = reasons

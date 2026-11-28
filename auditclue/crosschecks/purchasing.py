@@ -1272,7 +1272,12 @@ def count_not_supported(ctx: Context) -> list[Mismatch]:
         if complete and not unit_note:
             text += (f"; the held movement listing {complete[0]} covering {x['item']} at that site shows no inbound "
                      f"movement within {COUNT_LATE_RECEIPT_DAYS} days of the count that would explain it")
-            m = ctx.mismatch(B3, [x["fact"]] + x["counters"], text + ".", Severity(contradiction=0.5), INNOCENT_COUNT,
+            # task 26: the listing the contradiction rests on is cited too (its row for the item, else its first held
+            # fact), so the finding shows both documents
+            listing = [f for f in ctx.doc_facts(complete[0]) if f.details and x["item"] in f.details.values()][:1] \
+                or ctx.doc_facts(complete[0])[:1]
+            m = ctx.mismatch(B3, [x["fact"]] + x["counters"] + listing, text + ".", Severity(contradiction=0.5),
+                             INNOCENT_COUNT,
                              persons=persons, context=context, auto_persons=False, doc_context=False,
                              counterparties=[x["ref"], x["item"]], scheme_entries=x["entries"])
             found.append(_route(m))

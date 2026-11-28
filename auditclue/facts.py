@@ -34,13 +34,16 @@ Field conventions:
 - Parser and Gemini facts are reconciled from Gemini's stored reading of the document (the cache's
   `llm_reading`), so a new reader version re-reconciles without a new Gemini call.
 - `details` holds the whole table row (header -> normalised cell) for facts taken from a table,
-  or extra context (message subject, address lines).
+  or extra context (message subject, address lines). It never holds a reading mark: how a Gemini quote was
+  found in the text ("line", "pair") is `quote_match` (task 26: consumers read a non-empty `details` as a
+  table row, so a mark there made a header total look like a row). A stored fact with the mark in `details`
+  is moved to `quote_match` when it is loaded.
 """
 
 import hashlib
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 FactKind = Literal[
     # people acting on a transaction
@@ -124,6 +127,19 @@ class Fact(BaseModel):
     source: Literal["parser", "llm"] = "parser"
     unverified_quote: bool = False  # an LLM fact from a document with no text to check the quote against
     needs_review: bool = False  # the parser was unsure here, or the parser and Gemini disagree: NOT established
+    quote_match: Literal["line", "pair"] | None = None  # how a Gemini quote was found in the text (reader_llm)
+
+    @model_validator(mode="before")
+    @classmethod
+    def _mark_out_of_details(cls, data):
+        """A reading mark stored in `details` by an earlier reader version moves to `quote_match`."""
+        if isinstance(data, dict) and isinstance(data.get("details"), dict) and "quote_match" in data["details"]:
+            details = dict(data["details"])
+            mark = details.pop("quote_match")
+            data = {**data, "details": details}
+            if mark in ("line", "pair") and not data.get("quote_match"):
+                data["quote_match"] = mark
+        return data
 
     def model_post_init(self, __context) -> None:
         if not self.fact_id:

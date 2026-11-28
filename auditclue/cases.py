@@ -55,8 +55,11 @@ SCHEME_OF_PATTERN = {"fast_payment": "fast_payment", "duplicate_payment": "dupli
 SCHEME_SUBJECT = {"fast_payment": "supplier", "duplicate_payments": "supplier", "split_purchases": "supplier",
                   "phantom_supplier": "supplier", "price_drift": "supplier", "ghost_payroll": "employee",
                   "expense_claims": "employee", "period_end_sales": "customer"}
+# Schemes where nobody takes money (route B). Task 26: also the scheme names a loose statement cross-check gives its
+# own hypothesis (revenue_before_delivery, credit_after_period_no_return, costs_booked_as_asset, count_not_supported).
 NO_CASH = re.compile(r"period_end|period_shift|cut_?off|costs_as_assets|capitali[sz]|manual_journal|manual_topside|"
-                     r"topside|write_?offs?|self_funded", re.IGNORECASE)
+                     r"topside|write_?offs?|self_funded|revenue_before_delivery|credit_after_period|"
+                     r"costs_booked_as_asset|count_not_supported", re.IGNORECASE)
 CONTROL = re.compile(r"split|over_limit|self_approv|self_or_over", re.IGNORECASE)
 
 

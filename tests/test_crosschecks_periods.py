@@ -184,9 +184,11 @@ def test_revenue_booked_before_shipment(result):
     (m,) = [m for m in of(run, "revenue_before_delivery") if m.entry_ids == [e["late"]]]
     assert "2025-04-04" in m.description and "2025-03-31" in m.description
     assert m.severity_components["contradiction"] == pytest.approx(0.7)
-    assert m.persons == []                       # nobody asked in writing: no candidate
-    assert {"p-210", "p-211"} <= set(m.context_persons)   # the releasers are context
-    assert "p-220" not in m.persons and "No request" in m.description
+    # task 26: nobody asked in writing, so the person who overrode the billing release is the candidate (own act);
+    # the one who changed the hold flag and the voucher's preparer stay context
+    assert m.persons == ["p-210"] and m.person_roles == {"p-210": ["overrode the release"]}
+    assert "p-211" in m.context_persons and "p-210" not in m.context_persons
+    assert "p-220" not in m.persons and "No written request" in m.description
 
 
 def test_only_actual_shipment_dates_count(result):
@@ -205,7 +207,7 @@ def test_expired_advance_billing_contract_is_reported_with_the_releaser_as_conte
     run, e = result
     (m,) = [m for m in of(run, "revenue_before_delivery") if m.entry_ids == [e["expired"]]]
     assert "outside the contract term" in m.description
-    assert m.persons == [] and "p-211" in m.context_persons
+    assert m.persons == ["p-211"]  # task 26: they overrode the billing release and nobody asked in writing
 
 
 def test_month_end_inside_a_quarter_weighs_less(result):
