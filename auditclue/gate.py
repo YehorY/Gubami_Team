@@ -45,7 +45,9 @@ ACT_KINDS = {"claimed_by", "entered_by", "changed_by", "requested_by", "received
 PAYMENT_KINDS = {"payee_account", "claimed_by", "received_by", "bank_account", "beneficiary", "payee_name", "amount"}
 RECORD_DOC_KINDS = {"changed_by", "household_contact", "owner_of", "director", "onboarded_by"}
 MESSAGE_KINDS = {"statement", "sent_message", "received_message"}
-REPAY = re.compile(r"repa(y|id|yment)|refund|revers|void|credit(ed)? (note|back)|returned|r[uü]ckzahl", re.IGNORECASE)
+REPAY = re.compile(r"repa(y|id|yment)|refund|revers|void|credit(ed)? (note|back)|returned|r[uü]ckzahl|erstatt|"
+                   r"deduct|correct|recover", re.IGNORECASE)
+VOIDED = re.compile(r"void|cancel|revers|returned|rejected|storn", re.IGNORECASE)
 CREATION = re.compile(r"\b(creat\w*|added|new record|onboard\w*|angelegt|erstellt|cr[eé]{2}\w*|hired)\b", re.IGNORECASE)
 REQUEST_OF = re.compile(r"request(?:ed)? (?:of|by)\s+(?P<who>.+)$", re.IGNORECASE)
 OLD_WORDS = ("old", "previous", "before", "from", "alt", "ancien", "vorher", "prior", "was")
@@ -60,7 +62,8 @@ class MismatchRef(BaseModel):
     """What the gate reads from `auditclue.crosschecks.base.Mismatch` (built against 79e5523; read defensively)."""
 
     check: str
-    entry_ids: list[str] = Field(default_factory=list)
+    entry_ids: list[str] = Field(default_factory=list)  # the scheme the disagreement is about
+    context_entry_ids: list[str] = Field(default_factory=list)  # entries of documents cited for context only
     document_ids: list[str] = Field(default_factory=list)
     fact_ids: list[str] = Field(default_factory=list)
     persons: list[str] = Field(default_factory=list)
@@ -79,7 +82,8 @@ class MismatchRef(BaseModel):
         if isinstance(m, MismatchRef):
             return m
         get = lambda name, default: getattr(m, name, None) or default
-        return cls(check=m.check, entry_ids=list(get("entry_ids", [])), document_ids=list(get("document_ids", [])),
+        return cls(check=m.check, entry_ids=list(get("entry_ids", [])),
+                   context_entry_ids=list(get("context_entry_ids", [])), document_ids=list(get("document_ids", [])),
                    fact_ids=list(get("fact_ids", [])), persons=list(get("persons", [])),
                    person_roles=dict(get("person_roles", {})), context_persons=list(get("context_persons", [])),
                    names=list(get("names", [])), counterparties=list(get("counterparties", [])),
@@ -138,7 +142,8 @@ def _amount(text) -> Decimal | None:
 
 
 def _street(text: str | None) -> str:
-    return normalise((text or "").split(";")[0])
+    """The FULL normalised address (street AND town): a street alone never matches (review 2, C1)."""
+    return normalise(re.sub(r"[;,]", " ", text or ""))
 
 
 def _shape(token: str) -> str:
@@ -203,6 +208,8 @@ class Arrangement:
     record: str  # the record whose money the account receives (normalised id)
     fact: Fact
     how: str
+    confirmed: bool | None = True  # False: only a clerk's note names this person (at most strong_candidate)
+    acts: list = field(default_factory=list)  # the person's own established acts confirming a requested change
 
 
 class AccountIndex:
@@ -215,6 +222,9 @@ class AccountIndex:
         self.staff_shapes |= {_shape(f.person_id) for f in facts if resolved(f)}
         self.entry_shapes = {_shape(e) for f in facts for e in f.entry_ids}
         record_docs = self.record_docs = {f.document_id for f in facts if f.kind in RECORD_DOC_KINDS}
+        self.repay_facts = [f for f in facts if f.kind == "amount" and REPAY.search(f"{f.label or ''} {f.quote}")]
+        self.status_facts = [f for f in facts if f.label and re.search(r"status|state|zustand", f.label, re.IGNORECASE)
+                             and VOIDED.search(f.value or "")]
         self.by_doc: dict[str, list[Fact]] = {}
         for f in facts:
             self.by_doc.setdefault(f.document_id, []).append(f)
@@ -265,6 +275,25 @@ class AccountIndex:
                     if f.kind == "payee_account" and resolved(f):
                         self._own(f.person_id, account, f)  # their own pay or claim landed there
 
+    def entries_of(self, f: Fact) -> list[str]:
+        """The entries a payment fact establishes. A bank-statement row belongs to the journal entry the row
+        itself references; a row that references none establishes nothing (review 2, I4)."""
+        if f.kind in ("bank_account", "bank_counterparty") and f.details:
+            return [v.strip() for v in f.details.values() if v and _shape(v.strip()) in self.entry_shapes][:1]
+        return list(f.entry_ids)
+
+    def is_household(self, a: str, b: str) -> list[Fact]:
+        """Facts showing persons a and b share a household: either lists the other as a household contact by
+        exact name, or both personnel files give the same FULL home address."""
+        out = []
+        for x, y in ((a, b), (b, a)):
+            names = self.record_names.get(normalise(y), set())
+            out += [c for c in self.contacts.get(normalise(x), [])
+                    if normalise(c.subject_name or c.details.get("Contact", "")) in names]
+        if self.homes.get(normalise(a), set()) & self.homes.get(normalise(b), set()):
+            out += [f for f in self.by_person.get(a, []) + self.by_person.get(b, []) if f.kind == "address"][:2]
+        return out
+
     def _own(self, pid: str, account: str, f: Fact) -> None:
         self.own.setdefault(pid, {}).setdefault(account, []).append(f)
 
@@ -288,6 +317,8 @@ class AccountIndex:
         if f.details:  # a table row: only the facts of the same row say who it pays
             siblings = [x for x in siblings if x.details == f.details]
         for x in siblings:
+            if x.details.get("signatory_for"):
+                continue  # a person who signed for a company is not the payee
             if x.kind in ("party", "beneficiary", "payee_name", "bank_counterparty"):
                 out |= {normalise(v) for v in (x.value, x.subject_name, x.person_id if resolved(x) else None) if v}
         return out
@@ -322,50 +353,77 @@ class AccountIndex:
             return []
         return [h for h in self.holders.get(account, []) if not resolved(h) and normalise(h.subject_name or "") not in names]
 
-    def resolve_name(self, text: str) -> str | None:
-        """A requester written as an ID (by the staff ID shape) or as an exact staff name."""
-        for token in re.findall(r"[A-Za-z0-9-]+", text):
+    def resolve_id(self, text: str) -> str | None:
+        """A requester written as a staff ID (by the learned staff ID shape). A bare name is never resolved here:
+        name resolution belongs to the reader (R6)."""
+        for token in re.findall(r"[A-Za-z0-9-]+", text or ""):
             if self.is_staff(token):
                 return token
-        if self.people is not None:
-            person = self.people.by_name(re.sub(r"\s*\(.*\)\s*$", "", text))
-            return person.person_id if person else None
         return None
 
     def changes(self) -> list[tuple[Fact, "ChangeRow", str | None]]:
-        """Every established change-log row by a resolved person, with who arranged it (the requester when
-        the row says it was made at someone's request)."""
+        """Every established change-log row by a resolved person, with the staff ID of a requester the row names."""
         if not hasattr(self, "_changes"):
             self._changes = []
             for f in [x for xs in self.by_person.values() for x in xs if x.kind == "changed_by"]:
                 row = parse_change(f)
-                self._changes.append((f, row, self.resolve_name(row.requester) if row.requester else f.person_id))
+                self._changes.append((f, row, self.resolve_id(row.requester) if row.requester else None))
         return self._changes
+
+    def own_act(self, pid: str, record: str, account: str, entries: set[str]) -> list[Fact]:
+        """An established act of the person's own about this record or account (I5): their message, request,
+        approval or change row naming the record or the account, or on one of its entries."""
+        kinds = {"sent_message", "statement", "requested_by", "approved_by", "changed_by", "entered_by", "released_by"}
+        out = []
+        for f in self.by_person.get(pid, []):
+            if f.kind not in kinds:
+                continue
+            text = normalise(" ".join([f.counterparty or "", f.value or "", f.quote, *f.details.values()]))
+            if record in text or (account and account in text.replace(" ", "")) or set(f.entry_ids) & entries:
+                out.append(f)
+        return out
 
     def arrangements(self, pid: str) -> list[Arrangement]:
         """Accounts this person put on someone's record or payment (R1; R10 for keyed payees)."""
         out: list[Arrangement] = []
-        rows = [(f, row) for f, row, arranger in self.changes() if arranger == pid]
-        for f, row in rows:
+        for f, row, requester in self.changes():
+            if f.person_id == pid and not requester:
+                how = ("changed the record's bank account", "created the record that is paid into it")
+                confirmed = True
+            elif requester == pid:  # the clerk's note names this person; it needs an act of their own (I5)
+                how = ("is named as requester of the bank change", "is named as requester of the record")
+                confirmed = None
+            else:
+                continue
             record = normalise(row.record)
             account = self.account(row.new)
             if account and record:
-                out.append(Arrangement(account, record, f, "changed the record's bank account"))
+                out.append(Arrangement(account, record, f, how[0], confirmed))
             if row.creation and record:
                 for acc, payments in self.payments.items():
                     if any(record in self.payment_records(p) for p in payments):
-                        out.append(Arrangement(acc, record, f, "created the record that is paid into it"))
+                        out.append(Arrangement(acc, record, f, how[1], confirmed))
         for f in self.by_person.get(pid, []):
             if f.kind == "entered_by" and self.account(f.counterparty):
                 account = self.account(f.counterparty)
                 for p in self.payments.get(account, []):
                     if set(p.entry_ids) & set(f.entry_ids):
                         for record in self.payment_records(p):
-                            out.append(Arrangement(account, record, f, "keyed the account on the payment"))
+                            out.append(Arrangement(account, record, f, "keyed the account on the payment", True))
+        for arr in out:
+            if arr.confirmed is None:
+                entries = {e for p in self.payments_for(arr.account, arr.record) for e in self.entries_of(p)}
+                acts = self.own_act(pid, arr.record, arr.account, entries)
+                arr.confirmed = bool(acts)
+                arr.acts = acts
         return out
 
 
 # ---------------------------------------------------------------- mismatch interpretation (R2, R3, R7)
+
+
+def material_floor(base: Decimal) -> Decimal:
+    return max(MATERIAL_SHARE * abs(base), MATERIAL_MIN)
 
 
 @dataclass
@@ -387,9 +445,9 @@ def scheme_entries(facts: list[Fact], entries: list[str], index: AccountIndex, p
             continue
         if pid and not own_claim and normalise(pid) in index.payment_records(f) | (
                 {normalise(f.person_id)} if resolved(f) and f.kind == "claimed_by" else set()):
-            own |= set(f.entry_ids)  # this entry is the person's own pay: never a scheme entry
+            own |= set(index.entries_of(f))  # this entry is the person's own pay: never a scheme entry
             continue
-        out += [e for e in f.entry_ids if e in entries]
+        out += [e for e in index.entries_of(f) if e in entries]
     return [e for e in dict.fromkeys(out) if e not in own]
 
 
@@ -409,13 +467,18 @@ def read_mismatch(m: MismatchRef, pid: str, facts: dict[str, Fact], index: Accou
         claimed = [_amount(f.value) for f in est if f.kind == "amount" and f.document_id in claim_docs]
         receipt = [_amount(f.value) for f in est if f.kind == "amount" and f.document_id not in claim_docs
                    and not REPAY.search(f"{f.label or ''} {f.quote}")]
-        claimed, receipt = [x for x in claimed if x is not None], [x for x in receipt if x is not None]
+        claimed, receipt = sorted({x for x in claimed if x is not None}), sorted({x for x in receipt if x is not None})
         if not claimed or not receipt:
             return None
-        excess = max(claimed) - max(receipt)
-        floor = max(MATERIAL_SHARE * max(receipt), MATERIAL_MIN)
+        if len(claimed) > 1 or len(receipt) > 1:  # I6: one claim line against its receipt, never the largest amounts
+            reading.note = (f"ambiguous amounts: the mismatch cites claim amounts {[str(x) for x in claimed]} and receipt "
+                            f"amounts {[str(x) for x in receipt]}; no single line pair to compare")
+            reading.facts = []
+            return reading
+        excess = claimed[0] - receipt[0]
+        floor = material_floor(receipt[0])
         if excess < floor:
-            reading.note = (f"rounding: claimed {max(claimed)} against a receipt of {max(receipt)} ({excess} more) is "
+            reading.note = (f"rounding: claimed {claimed[0]} against a receipt of {receipt[0]} ({excess} more) is "
                             f"below the materiality floor ({floor}); not a contradiction")
             reading.facts = []
             return reading
@@ -424,17 +487,97 @@ def read_mismatch(m: MismatchRef, pid: str, facts: dict[str, Fact], index: Accou
     return reading
 
 
-def repetition_index(mismatches: list[MismatchRef], facts: dict[str, Fact], index: AccountIndex) -> dict:
-    """(person, check) -> scheme entries of material, unexplained contradictions by the person's own act."""
-    out: dict[tuple[str, str], set[str]] = {}
+@dataclass
+class Repayment:
+    certain: bool
+    summary: str
+    fact_ids: list[str]
+    entry_ids: list[str]
+    kind: str = "repayment"  # or "reversal"
+
+
+def repayments(m: MismatchRef, reading: Reading, pid: str, facts: dict[str, Fact], index: AccountIndex,
+               ledger_rows: list[dict], people: PeopleGraph | None) -> list[Repayment]:
+    """Repayment or recovery of a contradicted claim in any form (review 2, I2): documents of any kind and ledger
+    rows, tied to the person and the item, summed (instalments), compared with the excess within the materiality
+    floor. A repayment-like item tied to the person that cannot be matched with certainty is returned uncertain."""
+    if reading.excess is None:
+        return []
+    refs = {normalise(f.counterparty or "") for f in reading.claim_facts} - {""}
+    claim_entries = set(reading.scheme)
+    person = people.by_id(pid) if people else None
+    full = {normalise(x) for x in (getattr(person, "name", ""), getattr(person, "employee_no", "")) if x}
+    surname = normalise(getattr(person, "name", "").split()[-1]) if person and person.name else ""
+    floor = material_floor(reading.excess)
+    out: list[Repayment] = []
+    tied_item, tied_person = [], []
+    for f in index.repay_facts:
+        doc_text = normalise(" ".join(x.quote + " " + (x.value or "") for x in index.by_doc.get(f.document_id, [])))
+        on_item = bool(set(f.entry_ids) & claim_entries) or any(r and r in doc_text for r in refs)
+        mine = resolved(f) and f.person_id == pid
+        if on_item and (mine or not f.person_id):
+            tied_item.append(f)
+        elif mine:
+            tied_person.append(f)
+    paid = sum((abs(_amount(f.value) or Decimal(0)) for f in tied_item), Decimal(0))
+    if tied_item and reading.excess - paid < floor:
+        out.append(Repayment(True, f"repaid {paid} of the {reading.excess} overclaim "
+                                   f"({', '.join(sorted({f.doc_kind + ' ' + f.document_id for f in tied_item}))})",
+                             [f.fact_id for f in tied_item], sorted({e for f in tied_item for e in f.entry_ids})))
+    elif tied_item or tied_person:
+        found = tied_item + tied_person
+        out.append(Repayment(False, f"a repayment-like item tied to {pid} cannot be matched with certainty "
+                                    f"({', '.join(sorted({f.doc_kind + ' ' + f.document_id for f in found}))})",
+                             [f.fact_id for f in found], sorted({e for f in found for e in f.entry_ids})))
+    for row in ledger_rows:
+        memo = normalise(str(row.get("memo", "")))
+        amount = abs(_amount(row.get("amount")) or Decimal(0))
+        if not REPAY.search(memo):
+            continue
+        certain_tie = any(r and r in memo for r in refs | full)
+        loose_tie = bool(surname) and surname in memo.split()
+        close = abs(reading.excess - amount) < floor
+        if certain_tie and close:
+            out.append(Repayment(True, f"ledger {row.get('entry_number')} '{row.get('memo')}' repays {amount}", [],
+                                 [row.get("entry_number")]))
+        elif certain_tie or loose_tie or amount == reading.excess:  # tied loosely, or only the amount matches: hold
+            out.append(Repayment(False, f"ledger {row.get('entry_number')} '{row.get('memo')}' ({amount}) may repay "
+                                        f"the {reading.excess} overclaim; it cannot be matched with certainty", [],
+                                 [row.get("entry_number")]))
+    return out
+
+
+def voided(entries: set[str], facts: dict[str, Fact], index: AccountIndex, ledger_rows: list[dict]) -> list[Repayment]:
+    """A document or ledger row that voids, cancels, reverses or returns an entry of the scheme (I1)."""
+    out = []
+    for f in index.status_facts:
+        if set(index.entries_of(f) or f.entry_ids) & entries:
+            out.append(Repayment(True, f"{f.doc_kind} {f.document_id}: status {f.value}", [f.fact_id], list(f.entry_ids),
+                                 "reversal"))
+    for row in ledger_rows:
+        memo = str(row.get("memo", ""))
+        if VOIDED.search(memo) and any(e in memo for e in entries):
+            out.append(Repayment(True, f"ledger {row.get('entry_number')} '{memo}'", [], [row.get("entry_number")],
+                                 "reversal"))
+    return out
+
+
+def repetition_index(mismatches: list[MismatchRef], facts: dict[str, Fact], index: AccountIndex,
+                     ledger_rows: list[dict] | None = None, people: PeopleGraph | None = None) -> dict:
+    """(person, check) -> {distinct contradiction (its documents): scheme entries}, for material, unexplained,
+    unrepaid contradictions by the person's own act (review 2, I2 and I3)."""
+    out: dict[tuple[str, str], dict[frozenset, set[str]]] = {}
     for m in mismatches:
         for pid in set(m.persons) | set(m.person_components):
             reading = read_mismatch(m, pid, facts, index)
-            if not reading or not reading.facts:
+            if not reading or not reading.facts or not reading.scheme:
                 continue
             acts = [f for f in reading.facts if resolved(f) and f.person_id == pid and f.kind in ACT_KINDS]
-            if acts:
-                out.setdefault((pid, m.check), set()).update(reading.scheme)
+            if not acts or repayments(m, reading, pid, facts, index, ledger_rows or [], people) \
+                    or voided(set(reading.scheme), facts, index, ledger_rows or []):
+                continue
+            key = frozenset(f.document_id for f in reading.facts if f.kind in PAYMENT_KINDS)
+            out.setdefault((pid, m.check), {}).setdefault(key, set()).update(reading.scheme)
     return out
 
 
@@ -456,13 +599,25 @@ def components(case: "CaseFile", ctx: HypContext) -> tuple[list[Component], dict
     reasons: dict[str, str] = {}
     gaps: list[str] = []
     # R1 / R4a: third-party money routed by the person's own arrangement to their own or household account
+    subject = normalise(hyp.subject_id or "")
     for arr in idx.arrangements(pid):
         if arr.record == normalise(pid):
             continue  # directing one's own pay or reimbursement anywhere is ordinary
         payments = [p for p in idx.payments_for(arr.account, arr.record) if normalise(pid) not in idx.payment_records(p)]
-        scheme = sorted({e for p in payments for e in p.entry_ids} & hyp_entries)
+        paid = {e for p in payments for e in idx.entries_of(p)}
+        scheme = sorted(paid if subject and subject == arr.record else paid & hyp_entries)
         if not scheme:
             continue
+        household = idx.is_household(pid, arr.record)
+        if household:
+            gaps.append(f"conflict of interest: {who} {arr.how} for {arr.record}, a member of their own household "
+                        f"({household[0].doc_kind} {household[0].document_id}); that is not a benefit from someone "
+                        f"else's money")
+            continue
+        names = idx.record_names.get(arr.record, set()) | {arr.record}
+        if any((resolved(h) and normalise(h.person_id) == arr.record) or normalise(h.subject_name or "") in names
+               for h in idx.holders.get(arr.account, [])):
+            continue  # the account belongs to the party being paid: their own money, not routed (C1)
         mine = idx.own_or_household(pid, arr.account)
         if mine is None:
             for h in idx.unresolved_holders(pid, arr.account):
@@ -473,13 +628,21 @@ def components(case: "CaseFile", ctx: HypContext) -> tuple[list[Component], dict
         for p in payments:
             for e in set(p.entry_ids) & set(scheme):
                 reasons.setdefault(e, f"{p.doc_kind} {p.document_id} pays {arr.account} for {arr.record}")
-        pay = [p for p in payments if set(p.entry_ids) & set(scheme)]
+        pay = [p for p in payments if set(idx.entries_of(p)) & set(scheme)]
         out.append(_comp("contradiction", "routed_account", f"payments owed to {arr.record} went to account {arr.account}, "
                          f"{how} ({who})", pay[:3] + own_facts, scheme))
+        if not arr.confirmed:  # only the clerk's note names this person: at most a strong candidate (I5)
+            out.append(_comp("own_benefit", "requested_routing", f"a change log by {arr.fact.subject_name} says {who} "
+                             f"requested it ({arr.fact.doc_kind} {arr.fact.document_id}); the account is {how}; no "
+                             f"established act of {who}'s own confirms the request", [arr.fact, *own_facts, *pay[:1]],
+                             scheme))
+            gaps.append(f"requester unconfirmed: an established message, request or approval of {who}'s own for the change that "
+                        f"{arr.fact.subject_name} recorded as made at their request")
+            continue
         out.append(_comp("own_benefit", "arranged_routing", f"{who} {arr.how} ({arr.fact.doc_kind} {arr.fact.document_id}); "
-                         f"the account is {how}", [arr.fact, *own_facts, *pay[:1]], scheme))
+                         f"the account is {how}", [arr.fact, *arr.acts, *own_facts, *pay[:1]], scheme))
         out.append(_comp("knowledge", "self_dealing", f"{who} personally routed {arr.record}'s money to an account "
-                         f"{how}; that cannot be done unknowingly", [arr.fact], scheme))
+                         f"{how}; that cannot be done unknowingly", [arr.fact, *arr.acts], scheme))
     # R7: contradictions and knowledge the cross-checks assign to this person
     for m in ctx.mismatches:
         reading = read_mismatch(m, pid, ctx.facts, idx)
@@ -494,10 +657,16 @@ def components(case: "CaseFile", ctx: HypContext) -> tuple[list[Component], dict
             if reading.claim_facts and reading.excess is not None:
                 out.append(_comp("own_benefit", "own_claim", f"{who}'s own claim exceeds its receipt by {reading.excess}",
                                  reading.claim_facts + [f for f in reading.facts if f.kind == "amount"], scheme))
-            seen = ctx.repetition.get((pid, m.check), set())
-            if len(seen) >= REPEAT_MIN:
+            distinct = ctx.repetition.get((pid, m.check), {})
+            mine_here = frozenset(f.document_id for f in reading.facts if f.kind in PAYMENT_KINDS)
+            if len(distinct) >= REPEAT_MIN and mine_here in distinct:
+                entries = sorted({e for es in distinct.values() for e in es})
+                for key, es in distinct.items():
+                    for e in es:
+                        reasons.setdefault(e, f"{m.check}: the same contradiction on documents {', '.join(sorted(key))}")
                 out.append(_comp("knowledge", "repetition", f"the same material contradiction ({m.check}) by {who}'s own "
-                                 f"act on {len(seen)} scheme entries", reading.facts, sorted(seen)))
+                                 f"act {len(distinct)} times, on distinct documents ({len(entries)} scheme entries)",
+                                 reading.facts, scheme))
         if pc.get("knowledge") and not m.explained:
             said = [ctx.facts[i] for i in m.fact_ids if i in ctx.facts and ctx.facts[i].kind in MESSAGE_KINDS
                     and resolved(ctx.facts[i]) and ctx.facts[i].person_id == pid]
@@ -610,7 +779,8 @@ def refresh(case: "CaseFile") -> "CaseFile":
     case.gaps = [g for g in case.gaps if not g.startswith("knowledge:")]
     case.scheme_entry_ids = sorted({e for c in case.components if c.name in CORE for e in c.scheme_entry_ids})
     hyp_entries = list(dict.fromkeys(case.hypothesis.entry_ids + [e for m in case.hypothesis.mismatches
-                                                                 for e in m.entry_ids]))
+                                                                 for e in m.entry_ids + m.context_entry_ids]))
+    # related entries share the subject and pattern but no document ties them: NEVER cite them in an accusation
     case.related_entry_ids = [e for e in hyp_entries if e not in case.scheme_entry_ids]
     if ready:
         case.status = "ready"
@@ -689,7 +859,8 @@ def assess(case: "CaseFile", ctx: HypContext, received: set[str]) -> "CaseFile":
     case.component_facts = [ctx.facts[i] for i in cited if i in ctx.facts]
     case.received = sorted(set(case.received) | ({d for c in case.components for d in c.document_ids} & received))
     case.gaps = list(dict.fromkeys(case.gaps + notes))
-    case.counter = counters(case, ctx)
+    case.scheme_entry_ids = sorted({e for c in case.components if c.name in CORE for e in c.scheme_entry_ids})
+    case.counter = counters(case, ctx)  # after the scheme entries are known (review 2, I1)
     case.open_checks = open_checks(case, ctx)
     case.scheme_entry_reasons = {e: r for e, r in case.scheme_entry_reasons.items()}
     return refresh(case)

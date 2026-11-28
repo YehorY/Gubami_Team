@@ -305,7 +305,8 @@ def test_culprit_a_three_material_overclaims_are_ready_by_repetition():
     assert len(cases) == 3 and {c.status for c in cases} == {"ready"}, [c.reasons for c in cases]
     for case in cases:
         assert routes(case, "knowledge") == {"repetition"}
-        assert len(next(k for k in case.components if k.route == "repetition").scheme_entry_ids) == 3
+        repeated = next(k for k in case.components if k.route == "repetition")
+        assert "3 times" in repeated.summary and repeated.scheme_entry_ids == case.scheme_entry_ids  # own entry only
 
 
 @needs_pc
@@ -494,9 +495,22 @@ def test_culprit_b_holder_name_written_differently_stays_unresolved():
     assert all(any("holder name unresolved" in g for g in c.gaps) for c in cases)
 
 
+def test_culprit_b_holder_document_naming_him_by_name_only_is_held_for_identity():
+    facts = bank_change(household=(), holder="Rufus A. Kettle", holder_pid=CULPRIT2)
+    cases = b_cases(facts)
+
+    assert cases and {c.status for c in cases} == {"held"}
+    assert all(any(k.kind == "same_name" for k in c.counter) for c in cases)
+
+
 @pytest.mark.parametrize("own", ["holder", "personnel_file", "payslip"])
 def test_culprit_b_routed_to_his_own_current_account(own):
     facts = bank_change(household=(), holder_doc=(own == "holder"), holder="Rufus A. Kettle", holder_pid=CULPRIT2)
+    if own == "holder":  # a second attribute confirms the name-resolved holder: the same full home address
+        facts += [fact("d-pf", "personnel_file", "address", CULPRIT2, "Rufus A. Kettle", (E_COPY,), CULPRIT2,
+                       value="12 Elm Row; Townley", quote="Home address: 12 Elm Row; Townley", locator="home"),
+                  fact("d-ah", "account_holder", "address", None, None, (E_COPY,), HH_ACCT, value="12 Elm Row; Townley",
+                       quote="Holder address: 12 Elm Row; Townley")]
     if own == "personnel_file":
         facts.append(fact("d-pf", "personnel_file", "bank_account", CULPRIT2, "Rufus A. Kettle", (E_COPY,), CULPRIT2,
                           value=HH_ACCT, quote=f"Payroll account: {HH_ACCT}", locator="payroll account"))
@@ -612,13 +626,25 @@ def test_culprit_c_variant_records_created_by_someone_else():
     assert case.status != "ready" and missing(case, "own benefit")
 
 
-def test_record_created_at_request_attributes_only_to_the_requester():
+def test_at_request_of_never_makes_the_named_person_an_arranger_on_the_clerks_text_alone():
     facts, entries = ghost_facts(creator=PAYADMIN, creator_name="Jory M. Calder",
                                  created="created at request of Talia S. Ferro (p-90016)")
     cases = ghost_cases(facts, entries)
 
-    assert of(cases, HRAPP).status == "ready"
+    assert of(cases, HRAPP).status in ("open", "strong_candidate")  # I5: at most a strong candidate
     assert of(cases, PAYADMIN).status != "ready"
+
+
+def test_at_request_of_with_the_requesters_own_signed_request_is_ready():
+    facts, entries = ghost_facts(creator=PAYADMIN, creator_name="Jory M. Calder",
+                                 created="created at request of Talia S. Ferro (p-90016)")
+    for ghost, doc in ((GHOST1, "d-req-1"), (GHOST2, "d-req-2")):
+        facts.append(fact(doc, "hr_request", "requested_by", HRAPP, "Talia S. Ferro", tuple(entries), ghost,
+                          quote=f"New starter {ghost} requested by: Talia S. Ferro (p-90016)"))
+    case = of(ghost_cases(facts, entries), HRAPP)
+
+    assert case.status == "ready", case.reasons
+    assert routes(case, "knowledge") == {"self_dealing"}
 
 
 # ---------------------------------------------------------------- reviewer probes: ordinary household banking
@@ -994,3 +1020,261 @@ def test_entry_that_pays_the_person_is_excluded_even_when_another_fact_on_it_is_
     case = of(run(facts + [junk], [m], people=ghost_people()), HRAPP)
 
     assert "GJ-9-0490" not in case.scheme_entry_ids
+
+
+# ---------------------------------------------------------------- review 2: a household member keyed the record (C1)
+
+ADDR = "9 Weaver Road; Wexcombe"
+OWNA = "ACCT-630000000888"
+
+
+def employee(pid, name, account, entries, contact=None, rel="spouse", addr=ADDR, changer=None, creator=None):
+    out = [fact(f"d-pf-{pid}", "personnel_file", "bank_account", pid, name, (entries[0],), pid, value=account,
+                quote=f"Payroll account: {account}", locator="payroll account")]
+    if addr:
+        out.append(fact(f"d-pf-{pid}", "personnel_file", "address", pid, name, (entries[0],), pid, value=addr,
+                        quote=f"Home address: {addr}", locator="home"))
+    if contact:
+        out.append(fact(f"d-pf-{pid}", "personnel_file", "household_contact", None, contact, (entries[0],), pid, value=rel,
+                        quote=f"{contact} | {rel} | {addr}", locator="contacts row 1",
+                        details={"Contact": contact, "Relationship": rel, "Address": addr or ""}))
+    if changer:
+        out.append(change_row(changer[0], changer[1], pid, account, entries[0], f"d-ch-{pid}", field_name="payroll_bank_ref"))
+    if creator:
+        out.append(fact(f"d-cr-{pid}", "entry_change_history", "changed_by", creator[0], creator[1], (entries[0],), pid,
+                        value="record", quote=f"{creator[1]} ({creator[0]}) | {pid} | record | created",
+                        details={"Changed by": f"{creator[1]} ({creator[0]})", "Record": pid, "Field": "record",
+                                 "Old value": "", "New value": "created"}))
+    out += [fact(f"d-slip-{e}", "payslip", "payee_account", pid, name, (e,), f"PAYSLIP-{e}", value=account,
+                 quote=f"Paid to account: {account}", locator="account") for e in entries]
+    return out
+
+
+def holder(account, name, pid=None, entries=("GJ-9-1200",), addr=ADDR):
+    out = [fact(f"d-ah-{account}", "account_holder", "account_holder", pid, name, entries, account,
+                quote=f"Account holder: {name}", resolution="name")]
+    if addr:
+        out.append(fact(f"d-ah-{account}", "account_holder", "address", None, None, entries, account, value=addr,
+                        quote=f"Holder address: {addr}"))
+    return out
+
+
+def payroll_lead(entries, candidates):
+    return [Lead(lead_id="payroll_outliers-x", pattern="payroll_outliers", entry_ids=list(entries), counterparties=[],
+                 candidate_person_ids=list(candidates), proving_document_kinds=[], strength=0.5, summary="x",
+                 innocent_checks=[])]
+
+
+@pytest.mark.parametrize("n", [3, 1])
+def test_payroll_admin_keying_his_wifes_own_account_is_not_ready(n):
+    facts = (employee(Y, YN, OWNA, YE[:n], changer=(PAYADMIN, "Jory M. Calder"))
+             + employee(PAYADMIN, "Jory M. Calder", "ACCT-111000111000", ["GJ-9-1300"], contact=YN) + holder(OWNA, YN, Y))
+    case = of(run(facts, leads=payroll_lead(YE, [PAYADMIN, Y])), PAYADMIN)
+
+    assert case.status != "ready" and missing(case, "own benefit")
+    assert any("conflict of interest" in g for g in case.gaps)
+
+
+def test_spouse_in_payroll_keying_both_changes_to_a_joint_account_is_not_ready():
+    facts = (employee(Y, YN, JOINT, YE, changer=(PAYADMIN, "Jory M. Calder"))
+             + employee(PAYADMIN, "Jory M. Calder", JOINT, ["GJ-9-1300"], contact=YN, changer=(PAYADMIN, "Jory M. Calder")))
+    case = of(run(facts, leads=payroll_lead(YE, [PAYADMIN, Y])), PAYADMIN)
+
+    assert case.status != "ready" and missing(case, "own benefit")
+
+
+@pytest.mark.parametrize("with_holder", [True, False])
+def test_hr_parent_creating_her_adult_childs_record_is_not_ready(with_holder):
+    facts = (employee(Y, YN, OWNA, YE, creator=(HRAPP, "Talia S. Ferro"))
+             + employee(HRAPP, "Talia S. Ferro", "ACCT-222000222000", ["GJ-9-1300"], contact=YN, rel="child"))
+    if with_holder:
+        facts += holder(OWNA, YN, Y)
+    case = of(run(facts, leads=payroll_lead(YE, [HRAPP, Y])), HRAPP)
+
+    assert case.status != "ready" and missing(case, "own benefit")
+
+
+def test_same_street_in_another_town_is_not_a_household():
+    facts = (employee(Y, YN, OWNA, YE, changer=(PAYADMIN, "Jory M. Calder"), addr="12 Elm Row; Marston")
+             + employee(PAYADMIN, "Jory M. Calder", "ACCT-111000111000", ["GJ-9-1300"], addr="12 Elm Row; Townley")
+             + holder(OWNA, "Greta H. Moss", addr="12 Elm Row; Marston"))
+    case = of(run(facts, leads=payroll_lead(YE, [PAYADMIN])), PAYADMIN)
+
+    assert case.status != "ready" and "own_benefit" not in case.component_names()
+
+
+def test_clerk_keying_her_sole_trader_spouses_own_account_is_not_ready():
+    sole = ("Ivy M. Pell", "supplier-90300")
+    facts = [fact("d-pfc", "personnel_file", "household_contact", None, "Ivy M. Pell", (E_COPY,), AP2, value="spouse",
+                  quote="Ivy M. Pell | spouse", details={"Contact": "Ivy M. Pell", "Relationship": "spouse",
+                                                         "Address": "12 Elm Row; Townley"}),
+             fact("d-ah", "account_holder", "account_holder", None, "Ivy M. Pell", (E_COPY,), HH_ACCT,
+                  quote="Account holder: Ivy M. Pell"),
+             change_row(AP2, "Mara J. Quell", sole[1], HH_ACCT, E_COPY, "d-bc-s")] + payment(E_COPY, HH_ACCT, sole)
+    ld = Lead(lead_id="fast_payment-s", pattern="fast_payment", entry_ids=[E_COPY], counterparties=[f"{sole[0]} ({sole[1]})"],
+              candidate_person_ids=[AP2], proving_document_kinds=[], strength=0.5, innocent_checks=[], summary="x")
+    disclosure = {"filed_on": "2024-03-01", "employee": f"Mara J. Quell ({AP2})", "supplier": sole[0],
+                  "supplier_id": sole[1], "nature": "spouse is the supplier"}
+    declared = of(run(facts, leads=[ld], people=staff([disclosure]), entry_people={E_COPY: EntryPeople(AP2, APPROVER, "2025-02-13")}), AP2)
+    undeclared = of(run(facts, leads=[ld]), AP2)
+
+    assert declared.status == "cleared"
+    assert undeclared.status != "ready" and missing(undeclared, "own benefit")
+
+
+def test_holder_who_keyed_her_husbands_severance_account_is_not_ready():
+    facts = household_decoy_facts() + [change_row(HOLDER, "Petra L. Wynn", LEAVER, H_ACCT, SEV, "d-hist2",
+                                                  field_name="payroll_bank_ref")]
+    case = of(run(facts, leads=payroll_lead([SEV], [HOLDER])), HOLDER)
+
+    assert case.status != "ready"
+    household = [c for c in case.counter if c.kind == "household"]
+    assert household and not any(c.answered_by for c in household)  # never auto-answered
+
+
+# ---------------------------------------------------------------- review 2: reversal, repayment, repetition, entries
+
+
+@needs_pc
+def test_voided_claim_is_cleared():
+    voided = fact("d-claim", "claim_form", "field", None, None, (CLAIM,), "EC-1", value="voided",
+                  quote="Status: voided").model_copy(update={"label": "Status"})
+    facts = claim_facts() + correspondence(TOLD, "The amounts are as submitted.") + [voided]
+    case = of(run(facts, [claim_case(facts, knowledge=True)]), CLAIMANT)
+
+    assert case.status == "cleared" and any(c.kind == "reversal" and c.clears for c in case.counter)
+
+
+def test_routed_payments_returned_or_reversed_are_cleared():
+    facts = bank_change(household=("contact",))
+    facts += [fact(f"d-pay-{e}", "payment_instruction", "field", None, None, (e,), "PAYREF-9", value=v,
+                   quote=f"Status: {v}").model_copy(update={"label": "Status"})
+              for e, v in ((E_COPY, "returned by bank"), (E_COPY2, "reversed"))]
+
+    assert {c.status for c in b_cases(facts)} == {"cleared"}
+
+
+def rep_fact(amount, entry=CLAIM, label="Repayment of overclaimed amount", doc="d-rep"):
+    return fact(doc, "repayment_receipt", "amount", CLAIMANT, "Silas R. Vantor", (entry,), "REP-1", value=amount,
+                quote=f"{label}: {amount}", locator=f"amount {amount} {doc}").model_copy(update={"label": label})
+
+
+@needs_pc
+@pytest.mark.parametrize("extra", [
+    [rep_fact("25.00")], [rep_fact("96.58")], [rep_fact("12.61"), rep_fact("12.61", doc="d-rep2")],
+    [rep_fact("25.22", entry="GJ-9-0999")], [rep_fact("25.22", label="Salary deduction: expense correction")],
+    [rep_fact("25.22", label="Erstattung an Firma")],
+], ids=["rounded", "whole-line", "instalments", "other-entry", "salary-deduction", "german"])
+def test_repayment_in_any_form_is_never_ready(extra):
+    base = claim_facts() + correspondence(TOLD, "The amounts are as submitted.")
+    case = of(run(base + extra, [claim_case(base, knowledge=True)]), CLAIMANT)
+
+    assert case.status in ("cleared", "held"), case.reasons
+    assert any(c.kind == "repayment" for c in case.counter)
+
+
+@needs_pc
+@pytest.mark.parametrize("memo,amount", [("Refund Silas R. Vantor travel", "-25.22"), ("Expense correction Vantor", "25.22"),
+                                         ("Repayment overclaim", "25.22")])
+def test_ledger_repayment_like_rows_hold_or_clear(memo, amount):
+    base = claim_facts() + correspondence(TOLD, "The amounts are as submitted.")
+    rows = [{"entry_number": "GJ-9-0888", "memo": memo, "amount": amount, "posting_date": "2025-11-02"}]
+    case = of(run(base, [claim_case(base, knowledge=True)], ledger_rows=rows), CLAIMANT)
+
+    assert case.status in ("cleared", "held"), case.reasons
+
+
+@needs_pc
+def test_a_repaid_overclaim_does_not_count_toward_repetition():
+    facts, ms = three_claims()
+    facts.append(repayment("GJ-9-0301", 1))
+    others = [c for c in run(facts, ms) if c.person_id == CLAIMANT and c.scheme_entry_ids != ["GJ-9-0301"]]
+
+    assert others and all(c.status == "strong_candidate" for c in others)
+
+
+@needs_pc
+def test_one_overclaim_served_for_three_entries_is_not_repetition():
+    entries = ("GJ-9-0310", "GJ-9-0311", "GJ-9-0312")
+    facts = [f.model_copy(update={"entry_ids": list(entries)}) for f in claim_facts()]
+    m = mismatch("claim_above_receipt", facts, [CLAIMANT, EXPAPP], {CLAIMANT: {"benefit": True}, EXPAPP: {}},
+                 entries=list(entries))
+    case = of(run(facts, [m]), CLAIMANT)
+
+    assert case.status == "strong_candidate" and "repetition" not in routes(case, "knowledge")
+
+
+def test_bank_statement_row_belongs_to_the_entry_it_references():
+    facts = [f for f in bank_change(household=("contact",), suppliers=((SUP_A, E_COPY, "d-bc-a"),))
+             if not f.document_id.startswith("d-pay-")]
+    facts += payment(E_ORIG, "ACCT-100200300400", SUP_A)
+    row = {"Date": "2025-06-01", "Journal entry": "GJ-9-0450", "Description": "Supplier payment", "Paid out": "500.00",
+           "Counterparty": SUP_A[0]}
+    facts += [fact("d-stmt", "bank_statement", "bank_account", None, None, (E_ORIG,), "ACCT-124220711502", value=HH_ACCT,
+                   quote=f"2025-06-01 | GJ-9-0450 | Supplier payment | 500.00 | {SUP_A[0]}", locator="row 7", details=row),
+              fact("d-stmt", "bank_statement", "bank_counterparty", None, SUP_A[0], (E_ORIG,), "ACCT-124220711502",
+                   quote="row 7", locator="row 7 cp", details=row)]
+    case = of(run(facts, leads=[dup_lead(SUP_A, (E_ORIG, E_COPY))]), CULPRIT2)
+
+    assert case.status == "ready" and case.scheme_entry_ids == ["GJ-9-0450"]
+
+
+def requested_change(new_value, action=None):
+    details = {"Changed by": "Mara J. Quell (p-90011)", "Record": SUP_A[1], "Field": "bank_notice",
+               "Old value": "ACCT-100200300400", "New value": new_value}
+    if action:
+        details["Action"] = action
+    return fact("d-bc-a", "entry_change_history", "changed_by", AP2, "Mara J. Quell", (E_COPY,), SUP_A[1],
+                value="bank_notice", quote=f"Mara J. Quell | {SUP_A[1]} | {new_value}", details=details)
+
+
+REQUEST_HOUSEHOLD = [
+    fact("d-pf", "personnel_file", "household_contact", None, "Ivy M. Pell", (E_COPY,), CULPRIT2, value="partner",
+         quote="Ivy M. Pell | partner", details={"Contact": "Ivy M. Pell", "Relationship": "partner",
+                                                 "Address": "12 Elm Row; Townley"}),
+    fact("d-ah", "account_holder", "account_holder", None, "Ivy M. Pell", (E_COPY,), HH_ACCT, quote="Account holder: Ivy M. Pell")]
+
+
+@pytest.mark.parametrize("new_value,action", [
+    (f"{HH_ACCT} at request of Rufus A. Kettle (p-90020)", None), (f"{HH_ACCT} at request of Rufus A. Kettle", None),
+    (HH_ACCT, "update requested by p-90020")])
+def test_named_requester_is_not_ready_on_the_clerks_note(new_value, action):
+    facts = REQUEST_HOUSEHOLD + [requested_change(new_value, action)] + payment(E_COPY, HH_ACCT, SUP_A)
+    cases = run(facts, leads=[dup_lead(SUP_A, (E_ORIG, E_COPY))])
+
+    assert of(cases, CULPRIT2).status in ("open", "strong_candidate")
+    assert of(cases, AP2).status != "ready"
+
+
+@needs_pc
+@pytest.mark.parametrize("extra", [
+    fact("d-claim", "claim_form", "amount", CLAIMANT, "Silas R. Vantor", (CLAIM,), "EC-1", value="239.94",
+         quote="Total claimed: 239.94", locator="total").model_copy(update={"label": "Total claimed"}),
+    fact("d-rcpt", "expense_receipt", "amount", None, None, (CLAIM,), "R-1", value="59.47", quote="Subtotal: 59.47",
+         locator="subtotal").model_copy(update={"label": "Subtotal"}),
+], ids=["claim-total", "receipt-subtotal"])
+def test_materiality_is_per_line_pair_never_from_the_largest_amounts(extra):
+    facts = claim_facts(claimed="71.36", receipt="71.36") + [extra] + correspondence(TOLD, "The amounts are as submitted.")
+    case = of(run(facts, [claim_case(facts, knowledge=True)]), CLAIMANT)
+
+    assert case.status != "ready" and missing(case, "contradiction")
+
+
+def test_owner_linked_by_exact_name_only_is_held_for_identity():
+    facts = [f.model_copy(update={"resolution": "name"}) if f.kind == "owner_of" else f for f in field_guide_facts()]
+    case = field_guide(facts=facts, mismatches=[no_stores_mismatch(facts)])[MANAGER]
+
+    assert case.status == "held"
+    assert any(c.kind == "same_name" and not c.clears for c in case.counter)
+
+
+def test_a_signatory_on_a_payment_document_is_not_the_payee():
+    facts = bank_change(changer=AP2, changer_name="Mara J. Quell", household=(), holder_doc=False)
+    facts.append(fact(f"d-pay-{E_COPY}", "payment_instruction", "party", CULPRIT2, "Rufus A. Kettle", (E_COPY,),
+                      "PAYREF-9", value=CULPRIT2, quote="Authorised for Brindle Valves Ltd: Rufus A. Kettle",
+                      details={"signatory_for": SUP_A[0]}))
+    from auditclue.gate import AccountIndex
+
+    idx = AccountIndex(facts, staff())
+    payment_fact = next(f for f in facts if f.document_id == f"d-pay-{E_COPY}" and f.kind == "payee_account")
+    assert "p-90020" not in idx.payment_records(payment_fact)

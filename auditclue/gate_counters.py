@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING, Literal
 
 from pydantic import BaseModel, Field
 
-from auditclue.gate import REPAY, HypContext, _amount, _cid, read_mismatch
+from auditclue.gate import HypContext, _cid, read_mismatch, repayments, voided
 from auditclue.people import normalise
 from auditclue.roles import resolved
 
@@ -22,7 +22,6 @@ if TYPE_CHECKING:  # pragma: no cover
 
 HR_WORDS = re.compile(r"severance|final pay|settlement|re-?hire|reinstat|withdrawn resignation|resignation withdrawn",
                       re.IGNORECASE)
-REVERSAL_DOC_WORDS = re.compile(r"revers|void|cancel", re.IGNORECASE)
 ADMIT = re.compile(r"in error|my mistake|will repay|repay the|refund|will return", re.IGNORECASE)
 REASON_KEY = re.compile(r"reason|justification|comment|grund", re.IGNORECASE)
 EMPTY = {"", "-", "none", "none recorded", "n/a"}
@@ -31,7 +30,8 @@ EMPTY = {"", "-", "none", "none recorded", "n/a"}
 class CounterFact(BaseModel):
     counter_id: str
     kind: Literal["declared_interest", "delegation", "override_reason", "explained", "repayment", "reversal",
-                  "hr_action", "household", "outside_owner", "stores_present", "admission", "llm_explanation"]
+                  "hr_action", "household", "outside_owner", "stores_present", "admission", "same_name",
+                  "llm_explanation"]
     question: str
     clears: bool = False  # a documented innocent explanation (not just a question)
     because: str = ""  # one clause for the not-to-blame sentence when it clears
@@ -153,10 +153,8 @@ def counters(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:
                 ref={"type": "document", "document_id": f.document_id, "locator": f.locator},
                 because=f"the payment is explained by an approved HR action ({action}, approved by {f.subject_name})",
                 question=f"Approved HR action {action} ({f.doc_kind} {f.document_id}) explains the payment"))
-    # R8: household link between a payee and the account holder, raised on both sides; answered for the
-    # arranger only by the third-party routing facts (R1)
-    routing = comps.get("own_benefit") if comps.get("own_benefit") and comps["own_benefit"].route == "arranged_routing" \
-        else None
+    # R8 / review 2 C1: a household link between a payee and the holder is raised for both and never answered by
+    # inference; a person who keyed a household member's record gets a blocking conflict-of-interest counter
     accounts = {idx.account(ctx.facts[i].value) for i in {x for c in case.components for x in c.fact_ids}
                 if i in ctx.facts and ctx.facts[i].kind == "payee_account"}
     accounts |= {idx.account(ctx.facts[i].counterparty) for r in case.roles if r.role in ("account_holder", "payee")
@@ -169,21 +167,44 @@ def counters(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:
             for payee in payees:
                 if payee == holder_id:
                     continue
-                hh_names, hh_streets, _ = idx.household(payee)
-                linked = normalise(h.subject_name or "") in hh_names or bool(idx.holder_streets.get(account, set()) & hh_streets)
+                names, homes, _ = idx.household(payee)
+                linked = normalise(h.subject_name or "") in names or bool(idx.holder_streets.get(account, set()) & homes)
                 if not linked or normalise(pid) not in {payee, holder_id}:
                     continue
-                counter = CounterFact(
+                out.append(CounterFact(
                     counter_id=_cid("household", pid, account, payee), kind="household", clears=True, fact_ids=[h.fact_id],
                     ref={"type": "document", "document_id": h.document_id, "locator": h.locator},
                     because=f"account {account} is the household account of payee {payee} and holder {h.subject_name} "
-                            f"(household contact or same home address); no document shows {case.person_name or pid} "
+                            f"(household contact or same full home address); no document shows {case.person_name or pid} "
                             f"routed someone else's money there",
-                    question=f"Account {account} is shared openly by payee {payee} and holder {h.subject_name} (same household)")
-                if routing:
-                    counter.answered_by = routing.fact_ids
-                    counter.answer = "the money routed there was owed to a third party, by this person's own change"
-                out.append(counter)
+                    question=f"Account {account} is shared openly by payee {payee} and holder {h.subject_name} (same household)"))
+    for arr in idx.arrangements(pid):
+        link = idx.is_household(pid, arr.record) if arr.record != normalise(pid) else []
+        if link:
+            out.append(CounterFact(
+                counter_id=_cid("household-keyed", pid, arr.record), kind="household", clears=False,
+                fact_ids=[arr.fact.fact_id, *[f.fact_id for f in link[:1]]],
+                ref={"type": "document", "document_id": arr.fact.document_id, "locator": arr.fact.locator},
+                question=f"{case.person_name or pid} {arr.how} for {arr.record}, a member of their own household: the pay "
+                         f"is the payee's own (payee-is-holder household); a conflict of interest for the auditor, not a "
+                         f"benefit"))
+    # review 2 I7: a link by exact name only to an owner or holder needs an ID or a second attribute
+    for c in case.components:
+        if c.name != "own_benefit":
+            continue
+        for fid in c.fact_ids:
+            f = ctx.facts.get(fid)
+            if f is None or f.person_id != pid or f.resolution != "name" or f.kind not in ("owner_of", "director",
+                                                                                          "account_holder", "payee_name"):
+                continue
+            if _confirmed_identity(f, pid, idx):
+                continue
+            out.append(CounterFact(
+                counter_id=_cid("same-name", pid, fid), kind="same_name", clears=False, fact_ids=[fid],
+                ref={"type": "document", "document_id": f.document_id, "locator": f.locator},
+                question=f"{f.doc_kind} {f.document_id} names '{f.subject_name}' and links it to {pid} by exact name only; "
+                         f"same name, different person? An ID or a second attribute (address, account, date of birth) "
+                         f"must confirm the identity"))
     # outside owner with no link to any employee (only relevant when the person has no own benefit)
     owners = [f for f in ctx.related if f.kind in ("owner_of", "director") and hyp.subject_name
               and normalise(f.counterparty or "") == normalise(hyp.subject_name)]
@@ -214,44 +235,30 @@ def counters(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:
 
 
 def _repayments(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:
-    """Repayment, refund, void or reversal of a contradicted amount, from facts of any document kind and from
-    ledger rows (memo wording + the same amount + the claim reference, the person's employee number or name)."""
+    """Repaid, recovered, voided or reversed items (review 2, I1, I2): certain ones clear, uncertain ones hold."""
     pid, out = case.person_id, []
+    found = []
     for m in ctx.mismatches:
         reading = read_mismatch(m, pid, ctx.facts, ctx.index)
-        if not reading or reading.excess is None:
-            continue
-        refs = {normalise(f.counterparty or "") for f in reading.claim_facts} - {""}
-        person = ctx.people.by_id(pid)
-        refs |= {normalise(x) for x in (getattr(person, "employee_no", ""), getattr(person, "name", "")) if x}
-        for f in ctx.facts.values():
-            if not (resolved(f) or not f.person_id) or f.kind != "amount" or not set(f.entry_ids) & set(m.entry_ids):
-                continue
-            if REPAY.search(f"{f.label or ''} {f.quote}") and _amount(f.value) == reading.excess:
-                out.append(CounterFact(
-                    counter_id=_cid("repay", pid, f.fact_id), kind="repayment", clears=True, fact_ids=[f.fact_id],
-                    ref={"type": "document", "document_id": f.document_id, "locator": f.locator, "entry_ids": f.entry_ids},
-                    because=f"the overclaim of {reading.excess} was repaid ({f.doc_kind} {f.document_id})",
-                    question=f"{f.doc_kind} {f.document_id}: \"{f.quote}\" repays the contradicted {reading.excess}"))
-        for row in ctx.ledger_rows:
-            memo = normalise(str(row.get("memo", "")))
-            amount = _amount(row.get("amount"))
-            if amount is not None and abs(amount) == reading.excess and REPAY.search(memo) \
-                    and any(r and r in memo for r in refs):
-                out.append(CounterFact(
-                    counter_id=_cid("repay-ledger", pid, row.get("entry_number")), kind="repayment", clears=True,
-                    source="history", ref={"type": "entries", "entry_ids": [row.get("entry_number")]},
-                    because=f"the overclaim of {reading.excess} was repaid (ledger {row.get('entry_number')})",
-                    question=f"Ledger {row.get('entry_number')} '{row.get('memo')}' repays {amount}"))
-    for f in ctx.related:  # documents that void or reverse an entry of the scheme
-        if set(f.entry_ids) & set(case.scheme_entry_ids or []) and f.label and re.search("status", f.label, re.IGNORECASE) \
-                and REVERSAL_DOC_WORDS.search(f.value or ""):
-            out.append(CounterFact(
-                counter_id=_cid("reversal", case.hypothesis_id, f.fact_id), kind="reversal", clears=True,
-                fact_ids=[f.fact_id], ref={"type": "document", "document_id": f.document_id, "entry_ids": f.entry_ids},
-                because=f"the entry was reversed or voided ({f.doc_kind} {f.document_id})",
-                question=f"{f.doc_kind} {f.document_id}: status {f.value}"))
+        if reading and reading.facts:
+            found += repayments(m, reading, pid, ctx.facts, ctx.index, ctx.ledger_rows, ctx.people)
+    found += voided(set(case.scheme_entry_ids), ctx.facts, ctx.index, ctx.ledger_rows)
+    for r in found:
+        kind = r.kind
+        out.append(CounterFact(
+            counter_id=_cid(kind, pid, r.summary), kind=kind, clears=r.certain, fact_ids=r.fact_ids,
+            source="document" if r.fact_ids else "history",
+            ref={"type": "entries", "entry_ids": r.entry_ids},
+            because=r.summary, question=r.summary if r.certain else f"{r.summary}: was it repaid?"))
     return out
+
+
+def _confirmed_identity(f, pid: str, idx) -> bool:
+    """A name-only link confirmed by an ID-resolved fact on the same account, or by the same full home address."""
+    account = idx.account(f.counterparty)
+    if account and any(x.resolution == "id" for x in idx.own.get(pid, {}).get(account, [])):
+        return True
+    return bool(account and idx.holder_streets.get(account, set()) & idx.homes.get(normalise(pid), set()))
 
 
 def open_checks(case: "CaseFile", ctx: HypContext) -> list[str]:

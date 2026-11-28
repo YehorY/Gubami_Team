@@ -304,7 +304,7 @@ def build_cases(leads: list[Lead], facts: list[Fact], people: PeopleGraph, *,
     refs = [MismatchRef.of(m) for m in mismatches or []]
     by_id = {f.fact_id: f for f in facts}
     index = AccountIndex(facts, people)
-    repetition = repetition_index(refs, by_id, index)
+    repetition = repetition_index(refs, by_id, index, list(ledger_rows or []), people)
     cases = []
     for hyp in attach_mismatches(group_leads(leads, people), refs, people):
         mismatch_entries = [e for m in hyp.mismatches for e in m.entry_ids]
