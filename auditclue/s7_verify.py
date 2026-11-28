@@ -67,6 +67,18 @@ OWN_ACTION_ROLES = ACTIVE_ARRANGEMENT_ROLES | {
     "doc:Logged by",
     "doc:message from",
 }
+# Non-routine initiation / onboarding / acceptance roles (excludes routine finance/AP/stores processing roles
+# like Prepared by, Approved by, Account entered on that payment by, Logged by, message from, or AP Changed by)
+COUNTERPARTY_INITIATION_ROLES = {
+    "doc:Requested by",
+    "doc:Accepted by",
+    "doc:Supplier onboarded by",
+}
+PERSON_INITIATION_ROLES = COUNTERPARTY_INITIATION_ROLES | {
+    "doc:Changed by",
+    "doc:HR actions on the employee record:Approved by",
+}
+DEFAULT_BROAD_SCOPES = ("standing journal", "standing", "full authority", "all entries")
 
 
 def _arr(values) -> str:
@@ -107,12 +119,17 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
     amounts = {}
     entry_dates = {}
     entry_kinds = {}
+    entry_sources = {}
     for r in rows(db, "SELECT e.entry_number AS entry_number, toFloat64(e.amount) AS a, toString(e.posting_date) AS d, "
-                      "any(ep.subject_kind) AS k FROM entries AS e LEFT JOIN entry_parties AS ep ON ep.entry_number = e.entry_number "
-                      "WHERE e.entry_number IN (SELECT entry_number FROM hypothesis_entries) GROUP BY e.entry_number, e.amount, e.posting_date"):
+                      "e.source AS src, any(ep.subject_kind) AS k FROM entries AS e "
+                      "LEFT JOIN entry_parties AS ep ON ep.entry_number = e.entry_number "
+                      "WHERE e.entry_number IN (SELECT entry_number FROM hypothesis_entries) "
+                      "OR e.entry_number IN (SELECT DISTINCT entry_number FROM documents) "
+                      "GROUP BY e.entry_number, e.amount, e.posting_date, e.source"):
         amounts[r["entry_number"]] = r["a"]
         entry_dates[r["entry_number"]] = r["d"]
         entry_kinds[r["entry_number"]] = r["k"] or ""
+        entry_sources[r["entry_number"]] = r["src"] or ""
     approved_entries = defaultdict(set)  # (hypothesis, person) -> entries the person approved on that hypothesis
     for r in rows(db, "SELECT he.hypothesis_id AS h, pr.person_id AS p, he.entry_number AS e "
                       "FROM hypothesis_entries AS he INNER JOIN person_roles AS pr ON pr.entry_number = he.entry_number "
@@ -149,10 +166,10 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
                 add(h, r["person_id"], "supporting", "document", 2, f"{r['person_name']} named as '{r['role']}' in {doc_kind.get(r['document_id'], 'document')}",
                     r["entry_number"], r["document_id"], r["role"])
 
-    # Subject-level own actions on ANY held document or ledger entry of the same counterparty/employee.
-    # Never grants a standalone basis to unrelated staff, but proves whether an `interested_party` actively
-    # participated in transactions with the linked payee (e.g. onboarded the supplier or requested POs on
-    # invoice entries even when the rule flagged the matching payment entry).
+    # Subject-level non-routine actions on held documents of the same counterparty/employee.
+    # Routine finance/AP/stores processing roles (preparer, approver, Prepared by, Approved by, Account entered on
+    # that payment by, Logged by, message from, AP Changed by) NEVER count here so finance staff cannot be false-positived
+    # by a coincidental/spoofed address or registry match.
     subject_action_docs: dict[tuple[str, str], list[tuple[str, str, str]]] = defaultdict(list)
     entry_subject_hyps = defaultdict(set)
     for r in rows(db, "SELECT entry_number, subject_key FROM entry_parties WHERE subject_key != ''"):
@@ -164,16 +181,47 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
         if h_p in hyps:
             entry_subject_hyps[r["entry_number"]].add(h_p)
     for r in doc_role_rows:
-        if f"doc:{r['role']}" not in OWN_ACTION_ROLES:
-            continue
+        drole = f"doc:{r['role']}"
         for h in entry_subject_hyps.get(r["entry_number"], ()):
-            subject_action_docs[(h, r["person_id"])].append((r["document_id"], r["entry_number"], r["role"]))
-    for r in rows(db, "SELECT entry_number, person_id, role FROM person_roles WHERE role IN ('approver', 'preparer')"):
-        for h in entry_subject_hyps.get(r["entry_number"], ()):
-            subject_action_docs[(h, r["person_id"])].append(("", r["entry_number"], r["role"]))
+            allowed = COUNTERPARTY_INITIATION_ROLES if h.startswith("counterparty:") else PERSON_INITIATION_ROLES
+            if drole in allowed:
+                subject_action_docs[(h, r["person_id"])].append((r["document_id"], r["entry_number"], r["role"]))
+
+    # Unsegregated proxy approval recording: person P recorded an approval ('Approval recorded by') on a document
+    # whose 'Approved by' names a DIFFERENT person (e.g. GL accountant entering their supervisor's approval).
+    doc_approvers: dict[str, set[str]] = defaultdict(set)
+    doc_recorders: list[dict] = []
+    for r in doc_role_rows:
+        if r["role"] == "Approved by" and r["person_id"]:
+            doc_approvers[r["document_id"]].add(r["person_id"])
+        elif r["role"] == "Approval recorded by" and r["person_id"]:
+            doc_recorders.append(r)
+    for r in doc_recorders:
+        approvers_here = doc_approvers.get(r["document_id"], set())
+        if approvers_here and r["person_id"] not in approvers_here:
+            targets = set(entry_hyps.get(r["entry_number"], ())) | set(entry_subject_hyps.get(r["entry_number"], ()))
+            for h in sorted(targets):
+                roles[(h, r["person_id"])].add("doc:proxy_approval_recorded")
+                doc_entries[(h, r["person_id"])].add(r["entry_number"])
+                subject_action_docs[(h, r["person_id"])].append((r["document_id"], r["entry_number"], "proxy_approval_recorded"))
+                add(h, r["person_id"], "supporting", "document", 2,
+                    f"{r['person_name']} ({r['person_id']}) recorded approval on {doc_kind.get(r['document_id'], 'document')} "
+                    f"for another approver ({', '.join(sorted(approvers_here))})",
+                    r["entry_number"], r["document_id"], "proxy_approval_recorded")
 
     # 2. Interest links
     redirected = defaultdict(set)  # person P -> staff Q who holds P's account
+    interest_types_by_hp: dict[tuple[str, str], set[str]] = defaultdict(set)
+    # Verified staff account owners from account_holder / bank_change_history (resolves direction on symmetric staff links)
+    account_owners: dict[str, set[str]] = defaultdict(set)
+    if table_exists(db, "doc_links"):
+        for r in rows(db, "SELECT value_key, name_key FROM doc_links WHERE kind IN ('account_holder', 'bank_change_history') "
+                          "AND link_type = 'account' AND party = 'staff'"):
+            owner_pid = staff_by_key.get(r["name_key"]) or (r["name_key"] if r["name_key"] in persons else None)
+            vk = re.sub(r"[^a-z0-9]+", "", (r["value_key"] or "").lower())
+            if owner_pid and vk:
+                account_owners[vk].add(owner_pid)
+    seen_emp_redirects: set[tuple[str, str, str, str]] = set()
     links = rows(db, "SELECT person_id, person_name, subject_key, subject_name, link_type, value, household, payee_document, "
                      "person_document, entry_number FROM interest_links")
     shares_home = set()
@@ -198,7 +246,7 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
                         add(h, q, "counter", "document", 0, f"{link['subject_name']} ({q}) holds {who}'s pay account and shares "
                             f"{who}'s address: likely a household member or partner", link["entry_number"], link["payee_document"], "household")
             continue
-        if q and q != p:  # the payee is another employee: P's payments go to Q (or if household=1, Q's pay goes to P's household!)
+        if q and q != p:  # the payee is another employee: payroll of one goes into an account held by the other (or household)
             if link["household"] and link["link_type"] == "account":
                 # 2-hop household routing: employee Q's payroll goes into an account held by employee P's household!
                 for h in (f"person:{q}", f"person:{p}"):
@@ -207,28 +255,48 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
                             f"pay for {link['subject_name']} ({q}) goes to account {link['value']}, held by a household member of {link['person_name']} ({p})",
                             link["entry_number"], link["payee_document"] or link["person_document"], "account")
                         roles[(h, p)].add("interested_party")
+                        interest_types_by_hp[(h, p)].add("account")
                         add(h, q, "counter", "document", 3,
                             f"{link['subject_name']} ({q}): pay goes to a household account of {link['person_name']} ({p})",
                             link["entry_number"], link["payee_document"] or link["person_document"], "account")
                         redirected[q].add(p)
                 continue
-            for h in (f"person:{p}", f"person:{q}"):
+            # Resolve true direction when symmetric staff links exist: who actually owns the account?
+            v_key = re.sub(r"[^a-z0-9]+", "", link["value"].lower())
+            owners = account_owners.get(v_key, set())
+            if link["link_type"] == "account" and (p in owners) and (q not in owners):
+                pay_emp, holder_emp = q, p
+                pay_label = f"{link['subject_name']} ({q})"
+                holder_label = f"{link['person_name']} ({p})"
+                cite_doc = link["person_document"] or link["payee_document"]
+            else:
+                pay_emp, holder_emp = p, q
+                pay_label = who
+                holder_label = f"{link['subject_name']} ({q})"
+                cite_doc = link["payee_document"] or link["person_document"]
+            dedup_key = (pay_emp, holder_emp, link["link_type"], v_key)
+            if dedup_key in seen_emp_redirects:
+                continue
+            seen_emp_redirects.add(dedup_key)
+            for h in (f"person:{pay_emp}", f"person:{holder_emp}"):
                 if h in hyps:
-                    what = (f"pay for {who} goes to account {link['value']}, held by {link['subject_name']} ({q})"
+                    what = (f"pay for {pay_label} goes to account {link['value']}, held by {holder_label}"
                             if link["link_type"] == "account" else
-                            f"the holder of {who}'s pay account, {link['subject_name']} ({q}), is registered at {who}'s address {link['value']}")
-                    add(h, q, "supporting", "document", 3, what, link["entry_number"], link["payee_document"], link["link_type"])
-                    roles[(h, q)].add("interested_party")
+                            f"the holder of {pay_label}'s pay account, {holder_label}, is registered at {pay_label}'s address {link['value']}")
+                    add(h, holder_emp, "supporting", "document", 3, what, link["entry_number"], cite_doc, link["link_type"])
+                    roles[(h, holder_emp)].add("interested_party")
+                    interest_types_by_hp[(h, holder_emp)].add(link["link_type"])
                     if link["link_type"] == "account":
-                        add(h, p, "counter", "document", 3, f"{who}: pay goes to an account held by {link['subject_name']} ({q})",
-                            link["entry_number"], link["payee_document"], link["link_type"])
-                    redirected[p].add(q)
+                        add(h, pay_emp, "counter", "document", 3, f"{pay_label}: pay goes to an account held by {holder_label}",
+                            link["entry_number"], cite_doc, link["link_type"])
+                    redirected[pay_emp].add(holder_emp)
             continue
         h = f"counterparty:{s}"
         if h in hyps:
             add(h, p, "supporting", "document", 3, f"{who} {how} {link['subject_name']} ({link['value']})",
                 link["entry_number"], link["payee_document"] or link["person_document"], link["link_type"])
             roles[(h, p)].add("interested_party")
+            interest_types_by_hp[(h, p)].add(link["link_type"])
 
     # 2b. Approvals made under a written delegation (look-alike for self approval / over limit)
     windows = defaultdict(list)
@@ -237,17 +305,20 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
                           "toString(toDate(valid_to)) AS d2, scope FROM delegations"):
             windows[d["pid"]].append((d["d1"], d["d2"], d["scope"]))
     ruled = defaultdict(list)
+    control_flagged_entries: dict[str, set[str]] = defaultdict(set)
     for r in rows(db, "SELECT f.subject_id AS p, f.entry_number AS e, toString(en.posting_date) AS d FROM flags AS f "
                       "INNER JOIN entries AS en ON en.entry_number = f.entry_number WHERE f.subject_type = 'person' "
                       f"AND f.rule_id IN ({', '.join(quote(r) for r in sorted(control_rules)) or quote('')})"):
         ruled[r["p"]].append(r)
+        control_flagged_entries[r["p"]].add(r["e"])
     broad_scopes = tuple(
-        s.lower() for s in cfg.rule("self_approval").get("broad_delegation_scopes", ["standing", "general", "all"])
+        s.strip().lower() for s in cfg.rule("self_approval").get("broad_delegation_scopes", list(DEFAULT_BROAD_SCOPES)) if str(s).strip()
     )
+    broad_re = re.compile(rf"(?<![a-z0-9])(?:{'|'.join(re.escape(t) for t in broad_scopes)})(?![a-z0-9])") if broad_scopes else None
 
     def _delegation_covers(entry_num: str, scope: str) -> bool:
         sc = scope.lower()
-        return any(tok in sc for tok in broad_scopes) or (entry_kinds.get(entry_num, "") == "internal")
+        return bool(broad_re and broad_re.search(sc)) or (entry_kinds.get(entry_num, "") == "internal")
 
     for p, flagged in ruled.items():
         inside = [
@@ -317,9 +388,12 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
         for h in entry_hyps.get(g["entry_number"], ()):
             add(h, "", "gap", "document", 0, f"{g['status']}: {g['reference']} ({g['reason']})", g["entry_number"])
 
-    # Cite subject-level own actions for interested parties so documents proving their active role are surfaced
+    # Cite subject-level non-routine actions for interested parties so documents proving their active role are surfaced
     for (h, p), rs in list(roles.items()):
-        if "interested_party" not in rs or (rs & OWN_ACTION_ROLES):
+        if "interested_party" not in rs:
+            continue
+        allowed_here = COUNTERPARTY_INITIATION_ROLES if h.startswith("counterparty:") else PERSON_INITIATION_ROLES
+        if rs & (allowed_here | {"doc:proxy_approval_recorded"}):
             continue
         acts = subject_action_docs.get((h, p), [])
         if not acts:
@@ -330,6 +404,17 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
         add(h, p, "supporting", "document" if doc_id else "history", 0,
             f"{who} ({p}) acted on transactions with {hyps[h]['subject_name']} ({', '.join(unique_roles[:4])})",
             entry_id, doc_id, "own_action")
+
+    # Map hypothesis -> bought document-packet entries of the same subject (>=2 held docs on that entry, never personal Payroll
+    # on a counterparty/expense lead) so accusation transaction_ids always include document-backed entries first!
+    subject_packet_entries: dict[str, list[str]] = defaultdict(list)
+    for en, hs_subj in entry_subject_hyps.items():
+        if len(set(docs_by_entry.get(en, ()))) < 2:
+            continue
+        for h_subj in hs_subj:
+            if h_subj.startswith("counterparty:") and entry_sources.get(en) == "Payroll":
+                continue
+            subject_packet_entries[h_subj].append(en)
 
     # Findings
     ev_by_h = defaultdict(list)
@@ -342,8 +427,22 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
             continue
         ev = ev_by_h[h]
         entries = h_entries[h]
-        held_docs = [d for e in entries for d in docs_by_entry.get(e, [])]
-        cited = [e["document_id"] for e in ev if e["document_id"] and e["kind"] == "supporting" and (e["person_id"] in ("", p))]
+        mine_prelim = [e for e in ev if e["person_id"] in ("", p) and e["kind"] == "supporting"]
+        # Proving entries of THIS subject cited in document evidence (never include unrelated personal Payroll entries!)
+        ev_doc_entries = [
+            e["entry_number"] for e in mine_prelim
+            if e["source"] == "document" and e["entry_number"]
+            and (e["entry_number"] in entries or h in entry_subject_hyps.get(e["entry_number"], set()))
+            and not (h.startswith("counterparty:") and entry_sources.get(e["entry_number"]) == "Payroll")
+        ]
+        proving_entries = list(dict.fromkeys(
+            ev_doc_entries + [en for en, _ in sorted(
+                ((en, len(docs_by_entry.get(en, ()))) for en in subject_packet_entries.get(h, ())),
+                key=lambda kv: (-kv[1], -amounts.get(kv[0], 0.0), kv[0]),
+            )]
+        ))
+        held_docs = [d for e in list(dict.fromkeys(proving_entries + entries)) for d in docs_by_entry.get(e, [])]
+        cited = [e["document_id"] for e in mine_prelim if e["document_id"]]
         documents = list(dict.fromkeys(cited + held_docs))[:max_docs]
         if not documents:
             continue  # nothing of ours to cite yet: this lead still needs a document (S4/S5)
@@ -354,17 +453,15 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
         if "interested_party" in rs:
             basis.append("interested_party")
         is_subject = hyp["subject_type"] == "person" and hyp["subject_id"] == p
-        ruled_breach = is_subject and bool(rules_on_h & control_rules)
-        documented_breach = any(r.startswith("doc:") and r[4:] in control_roles for r in rs)
-        # Approvals inside a person's own written delegation window are authorised and never trigger a control-breach basis
-        # (practice: Clara N. Merwell self-approved a Havford Surveyors entry on 2025-11-25 inside her 25-28.11 close window).
+        ruled_breach = (is_subject and bool(rules_on_h & control_rules)) or bool(control_flagged_entries.get(p, set()) & set(entries))
+        documented_breach = any(r.startswith("doc:") and r[4:] in control_roles for r in rs) or ("doc:proxy_approval_recorded" in rs)
         p_windows = windows.get(p, [])
         p_approved = approved_entries.get((h, p), set())
         approved_outside_delegation = any(
             not any(a <= entry_dates.get(e, "") <= b and _delegation_covers(e, sc) for a, b, sc in p_windows)
             for e in p_approved
         )
-        if (approved_outside_delegation or is_subject) and (ruled_breach or documented_breach):
+        if (approved_outside_delegation or is_subject or "doc:proxy_approval_recorded" in rs) and (ruled_breach or documented_breach):
             basis.append("approver_with_control_breach")
         if any(r.startswith("common_actor:") and r.split(":", 1)[1] in hyp["schemes"] for r in rs):
             basis.append("common_actor")
@@ -378,15 +475,34 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
         sources = sorted({e["source"] for e in support if e["level"] > 0})
         points = _points({f"{e['source']}:{e['summary']}": e["level"] for e in support if e["level"] > 0})
         whole = is_subject or "interested_party" in rs or "common_actor" in basis
-        own_entries = [e for e in entries if whole or e in person_entries[p] or e in doc_entries[(h, p)]]
-        tx = sorted(own_entries, key=lambda e: (e not in docs_by_entry, -amounts.get(e, 0.0), e))[:max_tx]
+        hyp_own_entries = [e for e in entries if whole or e in person_entries[p] or e in doc_entries[(h, p)]]
+        doc_fields_here = {e["field"] for e in support if e["source"] == "document"}
+        if "claim_above_receipt" in doc_fields_here:
+            # Cite ONLY the specific expense claim(s) proven to exceed receipts (other claims of the employee may be valid!)
+            claim_entries = list(dict.fromkeys(
+                e["entry_number"] for e in support if e["field"] == "claim_above_receipt" and e["entry_number"]
+            ))
+            own_entries = claim_entries or hyp_own_entries
+            tx = own_entries[:max_tx]
+            # Restrict cited documents to those belonging to the proven overclaimed entry/entries
+            claim_docs = [d for e in tx for d in docs_by_entry.get(e, [])]
+            documents = list(dict.fromkeys([e["document_id"] for e in support if e["field"] == "claim_above_receipt" and e["document_id"]] + claim_docs))[:max_tx]
+            documents = documents[:max_docs]
+        else:
+            # Always put document-backed proving entries of the subject FIRST, then remaining hypothesis entries
+            proving_sorted = sorted(proving_entries, key=lambda e: (-len(docs_by_entry.get(e, ())), -amounts.get(e, 0.0), e))
+            rest_sorted = sorted(
+                [e for e in hyp_own_entries if e not in set(proving_sorted)],
+                key=lambda e: (e not in docs_by_entry, -amounts.get(e, 0.0), e),
+            )
+            own_entries = proving_sorted + rest_sorted
+            tx = own_entries[:max_tx]
 
-        # 3-component oracle-free gate (prevents false positives on decoys when API gives no feedback):
+        # 3-component oracle-free gate (prevents false positives on decoys AND finance clerks when API gives no feedback):
         #   1. contradiction: objective documentary contradiction (not merely a workflow/override role alone)
         #   2. benefit_or_motive: own/household benefit, orchestrated scheme, or documented arrangement with contradiction
-        #   3. knowledge: verified message quote, undeclared personal/household interest, self-acceptance,
-        #      repeated contradiction, or direct authoring of the contradicted record
-        doc_fields_here = {e["field"] for e in support if e["source"] == "document"}
+        #   3. knowledge: verified message quote, non-routine initiation/breach action with interest link,
+        #      two independent interest-link types, self-acceptance, claim_above_receipt, or repeated arrangement role
         msg_labels_here = {e["field"].split(":", 1)[1] for e in support if e["field"].startswith("message:")}
         has_contradiction = (
             bool(doc_fields_here & CONTRADICTION_FIELDS)
@@ -404,15 +520,21 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
         )
         min_repeat = int(params.get("min_repeat_entries", 2))
         require_action_interest = bool(params.get("require_action_for_interest", True))
-        has_own_action = bool(rs & OWN_ACTION_ROLES) or bool(subject_action_docs.get((h, p)))
+        allowed_init = COUNTERPARTY_INITIATION_ROLES if hyp["subject_type"] == "counterparty" else PERSON_INITIATION_ROLES
+        has_non_routine_action = (
+            bool(rs & (allowed_init | {"doc:proxy_approval_recorded"}))
+            or bool(subject_action_docs.get((h, p)))
+            or ("approver_with_control_breach" in basis)
+            or (len(interest_types_by_hp.get((h, p), set())) >= 2)
+        )
         has_knowledge = (
             bool(msg_labels_here & KNOWLEDGE_MSG_LABELS)
-            or ("interested_party" in basis and (has_own_action or not require_action_interest))
+            or ("interested_party" in basis and (has_non_routine_action or not require_action_interest))
             or ("common_actor" in basis)
             or ("self-acceptance" in doc_fields_here)
             or ("claim_above_receipt" in doc_fields_here and "beneficiary" in basis)
             or (len(doc_fields_here & CONTRADICTION_FIELDS) >= 2)
-            or (bool(rs & ACTIVE_ARRANGEMENT_ROLES) and has_contradiction and len(own_entries) >= min_repeat)
+            or (bool(rs & ACTIVE_ARRANGEMENT_ROLES) and has_contradiction and len(own_entries) >= min_repeat and "interested_party" not in basis)
         )
         components = [
             name for name, ok in (

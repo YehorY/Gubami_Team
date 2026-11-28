@@ -52,35 +52,43 @@ def test_all_stages_ok_and_every_rule_active(run):
     assert {r["status"] for r in s2["metrics"]["rules"]} == {"active"}
 
 
-def test_rule_flags(run):
+@pytest.fixture(scope="module")
+def flags_by_rule(run):
     by_rule: dict[str, list[tuple[str, str]]] = {}
     for r in query("SELECT rule_id, subject_id, entry_number FROM flags ORDER BY rule_id, subject_id, entry_number"):
         by_rule.setdefault(r["rule_id"], []).append((r["subject_id"], r["entry_number"]))
-    expected_by_rule = {
-        "self_approval": [("p-003", "E14")],
+    return by_rule
+
+
+@pytest.mark.parametrize(
+    ("rule_id", "expected"),
+    [
+        ("self_approval", [("p-003", "E14")]),
         # E15 is above the limit too, but inside p-003's delegation window
-        "approval_over_limit": [("p-003", "E14")],
+        ("approval_over_limit", [("p-003", "E14")]),
         # the statutory wire (E17) and registered suppliers are not flagged
-        "unregistered_payee": [("declared agency", "E16"), ("shadow agency", "E14")],
-        "fast_payment": [("quick supplier co", "E06")],
+        ("unregistered_payee", [("declared agency", "E16"), ("shadow agency", "E14")]),
+        ("fast_payment", [("quick supplier co", "E06")]),
         # E07 pays an invoice settled from the opening items
-        "payment_without_invoice": [("known supplier co", "E08")],
+        ("payment_without_invoice", [("known supplier co", "E08")]),
         # E11/E13 have the same amount, but invoice 1021 was voided as a duplicate
-        "duplicate_amount": [("known supplier co", "E09"), ("known supplier co", "E10"), ("split supplier co", "E31"), ("split supplier co", "E32")],
+        ("duplicate_amount", [("known supplier co", "E09"), ("known supplier co", "E10"), ("split supplier co", "E31"), ("split supplier co", "E32")]),
         # two invoices in one week, each below the buyer's 10,000 limit, together above it
-        "split_purchases": [("split supplier co", "E31"), ("split supplier co", "E32")],
+        ("split_purchases", [("split supplier co", "E31"), ("split supplier co", "E32")]),
         # sales in the last 15 days of 2025 credited to the same customer in January
-        "period_end_reversal": [("big customer inc", "E28"), ("big customer inc", "E33"), ("big customer inc", "E34")],
-        "payroll_after_final_pay": [("p-004", "E21")],
+        ("period_end_reversal", [("big customer inc", "E28"), ("big customer inc", "E33"), ("big customer inc", "E34")],
+        ),
+        ("payroll_after_final_pay", [("p-004", "E21")]),
         # p-004 has one claim in the band, below min_claims
-        "expense_below_second_approval": [("p-005", "E22"), ("p-005", "E23"), ("p-005", "E24")],
-        "sales_without_shipment": [("big customer inc", "E28"), ("big customer inc", "E33")],
-        "staff_paid_outside_payroll": [("p-005", "E18")],
-        "capitalised_from_repair_supplier": [("repair co", "E30")],
-        "off_cycle_payment": [("quick supplier co", "E06")],
-    }
-    for rule_id, expected in expected_by_rule.items():
-        assert by_rule.get(rule_id, []) == expected
+        ("expense_below_second_approval", [("p-005", "E22"), ("p-005", "E23"), ("p-005", "E24")]),
+        ("sales_without_shipment", [("big customer inc", "E28"), ("big customer inc", "E33")]),
+        ("staff_paid_outside_payroll", [("p-005", "E18")]),
+        ("capitalised_from_repair_supplier", [("repair co", "E30")]),
+        ("off_cycle_payment", [("quick supplier co", "E06")]),
+    ],
+)
+def test_rule_flags(flags_by_rule, rule_id, expected):
+    assert flags_by_rule.get(rule_id, []) == expected
 
 
 def test_delegation_coverage_is_counted(run):
@@ -339,22 +347,33 @@ def test_common_actor_across_cases_of_one_scheme(run):
         run_pipeline("practice", ("S7",), cfg=cfg)
 
 
-def test_s4_supports_all_mcda_methods_with_reliability(run):
+@pytest.fixture(scope="module")
+def mcda_results(run):
     from auditclue import s4_prioritize
 
     cfg = load_case_config("practice", S2 / "case.toml")
+    out = {}
     db = open_db("practice")
     try:
         for method in ("hybrid_topsis_wpm", "fixed_topsis", "wpm", "vikor", "wsm", "simple"):
             m_cfg = cfg.model_copy(update={"prioritize": {**cfg.prioritize, "method": method}})
             s4 = s4_prioritize.prioritize(db, m_cfg, "practice")
-            assert s4["metrics"]["method"] == method
             rows_r = rows(db, "SELECT rank, score, reliability FROM ranking ORDER BY rank")
-            assert [r["rank"] for r in rows_r] == list(range(1, 12))
-            assert all(0.0 <= r["score"] <= 1.0 for r in rows_r)
-            assert all(r["reliability"] > 0.0 for r in rows_r)
+            out[method] = (s4["metrics"]["method"], rows_r)
+        # Restore default ranking
+        s4_prioritize.prioritize(db, cfg, "practice")
     finally:
         db.close()
+    return out
+
+
+@pytest.mark.parametrize("method", ["hybrid_topsis_wpm", "fixed_topsis", "wpm", "vikor", "wsm", "simple"])
+def test_s4_supports_all_mcda_methods_with_reliability(mcda_results, method):
+    got_method, rows_r = mcda_results[method]
+    assert got_method == method
+    assert [r["rank"] for r in rows_r] == list(range(1, 12))
+    assert all(0.0 <= r["score"] <= 1.0 for r in rows_r)
+    assert all(r["reliability"] > 0.0 for r in rows_r)
 
 
 def test_step2_loop_runs_and_writes_loop_summary(run):
@@ -416,14 +435,19 @@ def test_delegated_approval_respects_delegation_scope(tmp_path, monkeypatch):
     got = {f["finding_id"]: f for f in query("SELECT finding_id, basis, state FROM findings")}
     assert "approver_with_control_breach" in got["counterparty:shadow agency|p-003"]["basis"]
 
-    # Now switch delegation scope to an unknown narrow scope -> whitelist must fail safe (wire STILL flagged!)
+    # Substring traps ('small adjustments' must NOT match 'all'; 'general ledger close' must NOT match 'general')
     deleg_csv = case / "records" / "delegations" / "all.csv"
-    deleg_csv.write_text(deleg_csv.read_text(encoding="utf-8").replace("period-end close", "quarterly tax filing"), encoding="utf-8")
-    run_pipeline("practice", cfg=cfg)
-    assert flagged("self_approval") == [("p-003", "E90")]
+    for narrow_scope in ("quarterly tax filing", "small adjustments", "general ledger close"):
+        deleg_csv.write_text(
+            "Record,Register of delegated approval authority\nSource,Example Co\nNumber,1\nFilter,all\nPage,1\nFurther pages,no\n\n"
+            f"From,To,Valid from,Valid to,Scope\nBob Controller (p-002),Gil Ledger (p-003),2025-01-29,2025-01-31,{narrow_scope}\n",
+            encoding="utf-8",
+        )
+        run_pipeline("practice", cfg=cfg)
+        assert flagged("self_approval") == [("p-003", "E90")], f"narrow scope {narrow_scope!r} falsely bypassed wire self_approval"
 
-    # Now switch delegation scope to 'standing journal' (whitelisted broad scope) -> covers E90 too, clearing control-breach basis
-    deleg_csv.write_text(deleg_csv.read_text(encoding="utf-8").replace("quarterly tax filing", "standing journal"), encoding="utf-8")
+    # Whitelisted whole-word broad scope ('standing journal') -> covers E90 too, clearing control-breach basis
+    deleg_csv.write_text(deleg_csv.read_text(encoding="utf-8").replace("general ledger close", "standing journal"), encoding="utf-8")
     run_pipeline("practice", cfg=cfg)
     assert flagged("self_approval") == []
     got2 = {f["finding_id"]: f for f in query("SELECT finding_id, basis, state FROM findings")}
@@ -706,3 +730,144 @@ def test_three_component_gate_strong_candidate_promoted_by_gemini_knowledge(tmp_
     f2 = query("SELECT components, state FROM findings WHERE finding_id = 'counterparty:shadow agency|p-002'")[0]
     assert f2["components"] == ["contradiction", "benefit_or_motive", "knowledge"]
     assert f2["state"] == "READY_FOR_REVIEW"
+
+
+def test_finance_clerk_routine_roles_do_not_pass_with_spoofed_address(tmp_path, monkeypatch):
+    """Spoof defense: a finance/AP employee who routinely prepares, approves, keys payment accounts, emails,
+    and edits AP vouchers on a supplier must NOT become READY_FOR_REVIEW from a coincidental shared address;
+    only non-routine initiation (Requested by / Supplier onboarded by) or unsegregated proxy approval passes."""
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    monkeypatch.delenv("AUDIT_CLUE_ENV_FILE", raising=False)
+    case = tmp_path / "practice"
+    (case / "raw").mkdir(parents=True)
+    ledger = (
+        "Entry number,Line,Line ID,Parent line ID,Posting date,Source,Document number,Memo,Account,Debit,Credit,"
+        "Preparer,Approver,Status,Company,Company code,Preparer ID,Approver ID\n"
+        "E96,1,L-961,L-961,05/12/2025,General,E96,Wire payment - Shadow Agency per agreement,OFFICE 001,900.00,,"
+        "Ann Clerk,Bob Controller,posted,Example Co,EX1,p-001,p-002\n"
+        "E96,2,L-962,L-962,05/12/2025,General,E96,Wire payment - Shadow Agency per agreement,CASH 001,,900.00,"
+        "Ann Clerk,Bob Controller,posted,Example Co,EX1,p-001,p-002\n"
+    )
+    with gzip.open(case / "raw" / "ledger.csv.gz", "wb") as dst:
+        dst.write(ledger.encode("utf-8"))
+    shutil.copytree(S2 / "records", case / "records")
+    (case / "state").mkdir()
+    (case / "documents").mkdir()
+    (case / "state" / "pbc.jsonl").write_text(
+        json.dumps({"entry_ids": ["E96"], "units": 1, "documents": [
+            {"document_id": "doc-pf1", "filename": "personnel_file-p-001.html", "content_type": "text/html"},
+            {"document_id": "doc-ps96", "filename": "payee_setup-96.html", "content_type": "text/html"},
+            {"document_id": "doc-jv96", "filename": "journal_voucher-96.html", "content_type": "text/html"},
+            {"document_id": "doc-ch96", "filename": "entry_change_history-96.html", "content_type": "text/html"},
+        ], "unavailable": []}) + "\n",
+        encoding="utf-8",
+    )
+    # p-001 (Ann Clerk) shares address '10 Routine Ave' with Shadow Agency AND holds routine roles
+    (case / "documents" / "doc-pf1__personnel_file-p-001.html").write_text(
+        "<html><body><div class='fx'>"
+        "<div class='cell'><div class='lb'>Employee</div><div class='vl'>Ann Clerk (p-001)</div></div>"
+        "<div class='cell'><div class='lb'>Home address</div><div class='vl'>10 Routine Ave; Tolland</div></div>"
+        "</div></body></html>",
+        encoding="utf-8",
+    )
+    (case / "documents" / "doc-ps96__payee_setup-96.html").write_text(
+        "<html><body><div class='fx'>"
+        "<div class='cell'><div class='lb'>Payee name as keyed</div><div class='vl'>Shadow Agency</div></div>"
+        "<div class='cell'><div class='lb'>Address as keyed</div><div class='vl'>10 Routine Ave; Tolland</div></div>"
+        "<div class='cell'><div class='lb'>Account entered on that payment by</div><div class='vl'>Ann Clerk (p-001)</div></div>"
+        "</div></body></html>",
+        encoding="utf-8",
+    )
+    (case / "documents" / "doc-jv96__journal_voucher-96.html").write_text(
+        "<html><body><div class='fx'>"
+        "<div class='cell'><div class='lb'>Prepared by</div><div class='vl'>Ann Clerk (p-001)</div></div>"
+        "<div class='cell'><div class='lb'>Approved by</div><div class='vl'>Bob Controller (p-002)</div></div>"
+        "<div class='cell'><div class='lb'>Approval recorded by</div><div class='vl'>Bob Controller (p-002)</div></div>"
+        "</div></body></html>",
+        encoding="utf-8",
+    )
+    (case / "documents" / "doc-ch96__entry_change_history-96.html").write_text(
+        "<html><body><div class='fx'>"
+        "<div class='cell'><div class='lb'>Changed by</div><div class='vl'>Ann Clerk (p-001)</div></div>"
+        "</div></body></html>",
+        encoding="utf-8",
+    )
+    base_cfg = load_case_config("practice", S2 / "case.toml")
+    cfg = base_cfg.model_copy(update={"read": {**base_cfg.read, "links": [
+        *base_cfg.read["links"],
+        {"kind": "payee_setup", "type": "address", "value": "Address as keyed", "name": "Payee name as keyed", "party": "payee"},
+    ]}})
+    run_pipeline("practice", cfg=cfg)
+    f = query("SELECT state, components FROM findings WHERE finding_id = 'counterparty:shadow agency|p-001'")[0]
+    assert f["state"] == "STRONG_CANDIDATE"
+    assert "knowledge" not in f["components"]
+
+    # Now p-001 enters p-002's approval herself (unsegregated proxy approval) -> promoted to READY_FOR_REVIEW!
+    (case / "documents" / "doc-jv96__journal_voucher-96.html").write_text(
+        "<html><body><div class='fx'>"
+        "<div class='cell'><div class='lb'>Prepared by</div><div class='vl'>Ann Clerk (p-001)</div></div>"
+        "<div class='cell'><div class='lb'>Approved by</div><div class='vl'>Bob Controller (p-002)</div></div>"
+        "<div class='cell'><div class='lb'>Approval recorded by</div><div class='vl'>Ann Clerk (p-001)</div></div>"
+        "</div></body></html>",
+        encoding="utf-8",
+    )
+    run_pipeline("practice", ("S6", "S7"), cfg=cfg)
+    f2 = query("SELECT state, components FROM findings WHERE finding_id = 'counterparty:shadow agency|p-001'")[0]
+    assert f2["state"] == "READY_FOR_REVIEW"
+
+
+def test_claim_above_receipt_cites_only_overclaimed_entry_even_outside_hypothesis(tmp_path, monkeypatch):
+    """When an employee is flagged on band claims (E22..E24) while the actual overclaimed receipt is on a smaller
+    claim E25 outside hypothesis_entries, the accusation payload must cite E25 (and its receipts), not E22..E24."""
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    monkeypatch.delenv("AUDIT_CLUE_ENV_FILE", raising=False)
+    case = tmp_path / "practice"
+    (case / "raw").mkdir(parents=True)
+    ledger = (
+        "Entry number,Line,Line ID,Parent line ID,Posting date,Source,Document number,Memo,Account,Debit,Credit,"
+        "Preparer,Approver,Status,Company,Company code,Preparer ID,Approver ID\n"
+        "E22,1,L-1,L-1,01/10/2025,Expense Claims,E22,Expense claim EC-1 employee 1005,TRAVEL 001,460.00,,Dana Payee,Bob Controller,posted,Example Co,EX1,p-005,p-002\n"
+        "E22,2,L-2,L-2,01/10/2025,Expense Claims,E22,Expense claim EC-1 employee 1005,CASH 001,,460.00,Dana Payee,Bob Controller,posted,Example Co,EX1,p-005,p-002\n"
+        "E23,1,L-3,L-3,01/15/2025,Expense Claims,E23,Expense claim EC-2 employee 1005,TRAVEL 001,470.00,,Dana Payee,Bob Controller,posted,Example Co,EX1,p-005,p-002\n"
+        "E23,2,L-4,L-4,01/15/2025,Expense Claims,E23,Expense claim EC-2 employee 1005,CASH 001,,470.00,Dana Payee,Bob Controller,posted,Example Co,EX1,p-005,p-002\n"
+        "E24,1,L-5,L-5,01/20/2025,Expense Claims,E24,Expense claim EC-3 employee 1005,TRAVEL 001,480.00,,Dana Payee,Bob Controller,posted,Example Co,EX1,p-005,p-002\n"
+        "E24,2,L-6,L-6,01/20/2025,Expense Claims,E24,Expense claim EC-3 employee 1005,CASH 001,,480.00,Dana Payee,Bob Controller,posted,Example Co,EX1,p-005,p-002\n"
+        "E25,1,L-7,L-7,02/05/2025,Expense Claims,E25,Expense claim EC-4 employee 1005,TRAVEL 001,240.00,,Dana Payee,Bob Controller,posted,Example Co,EX1,p-005,p-002\n"
+        "E25,2,L-8,L-8,02/05/2025,Expense Claims,E25,Expense claim EC-4 employee 1005,CASH 001,,240.00,Dana Payee,Bob Controller,posted,Example Co,EX1,p-005,p-002\n"
+    )
+    with gzip.open(case / "raw" / "ledger.csv.gz", "wb") as dst:
+        dst.write(ledger.encode("utf-8"))
+    shutil.copytree(S2 / "records", case / "records")
+    (case / "state").mkdir()
+    (case / "documents").mkdir()
+    (case / "state" / "pbc.jsonl").write_text(
+        json.dumps({"entry_ids": ["E25"], "units": 1, "documents": [
+            {"document_id": "doc-cf25", "filename": "claim_form-25.html", "content_type": "text/html"},
+            {"document_id": "doc-rc25", "filename": "expense_receipt-25.html", "content_type": "text/html"},
+        ], "unavailable": []}) + "\n",
+        encoding="utf-8",
+    )
+    (case / "documents" / "doc-cf25__claim_form-25.html").write_text(
+        "<html><body><div class='fx'>"
+        "<div class='cell'><div class='lb'>Person ID</div><div class='vl'>p-005</div></div>"
+        "<div class='cell'><div class='lb'>Total claimed</div><div class='vl'>240.00</div></div>"
+        "</div><table><thead><tr><th>Item</th><th>Claimed</th></tr></thead><tbody><tr><td>Hotel</td><td>240.00</td></tr></tbody></table></body></html>",
+        encoding="utf-8",
+    )
+    (case / "documents" / "doc-rc25__expense_receipt-25.html").write_text(
+        "<html><body class='g-receipt'><table><tr class='tot grand'><td>Total</td><td class='a'>USD 214.00</td></tr></table></body></html>",
+        encoding="utf-8",
+    )
+    cfg = load_case_config("practice", S2 / "case.toml")
+    r = run_pipeline("practice", cfg=cfg)
+    s7 = json.loads((r.path / "S7.summary.json").read_text())["metrics"]
+    payload = next(p for p in s7["payloads"] if p["employee_id"] == "p-005")
+    assert payload["transaction_ids"] == ["E25"]
+    assert set(payload["document_ids"]) == {"doc-cf25", "doc-rc25"}
+
+
+def test_final_toml_loads_cleanly_with_cumulative_total_unit_cap():
+    final_cfg = load_case_config("final")
+    assert int(final_cfg.acquire["total_unit_cap"]) >= int(final_cfg.acquire["unit_cap"]) > 0
+    assert final_cfg.acquire["allow_final"] is False
+    assert float(final_cfg.prioritize["stop_floor"]) > 0.0

@@ -12,6 +12,7 @@ Rules only flag. They never decide who is responsible; that needs documents (S5-
 
 from collections.abc import Callable
 from dataclasses import dataclass
+import re
 
 from chdb import session as chs
 
@@ -61,15 +62,21 @@ def _self_approved() -> str:
 
 def _self_approval(cfg, db):
     """Preparer approved their own entry. Entries inside a written delegation to that person are excluded
-    respecting delegation scope (explicit whitelist):
-    - broad scopes matching `broad_delegation_scopes` (default: standing, general, all) cover all entries in window;
-    - narrow or unknown scopes (including 'period-end close') cover internal closing journals only, NEVER third-party wires;
+    respecting delegation scope (explicit whole-word whitelist):
+    - broad scopes matching `broad_delegation_scopes` (default: standing journal, standing, full authority, all entries)
+      as whole words cover all entries in window;
+    - narrow or unknown scopes (including 'period-end close', 'general ledger close', 'small adjustments') cover
+      internal closing journals only, NEVER third-party wires;
     set `exclude_delegated = false` in [rules.self_approval] to flag them anyway."""
     rule_cfg = cfg.rule("self_approval")
     if not rule_cfg.get("exclude_delegated", True):
         return f"SELECT en AS entry_number, approver AS subject_id, 'preparer approved their own entry' AS detail FROM ({_self_approved()})"
-    broad_scopes = rule_cfg.get("broad_delegation_scopes", ["standing", "general", "all"])
-    broad_cond = " OR ".join(f"positionCaseInsensitiveUTF8(dl.scope, {quote(str(tok))}) > 0" for tok in broad_scopes) or "0"
+    broad_scopes = [str(s).strip().lower() for s in rule_cfg.get("broad_delegation_scopes", ["standing journal", "standing", "full authority", "all entries"]) if str(s).strip()]
+    if broad_scopes:
+        pattern = "(^|[^a-z0-9])(" + "|".join(re.escape(tok) for tok in broad_scopes) + ")($|[^a-z0-9])"
+        broad_cond = f"match(lowerUTF8(dl.scope), {quote(pattern)})"
+    else:
+        broad_cond = "0"
     return (
         "SELECT s.en AS entry_number, s.approver AS subject_id, "
         "'preparer approved their own entry, outside any applicable delegation window' AS detail "
