@@ -117,6 +117,10 @@ class CaseFile(BaseModel):
     motive_facts: list[Fact] = Field(default_factory=list)
     person_name: str = ""
     title: str = ""
+    # task 37 (auditclue.accomplices): on a ready/strong case, the verdict on every other acting person (None: not
+    # examined); on an accomplice candidate, the primary it acted with
+    accomplices: list[dict] | None = None
+    accomplice_of: dict | None = None
 
     def role_names(self) -> set[str]:
         return {r.role for r in self.roles}
@@ -410,6 +414,9 @@ def build_cases(leads: list[Lead], facts: list[Fact], people: PeopleGraph, *,
             )
             assess(case, ctx, received)
             built.append(case)
+        from auditclue.accomplices import examine  # task 37: the second person of a pair; never makes anyone ready
+
+        built += examine(hyp, built, ctx, received)
         if weak and built and all(c.status == "open" and not c.components and not c.document_requests for c in built):
             pruned_pairs += len(built)
             pruned_hyps += 1

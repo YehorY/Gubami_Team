@@ -1192,6 +1192,9 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
             "accusation_id": response.get("accusation_id") if sent is not None or gone is not None else None,
             "severity": severities[pid],
         }
+        notes = list(dict.fromkeys(q for c in cases for q in c.open_checks if q.startswith("instruction from ")))
+        if notes:  # task 37: acted on a superior's written instruction; review who is responsible
+            finding["review_notes"] = notes
         if primary.status != "ready":  # a strong candidate an auditor promoted (ready_payloads checked it holds)
             holds = promotions[(primary.hypothesis_id, pid)]
             promoted_keys.add((primary.hypothesis_id, pid))
@@ -1232,6 +1235,10 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
                            "checks": accuse.promotion_checks(c), "refusals": refusals, "promotable": not refusals,
                            "promoted": key in promoted_keys and not refusals,
                            "severity": severities[f"{c.hypothesis_id}|{c.person_id}"]})
+        if c.accomplice_of:  # task 37: a second person of a pair, linked to the primary's hypothesis
+            candidates[-1] |= {"kind": "accomplice", "accomplice_of": {
+                "person_id": c.accomplice_of["person_id"], "hypothesis_id": c.accomplice_of["hypothesis_id"],
+                "relation": c.accomplice_of.get("kind") or "peer"}}
 
     # hypotheses
     scores = _scores(inv)

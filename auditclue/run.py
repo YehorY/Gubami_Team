@@ -351,6 +351,20 @@ def _case_lines(case) -> list[str]:
         lines.append(f"    gap: {gap[:250]}")
     if case.not_to_blame:
         lines.append(f"    not to blame: {case.not_to_blame}")
+    if getattr(case, "accomplice_of", None):  # task 37
+        link = case.accomplice_of
+        lines.append(f"    accomplice of {link['name']} ({link['person_id']}) on {link['hypothesis_id']} ({link['kind']}): "
+                     f"promotable only by an auditor")
+    for v in getattr(case, "accomplices", None) or []:
+        lines.append(f"    pair: {v['name']} ({v['person_id']}) {v['classification']}"
+                     + (f" ({v['kind']})" if v.get("kind") else "") + f": {v['reason'][:250]}"
+                     + (f" [{v['source']}]" if v.get("source") and v["source"] != "gate" else "")
+                     + "".join(f"\n        would settle it: {r['kind']}" + (f" for {r['entry_id']}" if r.get("entry_id")
+                                                                           else "") + f" ({r['reason'][:120]})"
+                               for r in v.get("settle") or []))
+    for q in case.open_checks:
+        if q.startswith("instruction from "):
+            lines.append(f"    review: {q}")
     return lines
 
 

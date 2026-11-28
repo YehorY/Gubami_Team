@@ -513,6 +513,8 @@ class Finding(_Model):
     missing_elements: list[str] | None = None  # what the gate did not find, e.g. "no documented target"
     promotion: FindingPromotion | None = None
     severity: CaseSeverity | None = None  # 2026-11-28
+    # task 37: the person acted on a superior's written instruction for this act: review who is responsible
+    review_notes: list[NonBlank] | None = None
 
     @model_validator(mode="after")
     def _promotion_keys(self) -> Finding:
@@ -533,6 +535,14 @@ class CandidatePromotion(_Model):
     current: bool
 
 
+class CandidateLink(_Model):
+    """Task 37: the primary an accomplice candidate acted with (their finding or strong candidate)."""
+
+    person_id: str
+    hypothesis_id: str
+    relation: Literal["peer", "instructing_superior"]
+
+
 class Candidate(_Model):
     """Task 19a: a strong candidate and what an auditor promoting it must see and send."""
 
@@ -548,9 +558,13 @@ class Candidate(_Model):
     promoted: bool  # the snapshot carries its promoted finding
     promotion: CandidatePromotion | None = None  # API overlay
     severity: CaseSeverity | None = None  # 2026-11-28
+    kind: Literal["accomplice"] | None = None  # task 37: absent on an ordinary strong candidate
+    accomplice_of: CandidateLink | None = None  # task 37: with kind "accomplice"
 
     @model_validator(mode="after")
     def _promotable(self) -> Candidate:
+        if (self.kind is None) != (self.accomplice_of is None):
+            raise ValueError("kind and accomplice_of come together")
         if self.promotable == bool(self.refusals):
             raise ValueError("promotable is true exactly when there is no refusal")
         if self.promoted and not self.promotable:

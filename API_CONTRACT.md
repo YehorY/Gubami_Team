@@ -619,6 +619,18 @@ How serious one case is, for every finding and every strong candidate. Computed 
 "stage0": {"ledger_lines": 107930, "entries": 45165, "...": "...", "engine": "chDB, embedded ClickHouse", "timings_seconds": {"leads": 20.6}}
 ```
 
+## Additions 2026-11-28 (task 37): accomplice candidates and review notes
+
+All keys are optional and additive; the golden files carry none of them (the mini case has no pair), so they were not regenerated.
+
+- **`candidates[].kind`** `"accomplice"` and **`candidates[].accomplice_of`** `{"person_id", "hypothesis_id", "relation": "peer" | "instructing_superior"}` (both present or both absent): the second person of a pair, found by `auditclue.accomplices` next to a finding (or strong candidate) of `accomplice_of.person_id` on `accomplice_of.hypothesis_id`. It is an ordinary strong candidate in every other key: the same `checks`, `refusals`, `missing_elements`, promotion route and rules. Nothing about it is ever accused automatically. Show it next to the primary's finding ("acted with ...").
+- **`findings[].review_notes`** `[text]`: the accused person acted on a superior's written instruction for this act, e.g. `"instruction from Hector B. Lanne on 2025-03-01 [doc-...]: review who is responsible"`. The same text is an `open check:` gap of the hypothesis. Show it as a blocking note before review; the API does not yet refuse an approval because of it.
+
+```json
+"candidates": [{"hypothesis_id": "H-1a2b3c4d5e", "person_id": "p-91003", "status": "strong_candidate", "...": "...",
+                "kind": "accomplice", "accomplice_of": {"person_id": "p-91002", "hypothesis_id": "H-1a2b3c4d5e", "relation": "peer"}}]
+```
+
 ## Inconsistencies and open questions in the contract
 
 1. **Route count.** §5 says "7 routes" but its table lists 6. The 7th, `POST /accusations/otp`, is only in a bullet below the table. Count: `GET /snapshot`, `GET /runlog`, `GET /documents/{id}`, `POST /findings/{id}/review`, `POST /accusations/otp`, `POST /accusations`, `DELETE /accusations/{id}` = 7. With `GET /records/{path}` (0.3) there are 8.

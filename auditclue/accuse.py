@@ -1293,6 +1293,9 @@ class _Story:
     # -------------------------------------------------- who is not to blame
 
     def not_to_blame(self, around: list[CaseFile], body: str, short: bool) -> str:
+        verdicts = self.verdicts(around)  # task 37: never clear an accomplice candidate or a person not examined
+        if verdicts is not None:
+            around = [o for o in around if verdicts.get(o.person_id, {}).get("classification", "cleared") == "cleared"]
         keyed, approved, changed = [], [], []
         for other in around:
             if other.person_id == self.pid or other.status not in ("open", "cleared"):
@@ -1313,6 +1316,15 @@ class _Story:
             out.append(trap)
             approved = [a for a in approved if a != trapped]
         cleared = self.cleared(around, body)
+        if verdicts is not None:  # task 37: the others only with the reason the documents give, never "their job"
+            for pid, row in sorted(verdicts.items()):
+                who = self.who(pid) if pid in self.names else row.get("name") or pid
+                if row["classification"] == "cleared" and row.get("source") != "gate" and row.get("reason") \
+                        and who != trapped:
+                    names, _ = cleared.setdefault(row["reason"], ([], row.get("source") or ""))
+                    if who not in names:
+                        names.append(who)
+            keyed, approved, changed = [], [], []
         for i, (because, (names, source)) in enumerate(cleared.items()):
             if short and i:
                 break
@@ -1344,6 +1356,25 @@ class _Story:
         if look:
             out.append(look)
         return " ".join(out)
+
+    def verdicts(self, around: list[CaseFile] = ()) -> dict[str, dict] | None:
+        """Task 37 (`auditclue.accomplices`): person -> the strictest verdict of the pair examination on these cases
+        and the primaries around them (accomplice_candidate, then not_examined, then cleared); None when none ran."""
+        examined = [c for c in [*self.cases, *around] if getattr(c, "accomplices", None) is not None]
+        if not examined:
+            return None
+        rows = [r for c in examined for r in c.accomplices]
+        rank = {"cleared": 0, "not_examined": 1, "accomplice_candidate": 2}
+        out: dict[str, dict] = {}
+        for r in rows:
+            if r["person_id"] not in out or rank[r["classification"]] > rank[out[r["person_id"]]["classification"]]:
+                out[r["person_id"]] = r
+        return out
+
+    def pair(self) -> list[_Line]:
+        """Task 37: an accomplice candidate's own act, the record contradicting it, and the person they acted with."""
+        link = getattr(self.case, "accomplice_of", None) or {}
+        return [_Line(link["sentence"], list(link.get("document_ids") or [])[:3])] if link.get("sentence") else []
 
     def cleared(self, around: list[CaseFile], body: str) -> dict[str, tuple[list[str], str]]:
         """People around the case whom the gate cleared with a documented reason (a valid delegation, an outside
@@ -1415,6 +1446,9 @@ class _Story:
 
     def opening(self, scheme: str) -> str:
         who = f"{self.who(self.pid)}" + (f", {self.title}," if self.title else "")
+        link = getattr(self.case, "accomplice_of", None)
+        if link:  # task 37: the second person of a pair; their own act and the record against it follow
+            return f"{who} confirmed what the documents contradict, together with {self.who(link['person_id'])}."
         legs, listed = [], []
         for account in self.accounts():
             payees = _join(self.payee(f) for f in self.payments() if _acct_of(f.value) == account) or \
@@ -1487,7 +1521,7 @@ def _template(case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact], entri
     money = story.money()
     ties = story.ties()
     words = story.words()
-    lines = acts + money + story.motive_lines() + ties + words + story.evidence() + story.others()
+    lines = story.pair() + acts + money + story.motive_lines() + ties + words + story.evidence() + story.others()
     lines = [ln for ln in lines if not FORBIDDEN.search(ln.text)]
     lines = [ln for ln in lines if ln.words or ln.weight < {2: 2, 3: 2, 4: 1}.get(compact, 3)]
     kept = []
