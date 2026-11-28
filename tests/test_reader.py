@@ -1758,3 +1758,46 @@ def test_a_stored_reading_without_the_prompt_key_stays_valid(tmp_path, monkeypat
     path.write_text(json.dumps(cached))
     again, cached = facts_and_cache(tmp_path, doc, ExplodingLlm())
     assert again == first and not cached["llm_pending"]
+
+
+# --- task 6d: a quote whose tokens sit in order on ONE layout line (other column text between) ------
+
+LINE_TEXT = ("Payslip P-1\n"
+             "    EMPLOYEE        Employee number   481815        Ann B. Example\n"
+             "    Department      Finance\n")
+
+
+def line_quote_facts(quote, kind="field"):
+    from auditclue.reader_common import Parsed
+    from auditclue.reader_llm import document_reading_facts
+
+    doc = Document(document_id="doc-line", filename="payslip-1.pdf", content_type="application/pdf",
+                   entry_ids=[], path=Path("payslip-1.pdf"))
+    reading = {"facts": [{"kind": kind, "label": "Employee", "value": "Ann B. Example", "quote": quote}]}
+    return document_reading_facts(doc, Parsed(text=LINE_TEXT), reading)
+
+
+def test_quote_with_its_tokens_in_order_on_one_line_is_kept_and_marked():
+    facts = line_quote_facts("EMPLOYEE Ann B. Example")
+    assert len(facts) == 1 and facts[0].quote == "EMPLOYEE Ann B. Example"
+    assert facts[0].details.get("quote_match") == "line"
+    plain = line_quote_facts("Department Finance")  # found as written: no mark
+    assert len(plain) == 1 and "quote_match" not in plain[0].details
+
+
+def test_line_quote_rule_is_not_looser_than_one_line_in_order_all_tokens():
+    assert line_quote_facts("EMPLOYEE Ann B. Example Finance") == []  # in order, but across two lines
+    assert line_quote_facts("Ann B. Example EMPLOYEE") == []  # out of order
+    assert line_quote_facts("EMPLOYEE Ann Q. Example") == []  # a token not on the line
+
+
+def test_a_person_beside_another_persons_label_is_not_established(tmp_path, monkeypatch):
+    text = ("Sellco Gear Works Ltd\n\n"
+            + "Employee".ljust(20) + "Ann B. Example".ljust(30) + "Manager".ljust(20) + "Bob C. Sample\n"
+            + "Pay period".ljust(20) + "2025-04\n" + "Net pay".ljust(20) + "USD 10.00\n")
+    doc = fake_pdf(tmp_path, monkeypatch, "payslip-91.pdf", text)
+    wrong = [{"kind": "employee", "subject_name": "Bob C. Sample", "quote": "Employee Bob C. Sample"}]
+    facts = read_document(doc, STAFF, FakeLlm(wrong), cache_dir=tmp_path / "facts")
+    assert not [f for f in facts if f.kind == "employee" and not f.needs_review]
+    bob = [f for f in facts if f.kind == "employee" and f.source == "llm"]
+    assert bob and bob[0].details.get("quote_match") == "line" and bob[0].needs_review

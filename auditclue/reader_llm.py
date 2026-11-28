@@ -133,15 +133,43 @@ def document_reading_facts(doc, parsed, reading: dict, *, verify: bool = True) -
     side = _Builder(doc, parsed or Parsed())
     haystack = (_squash(parsed.text) if verify and parsed is not None and len(clean(parsed.text)) >= 20
                 else None)
+    lines = [line.casefold().split() for line in parsed.text.splitlines()] if haystack is not None else []
     for raw in reading.get("facts", []):
         try:
             item = LlmFact.model_validate(raw)
         except ValueError:
             continue  # a malformed stored item is no fact
+        on_line = False
         if haystack is not None and _squash(item.quote) not in haystack:
-            continue
+            on_line = _on_one_line(item.quote, lines)
+            if not on_line:
+                continue
+        before = len(side.facts)
         _add_llm_fact(side, item, f"llm {item.label or item.kind}", unverified=haystack is None)
+        if on_line:  # the stored quote stays as Gemini wrote it; the mark shows how it was found
+            for fact in side.facts[before:]:
+                fact.details = {**fact.details, QUOTE_MATCH_KEY: "line"}
     return side.facts
+
+
+QUOTE_MATCH_KEY = "quote_match"
+
+
+def _on_one_line(quote: str, lines: list[list[str]]) -> bool:
+    """Every token of `quote`, in order, on ONE layout line (another column's text may sit between
+    them: "EMPLOYEE   Employee number 481815   Ann B. Example"). Never across lines, never out of order,
+    never only some of the tokens."""
+    tokens = quote.casefold().split()
+    if not tokens:
+        return False
+    for line in lines:
+        position = 0
+        for word in line:
+            if word == tokens[position]:
+                position += 1
+                if position == len(tokens):
+                    return True
+    return False
 
 
 def complement(parser_facts: list[Fact], llm_facts: list[Fact]) -> list[Fact]:
