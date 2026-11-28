@@ -49,6 +49,21 @@ def test_pdf_is_left_for_a_reader_not_guessed():
     assert read_html("<html></html>").fields == []
 
 
+def test_real_practice_pdfs_are_parsed_by_pypdf():
+    practice_docs = Path(__file__).parents[1] / "data" / "practice" / "documents"
+    payslip = practice_docs / "doc-8f818be65b94edd1e6c8__payslip-12322.pdf"
+    if payslip.is_file():
+        doc = read_document(payslip, "application/pdf")
+        assert doc.status == "parsed"
+        got = fields(doc)
+        assert any(k[2].lower() == "paid to account" for k in got)
+    reg = practice_docs / "doc-694792b5b1e5a271c1c3__registry_extract-REG-12480740.pdf"
+    if reg.is_file():
+        doc = read_document(reg, "application/pdf")
+        assert doc.status == "parsed"
+        assert len(doc.fields) >= 3
+
+
 def test_html_receipt_two_td_tables_are_parsed():
     html = (
         "<html><body><div class='pfoot'><table class='pfrow'><tr><td class='pf'>Synthetic</td><td></td></tr></table></div>"

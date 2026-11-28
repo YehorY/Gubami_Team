@@ -199,11 +199,116 @@ def read_csv(text: str) -> ParsedDocument:
     return doc
 
 
+PDF_LABELS = {
+    "entity", "registration number", "registered address", "account", "account holder", "holder address",
+    "beneficiary account", "beneficiary name", "debit account", "debited account", "credited account",
+    "payer account", "paid to account", "payroll account", "expense reimbursement account", "home address",
+    "remittance account", "bank account", "supplier", "customer", "employee", "claimant", "person id",
+    "employee number", "manager", "department", "title", "site", "payment terms", "terms (days)",
+    "total", "total claimed", "subtotal", "tax", "amount", "receipt no.", "invoice", "invoice number",
+    "date", "paid by", "payee name as keyed", "address as keyed", "requested by", "accepted by",
+    "approved by", "prepared by", "approval recorded by", "account entered on that payment by",
+    "duplicate check overridden by", "beneficiary account keyed manually by", "billing release overridden by",
+    "supplier onboarded by", "changed by", "logged by", "reason", "purpose",
+}
+_PDF_SEG = re.compile(r"\S+(?: \S+)*")
+_PDF_GLUED = re.compile(r"(\d)([A-Z][a-z])")
+_PDF_HEADING = re.compile(r"^[A-Z][A-Za-z &/()-]{2,45}$")
+_PDF_TABLE_SECTIONS = {
+    "shareholders", "members", "partners", "directors and officers", "managers and officers",
+    "earnings", "deductions", "emergency contacts and household", "hr actions", "items", "lines",
+}
+
+
+def _norm_pdf_label(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip().rstrip(":").lower()
+
+
+def read_pdf(path: Path) -> ParsedDocument:
+    """Lightweight text-layer PDF parser via pypdf; returns status='needs_reader' if unreadable or scanned."""
+    try:
+        from pypdf import PdfReader
+
+        reader = PdfReader(str(path))
+        pages = [(page.extract_text(extraction_mode="layout") or "") for page in reader.pages]
+    except Exception:
+        return ParsedDocument(status="needs_reader")
+
+    doc = ParsedDocument()
+    labels_sorted = sorted(PDF_LABELS, key=len, reverse=True)
+    section = ""
+    table_header: list[str] = []
+    table_row = 0
+
+    for page in pages:
+        lines = [_PDF_GLUED.sub(r"\1  \2", ln) for ln in page.splitlines()]
+        pending: list[tuple[int, str]] = []  # (col, label) for stacked label/value pairs
+        for raw_line in lines:
+            segs = [(m.start(), m.group(0).strip()) for m in _PDF_SEG.finditer(raw_line) if m.group(0).strip()]
+            if not segs:
+                table_header = []
+                continue
+            texts = [t for _, t in segs]
+            # Flush stacked label -> value on next line at similar column
+            if pending:
+                for col, lbl in pending:
+                    val = next((t for c, t in segs if abs(c - col) <= 4 and _norm_pdf_label(t) not in PDF_LABELS), None)
+                    if val:
+                        doc.fields.append(("", 0, lbl, val))
+                pending = []
+
+            # Known section heading (e.g. "Shareholders", "Directors and officers", "Partners")
+            if len(texts) == 1 and _norm_pdf_label(texts[0]) in _PDF_TABLE_SECTIONS:
+                section = texts[0].strip()
+                table_header = []
+                table_row = 0
+                continue
+
+            # Inside a titled table section: header line (e.g. Name / Holding / Role) followed by rows
+            if section:
+                if not table_header and len(texts) >= 2 and all(len(t) <= 30 and not re.search(r"\d", t) for t in texts):
+                    table_header = [t.strip() for t in texts]
+                    continue
+                if table_header:
+                    if len(texts) == len(table_header):
+                        for h_name, val in zip(table_header, texts):
+                            doc.fields.append((section, table_row, h_name, val))
+                        table_row += 1
+                        continue
+                    table_header = []
+                    section = ""
+
+            # Inline pairs on the same line: [label, value] or "Label value"
+            i = 0
+            while i < len(segs):
+                col, txt = segs[i]
+                key = _norm_pdf_label(txt)
+                if key in PDF_LABELS:
+                    if i + 1 < len(segs) and _norm_pdf_label(segs[i + 1][1]) not in PDF_LABELS:
+                        doc.fields.append(("", 0, txt.rstrip(":"), segs[i + 1][1]))
+                        i += 2
+                        continue
+                    pending.append((col, txt.rstrip(":")))
+                else:
+                    lowered = txt.lower()
+                    for lbl in labels_sorted:
+                        if lowered.startswith(lbl + " ") and len(txt) > len(lbl) + 1:
+                            val = txt[len(lbl):].strip().lstrip(":").strip()
+                            if val and (" " in lbl or re.search(r"\d", val)):
+                                doc.fields.append(("", 0, txt[:len(lbl)].rstrip(":"), val))
+                            break
+                i += 1
+
+    if len(doc.fields) < 2:
+        return ParsedDocument(status="needs_reader")
+    return doc
+
+
 def read_document(path: Path, content_type: str) -> ParsedDocument:
     if not path.is_file():
         return ParsedDocument(status="unreadable")
     if content_type == "application/pdf" or path.suffix.lower() == ".pdf":
-        return ParsedDocument(status="needs_reader")
+        return read_pdf(path)
     text = path.read_text(encoding="utf-8-sig", errors="replace")
     if content_type == "text/csv" or path.suffix.lower() == ".csv":
         return read_csv(text)

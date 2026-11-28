@@ -214,7 +214,8 @@ def _build_interest_links(db: chs.Session, cfg: CaseConfig) -> None:
     staff = (
         "SELECT l.document_id AS document_id, l.link_type AS link_type, l.value AS value, l.value_key AS value_key, "
         "p.person_id AS person_id, p.name AS person_name, toUInt8(l.party = 'household') AS household "
-        f"FROM doc_links AS l INNER JOIN persons AS p ON {norm('p.name')} = l.name_key WHERE l.party IN ('staff', 'household')"
+        f"FROM doc_links AS l INNER JOIN persons AS p ON ({norm('p.name')} = l.name_key OR lowerUTF8(p.person_id) = l.name_key) "
+        "WHERE l.party IN ('staff', 'household')"
     )
     # 2-hop household account link: an external account_holder who lives at employee P's address or is P's
     # recorded household contact holds an account belonging to P's household.
@@ -241,8 +242,11 @@ def _build_interest_links(db: chs.Session, cfg: CaseConfig) -> None:
         "SELECT document_id, entry_number, link_type, value_key, name AS subject_name, name_key AS subject_key "
         "FROM doc_links WHERE party = 'payee' "
         "UNION ALL "
-        "SELECT document_id, entry_number, link_type, value_key, name AS subject_name, name_key AS subject_key "
-        "FROM doc_links WHERE kind = 'personnel_file' AND link_type = 'account' AND party = 'staff'"
+        "SELECT l.document_id, l.entry_number, l.link_type, l.value_key, "
+        "if(p.name != '', p.name, l.name) AS subject_name, "
+        f"if(p.name != '', {norm('p.name')}, l.name_key) AS subject_key "
+        "FROM doc_links AS l LEFT ANY JOIN persons AS p ON lowerUTF8(p.person_id) = l.name_key "
+        "WHERE l.kind IN ('personnel_file', 'payslip') AND l.link_type = 'account' AND l.party = 'staff'"
     )
     registry = (
         "SELECT '' AS person_id, '' AS person_name, '' AS subject_key, '' AS subject_name, '' AS link_type, '' AS value, "

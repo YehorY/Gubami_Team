@@ -316,6 +316,8 @@ partial_confirm_boost = 1.25  # boost leads with a level-2 doc fact needing conf
 max_entries_per_subject = 1      # normal hard cap: 1 bought entry per supplier/employee
 max_entries_per_subject_gap = 2  # hard ceiling even when an actionable gap (L2 doc / unavailable) exists
 max_entries_per_actor_group = 1  # 1 bought entry covers an actor group without snowballing
+profile_followups = true         # depth-1 personnel_file follow-up for active suspects missing a profile
+max_profile_followups_per_plan = 3
 [prioritize.weights]          # orthogonal grey-zone criteria (legacy topsis also reads sources/rules/declared)
 points = 1.5
 exposure = 1.0
@@ -345,6 +347,9 @@ links = [
   {kind = "personnel_file", type = "account", value = "Expense reimbursement account", name = "Employee", party = "staff"},
   {kind = "personnel_file", type = "address", value = "Home address", name = "Employee", party = "staff"},
   {kind = "personnel_file", type = "address", value = "Emergency contacts and household:Address", name = "Employee", party = "household"},
+  {kind = "bank_change_history", type = "account", value = "table1:Old account", name = "Name", party = "staff"},
+  {kind = "bank_change_history", type = "account", value = "table1:New account", name = "Name", party = "staff"},
+  {kind = "payslip", type = "account", value = "Paid to account", name = "Person ID", party = "staff"},
   {kind = "claim_form", type = "account", value = "Reimbursed to account", name = "Claimant", party = "staff"},
   {kind = "account_holder", type = "account", value = "Account", name = "Account holder", party = "staff"},
   {kind = "account_holder", type = "address", value = "Holder address", name = "Account holder", party = "staff"},
@@ -354,6 +359,7 @@ links = [
   {kind = "vendor_master", type = "account", value = "table1:Remittance account", name = "table1:Name", party = "payee"},
   {kind = "vendor_master", type = "address", value = "table1:Registered address", name = "table1:Name", party = "payee"},
   {kind = "vendor_master", type = "address", value = "table1:Invoicing address", name = "table1:Name", party = "payee"},
+  {kind = "vendor_change_history", type = "account", value = "table1:New remittance account", name = "Supplier", party = "payee"},
   {kind = "payment_instruction", type = "account", value = "Beneficiary account", name = "Supplier", party = "payee"},
   {kind = "payment_confirmation", type = "account", value = "Beneficiary account", name = "Beneficiary name", party = "payee"},
   {kind = "wire_instruction", type = "account", value = "Beneficiary account", name = "Beneficiary name", party = "payee"},
@@ -365,7 +371,7 @@ links = [
 [read.registry]
 kind = "registry_extract"
 entity = "Entity"
-people_sections = ["Shareholders", "Members", "Directors and officers", "Managers and officers"]
+people_sections = ["Shareholders", "Members", "Partners", "Directors and officers", "Managers and officers"]
 people_field = "Name"
 
 # --- Verification (S7) -------------------------------------------------------------------------------
@@ -376,7 +382,9 @@ control_roles = [
   "Beneficiary account keyed manually by",
   "Billing release overridden by",
   "Account entered on that payment by",
+  "Approval recorded by",
 ]
+require_benefit_for_common_actor = true
 # Rules whose flag on a person is itself a control breach by that person.
 control_rules = ["self_approval", "approval_over_limit"]
 max_transactions = 100   # API limits for one accusation
@@ -409,7 +417,7 @@ max_documents = 20
 ledger_roles = ["approver"]
 doc_roles = [
   "Requested by", "Accepted by", "Supplier onboarded by", "Account entered on that payment by",
-  "Duplicate check overridden by", "Beneficiary account keyed manually by",
+  "Duplicate check overridden by", "Beneficiary account keyed manually by", "Approval recorded by",
   "Changed by", "HR actions on the employee record:Approved by", "Manager",
 ]
 min_hypotheses = 2

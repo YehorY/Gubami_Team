@@ -414,7 +414,11 @@ def prioritize(
     )
     # Also pass already-held hypotheses so free cache coverage is still reflected in request_plan step 1..k
     held_units = [("held", h, [h]) for h in order if subject_held.get(h, 0) > 0 and tiers[h] in ("obvious", "grey")]
-    plan = _plan(db, units, held_units, held, plan_size, info)
+    # Depth-1 profile follow-up (anti-cascade: at most 1 payroll/expense entry per active candidate missing a personnel_file).
+    # Unlocks former payroll accounts (`bank_change_history`) and home addresses (`personnel_file`) for suspects named on
+    # held vendor/wire documents (practice: Clara N. Merwell, Cyrus C. Halworth, Nora S. Keston) without snowballing.
+    profile_steps = _profile_followups(db, held, params, info)
+    plan = _plan(db, units, held_units, held, plan_size, info, profile_steps=profile_steps)
     if plan:
         db.query("INSERT INTO request_plan VALUES " + ", ".join(
             f"({p['step']}, {quote(p['entry_number'])}, {p['units']}, {p['cached']}, {quote(p['unit'])}, {quote(p['tier'])}, "
@@ -448,7 +452,7 @@ def prioritize(
         "top_actor_groups": [{k: g[k] for k in ("group_id", "n_hypotheses", "roles", "points")} for g in live_groups[:10]],
         "plan_units": spent,
         "plan_cached_entries": sum(p["cached"] for p in plan),
-        "plan_by_tier": {t: sum(1 for p in plan if p["tier"] == t and p["units"]) for t in ("obvious", "gap", "actor", "grey")},
+        "plan_by_tier": {t: sum(1 for p in plan if p["tier"] == t and p["units"]) for t in ("profile", "obvious", "gap", "actor", "grey")},
         "units_total": len(units),
         "units_covered": len(covered_units),
         "horizon": horizon,
@@ -489,6 +493,72 @@ def _entry_key(m: dict, covered: set[str], primary_schemes: set[str]) -> tuple:
     return (open_covered, flags, amount, m["entry_number"])
 
 
+PROFILE_TRIGGER_ROLES = (
+    "Account entered on that payment by",
+    "Beneficiary account keyed manually by",
+    "Approval recorded by",
+    "Supplier onboarded by",
+    "Changed by",
+    "Requested by",
+    "Accepted by",
+)
+
+
+def _profile_followups(db: chs.Session, held: set[str], params: dict, info: dict[str, dict]) -> list[dict]:
+    """Depth-1 personnel_file follow-up: for staff named in active arrangement roles on held documents of
+    non-excluded hypotheses who do not yet have a held `personnel_file`, suggest 1 unheld Payroll entry."""
+    if not params.get("profile_followups", True) or not table_exists(db, "doc_roles") or not table_exists(db, "documents"):
+        return []
+    # Staff who already have a personnel_file or bank_change_history held
+    have_profile = {r["person_id"] for r in rows(
+        db, "SELECT DISTINCT value AS person_id FROM doc_fields WHERE kind IN ('personnel_file', 'bank_change_history') "
+            "AND section = '' AND field = 'Person ID' AND value != ''")} if table_exists(db, "doc_fields") else set()
+    # Active candidates on held documents of flagged hypotheses (depth-1: only from counterparty/flagged docs, never from personnel_file itself)
+    role_in = "(" + ", ".join(quote(r) for r in PROFILE_TRIGGER_ROLES) + ")"
+    cands = rows(
+        db,
+        "SELECT d.person_id AS person_id, groupUniqArray(he.hypothesis_id) AS hyps, count() AS touches "
+        "FROM doc_roles AS d INNER JOIN hypothesis_entries AS he ON he.entry_number = d.entry_number "
+        f"WHERE d.role IN {role_in} AND d.kind NOT IN ('personnel_file', 'bank_change_history') AND d.person_id != '' "
+        "GROUP BY d.person_id ORDER BY touches DESC, d.person_id",
+    )
+    if not cands:
+        return []
+    # Map person_id -> one unheld Payroll entry (gives personnel_file + bank_change_history in 1 unit)
+    pids = [c["person_id"] for c in cands if c["person_id"] not in have_profile]
+    if not pids:
+        return []
+    pid_in = "(" + ", ".join(quote(p) for p in pids) + ")"
+    payroll = {}
+    for r in rows(
+        db,
+        "SELECT pr.person_id AS person_id, argMax(e.entry_number, e.posting_date) AS entry_number, "
+        "max(toFloat64(e.amount)) AS amount FROM person_roles AS pr "
+        "INNER JOIN entries AS e ON e.entry_number = pr.entry_number "
+        f"WHERE pr.role = 'beneficiary' AND e.source = 'Payroll' AND pr.person_id IN {pid_in} "
+        "GROUP BY pr.person_id",
+    ):
+        if r["entry_number"] not in held:
+            payroll[r["person_id"]] = (r["entry_number"], r["amount"])
+    max_profiles = int(params.get("max_profile_followups_per_plan", 3))
+    out = []
+    for c in cands:
+        pid = c["person_id"]
+        if pid in have_profile or pid not in payroll:
+            continue
+        en, amt = payroll[pid]
+        out.append({
+            "entry_number": en,
+            "person_id": pid,
+            "hyps": sorted(c["hyps"]),
+            "amount": amt,
+            "touches": int(c["touches"]),
+        })
+        if len(out) >= max_profiles:
+            break
+    return out
+
+
 def _plan(
     db: chs.Session,
     units: list[tuple[str, str, list[str]]],
@@ -496,6 +566,8 @@ def _plan(
     held: set[str],
     plan_size: int,
     info: dict[str, dict],
+    *,
+    profile_steps: list[dict] | None = None,
 ) -> list[dict]:
     """units: (tier, unit_id, hypotheses) in priority order. Returns plan steps covering units.
 
@@ -549,6 +621,25 @@ def _plan(
     spent = 0
     planned_entries = {p["entry_number"] for p in plan}
     planned_subjects: set[str] = set()  # anti-cascade: at most 1 new paid entry per subject in a single batch
+    # Depth-1 profile follow-ups come right after free held coverage (bounded by max_profile_followups_per_plan)
+    for pf in (profile_steps or []):
+        if spent >= plan_size or pf["entry_number"] in held or pf["entry_number"] in planned_entries:
+            continue
+        uid = f"profile:{pf['person_id']}"
+        plan.append({
+            "step": len(plan) + 1,
+            "entry_number": pf["entry_number"],
+            "units": 1,
+            "cached": 0,
+            "unit": uid,
+            "tier": "profile",
+            "hypotheses": pf["hyps"],
+            "covered_units": [uid],
+            "groups": [],
+            "reason": f"depth-1 personnel_file follow-up for {pf['person_id']} (named on {pf['touches']} held doc role(s))",
+        })
+        planned_entries.add(pf["entry_number"])
+        spent += 1
     for tier, uid, hs in units:
         if uid in covered or spent >= plan_size:
             continue

@@ -52,6 +52,7 @@ ACTIVE_ARRANGEMENT_ROLES = {
     "doc:Account entered on that payment by",
     "doc:Beneficiary account keyed manually by",
     "doc:Duplicate check overridden by",
+    "doc:Approval recorded by",
     "doc:Supplier onboarded by",
     "doc:Requested by",
     "doc:Accepted by",
@@ -318,9 +319,10 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
             or bool(msg_labels_here & {"admission", "concealment"})
             or ("common_actor" in basis and bool(rules_on_h & CONTRADICTION_RULES))
         )
+        require_benefit_actor = bool(params.get("require_benefit_for_common_actor", False))
         has_benefit = (
             ("interested_party" in basis)
-            or ("common_actor" in basis)
+            or ("common_actor" in basis and not require_benefit_actor)
             or ("beneficiary" in basis and has_contradiction)
             or (bool({"requester", "acceptor", "onboarded_supplier"} & set(basis)) and has_contradiction)
             or ("approver_with_control_breach" in basis and has_contradiction)
@@ -368,7 +370,7 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
         answered = feedback.get(p, [])
         if not failed:
             state = "READY_FOR_REVIEW"
-        elif basis and has_contradiction and has_benefit and not counter:
+        elif basis and has_contradiction and (has_benefit or "common_actor" in basis) and not counter:
             state = "STRONG_CANDIDATE"
         else:
             state = "SUSPICION"

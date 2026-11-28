@@ -55,22 +55,30 @@ def run_pipeline(dataset: str, stages: tuple[str, ...] = STAGES, cfg: CaseConfig
     run = Run(dataset, cfg.config_hash, list(stages))
     current = None
     try:
-        for stage in stages:
-            current = stage
-            if stage == "S0":
-                loaded = ingest(dataset)  # opens and closes its own session
-                db = open_db(dataset)
-                try:
-                    run.write_summary("S0", check_ingest(db, dataset, loaded))
-                finally:
-                    db.close()
-                continue
-            function, tables = DB_STAGES[stage]
+        db_stages = [s for s in stages if s != "S0"]
+        if "S0" in stages:
+            current = "S0"
+            loaded = ingest(dataset)  # opens and closes its own session
             db = open_db(dataset)
             try:
-                summary = function(db, cfg, dataset, live)
-                summary["exported"] = [run.export_table(db, stage, table) for table in tables]
-                run.write_summary(stage, summary)
+                run.write_summary("S0", check_ingest(db, dataset, loaded))
+                for stage in db_stages:
+                    current = stage
+                    function, tables = DB_STAGES[stage]
+                    summary = function(db, cfg, dataset, live)
+                    summary["exported"] = [run.export_table(db, stage, table) for table in tables]
+                    run.write_summary(stage, summary)
+            finally:
+                db.close()
+        elif db_stages:
+            db = open_db(dataset)
+            try:
+                for stage in db_stages:
+                    current = stage
+                    function, tables = DB_STAGES[stage]
+                    summary = function(db, cfg, dataset, live)
+                    summary["exported"] = [run.export_table(db, stage, table) for table in tables]
+                    run.write_summary(stage, summary)
             finally:
                 db.close()
     except InvariantError as exc:
@@ -138,14 +146,14 @@ def run_loop(
             finally:
                 db.close()
 
-        for rd in range(1, rounds + 1):
-            remaining = max(0, global_cap - total_spent) if live else batch_size
-            if live and remaining == 0:
-                stop_reason = "budget_cap"
-                break
-            effective_batch = min(batch_size, remaining) if live else batch_size
-            db = open_db(dataset)
-            try:
+        db = open_db(dataset)
+        try:
+            for rd in range(1, rounds + 1):
+                remaining = max(0, global_cap - total_spent) if live else batch_size
+                if live and remaining == 0:
+                    stop_reason = "budget_cap"
+                    break
+                effective_batch = min(batch_size, remaining) if live else batch_size
                 current = f"R{rd}:S4"
                 s4 = s4_prioritize.prioritize(
                     db, cfg, dataset, plan_size_override=effective_batch, reference_bounds=frozen_bounds
@@ -175,50 +183,50 @@ def run_loop(
                 doc_ev_count = int(sql_rows(
                     db, "SELECT count() AS n FROM evidence WHERE kind = 'supporting' AND source = 'document' AND level >= 2"
                 )[0]["n"])
-            finally:
-                db.close()
 
-            spent = int(s5["metrics"]["units_spent_this_run"])
-            total_spent += spent
-            planned = int(s4["metrics"]["plan_units"])
-            ready_now = set(s7["metrics"]["ready_persons"])
-            new_doc_ev = 0 if prev_doc_evidence < 0 else max(0, doc_ev_count - prev_doc_evidence)
-            new_ready = sorted(ready_now - prev_ready)
-            is_dry = (rd > 1) and (new_doc_ev == 0) and (not new_ready)
-            dry_rounds = dry_rounds + 1 if is_dry else 0
-            prev_doc_evidence = doc_ev_count
-            prev_ready = ready_now
+                spent = int(s5["metrics"]["units_spent_this_run"])
+                total_spent += spent
+                planned = int(s4["metrics"]["plan_units"])
+                ready_now = set(s7["metrics"]["ready_persons"])
+                new_doc_ev = 0 if prev_doc_evidence < 0 else max(0, doc_ev_count - prev_doc_evidence)
+                new_ready = sorted(ready_now - prev_ready)
+                is_dry = (rd > 1) and (new_doc_ev == 0) and (not new_ready)
+                dry_rounds = dry_rounds + 1 if is_dry else 0
+                prev_doc_evidence = doc_ev_count
+                prev_ready = ready_now
 
-            rec = {
-                "round": rd,
-                "planned_units": planned,
-                "units_spent": spent,
-                "total_units_spent": total_spent,
-                "entries_held": int(s5["metrics"]["entries_held"]),
-                "doc_evidence_l2_plus": doc_ev_count,
-                "new_doc_evidence": new_doc_ev,
-                "ready_for_review": int(s7["metrics"]["ready_for_review"]),
-                "ready_persons": sorted(ready_now),
-                "new_ready_persons": new_ready,
-                "lifecycle": s4["metrics"].get("lifecycle", {}),
-                "reliability_by_scheme": s4["metrics"]["reliability_by_scheme"],
-            }
-            history.append(rec)
-            if not live:
-                stop_reason = "cache_only"
-                break
-            if planned == 0:
-                stop_reason = "no_open_units"
-                break
-            if spent == 0:
-                stop_reason = "zero_bought"
-                break
-            if total_spent >= global_cap:
-                stop_reason = "budget_cap"
-                break
-            if max_dry_rounds > 0 and dry_rounds >= max_dry_rounds:
-                stop_reason = "dry_rounds_limit"
-                break
+                rec = {
+                    "round": rd,
+                    "planned_units": planned,
+                    "units_spent": spent,
+                    "total_units_spent": total_spent,
+                    "entries_held": int(s5["metrics"]["entries_held"]),
+                    "doc_evidence_l2_plus": doc_ev_count,
+                    "new_doc_evidence": new_doc_ev,
+                    "ready_for_review": int(s7["metrics"]["ready_for_review"]),
+                    "ready_persons": sorted(ready_now),
+                    "new_ready_persons": new_ready,
+                    "lifecycle": s4["metrics"].get("lifecycle", {}),
+                    "reliability_by_scheme": s4["metrics"]["reliability_by_scheme"],
+                }
+                history.append(rec)
+                if not live:
+                    stop_reason = "cache_only"
+                    break
+                if planned == 0:
+                    stop_reason = "no_open_units"
+                    break
+                if spent == 0:
+                    stop_reason = "zero_bought"
+                    break
+                if total_spent >= global_cap:
+                    stop_reason = "budget_cap"
+                    break
+                if max_dry_rounds > 0 and dry_rounds >= max_dry_rounds:
+                    stop_reason = "dry_rounds_limit"
+                    break
+        finally:
+            db.close()
         (run.path / "loop.summary.json").write_text(
             json.dumps({"stop_reason": stop_reason, "total_units_spent": total_spent, "global_unit_cap": global_cap,
                         "rounds": history}, indent=2, sort_keys=True) + "\n",

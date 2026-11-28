@@ -12,6 +12,7 @@ dependencies = [
     "fastapi",
     "uvicorn",
     "python-dotenv",
+    "pypdf>=7.2.0",
 ]
 
 [dependency-groups]
