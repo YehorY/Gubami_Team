@@ -1021,7 +1021,8 @@
       ],
       "covered_by": [
         "payee_account_held_by_other",
-        "leaver_paid_or_reactivated"
+        "leaver_paid_or_reactivated",
+        "payroll_outliers"
       ],
       "coverage": "partial",
       "coverage_note": "a payee with no manager or no time records is not checked",
@@ -1135,9 +1136,11 @@
         "https://www.sentra.app/articles/payroll-fraud",
         "https://www.papayaglobal.com/blog/10-types-of-payroll-fraud-and-how-to-prevent-them"
       ],
-      "covered_by": [],
-      "coverage": "none",
-      "coverage_note": "",
+      "covered_by": [
+        "payroll_outliers"
+      ],
+      "coverage": "partial",
+      "coverage_note": "pay above peers with the same title is flagged; rate changes against the personnel file are not checked",
       "cluster_id": "payroll_inflation",
       "in_scope": true,
       "scope_note": "",
@@ -1181,16 +1184,15 @@
       "covered_by": [],
       "coverage": "none",
       "coverage_note": "",
-      "cluster_id": "fictitious_revenue",
+      "cluster_id": "payroll_inflation",
       "in_scope": true,
       "scope_note": "",
       "detectable_with": [
-        "ledger",
-        "customer_invoice",
-        "sales_order",
-        "dispatch_record",
-        "receipt_advice",
-        "customer_master"
+        "payslip",
+        "timesheet",
+        "personnel_file",
+        "entry_change_history",
+        "payroll_register"
       ],
       "organiser_listed": false,
       "organiser_pattern": "",
@@ -1616,9 +1618,11 @@
         "https://www.emburse.com/resources/complete-guide-to-expense-fraud-detection",
         "https://www.appzen.com/learn/expense-fraud-detection-nine-red-flags-and-likely-explanations"
       ],
-      "covered_by": [],
-      "coverage": "none",
-      "coverage_note": "",
+      "covered_by": [
+        "expense_claims"
+      ],
+      "coverage": "full",
+      "coverage_note": "round allowances under the line are told apart from receipted claims (a confirmed look-alike)",
       "cluster_id": "below_threshold_expense",
       "in_scope": true,
       "scope_note": "",
