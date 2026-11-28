@@ -18,27 +18,28 @@ from pydantic import BaseModel, Field
 from auditclue.facts import Fact
 from auditclue.gate import (
     APPROVER_ONLY,
+    MATERIAL_MIN,
+    MATERIAL_SHARE,
     REPEAT_MIN,
     AccountIndex,
     Component,
-    CounterFact,
-    EvidenceItem,
     HypContext,
     MismatchRef,
     answer_counter,
     assess,
     counter_check,
-    evidence_items,
-    evidence_points,
     gate,
     refresh,
+    repetition_index,
 )
+from auditclue.gate_counters import CounterFact
+from auditclue.gate_evidence import EvidenceItem, evidence_items, evidence_points
 from auditclue.models import Lead
 from auditclue.people import PeopleGraph, ref_id
 from auditclue.roles import EntryPeople, Role, derive_roles, related_facts
 
 __all__ = [
-    "APPROVER_ONLY", "REPEAT_MIN", "CaseFile", "Component", "CounterFact", "EntryPeople", "EvidenceItem",
+    "APPROVER_ONLY", "MATERIAL_MIN", "MATERIAL_SHARE", "REPEAT_MIN", "CaseFile", "Component", "CounterFact", "EntryPeople", "EvidenceItem",
     "Hypothesis", "MismatchRef", "Role", "answer_counter", "build_cases", "counter_check", "evidence_points",
     "gate", "group_leads", "load_entry_people", "load_pbc_log", "refresh",
 ]
@@ -94,8 +95,12 @@ class CaseFile(BaseModel):
     roles: list[Role] = Field(default_factory=list)
     supporting: list[Fact] = Field(default_factory=list)
     components: list[Component] = Field(default_factory=list)
+    component_facts: list[Fact] = Field(default_factory=list)  # the facts the components cite
+    scheme_entry_ids: list[str] = Field(default_factory=list)  # R5: entries an established payment fact ties to it
+    scheme_entry_reasons: dict[str, str] = Field(default_factory=dict)  # entry -> the fact that ties it
+    related_entry_ids: list[str] = Field(default_factory=list)  # same hypothesis (ledger pattern), not document-tied
     counter: list[CounterFact] = Field(default_factory=list)
-    checks_answered: list[str] = Field(default_factory=list)  # innocent checks the facts answer, with the answer
+    open_checks: list[str] = Field(default_factory=list)  # innocent checks for the reviewer (questions, not facts)
     gaps: list[str] = Field(default_factory=list)
     status: Literal["open", "strong_candidate", "ready", "cleared", "held"] = "open"
     reasons: list[str] = Field(default_factory=list)
@@ -268,10 +273,22 @@ def load_entry_people(db, entry_ids: list[str]) -> dict[str, EntryPeople]:
     return {r["entry_number"]: EntryPeople(r["p"].strip(), r["a"].strip(), r["d"][:10]) for r in rows}
 
 
+def load_ledger_rows(db) -> list[dict]:
+    """Ledger entries whose memo speaks of a repayment, refund, void or reversal (free; R2)."""
+    from auditclue.leads import query_rows
+    from auditclue.people import table_columns
+
+    columns = table_columns(db).get("entries", set())
+    if not {"entry_number", "memo", "amount"} <= columns:
+        return []
+    return query_rows(db, "SELECT entry_number, memo, toString(amount) AS amount, toString(posting_date) AS posting_date "
+                          "FROM entries WHERE match(lower(memo), 'repa(y|id)|refund|revers|void|credit note|returned')")
+
+
 def build_cases(leads: list[Lead], facts: list[Fact], people: PeopleGraph, *,
                 mismatches: list | None = None, received: set[str] | None = None,
                 entry_people: dict[str, EntryPeople] | None = None, unavailable: dict[str, str] | None = None,
-                motive_fact_ids: set[str] | None = None) -> list[CaseFile]:
+                motive_fact_ids: set[str] | None = None, ledger_rows: list[dict] | None = None) -> list[CaseFile]:
     """One case per (person, hypothesis), already assessed.
 
     `mismatches`: `auditclue.crosschecks.Mismatch` objects (or MismatchRef), see `run_crosschecks`.
@@ -279,17 +296,15 @@ def build_cases(leads: list[Lead], facts: list[Fact], people: PeopleGraph, *,
     `entry_people`: entry id -> who keyed and approved it (ledger), see `load_entry_people`.
     `unavailable`: entry id -> reason a document was not served (recorded as a gap only).
     `motive_fact_ids`: facts the caller flags as motive (board papers, covenants, incentives).
+    `ledger_rows`: ledger entries ({entry_number, memo, amount, posting_date}) to find repayments, refunds,
+    voids and reversals of a contradicted amount (see `load_ledger_rows`).
     """
     received = set(received or ())
     motive_ids = set(motive_fact_ids or ())
     refs = [MismatchRef.of(m) for m in mismatches or []]
     by_id = {f.fact_id: f for f in facts}
     index = AccountIndex(facts, people)
-    repetition: dict[tuple[str, str], set[str]] = {}
-    for m in refs:
-        if m.is_contradiction:
-            for pid in m.persons:
-                repetition.setdefault((pid, m.check), set()).update(m.entry_ids)
+    repetition = repetition_index(refs, by_id, index)
     cases = []
     for hyp in attach_mismatches(group_leads(leads, people), refs, people):
         mismatch_entries = [e for m in hyp.mismatches for e in m.entry_ids]
@@ -301,7 +316,7 @@ def build_cases(leads: list[Lead], facts: list[Fact], people: PeopleGraph, *,
                               people, entry_people)
         ctx = HypContext(related=list(result.facts.values()), facts=by_id, mismatches=hyp.mismatches,
                          all_mismatches=refs, people=people, entry_people=entry_people or {},
-                         repetition=repetition, motive_ids=motive_ids, index=index)
+                         repetition=repetition, motive_ids=motive_ids, index=index, ledger_rows=list(ledger_rows or []))
         gaps = list(result.gaps) + [f"{e}: {reason} (a missing document is a gap, not evidence)"
                                     for e, reason in (unavailable or {}).items() if e in hyp.entry_ids]
         motives = [f for f in facts if f.fact_id in motive_ids]  # the caller vouches for their relevance

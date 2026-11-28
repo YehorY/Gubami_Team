@@ -60,7 +60,9 @@ RECEIPT_KINDS = {"received_by", "logged_by", "counted_by"}
 # Urgency, or chasing when something will be paid; a routine "please process final pay" is not pressing.
 PRESSING = re.compile(r"\b(prioriti[sz]\w*|urgent\w*|asap|quick\w*|faster|immediately|today|chas\w+|hurry|expedit\w*)\b"
                       r"|\bwhen\b.{0,60}\b(paid|pay|payment)\b", re.IGNORECASE)
-INSTRUCTING = re.compile(r"\b(book|post|record|recogni[sz]e|capitali[sz]e|accrue|reclass\w*|bill)\b", re.IGNORECASE)
+# An imperative to book something (R12: "bill", "record" or "post" in passing never counts).
+INSTRUCTING = re.compile(r"\b(please|kindly|bitte)\b.{0,40}\b(book|recogni[sz]e|capitali[sz]e|accrue|reclass\w*)\b",
+                         re.IGNORECASE)
 STORES_DOC = re.compile(r"stock|stores|warehouse|inventory", re.IGNORECASE)
 
 
