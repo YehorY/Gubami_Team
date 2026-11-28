@@ -1,0 +1,108 @@
+"""Document cross-checks: facts from different documents (and the ledger) that contradict each other.
+
+Each check compares what one document states with what another states, e.g. the account a payment went
+to against the account in the payee's master record and against who the bank says holds it. A cross-check
+never accuses anyone: it returns a `Mismatch` naming what disagrees with what, in which documents, and
+the persons those documents name; `mismatches_to_leads` turns them into new leads to investigate.
+
+Checks are generic over fact kinds: each declares the fact kinds it needs and is skipped (and reported
+as skipped) when they are absent. Windows and thresholds come from the data, never from constants.
+
+Package layout (split from one module once it passed ~400 lines):
+- base.py      Mismatch, registry, Context (indexes: payments, master accounts, holders, changes), Ledger
+- accounts.py  payee_account_vs_master, payee_account_held_by_other, bank_change_before_payment
+- amounts.py   amount_vs_bank_or_ledger, claim_above_receipt
+- parties.py   requester_accepted_no_stores, registry_owner_is_employee,
+               registry_owner_household_or_address, possible_relative_or_alias
+
+    python -m auditclue.crosschecks practice      # offline: cached facts + local ledger, no API calls
+"""
+
+import hashlib
+import sys
+from dataclasses import dataclass, field
+
+from auditclue.crosschecks.base import REGISTRY, Mismatch, crosscheck
+from auditclue.crosschecks.context import Context
+from auditclue.facts import Fact
+from auditclue.models import Lead
+from auditclue.people import PeopleGraph
+
+from auditclue.crosschecks import accounts, amounts, parties  # noqa: E402,F401  (registers the checks)
+
+__all__ = ["REGISTRY", "CrosscheckRun", "Mismatch", "crosscheck", "mismatches_to_leads", "run_crosschecks",
+           "run_crosschecks_report"]
+
+
+@dataclass
+class CrosscheckRun:
+    mismatches: list[Mismatch] = field(default_factory=list)
+    ran: list[str] = field(default_factory=list)
+    skipped: dict[str, str] = field(default_factory=dict)  # check -> why it was skipped
+
+
+def _missing(needs: tuple[tuple[str, ...], ...], kinds: set[str], has_ledger: bool) -> list[str]:
+    missing = []
+    for options in needs:
+        present = any(k in kinds or (k == "ledger" and has_ledger) for k in options)
+        if not present:
+            missing.append(" or ".join(options))
+    return missing
+
+
+def run_crosschecks_report(facts: list[Fact], db, people: PeopleGraph | None) -> CrosscheckRun:
+    """Run every registered check; report which ran and which were skipped (and why)."""
+    ctx = Context(facts, db, people)
+    run = CrosscheckRun()
+    for name, spec in REGISTRY.items():
+        missing = _missing(spec.needs, ctx.kinds, db is not None)
+        if missing:
+            run.skipped[name] = "needs fact kind(s) " + "; ".join(missing) + ": none in the facts"
+            continue
+        run.ran.append(name)
+        run.mismatches.extend(spec.func(ctx))
+    run.mismatches.sort(key=lambda m: (-m.severity_hint, m.check, m.document_ids))
+    return run
+
+
+def run_crosschecks(facts: list[Fact], db, people: PeopleGraph | None) -> list[Mismatch]:
+    """All mismatches, strongest first. `db` (the case's chDB session) may be None: ledger parts are skipped."""
+    return run_crosschecks_report(facts, db, people).mismatches
+
+
+def mismatches_to_leads(mismatches: list[Mismatch]) -> list[Lead]:
+    leads = []
+    for m in mismatches:
+        digest = hashlib.sha1(",".join(sorted(m.fact_ids)).encode()).hexdigest()[:10]
+        pattern = f"crosscheck:{m.check}"
+        leads.append(Lead(
+            lead_id=f"{pattern}-{digest}", pattern=pattern, entry_ids=list(m.entry_ids),
+            counterparties=list(m.counterparties), candidate_person_ids=list(m.persons),
+            proving_document_kinds=list(m.document_kinds), strength=m.severity_hint,
+            innocent_checks=list(m.innocent_checks), summary=m.description,
+        ))
+    return leads
+
+
+def main(argv: list[str] | None = None) -> int:
+    from auditclue.ingest import open_db
+    from auditclue.reader import StaffDirectory, read_all
+    from auditclue.config import case_dir
+
+    dataset = (argv or sys.argv[1:] or ["practice"])[0]
+    staff = StaffDirectory.load(case_dir(dataset) / "records" / "company" / "staff-directory.csv")
+    facts = read_all(dataset, staff, llm=None)
+    db = open_db(dataset)
+    try:
+        people = PeopleGraph.load(db)
+        run = run_crosschecks_report(facts, db, people)
+    finally:
+        db.close()
+    print(f"{len(facts)} facts; checks run: {len(run.ran)}; skipped: {len(run.skipped)}")
+    for name, why in run.skipped.items():
+        print(f"  skipped {name}: {why}")
+    for m in run.mismatches:
+        print(f"\n[{m.severity_hint:.2f}] {m.check}: {m.description}")
+        print(f"  entries {m.entry_ids}  documents {m.document_ids}")
+        print(f"  persons {m.person_roles}  names {m.names}")
+    return 0
