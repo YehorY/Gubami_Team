@@ -63,6 +63,7 @@ def _dump(inv, out: Path, payloads_of) -> None:
     snapshot = json.loads((export_dir / "snapshot.json").read_text(encoding="utf-8"))
     run_id = snapshot.pop("run_id", None)
     snapshot.pop("generated_at", None)
+    snapshot.get("stage0", {}).pop("timings_seconds", None)  # clock values of the last prepare, like generated_at
     text = json.dumps(snapshot, sort_keys=True, ensure_ascii=False)
     if run_id:
         text = text.replace(run_id, "<run_id>")  # a clock value chosen once per run directory

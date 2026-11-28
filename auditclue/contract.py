@@ -189,6 +189,7 @@ class RowRef(_Model):
     note: str | None = None
     view_url: str | None = None  # 0.3: /records/<path>
     row_key: str | None = None  # 0.3: first cell of the cited row
+    header_line: int | None = Field(default=None, ge=0)  # 2026-11-28: 0-based physical line of the header row
 
 
 class EntriesRef(_Model):
@@ -205,6 +206,7 @@ class FieldRef(_Model):
     document_value: str | None
     registry_value: str | None
     note: str | None = None
+    quote: str | None = None  # 2026-11-28: text found verbatim in the document's text (whitespace collapsed)
 
 
 class PassageRef(_Model):
@@ -214,6 +216,7 @@ class PassageRef(_Model):
     passage: str
     note: str | None = None
     view_url: str | None = None  # 0.3: /records/<path>
+    quote: str | None = None  # 2026-11-28: the passage text as located in the file
 
 
 Ref = Annotated[Union[RowRef, EntriesRef, FieldRef, PassageRef], Field(discriminator="type")]
@@ -234,9 +237,10 @@ class Budget(_Model):
     unit: Literal["entries"]
     cap: int
     spent: int
-    floor: int
-    control_reserved: int
+    floor: int | None = None  # 2026-11-28: optional; absent when no number of people to find is known (never 0)
+    control_reserved: int | None = None  # 2026-11-28: optional; absent when no control sample is reserved
     control_spent: int
+    metered_units: int | None = None  # 2026-11-28: the organiser's metered total from the PBC log, when it has one
 
 
 class DisabledRule(_Model):
@@ -250,6 +254,8 @@ class Stage0(_Model):
     parse_rate_by_source: dict[str, float]
     active_rules: list[str]
     disabled_rules: list[DisabledRule]
+    engine: str | None = None  # 2026-11-28: the literal engine name, "chDB, embedded ClickHouse"
+    timings_seconds: dict[str, float] | None = None  # 2026-11-28: stage times of the last prepare (clock values)
 
 
 class Policy(_Model):
@@ -350,6 +356,40 @@ class Severity(_Model):
     flagged_entry_count: int
 
 
+SeverityBand = Literal["low", "medium", "high", "very_high"]
+
+
+class CaseSeverity(_Model):
+    """2026-11-28: how serious one finding or strong candidate is, from the ledger and the documents (rule in
+    API_CONTRACT.md "Additions 2026-11-28")."""
+
+    documented_amount: float
+    documented_entries: list[str]
+    extent_amount: float
+    extent_entries: list[str]
+    gain_to_person: float | None = None
+    gain_basis: str | None = None
+    exposure: float
+    exposure_entry_count: int
+    period_first: IsoDate | None
+    period_last: IsoDate | None
+    entry_count: int
+    band: SeverityBand
+    band_basis: NonBlank
+    scale_source: str | None = None
+    median_entry: float | None = None
+    approval_limit: float | None = None
+    sentence: NonBlank
+
+
+class DocumentField(_Model):
+    """2026-11-28: one value the reader established from a document."""
+
+    field: str
+    value: str
+    page: int | None
+
+
 class HypothesisPerson(_Model):
     person_id: str
     roles: list[Role]
@@ -389,6 +429,8 @@ class Hypothesis(_Model):
     policy_refs: list[str]
     disclosure_refs: list[str]
     delegation_refs: list[str]
+    scheme_description: str | None = None  # 2026-11-28: one plain sentence about the scheme
+    display_order: int | None = Field(default=None, ge=1)  # 2026-11-28: conclusions first (rule in API_CONTRACT.md)
 
 
 class Document(_Model):
@@ -402,6 +444,7 @@ class Document(_Model):
     sha256: str | None = None
     view_url: str | None = None
     reason: str | None = None
+    fields: list[DocumentField] | None = None  # 2026-11-28: what the reader established from this document
 
     @model_validator(mode="after")
     def _id_matches_status(self) -> Document:
@@ -469,6 +512,7 @@ class Finding(_Model):
     promoted: Literal[True] | None = None
     missing_elements: list[str] | None = None  # what the gate did not find, e.g. "no documented target"
     promotion: FindingPromotion | None = None
+    severity: CaseSeverity | None = None  # 2026-11-28
 
     @model_validator(mode="after")
     def _promotion_keys(self) -> Finding:
@@ -503,6 +547,7 @@ class Candidate(_Model):
     promotable: bool
     promoted: bool  # the snapshot carries its promoted finding
     promotion: CandidatePromotion | None = None  # API overlay
+    severity: CaseSeverity | None = None  # 2026-11-28
 
     @model_validator(mode="after")
     def _promotable(self) -> Candidate:
@@ -598,6 +643,8 @@ class Stage0Event(_Event):
     active_rules: list[str]
     disabled_rules: list[DisabledRule]
     person_level: bool
+    ledger_lines: int | None = None  # 2026-11-28
+    engine: str | None = None  # 2026-11-28
 
 
 class RuleResultEvent(_Event):

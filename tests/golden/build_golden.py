@@ -33,6 +33,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent))
 
+from auditclue.adapter import SCHEME_DESCRIPTIONS, band_for, header_line  # noqa: E402
 from auditclue.contract import (  # noqa: E402
     RunLog,
     Snapshot,
@@ -240,7 +241,17 @@ def _row_ref(path: str, key: str) -> dict:
     """`row` ref to the data row whose first cell is `key` (1-based, after the header)."""
     assert sum(r[0] == key for r in _table(RECORD_FILES[path])) == 1, (path, key)
     return {"type": "row", "file": path, "row": _row_no(RECORD_FILES[path], 0, key),
-            "view_url": records_view_url(path), "row_key": key}
+            "view_url": records_view_url(path), "row_key": key, "header_line": _header_line(path)}
+
+
+def _header_line(path: str) -> int:
+    """Additions 2026-11-28: the 0-based line of the header row (the adapter's rule, on the file as written)."""
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as tmp:
+        file = Path(tmp) / "r.csv"
+        file.write_text(RECORD_FILES[path], encoding="utf-8", newline="")
+        return header_line(file)
 
 
 def _no_match_ref(path: str) -> dict:
@@ -249,7 +260,8 @@ def _no_match_ref(path: str) -> dict:
 
 def _passage_ref(path: str, passage: str) -> dict:
     assert passage in RECORD_FILES[path]
-    return {"type": "passage", "file": path, "page": None, "passage": passage, "view_url": records_view_url(path)}
+    return {"type": "passage", "file": path, "page": None, "passage": passage, "view_url": records_view_url(path),
+            "quote": passage}
 
 
 def _payroll_note(name: str, other: str) -> str:
@@ -474,7 +486,7 @@ def _hypotheses() -> list[dict]:
                 _ev("EV-014", "supporting", "document", 4,
                     "Supplier bank account equals the payroll account of p-99901",
                     {"type": "field", "document_id": DOC_HTML_ID, "page": 1, "field": "bank_account",
-                     "document_value": "…4471", "registry_value": "…4471"}),
+                     "document_value": "…4471", "registry_value": "…4471", "quote": "ACCT-999900004471"}),
             ],
             "counter_evidence": [],
             "gaps": ["GJ-2025-0099102: invoice unavailable",
@@ -623,15 +635,45 @@ def _hypotheses() -> list[dict]:
     ]
 
 
+def _severity(entries: list[str], median: float, limit: float | None, gain: float | None, basis: str | None) -> dict:
+    """Additions 2026-11-28: a finding's severity, from the mock ledger, as the adapter states it."""
+    rows = {e["entry_id"]: e for e in _entries() if e["entry_id"] in entries}
+    amount = round(sum(r["amount"] for r in rows.values()), 2)
+    dates = sorted(r["date"] for r in rows.values())
+    band, band_basis = band_for(amount, median, limit)
+    source = next(iter(rows.values()))["source"]
+    first, last = dates[0], dates[-1]
+    months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    span = f"{months[int(first[5:7]) - 1]}–{months[int(last[5:7]) - 1]} {last[:4]}"
+    sentence = f"Documented {amount:,.2f} over {len(rows)} entries ({span})"
+    if gain is not None:
+        sentence += f"; the documents show {gain:,.2f} gained by the person"
+    out = {"documented_amount": amount, "documented_entries": sorted(rows), "extent_amount": 0.0,
+           "extent_entries": [], "gain_to_person": gain, "gain_basis": basis, "exposure": amount,
+           "exposure_entry_count": len(rows), "period_first": first, "period_last": last, "entry_count": len(rows),
+           "band": band, "band_basis": band_basis, "scale_source": source, "median_entry": median,
+           "approval_limit": limit, "sentence": sentence + "."}
+    return {k: v for k, v in out.items() if v is not None}
+
+
+SEVERITY = {
+    "F-002": _severity(PAY_ENTRIES, 3900.0, None, 12600.0,
+                       "payments into an account the documents tie to the person or their household"),
+    "F-004": _severity(MV_ENTRIES, 4200.0, 10000.0, 39150.0,
+                       "payments into an account the documents tie to the person or their household"),
+}
+
+
 def _finding(fid, hid, pid, name, basis, status, failed, exposure, verified, policies, entries, docs,
              reasoning, review, external, accusation_id) -> dict:
+    extra = {"severity": SEVERITY[fid]} if fid in SEVERITY else {}
     return {
         "finding_id": fid, "hypothesis_id": hid, "person_id": pid, "responsibility_basis": basis,
         "verification_status": status, "failed_checks": failed,
         "suspected_exposure": exposure, "verified_loss": verified, "policy_refs": policies,
         "accusation": {"name": name, "employee_id": pid, "transaction_ids": entries, "document_ids": docs,
                        "reasoning": reasoning},
-        "review": review, "external_status": external, "accusation_id": accusation_id,
+        "review": review, "external_status": external, "accusation_id": accusation_id, **extra,
     }
 
 
@@ -676,6 +718,16 @@ def _served(doc_id, request_id, entry_id, filename, content_type, parsed_by, sha
             "view_url": f"/documents/{doc_id}"}
 
 
+# Additions 2026-11-28: conclusions first (accused, approved, ready), then open by score, cleared last.
+DISPLAY_ORDER = ["H-009", "H-070", "H-021", "H-022", "H-060", "H-040", "H-031"]
+
+
+def _with_order(hyps: list[dict]) -> list[dict]:
+    assert sorted(DISPLAY_ORDER) == sorted(h["hypothesis_id"] for h in hyps)
+    return [{**h, "scheme_description": SCHEME_DESCRIPTIONS[h["scheme"]],
+             "display_order": DISPLAY_ORDER.index(h["hypothesis_id"]) + 1} for h in hyps]
+
+
 def build_snapshot(sha: dict[str, str]) -> dict:
     entries = _entries_with_memo()
     return {
@@ -688,9 +740,10 @@ def build_snapshot(sha: dict[str, str]) -> dict:
         "labels": {"company": "Mockridge Fabrication, Inc.", "person_label": "Employee",
                    "subject_label": "Counterparty", "currency": "USD", "person_level": True},
         "budget": {"unit": "entries", "cap": 300, "spent": 5, "floor": 6, "control_reserved": 30,
-                   "control_spent": 1},
+                   "control_spent": 1, "metered_units": 5},
         "stage0": {"ledger_lines": 107930, "entries": 45165, "parse_rate_by_source": PARSE_RATES,
-                   "active_rules": ACTIVE_RULES, "disabled_rules": DISABLED_RULES},
+                   "active_rules": ACTIVE_RULES, "disabled_rules": DISABLED_RULES,
+                   "engine": "chDB, embedded ClickHouse", "timings_seconds": {"leads": 20.6}},
         "policies": [
             {"policy_id": "approval_limit:controller", "value": 250000.0, "source": "registry",
              "ref": _row_ref("company/authority-matrix.csv", "controller")},
@@ -738,10 +791,12 @@ def build_snapshot(sha: dict[str, str]) -> dict:
             _edge("p-99906", CLAIMANT, entries, "UNFLAGGED", approver=2),
         ],
         "entries": entries,
-        "hypotheses": _hypotheses(),
+        "hypotheses": _with_order(_hypotheses()),
         "documents": [
             _served(DOC_CSV_ID, "R-005", "GJ-2025-0099201", DOC_CSV, "text/csv", "csv", sha[DOC_CSV]),
-            _served(DOC_HTML_ID, "R-007", "GJ-2025-0099101", DOC_HTML, "text/html", "html", sha[DOC_HTML]),
+            {**_served(DOC_HTML_ID, "R-007", "GJ-2025-0099101", DOC_HTML, "text/html", "html", sha[DOC_HTML]),
+             "fields": [{"field": "Payee", "value": "Mockvale Supply Co", "page": None},
+                        {"field": "Bank account", "value": "ACCT-999900004471", "page": None}]},
             {"document_id": None, "request_id": "R-007", "entry_id": "GJ-2025-0099102", "filename": None,
              "content_type": None, "status": "unavailable", "parsed_by": "none",
              "reason": "Invoice not on file"},

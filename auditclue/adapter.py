@@ -55,7 +55,9 @@ from auditclue.contract import (
     check_record_path,
     check_references,
     dump_snapshot,
+    passage_found,
     read_records_csv,
+    record_text,
     records_view_url,
     write_snapshot,
 )
@@ -176,6 +178,8 @@ class Records:
         self.kinds: dict[str, str] = {}
         self._rows: dict[str, list[list[str]]] = {}
         self._preamble: dict[str, dict[str, str]] = {}
+        self._header: dict[str, int | None] = {}
+        self._text: dict[str, str | None] = {}
         index = self.root / "index.csv"
         if index.is_file():
             try:
@@ -217,6 +221,19 @@ class Records:
         self.rows(path)
         return self._preamble.get(path, {})
 
+    def header_line(self, path: str) -> int | None:
+        if path not in self._header:
+            self._header[path] = header_line(self.root / path)
+        return self._header[path]
+
+    def text(self, path: str) -> str | None:
+        if path not in self._text:
+            try:
+                self._text[path] = record_text(self.root / path)
+            except Exception:  # noqa: BLE001 - an unreadable file gives no quote
+                self._text[path] = None
+        return self._text[path]
+
     def locate(self, path: str, row: int | None, values: list[str] | None) -> int | None:
         """The 1-based data row of `path` holding `values` (the register row the pipeline read), trying the
         pipeline's own row number first; without values, `row` if it exists. None when not found."""
@@ -250,6 +267,7 @@ class _Ctx:
     persons: set[str]
     notes: list[str]
     dropped_refs: Counter = field(default_factory=Counter)
+    texts: Any = None  # _Texts of the served documents (2026-11-28: ref.quote)
 
 
 def _registry_values(people, name: str, row: int | None) -> list[str] | None:
@@ -282,14 +300,27 @@ def _contract_ref(raw: Any, ctx: _Ctx) -> dict | None:
             ctx.dropped_refs["document ref without a served document"] += 1
             return None
         doc = held[0]
-        quote = None
+        quote, first, verbatim = None, None, None
         for fid in raw.get("fact_ids") or []:
             fact = ctx.facts.get(fid)
             if fact is not None and fact.document_id == doc and fact.quote:
-                quote = fact.quote
-                break
-        ref = {"type": "field", "document_id": doc, "page": None, "field": raw.get("locator") or "document",
+                if quote is None:
+                    quote, first = fact.quote, fact
+                if ctx.texts is not None:
+                    verbatim = verbatim_quote(fact, ctx.texts.text(doc))
+                if verbatim or ctx.texts is None:
+                    break
+        locator = raw.get("locator") or ""
+        name = locator or "document"
+        column = CSV_COLUMN.search(locator)
+        if ctx.docs[doc]["filename"].lower().endswith(".csv"):  # the CSV column header itself
+            name = column.group(1) if column else ((first.label if first is not None and first.label else None)
+                                                   or name)
+        page = PAGE.match(locator)
+        ref = {"type": "field", "document_id": doc, "page": int(page.group(1)) if page else None, "field": name,
                "document_value": quote, "registry_value": None}
+        if verbatim:
+            ref["quote"] = verbatim
         if len(held) > 1:
             ref["note"] = "Also in " + ", ".join(held[1:])
         return ref
@@ -308,6 +339,10 @@ def _contract_ref(raw: Any, ctx: _Ctx) -> dict | None:
         ref = {"type": "row", "file": path, "row": row, "view_url": records_view_url(path)}
         if row is not None:
             ref["row_key"] = ctx.records.rows(path)[row - 1][0]
+        if path.lower().endswith(".csv"):
+            line = ctx.records.header_line(path)
+            if line is not None:
+                ref["header_line"] = line
         if raw.get("note"):
             ref["note"] = str(raw["note"])
         return ref
@@ -316,8 +351,12 @@ def _contract_ref(raw: Any, ctx: _Ctx) -> dict | None:
         if path is None or not raw.get("passage"):
             ctx.dropped_refs["passage ref to a file not in the records index"] += 1
             return None
-        return {"type": "passage", "file": path, "page": raw.get("page"), "passage": str(raw["passage"]),
-                "view_url": records_view_url(path)}
+        ref = {"type": "passage", "file": path, "page": raw.get("page"), "passage": str(raw["passage"]),
+               "view_url": records_view_url(path)}
+        text = ctx.records.text(path)
+        if text is not None and passage_found(str(raw["passage"]), text):
+            ref["quote"] = str(raw["passage"]).strip().removesuffix("…").strip()
+        return ref
     ctx.dropped_refs[f"ref of type {kind!r}"] += 1
     return None
 
@@ -682,8 +721,352 @@ def _stage0(inv) -> dict:
         else:
             active.append(name)
     stage0 = {"ledger_lines": lines, "entries": entries, "parse_rate_by_source": sources, "active_rules": active,
-              "disabled_rules": disabled}
+              "disabled_rules": disabled, "engine": ENGINE}
+    timing = getattr(inv, "timing", None) or {}
+    timings = {k: round(float(timing[k]), 3) for k in ("leads",) if isinstance(timing.get(k), (int, float))}
+    if timings:
+        stage0["timings_seconds"] = timings
     return stage0
+
+
+# ---------------------------------------------------------------- additions 2026-11-28 (severity, frontend keys)
+
+ENGINE = "chDB, embedded ClickHouse"
+BANDS = ("low", "medium", "high", "very_high")
+# The organiser's Datasets page (28 Nov 2026): "Practice has 6 people to find, the Final has 20." A dataset brief can
+# override it with data/<dataset>/brief.json {"people_to_find": n}.
+STATED_PEOPLE_TO_FIND = {"practice": 6, "final": 20}
+EXTENT_COUNT = re.compile(r"the ledger shows (\d+) further entr")
+CLAIM_EXCESS = re.compile(r"exceeds its receipt by (-?[0-9][0-9,]*(?:\.[0-9]+)?)")
+PAGE = re.compile(r"^page (\d+)\b")
+CSV_COLUMN = re.compile(r'\bcol "([^"]+)"')
+FIELD_KINDS_LEFT_OUT = {"line", "person_mention"}
+MAX_DOCUMENT_FIELDS = 60
+# One plain sentence per scheme value (wording from research/SCHEMES.md where the scheme is listed there).
+SCHEME_DESCRIPTIONS = {
+    "fast_payment": "A supplier is paid unusually fast after it was set up or invoiced, which a supplier the payer "
+                    "controls would allow.",
+    "duplicate_payments": "The same invoice is paid twice, sometimes into a different account.",
+    "split_purchases": "One purchase is split into several smaller orders so each stays under an approval limit.",
+    "expense_claims": "An expense claim states more than the receipt shows, or claims cluster just under a limit.",
+    "ghost_payroll": "Pay goes to someone who does not work there: a made-up person or a leaver still on the payroll.",
+    "payroll_outliers": "Pay that stands out from the person's grade or history, or goes to an account that is not "
+                        "the employee's own.",
+    "phantom_supplier": "A supplier that does not really exist, or is secretly controlled by an employee, bills for "
+                        "goods or services never delivered.",
+    "price_drift": "Prices from one supplier creep up over time, approved by the same person.",
+    "unregistered_payee": "Money is paid to a payee that is on no supplier, customer or staff list.",
+    "payee_account_tied_to_employee": "A payee is paid into an account or at an address that belongs to an employee.",
+    "self_approval": "A person approves their own payment without a valid delegation.",
+    "manual_approval_band": "Payments are approved by hand, outside the normal workflow, for one payee.",
+    "period_shift": "Sales are booked in the wrong period, usually just before year-end, and reversed or credited "
+                    "just after.",
+    "period_end_sales": "Sales are booked in the wrong period, usually just before year-end, and reversed or credited "
+                        "just after.",
+    "costs_as_assets": "Everyday running costs are booked as equipment or projects, so profit looks higher than it is.",
+    "writeoffs": "Stock or equipment is written off as scrapped, damaged or lost, with thin paperwork.",
+    "manual_topside": "Manual journal entries near period end bypass normal controls to change the results.",
+    "self_funded_customer": "Company money goes out through a third party and comes back as a customer payment, so "
+                            "fake sales look paid.",
+    "claim_above_receipt": "An expense claim states more than the receipt shows.",
+    "possible_relative_or_alias": "A supplier's owner or director may be an employee or a relative under another "
+                                  "name.",
+}
+DISPLAY_GROUP = {"ACCUSED": 0, "APPROVED_FOR_SUBMISSION": 1, "READY_FOR_REVIEW": 2}
+
+
+def _money(value: float) -> str:
+    return f"{value:,.2f}"
+
+
+def _month_range(first: str | None, last: str | None) -> str:
+    if not first or not last:
+        return ""
+    a, b = date.fromisoformat(first), date.fromisoformat(last)
+    if (a.year, a.month) == (b.year, b.month):
+        return a.strftime("%b %Y")
+    if a.year == b.year:
+        return f"{a.strftime('%b')}–{b.strftime('%b %Y')}"
+    return f"{a.strftime('%b %Y')}–{b.strftime('%b %Y')}"
+
+
+def counted_once(rows: dict[str, dict]) -> list[str]:
+    """The entries whose amounts are summed, so money is counted once: an entry is left out when another entry of the
+    set, from a different ledger source, names its document number in its memo (a payment settling that invoice: the
+    payment is the money that left)."""
+    out = []
+    for e in sorted(rows):
+        number = (rows[e].get("invoice_no") or "").strip()
+        settled = len(number) >= 4 and any(
+            o != e and rows[o].get("source") != rows[e].get("source")
+            and re.search(rf"(?<![0-9A-Za-z]){re.escape(number)}(?![0-9A-Za-z])", rows[o].get("memo") or "")
+            for o in rows)
+        if not settled:
+            out.append(e)
+    return out
+
+
+def _sum_once(rows: dict[str, dict]) -> float:
+    return round(sum(rows[e]["amount"] for e in counted_once(rows)), 2)
+
+
+def band_for(amount: float, median: float | None, limit: float | None) -> tuple[str, str]:
+    """(band, basis). Two scales of the company's own, the higher wins: the median entry of the source (below one
+    median: low; below 10: medium; below 100: high; else very high) and the person's approval limit (at least the
+    limit: high; at least 10 times it: very high; below it: no raise)."""
+    level, parts = 0, []
+    if median and median > 0:
+        ratio = amount / median
+        level = 0 if ratio < 1 else 1 if ratio < 10 else 2 if ratio < 100 else 3
+        parts.append(f"{ratio:.1f} times the company's median entry of that source ({_money(median)})")
+    if limit and limit > 0 and limit != float("inf"):
+        ratio = amount / limit
+        level = max(level, 3 if ratio >= 10 else 2 if ratio >= 1 else 0)
+        parts.append(f"{ratio:.2f} times the person's approval limit ({_money(limit)})")
+    basis = f"{_money(amount)} is " + " and ".join(parts) if parts else \
+        f"{_money(amount)}; no median entry or approval limit is known, so the band is low by default"
+    return BANDS[level], basis
+
+
+class _RecordingLedger:
+    """A cached view of a ledger that remembers every entry it returned."""
+
+    def __init__(self, ledger):
+        self.ledger, self.seen, self._rows, self._naming = ledger, set(), {}, {}
+
+    def rows(self, entry_ids):
+        key = tuple(sorted(set(entry_ids)))
+        if key not in self._rows:
+            self._rows[key] = self.ledger.rows(key)
+        self.seen |= set(self._rows[key])
+        return dict(self._rows[key])
+
+    def naming(self, token):
+        if token not in self._naming:
+            self._naming[token] = self.ledger.naming(token)
+        self.seen |= {r["entry_number"] for r in self._naming[token]}
+        return list(self._naming[token])
+
+
+def extent_entries(case, people, by_id: dict, cited: list[str], also, ledger) -> list[str]:
+    """The further entries `accuse.extent_sentence` counts, found by asking it (its rule is not repeated here): an
+    entry the ledger returned to it is in the extent exactly when citing it too lowers the sentence's count by one."""
+    from auditclue import accuse
+
+    if not cited:
+        return []
+    view = _RecordingLedger(ledger)
+
+    def count(ids: list[str]) -> int:
+        m = EXTENT_COUNT.search(accuse.extent_sentence(case, people, by_id, ids, also=also, ledger=view) or "")
+        return int(m.group(1)) if m else 0
+
+    n = count(list(cited))
+    if not n:
+        return []
+    return [e for e in sorted(view.seen - set(cited)) if count([*cited, e]) == n - 1]
+
+
+def _gain(cases, rows: dict[str, dict]) -> tuple[float | None, str | None]:
+    """What the documents show the person gained: the gate's own claim excess, or the payments of the scheme entries
+    the gate tied to an account of the person or their household (`arranged_routing`)."""
+    excess, routed = [], set()
+    seen = set()
+    for c in cases:
+        for comp in c.components:
+            if comp.name != "own_benefit" or comp.summary in seen:
+                continue
+            seen.add(comp.summary)
+            if comp.route == "own_claim":
+                m = CLAIM_EXCESS.search(comp.summary)
+                if m:
+                    excess.append(float(m.group(1).replace(",", "")))
+            elif comp.route == "arranged_routing":
+                routed |= {e for e in comp.scheme_entry_ids if e in rows}
+    parts, total = [], 0.0
+    if excess:
+        total += sum(excess)
+        parts.append("own claim above its receipt")
+    if routed:
+        total += _sum_once({e: rows[e] for e in routed})
+        parts.append("payments into an account the documents tie to the person or their household")
+    return (round(total, 2), "; ".join(parts)) if parts else (None, None)
+
+
+def _medians(db, sources: set[str]) -> dict[str, float]:
+    from auditclue.leads import query_rows, sql_list
+
+    if not sources:
+        return {}
+    rows = query_rows(db, "SELECT toString(source) AS s, toString(quantileExact(0.5)(amount)) AS m FROM entries "
+                          f"WHERE source IN {sql_list(sorted(sources))} GROUP BY s ORDER BY s")
+    return {r["s"]: _num(r["m"]) for r in rows}
+
+
+def case_severity(inv, cases: list, cited: list[str], by_id: dict, medians: dict | None = None) -> dict:
+    """The severity of one finding (its cases) or strong candidate, deterministic, from the ledger and the case."""
+    from auditclue import accuse
+
+    people = inv.people
+    primary, also = cases[0], list(cases[1:])
+    cited = list(dict.fromkeys(cited))
+    extent = extent_entries(primary, people, by_id, cited, also, accuse.DbLedger(inv.db))
+    hyp_entries = list(dict.fromkeys(e for c in cases for e in c.hypothesis.entry_ids))
+    rows = _ledger(inv.db, sorted(set(cited) | set(extent) | set(hyp_entries)))
+    documented = {e: rows[e] for e in cited if e in rows}
+    further = {e: rows[e] for e in extent if e in rows}
+    scheme = {**documented, **further}
+    exposure_rows = {**{e: rows[e] for e in hyp_entries if e in rows}, **scheme}
+    doc_amount = _sum_once(documented)
+    scheme_amount = _sum_once(scheme)
+    extent_amount = round(scheme_amount - doc_amount, 2) if further else 0.0
+    dates = sorted(r["date"] for r in scheme.values())
+    gain, gain_basis = _gain(cases, rows)
+    by_source: Counter = Counter()
+    for e in counted_once(documented):
+        by_source[documented[e]["source"]] += documented[e]["amount"]
+    source = min(by_source, key=lambda s: (-by_source[s], s)) if by_source else None
+    if medians is None or (source and source not in medians):
+        medians = {**(medians or {}), **_medians(inv.db, {source} if source else set())}
+    median = medians.get(source) if source else None
+    person = people.by_id(primary.person_id) if people is not None else None
+    raw_limit = people.approval_limit(person.title) if person is not None and people is not None else None
+    limit = float(raw_limit) if raw_limit is not None and raw_limit.is_finite() and raw_limit > 0 else None
+    band, basis = band_for(scheme_amount, median, limit)
+    exposure = _sum_once(exposure_rows)
+    n_doc = len(documented)
+    sentence = f"Documented {_money(doc_amount)} over {n_doc} entr{'y' if n_doc == 1 else 'ies'}"
+    span = _month_range(min(r["date"] for r in documented.values()), max(r["date"] for r in documented.values())) \
+        if documented else ""
+    sentence += f" ({span})" if span else ""
+    if further:
+        sentence += (f"; the ledger shows {_money(extent_amount)} more over {len(further)} further "
+                     f"entr{'y' if len(further) == 1 else 'ies'} of the same kind")
+    if exposure > scheme_amount:
+        sentence += (f"; {_money(exposure)} in all over {len(exposure_rows)} entries of the same payee or pattern "
+                     "(exposure, not shown to be loss)")
+    if gain is not None:
+        sentence += f"; the documents show {_money(gain)} gained by the person"
+    out = {"documented_amount": doc_amount, "documented_entries": sorted(documented),
+           "extent_amount": extent_amount, "extent_entries": sorted(further),
+           "gain_to_person": gain, "gain_basis": gain_basis,
+           "exposure": exposure, "exposure_entry_count": len(exposure_rows),
+           "period_first": dates[0] if dates else None, "period_last": dates[-1] if dates else None,
+           "entry_count": len(scheme), "band": band, "band_basis": basis, "scale_source": source,
+           "median_entry": median, "approval_limit": limit, "sentence": sentence + "."}
+    return {k: v for k, v in out.items() if v is not None or k in ("period_first", "period_last")}
+
+
+def people_to_find(dataset: str, case_root: Path | None) -> int | None:
+    """The stated number of people to find: data/<dataset>/brief.json, else the organiser's stated number."""
+    if case_root is not None:
+        try:
+            value = json.loads((case_root / "brief.json").read_text(encoding="utf-8")).get("people_to_find")
+            if isinstance(value, int) and not isinstance(value, bool) and value > 0:
+                return value
+        except (OSError, ValueError, AttributeError):
+            pass
+    return STATED_PEOPLE_TO_FIND.get(dataset)
+
+
+def header_line(path: Path) -> int | None:
+    """The 0-based physical line of a records CSV's header row (the first record after the first blank line, or the
+    first record when there is no blank line); None when the file has no header."""
+    import csv
+    import io
+
+    try:
+        text = path.read_bytes().decode("utf-8").removeprefix("﻿")
+    except (OSError, UnicodeDecodeError):
+        return None
+    reader = csv.reader(io.StringIO(text, newline=""))
+    records, starts, last = [], [], 0
+    for record in reader:
+        starts.append(last)
+        records.append(record)
+        last = reader.line_num
+    cut = records.index([]) + 1 if [] in records else 0
+    for i in range(cut, len(records)):
+        if records[i]:
+            return starts[i]
+    return None
+
+
+class _Texts:
+    """The searchable text of served documents (contract.record_text), read once each."""
+
+    def __init__(self, files: dict[str, Path]):
+        self.files, self._text = files, {}
+
+    def text(self, document_id: str) -> str | None:
+        if document_id not in self._text:
+            from auditclue.contract import record_text
+
+            path = self.files.get(document_id)
+            try:
+                self._text[document_id] = record_text(path) if path is not None else None
+            except Exception:  # noqa: BLE001 - an unreadable file gives no quote
+                self._text[document_id] = None
+        return self._text[document_id]
+
+
+def verbatim_quote(fact, text: str | None) -> str | None:
+    """The part of a fact's stored quote that stands in the document's text (`passage_found`): the whole quote, the
+    quote after its "Label: " prefix, or the raw value; None when none is found."""
+    from auditclue.contract import passage_found
+
+    if not text:
+        return None
+    quote = (fact.quote or "").strip()
+    candidates = [quote]
+    label = (fact.label or "").strip()
+    if label and quote.startswith(label + ":"):
+        candidates.append(quote[len(label) + 1:].strip())
+    if fact.value:
+        candidates.append(str(fact.value).strip())
+    for c in candidates:
+        if c and passage_found(c, text):
+            return c
+    return None
+
+
+def document_fields(facts: list) -> list[dict]:
+    """[{field, value, page}] from a document's established facts, in file order, once each."""
+    out, seen = [], set()
+    for f in facts:
+        if f.needs_review or f.unverified_quote or f.kind in FIELD_KINDS_LEFT_OUT:
+            continue
+        value = (f.value or f.subject_name or "").strip()
+        name = (f.label or f.kind).strip()
+        if not value or not name:
+            continue
+        m = PAGE.match(f.locator or "")
+        item = {"field": name, "value": value, "page": int(m.group(1)) if m else None}
+        key = (item["field"], item["value"], item["page"])
+        if key not in seen:
+            seen.add(key)
+            out.append(item)
+        if len(out) >= MAX_DOCUMENT_FIELDS:
+            break
+    return out
+
+
+def display_order(hyp_rows: list[dict], severity_of: dict[str, tuple]) -> None:
+    """Sets `display_order` 1..n: accused, approved, ready (each most serious first), strong candidate, held, open by
+    score, cleared."""
+
+    def key(r: dict):
+        group = DISPLAY_GROUP.get(r["state"])
+        if group is not None:
+            return (group, *severity_of.get(r["hypothesis_id"], (0, 0.0)), 0.0, r["hypothesis_id"])
+        statuses = r.get("_statuses", set())
+        group = 6 if r["state"] == "CLEARED_FOR_HYPOTHESIS" else 3 if "strong_candidate" in statuses else \
+            4 if "held" in statuses else 5
+        return (group, 0, 0.0, -float(r["topsis_score"] or 0.0), r["hypothesis_id"])
+
+    for i, r in enumerate(sorted(hyp_rows, key=key), start=1):
+        r.pop("_statuses", None)
+        r["display_order"] = i
 
 
 def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]) -> tuple[dict, dict]:
@@ -740,6 +1123,14 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
                                 "filename": None, "content_type": None, "status": "unavailable",
                                 "parsed_by": "none", **({"reason": str(reason)} if reason else {})})
 
+    facts_of_doc: dict[str, list] = {}
+    for f in inv.facts:
+        facts_of_doc.setdefault(f.document_id, []).append(f)
+    for did, doc in docs.items():
+        listed = document_fields(facts_of_doc.get(did, []))
+        if listed:
+            doc["fields"] = listed
+
     # hypotheses, findings and the entries they cite
     hyps = _all_hypotheses(inv)
     cases_by_h: dict[str, list] = {}
@@ -747,7 +1138,20 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
         cases_by_h.setdefault(c.hypothesis_id, []).append(c)
     promotions = _promotions(Path(out_dir), run_id, notes)
     built = ready_payloads(inv, llm=None, promotions=promotions)
+    severities: dict[str, dict] = {}  # finding person id, or "hypothesis|person" for a candidate -> severity
+    medians: dict[str, float] = {}
+    for cases, payload in built:
+        severities[cases[0].person_id] = case_severity(inv, list(cases), list(payload["transaction_ids"]), facts,
+                                                       medians)
+    from auditclue import accuse as _accuse
+
+    for c in sorted((c for c in inv.cases if c.status == _accuse.PROMOTABLE and c.person_id),
+                    key=lambda c: (c.hypothesis_id, c.person_id)):
+        cited = [e.entry_id for e in _accuse.select_entries(c, facts, people, ledger=_accuse.DbLedger(inv.db))]
+        severities[f"{c.hypothesis_id}|{c.person_id}"] = case_severity(inv, [c], cited, facts, medians)
     entry_ids: set[str] = set()
+    for sev in severities.values():
+        entry_ids |= set(sev["documented_entries"]) | set(sev["extent_entries"])
     for h in hyps:
         entry_ids |= set(h.entry_ids)
         for m in h.mismatches:
@@ -767,7 +1171,7 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
     person_ids = {c.person_id for c in inv.cases if c.person_id}
     person_ids |= {e[k] for e in ledger.values() for k in ("preparer_id", "approver_id") if e[k] in staff}
     ctx = _Ctx(inv=inv, records=records, facts=facts, docs=docs, entries=known_entries, persons=person_ids,
-               notes=notes)
+               notes=notes, texts=_Texts(doc_files))
     subjects = _subject_ids(hyps, people, staff, lead_map)
 
     # findings (one per person with ready cases and a buildable accusation)
@@ -808,6 +1212,7 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
             "review": {"decision": None, "reason": None, "at": None},
             "external_status": "accused" if sent is not None else "not_accused",
             "accusation_id": response.get("accusation_id") if sent is not None else None,
+            "severity": severities[pid],
         }
         if primary.status != "ready":  # a strong candidate an auditor promoted (ready_payloads checked it holds)
             holds = promotions[(primary.hypothesis_id, pid)]
@@ -847,7 +1252,8 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
                            "case_fingerprint": accuse.case_fingerprint(c),
                            "missing_elements": accuse.missing_elements(c, people),
                            "checks": accuse.promotion_checks(c), "refusals": refusals, "promotable": not refusals,
-                           "promoted": key in promoted_keys and not refusals})
+                           "promoted": key in promoted_keys and not refusals,
+                           "severity": severities[f"{c.hypothesis_id}|{c.person_id}"]})
 
     # hypotheses
     scores = _scores(inv)
@@ -933,10 +1339,18 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
             "persons": persons, "supporting_evidence": supporting, "counter_evidence": counter,
             "gaps": list(dict.fromkeys(g for g in gaps if g)), "policy_refs": [],
             "disclosure_refs": disclosure, "delegation_refs": delegation,
+            **({"scheme_description": SCHEME_DESCRIPTIONS[h.scheme]} if h.scheme in SCHEME_DESCRIPTIONS else {}),
+            "_statuses": statuses,
         })
     hyp_rows.sort(key=lambda r: (-r["topsis_score"], r["hypothesis_id"]))
     for i, row in enumerate(hyp_rows, start=1):
         row["rank"] = i
+    severity_of: dict[str, tuple] = {}
+    for f in findings:
+        rank = (-BANDS.index(f["severity"]["band"]), -f["severity"]["documented_amount"] - f["severity"]["extent_amount"])
+        for c in finding_cases[f["finding_id"]]:
+            severity_of[c.hypothesis_id] = min(severity_of.get(c.hypothesis_id, rank), rank)
+    display_order(hyp_rows, severity_of)
     hyp_index = {r["hypothesis_id"]: r for r in hyp_rows}
 
     # entries
@@ -1045,6 +1459,14 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
     caps = [int(r["unit_cap"]) for r in _jsonl(state_dir / "steps.jsonl") if isinstance(r.get("unit_cap"), int)]
     cap = getattr(getattr(inv, "gateway", None), "unit_cap", 0) or (caps[-1] if caps else 0)
     culprits = max([int((r.get("response") or {}).get("culprits") or 0) for r in standing] or [0])
+    floor = max(culprits, len(findings), people_to_find(dataset, state_dir.parent) or 0)
+    budget = {"unit": "entries", "cap": max(cap, spent), "spent": spent, "control_spent": 0}
+    if floor > 0:
+        budget["floor"] = floor
+    metered = [_server_total(r.get("server_usage")) for r in pbc]
+    metered = [m for m in metered if isinstance(m, int)]
+    if metered:
+        budget["metered_units"] = max(metered)
     stage0 = _stage0(inv)
     company = ""
     staff_path = records.path_for("company/staff-directory.csv")
@@ -1059,8 +1481,7 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
         "step": max([r.step for r in requests] or [0]),
         "labels": {"company": company, "person_label": "Employee", "subject_label": "Counterparty",
                    "currency": _currency(records), "person_level": True},
-        "budget": {"unit": "entries", "cap": max(cap, spent), "spent": spent, "floor": max(culprits, len(findings)),
-                   "control_reserved": 0, "control_spent": 0},
+        "budget": budget,
         "stage0": stage0, "policies": _policies(records),
         "nodes": person_rows + [subject_rows[k] for k in sorted(subject_rows)],
         "edges": edge_rows, "entries": entry_rows, "hypotheses": hyp_rows,
@@ -1145,7 +1566,7 @@ def _events(inv, snapshot: dict, log_ctx: dict, existing: list[dict], approvals_
         stage0 = log_ctx["stage0"]
         out.append(({"type": "stage0", "entries": stage0["entries"], "parse_rate_by_source": stage0["parse_rate_by_source"],
                      "active_rules": stage0["active_rules"], "disabled_rules": stage0["disabled_rules"],
-                     "person_level": True}, first_ts))
+                     "person_level": True, "ledger_lines": stage0["ledger_lines"], "engine": ENGINE}, first_ts))
         per_rule: dict[str, set[str]] = {}
         for lead in inv.leads:
             per_rule.setdefault(lead.pattern, set()).update(lead.entry_ids)

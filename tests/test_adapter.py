@@ -353,7 +353,7 @@ def test_no_secret_or_absolute_path_is_exported(run):
 
 def test_server_serves_the_export_and_its_approval_is_what_the_sender_accepts(run):
     inv, out, _, _, pbc = run
-    app = create_app(out, out / "records", out / "documents", Settings(token="", gemini_keys=[]),
+    app = create_app(out, out / "records", out / "documents", Settings(token="", gemini_keys=[]), no_auth=True,
                      twofa_mode="offline")
     client = TestClient(app, base_url="http://127.0.0.1", raise_server_exceptions=False)
     snap = client.get("/snapshot").json()
@@ -481,7 +481,7 @@ def promote_body(cand, **kw):
 
 
 def client_for(out):
-    app = create_app(out, out / "records", out / "documents", Settings(token="", gemini_keys=[]), twofa_mode="offline")
+    app = create_app(out, out / "records", out / "documents", Settings(token="", gemini_keys=[]), no_auth=True, twofa_mode="offline")
     return TestClient(app, base_url="http://127.0.0.1", raise_server_exceptions=False)
 
 
@@ -578,3 +578,174 @@ def test_never_promotable_candidates_carry_their_refusals(run):
     assert r.status_code == 409 and r.json()["error"]["code"] == "not_promotable"
     # every strong candidate is listed (the fixture's own one too), with refusals when it lacks the basics
     assert strong in {c["person_id"] for c in data["candidates"]}
+
+
+# --- additions 2026-11-28: severity per case, display order, frontend keys ------------------------
+
+
+def test_every_finding_and_candidate_carries_its_severity(run):
+    inv, out, _, strong, _ = run
+    data = snapshot_of(out)
+    entries = {e["entry_id"]: e for e in data["entries"]}
+    rows = adapter._ledger(inv.db, sorted(entries))
+    items = [f["severity"] for f in data["findings"]] + [c["severity"] for c in data["candidates"]]
+    assert data["findings"] and data["candidates"] and len(items) == len(data["findings"]) + len(data["candidates"])
+    for f in data["findings"]:
+        assert f["severity"]["documented_entries"] == sorted(f["accusation"]["transaction_ids"])
+    for sev in items:
+        documented, further = sev["documented_entries"], sev["extent_entries"]
+        assert not set(documented) & set(further)
+        assert set(documented) | set(further) <= set(entries)  # every severity entry is in entries[]
+        once = adapter.counted_once({e: rows[e] for e in documented})
+        assert sev["documented_amount"] == round(sum(rows[e]["amount"] for e in once), 2)
+        assert sev["entry_count"] == len(set(documented) | set(further))
+        dates = sorted(rows[e]["date"] for e in documented + further)
+        assert (sev["period_first"], sev["period_last"]) == ((dates[0], dates[-1]) if dates else (None, None))
+        assert sev["band"] in adapter.BANDS and sev["band_basis"]
+        assert sev["exposure"] >= sev["documented_amount"]
+        assert sev["sentence"].startswith(f"Documented {sev['documented_amount']:,.2f} over {len(documented)} entr")
+
+
+def test_extent_entries_are_exactly_what_the_extent_sentence_counts(run):
+    inv, out, _, _, _ = run
+    data = snapshot_of(out)
+    facts = {f.fact_id: f for f in inv.facts}
+    built = {cases[0].person_id: cases for cases, _ in cli.ready_payloads(inv)}
+    for f in data["findings"]:
+        cases = built[f["person_id"]]
+        for c in cases:
+            for fact in c.component_facts:
+                facts.setdefault(fact.fact_id, fact)
+        text = accuse.extent_sentence(cases[0], inv.people, facts, f["accusation"]["transaction_ids"],
+                                      also=cases[1:], ledger=accuse.DbLedger(inv.db))
+        m = adapter.EXTENT_COUNT.search(text or "")
+        assert len(f["severity"]["extent_entries"]) == (int(m.group(1)) if m else 0)
+
+
+def test_the_extent_is_found_by_asking_the_extent_rule():
+    """A stand-in for accuse.extent_sentence's ledger use: two later pay entries of the same source are the extent."""
+    rows = {"A": {"entry_number": "A", "source": "Payroll", "posting_date": "2025-01-01"},
+            "B": {"entry_number": "B", "source": "Payroll", "posting_date": "2025-02-01"},
+            "C": {"entry_number": "C", "source": "Payroll", "posting_date": "2025-03-01"},
+            "D": {"entry_number": "D", "source": "Bank", "posting_date": "2025-03-01"}}
+    ledger = accuse.ListLedger(list(rows.values()))
+
+    class Fake:
+        def rows(self, ids):
+            return ledger.rows(ids)
+
+        def naming(self, token):
+            return list(rows.values())
+
+    import auditclue.accuse as acc
+
+    def sentence(case, people, by_id, cited, also=(), ledger=None):
+        sources = {r["source"] for r in ledger.rows(cited).values()}
+        extra = {r["entry_number"] for r in ledger.naming("x") if r["source"] in sources} - set(cited)
+        return f"Beyond these, the ledger shows {len(extra)} further entries of the same kind" if extra else ""
+
+    real = acc.extent_sentence
+    acc.extent_sentence = sentence
+    try:
+        assert adapter.extent_entries(None, None, {}, ["A"], (), Fake()) == ["B", "C"]
+        assert adapter.extent_entries(None, None, {}, [], (), Fake()) == []
+    finally:
+        acc.extent_sentence = real
+
+
+def test_money_is_counted_once_and_the_band_follows_the_companys_scale():
+    rows = {"INV": {"source": "Accounts Payable", "invoice_no": "INV-909549", "memo": "Ostmark inv INV-909549",
+                    "amount": 149.96},
+            "PAY": {"source": "Cash Disbursements", "invoice_no": "PAYREF-1", "memo": "AP pymt - inv INV-909549",
+                    "amount": 149.96},
+            "OTHER": {"source": "Accounts Payable", "invoice_no": "INV-1", "memo": "other", "amount": 10.0}}
+    assert adapter.counted_once(rows) == ["OTHER", "PAY"]
+    assert adapter._sum_once(rows) == 159.96
+    assert adapter.band_for(50, 100, None)[0] == "low"
+    assert adapter.band_for(500, 100, None)[0] == "medium"
+    assert adapter.band_for(5_000, 100, None)[0] == "high"
+    assert adapter.band_for(50_000, 100, None)[0] == "very_high"
+    assert adapter.band_for(50, 100, 40)[0] == "high"  # at least the person's own approval limit
+    assert adapter.band_for(500, 100, 40)[0] == "very_high"  # ten times it
+    assert adapter.band_for(50, None, None) == ("low", "50.00; no median entry or approval limit is known, so the "
+                                                       "band is low by default")
+    band, basis = adapter.band_for(500, 100, float("inf"))
+    assert band == "medium" and "approval limit" not in basis
+
+
+def test_display_order_puts_conclusions_first_and_cleared_last(run):
+    _, out, _, _, _ = run
+    data = snapshot_of(out)
+    hyps = sorted(data["hypotheses"], key=lambda h: h["display_order"])
+    assert [h["display_order"] for h in hyps] == list(range(1, len(hyps) + 1))
+    groups = [0 if h["state"] in ("ACCUSED", "APPROVED_FOR_SUBMISSION", "READY_FOR_REVIEW") else
+              2 if h["state"] == "CLEARED_FOR_HYPOTHESIS" else 1 for h in hyps]
+    assert groups == sorted(groups) and groups[0] == 0
+    assert all("_statuses" not in h for h in data["hypotheses"])
+    described = [h for h in data["hypotheses"] if h["scheme"] in adapter.SCHEME_DESCRIPTIONS]
+    assert described and all(h["scheme_description"] == adapter.SCHEME_DESCRIPTIONS[h["scheme"]] for h in described)
+
+
+def test_frontend_keys_quote_header_line_fields_budget_and_stage0(run):
+    from auditclue.contract import passage_found, record_text
+
+    inv, out, _, _, _ = run
+    data = snapshot_of(out)
+    docs = {d["document_id"]: d for d in data["documents"] if d["status"] == "served"}
+    refs = [e["ref"] for h in data["hypotheses"] for e in h["supporting_evidence"] + h["counter_evidence"]]
+    quoted = [r for r in refs if r["type"] == "field" and "quote" in r]
+    assert quoted
+    for r in quoted:
+        assert passage_found(r["quote"], record_text(out / "documents" / docs[r["document_id"]]["filename"]))
+    rows = [r for r in refs if r["type"] == "row" and r["file"].endswith(".csv")]
+    assert rows
+    for r in rows:
+        lines = (out / "records" / r["file"]).read_bytes().decode("utf-8").splitlines()
+        header = lines[r["header_line"]]
+        assert header and not lines[r["header_line"] - 1].strip() if r["header_line"] else header
+    with_fields = [d for d in docs.values() if d.get("fields")]
+    assert with_fields
+    facts = [f for f in inv.facts if not f.needs_review and not f.unverified_quote]
+    for d in with_fields:
+        assert len(d["fields"]) <= adapter.MAX_DOCUMENT_FIELDS
+        own = {((f.label or f.kind), (f.value or f.subject_name or "").strip()) for f in facts
+               if f.document_id == d["document_id"]}
+        assert all((x["field"], x["value"]) in own for x in d["fields"])
+    budget = data["budget"]
+    assert "control_reserved" not in budget and budget["floor"] == 6
+    assert budget["metered_units"] == max(r["server_usage"]["transaction_units"]
+                                          for r in adapter._jsonl(Path(inv.state_dir) / "pbc.jsonl"))
+    assert data["stage0"]["engine"] == "chDB, embedded ClickHouse" and "leads" in data["stage0"]["timings_seconds"]
+    stage0 = next(e for e in events_of(out) if e["type"] == "stage0")
+    assert stage0["ledger_lines"] == data["stage0"]["ledger_lines"] and stage0["engine"] == adapter.ENGINE
+
+
+def test_floor_is_omitted_when_no_number_is_known_and_a_brief_overrides_it(tmp_path):
+    assert adapter.people_to_find("final", None) == 20
+    (tmp_path / "brief.json").write_text('{"people_to_find": 18}', encoding="utf-8")
+    assert adapter.people_to_find("final", tmp_path) == 18
+    assert adapter.people_to_find("other", None) is None
+
+
+def test_header_line_rule(tmp_path):
+    path = tmp_path / "r.csv"
+    path.write_bytes(b"Record,Staff\r\nSource,\"A, Inc.\"\r\n\r\nPerson ID,Name\r\np-1,A\r\n")
+    assert adapter.header_line(path) == 3
+    path.write_bytes(b"path,kind\nx,y\n")
+    assert adapter.header_line(path) == 0
+
+
+def test_display_order_rule():
+    def row(hid, state, score, statuses=()):
+        return {"hypothesis_id": hid, "state": state, "topsis_score": score, "_statuses": set(statuses)}
+
+    rows = [row("H-open-low", "SUSPICION", 0.1, {"open"}), row("H-cleared", "CLEARED_FOR_HYPOTHESIS", 0.9, {"cleared"}),
+            row("H-ready-small", "READY_FOR_REVIEW", 0.0), row("H-ready-big", "READY_FOR_REVIEW", 0.0),
+            row("H-held", "SUSPICION", 0.8, {"held"}), row("H-strong", "SUSPICION", 0.0, {"strong_candidate"}),
+            row("H-accused", "ACCUSED", 0.0), row("H-approved", "APPROVED_FOR_SUBMISSION", 0.0),
+            row("H-open-high", "SUSPICION", 0.7, {"open"})]
+    adapter.display_order(rows, {"H-ready-big": (-3, -1000.0), "H-ready-small": (-1, -10.0)})
+    order = [r["hypothesis_id"] for r in sorted(rows, key=lambda r: r["display_order"])]
+    assert order == ["H-accused", "H-approved", "H-ready-big", "H-ready-small", "H-strong", "H-held", "H-open-high",
+                     "H-open-low", "H-cleared"]
+    assert all("_statuses" not in r for r in rows)

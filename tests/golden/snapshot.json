@@ -18,7 +18,8 @@
     "spent": 5,
     "floor": 6,
     "control_reserved": 30,
-    "control_spent": 1
+    "control_spent": 1,
+    "metered_units": 5
   },
   "stage0": {
     "ledger_lines": 107930,
@@ -52,7 +53,11 @@
           "asset_register"
         ]
       }
-    ]
+    ],
+    "engine": "chDB, embedded ClickHouse",
+    "timings_seconds": {
+      "leads": 20.6
+    }
   },
   "policies": [
     {
@@ -64,7 +69,8 @@
         "file": "company/authority-matrix.csv",
         "row": 3,
         "view_url": "/records/company/authority-matrix.csv",
-        "row_key": "controller"
+        "row_key": "controller",
+        "header_line": 4
       }
     },
     {
@@ -76,7 +82,8 @@
         "file": "company/authority-matrix.csv",
         "row": 6,
         "view_url": "/records/company/authority-matrix.csv",
-        "row_key": "purchasing_mgr"
+        "row_key": "purchasing_mgr",
+        "header_line": 4
       }
     },
     {
@@ -88,7 +95,8 @@
         "file": "policy/POL-PAY.html",
         "page": null,
         "passage": "Supplier invoices are paid on 30-day terms unless the supplier list states otherwise.",
-        "view_url": "/records/policy/POL-PAY.html"
+        "view_url": "/records/policy/POL-PAY.html",
+        "quote": "Supplier invoices are paid on 30-day terms unless the supplier list states otherwise."
       }
     },
     {
@@ -997,7 +1005,8 @@
             "page": 1,
             "field": "bank_account",
             "document_value": "…4471",
-            "registry_value": "…4471"
+            "registry_value": "…4471",
+            "quote": "ACCT-999900004471"
           }
         }
       ],
@@ -1010,7 +1019,9 @@
         "payment_terms_days"
       ],
       "disclosure_refs": [],
-      "delegation_refs": []
+      "delegation_refs": [],
+      "scheme_description": "A supplier that does not really exist, or is secretly controlled by an employee, bills for goods or services never delivered.",
+      "display_order": 3
     },
     {
       "hypothesis_id": "H-022",
@@ -1075,7 +1086,8 @@
             "file": "company/authority-matrix.csv",
             "row": 6,
             "view_url": "/records/company/authority-matrix.csv",
-            "row_key": "purchasing_mgr"
+            "row_key": "purchasing_mgr",
+            "header_line": 4
           }
         }
       ],
@@ -1087,7 +1099,9 @@
         "approval_limit:purchasing_manager"
       ],
       "disclosure_refs": [],
-      "delegation_refs": []
+      "delegation_refs": [],
+      "scheme_description": "One purchase is split into several smaller orders so each stays under an approval limit.",
+      "display_order": 4
     },
     {
       "hypothesis_id": "H-009",
@@ -1186,7 +1200,9 @@
       "gaps": [],
       "policy_refs": [],
       "disclosure_refs": [],
-      "delegation_refs": []
+      "delegation_refs": [],
+      "scheme_description": "Pay goes to someone who does not work there: a made-up person or a leaver still on the payroll.",
+      "display_order": 1
     },
     {
       "hypothesis_id": "H-070",
@@ -1268,7 +1284,8 @@
             "file": "delegations/all.csv",
             "row": 2,
             "view_url": "/records/delegations/all.csv",
-            "row_key": "Riley B. Examplestein (p-99905)"
+            "row_key": "Riley B. Examplestein (p-99905)",
+            "header_line": 7
           }
         }
       ],
@@ -1279,7 +1296,9 @@
       "disclosure_refs": [],
       "delegation_refs": [
         "EV-072"
-      ]
+      ],
+      "scheme_description": "An expense claim states more than the receipt shows, or claims cluster just under a limit.",
+      "display_order": 2
     },
     {
       "hypothesis_id": "H-060",
@@ -1349,7 +1368,9 @@
       "gaps": [],
       "policy_refs": [],
       "disclosure_refs": [],
-      "delegation_refs": []
+      "delegation_refs": [],
+      "scheme_description": "The same invoice is paid twice, sometimes into a different account.",
+      "display_order": 5
     },
     {
       "hypothesis_id": "H-040",
@@ -1405,7 +1426,9 @@
       ],
       "policy_refs": [],
       "disclosure_refs": [],
-      "delegation_refs": []
+      "delegation_refs": [],
+      "scheme_description": "Sales are booked in the wrong period, usually just before year-end, and reversed or credited just after.",
+      "display_order": 6
     },
     {
       "hypothesis_id": "H-031",
@@ -1473,7 +1496,8 @@
             "file": "disclosures/all.csv",
             "row": 2,
             "view_url": "/records/disclosures/all.csv",
-            "row_key": "2024-04-15"
+            "row_key": "2024-04-15",
+            "header_line": 7
           }
         },
         {
@@ -1487,7 +1511,8 @@
             "file": "policy/POL-PAY.html",
             "page": null,
             "passage": "Cleaning and facilities suppliers on weekly service contracts are paid within 7 days of invoice.",
-            "view_url": "/records/policy/POL-PAY.html"
+            "view_url": "/records/policy/POL-PAY.html",
+            "quote": "Cleaning and facilities suppliers on weekly service contracts are paid within 7 days of invoice."
           }
         }
       ],
@@ -1498,7 +1523,9 @@
       "disclosure_refs": [
         "EV-041"
       ],
-      "delegation_refs": []
+      "delegation_refs": [],
+      "scheme_description": "A supplier is paid unusually fast after it was set up or invoiced, which a supplier the payer controls would allow.",
+      "display_order": 7
     }
   ],
   "documents": [
@@ -1522,7 +1549,19 @@
       "status": "served",
       "parsed_by": "html",
       "sha256": "a60914b8b90f6f6c956725829e7ece9b83bd1179fc0375571033c61387556864",
-      "view_url": "/documents/doc-99990000000000000a01"
+      "view_url": "/documents/doc-99990000000000000a01",
+      "fields": [
+        {
+          "field": "Payee",
+          "value": "Mockvale Supply Co",
+          "page": null
+        },
+        {
+          "field": "Bank account",
+          "value": "ACCT-999900004471",
+          "page": null
+        }
+      ]
     },
     {
       "document_id": null,
@@ -1590,7 +1629,29 @@
         "at": "2026-11-28T09:18:40Z"
       },
       "external_status": "accused",
-      "accusation_id": "acc_9999a002"
+      "accusation_id": "acc_9999a002",
+      "severity": {
+        "documented_amount": 12600.0,
+        "documented_entries": [
+          "GJ-2025-0099201",
+          "GJ-2025-0099202",
+          "GJ-2025-0099203"
+        ],
+        "extent_amount": 0.0,
+        "extent_entries": [],
+        "gain_to_person": 12600.0,
+        "gain_basis": "payments into an account the documents tie to the person or their household",
+        "exposure": 12600.0,
+        "exposure_entry_count": 3,
+        "period_first": "2025-07-31",
+        "period_last": "2025-09-30",
+        "entry_count": 3,
+        "band": "medium",
+        "band_basis": "12,600.00 is 3.2 times the company's median entry of that source (3,900.00)",
+        "scale_source": "Payroll",
+        "median_entry": 3900.0,
+        "sentence": "Documented 12,600.00 over 3 entries (Jul–Sep 2025); the documents show 12,600.00 gained by the person."
+      }
     },
     {
       "finding_id": "F-004",
@@ -1627,7 +1688,31 @@
         "at": null
       },
       "external_status": "not_accused",
-      "accusation_id": null
+      "accusation_id": null,
+      "severity": {
+        "documented_amount": 39150.0,
+        "documented_entries": [
+          "GJ-2025-0099101",
+          "GJ-2025-0099102",
+          "GJ-2025-0099103",
+          "GJ-2025-0099104"
+        ],
+        "extent_amount": 0.0,
+        "extent_entries": [],
+        "gain_to_person": 39150.0,
+        "gain_basis": "payments into an account the documents tie to the person or their household",
+        "exposure": 39150.0,
+        "exposure_entry_count": 4,
+        "period_first": "2025-06-12",
+        "period_last": "2025-07-22",
+        "entry_count": 4,
+        "band": "high",
+        "band_basis": "39,150.00 is 9.3 times the company's median entry of that source (4,200.00) and 3.92 times the person's approval limit (10,000.00)",
+        "scale_source": "Accounts Payable",
+        "median_entry": 4200.0,
+        "approval_limit": 10000.0,
+        "sentence": "Documented 39,150.00 over 4 entries (Jun–Jul 2025); the documents show 39,150.00 gained by the person."
+      }
     },
     {
       "finding_id": "F-005",
