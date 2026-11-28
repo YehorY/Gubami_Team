@@ -838,45 +838,6 @@ def band_for(amount: float, median: float | None, limit: float | None) -> tuple[
     return BANDS[level], basis
 
 
-class _RecordingLedger:
-    """A cached view of a ledger that remembers every entry it returned."""
-
-    def __init__(self, ledger):
-        self.ledger, self.seen, self._rows, self._naming = ledger, set(), {}, {}
-
-    def rows(self, entry_ids):
-        key = tuple(sorted(set(entry_ids)))
-        if key not in self._rows:
-            self._rows[key] = self.ledger.rows(key)
-        self.seen |= set(self._rows[key])
-        return dict(self._rows[key])
-
-    def naming(self, token):
-        if token not in self._naming:
-            self._naming[token] = self.ledger.naming(token)
-        self.seen |= {r["entry_number"] for r in self._naming[token]}
-        return list(self._naming[token])
-
-
-def extent_entries(case, people, by_id: dict, cited: list[str], also, ledger) -> list[str]:
-    """The further entries `accuse.extent_sentence` counts, found by asking it (its rule is not repeated here): an
-    entry the ledger returned to it is in the extent exactly when citing it too lowers the sentence's count by one."""
-    from auditclue import accuse
-
-    if not cited:
-        return []
-    view = _RecordingLedger(ledger)
-
-    def count(ids: list[str]) -> int:
-        m = EXTENT_COUNT.search(accuse.extent_sentence(case, people, by_id, ids, also=also, ledger=view) or "")
-        return int(m.group(1)) if m else 0
-
-    n = count(list(cited))
-    if not n:
-        return []
-    return [e for e in sorted(view.seen - set(cited)) if count([*cited, e]) == n - 1]
-
-
 def _gain(cases, rows: dict[str, dict]) -> tuple[float | None, str | None]:
     """What the documents show the person gained: the gate's own claim excess, or the payments of the scheme entries
     the gate tied to an account of the person or their household (`arranged_routing`)."""
@@ -920,7 +881,7 @@ def case_severity(inv, cases: list, cited: list[str], by_id: dict, medians: dict
     people = inv.people
     primary, also = cases[0], list(cases[1:])
     cited = list(dict.fromkeys(cited))
-    extent = extent_entries(primary, people, by_id, cited, also, accuse.DbLedger(inv.db))
+    extent = accuse.extent_entries(primary, people, by_id, cited, also=also, ledger=accuse.DbLedger(inv.db))
     hyp_entries = list(dict.fromkeys(e for c in cases for e in c.hypothesis.entry_ids))
     rows = _ledger(inv.db, sorted(set(cited) | set(extent) | set(hyp_entries)))
     documented = {e: rows[e] for e in cited if e in rows}

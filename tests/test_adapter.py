@@ -661,35 +661,22 @@ def test_extent_entries_are_exactly_what_the_extent_sentence_counts(run):
         assert len(f["severity"]["extent_entries"]) == (int(m.group(1)) if m else 0)
 
 
-def test_the_extent_is_found_by_asking_the_extent_rule():
-    """A stand-in for accuse.extent_sentence's ledger use: two later pay entries of the same source are the extent."""
-    rows = {"A": {"entry_number": "A", "source": "Payroll", "posting_date": "2025-01-01"},
-            "B": {"entry_number": "B", "source": "Payroll", "posting_date": "2025-02-01"},
-            "C": {"entry_number": "C", "source": "Payroll", "posting_date": "2025-03-01"},
-            "D": {"entry_number": "D", "source": "Bank", "posting_date": "2025-03-01"}}
-    ledger = accuse.ListLedger(list(rows.values()))
+def test_the_extent_comes_from_accuse_extent_entries(run, monkeypatch):
+    """The adapter does not re-derive the extent: it shows what `accuse.extent_entries` returns (task 34 part B)."""
+    inv, out, _, _, _ = run
+    data = snapshot_of(out)
+    seen = []
 
-    class Fake:
-        def rows(self, ids):
-            return ledger.rows(ids)
+    def fake(case, people, by_id, cited, also=(), ledger=None):
+        seen.append(case.person_id)
+        return sorted(cited)[:1]  # an entry that is also documented: counted once
 
-        def naming(self, token):
-            return list(rows.values())
-
-    import auditclue.accuse as acc
-
-    def sentence(case, people, by_id, cited, also=(), ledger=None):
-        sources = {r["source"] for r in ledger.rows(cited).values()}
-        extra = {r["entry_number"] for r in ledger.naming("x") if r["source"] in sources} - set(cited)
-        return f"Beyond these, the ledger shows {len(extra)} further entries of the same kind" if extra else ""
-
-    real = acc.extent_sentence
-    acc.extent_sentence = sentence
-    try:
-        assert adapter.extent_entries(None, None, {}, ["A"], (), Fake()) == ["B", "C"]
-        assert adapter.extent_entries(None, None, {}, [], (), Fake()) == []
-    finally:
-        acc.extent_sentence = real
+    monkeypatch.setattr(accuse, "extent_entries", fake)
+    adapter.export(inv, out, force=True)
+    after = snapshot_of(out)
+    assert {f["person_id"] for f in data["findings"]} <= set(seen)  # candidates are rated the same way
+    for f in after["findings"]:
+        assert f["severity"]["extent_entries"] == sorted(f["accusation"]["transaction_ids"])[:1]
 
 
 def test_money_is_counted_once_and_the_band_follows_the_companys_scale():

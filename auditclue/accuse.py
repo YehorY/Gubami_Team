@@ -1461,13 +1461,14 @@ def _template(case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact], entri
     return _ids_once(_strip_unlisted(text, set(listed)))
 
 
-def extent_sentence(case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact], cited: list[str],
-                    also: Iterable[CaseFile] = (), ledger: LedgerLike | None = None) -> str:
+def _extent(case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact], cited: list[str],
+            also: Iterable[CaseFile] = (), ledger: LedgerLike | None = None) -> dict[str, tuple[str, str, set[str]]]:
     """How far the ledger shows the same thing beyond the cited entries, by scheme logic (not cited): for each
     record the person created or changed (a staff record by employee number, a supplier by name), the later
-    entries of the same ledger source as the cited ones, from the date of the person's act."""
+    entries of the same ledger source as the cited ones, from the date of the person's act. Per record:
+    (label, date of the act, further entries)."""
     if ledger is None or not cited:
-        return ""
+        return {}
     cases = [case, *also]
     sources = {r.get("source") for r in ledger.rows(cited).values() if r.get("source")}
     names = _id_names(people, cases, list(by_id.values()))
@@ -1498,6 +1499,20 @@ def extent_sentence(case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact],
                 continue
             old = further.get(record)
             further[record] = (label, min(since, old[1]) if old else since, extra | (old[2] if old else set()))
+    return further
+
+
+def extent_entries(case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact], cited: list[str],
+                   also: Iterable[CaseFile] = (), ledger: LedgerLike | None = None) -> list[str]:
+    """The further entries `extent_sentence` counts, sorted (task 34: one rule for the sentence and the adapter)."""
+    further = _extent(case, people, by_id, cited, also, ledger)
+    return sorted(set().union(*(v[2] for v in further.values()))) if further else []
+
+
+def extent_sentence(case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact], cited: list[str],
+                    also: Iterable[CaseFile] = (), ledger: LedgerLike | None = None) -> str:
+    """One sentence on how far the ledger shows the same thing beyond the cited entries (`extent_entries`)."""
+    further = _extent(case, people, by_id, cited, also, ledger)
     total = set().union(*(v[2] for v in further.values())) if further else set()
     if not total:
         return ""

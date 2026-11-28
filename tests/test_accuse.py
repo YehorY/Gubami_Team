@@ -949,6 +949,23 @@ def test_one_sentence_on_extent_from_the_ledger():
     assert not set(payload["transaction_ids"]) & {"PR-080", "PR-081", "PR-082", "PR-0000"}
 
 
+def test_extent_entries_are_the_entries_the_extent_sentence_counts():
+    case, facts, _, _ = judged_case()
+    rows = LEDGER_ROWS + [{"entry_number": f"PR-08{i}", "posting_date": f"2025-08-1{i}", "source": "Payroll",
+                           "document_number": f"PAYSLIP-8{i}", "memo": "Payroll employee 700004"} for i in range(3)]
+    by_id = {f.fact_id: f for f in facts}
+    for cited in ([GHOST_PAY], [GHOST_PAY, GHOST_PAY2], [GHOST_PAY, "PR-080"]):
+        entries = accuse.extent_entries(case, people(), by_id, cited, ledger=accuse.ListLedger(rows))
+        text = accuse.extent_sentence(case, people(), by_id, cited, ledger=accuse.ListLedger(rows))
+        assert entries == sorted(entries) and not set(entries) & set(cited)
+        assert not set(entries) & {"PR-0000", OTHER}  # before the act; another source
+        assert re.search(rf"the ledger shows {len(entries)} further entr", text), (cited, entries, text)
+    assert accuse.extent_entries(case, people(), by_id, [GHOST_PAY], ledger=accuse.ListLedger(rows)) == \
+        sorted(["PR-080", "PR-081", "PR-082", GHOST_PAY2])
+    assert accuse.extent_entries(case, people(), by_id, [], ledger=accuse.ListLedger(rows)) == []
+    assert accuse.extent_entries(case, people(), by_id, [GHOST_PAY]) == []
+
+
 # ------------------------------------------------------------------ task 19a: promotions never widen the rules
 
 
