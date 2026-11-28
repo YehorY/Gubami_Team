@@ -136,6 +136,7 @@ class HypContext:
     repetition: dict[tuple[str, str], set[str]] = field(default_factory=dict)  # (person, check) -> scheme entries
     motive_ids: set[str] = field(default_factory=set)
     motives: list = field(default_factory=list)  # route B targets (auditclue.motives.Motive or any MotiveLike)
+    motive_links: list = field(default_factory=list)  # auditclue.motives.MotiveLink: a lead's computed effect on a target
     ledger_rows: list[dict] = field(default_factory=list)
 
 
@@ -753,6 +754,34 @@ ACT_EVIDENCE = {"sent_message", "statement", "requested_by", "approved_by", "ove
 SIGNED_KINDS = {"approved_by", "received_by", "released_by", "counted_by", "requested_by", "sales_rep"}
 
 
+def _persons(value) -> set[str]:
+    return {p if isinstance(p, str) else _get(p, "person_id", "") for p in (value or [])} - {""}
+
+
+def _targets(ctx: HypContext, hyp, entries: set[str]):
+    """(summary, ref, persons, would_miss) for each target tied to this hypothesis: Task 16's MotiveLink (its
+    `missed_without`, for a lead of the hypothesis) joined to its Motive, or a plain MotiveLike object."""
+    by_id = {_get(m, "motive_id"): m for m in ctx.motives}
+    linked = set()
+    for link in ctx.motive_links:
+        if _get(link, "lead_id") not in set(hyp.lead_ids):
+            continue
+        motive = by_id.get(_get(link, "motive_id"))
+        if motive is None:
+            continue
+        linked.add(_get(link, "motive_id"))
+        summary = f"{_get(motive, 'kind', '')} {_get(motive, 'metric', '')} ({_get(motive, 'period', '')})".strip()
+        ref = f"{_get(motive, 'source_path', '')} {_get(motive, 'location', '')}; {_get(link, 'reasoning', '')}".strip()
+        yield summary, ref, _persons(_get(motive, "persons")), bool(_get(link, "missed_without", False))
+    for t in ctx.motives:
+        if _get(t, "motive_id") in linked or _get(t, "would_miss") is None:
+            continue  # a Motive without a computed link to this hypothesis says nothing about these entries
+        if not (set(_get(t, "lead_ids", []) or []) & set(hyp.lead_ids) or set(_get(t, "entry_ids", []) or []) & entries):
+            continue
+        summary = _get(t, "summary", "") or f"{_get(t, 'metric', 'target')} {_get(t, 'threshold', '')} ({_get(t, 'period', '')})"
+        yield summary, _get(t, "ref", {}), _persons(_get(t, "persons")), bool(_get(t, "would_miss"))
+
+
 def route_b(case: "CaseFile", ctx: HypContext, found: list[Component], reasons: dict[str, str]) -> list[Component]:
     """B2 target motive, B3 own decision and `held_true_document` knowledge (B1 and the other knowledge routes come
     from the cross-checks in `components`)."""
@@ -766,21 +795,16 @@ def route_b(case: "CaseFile", ctx: HypContext, found: list[Component], reasons: 
     entries = set(tie) | set(hyp.entry_ids)
     contra_docs = {d for c in contra for d in c.document_ids}
     # B2: a documented target the contradicted entries were needed to reach, tied to this person
-    for t in ctx.motives:
-        lead_ids, t_entries = set(_get(t, "lead_ids", []) or []), set(_get(t, "entry_ids", []) or [])
-        if not (lead_ids & set(hyp.lead_ids) or t_entries & entries):
+    for summary, ref, persons, would_miss in _targets(ctx, hyp, entries):
+        if pid not in persons:
             continue
-        if pid not in set(_get(t, "persons", []) or []):
+        if not would_miss:
+            reasons.setdefault("_motive_note", f"target {summary}: the threshold is met without these entries too "
+                                               f"(a narrow pass or headroom used is not a motive finding)")
             continue
-        summary = _get(t, "summary", "") or f"{_get(t, 'metric', 'target')} {_get(t, 'threshold', '')} in {_get(t, 'period', '')}"
-        if not _get(t, "would_miss", False):
-            reasons.setdefault("_motive_note", f"target {summary}: a pass without these entries too, or a narrow pass; "
-                                               f"not a motive finding")
-            continue
-        comp = Component(name="motive", route="target_motive", scheme_entry_ids=tie,
-                         summary=f"{who} certifies, is measured by or paid on {summary}; without the contradicted "
-                                 f"entries the threshold would have been missed ({_get(t, 'ref', {})})")
-        out.append(comp)
+        out.append(Component(name="motive", route="target_motive", scheme_entry_ids=tie,
+                             summary=f"{who} certifies, is measured by or paid on {summary}; without the contradicted "
+                                     f"entries the threshold would have been missed ({ref})"))
     for f in case.motive_facts:  # a caller-flagged statement is shown, but it is not a target finding
         if established(f):
             out.append(_comp("motive", "motive_fact", f"stated motive: \"{f.quote}\"", [f], []))

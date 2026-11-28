@@ -291,7 +291,7 @@ def build_cases(leads: list[Lead], facts: list[Fact], people: PeopleGraph, *,
                 mismatches: list | None = None, received: set[str] | None = None,
                 entry_people: dict[str, EntryPeople] | None = None, unavailable: dict[str, str] | None = None,
                 motive_fact_ids: set[str] | None = None, ledger_rows: list[dict] | None = None,
-                motives: list | None = None) -> list[CaseFile]:
+                motives: list | None = None, motive_links: list | None = None) -> list[CaseFile]:
     """One case per (person, hypothesis), already assessed.
 
     `mismatches`: `auditclue.crosschecks.Mismatch` objects (or MismatchRef), see `run_crosschecks`.
@@ -301,6 +301,8 @@ def build_cases(leads: list[Lead], facts: list[Fact], people: PeopleGraph, *,
     `motive_fact_ids`: facts the caller flags as motive (board papers, covenants, incentives).
     `motives`: route-B targets (Task 16's `auditclue.motives.Motive`, or any object/dict with motive_id, persons,
     lead_ids/entry_ids, would_miss, metric, threshold, period, ref); see `auditclue.gate.MotiveLike`.
+    `motive_links`: `auditclue.motives.MotiveLink`s (`link_leads`): B2 needs `missed_without` for a lead of the
+    hypothesis and the person among the motive's persons (certifies, measured by, paid on).
     `ledger_rows`: ledger entries ({entry_number, memo, amount, posting_date}) to find repayments, refunds,
     voids and reversals of a contradicted amount (see `load_ledger_rows`).
     """
@@ -322,7 +324,7 @@ def build_cases(leads: list[Lead], facts: list[Fact], people: PeopleGraph, *,
         ctx = HypContext(related=list(result.facts.values()), facts=by_id, mismatches=hyp.mismatches,
                          all_mismatches=refs, people=people, entry_people=entry_people or {},
                          repetition=repetition, motive_ids=motive_ids, index=index, ledger_rows=list(ledger_rows or []),
-                         motives=list(motives or []))
+                         motives=list(motives or []), motive_links=list(motive_links or []))
         gaps = list(result.gaps) + [f"{e}: {reason} (a missing document is a gap, not evidence)"
                                     for e, reason in (unavailable or {}).items() if e in hyp.entry_ids]
         motives = [f for f in facts if f.fact_id in motive_ids]  # the caller vouches for their relevance

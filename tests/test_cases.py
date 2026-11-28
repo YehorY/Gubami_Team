@@ -14,6 +14,7 @@ from pydantic import BaseModel
 from auditclue.cases import (
     EntryPeople,
     EvidenceItem,
+    MismatchRef,
     answer_counter,
     build_cases,
     counter_check,
@@ -1442,3 +1443,48 @@ def test_employee_payee_with_a_held_personnel_file_and_no_household_link_is_read
 
     assert case.status == "ready", case.reasons
     assert not case.document_requests
+
+
+def real_targets(lead_id, missed_without=True, role="paid_on"):
+    from auditclue.motives import Motive, MotiveLink, MotivePerson
+
+    motive = Motive(motive_id="M-cov-1", kind="covenant", metric="EBITDA / interest", direction="min", threshold=3.0,
+                    reported=3.05, headroom=0.05, period="FY2025", persons=[MotivePerson(person_id=MANAGER, role=role)],
+                    driver="profit", source_path="records/covenant_certificate.csv", location="row 2")
+    link = MotiveLink(lead_id=lead_id, motive_id="M-cov-1", kind="covenant", metric="EBITDA / interest", period="FY2025",
+                      effect=120000.0, base=None, reported=3.05, reported_without=2.8 if missed_without else 3.02,
+                      threshold=3.0, direction="min", missed_without=missed_without, headroom_used=0.6,
+                      attached=True, reasoning="without the lead the covenant would be missed")
+    return [motive], [link]
+
+
+@needs_pc
+def test_route_b_reads_task16_motive_and_link_objects():
+    plain = b_scheme("period_shift", "instruction", motive=False)
+    ld_id = of(plain, MANAGER).hypothesis.lead_ids[0]
+    facts = list({f.fact_id: f for c in plain for f in c.supporting + c.component_facts}.values())
+    motives, links = real_targets(ld_id)
+    cases = build_cases([Lead(lead_id=ld_id, pattern="period_shift", entry_ids=B_ENTRIES, counterparties=[],
+                              candidate_person_ids=[MANAGER, CLERK], proving_document_kinds=[], strength=0.7,
+                              innocent_checks=[], summary="x")],
+                        facts, staff([OPERATOR_DISCLOSURE]), received=received(facts), motives=motives, motive_links=links,
+                        mismatches=[MismatchRef.of(m) for m in of(plain, MANAGER).hypothesis.mismatches])
+    case = of(cases, MANAGER)
+
+    assert case.status == "ready", case.reasons
+    assert routes(case, "motive") == {"target_motive"}
+
+
+@needs_pc
+def test_route_b_headroom_used_without_a_miss_is_not_a_motive():
+    plain = b_scheme("period_shift", "instruction", motive=False)
+    ld_id = of(plain, MANAGER).hypothesis.lead_ids[0]
+    facts = list({f.fact_id: f for c in plain for f in c.supporting + c.component_facts}.values())
+    motives, links = real_targets(ld_id, missed_without=False)
+    cases = build_cases([Lead(lead_id=ld_id, pattern="period_shift", entry_ids=B_ENTRIES, counterparties=[],
+                              candidate_person_ids=[MANAGER, CLERK], proving_document_kinds=[], strength=0.7,
+                              innocent_checks=[], summary="x")],
+                        facts, staff([OPERATOR_DISCLOSURE]), received=received(facts), motives=motives, motive_links=links,
+                        mismatches=[MismatchRef.of(m) for m in of(plain, MANAGER).hypothesis.mismatches])
+
+    assert of(cases, MANAGER).status == "strong_candidate"
