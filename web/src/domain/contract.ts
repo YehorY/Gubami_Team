@@ -1,4 +1,4 @@
-// Frontend contract v0.2. Field names are frozen by the contract; do not rename.
+// Frontend contract v0.3 (every 0.3 key is optional; a 0.2 snapshot is still valid). Field names are frozen by the contract; do not rename.
 // The executable version is auditclue/contract.py; tests/golden holds files that pass it.
 
 export type State =
@@ -27,6 +27,11 @@ export interface Ref {
   field?: string;
   document_value?: string | null;
   registry_value?: string | null;
+  /** 0.3: where a `row` or `passage` ref's records file can be opened (GET /records/{path}). */
+  view_url?: string;
+  /** 0.3: first cell of the referenced row, to check the right row is highlighted. `row` is the
+   *  1-based data row after the header, not counting the preamble block at the top of the CSV. */
+  row_key?: string;
 }
 
 export interface Policy {
@@ -58,7 +63,8 @@ export interface Edge {
   entry_count: number;
   total_amount: number;
   state: State;
-  hidden_links: { type: string; evidence_id?: string }[];
+  /** 0.3: `declared` missing or false means the link is hidden; a declared link speaks for the person. */
+  hidden_links: { type: string; evidence_id?: string; declared?: boolean; declared_on?: string }[];
 }
 
 export interface EntryLine {
@@ -74,6 +80,8 @@ export interface Entry {
   source?: string;
   subject_id?: string;
   invoice_no?: string | null;
+  /** 0.3: the ledger's Memo column, verbatim. */
+  memo?: string | null;
   amount: number;
   preparer_id?: string | null;
   approver_id?: string | null;
@@ -107,7 +115,13 @@ export interface Hypothesis {
     duration_days: number | null;
     flagged_entry_count: number;
   };
-  persons: { person_id: string; roles: string[] }[];
+  persons: {
+    person_id: string;
+    roles: string[];
+    /** 0.3: one plain sentence; never set for a person with a finding on this hypothesis. */
+    not_responsible_reason?: string;
+    not_responsible_evidence_ids?: string[];
+  }[];
   supporting_evidence: Evidence[];
   counter_evidence: Evidence[];
   gaps: string[];
