@@ -7,7 +7,9 @@ value shows, or an amount column whose decimal separator no value shows stops th
 nothing is guessed. A human answers through the environment:
 
 - AUDIT_CLUE_LEDGER_COLUMNS='{"memo": "Buchungstext", "source": ""}' maps a meaning to a header ("" = absent);
-- AUDIT_CLUE_DATE_ORDER=dmy|mdy, AUDIT_CLUE_DECIMAL=.|, settle an order or separator the data does not show.
+- AUDIT_CLUE_DATE_ORDER=dmy|mdy, AUDIT_CLUE_DECIMAL=.|, settle an order or separator the data does not show;
+- AUDIT_CLUE_AMOUNT_SIGNS=as_written|credits_negative|signed settles how one amount column's signs read when the
+  entries' balance does not show it (task 52).
 
 What was mapped and detected (and the evidence) is printed and written to state/ingest_summary.json. Malformed
 values (a non-date, a non-amount, a line number that is no number) fail loudly with samples.
@@ -96,6 +98,9 @@ REQUIRED = ("entry_number", "posting_date", "account", "memo", "source")
 OVERRIDE_COLUMNS = "AUDIT_CLUE_LEDGER_COLUMNS"
 OVERRIDE_DATE_ORDER = "AUDIT_CLUE_DATE_ORDER"
 OVERRIDE_DECIMAL = "AUDIT_CLUE_DECIMAL"
+OVERRIDE_SIGNS = "AUDIT_CLUE_AMOUNT_SIGNS"  # task 52: as_written | credits_negative | signed
+SIGN_CONVENTIONS = ("as_written", "credits_negative", "signed")
+SIGN_BALANCE_SHARE = 0.95  # of the entries that tell the readings apart, the share that must balance
 SUMMARY_FILE = "ingest_summary.json"
 DELIMITERS = (",", ";", "\t", "|")
 LEDGER_FILES = ("ledger.csv.gz", "ledger.csv")
@@ -388,16 +393,81 @@ class LedgerLayout:
         self.mapping, self.report = map_ledger_columns(self.header, override_map)
         self.formats = _detect(db, ledger, self.header, self.delimiter, self.mapping)
         self.credits_negated = False
+
+    def decide_signs(self, db: chs.Session) -> None:
+        """After _check_ledger (a malformed value is named first): settle the sign convention (task 52)."""
+        self.formats.update(self._sign_convention(db))
         if "side" in self.mapping and "amount" in self.mapping and not {"debit", "credit"} <= set(self.mapping):
-            # task 46: a signed amount next to a side column. Credits all written as negatives (some exports repeat
-            # the side in the sign): a credit is minus the value. Otherwise the sign is the line's own (a reversal
-            # keyed on the original side with a negative amount stays negative there).
-            value, credit_side = self.amount("amount"), self.credit_side()
-            row = _query_json(db, f"SELECT countIf({credit_side} AND {value} > 0) AS pos, "  # nosec B608 # headers via _ident, values via _quote
-                                  f"countIf({credit_side} AND {value} < 0) AS neg FROM {self.source()} {self.settings()}")
-            self.credits_negated = int(row["pos"]) == 0 and int(row["neg"]) > 0
             self.formats["side_sign"] = ("credits written as negative amounts" if self.credits_negated
                                          else "amounts signed per line, on the side given")
+
+    def _sign_convention(self, db: chs.Session) -> dict:
+        """Task 52: how a single amount column's signs read, decided by the one evidence that cannot be confused:
+        entries balance (per entry, debits = credits). With a side column, two readings exist — `as_written` (the
+        amount on its side; a negative is a reversal on that side) and `credits_negative` (credits written as
+        negative amounts) — and the one under which at least SIGN_BALANCE_SHARE of the entries that tell them apart
+        balance is taken. Without a side column a signed amount (+ debit, - credit) must balance the same way.
+        Otherwise ingest stops and names AUDIT_CLUE_AMOUNT_SIGNS. Debit/credit columns: the balance is reported."""
+        entry = f"trimBoth({self.col('entry_number')})"
+        given = (os.environ.get(OVERRIDE_SIGNS) or "").strip().lower()
+        if given and given not in SIGN_CONVENTIONS:
+            raise ValueError(f"{OVERRIDE_SIGNS}={given!r}: expected one of {', '.join(SIGN_CONVENTIONS)}")
+        two_columns = {"debit", "credit"} <= set(self.mapping)
+        if two_columns:
+            d, c = (f"ifNull({self.amount(m)}, toDecimal64(0, 2))" for m in ("debit", "credit"))
+        else:
+            v = f"ifNull({self.amount('amount')}, toDecimal64(0, 2))"
+            if self.col("side"):
+                cs = self.credit_side()
+                d, c = f"if({cs}, toDecimal64(0, 2), {v})", f"if({cs}, {v}, toDecimal64(0, 2))"
+            else:
+                d, c = f"if({v} > 0, {v}, toDecimal64(0, 2))", f"if({v} < 0, -{v}, toDecimal64(0, 2))"
+        # a: debits = credits as written; b: debits = minus the credit-side amounts (credits written negative)
+        row = _query_json(db, "SELECT count() AS n, countIf(d = c) AS a, countIf(d = -c) AS b, "  # nosec B608 # headers via _ident, values via _quote
+                              "countIf(d = c AND d = -c) AS both, arraySlice(arraySort(groupArrayIf(e, d != c)), 1, 5) AS not_a, "
+                              "arraySlice(arraySort(groupArrayIf(e, d != -c)), 1, 5) AS not_b FROM (SELECT e, "
+                              f"sum(dl) AS d, sum(cl) AS c FROM (SELECT {entry} AS e, {d} AS dl, {c} AS cl FROM "
+                              f"{self.source()} {self.settings()}) GROUP BY e)")
+        n, a, b, both = (int(row[k]) for k in ("n", "a", "b", "both"))
+        tell = n - both  # entries balanced under both readings (all zero) tell nothing
+        a_only, b_only = a - both, b - both
+
+        def share(k: int) -> str:
+            return f"{k} of {tell} entries balance"
+
+        if two_columns:
+            unbalanced = "" if a_only == tell else ", not e.g. " + ", ".join(row["not_a"])
+            return {"sign_convention": "debit_credit_columns", "sign_evidence": f"{share(a_only)}{unbalanced}"}
+        if not self.col("side"):
+            evidence = f"{share(a_only)} with + as debit and - as credit"
+            if given == "signed":
+                return {"sign_convention": "signed", "sign_evidence": f"{evidence}; given by {OVERRIDE_SIGNS}=signed"}
+            if tell == 0 or a_only >= SIGN_BALANCE_SHARE * tell:
+                return {"sign_convention": "signed", "sign_evidence": evidence}
+            raise parsing.FormatUnclear(
+                f"ledger column {self.mapping['amount']!r}: one amount column and no side column, but only {evidence} "
+                f"(e.g. not {', '.join(row['not_a'])}); the amounts may be unsigned or the side column "
+                f"unnamed. Name the side column with {OVERRIDE_COLUMNS}='{{\"side\": \"<header>\"}}', or, if + debit / "
+                f"- credit is right, set {OVERRIDE_SIGNS}=signed")
+        evidence = (f"{share(a_only)} with amounts as written on their side, {share(b_only)} with credits written "
+                    f"as negative amounts")
+        if given in ("as_written", "credits_negative"):
+            chosen, evidence = given, f"{evidence}; given by {OVERRIDE_SIGNS}={given}"
+        elif tell == 0:
+            chosen = "as_written"  # no credit-side amount: both readings load the same values
+        elif a_only >= SIGN_BALANCE_SHARE * tell:
+            chosen = "as_written"
+        elif b_only >= SIGN_BALANCE_SHARE * tell:
+            chosen = "credits_negative"
+        else:
+            raise parsing.FormatUnclear(
+                f"ledger columns {self.mapping['amount']!r}/{self.mapping['side']!r}: the signs do not say which "
+                f"convention the export uses — {evidence} (not balanced as written e.g. "
+                f"{', '.join(row['not_a'])}; with credits negative e.g. {', '.join(row['not_b'])}). "
+                f"Look at a few entries and set {OVERRIDE_SIGNS}=as_written (each amount on its side, a negative is a "
+                f"reversal) or {OVERRIDE_SIGNS}=credits_negative (credits written as negative amounts)")
+        self.credits_negated = chosen == "credits_negative"
+        return {"sign_convention": chosen, "sign_evidence": evidence}
 
     def source(self) -> str:
         return _ledger_source(self.path, self.header)
@@ -632,6 +702,8 @@ def _print_summary(summary: dict) -> None:
         lines.append(f"  also matched {meaning}, not used: " + ", ".join(repr(h) for h in headers))
     lines.append(f"  dates ({ledger['date_column']!r}): {ledger['date_format']} - {ledger['date_evidence']}")
     lines.append(f"  amounts: decimal {ledger['decimal']!r} - {ledger['decimal_evidence']}")
+    if ledger.get("sign_convention"):
+        lines.append(f"  signs: {ledger['sign_convention']} - {ledger['sign_evidence']}")
     for table, info in summary["records"].items():
         parts = [info["file"]]
         if info.get("found_by"):
@@ -660,6 +732,7 @@ def ingest(dataset: str, *, summary: dict | None = None) -> dict[str, int]:
     try:
         layout = LedgerLayout(db, ledger)
         _check_ledger(db, layout)
+        layout.decide_signs(db)
         _drop_all_tables(db)
         _load_ledger(db, layout)
         _build_entries(db)
