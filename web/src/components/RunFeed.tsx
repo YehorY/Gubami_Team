@@ -34,11 +34,13 @@ interface Props {
   live: boolean;
   /** Why the run ended, from `run_end`; null while it runs or if it never said. */
   stopReason: string | null;
+  /** Units requested so far, as the backend counts them. */
+  spent: number;
   current: number;
   onStep: (index: number) => void;
 }
 
-export function RunFeed({ steps, live, stopReason, current, onStep }: Props) {
+export function RunFeed({ steps, live, stopReason, spent, current, onStep }: Props) {
   // Variant 3 ("calm"): the step card opens on demand.
   const [open, setOpen] = useState(false);
   const step = steps[current];
@@ -55,7 +57,7 @@ export function RunFeed({ steps, live, stopReason, current, onStep }: Props) {
             ? "no steps"
             : live
               ? "● live · new steps arrive here"
-              : `${stopReason ? `stopped: ${humanize(stopReason)}` : "finished"} · ${steps.length} steps · scrub back to any step`}
+              : `${stopReason ? `stopped: ${humanize(stopReason)}` : "finished"} · ${steps.length} steps · ${spent} ${spent === 1 ? "unit" : "units"} requested · scrub back to any step`}
         </span>
         <button type="button" className={smallButton} disabled={current <= 0} onClick={() => onStep(current - 1)}>
           ← Back

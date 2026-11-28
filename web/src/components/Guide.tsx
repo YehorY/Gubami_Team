@@ -76,7 +76,7 @@ const STEPS: Step[] = [
       "The floor is the fewest units possible: every accusation must cite at least one requested document.",
       "Nothing you click on the board requests a document. Looking is free.",
     ],
-    where: "Budget tile in the header",
+    where: "Run feed at the bottom, and Data health in the header",
     Scene: BudgetScene,
   },
   {

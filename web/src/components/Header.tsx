@@ -42,7 +42,6 @@ export function Header({ snapshot, backend }: { snapshot: Snapshot; backend: Bac
   const [healthOpen, setHealthOpen] = useState(false);
   const { budget, stage0, labels } = snapshot;
   const practice = snapshot.profile !== "final";
-  const share = (n: number) => `${Math.min(100, budget.cap > 0 ? (n / budget.cap) * 100 : 0)}%`;
   const percent = (rate: number) => `${(rate * 100).toFixed(1).replace(/\.0$/, "")}%`;
 
   return (
@@ -69,30 +68,6 @@ export function Header({ snapshot, backend }: { snapshot: Snapshot; backend: Bac
           </div>
         </div>
         <div className="flex-1" />
-        <div className="flex flex-none items-center gap-3.5 rounded-md border-[1.5px] border-ink px-4 py-[7px]">
-          <span className="font-mono text-5xl leading-none font-semibold tracking-[-.02em]">
-            {budget.spent}
-          </span>
-          <div className="flex flex-col gap-1">
-            <span className="text-[19px] font-medium">
-              spent · floor {budget.floor} · cap {budget.cap}
-            </span>
-            <div className="relative h-[7px] w-[250px] bg-line">
-              <div className="absolute inset-y-0 left-0 bg-ink" style={{ width: share(budget.spent) }} />
-              <div
-                className="absolute -inset-y-[3px] w-0.5 bg-ink2"
-                style={{ left: share(budget.floor) }}
-                title={`floor ${budget.floor}`}
-              />
-            </div>
-            <span className="text-[12.5px] text-ink2">
-              budget in {budget.unit} · control requests{" "}
-              <strong className="font-semibold text-ink">
-                {budget.control_spent} of {budget.control_reserved}
-              </strong>
-            </span>
-          </div>
-        </div>
         <Link
           href="/guide"
           className="flex-none rounded-[5px] border border-line2 bg-surface px-2.5 py-1.5 text-[12.5px] text-ink2"
@@ -120,6 +95,20 @@ export function Header({ snapshot, backend }: { snapshot: Snapshot; backend: Bac
                   <span className="font-mono">{percent(rate)}</span>
                 </div>
               ))}
+            </div>
+            <div className="flex justify-between border-t border-line pt-2">
+              <span>Documents requested, in {budget.unit}</span>
+              <span className="font-mono font-semibold">{budget.spent}</span>
+            </div>
+            <div className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-[3px] text-ink2">
+              <span>Fewest possible: one per accusation</span>
+              <span className="font-mono">{budget.floor}</span>
+              <span>Our own ceiling</span>
+              <span className="font-mono">{budget.cap}</span>
+              <span>Control requests on unflagged entries</span>
+              <span className="font-mono">
+                {budget.control_spent} of {budget.control_reserved}
+              </span>
             </div>
             <div className="flex justify-between border-t border-line pt-2">
               <span>Active rules</span>

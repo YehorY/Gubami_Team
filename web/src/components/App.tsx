@@ -118,6 +118,7 @@ export function App() {
         steps={steps}
         live={live}
         stopReason={typeof end?.stop_reason === "string" ? end.stop_reason : null}
+        spent={snapshot.budget.spent}
         current={Math.min(stepIndex ?? steps.length - 1, steps.length - 1)}
         onStep={setStepIndex}
       />
