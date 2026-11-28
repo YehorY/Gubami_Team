@@ -71,7 +71,7 @@ export function formatRef(ref: Ref | null | undefined): string {
  */
 export function nextBatch(snapshot: Snapshot) {
   return snapshot.findings.filter(
-    (f) => f.review.decision === "approved" && f.external_status === "not_accused" && !f.authorization,
+    (f) => f.review.decision === "approved" && f.external_status !== "accused" && !f.authorization,
   );
 }
 

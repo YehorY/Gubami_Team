@@ -64,7 +64,8 @@ from auditclue.contract import (
 
 ROLE_ORDER = ("preparer", "approver", "beneficiary", "interested_party")
 STATE_RANK = {"UNFLAGGED": 0, "CLEARED_FOR_HYPOTHESIS": 1, "SUSPICION": 2, "EVIDENCE_REQUESTED": 2,
-              "READY_FOR_REVIEW": 3, "APPROVED_FOR_SUBMISSION": 4, "ACCUSED": 5, "WITHDRAWN": 5}
+              "READY_FOR_REVIEW": 3, "APPROVED_FOR_SUBMISSION": 4, "ACCUSED": 5,
+              "WITHDRAWN": 2.5}  # task 46: an active finding on the same hypothesis outranks a withdrawn one
 MANUAL_REASON = "Requested outside the investigation loop (no selection reason was recorded)."
 EMPLOYEE_ID_PROBLEM = re.compile(r"^finding (?P<fid>\S+): accusation\.employee_id (?P<eid>'[^']*'|\"[^\"]*\") != person_id$")
 ABSOLUTE_PATH = re.compile(r"(?<![\w.:/-])/(?:home|tmp|Users|root|var|etc|mnt|private)/|\b[A-Za-z]:\\\\")
@@ -639,6 +640,19 @@ def _promotions(out_dir: Path, run_id: str, notes: list[str]) -> dict:
     except Exception as exc:  # noqa: BLE001 - fails closed, like the approvals
         notes.append(f"approvals.jsonl promotions not used: {type(exc).__name__}")
         return {}
+
+
+def _approved_after(out_dir: Path, run_id: str, since: str) -> set[str]:
+    """Task 46: fingerprints a server authorisation approved after a withdrawal at `since` (the sender's rule,
+    `accuse.approvals_after`); a damaged file approves nothing (the note is written by `_approved_fingerprints`)."""
+    from auditclue import accuse
+
+    path = out_dir / "approvals.jsonl"
+    try:
+        approvals = accuse.load_approvals(approvals_path=path, run_id=run_id) if path.exists() else []
+    except Exception:  # noqa: BLE001 - fails closed
+        return set()
+    return {a.fingerprint for a in accuse.approvals_after(approvals, since)}
 
 
 def _standing(dataset: str) -> list[dict]:
@@ -1304,10 +1318,12 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
         gone = _accusation_of(withdrawn, pid, person.employee_no if person else "", payload["name"]) \
             if sent is None else None
         response = (sent or gone or {}).get("response") or {}
+        since = accuse.last_withdrawal(dataset, primary, payload) if gone is not None else None
         if sent is not None:
             state = "ACCUSED"
-        elif gone is not None:
-            state = "WITHDRAWN"
+        elif gone is not None:  # task 46: approved again after the withdrawal, it waits to be sent once more
+            state = "APPROVED_FOR_SUBMISSION" if since and fingerprint in _approved_after(Path(out_dir), run_id, since) \
+                else "WITHDRAWN"
         elif fingerprint in approved:
             state = "APPROVED_FOR_SUBMISSION"
         else:
@@ -1326,6 +1342,8 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
             "accusation_id": response.get("accusation_id") if sent is not None or gone is not None else None,
             "severity": severities[pid],
         }
+        if gone is not None and _ts(since):  # task 46: only decisions recorded after this count (server and sender)
+            finding["withdrawn_at"] = _ts(since)
         cleared = not_to_blame(payload["reasoning"], pid, people, ctx)
         if cleared:  # task 40: the people the text clears, with its sources, for the board
             finding["not_to_blame"] = cleared

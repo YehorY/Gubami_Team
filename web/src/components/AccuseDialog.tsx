@@ -99,7 +99,7 @@ export function AccuseDialog({ snapshot, backend, run, onClose }: Props) {
 
   const authorized = findings.filter(
     (f) =>
-      f.external_status === "not_accused" &&
+      f.external_status !== "accused" &&
       (f.authorization || result?.accusations.some((a) => a.finding_id === f.finding_id && /authorized/.test(a.status))),
   );
   const title =

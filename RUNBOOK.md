@@ -251,8 +251,11 @@ is skipped and named. If a send times out, do not resend blindly: run the same c
   A request must name an accusation we sent, for the finding it names; others are printed as `refused`. Run
   `export` afterwards (or let the loop export) and the UI shows the accusation as `withdrawn`.
 
-- A withdrawn person is **not re-sent** by a later `--send` on an approval from before the withdrawal; it needs a server
-  authorisation recorded after it (in practice the UI no longer offers one for that finding in this run).
+- A withdrawn person is **not re-sent** by a later `--send` on an approval from before the withdrawal. To accuse them
+  again (task 46): `export` (the finding shows `withdrawn`, its old approval gone), the auditor reads the current text
+  and approves it again in the UI, then OTP and authorise as usual (the hypothesis turns `APPROVED_FOR_SUBMISSION`);
+  `accuse final --send ... --approvals out/final/approvals.jsonl` sends it once. Only approvals recorded after the
+  withdrawal count, on the server and in the sender; a `--approved` preview file never does.
 - Never run against the live API before Sunday. The first live DELETE is on the Final: after it, check
   `GET /api/final/accuse` by hand that the accusation is gone (or marked withdrawn).
 

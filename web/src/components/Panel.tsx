@@ -700,7 +700,7 @@ function noFindingLines(snapshot: Snapshot, h: Hypothesis, findings: Finding[]):
 }
 
 const canReviewLater = (f: Finding, backend: Backend) =>
-  f.verification_status === "passed" && f.external_status === "not_accused" && !backend.readOnly;
+  f.verification_status === "passed" && f.external_status !== "accused" && !backend.readOnly;
 
 /** The auditor's one action on a case, kept at the top where it cannot be missed. */
 function Decision(props: {

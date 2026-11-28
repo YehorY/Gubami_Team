@@ -2406,7 +2406,7 @@ def check_send(dataset: str, payload: dict, case: CaseFile, *, also: Iterable[Ca
     approvals = list(approvals)
     since = last_withdrawal(dataset, case, payload, ignore=replaced)
     if since is not None:  # task 34: an approval from before the withdrawal never re-sends the person
-        approvals = [a for a in approvals if a.source == "server" and _later(a.at, since)]
+        approvals = approvals_after(approvals, since)
     approval = approved_for(payload, case, also, approvals)
     if approval is None and since is not None:
         raise AccuseRefused(f"{payload.get('name')}: their accusation was withdrawn at {since}; they are accused again "
@@ -2603,6 +2603,12 @@ def _later(a: str, b: str) -> bool:
         return x > y
     except (TypeError, ValueError):
         return False
+
+
+def approvals_after(approvals: Iterable[Approval], since: str) -> list[Approval]:
+    """Task 46: the server authorisations recorded after a withdrawal at `since` (a preview file never counts). The
+    one rule for the sender (`check_send`), the export (`adapter`) and the server (`api._after_withdrawal`)."""
+    return [a for a in approvals if a.source == "server" and _later(a.at, since)]
 
 
 def _withdraw_meta(record: dict, extra: dict) -> dict:

@@ -387,3 +387,65 @@ def test_cli_send_executes_the_requests_before_building_any_payload(cli_org, tmp
     monkeypatch.setattr(cli, "_investigation", investigation)
     with pytest.raises(Stop):
         cli.main(["accuse", "final", "--send", "--approvals", str(path), "--allow-final", "--confirm"])
+
+
+# ------------------------------------------------------------------ task 46: the whole cycle, server and sender agree
+
+
+def test_task46_approve_send_withdraw_approve_again_send_once(tmp_path, data_dir):
+    """approve -> send -> withdraw -> (the old approval never counts again) -> a fresh explicit approval of the
+    current text on the server -> sent once more -> never a third time while it stands."""
+    import shutil
+    import time
+
+    import test_api as tapi
+    from auditclue import adapter
+
+    org = Organiser()
+    case, payload, _ = ta.ready_payload()
+    case.hypothesis_id, case.person_id = "H-021", "p-99901"  # the golden snapshot's open finding F-004
+    run_dir = tmp_path / "run"
+    shutil.copytree(tapi.GOLDEN, run_dir, ignore=shutil.ignore_patterns("__pycache__", "*.py", "approvals*.jsonl"))
+    snap = json.loads((run_dir / "snapshot.json").read_text(encoding="utf-8"))
+    snap["profile"] = snap["dataset"] = "final"
+    finding = next(f for f in snap["findings"] if f["finding_id"] == "F-004")
+    finding["accusation"] = {k: payload[k] for k in ("name", "employee_id", "transaction_ids", "document_ids",
+                                                     "reasoning")}
+    tapi.write_snapshot_dict(run_dir, snap)
+    clock = tapi.Clock(time.time() - 120)
+    client = tapi.make_client(run_dir, clock)
+
+    def authorise():
+        assert client.post("/findings/F-004/review", json={"decision": "approved", "reason": None}).status_code == 200
+        code = client.post("/accusations/otp", json={"finding_ids": ["F-004"]})
+        assert code.status_code == 200, code.text
+        r = client.post("/accusations", json={"finding_ids": ["F-004"], "otp_code": code.json()["offline_code"]})
+        assert r.status_code == 202 and r.json()["accusations"][0]["status"] == "authorized", r.text
+
+    def send():
+        source = accuse.ApprovalSource(approvals_path=run_dir / "approvals.jsonl", run_id=snap["run_id"])
+        return accuse.send("final", payload, SETTINGS, case=case, approvals=source, allow_final=True, confirm=True,
+                           accept_offline_approval=True, transport=org.transport)
+
+    authorise()
+    assert send()["accusation_id"] == "acc-1"
+    assert [r["status"] for r in withdraw(org)] == ["withdrawn"]
+    with pytest.raises(accuse.AccuseRefused, match="recorded after that withdrawal"):
+        send()  # the approval from before the withdrawal never re-sends the person
+
+    # the next export: the finding is withdrawn, with the time of the withdrawal the sender uses
+    since = accuse.last_withdrawal("final", case, payload)
+    finding |= {"external_status": "withdrawn", "accusation_id": "acc-1", "withdrawn_at": adapter._ts(since)}
+    acc = next(a for a in snap["accusations"] if a["finding_id"] == "F-004")
+    acc |= {"accusation_id": "acc-1", "status": "withdrawn", "sent_at": adapter._ts(since)}
+    tapi.write_snapshot_dict(run_dir, snap)
+    clock.t = time.time() + 5
+    view = next(f for f in client.get("/snapshot").json()["findings"] if f["finding_id"] == "F-004")
+    assert view["review"]["decision"] is None and view.get("authorization") is None  # the old decision is void
+    r = client.post("/accusations/otp", json={"finding_ids": ["F-004"]})
+    assert r.status_code == 409 and r.json()["error"]["code"] == "not_approved"  # explicit approval first
+    authorise()
+    assert send()["accusation_id"] == "acc-2"
+    with pytest.raises(accuse.AccuseRefused, match="standing accusation"):
+        send()  # sendable once
+    assert org.methods().count("POST") == 2

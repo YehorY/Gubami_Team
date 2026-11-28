@@ -110,6 +110,20 @@ def _iso(epoch: float) -> str:
     return datetime.fromtimestamp(epoch, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _after_withdrawal(at: str, f: Any) -> bool:
+    """Task 46: a review or authorisation row counts for a withdrawn finding only when recorded after the withdrawal
+    (`withdrawn_at`), the same rule as the sender's (`accuse.check_send`); always True for any other finding."""
+    since = getattr(f, "withdrawn_at", None)
+    if f.external_status != "withdrawn" or not since:
+        return f.external_status != "withdrawn"  # withdrawn with no time: nothing recorded can be shown to follow it
+    try:
+        a, b = (datetime.fromisoformat(str(t).replace("Z", "+00:00")) for t in (at, since))
+        a, b = (t if t.tzinfo else t.replace(tzinfo=timezone.utc) for t in (a, b))
+        return a > b
+    except (TypeError, ValueError):
+        return False
+
+
 def mask_phone(number: str) -> str:
     """A phone number for display and logs: only its last two digits (none for a short number)."""
     digits = re.sub(r"\D", "", number)
@@ -621,7 +635,8 @@ class _State:
 
     def authorization(self, f: Finding) -> AccusationAuthorizedRow | None:
         row = self.auth.get(f.finding_id)
-        if row is None or row.fingerprints.get(f.finding_id) != fingerprint(f) or not self.after_promotion(f, row):
+        if row is None or row.fingerprints.get(f.finding_id) != fingerprint(f) or not self.after_promotion(f, row) \
+                or not _after_withdrawal(row.at, f):
             return None
         return row
 
@@ -986,15 +1001,16 @@ def create_app(
 
     def effective_review(f: Finding, state: _State | None) -> Review:
         if state is None or f.review.decision is not None or f.verification_status != "passed" \
-                or f.external_status != "not_accused":
+                or f.external_status == "accused":
             return f.review
         row = state.reviews.get(f.finding_id)
-        if row is None or row.fingerprint != fingerprint(f) or not state.after_promotion(f, row):
+        if row is None or row.fingerprint != fingerprint(f) or not state.after_promotion(f, row) \
+                or not _after_withdrawal(row.at, f):
             return f.review
         return Review(decision=row.decision, reason=row.reason, at=row.at)
 
     def finding_view(f: Finding, state: _State | None, review: Review | None = None) -> dict[str, Any]:
-        auth = state.authorization(f) if state is not None and f.external_status == "not_accused" else None
+        auth = state.authorization(f) if state is not None and f.external_status != "accused" else None
         update: dict[str, Any] = {"review": review or effective_review(f, state), "fingerprint": fingerprint(f)}
         if auth is not None:
             update["authorization"] = FindingAuthorization(status="authorized", batch_id=auth.batch_id, at=auth.at,
@@ -1014,7 +1030,7 @@ def create_app(
                                                      "or replaced; it waits for the next export.")
 
     def check_approved(f: Finding, state: _State) -> None:
-        if f.external_status != "not_accused":
+        if f.external_status == "accused":  # task 46: a withdrawn finding can be approved and authorised again
             raise ApiError(409, "already_accused", f"Finding {f.finding_id} has already been accused.")
         if f.verification_status != "passed":
             raise ApiError(409, "not_verified", f"Finding {f.finding_id} has not passed verification.")
@@ -1117,7 +1133,7 @@ def create_app(
             f = find(snap, finding_id)
             if f.verification_status != "passed":
                 raise ApiError(409, "not_verified", f"Finding {finding_id} has not passed verification.")
-            if f.review.decision is not None or f.external_status != "not_accused":
+            if f.review.decision is not None or f.external_status == "accused":
                 raise ApiError(409, "already_decided", f"Finding {finding_id} was already decided in this run.")
             current = fingerprint(f)
             if body.fingerprint is not None and body.fingerprint != current:
@@ -1378,7 +1394,7 @@ def create_app(
             for f in snap.findings:
                 auth = state.authorization(f)
                 if f.promoted and f.hypothesis_id == hypothesis_id and f.person_id == body.person_id \
-                        and f.external_status == "not_accused" and auth is not None:
+                        and f.external_status != "accused" and auth is not None:
                     s.append(AuthorizationRevokedRow(**row_base(), run_id=snap.run_id, type="authorization_revoked",
                                                      finding_id=f.finding_id, fingerprint=fingerprint(f),
                                                      batch_id=auth.batch_id, reason=f"promotion revoked: {reason}"))

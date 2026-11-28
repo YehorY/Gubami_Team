@@ -148,7 +148,7 @@ export function Header({ snapshot, backend, view, onView, onOpenTray }: Props) {
   const percent = (rate: number) => `${(rate * 100).toFixed(1).replace(/\.0$/, "")}%`;
   // Authorised findings wait for the pipeline; they never go into the next batch again.
   const approved = nextBatch(snapshot).length;
-  const waiting = snapshot.findings.filter((f) => f.authorization && f.external_status === "not_accused").length;
+  const waiting = snapshot.findings.filter((f) => f.authorization && f.external_status !== "accused").length;
   const sent = snapshot.accusations.filter((a) => a.status === "sent" || a.status === "withdrawn").length;
   const quiet = "flex-none rounded-md border border-line2 bg-surface px-2.5 py-1.5 text-sm text-ink2";
 

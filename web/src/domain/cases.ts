@@ -67,7 +67,7 @@ export function caseGroup(snapshot: Snapshot, h: Hypothesis): CaseGroupId {
       const findings = ownFindings(snapshot, h);
       // A case merged into another hypothesis's finding has nothing to decide here.
       if (findings.length === 0 && carriedBy(snapshot, h).length > 0) return "merged";
-      if (findings.some((f) => f.authorization || (f.review?.decision === "approved" && f.external_status === "not_accused"))) {
+      if (findings.some((f) => f.authorization || (f.review?.decision === "approved" && f.external_status !== "accused"))) {
         return "approved";
       }
       if (findings.length > 0 && findings.every((f) => f.review?.decision === "rejected")) return "open";

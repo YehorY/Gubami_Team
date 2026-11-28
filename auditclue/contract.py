@@ -521,6 +521,9 @@ class Finding(_Model):
     review: Review
     external_status: ExternalStatus
     accusation_id: str | None
+    # task 46: on a withdrawn finding, when the person's latest accusation was withdrawn: only review and authorisation
+    # rows recorded after it count (the finding can be approved again, explicitly, and sent once more)
+    withdrawn_at: Timestamp | None = None
     fingerprint: Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")] | None = None  # API overlay
     authorization: FindingAuthorization | None = None  # API overlay
     # task 19a: a strong candidate an auditor promoted (absent on every finding the gate made ready)

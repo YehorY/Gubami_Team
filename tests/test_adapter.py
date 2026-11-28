@@ -8,6 +8,7 @@ import hashlib
 import json
 import socket
 import threading
+from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
@@ -417,8 +418,9 @@ def test_server_serves_the_export_and_its_approval_is_what_the_sender_accepts(ru
 
 
 def test_a_withdrawn_accusation_shows_as_withdrawn_in_the_next_export(run):
-    """Task 34: after the organisers withdrew an accusation we sent, the snapshot says so, the run log carries the
-    withdrawal, and the server refuses to approve or withdraw that finding again."""
+    """Task 34: after the organisers withdrew an accusation we sent, the snapshot says so and the run log carries the
+    withdrawal. Task 46: the finding can be approved again, explicitly and after the withdrawal, and the next export
+    shows it approved for submission (the decision from before the withdrawal never counts)."""
     inv, out, _, _, _ = run
     cases, payload = cli.ready_payloads(inv)[0]
     pid = cases[0].person_id
@@ -437,6 +439,7 @@ def test_a_withdrawn_accusation_shows_as_withdrawn_in_the_next_export(run):
     Snapshot.model_validate(data)
     f = next(x for x in data["findings"] if x["person_id"] == pid)
     assert f["external_status"] == "withdrawn" and f["accusation_id"] == "acc-w-1"
+    assert f["withdrawn_at"] == "2026-11-29T12:00:00Z"  # task 46: the time the sender's rule uses
     row = next(a for a in data["accusations"] if a["finding_id"] == f["finding_id"])
     assert row["status"] == "withdrawn" and row["accusation_id"] == "acc-w-1" and row["sent_at"]
     assert next(h for h in data["hypotheses"] if h["hypothesis_id"] == f["hypothesis_id"])["state"] == "WITHDRAWN"
@@ -447,12 +450,24 @@ def test_a_withdrawn_accusation_shows_as_withdrawn_in_the_next_export(run):
         EVENT_ADAPTER.validate_python(line)
     adapter.export(inv, out)  # idempotent: no second withdrawal event
     assert sum(1 for e in events_of(out) if e["type"] == "withdrawal") == 1
+    after = datetime(2026, 11, 29, 13, 0, tzinfo=UTC).timestamp()  # task 46: the auditor approves after it
     client = TestClient(create_app(out, out / "records", out / "documents", Settings(token="", gemini_keys=[]),
-                                   no_auth=True, twofa_mode="offline"), base_url="http://127.0.0.1")
+                                   no_auth=True, twofa_mode="offline", clock=lambda: after),
+                        base_url="http://127.0.0.1")
     served = next(x for x in client.get("/snapshot").json()["findings"] if x["finding_id"] == f["finding_id"])
     r = client.post(f"/findings/{f['finding_id']}/review", headers=JSON,
                     json={"decision": "approved", "reason": None, "fingerprint": served["fingerprint"]})
-    assert r.status_code == 409
+    assert r.status_code == 200, r.text
+    code = client.post("/accusations/otp", headers=JSON, json={"finding_ids": [f["finding_id"]]}).json()
+    r = client.post("/accusations", headers=JSON,
+                    json={"finding_ids": [f["finding_id"]], "otp_code": code["offline_code"]})
+    assert r.status_code == 202, r.text
+    adapter.export(inv, out)
+    data = snapshot_of(out)
+    f = next(x for x in data["findings"] if x["person_id"] == pid)
+    assert f["external_status"] == "withdrawn"  # until it is sent again
+    assert next(h for h in data["hypotheses"] if h["hypothesis_id"] == f["hypothesis_id"])["state"] == \
+        "APPROVED_FOR_SUBMISSION"
 
 
 # --- the loop and the CLI call the same export ---------------------------------------------------
