@@ -831,3 +831,157 @@ def split_orders_under_limit(ctx: Context) -> list[Mismatch]:
                                       scheme_entries=[e for o in cluster for d in o.docs for e in ctx.doc_entries(d)],
                                       person_components={pid: {"benefit": bool(ties) and not delegated}}))
     return found
+
+
+# --- B3: a signed count the movement records do not support ------------------------------------------
+
+B3 = "count_not_supported"
+COUNT_FLOOR_SHARE = 0.05  # a count gain counts from 5% of book ...
+COUNT_FLOOR_AMOUNT = Decimal("100.00")  # ... and 100.00 at unit cost
+COUNT_IQR_FACTOR = 3.0  # and above Q3 + 3 IQR of the relative count variances of all held count lines
+COUNT_POPULATION_MIN = 10
+RECOUNT_DAYS = 120
+COUNT_TOPIC = ({"count", "counted", "counts", "variance", "recount", "stock"},)
+
+
+def _count_lines(ctx: Context) -> list[dict]:
+    """Every held count line: {doc, ref, day, site, counters, item, book, counted, cost, fact, entries}."""
+    out = []
+    for doc in {f.document_id for f in ctx.by_kind.get("counted_by", [])}:
+        facts = ctx.doc_facts(doc)
+        counters = [f for f in facts if f.kind == "counted_by" and ctx.resolve(f)]
+        day = next((d for f in facts if f.kind == "date" and not f.details and (d := fact_date(f))), None)
+        site = next((f.value for f in facts if f.kind == "field" and not f.details and SITE_KEY.search(f.label or "")
+                     and f.value), "")
+        ref = next((f.counterparty for f in counters if f.counterparty), doc)
+        for f in facts:
+            d = f.details
+            if not d or f.kind != "line":
+                continue
+            ik = _key(d, ITEM_KEY)
+            bk = next((k for k in d if BOOK_KEY.search(k) and QTY_KEY.search(k)), None)
+            ck = next((k for k in d if COUNTED_KEY.search(k) and QTY_KEY.search(k)), None)
+            cost_k = _key(d, PRICE_KEY, NOT_PRICE_KEY)
+            book, counted = (_first_number(d.get(bk)) if bk else None), (_first_number(d.get(ck)) if ck else None)
+            if not ik or book is None or counted is None:
+                continue
+            out.append({"doc": doc, "ref": ref, "day": day, "site": site, "counters": counters, "item": d[ik].strip(),
+                        "book": book, "counted": counted, "cost": to_amount(d.get(cost_k)) if cost_k else None,
+                        "fact": f, "entries": ctx.doc_entries(doc)})
+    return out
+
+
+def _site_match(count_site: str, row_site: str) -> bool:
+    return bool(row_site) and re.search(r"(^|[^0-9A-Za-z])" + re.escape(row_site) + r"($|[^0-9A-Za-z])",
+                                        count_site or "", re.I) is not None
+
+
+def _count_knowledge(ctx: Context, pid: str, line: dict) -> list:
+    """The counter's own adjustment (ledger preparer or a change of the adjustment entry), or a message to the counter
+    about the count tied to its entry."""
+    out = []
+    for e in line["entries"]:
+        for f in ctx.by_kind.get("changed_by", []):
+            if ctx.resolve(f) == pid and e in f.entry_ids:
+                out.append(f)
+    for f in ctx.by_kind.get("statement", []):
+        if set(f.entry_ids) & set(line["entries"]) and ctx._addressee(f) == pid and ctx.resolve(f) != pid \
+                and words_about(f, COUNT_TOPIC):
+            out.append(f)
+    return out
+
+
+def words_about(fact, topic) -> bool:
+    from auditclue.crosschecks.base import about
+    return about(f"{fact.quote or ''} {fact.value or ''}", topic)
+
+
+def _preparers(ctx: Context, entries: list[str]) -> set[str]:
+    if ctx.ledger is None or not entries:
+        return set()
+    listed = ", ".join(ctx.ledger._q(e) for e in entries)
+    return {r["preparer_id"].strip() for r in ctx.ledger._query(
+        f"SELECT preparer_id FROM entries WHERE entry_number IN ({listed})") if (r.get("preparer_id") or "").strip()}
+
+
+@crosscheck(B3, needs=(("counted_by",),),
+            summary="A signed count above book for an item at a site that the held movement records do not support.")
+def count_not_supported(ctx: Context) -> list[Mismatch]:
+    """A count line counted above book beyond the floors and beyond the spread of all held count variances, while the
+    held movement listing covering the item shows no receipt at that site booked soon after the count; a later
+    recount that takes the gain back clears it. The counter is a candidate only with their own adjustment or a
+    message telling them."""
+    lines = _count_lines(ctx)
+    if not lines:
+        return []
+    rel = sorted(abs(float((x["counted"] - x["book"]) / x["book"])) for x in lines if x["book"] > 0
+                 and x["counted"] != x["book"])
+    bar = COUNT_FLOOR_SHARE
+    if len(rel) >= COUNT_POPULATION_MIN:
+        q1, q3 = rel[len(rel) // 4], rel[(3 * len(rel)) // 4]
+        bar = max(bar, q3 + COUNT_IQR_FACTOR * (q3 - q1))
+    else:
+        ctx.note(B3, f"only {len(rel)} held count lines with a variance: the spread of normal variances is not known, "
+                     f"the floor {COUNT_FLOOR_SHARE:.0%} alone is used")
+    ix = _index(ctx)
+    rows, covered = ix.movements(), ix.covered()
+    found = []
+    for x in lines:
+        gain = x["counted"] - x["book"]
+        if gain <= 0 or x["book"] <= 0 or x["day"] is None:
+            continue
+        share = float(gain / x["book"])
+        value = gain * (x["cost"] or Decimal(0))
+        if share < bar or (x["cost"] is not None and value < COUNT_FLOOR_AMOUNT):
+            continue
+        later = [y for y in lines if y["item"] == x["item"] and y["site"] == x["site"] and y["day"] and x["day"]
+                 < y["day"] <= x["day"] + timedelta(days=RECOUNT_DAYS) and y["counted"] <= x["counted"] - gain / 2]
+        if later:
+            continue  # a later documented recount takes the gain back
+        listings = [doc for doc, items in covered.items() if x["item"] in items]
+        spans = [(min(ds), max(ds)) for doc in listings
+                 if (ds := [r["day"] for r in rows if r["doc"] == doc and r["day"]])]
+        covering = [doc for doc, (lo, hi) in zip(listings, spans) if lo <= x["day"] <= hi]
+        late = [r for r in rows if r["item"] == x["item"] and RECEIPT_MOVE.search(r["kind"]) and r["day"]
+                and x["day"] <= r["day"] <= x["day"] + timedelta(days=COUNT_LATE_RECEIPT_DAYS)
+                and (not r["site"] or _site_match(x["site"], r["site"])) and (r["qty"] or 0) >= gain]
+        if late:
+            continue  # goods counted before their receipt was booked
+        counters = {ctx.resolve(f) for f in x["counters"]}
+        preparers = _preparers(ctx, x["entries"])
+        persons, context, cited = [], [], [x["fact"]] + x["counters"]
+        for pid in sorted(counters):
+            knew = _count_knowledge(ctx, pid, x)
+            own = pid in preparers
+            if knew or own:
+                persons.append((pid, "counted_by"))
+                cited += knew
+            else:
+                context.append((pid, "counted_by"))
+        context += [(p, "prepared_adjustment") for p in sorted(preparers - counters)]
+        text = (f"Count {x['ref']} on {x['day']} ({x['site'] or 'site not stated'}) records {x['counted']} of "
+                f"{x['item']} against a book quantity of {x['book']}: {gain} more ({share:.1%}"
+                + (f", {money(value)} at unit cost" if x["cost"] is not None else "")
+                + f"; normal count variances in the held sheets stay below {bar:.1%})")
+        if covering:
+            text += (f"; the held movement listing {covering[0]} covering {x['item']} shows no receipt at that site "
+                     f"within {COUNT_LATE_RECEIPT_DAYS} days after the count that would explain it")
+            severity = Severity(contradiction=min(1.0, 0.4 + share))
+        else:
+            text = ("Unresolved: " + text + f"; no held movement listing covers {x['item']} on that date, so whether "
+                                            f"the stock is there is not shown")
+            severity = Severity(conduct=0.3)
+        if persons:
+            text += "; " + ", ".join(ctx.describe(p) for p, _ in persons) + (
+                " signed the count and prepared or was told about the adjustment")
+        else:
+            text += "; no document shows the counter knew or made the adjustment, so no candidate"
+        m = ctx.mismatch(B3, cited, text + ".", severity, INNOCENT_COUNT, persons=persons, context=context,
+                         auto_persons=False, doc_context=False, counterparties=[x["ref"], x["item"]],
+                         scheme_entries=x["entries"],
+                         person_components={p: {"knowledge": bool(persons)} for p, _ in persons})
+        if not covering:
+            m.severity_components["unresolved"] = "stock movement listing for the item not held"
+            m.severity_components["request_entry_id"] = next(iter(x["entries"]), None)
+        found.append(m)
+    return found

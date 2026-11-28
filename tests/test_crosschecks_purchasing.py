@@ -453,3 +453,81 @@ def test_delegation_to_the_approver_explains_it():
                     "valid_to": "2025-06-30", "scope": "purchasing"}]
     m = run(split(), B4, people=graph(delegations=delegations))[0][0]
     assert m.severity_hint <= 0.35
+
+
+# --- B3: a count the movements do not support ---------------------------------------------------
+
+B3 = "count_not_supported"
+
+
+def count_sheet(ref, entry, day, rows, counter="p-26", site="North bay (BAY-3), 1 Mill Lane"):
+    doc, e = f"d-sc-{ref}", (entry,)
+    facts = [F(doc, "date", "Counted on", kind_of="stock_count_sheet", entries=e, cp=ref, value=day, day=day),
+             F(doc, "field", "Site", kind_of="stock_count_sheet", entries=e, cp=ref, value=site),
+             F(doc, "counted_by", "Counted by", kind_of="stock_count_sheet", entries=e, name=NAME[counter], pid=counter,
+               cp=ref)]
+    for i, (item, book, counted, cost) in enumerate(rows, 1):
+        facts.append(F(doc, "line", "Item", kind_of="stock_count_sheet", entries=e, cp=ref, value=item,
+                       loc=f"lines 1 row {i}", details={"Item": item, "Book quantity": str(book),
+                                                         "Counted quantity": str(counted), "Unit cost": cost}))
+    return facts
+
+
+NORMAL = [(f"NB-{k}", 1000, 1000 + (k % 5) - 2, "10.00") for k in range(12)]  # small honest variances
+
+
+def movements(rows, items=("KB-3",)):
+    facts = [F("d-mv2", "field", "Filter", kind_of="stock_movements", entries=("E81",), cp="MV2",
+               value="item=" + ",".join(items))]
+    for i, (day, kind, site, item, qty, ref) in enumerate(rows):
+        facts.append(F("d-mv2", "line", "Date", kind_of="stock_movements", entries=("E81",), cp="MV2", value=day,
+                       day=day, loc=f"table 1 row {i}", details={"Date": day, "Movement": kind, "Site": site,
+                                                                  "Item": item, "Quantity": str(qty), "Document": ref}))
+    return facts
+
+
+SPAN = [("2025-02-01", "receipt", "BAY-3", "KB-3", 40, "PO-41"), ("2025-05-20", "shipment", "BAY-3", "KB-3", 30, "SO-9")]
+
+
+def inflated(extra=()):
+    return count_sheet("SC-1", "E81", "2025-03-31", NORMAL + [("KB-3", 100, 160, "20.00")]) + movements(SPAN) + list(extra)
+
+
+def test_count_above_book_without_receipts_is_a_contradiction_without_candidate():
+    found, _ = run(inflated(), B3)
+    assert len(found) == 1
+    m = found[0]
+    assert m.severity_components["contradiction"] > 0
+    assert m.persons == [] and "p-26" in m.context_persons
+
+
+def test_counter_told_about_the_variance_is_the_candidate():
+    told = said("p-27", "The count variance on KB-3 at BAY-3 looks far too high, please recount.", "E81",
+                to="Petra N. Holm (p-26)")
+    m = run(inflated([told]), B3)[0][0]
+    assert m.persons == ["p-26"]
+    assert m.person_components["p-26"]["knowledge"] is True
+    assert m.person_components["p-26"]["benefit"] is False
+
+
+def test_later_recount_correcting_the_gain_is_quiet():
+    recount = count_sheet("SC-2", "E82", "2025-04-20", [("KB-3", 160, 101, "20.00")])
+    assert run(inflated(recount), B3)[0] == []
+
+
+def test_receipt_booked_just_after_the_count_explains_it():
+    late = movements(SPAN + [("2025-04-02", "receipt", "BAY-3", "KB-3", 60, "PO-77")])
+    facts = count_sheet("SC-1", "E81", "2025-03-31", NORMAL + [("KB-3", 100, 160, "20.00")]) + late
+    assert run(facts, B3)[0] == []
+
+
+def test_without_a_movement_listing_it_is_unresolved():
+    facts = count_sheet("SC-1", "E81", "2025-03-31", NORMAL + [("KB-3", 100, 160, "20.00")])
+    m = run(facts, B3)[0][0]
+    assert m.severity_components["unresolved"]
+    assert m.severity_components["conduct_only"] is True and m.severity_hint <= 0.3
+
+
+def test_a_gain_inside_the_normal_count_spread_is_quiet():
+    facts = count_sheet("SC-1", "E81", "2025-03-31", NORMAL + [("KB-3", 1000, 1003, "20.00")]) + movements(SPAN)
+    assert run(facts, B3)[0] == []
