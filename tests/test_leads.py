@@ -963,3 +963,40 @@ def test_no_system_dominated_band_gives_a_note(tmp_path_factory):
 def test_manual_approval_band_skips_without_approver_column(tmp_path_factory):
     _, skipped, _ = run(tmp_path_factory, "ALTER TABLE entries DROP COLUMN approver_id")
     assert "manual_approval_band" in skipped
+
+
+# ---------------------------------------------------------------- task 21: per-entry flags
+
+
+def test_fast_payment_flags_the_invoice_whose_payment_was_fast(result):
+    (lead,) = leads_of(result, "fast_payment")
+    assert list(lead.flagged_entry_ids) == ["AP-0105"]  # the invoice, not its payment entry
+    assert "CD-0105" in lead.flagged_entry_ids["AP-0105"] and "day" in lead.flagged_entry_ids["AP-0105"]
+
+
+def test_a_lead_without_per_entry_flags_has_an_empty_mapping(result):
+    (lead,) = leads_of(result, "split_under_limit")
+    assert lead.flagged_entry_ids == {}
+
+
+def test_manual_approval_band_flags_every_exception_also_below_significance(monkeypatch):
+    from auditclue.leads import manual_approval_band as mab
+
+    rows = [{"supplier_id": "supplier-077", "supplier_name": "Quillmoor Gears Ltd",
+             "exceptions": [("AP-7701", "2025-03-01", 900.0, "p-010", "p-011", "GOODS", 1000.0)]},
+            {"supplier_id": "supplier-012", "supplier_name": "Brindle Valves Co",
+             "exceptions": [("AP-1201", "2025-02-01", 300.0, "p-012", "p-011", "GOODS", 1000.0),
+                            ("AP-1202", "2025-02-03", 700.0, "p-012", "p-011", "GOODS", 1000.0)]}]
+    monkeypatch.setattr(mab, "query_rows", lambda db, sql: rows)
+    monkeypatch.setattr(mab, "source_roles", lambda db: None)
+    monkeypatch.setattr(mab, "_sql", lambda db, roles, limits: "")
+
+    class People:
+        def limits(self):
+            return []
+
+    flags = mab.entry_flags(None, People())
+    assert [f["entry_id"] for f in flags] == ["AP-1202", "AP-1201", "AP-7701"]  # by supplier, largest first
+    assert {f["finder"] for f in flags} == {"manual_approval_band"}
+    assert flags[0]["target"] == "Brindle Valves Co (supplier-012)"
+    assert "p-012" in flags[0]["reason"]

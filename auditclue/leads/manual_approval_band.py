@@ -138,7 +138,27 @@ def _lead(r: dict, tested: int, shares: dict[str, float], people: PeopleGraph) -
         counterparties=[counterparty_label(r["supplier_id"], r["supplier_name"])],
         candidate_person_ids=ids, proving_document_kinds=PROVING, strength=round(score, 4),
         innocent_checks=INNOCENT, summary=summary, subject=f"approver {top}" if tied else None,
+        flagged_entry_ids=flags(r),
     )
+
+
+def flags(r: dict) -> dict[str, str]:
+    """Exception entry -> why it carries the signal (person-approved in a cell the system normally approves)."""
+    exceptions = sorted(r["exceptions"], key=lambda e: (float(e[2]), e[1], e[0]), reverse=True)
+    return {e[0]: f"approved by {e[3]} in a band the system normally approves ({e[5] or 'uncategorised'}, "
+                  f"{money(float(e[2]))})" for e in exceptions}
+
+
+def entry_flags(db, people: PeopleGraph) -> list[dict]:
+    """Every exception entry of every supplier, also below the lead's significance test (task 21: a single exception
+    is weak on its own, but an entry another finder flags too is worth a request). Each: entry_id, finder, target (the
+    supplier label), reason. Ordered by supplier, then as `flags` orders them."""
+    rows = query_rows(db, _sql(db, source_roles(db), [float(v) for v in people.limits()]))
+    out = []
+    for r in sorted(rows, key=lambda x: str(x["supplier_id"])):
+        target = counterparty_label(r["supplier_id"], r["supplier_name"])
+        out += [{"entry_id": e, "finder": PATTERN, "target": target, "reason": why} for e, why in flags(r).items()]
+    return out
 
 
 @finder(PATTERN, requires=COUNTERPARTY_REQUIRES + LEDGER_SIDES_REQUIRES + ["entries.approver_id"])

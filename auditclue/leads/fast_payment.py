@@ -120,8 +120,16 @@ def _lead(row: dict, people: PeopleGraph, fast_rate: float) -> Lead:
         counterparties=[counterparty_label(row["supplier_id"], row["supplier_name"])],
         candidate_person_ids=ids, proving_document_kinds=PROVING,
         request_entry_id=hits[0][0], strength=round(score, 4),
-        innocent_checks=INNOCENT, summary=summary,
+        innocent_checks=INNOCENT, summary=summary, flagged_entry_ids=flags(row),
     )
+
+
+def flags(row: dict) -> dict[str, str]:
+    """Invoice entry -> why it carries the signal: the invoice whose payment was fast (its payment entry is named in
+    the reason, not flagged itself)."""
+    supplier = float(row["supplier_median"])
+    return {h[0]: f"paid by {h[1]} {h[2]} day(s) after the invoice (median {supplier:g} days for this supplier)"
+            for h in row["hits"]}
 
 
 @finder(PATTERN, requires=COUNTERPARTY_REQUIRES, health=payments_health)
