@@ -1690,15 +1690,17 @@ def _append(dataset: str, record: dict) -> None:
 
 
 def _withdrawn_ids(dataset: str) -> set[str]:
+    """Accusations the organisers withdrew: a DELETE answered 200, or (task 34) a withdrawal settled by GET /accuse
+    no longer listing the accusation."""
     return {r.get("accusation_id") for r in read_records(_log_path(dataset))
-            if r.get("withdrawn_at") and r.get("http") == 200}
+            if r.get("withdrawn_at") and (r.get("http") == 200 or r.get("withdrawn") is True)}
 
 
-def accusations(dataset: str) -> list[dict]:
+def accusations(dataset: str, *, include_withdrawn: bool = False) -> list[dict]:
     """Every standing recorded accusation (ours, the manual log, and unknown outcomes the API later listed),
-    oldest first, each with its source file. Withdrawn ones are left out."""
+    oldest first, each with its source file. Withdrawn ones are left out unless `include_withdrawn`."""
     root = case_dir(dataset) / "state"
-    withdrawn = _withdrawn_ids(dataset)
+    withdrawn = set() if include_withdrawn else _withdrawn_ids(dataset)
     out = []
     for name in (MANUAL_LOG_NAME, LOG_NAME):
         for record in read_records(root / name):
@@ -1755,6 +1757,7 @@ class Approval:
     finding_id: str = ""
     profile: str = ""  # the server's profile ("practice"/"final") for server approvals
     row: int = -1  # position of the authorising row in the server's approvals file (-1: not from that file)
+    at: str = ""  # the authorising row's time (server approvals); a preview file has none
 
 
 class ApprovalsDamaged(RuntimeError):
@@ -1850,7 +1853,7 @@ def load_approvals(*, approvals_path: Path | None = None, approved_file: Path | 
             verified = (row["twofa_mode"] == "vonage" and row["twofa_verified"] is True
                         and isinstance(row["challenge_id"], str) and row["challenge_id"] in verified_codes)
             out.append(Approval(fingerprint=str(row["fingerprints"][fid]), source="server", offline=not verified,
-                                finding_id=fid, profile=row["profile"], row=index))
+                                finding_id=fid, profile=row["profile"], row=index, at=str(row["at"])))
     if approved_file is not None:
         for item in json.loads(Path(approved_file).read_text(encoding="utf-8")):
             # a preview file the tool wrote is not a second factor: on final it counts as an offline approval
@@ -2192,9 +2195,11 @@ def validate_payload(payload: dict, case: CaseFile) -> None:
 def check_send(dataset: str, payload: dict, case: CaseFile, *, also: Iterable[CaseFile] = (),
                approvals: list[Approval] = (), allow_final: bool = False, confirm: bool = False,
                accept_offline_approval: bool = False, ignore_standing: bool = False,
-               promotions: dict | None = None) -> Approval:
+               promotions: dict | None = None, replaced: Iterable[str] = ()) -> Approval:
     """The approval this send rests on, or AccuseRefused when the rules forbid sending this payload now.
     `ignore_standing` skips only the one-standing-accusation rule (for `replace`, which withdraws it).
+    A person whose accusation was withdrawn is sent again only on a server authorisation recorded after the
+    withdrawal (task 34); `replaced` names the accusations `replace` itself just withdrew for this send.
     A strong candidate is sent only on its own, with a standing promotion (`promotions`, from the server's approvals
     file) that still holds for its current evidence, and a reasoning that quotes the auditor's reason."""
     also = list(also)
@@ -2223,7 +2228,14 @@ def check_send(dataset: str, payload: dict, case: CaseFile, *, also: Iterable[Ca
     if dataset == "final" and not (allow_final and confirm):
         raise AccuseRefused("dataset final needs both allow_final and confirm")
     validate_payload(payload, case)
-    approval = approved_for(payload, case, also, list(approvals))
+    approvals = list(approvals)
+    since = last_withdrawal(dataset, case, payload, ignore=replaced)
+    if since is not None:  # task 34: an approval from before the withdrawal never re-sends the person
+        approvals = [a for a in approvals if a.source == "server" and _later(a.at, since)]
+    approval = approved_for(payload, case, also, approvals)
+    if approval is None and since is not None:
+        raise AccuseRefused(f"{payload.get('name')}: their accusation was withdrawn at {since}; they are accused again "
+                            "only on a server authorisation recorded after that withdrawal")
     if approval is None:
         raise AccuseRefused(f"{payload.get('name')}: no approval matches this exact payload (never approved, or the "
                             "rebuilt payload differs from the approved one)")
@@ -2295,7 +2307,7 @@ def mark_not_sent(dataset: str, person: str) -> int:
 def send(dataset: str, payload: dict, settings: Settings, *, case: CaseFile, also: Iterable[CaseFile] = (),
          approvals: "list[Approval] | ApprovalSource" = (), allow_final: bool = False, confirm: bool = False,
          accept_offline_approval: bool = False, transport: httpx.BaseTransport | None = None,
-         promotions: dict | None = None) -> dict:
+         promotions: dict | None = None, replaced: Iterable[str] = ()) -> dict:
     """POST one approved accusation after `reconcile` and `check_send`; every attempt goes to accusations.jsonl.
     With an `ApprovalSource` the approvals and the promotions are re-read from disk under the file lock immediately
     before the POST (`promotions` is used only with a plain list of approvals). A timeout or a 5xx/429 is recorded as
@@ -2316,7 +2328,7 @@ def send(dataset: str, payload: dict, settings: Settings, *, case: CaseFile, als
                 raise AccuseRefused(f"the approvals file is damaged at send time: {exc}") from None
             approval = check_send(dataset, payload, case, also=also, approvals=current, allow_final=allow_final,
                                   confirm=confirm, accept_offline_approval=accept_offline_approval,
-                                  promotions=promoted)
+                                  promotions=promoted, replaced=replaced)
         except AccuseRefused as exc:
             _append(dataset, {"at": _now(), **meta, "refused": str(exc), "payload": payload})
             raise
@@ -2356,31 +2368,238 @@ def _post(dataset: str, payload: dict, settings: Settings, *, record: dict, tran
     return body
 
 
+class WithdrawRejected(AccuseError):
+    """The organisers answered the DELETE with a definite refusal (4xx other than 429)."""
+
+    def __init__(self, message: str, status: int):
+        super().__init__(message)
+        self.status = status
+
+
+class WithdrawUnknown(AccuseError):
+    """The DELETE timed out or was answered 5xx/429: whether it was withdrawn is unknown until GET /accuse says."""
+
+
 def withdraw(dataset: str, accusation_id: str, settings: Settings, *, allow_final: bool = False,
-             confirm: bool = False, transport: httpx.BaseTransport | None = None) -> dict:
-    """Withdraw a standing Final accusation (DELETE). Practice accusations cannot be withdrawn."""
+             confirm: bool = False, transport: httpx.BaseTransport | None = None, meta: dict | None = None) -> dict:
+    """Withdraw a standing Final accusation (DELETE). Practice accusations cannot be withdrawn. Every attempt is
+    logged in accusations.jsonl with `meta` (who the accusation is about, what authorised the withdrawal). A timeout
+    or a 5xx/429 is logged as `withdraw_unknown` (WithdrawUnknown); another non-200 answer as rejected
+    (WithdrawRejected). Low level: `withdraw_accusation` is what the CLI and the pipeline call."""
     if dataset != "final":
         raise AccuseRefused("only final accusations can be withdrawn")
     if not (allow_final and confirm):
         raise AccuseRefused("withdrawing on final needs both allow_final and confirm")
     if not re.fullmatch(r"[A-Za-z0-9-]{1,80}", accusation_id or ""):
         raise AccuseRefused(f"not an accusation id: {accusation_id!r}")
+    record = {"at": _now(), "withdrawn_at": _now(), "accusation_id": accusation_id,
+              "withdraw_attempt_id": str(uuid.uuid4()), **(meta or {})}
     try:
         with _client(settings, transport) as client:
             response = client.delete(f"/api/{dataset}/accuse/{accusation_id}")
     except httpx.HTTPError as exc:
-        _append(dataset, {"at": _now(), "withdrawn_at": _now(), "accusation_id": accusation_id,
-                          "http": None, "error": type(exc).__name__})
-        raise AccuseError(f"withdraw failed ({type(exc).__name__}); check GET /accuse") from None
+        _append(dataset, {**record, "http": None, "outcome": "withdraw_unknown", "error": type(exc).__name__})
+        raise WithdrawUnknown(f"withdraw of {accusation_id} failed ({type(exc).__name__}); outcome unknown, "
+                              "GET /accuse settles it before any retry") from None
     try:
         body = response.json()
     except ValueError:
         body = {"text": response.text[:500]}
-    _append(dataset, {"at": _now(), "withdrawn_at": _now(), "accusation_id": accusation_id,
-                      "http": response.status_code, "response_body": body})
-    if response.status_code != 200:
-        raise AccuseError(f"withdraw failed: HTTP {response.status_code} {str(body)[:300]}")
+    status = response.status_code
+    if status == 429 or status >= 500:
+        _append(dataset, {**record, "http": status, "outcome": "withdraw_unknown", "response_body": body})
+        raise WithdrawUnknown(f"withdraw of {accusation_id} answered HTTP {status}; outcome unknown, GET /accuse "
+                              "settles it before any retry")
+    _append(dataset, {**record, "http": status, "response_body": body,
+                      "outcome": "withdrawn" if status == 200 else "withdraw_rejected"})
+    if status != 200:
+        raise WithdrawRejected(f"withdraw of {accusation_id} refused: HTTP {status} {str(body)[:300]}", status)
     return body
+
+
+# ---------------------------------------------------------------- withdrawal (task 34)
+
+
+def _later(a: str, b: str) -> bool:
+    """`a` is a later moment than `b` (ISO 8601 times, any offset); False when either does not parse."""
+    try:
+        x, y = datetime.fromisoformat(a), datetime.fromisoformat(b)
+        x, y = (t if t.tzinfo else t.replace(tzinfo=UTC) for t in (x, y))
+        return x > y
+    except (TypeError, ValueError):
+        return False
+
+
+def _withdraw_meta(record: dict, extra: dict) -> dict:
+    payload = record.get("payload") or {}
+    return {"person_id": record.get("person_id"), "name": payload.get("name"),
+            "employee_id": payload.get("employee_id"), **extra}
+
+
+def withdrawn_accusations(dataset: str) -> list[dict]:
+    """Every accusation we recorded as sent that has since been withdrawn, each with `withdrawn_at` (the time of
+    the withdrawal that settled it) and `withdrawal` (that log row)."""
+    rows = {}
+    for r in read_records(_log_path(dataset)):
+        if r.get("withdrawn_at") and (r.get("http") == 200 or r.get("withdrawn") is True):
+            rows.setdefault(r.get("accusation_id"), r)
+    out = []
+    for record in accusations(dataset, include_withdrawn=True):
+        row = rows.get(record["response"].get("accusation_id"))
+        if row is not None:
+            out.append({**record, "withdrawn_at": row.get("withdrawn_at"), "withdrawal": row})
+    return out
+
+
+def last_withdrawal(dataset: str, case: CaseFile, payload: dict, *, ignore: Iterable[str] = ()) -> str | None:
+    """When this person's latest withdrawn accusation was withdrawn (accusations in `ignore` do not count)."""
+    ignore = set(ignore)
+    times = [r["withdrawn_at"] for r in withdrawn_accusations(dataset)
+             if r["response"].get("accusation_id") not in ignore and _same_person(r, case, payload)]
+    return max(times, key=lambda t: datetime.fromisoformat(t)) if times else None
+
+
+def _pending_withdrawals(dataset: str, accusation_id: str) -> list[dict]:
+    records = read_records(_log_path(dataset))
+    settled = {r.get("withdraw_reconciled") for r in records if r.get("withdraw_reconciled")}
+    return [r for r in records if r.get("accusation_id") == accusation_id and r.get("outcome") == "withdraw_unknown"
+            and r.get("withdraw_attempt_id") not in settled]
+
+
+def _listed(dataset: str, accusation_id: str, settings: Settings, transport) -> bool | None:
+    """Whether GET /api/<dataset>/accuse still lists this accusation as standing; None when the listing is not a
+    usable answer (error, not a list, or full to its limit so absence proves nothing)."""
+    try:
+        with _client(settings, transport) as client:
+            response = client.get(f"/api/{dataset}/accuse")
+        body = response.json() if response.status_code == 200 else None
+    except (httpx.HTTPError, ValueError):
+        return None
+    listed = body.get("accusations") if isinstance(body, dict) else None
+    if not isinstance(listed, list):
+        return None
+    for a in listed:
+        if isinstance(a, dict) and a.get("accusation_id") == accusation_id:
+            return not (a.get("withdrawn") is True or a.get("status") == "withdrawn" or a.get("withdrawn_at"))
+    limit = body.get("limit")
+    if isinstance(limit, int) and len(listed) >= limit:
+        return None
+    return False
+
+
+def _settle_withdrawn(dataset: str, accusation_id: str, meta: dict, why: str, attempts=()) -> dict:
+    row = {"at": _now(), "withdrawn_at": _now(), "accusation_id": accusation_id, "http": None, "withdrawn": True,
+           "settled_by": why, **meta}
+    for attempt in attempts:
+        _append(dataset, {"at": _now(), "withdraw_reconciled": attempt.get("withdraw_attempt_id"),
+                          "withdraw_of": accusation_id, "withdrawn": True})
+    _append(dataset, row)
+    return row
+
+
+def _sent_matching(dataset: str, target: str, *, by_id_only: bool) -> list[dict]:
+    sent = accusations(dataset, include_withdrawn=True)
+    hits = [r for r in sent if r["response"].get("accusation_id") == target]
+    if hits or by_id_only:
+        return hits
+    return [r for r in sent if target in (r.get("person_id"), (r.get("payload") or {}).get("employee_id"))]
+
+
+def withdraw_accusation(dataset: str, target: str, settings: Settings, *, allow_final: bool = False,
+                        confirm: bool = False, transport: httpx.BaseTransport | None = None,
+                        authorised_by: dict | None = None, by_id_only: bool = False) -> list[dict]:
+    """Withdraw the standing accusation(s) we sent that `target` names (an accusation ID, or a person ID or
+    employee number unless `by_id_only`). Idempotent: an accusation already withdrawn is reported, not sent again.
+    An earlier attempt with an unknown outcome is settled with GET /accuse before any new DELETE: still listed, it
+    is retried; no longer listed, it is recorded as withdrawn; no usable listing, nothing is sent (AccuseError).
+    A DELETE refused (404/409...) is checked the same way: no longer listed means withdrawn, still listed raises.
+    Returns one result per accusation: {"accusation_id", "status": "withdrawn" | "already_withdrawn", ...}."""
+    if dataset != "final":
+        raise AccuseRefused("only final accusations can be withdrawn")
+    if not (allow_final and confirm):
+        raise AccuseRefused("withdrawing on final needs both allow_final and confirm")
+    matches = _sent_matching(dataset, target, by_id_only=by_id_only)
+    if not matches:
+        raise AccuseRefused(f"{target!r} names no accusation we sent on {dataset} (accusations.jsonl and "
+                            "accusations_manual.jsonl); nothing is withdrawn")
+    withdrawn = _withdrawn_ids(dataset)
+    results = []
+    for record in {r["response"].get("accusation_id"): r for r in matches}.values():
+        acc_id = record["response"].get("accusation_id")
+        meta = _withdraw_meta(record, {"authorised_by": authorised_by} if authorised_by else {})
+        if acc_id in withdrawn:
+            results.append({"accusation_id": acc_id, "status": "already_withdrawn"})
+            continue
+        pending = _pending_withdrawals(dataset, acc_id)
+        if pending:
+            listed = _listed(dataset, acc_id, settings, transport)
+            if listed is None:
+                raise AccuseError(f"an earlier withdrawal of {acc_id} has an unknown outcome and GET /accuse gave no "
+                                  "usable answer; nothing sent, try again in a minute")
+            if listed is False:
+                _settle_withdrawn(dataset, acc_id, meta, "GET /accuse no longer lists it after an unknown outcome",
+                                  pending)
+                results.append({"accusation_id": acc_id, "status": "withdrawn", "settled_by": "GET /accuse"})
+                continue
+            for attempt in pending:  # still standing: the earlier DELETE did not take effect; retry
+                _append(dataset, {"at": _now(), "withdraw_reconciled": attempt.get("withdraw_attempt_id"),
+                                  "withdraw_of": acc_id, "withdrawn": False})
+        try:
+            body = withdraw(dataset, acc_id, settings, allow_final=allow_final, confirm=confirm, transport=transport,
+                            meta=meta)
+        except WithdrawRejected as exc:
+            listed = _listed(dataset, acc_id, settings, transport)
+            if listed is False:
+                _settle_withdrawn(dataset, acc_id, meta, f"DELETE answered HTTP {exc.status} and GET /accuse no "
+                                                         "longer lists it")
+                results.append({"accusation_id": acc_id, "status": "withdrawn", "settled_by": "GET /accuse",
+                                "http": exc.status})
+                continue
+            state = "still lists it as standing" if listed else "gave no usable answer"
+            raise AccuseError(f"{exc}; GET /accuse {state}: the accusation may still stand, check by hand") from None
+        results.append({"accusation_id": acc_id, "status": "withdrawn", "http": 200, "response": body})
+    return results
+
+
+def withdrawal_requests(approvals_path: Path) -> list[dict]:
+    """The auditor's `withdrawal_requested` rows in the server's approvals file (ApprovalsDamaged on any damage)."""
+    if not Path(approvals_path).exists():
+        return []
+    return [r for r in read_server_approvals(Path(approvals_path)) if r["type"] == "withdrawal_requested"]
+
+
+def execute_withdrawal_requests(dataset: str, settings: Settings, approvals_path: Path, *, allow_final: bool = False,
+                                confirm: bool = False, transport: httpx.BaseTransport | None = None) -> list[dict]:
+    """Withdraw at the organisers every accusation the auditor asked to withdraw in the UI (DELETE /accusations/{id}
+    on our server records a `withdrawal_requested` row and nothing else). The row is the authorisation: a withdrawal
+    lowers risk and needs no second factor, but it must come from the server's file and name an accusation we sent
+    (by accusation ID, for the finding the row names). Returns one result per request; never raises for one request
+    (ApprovalsDamaged and the final flags refuse everything)."""
+    if dataset != "final":
+        raise AccuseRefused("only final accusations can be withdrawn")
+    if not (allow_final and confirm):
+        raise AccuseRefused("withdrawing on final needs both allow_final and confirm")
+    results = []
+    for row in withdrawal_requests(approvals_path):
+        acc_id, fid = row["accusation_id"], row["finding_id"]
+        base = {"accusation_id": acc_id, "finding_id": fid, "requested_at": row["at"]}
+        sent = _sent_matching(dataset, str(acc_id), by_id_only=True)
+        if not sent:
+            results.append({**base, "status": "refused", "message": "names no accusation we sent"})
+            continue
+        if any(r.get("person_id") and fid != f"F-{r['person_id']}" for r in sent):
+            results.append({**base, "status": "refused", "message": "the finding does not match the accusation"})
+            continue
+        try:
+            done = withdraw_accusation(dataset, acc_id, settings, allow_final=allow_final, confirm=confirm,
+                                       transport=transport, by_id_only=True,
+                                       authorised_by={"source": "approvals.jsonl", "type": "withdrawal_requested",
+                                                      "at": row["at"], "finding_id": fid, "run_id": row["run_id"]})
+        except (AccuseRefused, AccuseError) as exc:
+            results.append({**base, "status": "failed", "message": str(exc)})
+            continue
+        results += [{**base, **d} for d in done]
+    return results
 
 
 def replace(dataset: str, person_id: str, payload: dict, settings: Settings, *, case: CaseFile,
@@ -2402,11 +2621,12 @@ def replace(dataset: str, person_id: str, payload: dict, settings: Settings, *, 
     promoted = approvals.promotions() if isinstance(approvals, ApprovalSource) else {}
     check_send(dataset, payload, case, also=also, approvals=current, allow_final=allow_final, confirm=confirm,
                accept_offline_approval=accept_offline_approval, ignore_standing=True, promotions=promoted)
+    ids = [record["response"]["accusation_id"] for record in standing]
     for record in standing:
         withdraw(dataset, record["response"]["accusation_id"], settings, allow_final=allow_final, confirm=confirm,
-                 transport=transport)
+                 transport=transport, meta=_withdraw_meta(record, {"by": "accuse --replace"}))
     return send(dataset, payload, settings, case=case, also=also, approvals=approvals, allow_final=allow_final,
-                confirm=confirm, accept_offline_approval=accept_offline_approval, transport=transport)
+                confirm=confirm, accept_offline_approval=accept_offline_approval, transport=transport, replaced=ids)
 
 
 # ---------------------------------------------------------------- score
@@ -2417,7 +2637,7 @@ def score(dataset: str, settings: Settings | None = None) -> dict:
     from auditclue.pbc import PbcGateway
 
     records = accusations(dataset)
-    withdrawn = {r.get("accusation_id") for r in read_records(_log_path(dataset)) if r.get("withdrawn_at")}
+    withdrawn = _withdrawn_ids(dataset)
     found = max((r["response"].get("found") or 0 for r in records), default=0)
     wrong = max((r["response"].get("wrong") or 0 for r in records), default=0)
     culprits = max((r["response"].get("culprits") or 0 for r in records), default=None)

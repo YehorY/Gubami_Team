@@ -438,6 +438,25 @@ def accuse_ready(inv, *, send: bool = False, allow_final: bool = False, confirm:
     return responses
 
 
+def execute_requested_withdrawals(dataset: str, settings, approvals_path: Path, *, transport=None) -> bool:
+    """Withdraw at the organisers what the auditor asked to withdraw in the UI (task 34); runs before any send, so a
+    withdrawn person is never re-sent in the same run. True when every request is settled (withdrawn or already)."""
+    from auditclue import accuse
+
+    try:
+        results = accuse.execute_withdrawal_requests(dataset, settings, Path(approvals_path), allow_final=True,
+                                                     confirm=True, transport=transport)
+    except accuse.ApprovalsDamaged as exc:
+        print(f"refusing everything: the approvals file is damaged ({exc})", file=sys.stderr)
+        sys.exit(2)
+    for r in results:
+        print(f"# withdrawal requested at {r['requested_at']} for {r['accusation_id']} ({r['finding_id']}): "
+              f"{r['status'].replace('_', ' ')}" + (f": {r['message']}" if r.get("message") else ""))
+    if not results:
+        print("# no withdrawal requested")
+    return all(r["status"] in ("withdrawn", "already_withdrawn") for r in results)
+
+
 def cmd_accuse(args: argparse.Namespace) -> None:
     from auditclue import accuse
 
@@ -451,6 +470,32 @@ def cmd_accuse(args: argparse.Namespace) -> None:
     if args.mark_not_sent:
         count = accuse.mark_not_sent(args.dataset, args.mark_not_sent)
         print(f"{count} unknown attempt(s) for {args.mark_not_sent} marked as not recorded")
+        return
+    if args.withdraw or args.withdraw_requested:  # task 34
+        if args.dataset != "final":
+            print("refusing: only final accusations can be withdrawn", file=sys.stderr)
+            sys.exit(2)
+        if not (args.allow_final and args.confirm):
+            print("refusing: withdrawing on final needs --allow-final and --confirm", file=sys.stderr)
+            sys.exit(2)
+        if args.withdraw and (args.send or args.replace or args.withdraw_requested):
+            print("refusing: --withdraw runs on its own", file=sys.stderr)
+            sys.exit(2)
+        if args.withdraw_requested and not args.approvals:
+            print("refusing: --withdraw-requested needs --approvals (the API server's approvals.jsonl)",
+                  file=sys.stderr)
+            sys.exit(2)
+    if args.withdraw:
+        try:
+            results = accuse.withdraw_accusation(args.dataset, args.withdraw, load_settings(), allow_final=True,
+                                                 confirm=True, authorised_by={"source": "cli",
+                                                                              "by": "accuse --withdraw"})
+        except (accuse.AccuseRefused, accuse.AccuseError) as exc:
+            print(f"# not withdrawn: {exc}", file=sys.stderr)
+            sys.exit(1)
+        for r in results:
+            print(f"# {r['accusation_id']}: {r['status'].replace('_', ' ')}"
+                  + (f" (settled by {r['settled_by']})" if r.get("settled_by") else ""))
         return
     if args.out and (args.send or args.replace):
         print("refusing: --out never goes with --send or --replace (sending never writes an approval file)",
@@ -481,6 +526,12 @@ def cmd_accuse(args: argparse.Namespace) -> None:
     except accuse.ApprovalsDamaged as exc:
         print(f"refusing everything: the approvals file is damaged ({exc})", file=sys.stderr)
         sys.exit(2)
+    if args.approvals and args.dataset == "final" and (args.send or args.withdraw_requested):
+        if not execute_requested_withdrawals(args.dataset, load_settings(), args.approvals) and \
+                args.withdraw_requested and not args.send:
+            sys.exit(1)
+        if not args.send:
+            return
     inv = _investigation(args)
     try:
         inv.prepare()
@@ -752,6 +803,12 @@ def _investigation_parsers(commands) -> None:
                                help="after checking GET /accuse by hand: an unknown attempt for PERSON was not recorded")
     accuse_parser.add_argument("--replace", metavar="PERSON", help="final: withdraw PERSON's standing accusation and "
                                                                    "send the approved new one")
+    accuse_parser.add_argument("--withdraw", metavar="ID_OR_PERSON",
+                               help="final: withdraw the accusation we sent (accusation ID, person ID or employee "
+                                    "number) at the organisers, without a replacement")
+    accuse_parser.add_argument("--withdraw-requested", action="store_true",
+                               help="final: withdraw at the organisers every accusation the auditor asked to "
+                                    "withdraw in the UI (--approvals); --send does this first anyway")
     accuse_parser.set_defaults(func=cmd_accuse)
 
 

@@ -621,6 +621,16 @@ def _standing(dataset: str) -> list[dict]:
         return []
 
 
+def _withdrawn(dataset: str) -> list[dict]:
+    """Accusations we sent and the organisers have since withdrawn (task 34)."""
+    from auditclue import accuse
+
+    try:
+        return accuse.withdrawn_accusations(dataset)
+    except Exception:  # noqa: BLE001
+        return []
+
+
 def _accusation_of(records: list[dict], pid: str, employee_no: str, name: str) -> dict | None:
     """The latest standing accusation of this person (same rule as `accuse._same_person`)."""
     hits = []
@@ -1176,6 +1186,7 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
 
     # findings (one per person with ready cases and a buildable accusation)
     standing = _standing(dataset)
+    withdrawn = _withdrawn(dataset)
     approved = _approved_fingerprints(Path(out_dir), run_id, notes)
     from auditclue import accuse
 
@@ -1194,9 +1205,14 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
                    "reasoning": payload["reasoning"]}
         fingerprint = accuse.approval_fingerprint(primary.hypothesis_id, pid, payload)
         sent = _accusation_of(standing, pid, person.employee_no if person else "", payload["name"])
-        response = (sent or {}).get("response") or {}
+        # task 34: no standing accusation, but one we sent was withdrawn at the organisers
+        gone = _accusation_of(withdrawn, pid, person.employee_no if person else "", payload["name"]) \
+            if sent is None else None
+        response = (sent or gone or {}).get("response") or {}
         if sent is not None:
             state = "ACCUSED"
+        elif gone is not None:
+            state = "WITHDRAWN"
         elif fingerprint in approved:
             state = "APPROVED_FOR_SUBMISSION"
         else:
@@ -1210,8 +1226,8 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
             "responsibility_basis": _contract_roles(cases), "verification_status": "passed", "failed_checks": [],
             "suspected_exposure": round(amounts, 2), "verified_loss": None, "policy_refs": [], "accusation": preview,
             "review": {"decision": None, "reason": None, "at": None},
-            "external_status": "accused" if sent is not None else "not_accused",
-            "accusation_id": response.get("accusation_id") if sent is not None else None,
+            "external_status": "accused" if sent is not None else "withdrawn" if gone is not None else "not_accused",
+            "accusation_id": response.get("accusation_id") if sent is not None or gone is not None else None,
             "severity": severities[pid],
         }
         if primary.status != "ready":  # a strong candidate an auditor promoted (ready_payloads checked it holds)
@@ -1221,16 +1237,16 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
                         "promotion": {"promoted_by": holds.promoted_by, "reason": holds.reason, "at": _ts(holds.at),
                                       "case_fingerprint": holds.case_fingerprint}}
         findings.append(finding)
-        approval = (sent or {}).get("approval") or {}
+        approval = (sent or gone or {}).get("approval") or {}
         accusation_rows.append({
-            "accusation_id": response.get("accusation_id") if sent is not None else None, "finding_id": fid,
-            "status": "sent" if sent is not None else "not_sent",
-            "sent_at": _ts(sent.get("at")) if sent is not None else None,
+            "accusation_id": response.get("accusation_id") if sent is not None or gone is not None else None,
+            "finding_id": fid, "status": "sent" if sent is not None else "withdrawn" if gone is not None else "not_sent",
+            "sent_at": _ts((sent or gone).get("at")) if sent is not None or gone is not None else None,
             "twofa_mode": "vonage" if approval.get("source") == "server" and approval.get("offline") is False
             else "offline",
             "practice_result": _practice_result(response, sent.get("payload") or {})
             if sent is not None and dataset == "practice" else None,
-            "_record": sent,
+            "_record": sent or gone,
         })
     unbuilt = ready_people - set(finding_state)
     for pid in sorted(unbuilt):
@@ -1500,7 +1516,8 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
         notes.append("evidence left out because its ref does not resolve: " +
                      ", ".join(f"{k} ({v})" for k, v in sorted(ctx.dropped_refs.items())))
     log_ctx = {"requests": requests, "docs": docs, "doc_files": doc_files, "hyps": hyps, "hyp_index": hyp_index,
-               "findings": findings, "finding_cases": finding_cases, "standing": standing, "stage0": stage0,
+               "findings": findings, "finding_cases": finding_cases, "standing": standing, "withdrawn": withdrawn,
+               "stage0": stage0,
                "cap": max(cap, spent), "spent": spent}
     return snapshot, log_ctx
 
@@ -1516,7 +1533,8 @@ def _request_hyps(req: _Request, hyp_index: dict, hyps: list) -> list[str]:
 
 def _event_keys(lines: list[dict]) -> dict[str, Any]:
     """What the existing run log already holds."""
-    keys = {"requests": set(), "verified": set(), "accused": set(), "reviews": Counter(), "state": {}, "points": {},
+    keys = {"requests": set(), "verified": set(), "accused": set(), "withdrawn": set(), "reviews": Counter(),
+            "state": {}, "points": {},
             "has_start": False, "ranking_steps": set(), "last_type": None}
     for e in lines:
         t = e.get("type")
@@ -1530,6 +1548,8 @@ def _event_keys(lines: list[dict]) -> dict[str, Any]:
                 keys["verified"].add((e.get("hypothesis_id"), f))
         elif t == "accusation":
             keys["accused"].add((e.get("finding_id"), e.get("accusation_id")))
+        elif t == "withdrawal":
+            keys["withdrawn"].add((e.get("finding_id"), e.get("accusation_id")))
         elif t == "review_decision":
             keys["reviews"][(e.get("finding_id"), e.get("decision"), e.get("reason"))] += 1
         elif t == "state_change":
@@ -1654,16 +1674,24 @@ def _events(inv, snapshot: dict, log_ctx: dict, existing: list[dict], approvals_
             state[hid] = current
     by_id = {f["finding_id"]: f for f in snapshot["findings"]}
     for a in snapshot["accusations"]:
-        if a["status"] != "sent" or (a["finding_id"], a["accusation_id"]) in keys["accused"]:
+        if a["status"] not in ("sent", "withdrawn"):
             continue
-        record = _accusation_of(log_ctx["standing"], by_id[a["finding_id"]]["person_id"],
+        key = (a["finding_id"], a["accusation_id"])
+        records = log_ctx["standing"] if a["status"] == "sent" else log_ctx.get("withdrawn", [])
+        record = _accusation_of(records, by_id[a["finding_id"]]["person_id"],
                                 "", by_id[a["finding_id"]]["accusation"]["name"]) or {}
-        approval = record.get("approval") or {}
-        out.append(({"type": "accusation", "finding_id": a["finding_id"], "accusation_id": a["accusation_id"],
-                     "twofa_mode": a["twofa_mode"],
-                     "twofa_verified": approval.get("source") == "server" and approval.get("offline") is False,
-                     "http_status": int(record.get("http") or 200), "practice_result": a["practice_result"]},
-                    a["sent_at"] or now))
+        if key not in keys["accused"]:
+            approval = record.get("approval") or {}
+            out.append(({"type": "accusation", "finding_id": a["finding_id"], "accusation_id": a["accusation_id"],
+                         "twofa_mode": a["twofa_mode"],
+                         "twofa_verified": approval.get("source") == "server" and approval.get("offline") is False,
+                         "http_status": int(record.get("http") or 200), "practice_result": a["practice_result"]},
+                        a["sent_at"] or now))
+        if a["status"] == "withdrawn" and key not in keys["withdrawn"]:  # task 34
+            row = record.get("withdrawal") or {}
+            out.append(({"type": "withdrawal", "finding_id": a["finding_id"], "accusation_id": a["accusation_id"],
+                         "http_status": int(row.get("http") or 200), "reason": row.get("settled_by")},
+                        _ts(row.get("withdrawn_at")) or now))
     out += _review_events(approvals_path, snapshot, keys["reviews"])
     return out
 

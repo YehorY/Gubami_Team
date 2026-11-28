@@ -416,6 +416,45 @@ def test_server_serves_the_export_and_its_approval_is_what_the_sender_accepts(ru
     assert pbc.accuse_calls == 0  # the export and the server never called the accuse endpoint
 
 
+def test_a_withdrawn_accusation_shows_as_withdrawn_in_the_next_export(run):
+    """Task 34: after the organisers withdrew an accusation we sent, the snapshot says so, the run log carries the
+    withdrawal, and the server refuses to approve or withdraw that finding again."""
+    inv, out, _, _, _ = run
+    cases, payload = cli.ready_payloads(inv)[0]
+    pid = cases[0].person_id
+    log = out.parent.parent / "data" / "practice" / "state" / accuse.LOG_NAME
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with log.open("a", encoding="utf-8") as handle:  # what accuse.send and accuse.withdraw write
+        handle.write(json.dumps({"at": "2026-11-29T11:30:00+00:00", "attempt_id": "a-1", "person_id": pid,
+                                 "payload": payload, "outcome": "recorded", "http": 200,
+                                 "approval": {"source": "server", "offline": False},
+                                 "response": {"accusation_id": "acc-w-1", "recorded": True}}) + "\n")
+        handle.write(json.dumps({"at": "2026-11-29T12:00:00+00:00", "withdrawn_at": "2026-11-29T12:00:00+00:00",
+                                 "accusation_id": "acc-w-1", "withdraw_attempt_id": "w-1", "person_id": pid,
+                                 "http": 200, "outcome": "withdrawn", "response_body": {}}) + "\n")
+    adapter.export(inv, out)
+    data = snapshot_of(out)
+    Snapshot.model_validate(data)
+    f = next(x for x in data["findings"] if x["person_id"] == pid)
+    assert f["external_status"] == "withdrawn" and f["accusation_id"] == "acc-w-1"
+    row = next(a for a in data["accusations"] if a["finding_id"] == f["finding_id"])
+    assert row["status"] == "withdrawn" and row["accusation_id"] == "acc-w-1" and row["sent_at"]
+    assert next(h for h in data["hypotheses"] if h["hypothesis_id"] == f["hypothesis_id"])["state"] == "WITHDRAWN"
+    events = events_of(out)
+    kinds = [(e["type"], e.get("accusation_id")) for e in events if e["type"] in ("accusation", "withdrawal")]
+    assert kinds == [("accusation", "acc-w-1"), ("withdrawal", "acc-w-1")]
+    for line in events:
+        EVENT_ADAPTER.validate_python(line)
+    adapter.export(inv, out)  # idempotent: no second withdrawal event
+    assert sum(1 for e in events_of(out) if e["type"] == "withdrawal") == 1
+    client = TestClient(create_app(out, out / "records", out / "documents", Settings(token="", gemini_keys=[]),
+                                   no_auth=True, twofa_mode="offline"), base_url="http://127.0.0.1")
+    served = next(x for x in client.get("/snapshot").json()["findings"] if x["finding_id"] == f["finding_id"])
+    r = client.post(f"/findings/{f['finding_id']}/review", headers=JSON,
+                    json={"decision": "approved", "reason": None, "fingerprint": served["fingerprint"]})
+    assert r.status_code == 409
+
+
 # --- the loop and the CLI call the same export ---------------------------------------------------
 
 

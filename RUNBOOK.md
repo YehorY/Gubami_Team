@@ -198,18 +198,35 @@ is skipped and named. If a send times out, do not resend blindly: run the same c
     --approvals out/final/approvals.jsonl
   ```
 
-- **Withdraw without a replacement: not available as a CLI command.** The UI's Withdraw button only records a
-  withdrawal *request* in `approvals.jsonl`; nothing is sent to the organisers. Do instead: call the existing
-  function directly with the accusation id (from `data/final/state/accusations.jsonl` or `GET /accuse`):
+- **Withdraw one accusation now** (no replacement), by accusation ID, person ID or employee number. Final only;
+  it withdraws only an accusation we sent (logged in `data/final/state/accusations.jsonl` or
+  `accusations_manual.jsonl`):
 
   ```bash
-  uv run python -c "from auditclue import accuse; from auditclue.config import load_settings; \
-  print(accuse.withdraw('final', '<ACCUSATION_ID>', load_settings(), allow_final=True, confirm=True))"
+  uv run python -m auditclue.run accuse final --withdraw <ACCUSATION_ID|PERSON_ID> --allow-final --confirm
   ```
 
-  This is `auditclue.accuse.withdraw` (DELETE on the organisers' API, logged in `accusations.jsonl`); it was never run
-  against the live API. Rehearse the syntax tonight with a wrong id on practice (it refuses: practice accusations
-  cannot be withdrawn).
+  It prints `<id>: withdrawn` or `<id>: already withdrawn` (nothing sent the second time). On a timeout or 5xx it
+  says "outcome unknown": run the same command again; it checks `GET /accuse` first and only re-sends the DELETE if
+  the accusation is still listed. A DELETE answered 404/409 is checked the same way: no longer listed means
+  withdrawn; still listed is printed as an error, so check `GET /accuse` by hand.
+
+- **Execute the UI's Withdraw requests.** The UI's Withdraw button only records a `withdrawal_requested` row in
+  `approvals.jsonl`. `accuse final --send ... --approvals out/final/approvals.jsonl` withdraws every requested,
+  still-standing accusation first; to do only that:
+
+  ```bash
+  uv run python -m auditclue.run accuse final --withdraw-requested --allow-final --confirm \
+    --approvals out/final/approvals.jsonl
+  ```
+
+  A request must name an accusation we sent, for the finding it names; others are printed as `refused`. Run
+  `export` afterwards (or let the loop export) and the UI shows the accusation as `withdrawn`.
+
+- A withdrawn person is **not re-sent** by a later `--send` on an approval from before the withdrawal; it needs a server
+  authorisation recorded after it (in practice the UI no longer offers one for that finding in this run).
+- Never run against the live API before Sunday. The first live DELETE is on the Final: after it, check
+  `GET /api/final/accuse` by hand that the accusation is gone (or marked withdrawn).
 
 ## Demo
 
