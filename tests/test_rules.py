@@ -268,8 +268,8 @@ def test_s7_blocks_people_already_shown_wrong_and_scores_feedback(run):
         s7 = json.loads((rerun.path / "S7.summary.json").read_text())["metrics"]
         assert s7["feedback"]["answered_people"] == 2 and s7["feedback"]["correct_people"] == 1
         assert s7["feedback"]["wrong_people_we_would_still_send"] == ["p-005"]
-        # p-002 is answered correct in this feedback: ALREADY_FOUND, so no new draft for them
-        assert [p["transaction_ids"] for p in s7["payloads"]] == [["E06"]]
+        # p-002 is answered correct in this feedback: ALREADY_FOUND, so no new draft for them (Quick Supplier E06 + paired invoice E05)
+        assert [p["transaction_ids"] for p in s7["payloads"]] == [["E06", "E05"]]
         # S4 lifecycle must NOT mark the whole hypothesis CLEARED just because one person was SHOWN_WRONG
         run_pipeline("practice", ("S4",), cfg=loose_interest)
         lc = {r["hypothesis_id"]: r["lifecycle"] for r in query("SELECT hypothesis_id, lifecycle FROM ranking")}
@@ -871,3 +871,94 @@ def test_final_toml_loads_cleanly_with_cumulative_total_unit_cap():
     assert int(final_cfg.acquire["total_unit_cap"]) >= int(final_cfg.acquire["unit_cap"]) > 0
     assert final_cfg.acquire["allow_final"] is False
     assert float(final_cfg.prioritize["stop_floor"]) > 0.0
+
+
+def test_all_three_interest_gate_bypasses_are_blocked(tmp_path, monkeypatch):
+    """Blocks all 3 adversarial bypasses simultaneously on a non-culprit AP/Finance approver:
+    1) supplier-wide `off_master_account` (person_id='') must NOT count as a 2nd personal contradiction;
+    2) sharing BOTH `account` + `address` from the same supplier/payee card must NOT count as own action;
+    3) routine AP `Duplicate check overridden by` must NOT count as a non-routine breach."""
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    monkeypatch.delenv("AUDIT_CLUE_ENV_FILE", raising=False)
+    case = tmp_path / "practice"
+    (case / "raw").mkdir(parents=True)
+    ledger = (
+        "Entry number,Line,Line ID,Parent line ID,Posting date,Source,Document number,Memo,Account,Debit,Credit,"
+        "Preparer,Approver,Status,Company,Company code,Preparer ID,Approver ID\n"
+        "E71,1,L-71,L-71,04/01/2025,Accounts Payable,E71,Known Supplier Co inv 701,OFFICE 001,900.00,,Ann Clerk,Bob Controller,posted,Example Co,EX1,p-001,p-002\n"
+        "E71,2,L-72,L-72,04/01/2025,Accounts Payable,E71,Known Supplier Co inv 701,AP 001,,900.00,Ann Clerk,Bob Controller,posted,Example Co,EX1,p-001,p-002\n"
+        "E72,1,L-73,L-73,04/03/2025,Accounts Payable,E72,Known Supplier Co inv 702,OFFICE 001,900.00,,Ann Clerk,Bob Controller,posted,Example Co,EX1,p-001,p-002\n"
+        "E72,2,L-74,L-74,04/03/2025,Accounts Payable,E72,Known Supplier Co inv 702,AP 001,,900.00,Ann Clerk,Bob Controller,posted,Example Co,EX1,p-001,p-002\n"
+        "E73,1,L-75,L-75,04/10/2025,Cash Disbursements,E73,AP pymt - Known Supplier Co inv 701,AP 001,900.00,,Ann Clerk,Bob Controller,posted,Example Co,EX1,p-001,p-002\n"
+        "E73,2,L-76,L-76,04/10/2025,Cash Disbursements,E73,AP pymt - Known Supplier Co inv 701,CASH 001,,900.00,Ann Clerk,Bob Controller,posted,Example Co,EX1,p-001,p-002\n"
+    )
+    with gzip.open(case / "raw" / "ledger.csv.gz", "wb") as dst:
+        dst.write(ledger.encode("utf-8"))
+    shutil.copytree(S2 / "records", case / "records")
+    (case / "state").mkdir()
+    (case / "documents").mkdir()
+    (case / "state" / "pbc.jsonl").write_text(
+        json.dumps({"entry_ids": ["E71"], "units": 1, "documents": [
+            {"document_id": "doc-pf2", "filename": "personnel_file-p-002.html", "content_type": "text/html"},
+            {"document_id": "doc-vm71", "filename": "vendor_master-71.csv", "content_type": "text/csv"},
+            {"document_id": "doc-pi71", "filename": "payment_instruction-71.html", "content_type": "text/html"},
+            {"document_id": "doc-ap71", "filename": "ap_voucher-71.html", "content_type": "text/html"},
+        ], "unavailable": []}) + "\n",
+        encoding="utf-8",
+    )
+    # Bob Controller (p-002) has BOTH account ACCT-999 AND address '10 Routine Ave' matching supplier card/payment,
+    # PLUS supplier-wide off_master_account (ACCT-555 vs ACCT-999), PLUS routine Duplicate check overridden by!
+    (case / "documents" / "doc-pf2__personnel_file-p-002.html").write_text(
+        "<html><body><div class='fx'>"
+        "<div class='cell'><div class='lb'>Employee</div><div class='vl'>Bob Controller (p-002)</div></div>"
+        "<div class='cell'><div class='lb'>Payroll account</div><div class='vl'>ACCT-999</div></div>"
+        "<div class='cell'><div class='lb'>Home address</div><div class='vl'>10 Routine Ave; Tolland</div></div>"
+        "</div></body></html>",
+        encoding="utf-8",
+    )
+    (case / "documents" / "doc-vm71__vendor_master-71.csv").write_text(
+        "Record,Vendor master\n\nSupplier ID,Name,Remittance account,Registered address\n"
+        "supplier-001,Known Supplier Co,ACCT-555,10 Routine Ave; Tolland\n",
+        encoding="utf-8",
+    )
+    (case / "documents" / "doc-pi71__payment_instruction-71.html").write_text(
+        "<html><body><div class='fx'>"
+        "<div class='cell'><div class='lb'>Supplier</div><div class='vl'>Known Supplier Co</div></div>"
+        "<div class='cell'><div class='lb'>Beneficiary account</div><div class='vl'>ACCT-999</div></div>"
+        "</div></body></html>",
+        encoding="utf-8",
+    )
+    (case / "documents" / "doc-ap71__ap_voucher-71.html").write_text(
+        "<html><body><div class='fx'>"
+        "<div class='cell'><div class='lb'>Duplicate check overridden by</div><div class='vl'>Bob Controller (p-002)</div></div>"
+        "</div></body></html>",
+        encoding="utf-8",
+    )
+    cfg = load_case_config("practice", S2 / "case.toml")
+    run_pipeline("practice", cfg=cfg)
+    f = query("SELECT state, components, transaction_ids FROM findings WHERE finding_id = 'counterparty:known supplier co|p-002'")[0]
+    assert f["state"] == "STRONG_CANDIDATE"
+    assert "knowledge" not in f["components"]
+    # Also verify paired payment E73 was automatically attached alongside flagged invoice E71!
+    assert "E71" in f["transaction_ids"] and "E73" in f["transaction_ids"]
+
+
+def test_s2_detects_stale_policy_mismatch_against_policy_html(tmp_path, monkeypatch):
+    """If POL-EXP.html on disk states USD 1,000.00 while config still has 500.0, S2 fails loudly with policies_match_records."""
+    from auditclue.checks import InvariantError
+
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    monkeypatch.delenv("AUDIT_CLUE_ENV_FILE", raising=False)
+    case = tmp_path / "final"
+    (case / "raw").mkdir(parents=True)
+    with open(S2 / "ledger.csv", "rb") as src, gzip.open(case / "raw" / "ledger.csv.gz", "wb") as dst:
+        shutil.copyfileobj(src, dst)
+    shutil.copytree(S2 / "records", case / "records")
+    (case / "records" / "policy").mkdir(parents=True, exist_ok=True)
+    (case / "records" / "policy" / "POL-PAY.html").write_text("<html><body>Tuesday and Thursday</body></html>", encoding="utf-8")
+    (case / "records" / "policy" / "POL-REV.html").write_text("<html><body>on shipment</body></html>", encoding="utf-8")
+    # Changed Second approval from 500.00 -> 1,000.00!
+    (case / "records" / "policy" / "POL-EXP.html").write_text("<html><body>USD 1,000.00 and USD 60.00</body></html>", encoding="utf-8")
+    final_cfg = load_case_config("final")
+    with pytest.raises(InvariantError, match="policies_match_records"):
+        run_pipeline("final", ("S0", "S1", "S2"), cfg=final_cfg)

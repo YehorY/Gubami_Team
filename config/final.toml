@@ -299,6 +299,7 @@ declared_factor = 0.5
 plan_size = 10
 horizon = 35
 stop_floor = 0.12             # marginal-EV floor: cut bottom tail while preserving 3-4pt wire/ghost-payroll leads
+max_dry_units = 15            # batch-size invariant dry-stop floor (requires >=15 consecutive dry units before halting)
 dynamic_reliability = true
 reliability_prior = 2.0
 min_reliability = 0.35
@@ -322,9 +323,9 @@ declared = 1.0
 
 # --- Acquisition & Hard Budget Ceiling (S5) ------------------------------------------------------------
 [acquire]
-unit_cap = 35                 # max PBC units per single `loop` / `run` invocation
-total_unit_cap = 45           # hard cumulative PBC unit ceiling across ALL runs on `final` (prevents exponential tail spend)
-allow_final = false           # flip to true ONLY on Sunday after S0,S1 check passes
+unit_cap = 45                 # max PBC units per single `loop` / `run` invocation
+total_unit_cap = 50           # hard cumulative PBC unit ceiling across ALL runs on `final` (prevents exponential tail spend)
+allow_final = false           # flip to true ONLY on Sunday after S0,S1,S2 policy check passes
 
 [read]
 gemini_model = "gemini-3.5-flash"
@@ -380,8 +381,8 @@ role_basis = [
 ]
 actor_basis = [
   {scheme = "ghost_payroll", roles = ["doc:Changed by", "doc:HR actions on the employee record:Approved by"]},
-  {scheme = "duplicate_payments", roles = ["doc:Requested by", "doc:Account entered on that payment by", "doc:Duplicate check overridden by"]},
-  {scheme = "phantom_supplier", roles = ["doc:Supplier onboarded by", "doc:Account entered on that payment by", "doc:Requested by"]},
+  {scheme = "duplicate_payments", roles = ["doc:Requested by"]},
+  {scheme = "phantom_supplier", roles = ["doc:Supplier onboarded by", "doc:Requested by"]},
 ]
 price_tolerance = 0.2
 master_account_kinds = ["vendor_master"]

@@ -18,6 +18,7 @@ from chdb import session as chs
 
 from auditclue.case_config import CaseConfig
 from auditclue.checks import CheckList
+from auditclue.config import case_dir
 from auditclue.sql import quote, rows, table_exists
 
 WEEKDAYS = {"monday": 1, "tuesday": 2, "wednesday": 3, "thursday": 4, "friday": 5, "saturday": 6, "sunday": 7}
@@ -389,8 +390,44 @@ def _why_disabled(rule: Rule, cfg: CaseConfig, db: chs.Session) -> str | None:
     return None
 
 
+def _verify_policies_against_records(cfg: CaseConfig, checks: CheckList) -> None:
+    """Verify that `[policies.*]` values actually appear in the dataset's policy HTML files when present on disk.
+
+    Prevents silently running `final` with stale `practice` policy numbers if `POL-*.html` changed on Sunday.
+    """
+    mismatches = []
+    rec_root = case_dir(cfg.dataset) / "records"
+    if (rec_root / "policy").is_dir():
+        for key, entry in (cfg.policies or {}).items():
+            ref = str(entry.ref if hasattr(entry, "ref") else entry.get("ref", ""))
+            rel = ref.split(":", 1)[0].strip()
+            if not rel or not rel.endswith(".html"):
+                continue
+            html_path = rec_root / rel
+            if not html_path.is_file():
+                mismatches.append(f"{key}: missing policy file {rel}")
+                continue
+            text = re.sub(r"\s+", " ", html_path.read_text(encoding="utf-8", errors="replace")).lower()
+            val = entry.value if hasattr(entry, "value") else entry.get("value")
+            if isinstance(val, (int, float)):
+                plain = f"{float(val):.2f}"
+                whole = str(int(val)) if float(val).is_integer() else str(val)
+                comma = f"{float(val):,.2f}"
+                if plain not in text and comma.lower() not in text and not re.search(rf"(?<![0-9.]){re.escape(whole)}(?:\.00)?(?![0-9])", text):
+                    mismatches.append(f"{key}={val!r} not found in {rel}")
+            elif isinstance(val, list):
+                missing_items = [str(item) for item in val if str(item).lower() not in text]
+                if missing_items:
+                    mismatches.append(f"{key} items {missing_items} not found in {rel}")
+            elif key == "goods_revenue_on_shipment" and str(val).lower() == "yes":
+                if "on shipment" not in text:
+                    mismatches.append(f"{key}='yes' ('on shipment') not found in {rel}")
+    checks.error("policies_match_records", not mismatches, "; ".join(mismatches), mismatches)
+
+
 def run_rules(db: chs.Session, cfg: CaseConfig) -> dict:
     checks = CheckList("S2")
+    _verify_policies_against_records(cfg, checks)
     summary: dict = {"status": "running", "tables": {}, "metrics": {}}
     db.query("DROP TABLE IF EXISTS flags")
     db.query(

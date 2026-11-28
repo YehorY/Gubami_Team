@@ -78,6 +78,8 @@ PERSON_INITIATION_ROLES = COUNTERPARTY_INITIATION_ROLES | {
     "doc:Changed by",
     "doc:HR actions on the employee record:Approved by",
 }
+# Routine AP/AR overrides explicitly authorised in company policy (POL-PAY / POL-REV) — never count as standalone breach for interest gate
+ROUTINE_OVERRIDE_ROLES = {"Duplicate check overridden by", "Billing release overridden by"}
 DEFAULT_BROAD_SCOPES = ("standing journal", "standing", "full authority", "all entries")
 
 
@@ -130,6 +132,9 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
         entry_dates[r["entry_number"]] = r["d"]
         entry_kinds[r["entry_number"]] = r["k"] or ""
         entry_sources[r["entry_number"]] = r["src"] or ""
+    entry_flag_count: dict[str, int] = {}
+    for r in rows(db, "SELECT entry_number, count() AS n FROM flags GROUP BY entry_number"):
+        entry_flag_count[r["entry_number"]] = int(r["n"])
     approved_entries = defaultdict(set)  # (hypothesis, person) -> entries the person approved on that hypothesis
     for r in rows(db, "SELECT he.hypothesis_id AS h, pr.person_id AS p, he.entry_number AS e "
                       "FROM hypothesis_entries AS he INNER JOIN person_roles AS pr ON pr.entry_number = he.entry_number "
@@ -209,9 +214,36 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
                     f"for another approver ({', '.join(sorted(approvers_here))})",
                     r["entry_number"], r["document_id"], "proxy_approval_recorded")
 
+    # Map each AP invoice entry <-> its paired Cash Disbursements payment entry(s) on the same (subject_key, invoice)
+    paired_by_entry: dict[str, list[str]] = defaultdict(list)
+    inv_groups: dict[tuple[str, str], list[str]] = defaultdict(list)
+    for r in rows(db, "SELECT ep.subject_key AS sk, ep.invoice AS inv, ep.entry_number AS en, ep.pattern_id AS pat, e.source AS src "
+                      "FROM entry_parties AS ep INNER JOIN entries AS e ON e.entry_number = ep.entry_number "
+                      "WHERE ep.subject_key != '' AND ep.invoice != '' AND e.source IN ('Accounts Payable', 'Cash Disbursements') "
+                      "AND positionCaseInsensitiveUTF8(ep.pattern_id, 'void') = 0 ORDER BY ep.entry_number"):
+        inv_groups[(r["sk"], r["inv"])].append(r["en"])
+    for ens_grp in inv_groups.values():
+        if len(ens_grp) > 1:
+            for en in ens_grp:
+                paired_by_entry[en] = [other for other in ens_grp if other != en]
+
+    # Effective date of supplier bank-account changes from vendor_change_history: (subject_key, acct_norm) -> YYYY-MM-DD
+    vendor_change_eff: dict[tuple[str, str], str] = {}
+    if table_exists(db, "doc_fields"):
+        for r in rows(db, "SELECT s.value AS sup, a.value AS acct, ef.value AS eff "
+                          "FROM doc_fields AS s "
+                          "INNER JOIN doc_fields AS a ON a.document_id = s.document_id AND a.field = 'New remittance account' "
+                          "INNER JOIN doc_fields AS ef ON ef.document_id = s.document_id AND ef.row = a.row AND ef.field = 'Effective on' "
+                          "WHERE s.kind = 'vendor_change_history' AND s.section = '' AND s.field = 'Supplier'"):
+            skey = " ".join(re.sub(r"\s*\([^)]*\)\s*$", "", r["sup"]).lower().split())
+            akey = re.sub(r"[^a-z0-9]+", "", (r["acct"] or "").lower())
+            eff = (r["eff"] or "").strip()
+            if skey and akey and re.match(r"^\d{4}-\d{2}-\d{2}$", eff):
+                vendor_change_eff[(skey, akey)] = eff
+
     # 2. Interest links
     redirected = defaultdict(set)  # person P -> staff Q who holds P's account
-    interest_types_by_hp: dict[tuple[str, str], set[str]] = defaultdict(set)
+    interest_acct_eff: dict[tuple[str, str], str] = {}  # (h, p) -> earliest bank-change effective date for linked account
     # Verified staff account owners from account_holder / bank_change_history (resolves direction on symmetric staff links)
     account_owners: dict[str, set[str]] = defaultdict(set)
     if table_exists(db, "doc_links"):
@@ -255,7 +287,6 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
                             f"pay for {link['subject_name']} ({q}) goes to account {link['value']}, held by a household member of {link['person_name']} ({p})",
                             link["entry_number"], link["payee_document"] or link["person_document"], "account")
                         roles[(h, p)].add("interested_party")
-                        interest_types_by_hp[(h, p)].add("account")
                         add(h, q, "counter", "document", 3,
                             f"{link['subject_name']} ({q}): pay goes to a household account of {link['person_name']} ({p})",
                             link["entry_number"], link["payee_document"] or link["person_document"], "account")
@@ -285,7 +316,6 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
                             f"the holder of {pay_label}'s pay account, {holder_label}, is registered at {pay_label}'s address {link['value']}")
                     add(h, holder_emp, "supporting", "document", 3, what, link["entry_number"], cite_doc, link["link_type"])
                     roles[(h, holder_emp)].add("interested_party")
-                    interest_types_by_hp[(h, holder_emp)].add(link["link_type"])
                     if link["link_type"] == "account":
                         add(h, pay_emp, "counter", "document", 3, f"{pay_label}: pay goes to an account held by {holder_label}",
                             link["entry_number"], cite_doc, link["link_type"])
@@ -296,7 +326,12 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
             add(h, p, "supporting", "document", 3, f"{who} {how} {link['subject_name']} ({link['value']})",
                 link["entry_number"], link["payee_document"] or link["person_document"], link["link_type"])
             roles[(h, p)].add("interested_party")
-            interest_types_by_hp[(h, p)].add(link["link_type"])
+            if link["link_type"] == "account":
+                akey = re.sub(r"[^a-z0-9]+", "", link["value"].lower())
+                eff = vendor_change_eff.get((s, akey))
+                if eff:
+                    prev_eff = interest_acct_eff.get((h, p))
+                    interest_acct_eff[(h, p)] = min(prev_eff, eff) if prev_eff else eff
 
     # 2b. Approvals made under a written delegation (look-alike for self approval / over limit)
     windows = defaultdict(list)
@@ -489,21 +524,47 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
             documents = list(dict.fromkeys([e["document_id"] for e in support if e["field"] == "claim_above_receipt" and e["document_id"]] + claim_docs))[:max_tx]
             documents = documents[:max_docs]
         else:
-            # Always put document-backed proving entries of the subject FIRST, then remaining hypothesis entries
+            # Always put document-backed proving entries of the subject FIRST, then remaining hypothesis entries,
+            # and for counterparty AP entries, expand each invoice/payment with its paired payment/invoice on the same invoice number!
+            eff_cutoff = interest_acct_eff.get((h, p))
+            base_hyp_entries = hyp_own_entries
+            if eff_cutoff:
+                after_eff = [e for e in hyp_own_entries if entry_dates.get(e, "9999-99-99") >= eff_cutoff]
+                if after_eff:
+                    base_hyp_entries = after_eff
             proving_sorted = sorted(proving_entries, key=lambda e: (-len(docs_by_entry.get(e, ())), -amounts.get(e, 0.0), e))
             rest_sorted = sorted(
-                [e for e in hyp_own_entries if e not in set(proving_sorted)],
-                key=lambda e: (e not in docs_by_entry, -amounts.get(e, 0.0), e),
+                [e for e in base_hyp_entries if e not in set(proving_sorted)],
+                key=lambda e: (e not in docs_by_entry, -entry_flag_count.get(e, 0), -amounts.get(e, 0.0), e),
             )
-            own_entries = proving_sorted + rest_sorted
+            seed_entries = proving_sorted + rest_sorted
+            if hyp["subject_type"] == "counterparty":
+                expanded: list[str] = []
+                seen_en: set[str] = set()
+                for e in seed_entries:
+                    if e not in seen_en:
+                        expanded.append(e)
+                        seen_en.add(e)
+                    for pe in paired_by_entry.get(e, ()):
+                        if pe not in seen_en and (not eff_cutoff or entry_dates.get(pe, "9999-99-99") >= eff_cutoff):
+                            expanded.append(pe)
+                            seen_en.add(pe)
+                own_entries = expanded
+            else:
+                own_entries = seed_entries
             tx = own_entries[:max_tx]
 
-        # 3-component oracle-free gate (prevents false positives on decoys AND finance clerks when API gives no feedback):
-        #   1. contradiction: objective documentary contradiction (not merely a workflow/override role alone)
+        # 3-component oracle-free gate (hardened against all 3 adversarial spoof paths):
+        #   1. contradiction: objective documentary contradiction
         #   2. benefit_or_motive: own/household benefit, orchestrated scheme, or documented arrangement with contradiction
-        #   3. knowledge: verified message quote, non-routine initiation/breach action with interest link,
-        #      two independent interest-link types, self-acceptance, claim_above_receipt, or repeated arrangement role
+        #   3. knowledge: verified message quote, non-routine initiation/breach action, self-acceptance,
+        #      claim_above_receipt, or >=2 personal non-interest contradictions (never supplier-wide unattributed facts!)
         msg_labels_here = {e["field"].split(":", 1)[1] for e in support if e["field"].startswith("message:")}
+        personal_non_interest_contra = {
+            e["field"] for e in support
+            if e["source"] == "document" and e["person_id"] == p
+            and e["field"] in (CONTRADICTION_FIELDS - {"account", "address", "registry"})
+        }
         has_contradiction = (
             bool(doc_fields_here & CONTRADICTION_FIELDS)
             or bool(msg_labels_here & {"admission", "concealment"})
@@ -521,11 +582,18 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
         min_repeat = int(params.get("min_repeat_entries", 2))
         require_action_interest = bool(params.get("require_action_for_interest", True))
         allowed_init = COUNTERPARTY_INITIATION_ROLES if hyp["subject_type"] == "counterparty" else PERSON_INITIATION_ROLES
+        non_routine_doc_breach = any(
+            r.startswith("doc:") and r[4:] in (control_roles - ROUTINE_OVERRIDE_ROLES) for r in rs
+        )
+        has_personal_breach = (
+            ((approved_outside_delegation or is_subject) and (ruled_breach or non_routine_doc_breach))
+            or ("doc:proxy_approval_recorded" in rs)
+            or ("approver_with_control_breach" in basis and bool(personal_non_interest_contra))
+        )
         has_non_routine_action = (
             bool(rs & (allowed_init | {"doc:proxy_approval_recorded"}))
             or bool(subject_action_docs.get((h, p)))
-            or ("approver_with_control_breach" in basis)
-            or (len(interest_types_by_hp.get((h, p), set())) >= 2)
+            or has_personal_breach
         )
         has_knowledge = (
             bool(msg_labels_here & KNOWLEDGE_MSG_LABELS)
@@ -533,7 +601,7 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
             or ("common_actor" in basis)
             or ("self-acceptance" in doc_fields_here)
             or ("claim_above_receipt" in doc_fields_here and "beneficiary" in basis)
-            or (len(doc_fields_here & CONTRADICTION_FIELDS) >= 2)
+            or (len(personal_non_interest_contra) >= 2 and "interested_party" not in basis)
             or (bool(rs & ACTIVE_ARRANGEMENT_ROLES) and has_contradiction and len(own_entries) >= min_repeat and "interested_party" not in basis)
         )
         components = [
@@ -802,15 +870,26 @@ def _document_facts(db: chs.Session, params: dict, entry_hyps: dict, hyps: dict)
 
 
 def _payloads(ready: list[dict], max_tx: int, max_docs: int) -> list[dict]:
-    """One accusation per person: their ready findings merged (strongest first), within the API limits."""
+    """One accusation per person: their ready findings merged (round-robin interleaved across findings so a
+    multi-supplier culprit never starves the second supplier's transactions or documents), within API limits."""
+    from itertools import zip_longest
+
     by_person: dict[str, list[dict]] = defaultdict(list)
     for f in ready:
         by_person[f["person_id"]].append(f)
     out = []
     for pid, fs in sorted(by_person.items()):
         fs = sorted(fs, key=lambda f: (-f["points"], f["hypothesis_id"]))
-        tx = list(dict.fromkeys(t for f in fs for t in f["transaction_ids"]))[:max_tx]
-        docs = list(dict.fromkeys(d for f in fs for d in f["document_ids"]))[:max_docs]
+        if len(fs) == 1:
+            tx = list(dict.fromkeys(fs[0]["transaction_ids"]))[:max_tx]
+            docs = list(dict.fromkeys(fs[0]["document_ids"]))[:max_docs]
+        else:
+            # Interleave in 2-item chunks (keeps invoice+payment pairs adjacent while balancing across findings)
+            tx_chunks = [[f["transaction_ids"][i : i + 2] for i in range(0, len(f["transaction_ids"]), 2)] for f in fs]
+            interleaved_tx = [t for row in zip_longest(*tx_chunks, fillvalue=()) for chunk in row for t in chunk]
+            tx = list(dict.fromkeys(interleaved_tx))[:max_tx]
+            interleaved_docs = [d for row in zip_longest(*(f["document_ids"] for f in fs), fillvalue="") for d in row if d]
+            docs = list(dict.fromkeys(interleaved_docs))[:max_docs]
         reasoning = " ".join(f["reasoning"] for f in fs)[:4000]
         out.append({"name": fs[0]["name"], "employee_id": pid, "transaction_ids": tx, "document_ids": docs,
                     "reasoning": reasoning, "findings": [f["finding_id"] for f in fs]})

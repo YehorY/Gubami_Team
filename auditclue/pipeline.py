@@ -104,7 +104,7 @@ def run_loop(
     *,
     rounds: int = 3,
     batch_size: int = 5,
-    max_dry_rounds: int = 2,
+    max_dry_rounds: int = 3,
     cfg: CaseConfig | None = None,
     live: bool = False,
     skip_free: bool = False,
@@ -133,6 +133,8 @@ def run_loop(
     frozen_bounds: tuple[np.ndarray, np.ndarray] | None = None
     total_spent = 0
     dry_rounds = 0
+    dry_units = 0
+    max_dry_units = int(cfg.prioritize.get("max_dry_units", 0))
     prev_doc_evidence = -1
     prev_ready: set[str] = set()
     stop_reason = "max_rounds"
@@ -200,6 +202,7 @@ def run_loop(
                 new_ready = sorted(ready_now - prev_ready)
                 is_dry = (rd > 1) and (new_doc_ev == 0) and (not new_ready)
                 dry_rounds = dry_rounds + 1 if is_dry else 0
+                dry_units = dry_units + spent if is_dry else 0
                 prev_doc_evidence = doc_ev_count
                 prev_ready = ready_now
 
@@ -231,7 +234,7 @@ def run_loop(
                 if total_spent >= global_cap or (total_cap is not None and cum_after >= total_cap):
                     stop_reason = "budget_cap"
                     break
-                if max_dry_rounds > 0 and dry_rounds >= max_dry_rounds:
+                if max_dry_rounds > 0 and dry_rounds >= max_dry_rounds and dry_units >= max_dry_units:
                     stop_reason = "dry_rounds_limit"
                     break
         finally:

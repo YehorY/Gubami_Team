@@ -71,8 +71,8 @@ def replay(
     *,
     rounds: int = 10,
     batch_size: int = 5,
-    unit_cap: int = 40,
-    max_dry_rounds: int = 2,
+    unit_cap: int = 45,
+    max_dry_rounds: int = 3,
     mode: str = "cached_only",
     method: str | None = None,
     source_data_dir: Path | None = None,
@@ -135,6 +135,8 @@ def replay(
                 frozen_bounds: tuple[np.ndarray, np.ndarray] | None = None
                 total_spent = 0
                 dry_rounds = 0
+                dry_units = 0
+                max_dry_units = int(cfg.prioritize.get("max_dry_units", 0))
                 prev_doc_ev = -1
                 prev_ready: set[str] = set()
                 stop_reason = "max_rounds"
@@ -232,6 +234,7 @@ def replay(
                     new_ready = sorted(ready_now - prev_ready)
                     is_dry = (rd > 1) and (new_doc_ev == 0) and (not new_ready)
                     dry_rounds = dry_rounds + 1 if is_dry else 0
+                    dry_units = dry_units + spent if is_dry else 0
                     prev_doc_ev = doc_ev_count
                     prev_ready = ready_now
 
@@ -252,7 +255,7 @@ def replay(
                     if total_spent >= unit_cap:
                         stop_reason = "budget_cap"
                         break
-                    if max_dry_rounds > 0 and dry_rounds >= max_dry_rounds:
+                    if max_dry_rounds > 0 and dry_rounds >= max_dry_rounds and dry_units >= max_dry_units:
                         stop_reason = "dry_rounds_limit"
                         break
 
