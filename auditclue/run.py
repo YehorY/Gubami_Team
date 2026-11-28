@@ -824,6 +824,19 @@ def _clickhouse_parser(commands) -> None:
     sub.set_defaults(func=cmd_clickhouse)
 
 
+def cmd_opening(args: argparse.Namespace) -> None:  # task 36: which world we are in, before the first paid request
+    from auditclue.opening import run
+
+    run(args.dataset)
+
+
+def _opening_parser(commands) -> None:
+    sub = commands.add_parser("opening", help="the 09:15 opening report: which world we are in, how to split the "
+                                              "first units (free, offline; writes state/opening.md and .json)")
+    sub.add_argument("dataset", choices=DATASETS)
+    sub.set_defaults(func=cmd_opening)
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="auditclue")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -849,6 +862,7 @@ def main(argv: list[str] | None = None) -> None:
     resolve_parser.set_defaults(func=cmd_pbc_resolve)
     _investigation_parsers(commands)
     _clickhouse_parser(commands)
+    _opening_parser(commands)
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv[:2] in (["cases", "promote"], ["cases", "revoke-promotion"]):  # `cases promote <dataset> ...`
         argv = [f"cases-{argv[1]}", *argv[2:]]

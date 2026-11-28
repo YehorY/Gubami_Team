@@ -12,7 +12,7 @@ that were not measured say "set after tonight's cold start".
 | Operator (keyboard) | the only person who requests documents, runs the loop, holds the budget, sends | NAME: |
 | Reviewer 1 (evidence check) | reads every ready case and its cited documents as a judge would | NAME: |
 | Reviewer 2 (candidate triage) | strong candidates and held cases; drafts promotions | NAME: |
-| Pitch and submission | problem readout at 09:00, submission form and opt-ins at 13:15, the pitch | NAME: |
+| Pitch and submission | opening report section 8 and the Final brief at 09:05, submission form and opt-ins at 13:15, the pitch | NAME: |
 
 ## Rules that do not bend
 
@@ -52,10 +52,10 @@ that were not measured say "set after tonight's cold start".
 | Time | Step | Who |
 |---|---|---|
 | 08:45 | go / no-go list | all |
-| 09:00 | download, ingest, coverage, leads (below) | operator |
-| 09:00–09:20 | **Problem readout** while ingest runs (below) | pitch |
-| 09:20 | plan; **Decision 1**: loop cap and sweep budget | operator + reviewers |
-| 09:30 | loop in batches | operator |
+| 09:00 | download, ingest, `opening` (below) | operator |
+| 09:05–09:20 | **read the opening report together**, each their sections; brief and records in parallel | all |
+| 09:20 | **Decision 1**: which world, budget split of the first 60 units, loop cap, sweep budget; `plan` | operator + reviewers |
+| 09:30 | first paid request: loop in batches | operator |
 | from 10:00 | rolling two-person review as cases become ready | reviewers |
 | from 10:30 | promotion drafts for strong candidates | reviewer 2 |
 | 11:00 | **checkpoint**: fewer than 5 ready or strong cases after 60 units → pause buying 15 minutes, look at the data by hand, redirect | all |
@@ -69,7 +69,9 @@ that were not measured say "set after tonight's cold start".
 | 14:00 | submission closes; **Competition Opt-In** deadline (side challenges) | pitch |
 | 15:30 | pitches | pitch |
 
-## 09:00 load
+## 09:00–09:30: download, ingest, opening, read, decide; only then the first paid request
+
+Nothing in this block spends a unit. No `pbc`, `step` or `run` before Decision 1.
 
 ```bash
 mkdir -p data/final/raw && cd data/final/raw
@@ -79,23 +81,34 @@ for f in ledger records; do
 done
 cd -
 ls data/final/raw        # ingest expects ledger.csv.gz and records.zip; rename if the server named them otherwise
-uv run python -m auditclue.run ingest final
-uv run python -m auditclue.run coverage final     # free: parse rates per ledger source
+uv run python -m auditclue.run ingest final       # prints the columns it found by meaning; stops on anything unclear
+uv run python -m auditclue.run opening final      # free, offline, ~2 min at 1M lines: writes data/final/state/opening.md
+uv run python -m auditclue.run coverage final     # free: parse rates per ledger source (while the others read)
 uv run python -m auditclue.run leads final        # free: leads, notes, top of the payee sweep list
 ```
 
-The download URL is the organisers' (Datasets page), not our CLI; check it against the Final brief at 09:00. Read the
-notes `coverage` and `leads` print. A note such as "no payroll source found" means a finder is degraded on this
-company: say so in the team channel.
+The download URL is the organisers' (Datasets page), not our CLI; check it against the Final brief at 09:00. One
+command at a time: chDB lets one process open the database. `opening` took 1m46s to 2m35s on the synthetic
+1M-line ledger, depending on what else the laptop ran, so close other jobs and start it right after ingest. If
+ingest stopped on a column or format, fix that first (the message names the variable to set). Read the notes `coverage` and `leads` print: a note such as "no payroll source found" means a finder is degraded on this
+company; say so in the team channel.
 
-## 09:00–09:20 problem readout (pitch person)
+**09:05–09:20, read `data/final/state/opening.md` together** (print it or put it on the big screen). Every part ends
+in one line `-> ...` with its threshold; "not available: <reason>" means the part could not be computed, not that
+the company is clean.
 
-While ingest runs, read: the Final brief on the Datasets page; the board papers, financing / covenant and
-bonus-plan files in the records zip (`data/final/records/`); and the `coverage` output. Say in one message which
-schemes are plausible on THIS company (cash diversion, statement manipulation, both). The payee-sweep budget stays 0
-unless cash diversion appears.
+| Who | Reads | Says in the team channel |
+|---|---|---|
+| Operator | 1 (columns, period, sources and their roles), 2 (reversal rate) | any source with no role, any blank preparer/approver column, the reversal rate |
+| Reviewer 1 | 4 (payees in no list), 5 (duplicates, limits), 7 (payroll) | how many unexplained payees (more than 30: no broad sweep), which cash signals fired |
+| Reviewer 2 | 3 (month by month, cut-off), 6 (people) | which year-end streams fired, any routed pair, senior people keying journals |
+| Pitch | 8 (motive files) and the Final brief; opens the listed board, financing and bonus files | the covenant or target nearest its threshold, in one sentence |
 
-## 09:20 plan and Decision 1
+Then all four read 9 (verdict) and 10 (what not to conclude) together.
+
+**09:20, Decision 1.** Section 9 lists, per world, the signals that fired (no weighting) and a recommended split of
+the first 60 units over the selector's tiers (T1 intersection, T2 single strong signal, T3 gap closing, T4 payee
+sweep), with the rule behind every move. It is a recommendation: agree or change it, then write the numbers down.
 
 ```bash
 uv run python -m auditclue.run plan final --n 30                      # requests nothing
@@ -104,7 +117,21 @@ uv run python -m auditclue.run plan final --n 30 --sweep-budget 20    # what a p
 
 - **Loop cap**: set after tonight's cold start. The floor is one unit per person to find (20 on the Final).
 - **Sweep budget** (`--sweep-budget`, tier T4: one request per unexplained payee returns its payee setup and account
-  holder): 0 unless the readout says cash diversion. On practice, three of six culprits were found only this way.
+  holder): the T4 number of the agreed split, 0 unless the report shows cash diversion. On practice, three of six
+  culprits were found only this way. More than 30 unexplained payees: no broad sweep (person-prepared repeat payees
+  only).
+- Only T4 has a budget flag (`--sweep-budget`); for T1–T3 the split is a target the operator checks against the
+  `plan` output and the `run` batches (each choice prints its tier); the 11:00 checkpoint compares what the first
+  60 units bought with it.
+
+**Two worlds that would make the default plan wrong** (brainstorm, section 6) and how the opening report shows each:
+
+| World | What it is | How `opening` shows it | What changes |
+|---|---|---|---|
+| A: scaled-up practice | nearly all 20 are solo cash/asset thieves, hidden in 25x volume and decoys; no books cooked | cash signals fire (unexplained payees, duplicates bunching at short gaps, near-limit piles, self-approval, payroll), books signals do not: no year-end spike in revenue, additions, stock gains or manual journals, no cut-off credits, section 8 finds no covenant or target met narrowly | T4 sweep and T2 cash finders get the units; statement-scheme strong candidates are reviewed last. Practice reads like this (cash 2 of 5, books 0 of 9, group 0 of 2) |
+| B: one executive conspiracy | 8–14 of the 20 in one or two coordinated rings (C-suite, finance, sales, operations) dressing the books near a covenant breach | section 8 lists a covenant or target met by less than 10% and the board/financing files; section 3 fires on year-end revenue, additions or manual journals and on sales credited after year-end; section 6 shows senior people keying journals and a preparer routing flagged entries to one approver | T2 statement finders and T3 gap closing get the units, to follow the second and third person of each case; expect strong candidates for a human, so promotions start early; T4 stays small |
+
+Both can hold at once (a ring plus solo thieves): when two worlds fire, keep T3 at 15 or more and decide at 11:00.
 
 ## Loop
 
