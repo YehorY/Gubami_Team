@@ -37,7 +37,8 @@ from auditclue.research import (
 
 KEY = "tvly-secret-key"
 SETTINGS = Settings(token="", gemini_keys=["g"], tavily_key=KEY)
-TERMS = CaseTerms(persons=["Talia R. Brookfane"], companies=["Quillmont Gaskets LLC"], employee_numbers=["739124"])
+TERMS = CaseTerms(persons=["Talia R. Brookfane"], companies=["Quillmont Gaskets LLC"], places=["Tarnham"],
+                  employee_numbers=["739124"])
 
 
 def url_for(query: str, n: int) -> str:
@@ -190,7 +191,7 @@ sales commission paid on orders later cancelled""".splitlines()
     "Brook​fane", "Brook­fane", "Bröökfâne severance",
     # the audited company, cities and sites (round 2, Important 3)
     "Vorlund Fabrication invoices", "Vorlund", "supplier in Tarnham paid fast", "Pellwick Bay supplier",
-    "supplier in Pellwick paid fast", "severance at the spares depot", "Launch-site integration bay engineer severance",
+    "supplier in Pellwick paid fast", "Launch-site integration bay engineer severance",
     # IDs, every spelling (rounds 1 and 2)
     "payment approved by p-04242", "p 04242", "p_04242", "p–04242", "_p-04242", "p  04242", "p - 04242",
     "p.04242", "p/04242", "p#04242", "p:04242", "tier p-1 supplier", "Z1mgate",
@@ -220,7 +221,8 @@ def test_check_query_rejects_case_names_and_ids(query):
     "invoices from a supplier paid within days",
     "3 claims in one week", "30-day terms", "claims just below a 500 threshold", "prices 12% above list",
     "12.5% discount", "4th quarter revenue", "1st payment run", "year-end 2025 sales reversed in 2026",
-    "a supplier in a bay area", "fabrication costs capitalised",
+    "a supplier in a bay area", "fabrication costs capitalised", "head office approves payments for a plant",
+    "severance at the spares depot", "3 claims in 2 weeks",
 ])
 def test_check_query_accepts_generic_description(query):
     check_query(query, PLACES_TERMS)
@@ -313,7 +315,10 @@ def test_load_case_terms_refuses_incomplete_lists(tmp_path, monkeypatch, broken)
 
 
 @pytest.mark.parametrize("terms", [None, "", "Brookfane", [""], ["   "], ["Talia R. Brookfane", " "], [], (),
-                                   CaseTerms(), CaseTerms(employee_numbers=["739124"]), CaseTerms(persons=["R."])])
+                                   CaseTerms(), CaseTerms(employee_numbers=["739124"]), CaseTerms(persons=["R."]),
+                                   ["zz"], CaseTerms(places=["Head office"]),
+                                   CaseTerms(persons=["Talia R. Brookfane"], places=["Tarnham"]),  # no company
+                                   CaseTerms(persons=["Talia R. Brookfane"], companies=["Quillmont Gaskets LLC"])])
 def test_research_anomaly_rejects_unusable_terms(tmp_path, terms):
     llm = FakeLLM()
     with pytest.raises(ValueError):
@@ -340,7 +345,7 @@ def test_build_catalog_structures_dedups_saves_and_caches(tmp_path):
     tavily = FakeTavily()
     llm = FakeLLM(SchemeBatch=batch_from, DedupPlan=no_merges)
 
-    catalog = build_catalog(SETTINGS, llm, root=tmp_path, queries=QUERIES, transport=tavily.transport)
+    catalog = build_catalog(SETTINGS, llm, forbidden_terms=TERMS, root=tmp_path, queries=QUERIES, transport=tavily.transport)
 
     assert tavily.queries == QUERIES
     names = [s.name for s in catalog]
@@ -371,16 +376,16 @@ def test_build_catalog_structures_dedups_saves_and_caches(tmp_path):
 
     # second build: every query is cached, the network is never touched, LLM replies are reused
     llm_calls = len(llm.calls)
-    again = build_catalog(SETTINGS, llm, root=tmp_path, queries=QUERIES, transport=httpx.MockTransport(no_network))
+    again = build_catalog(SETTINGS, llm, forbidden_terms=TERMS, root=tmp_path, queries=QUERIES, transport=httpx.MockTransport(no_network))
     assert again == catalog
     assert len(llm.calls) == llm_calls
 
 
 def test_cache_key_ignores_case_and_whitespace(tmp_path):
     tavily = FakeTavily()
-    search = research.TavilySearch(KEY, tmp_path, max_searches=1, transport=tavily.transport)
+    search = research.TavilySearch(KEY, tmp_path, terms=TERMS, max_searches=1, transport=tavily.transport)
     search.search("ghost employee payroll fraud")
-    again = research.TavilySearch(KEY, tmp_path, max_searches=0, transport=httpx.MockTransport(no_network))
+    again = research.TavilySearch(KEY, tmp_path, terms=TERMS, max_searches=0, transport=httpx.MockTransport(no_network))
     assert again.search("  Ghost   EMPLOYEE payroll fraud ") == search.search("ghost employee payroll fraud")
     assert query_key("A  b") == query_key("a b")
 
@@ -399,7 +404,7 @@ def test_dedup_pass_merges_schemes_with_the_same_meaning(tmp_path):
         return DedupPlan(groups=[MergeGroup(ids=ids, name="Merged scheme", description="one meaning")])
 
     llm = FakeLLM(SchemeBatch=batch_from, DedupPlan=merge_unique)
-    catalog = build_catalog(SETTINGS, llm, root=tmp_path, queries=QUERIES, transport=FakeTavily().transport)
+    catalog = build_catalog(SETTINGS, llm, forbidden_terms=TERMS, root=tmp_path, queries=QUERIES, transport=FakeTavily().transport)
 
     assert sorted(s.name for s in catalog) == ["Merged scheme", "Shell company billing"]
     merged = next(s for s in catalog if s.name == "Merged scheme")
@@ -415,7 +420,7 @@ def test_dedup_pass_drops_out_of_scope_schemes(tmp_path):
         return DedupPlan(groups=[], out_of_scope_ids=ids)
 
     llm = FakeLLM(SchemeBatch=batch_from, DedupPlan=drop_unique)
-    catalog = build_catalog(SETTINGS, llm, root=tmp_path, queries=QUERIES, transport=FakeTavily().transport)
+    catalog = build_catalog(SETTINGS, llm, forbidden_terms=TERMS, root=tmp_path, queries=QUERIES, transport=FakeTavily().transport)
 
     assert [s.name for s in catalog] == ["Shell company billing"]
 
@@ -424,8 +429,8 @@ def test_search_cap_stops_further_searches(tmp_path):
     tavily = FakeTavily()
     llm = FakeLLM(SchemeBatch=batch_from, DedupPlan=no_merges)
 
-    build_catalog(SETTINGS, llm, root=tmp_path, queries=QUERIES[:1], transport=tavily.transport)
-    catalog = build_catalog(SETTINGS, llm, root=tmp_path, queries=QUERIES, max_searches=1,
+    build_catalog(SETTINGS, llm, forbidden_terms=TERMS, root=tmp_path, queries=QUERIES[:1], transport=tavily.transport)
+    catalog = build_catalog(SETTINGS, llm, forbidden_terms=TERMS, root=tmp_path, queries=QUERIES, max_searches=1,
                             transport=tavily.transport)
 
     # first query came from the cache (free), only one more network search allowed
@@ -445,7 +450,7 @@ def test_build_catalog_rejects_unsafe_query_before_searching(tmp_path):
     tavily = FakeTavily()
     llm = FakeLLM(SchemeBatch=batch_from, DedupPlan=no_merges)
     with pytest.raises(UnsafeQuery):
-        build_catalog(SETTINGS, llm, root=tmp_path, queries=["fraud by p-04242"], transport=tavily.transport)
+        build_catalog(SETTINGS, llm, forbidden_terms=TERMS, root=tmp_path, queries=["fraud by p-04242"], transport=tavily.transport)
     assert tavily.requests == []
 
 
@@ -499,7 +504,7 @@ def test_apply_review_sets_cluster_scope_coverage_and_organiser():
     assert reviewed.cluster_id == "ghost_employee"
     assert reviewed.in_scope and reviewed.organiser_listed and reviewed.reviewed
     assert reviewed.coverage == "partial"
-    assert set(reviewed.covered_by) == {"payee_account_held_by_other", "leaver_paid_or_reactivated"}
+    assert set(reviewed.covered_by) == {"payee_account_held_by_other", "leaver_paid_or_reactivated", "payroll_outliers"}
     assert "ledger" in reviewed.detectable_with
 
     out = apply_review(scheme("lien-and-fake-lien-claims"), {})
@@ -706,7 +711,7 @@ def test_write_schemes_doc_from_a_synthetic_catalog(tmp_path):
     assert rows[1][1] == research.CLUSTER_SUMMARY["ghost_employee"]
     ghost = rows[1]
     assert ghost[5].startswith("partial:") and "confirmed culprit" in ghost[6]
-    assert rows[0][6] == "looked for, not found" and rows[2][6] == "not looked for"
+    assert rows[0][6] == "looked for, not found" and rows[2][6].startswith("confirmed look-alike")
     assert "$5,000" not in text  # a cell that the safety check would reject is not used
     tail = text.split("## Out of scope or not detectable", 1)[1]
     assert CLUSTERS["bid_rigging"].title in tail and "construction" in tail.lower()
@@ -741,3 +746,158 @@ def test_schemes_doc_for_the_committed_catalog_is_complete_and_safe(tmp_path):
     for line in prose.splitlines():
         if line and not line.startswith("|"):
             check_query(line.replace("research/cache", "the cache"), PLACES_TERMS)
+
+
+# --- round 3: document names, compact forms, fail closed, choke point, separators ---------------
+
+
+def write_facts(root, facts, dataset="final"):
+    folder = root / dataset / "state" / "facts"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "doc-0001.json").write_text(json.dumps({"document_id": "doc-0001", "facts": facts}))
+
+
+DOCUMENT_FACTS = [
+    {"kind": "household_contact", "label": "Contact", "subject_name": "Mira K. Weswold", "counterparty": None,
+     "value": "spouse"},
+    {"kind": "owner_of", "label": "Name", "subject_name": "Corin T. Draybeck", "counterparty": "Kelmoor Leasing",
+     "value": "100 percent"},
+    {"kind": "field", "label": "Bank", "subject_name": None, "counterparty": None, "value": "Vexmoor Bank"},
+    {"kind": "field", "label": "Jurisdiction", "subject_name": None, "counterparty": None, "value": "State of Brannick"},
+    {"kind": "address", "label": "Holder address", "subject_name": None, "counterparty": None,
+     "value": "6007 Quarrel Lane; Tarnham"},
+    {"kind": "sent_message", "label": "From", "subject_name": "Talia R. Brookfane",
+     "counterparty": "Talia R. Brookfane (p-04242)", "value": "Payment status for the supplier"},
+    {"kind": "statement", "label": None, "subject_name": None, "counterparty": "The supplier", "value": "States it"},
+]
+
+
+@pytest.mark.parametrize("query", [
+    "Weswold account holder shares address with manager", "Draybeck owns consulting supplier",
+    "Kelmoor shareholder", "Vexmoor Bank account", "State of Brannick registry", "Quarrel Lane address",
+])
+def test_names_found_only_in_fetched_documents_are_forbidden(tmp_path, monkeypatch, query):
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    write_records(tmp_path)
+    write_facts(tmp_path, DOCUMENT_FACTS)
+    terms = load_case_terms("final")
+    with pytest.raises(UnsafeQuery):
+        check_query(query, terms)
+
+
+def test_document_names_do_not_forbid_generic_words(tmp_path, monkeypatch):
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    write_records(tmp_path)
+    write_facts(tmp_path, DOCUMENT_FACTS + [
+        {"kind": "issuer", "label": "Issuer", "subject_name": "Head office", "counterparty": None, "value": None}])
+    terms = load_case_terms("final")
+    for query in ("supplier bank account changed before a payment", "leasing costs capitalised",
+                  "a statement from the supplier", "registry extract shows a sole owner",
+                  "head office approves payments for a plant"):
+        check_query(query, terms)
+
+
+def test_unreadable_facts_cache_refuses(tmp_path, monkeypatch):
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    write_records(tmp_path)
+    folder = tmp_path / "final" / "state" / "facts"
+    folder.mkdir(parents=True)
+    (folder / "doc-0001.json").write_text("{not json")
+    with pytest.raises(RuntimeError):
+        load_case_terms("final")
+
+
+COMPACT_TERMS = CaseTerms(persons=["Talia R. Kemby"], companies=["Anrox Manufacturing, Inc."], places=["Tarnham"])
+
+
+@pytest.mark.parametrize("query", [
+    "anroxmanufacturing.com invoices", "AnroxManufacturing", "anroxmfg", "anroxinc", "Anroxs suppliers",
+    "Kembys claims", "tkemby claims",
+])
+def test_five_letter_company_tokens_and_surnames_match_fused(query):
+    with pytest.raises(UnsafeQuery):
+        check_query(query, COMPACT_TERMS)
+
+
+def test_compact_match_does_not_run_across_words():
+    check_query("paid in cash by an employee", CaseTerms(persons=["Talia R. Ashby"], companies=["Anrox Inc"],
+                                                         places=["Tarnham"]))
+
+
+@pytest.mark.parametrize("broken", [
+    {"staff": "Record,Staff directory\n\nPerson ID,Employee no,Name,Title,Site\np-04242,739124,Talia R. Brookfane,"
+              "Clerk,Spares depot\n",
+     "suppliers": "Record,Supplier list\n\nSupplier ID,Name,City\nsupplier-09216,Quillmont Gaskets LLC,Tarnham\n"},
+    {"staff": 'Record,Staff directory\nSource,"Vorlund Fabrication, Inc."\n\nPerson ID,Employee no,Name,Title,Place\n'
+              "p-04242,739124,Talia R. Brookfane,Clerk,Spares depot\n",
+     "suppliers": 'Source,"Vorlund Fabrication, Inc."\n\nSupplier ID,Name,Town\nsupplier-09216,Quillmont Gaskets LLC,Tarnham\n',
+     "customers": "Customer ID,Name,Town\ncustomer-007641,Varnhollow Ores Inc,Pellwick Bay\n"},
+    {"staff": 'Source,"Vorlund Fabrication, Inc."\n\nPerson ID,Employee no,Name,Title,Site\n'
+              "p-04242,739124,Talia R. Brookfane,Clerk,Spares depot\np-04243,739125,Ana B. Cole\n"},
+    {"staff": 'Source,"Vorlund Fabrication, Inc."\n\nPerson ID,Employee no,Name,Title,Site\n'
+              "p-04242,,Talia R. Brookfane,Clerk,Spares depot\n"},  # employee numbers all blank
+])
+def test_load_case_terms_fails_closed_without_company_places_or_with_short_rows(tmp_path, monkeypatch, broken):
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    write_records(tmp_path, **broken)
+    with pytest.raises(RuntimeError):
+        load_case_terms("final")
+
+
+def test_tavily_search_is_the_choke_point(tmp_path):
+    tavily = FakeTavily()
+    with pytest.raises(TypeError):
+        research.TavilySearch(KEY, tmp_path, max_searches=1, transport=tavily.transport)
+    with pytest.raises(ValueError):
+        research.TavilySearch(KEY, tmp_path, terms=["zz"], max_searches=1, transport=tavily.transport)
+    search = research.TavilySearch(KEY, tmp_path, terms=TERMS, max_searches=5, transport=tavily.transport)
+    for query in ("Talia Brookfane p-00002", "Brookfane expense fraud", "Quillmont fraud"):
+        with pytest.raises(UnsafeQuery):
+            search.search(query)
+    with pytest.raises(UnsafeQuery):
+        build_catalog(SETTINGS, FakeLLM(SchemeBatch=batch_from, DedupPlan=no_merges), forbidden_terms=TERMS,
+                      root=tmp_path, queries=["Brookfane expense fraud"], transport=tavily.transport)
+    with pytest.raises(TypeError):
+        build_catalog(SETTINGS, FakeLLM(), root=tmp_path, queries=["ghost employee"], transport=tavily.transport)
+    assert tavily.requests == []
+
+
+@pytest.mark.parametrize("query", [
+    "785; 719; 231; 206", "785+719+231+206", "785|719|231|206", "785 (719) 231 (206)", "785–719–231",
+    "785 and 719 and 231 and 206", "663 then 057 then 388 then 408", "12345%", "785% 719% 231% 206%",
+    "785th 719th 231st 206th", "1st 2nd 3rd 4th",
+])
+def test_three_or_more_number_groups_raise_whatever_separates_them(query):
+    with pytest.raises(UnsafeQuery):
+        check_query(query, TERMS)
+
+
+def test_every_registered_detector_is_named_in_the_review_map():
+    from auditclue.crosschecks import REGISTRY
+    from auditclue.leads import FINDERS
+
+    named = {d for entry in REVIEW.values() for d in entry.detectors}
+    assert set(FINDERS) | set(REGISTRY) <= named, (set(FINDERS) | set(REGISTRY)) - named
+
+
+def test_schemes_doc_marks_every_confirmed_lookalike_and_built_finders(tmp_path):
+    catalog = load_catalog()
+    out = tmp_path / "SCHEMES.md"
+    research.write_schemes_doc(catalog, out)
+    rows = {r[0]: r for r in _table_rows(out.read_text())}
+    for cluster_id in ("payroll_diversion", "shell_vendor", "check_tampering", "management_override",
+                       "below_threshold_expense", "fictitious_revenue", "revenue_timing", "duplicate_or_overpayment"):
+        assert "confirmed look-alike" in rows[CLUSTERS[cluster_id].title][6], cluster_id
+    assert "expense_claims" in rows[CLUSTERS["below_threshold_expense"].title][5]
+    assert "payroll_outliers" in rows[CLUSTERS["ghost_employee"].title][5]
+    assert "not prices" in rows[CLUSTERS["price_drift"].title][5]
+    intro = out.read_text().split("## What practice", 1)[0]
+    assert "hand-written" in intro.lower()
+
+    gaps = tmp_path / "gaps.md"
+    write_scheme_gaps(catalog, gaps)
+    text = gaps.read_text()
+    table = text.split("## Build list", 1)[1].split("### Details", 1)[0]
+    assert CLUSTERS["below_threshold_expense"].title not in table  # built by expense_claims
+    assert "payroll payee outliers" not in text.split("## Build list", 1)[0]
+    assert "Six confirmed" in text
