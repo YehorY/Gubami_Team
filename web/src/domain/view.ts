@@ -64,6 +64,16 @@ export function formatRef(ref: Ref | null | undefined): string {
   return parts.filter(Boolean).join(" · ");
 }
 
+/**
+ * What the next accusation batch may contain (API_CONTRACT.md, "For the frontend" 2): approved, not
+ * accused, and not already authorised.
+ */
+export function nextBatch(snapshot: Snapshot) {
+  return snapshot.findings.filter(
+    (f) => f.review.decision === "approved" && f.external_status === "not_accused" && !f.authorization,
+  );
+}
+
 export interface LinkLabel {
   /** declared: on the register; hidden: register checked, not on it; unchecked: not checked. */
   kind: "declared" | "hidden" | "unchecked";

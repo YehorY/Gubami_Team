@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { Backend } from "@/data/backend";
 import type { Snapshot } from "@/domain/contract";
-import { humanize } from "@/domain/view";
+import { humanize, nextBatch } from "@/domain/view";
 import { Caps } from "./ui";
 
 export type View = "cases" | "scatter" | "graph";
@@ -92,9 +92,9 @@ export function Header({ snapshot, backend, view, onView, onOpenTray }: Props) {
   const { budget, stage0, labels } = snapshot;
   const practice = snapshot.profile !== "final";
   const percent = (rate: number) => `${(rate * 100).toFixed(1).replace(/\.0$/, "")}%`;
-  const approved = snapshot.findings.filter(
-    (f) => f.review.decision === "approved" && f.external_status === "not_accused",
-  ).length;
+  // Authorised findings wait for the pipeline; they never go into the next batch again.
+  const approved = nextBatch(snapshot).length;
+  const waiting = snapshot.findings.filter((f) => f.authorization && f.external_status === "not_accused").length;
   const sent = snapshot.accusations.filter((a) => a.status !== "not_sent").length;
   const quiet = "flex-none rounded-md border border-line2 bg-surface px-2.5 py-1.5 text-sm text-ink2";
 
@@ -142,13 +142,19 @@ export function Header({ snapshot, backend, view, onView, onOpenTray }: Props) {
         <Culprits snapshot={snapshot} />
         <button
           type="button"
-          disabled={!approved && !sent}
+          disabled={!approved && !sent && !waiting}
           onClick={onOpenTray}
           className={`flex-none rounded-md border-[1.5px] px-3.5 py-1.5 text-base font-semibold ${
             approved ? "border-orange bg-orange text-on-orange" : "border-line2 bg-surface text-ink"
           }`}
         >
-          {approved ? `Send ${approved} approved…` : sent ? "Sent accusations" : "Nothing to send"}
+          {approved
+            ? `Authorize ${approved} approved…`
+            : waiting
+              ? `${waiting} authorized · waiting to send`
+              : sent
+                ? "Sent accusations"
+                : "Nothing to send"}
         </button>
         <Link href="/guide" className={quiet}>
           Guide

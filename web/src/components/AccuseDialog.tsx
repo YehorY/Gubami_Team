@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Backend } from "@/data/backend";
-import type { Finding, Snapshot, TwofaMode } from "@/domain/contract";
-import { findNode, humanize } from "@/domain/view";
+import type { AccuseResult, Backend, OtpChallenge } from "@/data/backend";
+import type { Finding, Snapshot } from "@/domain/contract";
+import { findNode, humanize, nextBatch } from "@/domain/view";
 import { ProfileStrip } from "./Header";
 import { smallButton, StateChip } from "./ui";
 
@@ -17,25 +17,34 @@ interface Props {
 
 const s = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
-/** Batch tray → one-time code (final only) → result, as in the contract's accusation flow. */
+/** Authorised and waiting for the pipeline to send, or already sent or withdrawn. */
+const pastBatches = (snapshot: Snapshot) =>
+  snapshot.findings.filter((f) => f.authorization || f.external_status !== "not_accused");
+
+const clock = (iso: string | undefined) => {
+  if (!iso) return null;
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+};
+
+/**
+ * Batch tray → second factor (Final) → authorised. The server records the authorisation (202) and
+ * sends nothing; the pipeline sends it later, and the accused state arrives in a later snapshot.
+ */
 export function AccuseDialog({ snapshot, backend, run, onClose }: Props) {
   const practice = snapshot.profile !== "final";
   // The batch is fixed when the dialog opens, so it does not change under the auditor.
   const [ids] = useState(() => {
-    const approved = snapshot.findings.filter(
-      (f) => f.review.decision === "approved" && f.external_status === "not_accused",
-    );
-    const batch = approved.length ? approved : snapshot.findings.filter((f) => f.external_status !== "not_accused");
-    return batch.map((f) => f.finding_id);
+    const next = nextBatch(snapshot);
+    return (next.length ? next : pastBatches(snapshot)).map((f) => f.finding_id);
   });
   const [stage, setStage] = useState<"batch" | "code" | "result">(() =>
-    snapshot.findings.some((f) => ids.includes(f.finding_id) && f.external_status === "not_accused")
-      ? "batch"
-      : "result",
+    nextBatch(snapshot).length ? "batch" : "result",
   );
   const [ack, setAck] = useState(false);
   const [code, setCode] = useState("");
-  const [twofa, setTwofa] = useState<TwofaMode>("vonage");
+  const [otp, setOtp] = useState<OtpChallenge | null>(null);
+  const [result, setResult] = useState<AccuseResult | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmWithdraw, setConfirmWithdraw] = useState<string | null>(null);
@@ -47,7 +56,8 @@ export function AccuseDialog({ snapshot, backend, run, onClose }: Props) {
   }, [onClose]);
 
   const findings = ids.flatMap((id) => snapshot.findings.find((f) => f.finding_id === id) ?? []);
-  const codeOk = twofa === "offline" || /^\d{6}$/.test(code);
+  const vonage = otp?.twofa_mode !== "offline";
+  const codeOk = !vonage || /^\d{6}$/.test(code);
 
   async function attempt(action: () => Promise<unknown>, then?: () => void) {
     setBusy(true);
@@ -62,19 +72,39 @@ export function AccuseDialog({ snapshot, backend, run, onClose }: Props) {
     }
   }
 
-  const send = (otp: string | null) =>
-    attempt(() => run(() => backend.accuse(ids, otp)), () => setStage("result"));
+  const authorize = (otpCode: string | null) =>
+    attempt(
+      () =>
+        run(async () => {
+          setResult(await backend.accuse(ids, otpCode));
+        }),
+      () => setStage("result"),
+    );
 
   const primary = () => {
-    if (practice) return send(null);
-    return attempt(async () => setTwofa((await backend.requestOtp(ids)).twofa_mode), () => setStage("code"));
+    // Practice: no code step in either mode. Final: the code is bound to exactly this batch.
+    if (practice) return authorize(null);
+    return attempt(
+      async () => {
+        setCode("");
+        setOtp(await backend.requestOtp(ids));
+      },
+      () => setStage("code"),
+    );
   };
 
+  const authorized = findings.filter(
+    (f) =>
+      f.external_status === "not_accused" &&
+      (f.authorization || result?.accusations.some((a) => a.finding_id === f.finding_id && /authorized/.test(a.status))),
+  );
   const title =
     stage === "result"
-      ? `Result · ${s(findings.length, "accusation")}`
+      ? authorized.length
+        ? `Authorized · ${s(authorized.length, "accusation")} waiting to send`
+        : `Accusations · ${s(findings.length, "finding")}`
       : stage === "code"
-        ? "Confirm and send"
+        ? "Second factor"
         : `Tray · ${s(findings.length, "finding")} approved for submission`;
 
   return (
@@ -103,6 +133,7 @@ export function AccuseDialog({ snapshot, backend, run, onClose }: Props) {
               snapshot={snapshot}
               finding={f}
               showResult={stage === "result"}
+              justAuthorized={result?.accusations.find((a) => a.finding_id === f.finding_id)?.status}
               practice={practice}
               busy={busy}
               confirming={confirmWithdraw === f.finding_id}
@@ -134,57 +165,72 @@ export function AccuseDialog({ snapshot, backend, run, onClose }: Props) {
                   onClick={primary}
                   className="flex-none rounded-md bg-red px-5 py-2.5 text-md font-semibold text-on-red"
                 >
-                  {practice ? "Accuse (practice, instant result)" : "Send one-time code by SMS…"}
+                  {practice ? "Authorize (practice, no code)" : "Send one-time code…"}
                 </button>
                 <span className="text-sm text-ink3">
                   {practice
-                    ? "Practice profile: no code. The organisers answer at once."
-                    : "Final profile: one code per batch."}
+                    ? "Practice profile: no code. The pipeline sends it and the organisers answer at once."
+                    : "Final profile: one code per batch, bound to these findings and their text."}
                 </span>
               </div>
             </>
           )}
 
-          {stage === "code" && (
+          {stage === "code" && otp && (
             <>
-              {twofa === "vonage" ? (
-                <label className="flex flex-col gap-1.5 text-base">
-                  <span>One-time code for this batch, sent by SMS. One code per batch.</span>
+              {vonage ? (
+                <div className="flex flex-col gap-1.5 rounded border-[1.5px] border-ink px-3 py-2.5">
+                  <span className="text-sm font-semibold">Second factor: Vonage Verify</span>
+                  <span className="text-sm text-ink2">
+                    Code sent by SMS{otp.sent_to ? ` to ${otp.sent_to}` : ""}
+                    {otp.expires_at ? ` · expires at ${clock(otp.expires_at)}` : ""} · 3 attempts · one code per batch
+                  </span>
                   <input
                     value={code}
                     onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
                     inputMode="numeric"
                     autoComplete="one-time-code"
+                    aria-label="One-time code"
                     placeholder="······"
                     className="w-60 rounded-md border-[1.5px] border-ink bg-surface px-3 py-2 font-mono text-3xl tracking-[.4em]"
                   />
-                </label>
+                </div>
               ) : (
-                <div className="rounded border-[1.5px] border-ink px-3 py-2.5 text-md font-semibold">
-                  2FA bypassed: offline
+                <div className="flex flex-col gap-1 rounded border-[1.5px] border-dashed border-ink px-3 py-2.5">
+                  <span className="text-md font-semibold">2FA bypassed: offline</span>
+                  {otp.notice && <span className="text-sm text-pretty">{otp.notice}</span>}
+                  {otp.offline_code && (
+                    <span className="text-sm text-ink2">
+                      Offline code <span className="font-mono text-ink">{otp.offline_code}</span>
+                      {otp.expires_at ? ` · expires at ${clock(otp.expires_at)}` : ""}
+                    </span>
+                  )}
                 </div>
               )}
               <div className="flex items-center gap-3">
                 <button
                   type="button"
                   disabled={!codeOk || busy}
-                  onClick={() => send(twofa === "offline" ? null : code)}
+                  onClick={() => authorize(vonage ? code : null)}
                   className="flex-none rounded-md bg-red px-5 py-2.5 text-md font-semibold whitespace-nowrap text-on-red"
                 >
-                  Send {s(findings.length, "accusation")}
+                  Authorize {s(findings.length, "accusation")}
                 </button>
-                <span className="text-sm text-ink3">
-                  Final profile. The result arrives after the event. A sent accusation can be withdrawn.
-                </span>
+                <button type="button" disabled={busy} onClick={primary} className={smallButton}>
+                  New code
+                </button>
+                <span className="text-sm text-ink3">Nothing is sent here. The pipeline sends it.</span>
               </div>
             </>
           )}
 
           {stage === "result" && (
             <div className="text-sm text-ink2">
-              {practice
-                ? "Practice result is instant and does not count on the final."
-                : "Final accusations are real. Results arrive after the event."}
+              {authorized.length > 0
+                ? "Authorized: the pipeline sends it. The accused state arrives in a later snapshot."
+                : practice
+                  ? "Practice results are instant and do not count on the final."
+                  : "Final accusations are real. Results arrive after the event."}
             </div>
           )}
           {error && <div className="text-sm font-semibold text-red">{error}</div>}
@@ -198,6 +244,8 @@ function Item(props: {
   snapshot: Snapshot;
   finding: Finding;
   showResult: boolean;
+  /** The 202's per-finding status, before the next snapshot carries `authorization`. */
+  justAuthorized?: string;
   practice: boolean;
   busy: boolean;
   confirming: boolean;
@@ -206,11 +254,22 @@ function Item(props: {
   const { snapshot, finding: f, practice } = props;
   const h = snapshot.hypotheses.find((x) => x.hypothesis_id === f.hypothesis_id);
   const accusation = snapshot.accusations.find((a) => a.finding_id === f.finding_id);
-  const withdrawn = f.external_status === "withdrawn";
+  const withdrawn = f.external_status === "withdrawn" || accusation?.status === "withdrawn";
   const sent = f.external_status === "accused";
+  const authorization = f.authorization;
+  const waiting = !sent && !withdrawn && (!!authorization || /authorized/.test(props.justAuthorized ?? ""));
+  const withdrawalRequested = accusation?.withdrawal_requested_at;
   const result = accusation?.practice_result;
   const line = withdrawn ? "var(--line2)" : sent ? "var(--red)" : "var(--orange)";
   const good = result?.correct === true;
+  // The offline label comes from the authorisation (or the 202), not from accusations[].twofa_mode.
+  const twofa = authorization
+    ? authorization.twofa_verified
+      ? "Second factor: Vonage Verify, verified."
+      : authorization.twofa_mode === "offline"
+        ? "2FA bypassed: offline."
+        : "Vonage mode, no code checked (practice)."
+    : null;
 
   return (
     <div className="rounded border-[1.5px]" style={{ borderColor: line }}>
@@ -218,6 +277,7 @@ function Item(props: {
         <span className="font-mono font-semibold">{f.finding_id}</span>
         <span className={`font-semibold ${withdrawn ? "line-through" : ""}`}>{f.accusation.name}</span>
         <span className="font-mono text-sm text-ink3">{f.accusation.employee_id}</span>
+        {f.promoted && <span className="rounded-sm border border-ink px-1.5 text-2xs font-semibold uppercase">promoted</span>}
         <span className="flex-1" />
         <StateChip state={withdrawn ? "WITHDRAWN" : sent ? "ACCUSED" : "APPROVED_FOR_SUBMISSION"} />
       </div>
@@ -234,7 +294,7 @@ function Item(props: {
         <dt className="text-ink3">Reasoning</dt>
         <dd className="text-pretty">{f.accusation.reasoning}</dd>
       </dl>
-      {props.showResult && (
+      {(props.showResult || waiting || sent || withdrawn) && (
         <div
           className="flex items-center gap-3.5 border-t-[1.5px] px-3 py-2.5"
           style={{
@@ -254,20 +314,29 @@ function Item(props: {
                     ? "✓ Correct"
                     : "✕ Wrong"
                   : sent
-                    ? "Sent · result after the event"
-                    : "Not sent"}
+                    ? withdrawalRequested
+                      ? "Sent · withdrawal requested"
+                      : "Sent · result after the event"
+                    : waiting
+                      ? "Authorized — waiting to send"
+                      : "Approved · not yet authorized"}
             </span>
             <span className="text-sm text-ink2">
               {withdrawn
                 ? "The accusation was recalled."
                 : result
-                  ? `Entries matched: ${result.entries_matched} of ${result.entries_cited} cited · culprits found so far: ${result.found} of ${result.culprits} · ${result.wrong} wrong`
-                  : accusation?.twofa_mode === "offline"
-                    ? "2FA bypassed: offline. You can withdraw until the event closes."
-                    : "Confirmed with a one-time code. You can withdraw until the event closes."}
+                  ? (result.message ??
+                    `Entries matched: ${result.entries_matched} of ${result.entries_cited} cited · culprits found so far: ${result.found} of ${result.culprits} · ${result.wrong} wrong`)
+                  : sent
+                    ? withdrawalRequested
+                      ? `Requested at ${clock(withdrawalRequested)}. The pipeline withdraws it.`
+                      : "You can withdraw until the event closes."
+                    : waiting
+                      ? `The pipeline sends it; the accused state arrives in a later snapshot.${twofa ? ` ${twofa}` : ""}`
+                      : ""}
             </span>
           </div>
-          {!practice && sent && !withdrawn && (
+          {!practice && sent && !withdrawn && !withdrawalRequested && (
             <button
               type="button"
               disabled={props.busy}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Backend } from "@/data/backend";
+import { ApiError, type Backend } from "@/data/backend";
 import type { Evidence, Finding, HiddenLink, Hypothesis, RunEvent, Snapshot } from "@/domain/contract";
 import { ACCUSATION_LIMITS, schemeDescription } from "@/domain/schemes";
 import {
@@ -17,7 +17,14 @@ import {
 import { Caps, docStatus, HintMark, SectionTitle, StateChip, type ViewerTarget } from "./ui";
 
 export interface PanelActions {
-  review: (findingId: string, decision: "approved" | "rejected", reason?: string) => Promise<void>;
+  review: (
+    findingId: string,
+    decision: "approved" | "rejected",
+    reason?: string,
+    fingerprint?: string,
+  ) => Promise<void>;
+  /** Runs a backend action, then reloads the snapshot (also after a refusal). */
+  run: (action: () => Promise<unknown>) => Promise<void>;
   openSource: (target: ViewerTarget) => void;
 }
 
@@ -609,6 +616,8 @@ function Decision(props: {
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // 409 text_changed: the text the auditor read is not the text that would be sent any more.
+  const [changed, setChanged] = useState<Finding["accusation"] | null>(null);
 
   const passed = f.verification_status === "passed";
   const accusation = snapshot.accusations.find((a) => a.finding_id === f.finding_id);
@@ -622,9 +631,16 @@ function Decision(props: {
     setBusy(true);
     setError(null);
     try {
-      await props.review(f.finding_id, kind, kind === "rejected" ? reason.trim() : undefined);
+      // The fingerprint of the text on screen: a decision is never recorded against other text.
+      await props.review(f.finding_id, kind, kind === "rejected" ? reason.trim() : undefined, f.fingerprint);
       setPending(null);
+      setChanged(null);
     } catch (e) {
+      if (e instanceof ApiError && e.code === "text_changed") {
+        const current = e.details?.accusation as Finding["accusation"] | undefined;
+        setChanged(current ?? f.accusation);
+        setPending(null);
+      }
       setError(e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(false);
@@ -632,18 +648,34 @@ function Decision(props: {
   }
 
   const result = accusation?.practice_result;
+  const auth = f.authorization;
   const doneBox = withdrawn
     ? { text: "Withdrawn · accusation recalled", color: "var(--ink3)", bg: "transparent", strike: true }
     : sent
       ? {
-          text: `■ Accused · sent${result ? ` · ${result.correct ? "correct" : "wrong"} · ${result.entries_matched} of ${result.entries_cited} entries matched` : " · result after the event"}`,
+          text: `■ Accused · sent${
+            accusation?.withdrawal_requested_at
+              ? " · withdrawal requested"
+              : result
+                ? ` · ${result.correct ? "correct" : "wrong"} · ${result.entries_matched} of ${result.entries_cited} entries matched`
+                : " · result after the event"
+          }`,
           color: "var(--red)",
           bg: "var(--red-bg)",
           strike: false,
         }
-      : decision === "approved"
-        ? { text: "▲ Approved for submission · in the tray, not sent", color: "var(--orange)", bg: "var(--orange-bg)", strike: false }
-        : { text: `Rejected · reason: ${f.review.reason ?? "not given"}`, color: "var(--ink2)", bg: "transparent", strike: false };
+      : auth
+        ? {
+            text: `▲ Authorized — waiting to send · ${
+              auth.twofa_verified ? "Vonage Verify checked" : auth.twofa_mode === "offline" ? "2FA bypassed: offline" : "no code checked"
+            }`,
+            color: "var(--orange)",
+            bg: "var(--orange-bg)",
+            strike: false,
+          }
+        : decision === "approved"
+          ? { text: "▲ Approved for submission · in the tray, not authorized", color: "var(--orange)", bg: "var(--orange-bg)", strike: false }
+          : { text: `Rejected · reason: ${f.review.reason ?? "not given"}`, color: "var(--ink2)", bg: "transparent", strike: false };
 
   const primary = "rounded-md border-[1.5px] px-4 py-1.5 text-base font-semibold";
   const plain = "rounded-md border border-line2 bg-surface px-3.5 py-1.5 text-base";
@@ -753,6 +785,26 @@ function Decision(props: {
               Cancel
             </button>
           </div>
+        </div>
+      )}
+      {changed && (
+        <div className="flex flex-col gap-1.5 border-t border-line pt-2.5">
+          <span className="text-base font-semibold text-red">
+            The text changed after you read it. Nothing was recorded. This is the text that would be sent now:
+          </span>
+          <dl className="grid max-w-[780px] grid-cols-[96px_1fr] gap-x-2.5 gap-y-1 rounded border border-ink bg-surface px-2.5 py-2 text-sm">
+            <dt className="text-ink3">Name</dt>
+            <dd className="font-semibold">{changed.name}</dd>
+            <dt className="text-ink3">Employee ID</dt>
+            <dd className="font-mono">{changed.employee_id}</dd>
+            <dt className="text-ink3">Entry IDs</dt>
+            <dd className="font-mono">{changed.transaction_ids.join(", ")}</dd>
+            <dt className="text-ink3">Document IDs</dt>
+            <dd className="font-mono">{changed.document_ids.join(", ") || "none"}</dd>
+            <dt className="text-ink3">Reasoning</dt>
+            <dd className="text-pretty">{changed.reasoning}</dd>
+          </dl>
+          <span className="text-sm text-ink2">Read it, then approve or reject again.</span>
         </div>
       )}
       {error && <div className="text-sm font-semibold text-red">{error}</div>}

@@ -90,12 +90,17 @@ export function App() {
 
   const { snapshot, runlog } = data;
   const selected = hypotheses.find((h) => h.hypothesis_id === selectedId) ?? hypotheses[0];
+  // Reload after a refusal too: a 409 often means the snapshot on screen is out of date.
   const run = async (action: () => Promise<unknown>) => {
-    await action();
-    await reload();
+    try {
+      await action();
+    } finally {
+      await reload();
+    }
   };
   const actions: PanelActions = {
-    review: (id, decision, reason) => run(() => backend.review(id, decision, reason)),
+    review: (id, decision, reason, fingerprint) => run(() => backend.review(id, decision, reason, fingerprint)),
+    run,
     openSource: setSource,
   };
   const end = runlog.find((e) => e.type === "run_end");
