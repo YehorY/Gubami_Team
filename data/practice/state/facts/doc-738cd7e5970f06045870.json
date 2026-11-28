@@ -1,13 +1,281 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-738cd7e5970f06045870",
  "filename": "expense_receipt-17488.1.jpg",
  "sha256": "077f7093ad36f5a0ac81845cf3cb9188099ea872486ec902ea5e4d4bff826cd3",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
  "llm_error": null,
  "parse_warnings": [],
- "facts": [],
- "llm_reading": {}
+ "facts": [
+  {
+   "fact_id": "fact-01fc4336d8c055cb",
+   "document_id": "doc-738cd7e5970f06045870",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "party",
+   "label": "merchant",
+   "subject_name": "PAPER AND INK",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "17488.1",
+   "value": null,
+   "date": null,
+   "quote": "PAPER AND INK",
+   "locator": "llm merchant",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f51b5da16d67431e",
+   "document_id": "doc-738cd7e5970f06045870",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "17488.1",
+   "value": "154 Linden Street Marlow Heights",
+   "date": null,
+   "quote": "154 Linden Street Marlow Heights",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9bff3aee6c1eeb90",
+   "document_id": "doc-738cd7e5970f06045870",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "field",
+   "label": "Receipt No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "17488.1",
+   "value": "R2208999",
+   "date": null,
+   "quote": "Receipt No. R2208999",
+   "locator": "llm Receipt No.",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7b17a034cd245c7a",
+   "document_id": "doc-738cd7e5970f06045870",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "17488.1",
+   "value": "2025-05-27",
+   "date": "2025-05-27",
+   "quote": "Date 2025-05-27",
+   "locator": "llm Date",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7d74a20faeb3d2d6",
+   "document_id": "doc-738cd7e5970f06045870",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "field",
+   "label": "Paid by",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "17488.1",
+   "value": "cash",
+   "date": null,
+   "quote": "Paid by cash",
+   "locator": "llm Paid by",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-79ae99ed93cd6c97",
+   "document_id": "doc-738cd7e5970f06045870",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "field",
+   "label": "Office and supplies",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "17488.1",
+   "value": "256.69",
+   "date": null,
+   "quote": "Office and supplies 256.69",
+   "locator": "llm Office and supplies",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a0b667ab9a724ab9",
+   "document_id": "doc-738cd7e5970f06045870",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "field",
+   "label": "Tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "17488.1",
+   "value": "15.40",
+   "date": null,
+   "quote": "Tax 15.40",
+   "locator": "llm Tax",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-524646cc059ddb0b",
+   "document_id": "doc-738cd7e5970f06045870",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0017488"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "17488.1",
+   "value": "272.09",
+   "date": null,
+   "quote": "Total USD 272.09",
+   "locator": "llm Total",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:48:43Z",
+   "sha256": "077f7093ad36f5a0ac81845cf3cb9188099ea872486ec902ea5e4d4bff826cd3",
+   "sent": "image bytes",
+   "facts": [
+    {
+     "kind": "party",
+     "subject_name": "PAPER AND INK",
+     "label": "merchant",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "PAPER AND INK",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "154 Linden Street Marlow Heights",
+     "counterparty": null,
+     "date": null,
+     "quote": "154 Linden Street Marlow Heights",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Receipt No.",
+     "value": "R2208999",
+     "counterparty": null,
+     "date": null,
+     "quote": "Receipt No. R2208999",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Date",
+     "value": "2025-05-27",
+     "counterparty": null,
+     "date": null,
+     "quote": "Date 2025-05-27",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Paid by",
+     "value": "cash",
+     "counterparty": null,
+     "date": null,
+     "quote": "Paid by cash",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Office and supplies",
+     "value": "256.69",
+     "counterparty": null,
+     "date": null,
+     "quote": "Office and supplies 256.69",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Tax",
+     "value": "15.40",
+     "counterparty": null,
+     "date": null,
+     "quote": "Tax 15.40",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total",
+     "value": "USD 272.09",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total USD 272.09",
+     "message_index": null
+    }
+   ]
+  }
+ }
 }

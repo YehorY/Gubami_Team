@@ -1,5 +1,5 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-bc7a6feb8fd9253233ef",
  "filename": "payment_confirmation-4263.pdf",
  "sha256": "58e4e2278fd74407da5a0fac1871ad0909cba3b975cbba39eff03502e629ca6c",
@@ -10,6 +10,7 @@
  ],
  "llm_error": null,
  "parse_warnings": [
+  "review: Gemini did not give the issuer 'Dunmore Credit Bank' with registry number None",
   "review: Gemini read 3 other fact(s) the parser did not"
  ],
  "facts": [
@@ -33,7 +34,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-bd501340d50593ae",

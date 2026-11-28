@@ -1,13 +1,281 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-a5e90b341093936d25e6",
  "filename": "expense_receipt-7373.1.jpg",
  "sha256": "aed685a72b25233669dacef4886ae2e4d16acc56fcc5c9578ff987a42d2bcdeb",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
  "llm_error": null,
  "parse_warnings": [],
- "facts": [],
- "llm_reading": {}
+ "facts": [
+  {
+   "fact_id": "fact-649b3abbde00d4e0",
+   "document_id": "doc-a5e90b341093936d25e6",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "party",
+   "label": "payee",
+   "subject_name": "PARK AND FLY",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "7373.1",
+   "value": null,
+   "date": null,
+   "quote": "PARK AND FLY",
+   "locator": "llm payee",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-116268c49d4612e9",
+   "document_id": "doc-a5e90b341093936d25e6",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "7373.1",
+   "value": "76 Cedar Street Marlow Heights",
+   "date": null,
+   "quote": "76 Cedar Street\nMarlow Heights",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1b6e9c7a41bd08c1",
+   "document_id": "doc-a5e90b341093936d25e6",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "field",
+   "label": "Receipt No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "7373.1",
+   "value": "R2879947",
+   "date": null,
+   "quote": "Receipt No. R2879947",
+   "locator": "llm Receipt No.",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7a8d5e789d347fff",
+   "document_id": "doc-a5e90b341093936d25e6",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "7373.1",
+   "value": "2025-02-28",
+   "date": "2025-02-28",
+   "quote": "Date February 28, 2025",
+   "locator": "llm Date",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b3a2f31571fa047d",
+   "document_id": "doc-a5e90b341093936d25e6",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "field",
+   "label": "Paid by",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "7373.1",
+   "value": "cash",
+   "date": null,
+   "quote": "Paid by cash",
+   "locator": "llm Paid by",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ab53eeb5989e185a",
+   "document_id": "doc-a5e90b341093936d25e6",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "amount",
+   "label": "Travel",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "7373.1",
+   "value": "114.77",
+   "date": null,
+   "quote": "Travel 114.77",
+   "locator": "llm Travel",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b165c4aa25e77635",
+   "document_id": "doc-a5e90b341093936d25e6",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "amount",
+   "label": "Tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "7373.1",
+   "value": "6.88",
+   "date": null,
+   "quote": "Tax 6.88",
+   "locator": "llm Tax",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-765bc4143d689d43",
+   "document_id": "doc-a5e90b341093936d25e6",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "7373.1",
+   "value": "121.65",
+   "date": null,
+   "quote": "Total USD 121.65",
+   "locator": "llm Total",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": false
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:48:40Z",
+   "sha256": "aed685a72b25233669dacef4886ae2e4d16acc56fcc5c9578ff987a42d2bcdeb",
+   "sent": "image bytes",
+   "facts": [
+    {
+     "kind": "party",
+     "subject_name": "PARK AND FLY",
+     "label": "payee",
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "PARK AND FLY",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "76 Cedar Street\nMarlow Heights",
+     "counterparty": null,
+     "date": null,
+     "quote": "76 Cedar Street\nMarlow Heights",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Receipt No.",
+     "value": "R2879947",
+     "counterparty": null,
+     "date": null,
+     "quote": "Receipt No. R2879947",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Date",
+     "value": "February 28, 2025",
+     "counterparty": null,
+     "date": null,
+     "quote": "Date February 28, 2025",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Paid by",
+     "value": "cash",
+     "counterparty": null,
+     "date": null,
+     "quote": "Paid by cash",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Travel",
+     "value": "114.77",
+     "counterparty": null,
+     "date": null,
+     "quote": "Travel 114.77",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Tax",
+     "value": "6.88",
+     "counterparty": null,
+     "date": null,
+     "quote": "Tax 6.88",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total",
+     "value": "USD 121.65",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total USD 121.65",
+     "message_index": null
+    }
+   ]
+  }
+ }
 }

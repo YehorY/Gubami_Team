@@ -1,5 +1,5 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-7a7223402aff6fc7b817",
  "filename": "contract_file-customer-000586.html",
  "sha256": "2a9c79bd65711fd4e75282a6d6d7f396e662a58e246dfcaf3b1cdcbf113ba59d",
@@ -224,7 +224,9 @@
    "date": null,
    "quote": "Signed for Anron Manufacturing, Inc.: Mateo Y. Thornley",
    "locator": "section \"CT-1835 - advance billing\" table.kv row \"Signed for Anron Manufacturing, Inc.\"",
-   "details": {},
+   "details": {
+    "signatory_for": "Anron Manufacturing, Inc."
+   },
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
@@ -246,7 +248,9 @@
    "date": null,
    "quote": "Signed for Selburn Metals Corp: Jonas E. Fairworth",
    "locator": "section \"CT-1835 - advance billing\" table.kv row \"Signed for Selburn Metals Corp\"",
-   "details": {},
+   "details": {
+    "signatory_for": "Selburn Metals Corp"
+   },
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false

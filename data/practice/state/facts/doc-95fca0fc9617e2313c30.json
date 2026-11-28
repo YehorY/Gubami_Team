@@ -1,13 +1,17 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-95fca0fc9617e2313c30",
  "filename": "expense_receipt-11919.2.pdf",
  "sha256": "1b8aa2bd7c40607171d73f7075dd4608d1f8433e95e2e82127066e26c0561627",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
  "llm_error": null,
- "parse_warnings": [],
+ "parse_warnings": [
+  "review: Gemini read 4 other fact(s) the parser did not"
+ ],
  "facts": [
   {
    "fact_id": "fact-81027b1a26975a04",
@@ -140,7 +144,184 @@
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
+  },
+  {
+   "fact_id": "fact-c5f1b2fe309e560e",
+   "document_id": "doc-95fca0fc9617e2313c30",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "payee_name",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2613532",
+   "value": "STATION CAFE",
+   "date": null,
+   "quote": "STATION CAFE",
+   "locator": "llm payee_name",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-189d858494528f08",
+   "document_id": "doc-95fca0fc9617e2313c30",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2613532",
+   "value": "128 Chapel Street Ashby Cross",
+   "date": null,
+   "quote": "128 Chapel Street Ashby Cross",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-fb79dfd26e018330",
+   "document_id": "doc-95fca0fc9617e2313c30",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "field",
+   "label": "Meals and entertainment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2613532",
+   "value": "166.39",
+   "date": null,
+   "quote": "Meals and entertainment 166.39",
+   "locator": "llm Meals and entertainment",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-2e147b2340d715e7",
+   "document_id": "doc-95fca0fc9617e2313c30",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "field",
+   "label": "Tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R2613532",
+   "value": "9.98",
+   "date": null,
+   "quote": "Tax 9.98",
+   "locator": "llm Tax",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
   }
  ],
- "llm_reading": {}
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:48:47Z",
+   "sha256": "1b8aa2bd7c40607171d73f7075dd4608d1f8433e95e2e82127066e26c0561627",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "payee_name",
+     "subject_name": null,
+     "label": null,
+     "value": "STATION CAFE",
+     "counterparty": null,
+     "date": null,
+     "quote": "STATION CAFE",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "128 Chapel Street Ashby Cross",
+     "counterparty": null,
+     "date": null,
+     "quote": "128 Chapel Street Ashby Cross",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Receipt No.",
+     "value": "R2613532",
+     "counterparty": null,
+     "date": null,
+     "quote": "Receipt No. R2613532",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Date",
+     "value": "16 April 2025",
+     "counterparty": null,
+     "date": null,
+     "quote": "Date 16 April 2025",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Paid by",
+     "value": "personal card",
+     "counterparty": null,
+     "date": null,
+     "quote": "Paid by personal card",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Meals and entertainment",
+     "value": "166.39",
+     "counterparty": null,
+     "date": null,
+     "quote": "Meals and entertainment 166.39",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Tax",
+     "value": "9.98",
+     "counterparty": null,
+     "date": null,
+     "quote": "Tax 9.98",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total",
+     "value": "USD 176.37",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total USD 176.37",
+     "message_index": null
+    }
+   ]
+  }
+ }
 }

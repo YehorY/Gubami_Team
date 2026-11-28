@@ -1,5 +1,5 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-fd2e68ab4386c391d3f0",
  "filename": "supplier_contract_file-supplier-00035.pdf",
  "sha256": "644edf134aa0c7acfac51f9acb94b42c5f29c04cb88a81440b991eb3ac337c61",
@@ -10,6 +10,7 @@
  ],
  "llm_error": null,
  "parse_warnings": [
+  "review: Gemini did not give the issuer 'Anron Manufacturing, Inc.' with registry number 'REG-13394393'",
   "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 8 party 1; Gemini did not confirm it",
   "review: Gemini read 2 other fact(s) the parser did not"
  ],
@@ -34,7 +35,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-0c2306834ce6c440",
@@ -207,7 +208,9 @@
    "date": null,
    "quote": "Signed for Anron Manufacturing, Inc.: Mateo Y. Thornley",
    "locator": "page 1 line 28",
-   "details": {},
+   "details": {
+    "signatory_for": "Anron Manufacturing, Inc."
+   },
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
@@ -229,7 +232,9 @@
    "date": null,
    "quote": "Signed for Varbrook Test Rigs LLC: Quinn J. Hartman",
    "locator": "page 1 line 29",
-   "details": {},
+   "details": {
+    "signatory_for": "Varbrook Test Rigs LLC"
+   },
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false

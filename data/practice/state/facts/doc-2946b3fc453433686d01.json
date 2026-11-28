@@ -1,5 +1,5 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-2946b3fc453433686d01",
  "filename": "wire_instruction-28490.pdf",
  "sha256": "4f711140a6d377649eb80b9cfa00800001fcddbcb5cea1477b236047939ccfd3",
@@ -10,6 +10,7 @@
  ],
  "llm_error": null,
  "parse_warnings": [
+  "review: Gemini did not give the issuer 'Anron Manufacturing, Inc.' with registry number 'REG-13394393'",
   "review: the parser read party 'Dunmore Credit Bank' at page 1 line 23-24; Gemini did not confirm it",
   "review: Gemini read party 'Brightwater Mutual'; the parser did not"
  ],
@@ -34,7 +35,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-408b5cd66cfebd5b",

@@ -1,5 +1,5 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-725d1b715b9e9cff515a",
  "filename": "supplier_invoice-28949.pdf",
  "sha256": "2269901f49ada162cb77e822c488715874d1890006908e904ab013887cbe43d2",
@@ -10,6 +10,7 @@
  ],
  "llm_error": null,
  "parse_warnings": [
+  "review: Gemini did not give the issuer 'Paxbridge Legal Services Co' with registry number 'REG-33565915'",
   "review: the parser read party '1577 Station Street' at page 1 line 9-10; Gemini did not confirm it",
   "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 9-10; Gemini did not confirm it"
  ],
@@ -34,7 +35,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-0a90004fbd51acb0",

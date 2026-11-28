@@ -1,5 +1,5 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-4e698a3642a3d03a41ad",
  "filename": "payment_confirmation-28006.pdf",
  "sha256": "de23344ec1c3f91ca9b3f3c9d33d8041456fa326ce2d0dcc19d456514f5cf599",
@@ -10,6 +10,7 @@
  ],
  "llm_error": null,
  "parse_warnings": [
+  "review: Gemini did not give the issuer 'Dunmore Credit Bank' with registry number None",
   "review: Gemini read party 'Marlow National Bank'; the parser did not",
   "review: Gemini read 2 other fact(s) the parser did not"
  ],
@@ -34,7 +35,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-eea4444672ecc9e6",

@@ -1,5 +1,5 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-245a7ab453a66dadea18",
  "filename": "rent_invoice-17.pdf",
  "sha256": "fcb9d8a647c6b7fc4fbed2b1994b5390fbb40af9ac38c8c6007d2428fbca4f77",
@@ -11,6 +11,7 @@
  "llm_error": null,
  "parse_warnings": [
   "page 1 line 17: joined a wrapped value of 'Premises'",
+  "review: Gemini did not give the issuer 'Braxington Properties LLC' with registry number 'REGX-54612258'",
   "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 15-16; Gemini did not confirm it"
  ],
  "facts": [
@@ -34,7 +35,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-5716f82239135810",

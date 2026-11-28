@@ -1,5 +1,5 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-27a4d6da940772d736d5",
  "filename": "contract_file-customer-000389.pdf",
  "sha256": "b7de284435c20a0e4dbd437c5c737063ba29ccbd44903bede767930f20d8ad33",
@@ -216,7 +216,9 @@
    "date": null,
    "quote": "Signed for Anron Manufacturing, Inc.: Mateo Y. Thornley",
    "locator": "page 1 line 28",
-   "details": {},
+   "details": {
+    "signatory_for": "Anron Manufacturing, Inc."
+   },
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
@@ -239,7 +241,9 @@
    "date": null,
    "quote": "Signed for Monstone Deep Space Mining Corp: Nico R. Bradman",
    "locator": "page 1 line 29",
-   "details": {},
+   "details": {
+    "signatory_for": "Monstone Deep Space Mining Corp"
+   },
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false

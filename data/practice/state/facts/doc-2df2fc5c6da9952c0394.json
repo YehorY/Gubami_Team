@@ -1,5 +1,5 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-2df2fc5c6da9952c0394",
  "filename": "registry_extract-REG-90460374.pdf",
  "sha256": "905fc556d2625e773bd8f0a6c4255cceb0282ad9855df6c16c45babe6e4b0c34",
@@ -10,9 +10,7 @@
  ],
  "llm_error": null,
  "parse_warnings": [
-  "review: the parser read party '01' at page 1 line 8; Gemini did not confirm it",
-  "review: the parser read party 'Zimbrook Belt Resources Ltd' at page 1 line 9 party 1; Gemini did not confirm it",
-  "review: the parser read party 'Corporation' at page 1 line 9 party 2; Gemini did not confirm it"
+  "review: Gemini did not give the issuer 'REGISTRAR OF COMPANIES, STATE OF' with registry number None"
  ],
  "facts": [
   {
@@ -35,10 +33,10 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
-   "fact_id": "fact-bb43b6e0ccd75cf2",
+   "fact_id": "fact-788da96d756fb4d3",
    "document_id": "doc-2df2fc5c6da9952c0394",
    "doc_kind": "registry_extract",
    "entry_ids": [
@@ -46,21 +44,21 @@
    ],
    "kind": "party",
    "label": "ENTITY",
-   "subject_name": "01",
+   "subject_name": "Zimbrook Belt Resources Ltd",
    "person_id": null,
    "resolution": null,
    "counterparty": "REG-90460374",
    "value": null,
    "date": null,
-   "quote": "ENTITY: 01",
-   "locator": "page 1 line 8",
+   "quote": "ENTITY: Zimbrook Belt Resources Ltd",
+   "locator": "page 1 line 8-9",
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
-   "fact_id": "fact-0ec740b2d087af91",
+   "fact_id": "fact-c76a0f6668965765",
    "document_id": "doc-2df2fc5c6da9952c0394",
    "doc_kind": "registry_extract",
    "entry_ids": [
@@ -72,61 +70,17 @@
    "person_id": null,
    "resolution": null,
    "counterparty": "REG-90460374",
-   "value": "02",
+   "value": "Corporation",
    "date": null,
-   "quote": "LEGAL FORM: 02",
-   "locator": "page 1 line 8",
+   "quote": "LEGAL FORM: Corporation",
+   "locator": "page 1 line 8-9",
    "details": {},
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
   },
   {
-   "fact_id": "fact-76f44035ded6fd34",
-   "document_id": "doc-2df2fc5c6da9952c0394",
-   "doc_kind": "registry_extract",
-   "entry_ids": [
-    "GJ-2025-0039396"
-   ],
-   "kind": "party",
-   "label": "Party",
-   "subject_name": "Zimbrook Belt Resources Ltd",
-   "person_id": null,
-   "resolution": null,
-   "counterparty": "REG-90460374",
-   "value": null,
-   "date": null,
-   "quote": "Party: Zimbrook Belt Resources Ltd",
-   "locator": "page 1 line 9 party 1",
-   "details": {},
-   "source": "parser",
-   "unverified_quote": false,
-   "needs_review": true
-  },
-  {
-   "fact_id": "fact-04a850142eb50ad9",
-   "document_id": "doc-2df2fc5c6da9952c0394",
-   "doc_kind": "registry_extract",
-   "entry_ids": [
-    "GJ-2025-0039396"
-   ],
-   "kind": "party",
-   "label": "Party",
-   "subject_name": "Corporation",
-   "person_id": null,
-   "resolution": null,
-   "counterparty": "REG-90460374",
-   "value": null,
-   "date": null,
-   "quote": "Party: Corporation",
-   "locator": "page 1 line 9 party 2",
-   "details": {},
-   "source": "parser",
-   "unverified_quote": false,
-   "needs_review": true
-  },
-  {
-   "fact_id": "fact-9fb149a304172a80",
+   "fact_id": "fact-ec94cdee2ccad1eb",
    "document_id": "doc-2df2fc5c6da9952c0394",
    "doc_kind": "registry_extract",
    "entry_ids": [
@@ -138,61 +92,39 @@
    "person_id": null,
    "resolution": null,
    "counterparty": "REG-90460374",
-   "value": "03",
+   "value": "State of Brannock",
    "date": null,
-   "quote": "JURISDICTION: 03",
-   "locator": "page 1 line 12",
+   "quote": "JURISDICTION: State of Brannock",
+   "locator": "page 1 line 12-13",
    "details": {},
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
   },
   {
-   "fact_id": "fact-5dac0669e597149e",
-   "document_id": "doc-2df2fc5c6da9952c0394",
-   "doc_kind": "registry_extract",
-   "entry_ids": [
-    "GJ-2025-0039396"
-   ],
-   "kind": "field",
-   "label": "INCORPORATED ON",
-   "subject_name": null,
-   "person_id": null,
-   "resolution": null,
-   "counterparty": "REG-90460374",
-   "value": "04",
-   "date": null,
-   "quote": "INCORPORATED ON: 04",
-   "locator": "page 1 line 12",
-   "details": {},
-   "source": "parser",
-   "unverified_quote": false,
-   "needs_review": false
-  },
-  {
-   "fact_id": "fact-00823aeb5c5c90a7",
+   "fact_id": "fact-fe7f511805d0820a",
    "document_id": "doc-2df2fc5c6da9952c0394",
    "doc_kind": "registry_extract",
    "entry_ids": [
     "GJ-2025-0039396"
    ],
    "kind": "date",
-   "label": "State of Brannock",
+   "label": "INCORPORATED ON",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
    "counterparty": "REG-90460374",
    "value": "2010-12-31",
    "date": "2010-12-31",
-   "quote": "State of Brannock: 31 Dec 2010",
-   "locator": "page 1 line 13",
+   "quote": "INCORPORATED ON: 31 Dec 2010",
+   "locator": "page 1 line 12-13",
    "details": {},
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
   },
   {
-   "fact_id": "fact-e75900b7ba04a512",
+   "fact_id": "fact-afd1a53cac973a61",
    "document_id": "doc-2df2fc5c6da9952c0394",
    "doc_kind": "registry_extract",
    "entry_ids": [
@@ -204,17 +136,17 @@
    "person_id": null,
    "resolution": null,
    "counterparty": "REG-90460374",
-   "value": "05",
+   "value": "active",
    "date": null,
-   "quote": "STATUS: 05",
-   "locator": "page 1 line 16",
+   "quote": "STATUS: active",
+   "locator": "page 1 line 16-17",
    "details": {},
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
   },
   {
-   "fact_id": "fact-0b9b8f05c8aa4e20",
+   "fact_id": "fact-48d15523bc512229",
    "document_id": "doc-2df2fc5c6da9952c0394",
    "doc_kind": "registry_extract",
    "entry_ids": [
@@ -226,10 +158,10 @@
    "person_id": null,
    "resolution": null,
    "counterparty": "REG-90460374",
-   "value": "06",
+   "value": "9533 Meadow Road; Dunmore",
    "date": null,
-   "quote": "REGISTERED ADDRESS: 06",
-   "locator": "page 1 line 16",
+   "quote": "REGISTERED ADDRESS: 9533 Meadow Road; Dunmore",
+   "locator": "page 1 line 16-17",
    "details": {},
    "source": "parser",
    "unverified_quote": false,
@@ -269,7 +201,7 @@
    "subject_name": "Sofia A. Langwell",
    "person_id": null,
    "resolution": null,
-   "counterparty": "01",
+   "counterparty": "Zimbrook Belt Resources Ltd",
    "value": "100 percent",
    "date": "2010-12-31",
    "quote": "Sofia A. Langwell | 100 percent | 31 Dec 2010",
@@ -339,7 +271,7 @@
    "subject_name": "Sofia A. Langwell",
    "person_id": null,
    "resolution": null,
-   "counterparty": "01",
+   "counterparty": "Zimbrook Belt Resources Ltd",
    "value": "director",
    "date": "2010-12-31",
    "quote": "Sofia A. Langwell | director | 31 Dec 2010",

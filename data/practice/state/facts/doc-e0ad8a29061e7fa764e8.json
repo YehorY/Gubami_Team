@@ -1,11 +1,13 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-e0ad8a29061e7fa764e8",
  "filename": "entry_correspondence-11919.html",
  "sha256": "34613cc2106be296a1c7b2e3d82ed5505877dcea332a6fdc24c8449e116befb8",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
  "llm_error": null,
  "parse_warnings": [],
  "facts": [
@@ -128,7 +130,48 @@
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
+  },
+  {
+   "fact_id": "fact-a17f7e2aa1df5c9d",
+   "document_id": "doc-e0ad8a29061e7fa764e8",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0011919"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Esme D. Northwell (p-00257)",
+   "value": "States that claim EC-6415 is approved and will be reimbursed.",
+   "date": "2025-08-25",
+   "quote": "Claim EC-6415 is approved and will be reimbursed in the next run.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
   }
  ],
- "llm_reading": {}
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:48:46Z",
+   "sha256": "34613cc2106be296a1c7b2e3d82ed5505877dcea332a6fdc24c8449e116befb8",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick (p-00159)",
+     "label": null,
+     "value": "States that claim EC-6415 is approved and will be reimbursed.",
+     "counterparty": null,
+     "date": "2025-08-25",
+     "quote": "Claim EC-6415 is approved and will be reimbursed in the next run.",
+     "message_index": 1
+    }
+   ]
+  }
+ }
 }

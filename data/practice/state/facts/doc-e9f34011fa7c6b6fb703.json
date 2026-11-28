@@ -1,5 +1,5 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-e9f34011fa7c6b6fb703",
  "filename": "contract_file-customer-000432.pdf",
  "sha256": "672dab8d271329ad089493953b18264161dbcc5ec6991467b20e21fc6e5b3c16",
@@ -10,6 +10,7 @@
  ],
  "llm_error": null,
  "parse_warnings": [
+  "review: Gemini did not give the issuer 'Anron Manufacturing, Inc.' with registry number 'REG-13394393'",
   "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 8 party 1; Gemini did not confirm it",
   "review: the parser read party 'Ravmark Resources Ltd' at page 1 line 8 party 2; Gemini did not confirm it"
  ],
@@ -34,7 +35,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-91346eb5ce669503",
@@ -207,7 +208,9 @@
    "date": null,
    "quote": "Signed for Anron Manufacturing, Inc.: Mateo Y. Thornley",
    "locator": "page 1 line 28",
-   "details": {},
+   "details": {
+    "signatory_for": "Anron Manufacturing, Inc."
+   },
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
@@ -229,7 +232,9 @@
    "date": null,
    "quote": "Signed for Ravmark Resources Ltd: Taylor A. Fenmore",
    "locator": "page 1 line 29",
-   "details": {},
+   "details": {
+    "signatory_for": "Ravmark Resources Ltd"
+   },
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false

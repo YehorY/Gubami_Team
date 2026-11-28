@@ -1,5 +1,5 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-823f5bfa016a74857bdc",
  "filename": "customer_invoice-41419.pdf",
  "sha256": "edebd8107360d64650833239fab67269e792df6e06692dd2f93535ce2e73d844",
@@ -10,6 +10,7 @@
  ],
  "llm_error": null,
  "parse_warnings": [
+  "review: Gemini did not give the issuer 'Anron Manufacturing, Inc.' with registry number 'REG-13394393'",
   "review: the parser read party 'Monstone Deep Space Mining Corp' at page 1 line 12-13; Gemini did not confirm it",
   "review: Gemini read party 'Anron Manufacturing, Inc.'; the parser did not",
   "review: Gemini read 5 other fact(s) the parser did not"
@@ -35,7 +36,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-01c5b82c440e3736",

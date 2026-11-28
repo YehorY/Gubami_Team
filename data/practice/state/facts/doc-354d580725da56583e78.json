@@ -1,5 +1,5 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-354d580725da56583e78",
  "filename": "customer_invoice-37650.pdf",
  "sha256": "f5830ac52b7172ba496034c069af43fd96ff0555559c6323d6d6d6790fb5ac4a",
@@ -10,6 +10,7 @@
  ],
  "llm_error": null,
  "parse_warnings": [
+  "review: Gemini did not give the issuer 'Anron Manufacturing, Inc.' with registry number 'REG-13394393'",
   "review: the parser read party 'Braxbridge Survey Corp' at page 1 line 12-13; Gemini did not confirm it",
   "review: Gemini read party 'Anron Manufacturing, Inc.'; the parser did not"
  ],
@@ -34,7 +35,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-05888075bf57b85c",

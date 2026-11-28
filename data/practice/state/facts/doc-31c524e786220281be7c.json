@@ -1,5 +1,5 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-31c524e786220281be7c",
  "filename": "contract_file-customer-000099.pdf",
  "sha256": "26c78635178421779a300124181ab78a3e4d3da9d926e03f689ac93ac88fb4e5",
@@ -208,7 +208,9 @@
    "date": null,
    "quote": "Signed for Anron Manufacturing, Inc.: Mateo Y. Thornley",
    "locator": "page 1 line 28",
-   "details": {},
+   "details": {
+    "signatory_for": "Anron Manufacturing, Inc."
+   },
    "source": "parser",
    "unverified_quote": false,
    "needs_review": true
@@ -230,7 +232,9 @@
    "date": null,
    "quote": "Signed for Wexstone Extraction Corp: Chloe P. Stanson",
    "locator": "page 1 line 29",
-   "details": {},
+   "details": {
+    "signatory_for": "Wexstone Extraction Corp"
+   },
    "source": "parser",
    "unverified_quote": false,
    "needs_review": true

@@ -1,13 +1,284 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-0949c8c9e322f91b3b2c",
  "filename": "expense_receipt-7373.2.pdf",
  "sha256": "7a7ef18c96eaed64e1d22b57653cd6b4858dcf5f853d3fa5eefb7f7a9459d8eb",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
  "llm_error": null,
- "parse_warnings": [],
- "facts": [],
- "llm_reading": {}
+ "parse_warnings": [
+  "review: Gemini read payee_name 'THE COPPER POT'; the parser did not",
+  "review: Gemini read 7 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-db18d29b562c2f5c",
+   "document_id": "doc-0949c8c9e322f91b3b2c",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "payee_name",
+   "label": null,
+   "subject_name": "THE COPPER POT",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "7373.2",
+   "value": null,
+   "date": null,
+   "quote": "THE COPPER POT",
+   "locator": "llm payee_name",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-575d4431dddd84d3",
+   "document_id": "doc-0949c8c9e322f91b3b2c",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "7373.2",
+   "value": "115 Birch Street Port Sorrel",
+   "date": null,
+   "quote": "115 Birch Street Port Sorrel",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-60a3b3e4c7c0ac96",
+   "document_id": "doc-0949c8c9e322f91b3b2c",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "field",
+   "label": "Receipt No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "7373.2",
+   "value": "R8132369",
+   "date": null,
+   "quote": "Receipt No. R8132369",
+   "locator": "llm Receipt No.",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-0ce08de7a333e0e3",
+   "document_id": "doc-0949c8c9e322f91b3b2c",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "7373.2",
+   "value": "2025-02-25",
+   "date": "2025-02-25",
+   "quote": "Date 02/25/2025",
+   "locator": "llm Date",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-a97cfa34c5d8790f",
+   "document_id": "doc-0949c8c9e322f91b3b2c",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "field",
+   "label": "Paid by",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "7373.2",
+   "value": "personal card",
+   "date": null,
+   "quote": "Paid by personal card",
+   "locator": "llm Paid by",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-ddfa6c3675e7d7a2",
+   "document_id": "doc-0949c8c9e322f91b3b2c",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "field",
+   "label": "Meals and entertainment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "7373.2",
+   "value": "348.50",
+   "date": null,
+   "quote": "Meals and entertainment 348.50",
+   "locator": "llm Meals and entertainment",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-c8a1f7c13e1c9594",
+   "document_id": "doc-0949c8c9e322f91b3b2c",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "field",
+   "label": "Tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "7373.2",
+   "value": "20.91",
+   "date": null,
+   "quote": "Tax 20.91",
+   "locator": "llm Tax",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-fa69e5c1ccd577c2",
+   "document_id": "doc-0949c8c9e322f91b3b2c",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "7373.2",
+   "value": "369.41",
+   "date": null,
+   "quote": "Total USD 369.41",
+   "locator": "llm Total",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  }
+ ],
+ "llm_reading": {
+  "document": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:48:47Z",
+   "sha256": "7a7ef18c96eaed64e1d22b57653cd6b4858dcf5f853d3fa5eefb7f7a9459d8eb",
+   "sent": "pdf bytes",
+   "facts": [
+    {
+     "kind": "payee_name",
+     "subject_name": "THE COPPER POT",
+     "label": null,
+     "value": null,
+     "counterparty": null,
+     "date": null,
+     "quote": "THE COPPER POT",
+     "message_index": null
+    },
+    {
+     "kind": "address",
+     "subject_name": null,
+     "label": null,
+     "value": "115 Birch Street Port Sorrel",
+     "counterparty": null,
+     "date": null,
+     "quote": "115 Birch Street Port Sorrel",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Receipt No.",
+     "value": "R8132369",
+     "counterparty": null,
+     "date": null,
+     "quote": "Receipt No. R8132369",
+     "message_index": null
+    },
+    {
+     "kind": "date",
+     "subject_name": null,
+     "label": "Date",
+     "value": "02/25/2025",
+     "counterparty": null,
+     "date": null,
+     "quote": "Date 02/25/2025",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Paid by",
+     "value": "personal card",
+     "counterparty": null,
+     "date": null,
+     "quote": "Paid by personal card",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Meals and entertainment",
+     "value": "348.50",
+     "counterparty": null,
+     "date": null,
+     "quote": "Meals and entertainment 348.50",
+     "message_index": null
+    },
+    {
+     "kind": "field",
+     "subject_name": null,
+     "label": "Tax",
+     "value": "20.91",
+     "counterparty": null,
+     "date": null,
+     "quote": "Tax 20.91",
+     "message_index": null
+    },
+    {
+     "kind": "amount",
+     "subject_name": null,
+     "label": "Total",
+     "value": "USD 369.41",
+     "counterparty": null,
+     "date": null,
+     "quote": "Total USD 369.41",
+     "message_index": null
+    }
+   ]
+  }
+ }
 }

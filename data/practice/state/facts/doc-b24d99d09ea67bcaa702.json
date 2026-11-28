@@ -1,5 +1,5 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-b24d99d09ea67bcaa702",
  "filename": "contract_file-customer-000314.pdf",
  "sha256": "fe8fd1648389557fec0765a37146e5dc50778927302fb82ac3f625b88b340464",
@@ -206,7 +206,9 @@
    "date": null,
    "quote": "Signed for Anron Manufacturing, Inc.: Mateo Y. Thornley",
    "locator": "page 1 line 28",
-   "details": {},
+   "details": {
+    "signatory_for": "Anron Manufacturing, Inc."
+   },
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
@@ -228,7 +230,9 @@
    "date": null,
    "quote": "Signed for Merrmere Deep Space Mining LLC: Rahul S. Draycombe",
    "locator": "page 1 line 29",
-   "details": {},
+   "details": {
+    "signatory_for": "Merrmere Deep Space Mining LLC"
+   },
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false

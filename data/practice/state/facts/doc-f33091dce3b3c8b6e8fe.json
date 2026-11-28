@@ -1,5 +1,5 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-f33091dce3b3c8b6e8fe",
  "filename": "contract_file-customer-000641.pdf",
  "sha256": "952f5053164b6651bd8292589f56c698489f313863502524852e81f9c93117c5",
@@ -10,6 +10,7 @@
  ],
  "llm_error": null,
  "parse_warnings": [
+  "review: Gemini did not give the issuer 'Anron Manufacturing, Inc.' with registry number 'REG-13394393'",
   "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 8 party 1; Gemini did not confirm it",
   "review: the parser read party 'Quorridge Mining Consortium Inc' at page 1 line 8 party 2; Gemini did not confirm it",
   "review: Gemini read 7 other fact(s) the parser did not"
@@ -37,7 +38,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-0599e8c8bb70241f",

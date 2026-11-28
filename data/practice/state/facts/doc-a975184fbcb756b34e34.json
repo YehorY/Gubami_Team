@@ -1,5 +1,5 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-a975184fbcb756b34e34",
  "filename": "registry_extract-REG-99242942.pdf",
  "sha256": "050ce4d1ca566323ff4da1f300a6b78ee9cd8404a29ade9c0a456a6a8f10ca8e",
@@ -9,7 +9,9 @@
   "document"
  ],
  "llm_error": null,
- "parse_warnings": [],
+ "parse_warnings": [
+  "review: Gemini did not give the issuer 'Registrar of Companies, State of Tessaly' with registry number None"
+ ],
  "facts": [
   {
    "fact_id": "fact-5ed4582b15a28183",
@@ -31,7 +33,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-976b7ac81f21e3ba",

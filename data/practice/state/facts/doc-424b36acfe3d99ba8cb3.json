@@ -1,5 +1,5 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-424b36acfe3d99ba8cb3",
  "filename": "supplier_contract_file-supplier-00216.pdf",
  "sha256": "aae95ba24abc4f33f64ad723d223530c3fa6b66b90dc07df6e83233785fb0b35",
@@ -10,6 +10,7 @@
  ],
  "llm_error": null,
  "parse_warnings": [
+  "review: Gemini did not give the issuer 'Anron Manufacturing, Inc.' with registry number 'REG-13394393'",
   "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 8 party 1; Gemini did not confirm it",
   "review: the parser read party 'Holwood Fasteners Inc' at page 1 line 8 party 2; Gemini did not confirm it",
   "review: Gemini read 8 other fact(s) the parser did not"
@@ -36,7 +37,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-2349e8deb8651f02",

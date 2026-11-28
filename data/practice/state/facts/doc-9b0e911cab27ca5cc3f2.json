@@ -1,5 +1,5 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-9b0e911cab27ca5cc3f2",
  "filename": "supplier_contract_file-supplier-00089.html",
  "sha256": "140ca7ef64eabd9f31a490eb56d3b0ba53572eecdb326af5a846c6dc2f592bc0",
@@ -224,7 +224,9 @@
    "date": null,
    "quote": "Signed for Anron Manufacturing, Inc.: Mateo Y. Thornley",
    "locator": "section \"SC-6280 - framework\" table.kv row \"Signed for Anron Manufacturing, Inc.\"",
-   "details": {},
+   "details": {
+    "signatory_for": "Anron Manufacturing, Inc."
+   },
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
@@ -246,7 +248,9 @@
    "date": null,
    "quote": "Signed for Paxbridge Legal Services Co: Tara E. Bradbrook",
    "locator": "section \"SC-6280 - framework\" table.kv row \"Signed for Paxbridge Legal Services Co\"",
-   "details": {},
+   "details": {
+    "signatory_for": "Paxbridge Legal Services Co"
+   },
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false

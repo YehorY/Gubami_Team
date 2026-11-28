@@ -1,5 +1,5 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-82b0a0bad4886b4ed2cc",
  "filename": "registry_extract-REG-17668670.pdf",
  "sha256": "554b0729c718bdcb8054b065d5606cf548f79512fffdd66ec8c5319dcbc2d735",
@@ -10,7 +10,12 @@
  ],
  "llm_error": null,
  "parse_warnings": [
+  "review: Gemini did not give the issuer 'REGISTRAR OF COMPANIES, STATE OF MERROW' with registry number None",
   "review: the parser read party 'Wexiton Ore Processing Corp' at page 1 line 11; Gemini did not confirm it",
+  "review: owner_of 'Anton C. Dunmore' is attached to 'Wexiton Ore Processing Corp', an entity Gemini did not confirm",
+  "review: owner_of 'Petra J. Merfield' is attached to 'Wexiton Ore Processing Corp', an entity Gemini did not confirm",
+  "review: director 'Anton C. Dunmore' is attached to 'Wexiton Ore Processing Corp', an entity Gemini did not confirm",
+  "review: director 'Robin N. Fairworth' is attached to 'Wexiton Ore Processing Corp', an entity Gemini did not confirm",
   "review: Gemini read 1 other fact(s) the parser did not"
  ],
  "facts": [
@@ -34,7 +39,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-fc52a6e0b18b0281",
@@ -236,7 +241,7 @@
    },
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-2a9be1bfdf905ac9",
@@ -262,7 +267,7 @@
    },
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-b372a1cd174bfc13",
@@ -288,7 +293,7 @@
    },
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-d78a7d008f3e561d",
@@ -314,7 +319,7 @@
    },
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-44d047e81c9e602b",

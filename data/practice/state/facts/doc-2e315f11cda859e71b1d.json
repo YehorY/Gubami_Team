@@ -1,11 +1,13 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-2e315f11cda859e71b1d",
  "filename": "entry_correspondence-7373.html",
  "sha256": "eda9f7e5cca53f3fb8289fe36d334ead49f6d8d47c53db75dc10ee3835e2f611",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
  "llm_error": null,
  "parse_warnings": [],
  "facts": [
@@ -182,7 +184,80 @@
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
+  },
+  {
+   "fact_id": "fact-54d871f739f56c0c",
+   "document_id": "doc-2e315f11cda859e71b1d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "States that claim EC-6474 is approved and will be reimbursed in the next run.",
+   "date": "2025-09-04",
+   "quote": "Claim EC-6474 is approved and will be reimbursed in the next run.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-64516db70c025914",
+   "document_id": "doc-2e315f11cda859e71b1d",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0007373"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Omar F. Carrman (p-00053)",
+   "value": "States that claim EC-6489 is approved and will be reimbursed in the next run.",
+   "date": "2025-09-05",
+   "quote": "Claim EC-6489 is approved and will be reimbursed in the next run.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
   }
  ],
- "llm_reading": {}
+ "llm_reading": {
+  "messages": {
+   "model": "gemini-3.1-pro-preview",
+   "read_at": "2026-11-28T14:48:37Z",
+   "sha256": "eda9f7e5cca53f3fb8289fe36d334ead49f6d8d47c53db75dc10ee3835e2f611",
+   "sent": "message bodies",
+   "facts": [
+    {
+     "kind": "statement",
+     "subject_name": "Aisha V. Blackwick (p-00159)",
+     "label": null,
+     "value": "States that claim EC-6474 is approved and will be reimbursed in the next run.",
+     "counterparty": null,
+     "date": "2025-09-04 10:41",
+     "quote": "Claim EC-6474 is approved and will be reimbursed in the next run.",
+     "message_index": 1
+    },
+    {
+     "kind": "statement",
+     "subject_name": "Mei P. Hartson (p-00169)",
+     "label": null,
+     "value": "States that claim EC-6489 is approved and will be reimbursed in the next run.",
+     "counterparty": null,
+     "date": "2025-09-05 13:52",
+     "quote": "Claim EC-6489 is approved and will be reimbursed in the next run.",
+     "message_index": 2
+    }
+   ]
+  }
+ }
 }

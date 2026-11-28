@@ -1,5 +1,5 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-401fd616c939bc0dc2de",
  "filename": "contract_file-customer-000511.html",
  "sha256": "c0dd64565412a4f88ae89cc825908c609382724b501f35e827fff31cc641313d",
@@ -224,7 +224,9 @@
    "date": null,
    "quote": "Signed for Anron Manufacturing, Inc.: Mateo Y. Thornley",
    "locator": "section \"CT-8065 - advance billing\" table.kv row \"Signed for Anron Manufacturing, Inc.\"",
-   "details": {},
+   "details": {
+    "signatory_for": "Anron Manufacturing, Inc."
+   },
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
@@ -246,7 +248,9 @@
    "date": null,
    "quote": "Signed for Selmont Mining Inc: Elena A. Blackridge",
    "locator": "section \"CT-8065 - advance billing\" table.kv row \"Signed for Selmont Mining Inc\"",
-   "details": {},
+   "details": {
+    "signatory_for": "Selmont Mining Inc"
+   },
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false

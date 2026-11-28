@@ -1,5 +1,5 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-694792b5b1e5a271c1c3",
  "filename": "registry_extract-REG-12480740.pdf",
  "sha256": "1b8f555de5a2bdefd7fef3bd990fc8b9ed8c97a88e145b4ed87642425f12399d",
@@ -9,7 +9,9 @@
   "document"
  ],
  "llm_error": null,
- "parse_warnings": [],
+ "parse_warnings": [
+  "review: Gemini did not give the issuer 'REGISTRAR OF COMPANIES, STATE OF MERROW' with registry number None"
+ ],
  "facts": [
   {
    "fact_id": "fact-e5b45e67c0d521b1",
@@ -31,7 +33,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "fact_id": "fact-17a59a718724f695",

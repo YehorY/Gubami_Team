@@ -1,5 +1,5 @@
 {
- "reader_version": 5,
+ "reader_version": 6,
  "document_id": "doc-669387231211bb6c066f",
  "filename": "contract_file-customer-000070.html",
  "sha256": "5c429cfc2ec16655622a5dad8a5fab99d8a0da54c222ca8a10b1f5fcd5378816",
@@ -224,7 +224,9 @@
    "date": null,
    "quote": "Signed for Anron Manufacturing, Inc.: Mateo Y. Thornley",
    "locator": "section \"CT-2621 - advance billing\" table.kv row \"Signed for Anron Manufacturing, Inc.\"",
-   "details": {},
+   "details": {
+    "signatory_for": "Anron Manufacturing, Inc."
+   },
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
@@ -246,7 +248,9 @@
    "date": null,
    "quote": "Signed for Zimbrook Belt Resources Ltd: Freya D. Marlfield",
    "locator": "section \"CT-2621 - advance billing\" table.kv row \"Signed for Zimbrook Belt Resources Ltd\"",
-   "details": {},
+   "details": {
+    "signatory_for": "Zimbrook Belt Resources Ltd"
+   },
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
