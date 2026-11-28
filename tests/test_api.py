@@ -32,6 +32,8 @@ from auditclue.contract import EVENT_ADAPTER, Finding, Snapshot, read_records_cs
 GOLDEN = Path(__file__).parent / "golden"
 DEV_ORIGIN = "http://localhost:3000"
 PHONE = "447700900123"
+UI_TOKEN = "ui-token-for-tests-0123456789"
+AUTH = {"Authorization": f"Bearer {UI_TOKEN}"}
 
 
 @pytest.fixture(autouse=True)
@@ -66,6 +68,7 @@ def run_dir(tmp_path):
 
 
 def settings(**kw) -> Settings:
+    kw.setdefault("ui_token", UI_TOKEN)
     return Settings(token="tok-secret", gemini_keys=[], **kw)
 
 
@@ -77,7 +80,7 @@ def clock():
 def make_client(run_dir, clock, **kw) -> TestClient:
     kw.setdefault("settings", settings())
     app = create_app(run_dir, run_dir / "records", run_dir / "documents", clock=clock, **kw)
-    return TestClient(app, base_url="http://127.0.0.1", raise_server_exceptions=False)
+    return TestClient(app, base_url="http://127.0.0.1", raise_server_exceptions=False, headers=AUTH)
 
 
 @pytest.fixture
@@ -377,7 +380,7 @@ def raw_get(app, path: str) -> tuple[int, bytes]:
 
     scope = {"type": "http", "asgi": {"version": "3.0"}, "http_version": "1.1", "method": "GET",
              "scheme": "http", "path": path, "raw_path": path.encode(), "query_string": b"",
-             "headers": [(b"host", b"127.0.0.1")], "server": ("testserver", 80), "client": ("testclient", 1), "root_path": ""}
+             "headers": [(b"host", b"127.0.0.1"), (b"authorization", AUTH["Authorization"].encode())], "server": ("testserver", 80), "client": ("testclient", 1), "root_path": ""}
     asyncio.run(app(scope, receive, send))
     return messages[0]["status"], b"".join(m.get("body", b"") for m in messages[1:])
 
@@ -855,11 +858,11 @@ def test_internal_error_has_no_stack_trace_or_path(client, monkeypatch, caplog):
     assert "RuntimeError" in caplog.text
 
 
-def test_exactly_ten_routes(client):
+def test_exactly_these_routes(client):
     routes = {(m, r.path) for r in client.app.routes if hasattr(r, "methods") for m in r.methods
               if m not in ("HEAD", "OPTIONS")}
     assert routes == {
-        ("GET", "/snapshot"), ("GET", "/runlog"), ("GET", "/documents/{document_id}"),
+        ("GET", "/health"), ("GET", "/snapshot"), ("GET", "/runlog"), ("GET", "/documents/{document_id}"),
         ("GET", "/records/{path:path}"), ("POST", "/findings/{finding_id}/review"),
         ("POST", "/accusations/otp"), ("POST", "/accusations"), ("DELETE", "/accusations/{accusation_id}"),
         ("POST", "/candidates/{hypothesis_id}/promote"), ("POST", "/candidates/{hypothesis_id}/promotion/revoke"),
@@ -1491,3 +1494,216 @@ def test_a_review_or_authorisation_recorded_before_the_promotion_is_void(client,
     approve(client, "F-p-99906")  # a review after the promotion counts, then a new authorisation
     assert client.post("/accusations", json={"finding_ids": ["F-p-99906"], "otp_code": None}).status_code == 202
     assert finding_of(client.get("/snapshot").json(), "F-p-99906")["authorization"]["batch_id"] != "B-0"
+
+
+# --- task 29 part D: bearer token, CORS, /health (frontend BACKEND_TASKS 1-3) ---------------------
+
+ALL_ROUTES = [
+    ("GET", "/snapshot", None), ("GET", "/runlog?after_seq=0", None), ("GET", "/documents/doc-99990000000000000a01", None),
+    ("GET", "/records/index.csv", None), ("POST", "/findings/F-004/review", {"decision": "approved"}),
+    ("POST", "/accusations/otp", {}), ("POST", "/accusations", {"finding_ids": ["F-004"], "otp_code": None}),
+    ("DELETE", "/accusations/acc_9999a002", None),
+    ("POST", "/candidates/H-040/promote", {}), ("POST", "/candidates/H-040/promotion/revoke", {}),
+    ("GET", "/nope", None),
+]
+
+
+def no_auth_client(client) -> TestClient:
+    return TestClient(client.app, base_url="http://127.0.0.1", raise_server_exceptions=False)
+
+
+def assert_unauthorized(r) -> None:
+    assert_error(r, 401, "unauthorized")
+    assert r.headers["www-authenticate"] == "Bearer"
+    assert UI_TOKEN not in r.text
+
+
+@pytest.mark.parametrize("method,url,body", ALL_ROUTES)
+def test_every_route_needs_the_bearer_token(client, run_dir, method, url, body):
+    anon = no_auth_client(client)
+    for headers in ({}, {"Authorization": "Bearer wrong-token-wrong-token-1234"}, {"Authorization": "Bearer"},
+                    {"Authorization": "Bearer "}, {"Authorization": f"Basic {UI_TOKEN}"},
+                    {"Authorization": UI_TOKEN}, {"Authorization": f"Bearer {UI_TOKEN}x"},
+                    {"Authorization": f"Bearer {UI_TOKEN[:-1]}"}):
+        r = anon.request(method, url, headers={**JSON, **headers}, content=json.dumps(body) if body is not None else None)
+        assert_unauthorized(r)
+    assert not approvals(run_dir)
+
+
+@pytest.mark.parametrize("name", ["token", "access_token", "auth", "authorization"])
+def test_token_in_the_query_string_is_never_accepted(client, name):
+    r = no_auth_client(client).get(f"/snapshot?{name}={UI_TOKEN}")
+    assert_unauthorized(r)
+    r = no_auth_client(client).get(f"/documents/doc-99990000000000000a01?{name}=Bearer%20{UI_TOKEN}")
+    assert_unauthorized(r)
+
+
+def test_bearer_scheme_is_case_insensitive_and_token_compared_in_constant_time(client, monkeypatch):
+    calls = []
+    real = api_module.hmac.compare_digest
+
+    def spy(a, b):  # noqa: ANN001
+        calls.append(1)
+        return real(a, b)
+
+    monkeypatch.setattr(api_module.hmac, "compare_digest", spy)
+    r = no_auth_client(client).get("/snapshot", headers={"Authorization": f"bearer {UI_TOKEN}"})
+    assert r.status_code == 200 and calls
+
+
+def test_unauthorized_for_an_allowed_origin_is_readable_by_the_browser(client):
+    r = no_auth_client(client).get("/snapshot", headers={"Origin": DEV_ORIGIN})
+    assert_unauthorized(r)
+    assert r.headers["access-control-allow-origin"] == DEV_ORIGIN
+
+
+def test_guards_still_come_before_the_token(client):
+    anon = no_auth_client(client)
+    assert_error(anon.get("/snapshot", headers={"host": "evil.example"}), 403, "host_not_allowed")
+    assert_error(client.post("/accusations/otp", headers={"origin": "https://evil.example", **JSON}), 403,
+                 "origin_not_allowed")
+    assert_error(client.post("/accusations/otp"), 403, "json_required")
+
+
+def test_preflight_needs_no_token_and_allows_the_bearer_header(client):
+    for origin in ("http://localhost:3000", "http://localhost:3111", "https://auditclue-two.vercel.app"):
+        pre = no_auth_client(client).options("/accusations", headers={
+            "Origin": origin, "Access-Control-Request-Method": "DELETE",
+            "Access-Control-Request-Headers": "authorization, content-type"})
+        assert pre.status_code == 200, (origin, pre.text)
+        assert pre.headers["access-control-allow-origin"] == origin
+        allowed = pre.headers["access-control-allow-headers"].lower()
+        assert "authorization" in allowed and "content-type" in allowed
+        methods = pre.headers["access-control-allow-methods"]
+        assert all(m in methods for m in ("GET", "POST", "DELETE", "OPTIONS"))
+        assert "access-control-allow-credentials" not in pre.headers
+
+
+def test_cors_exposes_content_type_and_disposition(client):
+    r = client.get("/documents/doc-99990000000000000a01", headers={"Origin": "https://auditclue-two.vercel.app"})
+    assert r.status_code == 200
+    exposed = r.headers["access-control-expose-headers"].lower()
+    assert "content-type" in exposed and "content-disposition" in exposed
+
+
+def test_cors_origins_from_settings_replace_the_defaults(run_dir, clock):
+    c = make_client(run_dir, clock, settings=settings(cors_origins=["https://ui.example.org"]))
+    assert c.get("/snapshot", headers={"Origin": "https://ui.example.org"}).headers[
+        "access-control-allow-origin"] == "https://ui.example.org"
+    assert "access-control-allow-origin" not in c.get("/snapshot", headers={"Origin": DEV_ORIGIN}).headers
+
+
+def test_tunnel_host_is_accepted_when_allowed(run_dir, clock):
+    c = make_client(run_dir, clock, allowed_hosts=(*api_module.DEFAULT_ALLOWED_HOSTS, "audit-demo.trycloudflare.com"))
+    assert c.get("/snapshot", headers={"host": "audit-demo.trycloudflare.com"}).status_code == 200
+    assert_error(c.get("/snapshot", headers={"host": "other.trycloudflare.com"}), 403, "host_not_allowed")
+
+
+def test_health_is_open_and_carries_no_case_data(client):
+    r = no_auth_client(client).get("/health")
+    assert r.status_code == 200
+    assert r.json() == {"status": "ok", "contract_version": "0.3", "profile": golden_snapshot()["profile"],
+                        "auth": "required"}
+    snap = golden_snapshot()
+    assert snap["run_id"] not in r.text
+    assert_error(no_auth_client(client).get("/health", headers={"host": "evil.example"}), 403, "host_not_allowed")
+    assert_unauthorized(no_auth_client(client).post("/health", headers=JSON, content=b"{}"))
+
+
+def test_health_without_a_snapshot(run_dir, clock):
+    (run_dir / "snapshot.json").unlink()
+    r = make_client(run_dir, clock).get("/health")
+    assert r.status_code == 200 and r.json()["profile"] is None and r.json()["status"] == "ok"
+
+
+def test_no_auth_mode_serves_without_a_token(run_dir, clock):
+    app = create_app(run_dir, run_dir / "records", run_dir / "documents", clock=clock,
+                     settings=settings(ui_token=""), no_auth=True)
+    anon = TestClient(app, base_url="http://127.0.0.1", raise_server_exceptions=False)
+    assert anon.get("/snapshot").status_code == 200
+    assert anon.get("/health").json()["auth"] == "disabled"
+
+
+def test_server_refuses_to_start_without_a_ui_token(run_dir, clock):
+    with pytest.raises(ValueError, match="AUDITCLUE_UI_TOKEN"):
+        create_app(run_dir, settings=settings(ui_token=""), clock=clock)
+
+
+def test_server_refuses_a_short_ui_token(run_dir, clock):
+    with pytest.raises(ValueError, match="at least"):
+        create_app(run_dir, settings=settings(ui_token="short"), clock=clock)
+
+
+def test_the_organisers_token_is_never_the_ui_token(run_dir, clock):
+    same = Settings(token=UI_TOKEN, gemini_keys=[], ui_token=UI_TOKEN)
+    with pytest.raises(ValueError) as exc:
+        create_app(run_dir, settings=same, clock=clock)
+    assert UI_TOKEN not in str(exc.value)
+    with pytest.raises(ValueError):
+        create_app(run_dir, settings=same, clock=clock, no_auth=True)
+
+
+def test_settings_read_ui_token_and_cors_origins(tmp_path, monkeypatch):
+    for name in ("AUDITCLUE_UI_TOKEN", "AUDITCLUE_CORS_ORIGINS"):
+        monkeypatch.delenv(name, raising=False)
+    env = tmp_path / ".env"
+    env.write_text(f"AUDITCLUE_UI_TOKEN={UI_TOKEN}\nAUDITCLUE_CORS_ORIGINS= https://a.example , http://localhost:3111,\n")
+    s = load_settings(env)
+    assert s.ui_token == UI_TOKEN
+    assert s.cors_origins == ["https://a.example", "http://localhost:3111"]
+    assert UI_TOKEN not in repr(s) and UI_TOKEN not in str(s)
+    env.write_text("")
+    assert load_settings(env).ui_token == "" and load_settings(env).cors_origins == []
+
+
+def test_default_cors_origins_are_the_three_frontend_origins():
+    assert set(api_module.DEFAULT_CORS_ORIGINS) == {"http://localhost:3000", "http://localhost:3111",
+                                                   "https://auditclue-two.vercel.app"}
+
+
+class _FakeUvicorn:
+    def __init__(self) -> None:
+        self.ran = []
+
+    def run(self, app, **kw):  # noqa: ANN001
+        self.ran.append((app, kw))
+
+
+@pytest.fixture
+def fake_uvicorn(monkeypatch):
+    import sys
+
+    fake = _FakeUvicorn()
+    monkeypatch.setitem(sys.modules, "uvicorn", fake)
+    return fake
+
+
+def test_main_refuses_to_start_without_token_unless_no_auth(run_dir, monkeypatch, fake_uvicorn, capsys, caplog):
+    monkeypatch.setattr(api_module, "load_settings", lambda *a, **k: settings(ui_token=""))
+    with pytest.raises(SystemExit) as exc:
+        api_module.main(["--run-dir", str(run_dir)])
+    assert exc.value.code == 2 and "AUDITCLUE_UI_TOKEN" in capsys.readouterr().err
+    assert not fake_uvicorn.ran
+    api_module.main(["--run-dir", str(run_dir), "--no-auth"])
+    assert len(fake_uvicorn.ran) == 1
+    assert "WITHOUT AUTHENTICATION" in caplog.text
+
+
+def test_main_starts_with_token_and_never_logs_it(run_dir, monkeypatch, fake_uvicorn, caplog):
+    caplog.set_level(logging.INFO)
+    monkeypatch.setattr(api_module, "load_settings", lambda *a, **k: settings())
+    api_module.main(["--run-dir", str(run_dir), "--allow-host", "audit-demo.trycloudflare.com"])
+    app = fake_uvicorn.ran[0][0]
+    c = TestClient(app, base_url="http://127.0.0.1", raise_server_exceptions=False)
+    assert_unauthorized(c.get("/snapshot", headers={"host": "audit-demo.trycloudflare.com"}))
+    assert c.get("/snapshot", headers={"host": "audit-demo.trycloudflare.com", **AUTH}).status_code == 200
+    assert UI_TOKEN not in caplog.text and "tok-secret" not in caplog.text
+
+
+def test_main_cors_origin_flag_overrides_settings(run_dir, monkeypatch, fake_uvicorn):
+    monkeypatch.setattr(api_module, "load_settings", lambda *a, **k: settings(cors_origins=["https://a.example"]))
+    api_module.main(["--run-dir", str(run_dir), "--cors-origin", "https://b.example"])
+    c = TestClient(fake_uvicorn.ran[0][0], base_url="http://127.0.0.1", headers=AUTH)
+    assert c.get("/snapshot", headers={"Origin": "https://b.example"}).headers.get(
+        "access-control-allow-origin") == "https://b.example"
+    assert "access-control-allow-origin" not in c.get("/snapshot", headers={"Origin": "https://a.example"}).headers

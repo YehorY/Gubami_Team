@@ -6,6 +6,7 @@ an accusation:
 
 | Route | What it does |
 |---|---|
+| `GET /health` | Unauthenticated: `{"status", "contract_version", "profile", "auth"}`, no case data. |
 | `GET /snapshot` | `snapshot.json`, re-read when it changes; the last good version if the file is torn or invalid. The approvals file is overlaid (review, `fingerprint`, `authorization`, `withdrawal_requested_at`). |
 | `GET /runlog?after_seq=N` | `run.jsonl` lines with `seq > N` (JSONL); torn or invalid lines are skipped. |
 | `GET /documents/{document_id}` | A document the snapshot lists, from the documents directory. |
@@ -23,9 +24,13 @@ damaged line and every state-changing route answers `503 approvals_corrupt` unti
 
 Errors are `{"error": {"code": "...", "message": "..."}}`, never a stack trace or file path.
 State-changing routes need `Content-Type: application/json`; every route needs an allowed `Host`
-(DNS rebinding) and, if an `Origin` is sent on a state-changing route, an allowed origin.
+(DNS rebinding) and, if an `Origin` is sent on a state-changing route, an allowed origin. Every
+route but `GET /health` and CORS preflight needs `Authorization: Bearer <AUDITCLUE_UI_TOKEN>`
+(header only, never the query string; 401 `unauthorized` otherwise). The server refuses to start
+without that token unless `--no-auth`, and always refuses it if it equals the organisers' token.
 
-Run: `uv run python -m auditclue.api --run-dir tests/golden`.
+Run: `AUDITCLUE_UI_TOKEN=... uv run python -m auditclue.api --run-dir tests/golden`
+(or `--no-auth` for local work).
 """
 
 from __future__ import annotations
@@ -56,6 +61,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from auditclue.config import REPO_ROOT, Settings, case_dir, load_settings
 from auditclue.contract import (
+    CONTRACT_VERSION,
     DEFAULT_OUT_DIR,
     EVENT_ADAPTER,
     Finding,
@@ -71,7 +77,10 @@ from auditclue.contract import (
 
 log = logging.getLogger("auditclue.api")
 
-DEFAULT_CORS_ORIGINS = ("http://localhost:3000", "http://127.0.0.1:3000")  # `next dev` in web/
+# `next dev` in web/ (3000, 3111) and the deployed frontend; AUDITCLUE_CORS_ORIGINS replaces them.
+DEFAULT_CORS_ORIGINS = ("http://localhost:3000", "http://localhost:3111", "https://auditclue-two.vercel.app")
+UI_TOKEN_MIN_LENGTH = 16
+OPEN_ROUTES = {("GET", "/health")}  # plus every CORS preflight (OPTIONS)
 DEFAULT_ALLOWED_HOSTS = ("localhost", "127.0.0.1", "::1")
 VONAGE_BASE_URL = "https://api.nexmo.com"
 VONAGE_BRAND_MAX = 16
@@ -166,14 +175,24 @@ def _host_name(host: str) -> str:
     return host.rsplit(":", 1)[0] if host.count(":") == 1 else host
 
 
+def _bearer_ok(header: str, token: bytes) -> bool:
+    """`Authorization: Bearer <token>` (scheme in any case), compared in constant time."""
+    scheme, _, value = header.strip().partition(" ")
+    value = value.strip()
+    if scheme.lower() != "bearer" or not value:
+        return False
+    return hmac.compare_digest(value.encode("latin-1"), token)  # the header's raw bytes
+
+
 class _Guard:
-    """Outermost middleware: Host allowlist (DNS rebinding), Origin and JSON content type on
-    state-changing routes, and a last-resort 500 that logs no traceback or file path."""
+    """Outermost middleware: Host allowlist (DNS rebinding), Origin on state-changing routes, the
+    bearer token (every route but OPEN_ROUTES and CORS preflight; header only), JSON content type
+    on state-changing routes, and a last-resort 500 that logs no traceback or file path."""
 
     STATE_CHANGING = ("POST", "PUT", "PATCH", "DELETE")
 
-    def __init__(self, app: Any, hosts: set[str], origins: set[str]) -> None:
-        self.app, self.hosts, self.origins = app, hosts, origins
+    def __init__(self, app: Any, hosts: set[str], origins: set[str], token: bytes | None = None) -> None:
+        self.app, self.hosts, self.origins, self.token = app, hosts, origins, token
 
     async def __call__(self, scope: dict, receive: Callable, send: Callable) -> None:
         if scope["type"] != "http":
@@ -184,14 +203,20 @@ class _Guard:
         method = scope.get("method", "GET")
         cors = {"Access-Control-Allow-Origin": origin, "Vary": "Origin"} if origin in self.origins else {}
 
-        async def reject(status: int, code: str, message: str) -> None:
-            await JSONResponse(_error_body(code, message), status_code=status, headers=cors)(scope, receive, send)
+        async def reject(status: int, code: str, message: str, extra: dict[str, str] | None = None) -> None:
+            await JSONResponse(_error_body(code, message), status_code=status,
+                               headers={**cors, **(extra or {})})(scope, receive, send)
 
         if _host_name(headers.get("host", "")) not in self.hosts:
             await reject(403, "host_not_allowed", "This Host is not allowed.")
             return
         if origin is not None and origin not in self.origins and (method in self.STATE_CHANGING or method == "OPTIONS"):
             await reject(403, "origin_not_allowed", "This Origin is not allowed.")
+            return
+        if self.token is not None and method != "OPTIONS" and (method, scope.get("path", "")) not in OPEN_ROUTES \
+                and not _bearer_ok(headers.get("authorization", ""), self.token):
+            await reject(401, "unauthorized", "Missing or wrong bearer token: send Authorization: Bearer <token>.",
+                         {"WWW-Authenticate": "Bearer"})
             return
         if method in self.STATE_CHANGING:
             ctype = headers.get("content-type", "").split(";")[0].strip().lower()
@@ -772,18 +797,22 @@ def create_app(
     twofa_mode: Literal["offline", "vonage"] | None = None,
     otp_provider: OtpProvider | None = None,
     approvals_path: Path | str | None = None,
-    cors_origins: tuple[str, ...] | list[str] = DEFAULT_CORS_ORIGINS,
+    cors_origins: tuple[str, ...] | list[str] | None = None,
     allowed_hosts: tuple[str, ...] | list[str] = DEFAULT_ALLOWED_HOSTS,
     clock: Callable[[], float] = time.time,
     otp_ttl_s: int = OTP_TTL_S,
     otp_max_attempts: int = OTP_MAX_ATTEMPTS,
     otp_cooldown_s: int = OTP_COOLDOWN_S,
     otp_code_length: int = OTP_CODE_LENGTH,
+    no_auth: bool = False,
 ) -> FastAPI:
     """The API over `run_dir` (snapshot.json, run.jsonl). `records_dir` / `documents_dir` default to
     `run_dir/records` / `run_dir/documents`; the approvals file to `default_approvals_path`, and it
     may never be inside the repo's `tests/`. The 2FA mode is `twofa_mode`, else
-    `settings.twofa_mode` (default offline); vonage without credentials fails here, at startup."""
+    `settings.twofa_mode` (default offline); vonage without credentials fails here, at startup.
+    Every route but `GET /health` needs the bearer `settings.ui_token` unless `no_auth`; a missing or
+    short token, or one equal to the organisers' `settings.token`, fails here too. CORS origins are
+    `cors_origins`, else `settings.cors_origins`, else DEFAULT_CORS_ORIGINS."""
     run_dir = Path(run_dir)
     records_dir = Path(records_dir) if records_dir is not None else run_dir / "records"
     documents_dir = Path(documents_dir) if documents_dir is not None else run_dir / "documents"
@@ -802,6 +831,20 @@ def create_app(
             otp_provider = OfflineProvider()
     if otp_provider.mode != mode:
         raise ValueError(f"2FA provider is {otp_provider.mode!r} but the mode is {mode!r}")
+    ui_token = settings.ui_token
+    if ui_token and settings.token and hmac.compare_digest(ui_token.encode(), settings.token.encode()):
+        raise ValueError("AUDITCLUE_UI_TOKEN must not be the organisers' AUDIT_CLUE_TOKEN; choose another token")
+    if no_auth:
+        token = None
+        log.warning("serving WITHOUT AUTHENTICATION (--no-auth): anyone who can reach this port can read the case "
+                    "and record decisions")
+    elif not ui_token:
+        raise ValueError("no UI token: set AUDITCLUE_UI_TOKEN (or pass --no-auth for local work)")
+    elif len(ui_token) < UI_TOKEN_MIN_LENGTH:
+        raise ValueError(f"AUDITCLUE_UI_TOKEN must be at least {UI_TOKEN_MIN_LENGTH} characters")
+    else:
+        token = ui_token.encode("utf-8")
+    cors_origins = tuple(cors_origins or settings.cors_origins or DEFAULT_CORS_ORIGINS)
     if "*" in cors_origins:
         raise ValueError("CORS origin '*' is not allowed; list the frontend origins")
 
@@ -813,8 +856,10 @@ def create_app(
     app = FastAPI(title="Audit Clue API", docs_url=None, redoc_url=None, openapi_url=None, redirect_slashes=False)
     app.state.approvals_path = approvals
     app.add_middleware(CORSMiddleware, allow_origins=list(cors_origins), allow_credentials=False,
-                       allow_methods=["GET", "POST", "DELETE"], allow_headers=["content-type"])
-    app.add_middleware(_Guard, hosts={h.lower() for h in allowed_hosts}, origins=set(cors_origins))
+                       allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
+                       allow_headers=["authorization", "content-type"],
+                       expose_headers=["Content-Type", "Content-Disposition"])
+    app.add_middleware(_Guard, hosts={h.lower() for h in allowed_hosts}, origins=set(cors_origins), token=token)
     _install_error_handlers(app)
     log.info("serving run dir %s, 2FA mode %s", run_dir.name, mode)
 
@@ -871,6 +916,14 @@ def create_app(
         return {"v": 1, "at": _iso(clock())}
 
     # -- read routes --
+
+    @app.get("/health")
+    def get_health() -> JSONResponse:
+        snap = snapshot_file.get()
+        return JSONResponse({"status": "ok", "contract_version": CONTRACT_VERSION,
+                             "profile": snap.profile if snap is not None else None,
+                             "auth": "disabled" if token is None else "required"},
+                            headers={"Cache-Control": "no-store"})
 
     @app.get("/snapshot")
     def get_snapshot() -> JSONResponse:
@@ -1217,9 +1270,11 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--twofa", choices=("offline", "vonage"),
                         help="2FA mode (default: AUDIT_CLUE_TWOFA, else offline); vonage sends real SMS")
     parser.add_argument("--cors-origin", action="append", help="allowed frontend origin (repeatable; "
-                        f"default: {', '.join(DEFAULT_CORS_ORIGINS)})")
+                        f"default: AUDITCLUE_CORS_ORIGINS, else {', '.join(DEFAULT_CORS_ORIGINS)})")
     parser.add_argument("--allow-host", action="append", default=[],
                         help=f"extra allowed Host name (repeatable; always: {', '.join(DEFAULT_ALLOWED_HOSTS)})")
+    parser.add_argument("--no-auth", action="store_true",
+                        help="serve without the bearer token (local work only; default: AUDITCLUE_UI_TOKEN required)")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args(argv)
@@ -1232,10 +1287,13 @@ def main(argv: list[str] | None = None) -> None:
         records = records or base / "records"
         documents = documents or base / "documents"
     run_dir = args.run_dir if args.run_dir.is_absolute() else Path.cwd() / args.run_dir
-    app = create_app(run_dir, records, documents, load_settings(REPO_ROOT / ".env"), twofa_mode=args.twofa,
-                     approvals_path=args.approvals_file,
-                     cors_origins=tuple(args.cors_origin) if args.cors_origin else DEFAULT_CORS_ORIGINS,
-                     allowed_hosts=(*DEFAULT_ALLOWED_HOSTS, *args.allow_host))
+    try:
+        app = create_app(run_dir, records, documents, load_settings(REPO_ROOT / ".env"), twofa_mode=args.twofa,
+                         approvals_path=args.approvals_file,
+                         cors_origins=tuple(args.cors_origin) if args.cors_origin else None,
+                         allowed_hosts=(*DEFAULT_ALLOWED_HOSTS, *args.allow_host), no_auth=args.no_auth)
+    except ValueError as exc:  # the messages name settings, never their values
+        parser.error(str(exc))
     log.info("approvals file: %s", app.state.approvals_path.name)
 
     import uvicorn

@@ -28,6 +28,10 @@ class Settings(BaseModel):
     vonage_api_secret: str = Field(default="", repr=False)
     vonage_verify_to: str = Field(default="", repr=False)  # the auditor's phone number, E.164
     vonage_brand: str = "Audit Clue"
+    # The API server's (auditclue.api) bearer token for the auditor's UI. Never the organisers'
+    # AUDIT_CLUE_TOKEN: the server refuses to start if the two are equal.
+    ui_token: str = Field(default="", repr=False)
+    cors_origins: list[str] = Field(default_factory=list)  # empty: auditclue.api's defaults
 
 
 def load_settings(env_path: Path | None = None) -> Settings:
@@ -45,6 +49,8 @@ def load_settings(env_path: Path | None = None) -> Settings:
         vonage_api_secret=values.get("VONAGE_API_SECRET", ""),
         vonage_verify_to=values.get("VONAGE_VERIFY_TO", ""),
         vonage_brand=values.get("VONAGE_BRAND") or "Audit Clue",
+        ui_token=values.get("AUDITCLUE_UI_TOKEN", ""),
+        cors_origins=[o.strip() for o in (values.get("AUDITCLUE_CORS_ORIGINS") or "").split(",") if o.strip()],
     )
 
 

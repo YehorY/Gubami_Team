@@ -157,19 +157,24 @@ Regenerate: `uv run python tests/golden/build_golden.py`. Check: `uv run pytest 
 
 ## API server (`auditclue/api.py`): what the contract left open
 
-Start for the frontend: `uv run python -m auditclue.api --run-dir tests/golden`. It serves port 8000 on 127.0.0.1. The approvals file goes to `out/approvals-golden.jsonl`, which git ignores; for a run directory inside `tests/` the server never writes the file into the run directory and refuses an approvals path inside `tests/`.
+Start for the frontend: `AUDITCLUE_UI_TOKEN=<at least 16 characters> uv run python -m auditclue.api --run-dir tests/golden` (or add `--no-auth` instead of the token for local work). It serves port 8000 on 127.0.0.1. The approvals file goes to `out/approvals-golden.jsonl`, which git ignores; for a run directory inside `tests/` the server never writes the file into the run directory and refuses an approvals path inside `tests/`.
 
 For a real run: `--run-dir out --dataset practice`. Other options:
 - `--records-dir` / `--documents-dir` default to `RUN_DIR/records` / `RUN_DIR/documents`;
 - `--approvals-file` defaults to `RUN_DIR/approvals.jsonl`;
 - `--twofa vonage` sends real SMS and is off by default;
-- `--cors-origin` and `--allow-host` add an allowed origin or Host name.
+- `--cors-origin` (repeatable) replaces the allowed origins; `--allow-host` (repeatable) adds an allowed Host name, for example the tunnel's public host name;
+- `--no-auth` serves without the bearer token (local work only; the server logs a warning and `GET /health` says `"auth": "disabled"`).
+
+Environment (or `.env`):
+- `AUDITCLUE_UI_TOKEN`: the bearer token the UI sends. Required unless `--no-auth`; at least 16 characters (`python -c "import secrets; print(secrets.token_urlsafe(24))"`). It is **not** the organisers' `AUDIT_CLUE_TOKEN`: the server refuses to start if the two are equal, also with `--no-auth`. It is never logged and never returned.
+- `AUDITCLUE_CORS_ORIGINS`: comma-separated allowed origins, replacing the defaults `http://localhost:3000`, `http://localhost:3111`, `https://auditclue-two.vercel.app`. `--cors-origin` overrides it.
 
 The server reads the run's files and records the auditor's decisions. It never calls Audit Clue, Gemini or Tavily, and it never sends or withdraws an accusation.
 
 ### Requests and errors
 
-- **Error shape:** every error is `{"error": {"code": "<snake_case>", "message": "<one sentence>"}}`, with no stack trace or file path. Only `text_changed` adds `details`.
+- **Error shape:** every error is `{"error": {"code": "<snake_case>", "message": "<one sentence>"}}`, with no stack trace or file path. Only `text_changed` and the promotion errors add `details`.
 - **General codes:**
   - `not_found` 404 (no redirects: a trailing slash is also 404);
   - `method_not_allowed` 405;
@@ -178,11 +183,16 @@ The server reads the run's files and records the auditor's decisions. It never c
   - `approvals_corrupt` 503;
   - `internal_error` 500.
 - **Guards, on every route:** the `Host` header must name `localhost`, `127.0.0.1`, `::1` or an `--allow-host` name; otherwise `403 host_not_allowed`. This blocks DNS rebinding.
+- **Bearer token, on every route except `GET /health` and CORS preflight (`OPTIONS`):** `Authorization: Bearer <AUDITCLUE_UI_TOKEN>` (scheme in any case), compared with `hmac.compare_digest`. A missing, malformed or wrong header gives `401 unauthorized` with `WWW-Authenticate: Bearer`; unknown routes also answer 401 before 404. The token is **never** read from the query string. Order of the checks: Host, Origin, token, JSON content type.
 - **Guards, on state-changing routes (POST, DELETE) and preflights:**
   - an `Origin` that is sent must be an allowed origin, otherwise `403 origin_not_allowed`;
   - a POST or DELETE needs `Content-Type: application/json`, otherwise `403 json_required`; an empty body counts as no body;
   - error responses to an allowed origin carry the CORS header, so the UI can read them.
-- **CORS:** only `http://localhost:3000` and `http://127.0.0.1:3000` (`next dev`), or the `--cors-origin` values. Never `*`.
+- **CORS:** the allowed origins (see above; never `*`), no credentials, methods `GET, POST, DELETE, OPTIONS`, request headers `Authorization, Content-Type`, exposed `Content-Type, Content-Disposition`.
+
+### `GET /health` (no token)
+
+`200 {"status": "ok", "contract_version": "0.3", "profile": "practice" | "final" | null, "auth": "required" | "disabled"}`. `profile` is the served snapshot's, `null` while there is no valid snapshot. Nothing else: no run id, no case data. The Host guard still applies.
 
 ### Read routes
 
@@ -285,7 +295,7 @@ A `strong_candidate` case (route B, capped by the gate, or route A one element s
 
 **Reason rules** (`reason_invalid` / CLI refusal; the text is refused, never cleaned): 30-400 characters; only ASCII letters, digits, spaces and `. , ; : ( ) - ' /  %` (so no quotation marks of any kind, no line or paragraph separators, no zero-width or control characters, no other non-ASCII); no document, entry, account or person ID token and no run of 5+ digits; no name (full name, first name or surname) of a staff member other than the accused; no hedge (`probably`, `I suspect`, `maybe`, `possibly`, `perhaps`, `I think`, `believe`, `seems`, `might`, `in my view`, …) and none of the words the reasoning forbids, also checked after NFKC and after removing punctuation between letters.
 
-### Routes (the API now has 10)
+### Routes (the API now has 10, plus `GET /health`)
 
 - **`POST /candidates/{hypothesis_id}/promote`** (same Host / Origin / JSON guards as the other POSTs):
   - **Body** (all required, no other keys): `{"person_id", "promoted_by", "reason", "acknowledged_checks": [exactly the candidate's checks, any order, no repeats], "case_fingerprint": the candidate's, "employee_no": typed by the auditor}`.
@@ -370,8 +380,36 @@ A `strong_candidate` case (route B, capped by the gate, or route A one element s
 9. **Review:** send `fingerprint` (copied from `findings[].fingerprint` of the snapshot on screen) with every review, so a decision is never recorded against text the auditor did not see.
 10. **Records:** open `row` / `passage` refs at `view_url` (`/records/<path>`) under the API base. Highlighting uses `row` / `row_key` / `passage` (see 0.3).
 11. **CSV documents:** open `view_url + "?inline=1"` in the iframe (the server sends `text/plain`).
-12. **Port:** run `next dev` on 3000, or start the server with `--cors-origin http://localhost:<port>`. Use `http://localhost:8000` or `http://127.0.0.1:8000` as the API base; another host name needs `--allow-host`.
+12. **Port:** run `next dev` on 3000 or 3111, or start the server with `--cors-origin http://localhost:<port>`. Use `http://localhost:8000` or `http://127.0.0.1:8000` as the API base; another host name needs `--allow-host`.
 13. **Content type:** send `Content-Type: application/json` on every POST and DELETE, including the bodyless OTP request. The current `post()` helper already does this for POST.
+14. **Token:** send `Authorization: Bearer <token>` on every call except `GET /health`; fetch documents and records with the header (a link or `<iframe src>` cannot carry it, and the query string is never accepted). On `401 unauthorized` go back to the start screen. `GET /health` answers without a token: use it for "connected" / "cannot reach the backend".
+
+### Answers to the frontend's questions (BACKEND_TASKS task 6, from the code)
+
+1. **`POST /accusations/otp`** takes an optional body `{"finding_ids": [...]}` (send it: the batch you will authorise). It returns `200 {"twofa_mode": "offline" | "vonage", "expires_at": "YYYY-MM-DDTHH:MM:SSZ", "finding_ids": [the bound batch]}`, plus `offline_code` and `notice` in offline mode, or `sent_to` (`"•••23"`) in vonage mode. **There is no challenge id to keep**: the server holds the one active challenge, bound to those finding ids and their fingerprints. Send back exactly that batch in `POST /accusations {"finding_ids": [...], "otp_code": "123456"}`; a different batch or changed text gives `403 otp_batch_mismatch`. A new code request replaces the old code (30 s cooldown, `429 otp_cooldown` with `Retry-After`).
+2. **The three stages**, per finding, in the snapshot after the `202`:
+   - **authorised, not sent:** `findings[].authorization` is present (`{"status": "authorized", "batch_id", "at", "twofa_mode", "twofa_verified"}`), `findings[].external_status == "not_accused"`, `accusations[].status == "not_sent"` (the API overlays `authorization` immediately; the hypothesis becomes `APPROVED_FOR_SUBMISSION` at the next export);
+   - **sent:** `accusations[].status == "sent"` with `accusation_id` and `sent_at`, `findings[].external_status == "accused"` and `findings[].accusation_id` set; `authorization` disappears; the hypothesis is `ACCUSED`. A row becomes `sent` only after the organisers' API answered, so there is no separate "sent, waiting for the answer" stage;
+   - **answered:** on practice `accusations[].practice_result` is non-null (`correct`, `found`, `culprits`, `wrong`, `entries_matched`, `entries_cited`, optional `message`). On the Final the answer carries no verdict: `practice_result` stays `null`, and `sent` with an `accusation_id` is the last stage.
+   `accusations[].status` can also be `failed` or `withdrawn` (contract enum); the adapter writes only `not_sent` and `sent` today. `accusations[].twofa_mode` is what the sent approval used; before sending read `findings[].authorization.twofa_mode`.
+3. **Error codes are stable**; branch on `error.code`, show `error.message` (wording may change). The second-factor codes are `otp_wrong` (the message says how many attempts are left), `otp_expired`, `otp_attempts_exhausted`, `otp_missing`, `otp_required`, `otp_batch_mismatch`, `otp_cooldown`, `otp_pending`, `twofa_provider_error`; not `wrong_code` / `code_expired`. `not_approved`, `not_verified`, `already_accused`, `already_authorized`, `nothing_to_accuse`, `text_changed`, `unauthorized`, `snapshot_unavailable`, `approvals_corrupt` are as listed above.
+4. **`GET /runlog`:** send the last `seq` you hold (`after_seq=<last seq>`), not 0. `after_seq=0` re-sends the whole log every poll (thousands of lines on a long Final run); the server never drops or renumbers events, so the last seq is a safe cursor. Lines are sorted by `seq`.
+
+### Second factor on Vonage (BACKEND_TASKS task 7)
+
+`.env` needs `VONAGE_API_KEY`, `VONAGE_API_SECRET`, `VONAGE_VERIFY_TO` (the phone on stage, E.164) and optionally `VONAGE_BRAND` (1–16 characters, default "Audit Clue"). Start:
+
+```
+AUDITCLUE_UI_TOKEN=... uv run python -m auditclue.api --run-dir out/final --dataset final --twofa vonage
+```
+
+(or `AUDIT_CLUE_TWOFA=vonage` in `.env`). Missing credentials stop the server at startup; a provider failure is `502 twofa_provider_error` and never falls back to offline. Tested live once (28 Nov): start → SMS arrived → the correct code gave `ok`; checking the same, used code again gave `expired`. For the fallback restart without `--twofa vonage` (offline): the UI then shows "2FA bypassed: offline" from `twofa_mode`, and every authorisation records `twofa_verified: false`. On practice a code is optional in either mode; on the Final in vonage mode `POST /accusations` needs it.
+
+### Deployment (BACKEND_TASKS task 4: a decision for the team, nothing is set up)
+
+The UI is served over HTTPS, so the browser can only call an HTTPS API. The option that needs no new infrastructure: **the laptop that runs the pipeline serves the API, behind an HTTPS tunnel** (for example `cloudflared tunnel --url http://127.0.0.1:8000` or `ngrok http 8000`). The server keeps listening on 127.0.0.1 only; start it with `--allow-host <the tunnel's host name>` and the deployed origin in the CORS list (the default includes `https://auditclue-two.vercel.app`). The run directory and `approvals.jsonl` stay on the laptop's disk, and there is exactly one instance.
+
+**Exposure:** the run directory holds the audited company's records and every requested document. With a tunnel they are reachable from the internet by **anyone who holds the UI token**, and that token is typed into a browser, so treat it like a password: a fresh random token per event, never in a link, a screenshot or the repo, and stop the tunnel when it is not needed. The token is the only access control (no accounts); the second factor protects only authorisation. Anyone with the token can read the case and record reviews or promotions. A tunnel address that is quick to create is also public, so `GET /health` is reachable by anyone; it shows only the contract version, profile and whether auth is on.
 
 ## Inconsistencies and open questions in the contract
 
