@@ -72,6 +72,15 @@ export function MainViews(props: Props) {
   );
 }
 
+/** The strongest supporting evidence: the shortest honest answer to "why is this here?". */
+function strongestReason(h: Hypothesis): string | null {
+  const top = h.supporting_evidence.reduce<Hypothesis["supporting_evidence"][number] | null>(
+    (best, e) => (!best || e.level > best.level ? e : best),
+    null,
+  );
+  return top ? `Why: ${top.summary}` : null;
+}
+
 const COLS = "grid grid-cols-[30px_minmax(180px,1.6fr)_190px_100px_130px] items-center gap-3 px-5";
 
 function RankedList({ snapshot, runlog, hypotheses, selectedId, onSelect }: Props) {
@@ -104,7 +113,7 @@ function RankedList({ snapshot, runlog, hypotheses, selectedId, onSelect }: Prop
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") onSelect(h.hypothesis_id);
               }}
-              className={`${COLS} h-[58px] cursor-pointer border-b border-line ${
+              className={`${COLS} h-[74px] cursor-pointer border-b border-line ${
                 selected ? "bg-sel shadow-[inset_3px_0_0_var(--ink)]" : "bg-surface"
               }`}
             >
@@ -124,6 +133,7 @@ function RankedList({ snapshot, runlog, hypotheses, selectedId, onSelect }: Prop
                   {humanize(subject?.subject_kind ?? "unknown")} ·{" "}
                   <span className="text-ink2">{humanize(h.scheme)}</span>
                 </span>
+                <span className="truncate text-xs text-ink2">{strongestReason(h) ?? "no supporting evidence"}</span>
               </div>
               <div>
                 <StateChip state={h.state} />

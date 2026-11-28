@@ -23,7 +23,11 @@ export function DocViewer({ snapshot, backend, target, onClose }: Props) {
 
   const ref = target.ref ?? null;
   const doc = snapshot.documents.find((d) =>
-    ref?.document_id ? d.document_id === ref.document_id : target.entryId ? d.entry_id === target.entryId : false,
+    ref?.document_id || target.documentId
+      ? d.document_id === (ref?.document_id ?? target.documentId)
+      : target.entryId
+        ? d.entry_id === target.entryId
+        : false,
   );
   const status = docStatus(doc?.status ?? "served");
   const unavailable = doc?.status === "unavailable";

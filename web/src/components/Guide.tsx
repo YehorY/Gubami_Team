@@ -56,7 +56,7 @@ const STEPS: Step[] = [
       "Counter evidence is shown with the same weight as supporting evidence.",
       "Every item links to its exact source: a row, a page, a field.",
     ],
-    where: "Panel → Show evidence, gaps, policies and entries",
+    where: "Panel → In the ledger, What proves it, The innocent reading",
     Scene: EvidenceScene,
   },
   {
@@ -66,7 +66,7 @@ const STEPS: Step[] = [
       "Roles are preparer, approver, beneficiary and interested party.",
       "A hidden link, such as a supplier paid into an employee's account, is what turns a role into responsibility.",
     ],
-    where: "People on this hypothesis, top of the panel",
+    where: "Panel → Who is tied to it, and the trap",
     Scene: PeopleScene,
   },
   {

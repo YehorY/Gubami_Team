@@ -43,6 +43,7 @@ export const smallButton =
 export interface ViewerTarget {
   ref?: Ref | null;
   entryId?: string;
+  documentId?: string;
   summary?: string;
   level?: number;
   source?: string;
