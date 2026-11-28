@@ -1,0 +1,17 @@
+Entry number,Line,Line ID,Parent line ID,Posting date,Source,Document number,Memo,Account,Debit,Credit,Preparer,Approver,Status,Company,Company code,Preparer ID,Approver ID
+E-1,1,L-01,L-01,01/10/2025,Accounts Payable,1001,Known Supplier Co inv 1001,OFFICE 001 Office,100.00,,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E-1,2,L-02,L-02,01/10/2025,Accounts Payable,1001,Known Supplier Co inv 1001,AP 001 Accounts payable,,100.00,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E-2,1,L-03,L-03,01/20/2025,Cash Disbursements,PAYREF-1,AP pymt - Known Supplier Co inv 1001,AP 001 Accounts payable,100.00,,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E-2,2,L-04,L-04,01/20/2025,Cash Disbursements,PAYREF-1,AP pymt - Known Supplier Co inv 1001,CASH 001 Cash,,100.00,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E-3,1,L-05,L-05,02/01/2025,Accounts Payable,X-9,Shadow  Works LLC inv X-9,OFFICE 001 Office,500.00,,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E-3,2,L-06,L-06,02/01/2025,Accounts Payable,X-9,Shadow  Works LLC inv X-9,AP 001 Accounts payable,,500.00,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E-4,1,L-07,L-07,01/31/2025,Payroll,PAYSLIP-1,Payroll 2025-01 employee 1003,WAGES 001 Wages,300.00,,SYSTEM,,posted,"Example Co, Inc.",EX1,,
+E-4,2,L-08,L-08,01/31/2025,Payroll,PAYSLIP-1,Payroll 2025-01 employee 1003,CASH 002 Payroll bank,,300.00,SYSTEM,,posted,"Example Co, Inc.",EX1,,
+E-5,1,L-09,L-09,01/31/2025,Payroll,PAYSLIP-2,Payroll 2025-01 employee 9999,WAGES 001 Wages,250.00,,SYSTEM,,posted,"Example Co, Inc.",EX1,,
+E-5,2,L-10,L-10,01/31/2025,Payroll,PAYSLIP-2,Payroll 2025-01 employee 9999,CASH 002 Payroll bank,,250.00,SYSTEM,,posted,"Example Co, Inc.",EX1,,
+E-6,1,L-11,L-11,02/05/2025,Sales,INV-1,Big Customer Inc inv INV-1 SR 1003,AR 001 Accounts receivable,1000.00,,SYSTEM,,posted,"Example Co, Inc.",EX1,,
+E-6,2,L-12,L-12,02/05/2025,Sales,INV-1,Big Customer Inc inv INV-1 SR 1003,REVENUE 001 Sales,,1000.00,SYSTEM,,posted,"Example Co, Inc.",EX1,,
+E-7,1,L-13,L-13,02/10/2025,General,Not applicable - internal journal,Something odd happened,OFFICE 001 Office,10.00,,Ann Clerk,Zed Unknown,posted,"Example Co, Inc.",EX1,p-001,p-009
+E-7,2,L-14,L-14,02/10/2025,General,Not applicable - internal journal,Something odd happened,ACCRUED 001 Accrued,,10.00,Ann Clerk,Zed Unknown,posted,"Example Co, Inc.",EX1,p-001,p-009
+E-8,1,L-15,L-15,02/12/2025,General,WIRE-1,Wire payment - Cara Seller relocation allowance,TRAVEL 001 Travel,40.00,,SYSTEM,,posted,"Example Co, Inc.",EX1,,
+E-8,2,L-16,L-16,02/12/2025,General,WIRE-1,Wire payment - Cara Seller relocation allowance,CASH 001 Cash,,40.00,SYSTEM,,posted,"Example Co, Inc.",EX1,,

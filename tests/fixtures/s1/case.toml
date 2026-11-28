@@ -1,0 +1,37 @@
+[checks]
+min_parse_rate = 0.0
+
+[[normalize.patterns]]
+id = "ap_invoice"
+source = "Accounts Payable"
+kind = "supplier"
+regex = '^(?P<subject>.+?) inv (?P<invoice>\S+)$'
+examples = ["Known Supplier Co inv 1001"]
+
+[[normalize.patterns]]
+id = "ap_payment"
+source = "Cash Disbursements"
+kind = "supplier"
+regex = '^AP pymt - (?P<subject>.+?) inv (?P<invoice>\S+)$'
+examples = ["AP pymt - Known Supplier Co inv 1001"]
+
+[[normalize.patterns]]
+id = "payroll"
+source = "Payroll"
+kind = "employee"
+regex = '^Payroll (?P<ref>\d{4}-\d{2}) employee (?P<employee_no>\d+)'
+examples = ["Payroll 2025-01 employee 1003"]
+
+[[normalize.patterns]]
+id = "sales_invoice"
+source = "Sales"
+kind = "customer"
+regex = '^(?P<subject>.+?) inv (?P<invoice>\S+) SR (?P<rep_no>\d+)$'
+examples = ["Big Customer Inc inv INV-1 SR 1003"]
+
+[[normalize.patterns]]
+id = "general_wire"
+source = "General"
+kind = "payee"
+regex = '^Wire payment - (?P<subject>.+?) (?P<ref>relocation allowance|rent)$'
+examples = ["Wire payment - Cara Seller relocation allowance"]
