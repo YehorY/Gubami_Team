@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-5d2b3425a8e5cf7927ea",
  "filename": "customer_master-customer-000561.csv",
  "sha256": "0df5db3bcd9d464dba28bc4b733dd6ab8cb0215aaeb67da7c9ae404464118eae",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "header \"Source\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c2300e36234cc1b2",
@@ -47,7 +49,8 @@
    "locator": "header \"Number\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-bf722745bcbf2af1",
@@ -68,7 +71,8 @@
    "locator": "table 1 row 1 col \"Customer ID\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2153790d7d8453a8",
@@ -89,7 +93,8 @@
    "locator": "table 1 row 1 col \"Name\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-0cbc4436ecc7ed91",
@@ -120,7 +125,8 @@
     "Account rep": "Dev B. Greenley (p-00269)"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-be1804c25b5b3c95",
@@ -151,7 +157,8 @@
     "Account rep": "Dev B. Greenley (p-00269)"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-65ba6b6ac6f8fe3d",
@@ -172,7 +179,8 @@
    "locator": "table 1 row 1 col \"Registry no\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-92d3c9969219f028",
@@ -203,7 +211,8 @@
     "Account rep": "Dev B. Greenley (p-00269)"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-deb67dc575a50150",
@@ -224,7 +233,8 @@
    "locator": "table 1 row 1 col \"Delivery terms\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-5c9648a95bd461bf",
@@ -255,7 +265,8 @@
     "Account rep": "Dev B. Greenley (p-00269)"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

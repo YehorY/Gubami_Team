@@ -1,10 +1,13 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-46b0bd18469b6c562339",
  "filename": "entry_correspondence-21317.html",
  "sha256": "76b8edd068cf0fdc1d914707bb56afa31464d24fc94607b31bc9423f187511c4",
  "llm_pending": false,
  "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +29,8 @@
    "locator": "table.kv row \"Mail archive search\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c422930920c8df1c",
@@ -47,7 +51,8 @@
    "locator": "table.kv row \"Messages found\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-5623e0e9bb59c7da",
@@ -68,7 +73,8 @@
    "locator": "table.kv row \"Further messages\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-46656fbdb58c7cbd",
@@ -94,7 +100,8 @@
     "To": "Nico D. Garfield (p-00202)"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-e89777ef5054e7aa",
@@ -120,7 +127,8 @@
     "To": "Nico D. Garfield (p-00202)"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-9fb611ff285d9aa9",
@@ -146,7 +154,8 @@
     "To": "Mei P. Hartson (p-00169)"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-de7ea6e417790039",
@@ -172,7 +181,8 @@
     "To": "Mei P. Hartson (p-00169)"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-ef1485db0554e7a8",
@@ -198,7 +208,8 @@
     "To": "Nico D. Garfield (p-00202)"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-87ee69c120d9c312",
@@ -224,7 +235,8 @@
     "To": "Nico D. Garfield (p-00202)"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-05272c5932f3310e",
@@ -245,7 +257,8 @@
    "locator": "msg 1 body",
    "details": {},
    "source": "llm",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-fdb2e9242a067dfd",
@@ -266,7 +279,8 @@
    "locator": "msg 2 body",
    "details": {},
    "source": "llm",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-e6cebc781ff1508f",
@@ -287,7 +301,8 @@
    "locator": "msg 3 body",
    "details": {},
    "source": "llm",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

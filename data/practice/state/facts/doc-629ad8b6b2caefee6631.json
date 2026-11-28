@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-629ad8b6b2caefee6631",
  "filename": "entry_change_history-7992.csv",
  "sha256": "a959d0e4bff60477937b6d602d349b2c9f25078f4eb8804f18fdf5eb37da8011",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "header \"Source\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-3087200c9685f685",
@@ -47,7 +49,8 @@
    "locator": "header \"Journal entry\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c5eab12d3011fd24",
@@ -68,7 +71,8 @@
    "locator": "header \"Records\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-cdd54b4c476d0a4a",
@@ -89,7 +93,8 @@
    "locator": "header \"Further changes\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

@@ -1,10 +1,13 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-add48d0509533ef08ff0",
  "filename": "entry_correspondence-12322.html",
  "sha256": "2934454f58e6096e957ae7c03b22c0486c435701b06e6613ba9c05cd40e73cf7",
  "llm_pending": false,
  "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +29,8 @@
    "locator": "table.kv row \"Mail archive search\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-b26d660a39d424e8",
@@ -47,7 +51,8 @@
    "locator": "table.kv row \"Messages found\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-5ddd3413ca40a92d",
@@ -68,7 +73,8 @@
    "locator": "table.kv row \"Further messages\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-b889418176324b52",
@@ -94,7 +100,8 @@
     "To": "Andre P. Hartwood (p-00108)"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-b190dee1f81334ca",
@@ -120,7 +127,8 @@
     "To": "Andre P. Hartwood (p-00108)"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-34f637a30e2a3c74",
@@ -141,7 +149,8 @@
    "locator": "msg 1 body",
    "details": {},
    "source": "llm",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

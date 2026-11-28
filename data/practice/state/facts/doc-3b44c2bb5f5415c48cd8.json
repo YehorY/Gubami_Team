@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-3b44c2bb5f5415c48cd8",
  "filename": "delivery_note-3.html",
  "sha256": "afb46b80f99812bb7ee97ef7c2e9e3912de2433a4138ed4d22ac2a610d163c97",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "letterhead",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c28e452089d3c779",
@@ -47,7 +49,8 @@
    "locator": "table.kv row \"No.\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-6e08ef02b3988dba",
@@ -68,7 +71,8 @@
    "locator": "table.kv row \"Shipped on\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-7df41f22dd1cdeaa",
@@ -89,7 +93,8 @@
    "locator": "party \"Deliver to\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-66d76fbc312d533a",
@@ -110,7 +115,8 @@
    "locator": "party \"Deliver to\" address",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-8a63098fb2ce73a7",
@@ -131,7 +137,8 @@
    "locator": "table.kv row \"Dispatched from\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-cd9189929aa30a2b",
@@ -152,7 +159,8 @@
    "locator": "table.kv row \"Sales order\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-7e2ef9f1f6d91179",
@@ -173,7 +181,8 @@
    "locator": "table.kv row \"Customer invoice\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-6bd9c32667a420df",
@@ -194,7 +203,8 @@
    "locator": "table.kv row \"Customer order reference\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-7437c8a560265c27",
@@ -215,7 +225,8 @@
    "locator": "table.kv row \"Carrier\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-70bfa756696b1331",
@@ -236,7 +247,8 @@
    "locator": "table.kv row \"Delivery terms\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c41b5fd350441f1e",
@@ -257,7 +269,8 @@
    "locator": "table.kv row \"Released by\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2cc40f53710335a1",
@@ -282,7 +295,8 @@
     "Quantity": "19 each"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-02806b1cff896439",
@@ -307,7 +321,8 @@
     "Quantity": "8 each"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

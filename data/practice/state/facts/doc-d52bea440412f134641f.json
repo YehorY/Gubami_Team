@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-d52bea440412f134641f",
  "filename": "account_holder-ACCT-707238105919.html",
  "sha256": "731ae2701d2267102bd87d8bd6b8b3f2e598a95344d6942a7ac6b6ad390c869d",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "ref \"Account\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-6c34e69f1deaef3a",
@@ -47,7 +49,8 @@
    "locator": "cell \"Account holder\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-71cf64c34a8c51e2",
@@ -68,7 +71,8 @@
    "locator": "cell \"Holder address\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-e1295515576c8178",
@@ -89,7 +93,8 @@
    "locator": "cell \"Bank\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

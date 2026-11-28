@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-c61f4a3965946b1a8204",
  "filename": "supplier_contract_file-supplier-00040.html",
  "sha256": "680213d9f33017db9ad77a99c4b1df922ca5349591c5e1c1d7db37af3b0e162d",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -27,7 +28,8 @@
    "locator": "letterhead",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-6cfc8254f4504210",
@@ -49,7 +51,8 @@
    "locator": "inline \"Party ID\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-d44acd6b3c2cc83f",
@@ -71,7 +74,8 @@
    "locator": "addr \"Anron Manufacturing, Inc.\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-3e45db36c0dfcb21",
@@ -93,7 +97,8 @@
    "locator": "addr \"Anron Manufacturing, Inc.\" address",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-28398da31c3167b2",
@@ -115,7 +120,8 @@
    "locator": "addr \"Fenridge Legal Services Ltd\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

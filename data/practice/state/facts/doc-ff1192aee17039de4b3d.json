@@ -1,10 +1,13 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-ff1192aee17039de4b3d",
  "filename": "entry_correspondence-944.html",
  "sha256": "5c95bd004a39d9703a162215bcece9177a63bd4ac472dd992c862b976ae0c9b6",
  "llm_pending": false,
  "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +29,8 @@
    "locator": "table.kv row \"Mail archive search\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-ba9508c9f2950089",
@@ -47,7 +51,8 @@
    "locator": "table.kv row \"Messages found\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2d9ea10039f6c1e2",
@@ -68,7 +73,8 @@
    "locator": "table.kv row \"Further messages\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-b834e4bff3f4ed14",
@@ -94,7 +100,8 @@
     "To": "Mei P. Hartson (p-00169)"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-3d2824e2041df60d",
@@ -120,7 +127,8 @@
     "To": "Mei P. Hartson (p-00169)"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-7b8f8f0aa06c0986",
@@ -146,7 +154,8 @@
     "To": "Nora S. Keston (p-00105)"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-ec7b5891bdce02b8",
@@ -172,7 +181,8 @@
     "To": "Nora S. Keston (p-00105)"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-44186abbef728513",
@@ -193,7 +203,8 @@
    "locator": "msg 1 body",
    "details": {},
    "source": "llm",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-aec8aeae216838be",
@@ -214,7 +225,8 @@
    "locator": "msg 2 body",
    "details": {},
    "source": "llm",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-377c31d337f4c4b8b648",
  "filename": "payment_instruction-944.html",
  "sha256": "ca25672621f8afcd9fc9c0d095127b05c11a05478981eace2256d8bb034b110b",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -27,7 +28,8 @@
    "locator": "ref \"Payment reference\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-db75daffd21f1b75",
@@ -49,7 +51,8 @@
    "locator": "cell \"Payment date\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-1b15ae58a002af79",
@@ -71,7 +74,8 @@
    "locator": "cell \"Journal entry\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-771fab73ff13ce62",
@@ -93,7 +97,8 @@
    "locator": "cell \"Payment run\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-96bdd4a1e7452133",
@@ -115,7 +120,8 @@
    "locator": "cell \"Supplier\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-b2b62b82836a263e",
@@ -137,7 +143,8 @@
    "locator": "cell \"Supplier invoice\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-6e74465053c255ab",
@@ -159,7 +166,8 @@
    "locator": "cell \"Purchase order\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-bffa27a26bfe1d08",
@@ -181,7 +189,8 @@
    "locator": "cell \"Beneficiary account\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-f6971a7a3d3776f2",
@@ -203,7 +212,8 @@
    "locator": "cell \"Amount\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

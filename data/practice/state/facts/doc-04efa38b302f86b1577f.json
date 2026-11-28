@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-04efa38b302f86b1577f",
  "filename": "vendor_master-supplier-00031.csv",
  "sha256": "a637e69a7ab145a2e6e60d1ee0324b60d60619b5cbc668d771a8fe95301c66e3",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -28,7 +29,8 @@
    "locator": "header \"Source\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-8946d63061f91f61",
@@ -51,7 +53,8 @@
    "locator": "header \"Number\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-b003b57addd838fd",
@@ -74,7 +77,8 @@
    "locator": "table 1 row 1 col \"Supplier ID\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c12bb883da809347",
@@ -97,7 +101,8 @@
    "locator": "table 1 row 1 col \"Name\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-8c9b2c8e2c3540a9",
@@ -131,7 +136,8 @@
     "Delivery terms": "DAP buyer site"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-397d1fc8b3ab9bf9",
@@ -154,7 +160,8 @@
    "locator": "table 1 row 1 col \"Category\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-3d5c8d37fcb68783",
@@ -177,7 +184,8 @@
    "locator": "table 1 row 1 col \"Registry no\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-35f2ef5d59415a78",
@@ -211,7 +219,8 @@
     "Delivery terms": "DAP buyer site"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-ce7295fe181413b0",
@@ -234,7 +243,8 @@
    "locator": "table 1 row 1 col \"Onboarded on\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-d75a4b7a2c7dd0c5",
@@ -268,7 +278,8 @@
     "Delivery terms": "DAP buyer site"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-7b6c38c46746bd3e",
@@ -291,7 +302,8 @@
    "locator": "table 1 row 1 col \"Delivery terms\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-9d6a61751fc9f869",
@@ -325,7 +337,8 @@
     "Delivery terms": "DAP buyer site"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

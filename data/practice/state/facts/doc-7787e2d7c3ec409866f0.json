@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-7787e2d7c3ec409866f0",
  "filename": "payee_setup-ACCT-707238105919.html",
  "sha256": "eac449ed5fd5da8ef712728c2f12a55ae5210eb7c219a56738505071469278d2",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "ref \"Account\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-e203e1ee62288fa8",
@@ -47,7 +49,8 @@
    "locator": "cell \"Payee name as keyed\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-e6831e0252648bc4",
@@ -68,7 +71,8 @@
    "locator": "cell \"Address as keyed\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-3d983d343bf466f0",
@@ -89,7 +93,8 @@
    "locator": "cell \"Set up from\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-89347284212f05a8",
@@ -110,7 +115,8 @@
    "locator": "cell \"First paid on\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-634ae344c710076e",
@@ -131,7 +137,8 @@
    "locator": "cell \"First payment\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-63906676f966d59c",
@@ -152,7 +159,8 @@
    "locator": "cell \"Account entered on that payment by\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

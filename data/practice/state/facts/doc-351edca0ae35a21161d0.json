@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-351edca0ae35a21161d0",
  "filename": "claim_form-12954.html",
  "sha256": "cb55a9e3cc24602d2b4fc7bc229af48068a26adc1e983318fd8958c544aea5b1",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "letterhead",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2d5b26a54017ca2c",
@@ -47,7 +49,8 @@
    "locator": "table.kv row \"Claim\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-bab8565584ed98c5",
@@ -68,7 +71,8 @@
    "locator": "table.kv row \"Submitted on\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-ed01fffc61536138",
@@ -89,7 +93,8 @@
    "locator": "table.kv row \"Claimant\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-718e3d7a627b3584",
@@ -110,7 +115,8 @@
    "locator": "table.kv row \"Employee number\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-a46fe0ccda8fbf1c",
@@ -131,7 +137,8 @@
    "locator": "table.kv row \"Person ID\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-8791a741129f2cd8",
@@ -152,7 +159,8 @@
    "locator": "table.kv row \"Department\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-22e77945798be9b0",
@@ -173,7 +181,8 @@
    "locator": "table.kv row \"Approved by\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-da97f45fe8a98704",
@@ -194,7 +203,8 @@
    "locator": "table.kv row \"Reimbursed on\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-de1997a878636f90",
@@ -215,7 +225,8 @@
    "locator": "table.kv row \"Reimbursed to account\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-865c390aa1fa3696",
@@ -236,7 +247,8 @@
    "locator": "table.totals row \"Total claimed\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-9d5f60cbf534350b",
@@ -264,7 +276,8 @@
     "Note": ""
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-186a25352f50c362",
@@ -292,7 +305,8 @@
     "Note": ""
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2e2135f56d0d03cf",
@@ -320,7 +334,8 @@
     "Note": ""
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-02f58e8db9096824",
@@ -348,7 +363,8 @@
     "Note": ""
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-ff254628b41dd6b7",
@@ -376,7 +392,8 @@
     "Note": ""
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c41743baceaa6f0b",
@@ -404,7 +421,8 @@
     "Note": ""
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

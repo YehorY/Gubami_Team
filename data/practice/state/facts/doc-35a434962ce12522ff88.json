@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-35a434962ce12522ff88",
  "filename": "bank_change_history-p-00317.csv",
  "sha256": "7ac101c558450cd4b568fbf5cc1946c891e7b23adf1361bcaaa6a9a2269a299c",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "header \"Source\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-f6bd5bc69c169808",
@@ -47,7 +49,8 @@
    "locator": "header \"Employee number\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-ee59bde962889106",
@@ -68,7 +71,8 @@
    "locator": "header \"Name\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-dc3c334935faa24d",
@@ -89,7 +93,8 @@
    "locator": "header \"Person ID\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

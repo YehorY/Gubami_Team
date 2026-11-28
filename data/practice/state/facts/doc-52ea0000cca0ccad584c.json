@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-52ea0000cca0ccad584c",
  "filename": "sales_order-2.html",
  "sha256": "161befc929789ffda05b4adbb92688aec30a1433c732aae1327479df82a3d8da",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "ref \"Sales order\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-759784cd6d441334",
@@ -47,7 +49,8 @@
    "locator": "cell \"Customer\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2eb8ccd49d427102",
@@ -68,7 +71,8 @@
    "locator": "cell \"Customer order reference\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-b534f41c510e0ce1",
@@ -89,7 +93,8 @@
    "locator": "cell \"Order type\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-331732a445cbc6a3",
@@ -110,7 +115,8 @@
    "locator": "cell \"Sales representative\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-feab6939d8627a2e",
@@ -131,7 +137,8 @@
    "locator": "table.totals row \"Net order value\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-3c0b7ae5f5401f52",
@@ -158,7 +165,8 @@
     "Amount": "2689.83"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-f0ed4e6cc42e9cb9",
@@ -185,7 +193,8 @@
     "Amount": "1033.12"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-310f63bdf6a4d852",
@@ -212,7 +221,8 @@
     "Amount": "234.01"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

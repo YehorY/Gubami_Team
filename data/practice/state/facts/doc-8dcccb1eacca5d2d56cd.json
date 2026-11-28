@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-8dcccb1eacca5d2d56cd",
  "filename": "incentive_statement-p-00179.csv",
  "sha256": "32b920b9eb70586d6913a93bc99f93edcac3eee89197c08aa38606b46168a93d",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -28,7 +29,8 @@
    "locator": "header \"Source\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2cb3f296a9704ab6",
@@ -51,7 +53,8 @@
    "locator": "header \"Employee number\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-1b5b35b05fc9ec67",
@@ -74,7 +77,8 @@
    "locator": "header \"Employee\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-6de2d791379e72c6",
@@ -97,7 +101,8 @@
    "locator": "header \"Person ID\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-320e814bf2cc49fa",
@@ -120,7 +125,8 @@
    "locator": "header \"Title\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-73804a8546dcd981",
@@ -143,7 +149,8 @@
    "locator": "header \"Department\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-294e07865604e70d",
@@ -166,7 +173,8 @@
    "locator": "table 1 row 1 col \"Period\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-5df750148bb035db",
@@ -189,7 +197,8 @@
    "locator": "table 1 row 1 col \"Prior year booked\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-9ed349bd5201c2a5",
@@ -212,7 +221,8 @@
    "locator": "table 1 row 1 col \"Target\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-064bf2b15b4973c9",
@@ -235,7 +245,8 @@
    "locator": "table 1 row 1 col \"Booked\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-eb1763eb4914d6d3",
@@ -258,7 +269,8 @@
    "locator": "table 1 row 1 col \"Payout\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c1b608db192d42de",
@@ -281,7 +293,8 @@
    "locator": "table 1 row 1 col \"Paid in\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2faec26684fd5948",
@@ -304,7 +317,8 @@
    "locator": "table 1 row 1 col \"Credited after the period\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-06f431ae584f3d66",
@@ -327,7 +341,8 @@
    "locator": "table 1 row 1 col \"Clawback due\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-76422d117aa4baaf",
@@ -360,7 +375,8 @@
     "Clawback period": ""
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

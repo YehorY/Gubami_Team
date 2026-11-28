@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-ae220e58d91c5ac7e631",
  "filename": "ap_voucher-328.html",
  "sha256": "039976fb4ef70088cb3313c7283184f717eec88246deccf3d130b101b77341d7",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "ref \"Journal entry\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-0a9cd4d79880f4d1",
@@ -47,7 +49,8 @@
    "locator": "cell \"Invoice date\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-f89d6df0e35b239c",
@@ -68,7 +71,8 @@
    "locator": "cell \"Supplier\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-b490dccdd7e050ef",
@@ -89,7 +93,8 @@
    "locator": "cell \"Supplier invoice\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c7de797c1d234849",
@@ -110,7 +115,8 @@
    "locator": "cell \"Purchase order\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-a72e17184fb5bddf",
@@ -131,7 +137,8 @@
    "locator": "cell \"Invoice amount\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-0518a3da84990e8b",
@@ -152,7 +159,8 @@
    "locator": "cell \"Duplicate check result\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

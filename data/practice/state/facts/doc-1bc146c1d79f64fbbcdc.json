@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-1bc146c1d79f64fbbcdc",
  "filename": "entry_change_history-12954.csv",
  "sha256": "ffbb3915fbac17b91c2128c1f2b172083014ea6c7d6e544ab8a11daad64dfc03",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "header \"Source\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-7d38cc1a24a939cc",
@@ -47,7 +49,8 @@
    "locator": "header \"Journal entry\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-519054a6aea2c82c",
@@ -68,7 +71,8 @@
    "locator": "header \"Records\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-53809d3318b4a583",
@@ -89,7 +93,8 @@
    "locator": "header \"Further changes\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-8d74ca8da8683479",
@@ -118,7 +123,8 @@
     "New value": "ACCT-253172207343"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-edffcfbef226cc3b",
@@ -147,7 +153,8 @@
     "New value": "ACCT-804664295765"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

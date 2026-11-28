@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-ba5e21ad9dc58b9fef71",
  "filename": "entry_change_history-19843.csv",
  "sha256": "b7c90d6594c6c666b4d388854ca151c5cdf9528db0c52974c8ec18f12bde0bd4",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "header \"Source\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-3a5d68e10f852be2",
@@ -47,7 +49,8 @@
    "locator": "header \"Journal entry\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-60a3ba0e490cd6c6",
@@ -68,7 +71,8 @@
    "locator": "header \"Records\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-76f9c5667c37e3c9",
@@ -89,7 +93,8 @@
    "locator": "header \"Further changes\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-7d477de3d4b0cdf1",
@@ -110,7 +115,8 @@
    "locator": "header \"Supplier onboarded on\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-7ba83bfd6d98c0a5",
@@ -131,7 +137,8 @@
    "locator": "header \"Supplier onboarded by\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

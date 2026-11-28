@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-a9305dd52206457a6a85",
  "filename": "journal_voucher-7745.csv",
  "sha256": "cfeb416b1a34ccd8d99cc9548dcbcc4531104e21fbfce6040e719026c12a103f",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "header \"Source\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-809d3fabf80fa322",
@@ -47,7 +49,8 @@
    "locator": "header \"Voucher\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c2fb110240283ecd",
@@ -68,7 +71,8 @@
    "locator": "header \"Posting date\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-463bc2f6a0ab9216",
@@ -89,7 +93,8 @@
    "locator": "header \"Journal entry\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-9a0091997c76b275",
@@ -110,7 +115,8 @@
    "locator": "header \"Journal type\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-7f26716de813ce83",
@@ -131,7 +137,8 @@
    "locator": "header \"Purpose\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-a8592080c36f298f",
@@ -152,7 +159,8 @@
    "locator": "header \"Reason\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-fd247928c1435adc",
@@ -173,7 +181,8 @@
    "locator": "header \"Prepared by\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-5e31fc55699ac058",
@@ -194,7 +203,8 @@
    "locator": "header \"Approved by\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-fe7ebac1b54c1e9b",
@@ -215,7 +225,8 @@
    "locator": "header \"Approval route\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-e3743bbed896602a",
@@ -240,7 +251,8 @@
     "Credit": ""
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-e86a68dcd441197d",
@@ -265,7 +277,8 @@
     "Credit": "300000.00"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-b47367f3d1b62b2b",
@@ -290,7 +303,8 @@
     "Credit": "300000.00"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

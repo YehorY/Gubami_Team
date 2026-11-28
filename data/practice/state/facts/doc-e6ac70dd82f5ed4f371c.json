@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-e6ac70dd82f5ed4f371c",
  "filename": "receipt_advice-2956.html",
  "sha256": "2f6829728347bf148652eb6141bc4efc25c7a6a0ce2e7e344eb0ab9ba0eec979",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -27,7 +28,8 @@
    "locator": "letterhead",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2f71cd80b11b30f5",
@@ -49,7 +51,8 @@
    "locator": "big \"Amount credited\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-d13ce6d7e29e309f",
@@ -71,7 +74,8 @@
    "locator": "table.kv row \"Reference\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-b46d58bd81338b3c",
@@ -93,7 +97,8 @@
    "locator": "table.kv row \"Value date\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-74fe0c878148ed3c",
@@ -117,7 +122,8 @@
     "Lines": "Anron Manufacturing, Inc.; 7751 Birch Road; Wexcombe"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-25a03afacc0bc7ff",
@@ -139,7 +145,8 @@
    "locator": "table.kv row \"Credited account\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-588930d170de363c",
@@ -161,7 +168,8 @@
    "locator": "table.kv row \"Payer\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-eb3a9974a16ccc48",
@@ -183,7 +191,8 @@
    "locator": "table.kv row \"Payer account\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-ed22963de3b5f100",
@@ -205,7 +214,8 @@
    "locator": "table.kv row \"Payer bank\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-778e6c0f5dd7b29d",
@@ -227,7 +237,8 @@
    "locator": "table.kv row \"Customer invoice\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-7c520f2f9d6c6ae87d31",
  "filename": "stock_count_sheet-SC-2025-Q1-SITE-03.html",
  "sha256": "c8baf044e5f9d3e3ee6367d243ce7e6ea8c99f11d33d6513b8aeb0f0cc538463",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "ref \"Count\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-84d7db9ac3f8d137",
@@ -47,7 +49,8 @@
    "locator": "cell \"Counted on\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-964ba3ce7e84a9eb",
@@ -68,7 +71,8 @@
    "locator": "cell \"Site\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-8cb1f62247421e6c",
@@ -89,7 +93,8 @@
    "locator": "cell \"Counted by\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-3a0ece9131c789e6",
@@ -110,7 +115,8 @@
    "locator": "cell \"Adjustment journal\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-974ddd82807b4b57",
@@ -131,7 +137,8 @@
    "locator": "table.totals row \"Net variance\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-940c67351d28af86",
@@ -159,7 +166,8 @@
     "Variance": "-309.13"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2a26afd47c895721",
@@ -187,7 +195,8 @@
     "Variance": "0.00"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-58ece9fb4c258983",
@@ -215,7 +224,8 @@
     "Variance": "0.00"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-6bc2fd20552c1cab",
@@ -243,7 +253,8 @@
     "Variance": "0.00"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-8684393891414cbb",
@@ -271,7 +282,8 @@
     "Variance": "0.00"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-dbedbebcbe4bf56e",
@@ -299,7 +311,8 @@
     "Variance": "0.00"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-968c65aee9252b98",
@@ -327,7 +340,8 @@
     "Variance": "0.00"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-a40b069434bb96bc",
@@ -355,7 +369,8 @@
     "Variance": "-3098.00"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-40dac9d71d376438",
@@ -383,7 +398,8 @@
     "Variance": "0.00"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-5a4cd4aa361e2543",
@@ -411,7 +427,8 @@
     "Variance": "0.00"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c352d7851781d662",
@@ -439,7 +456,8 @@
     "Variance": "0.00"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-fd63642a1d7b867a",
@@ -467,7 +485,8 @@
     "Variance": "0.00"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-0e34b880c164043b6754",
  "filename": "dispatch_record-2.csv",
  "sha256": "a878b94617ec9db6c0285242c839560801d8b21c8f711bccad9e66f1498e05f2",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "header \"Source\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-06322374d948f036",
@@ -47,7 +49,8 @@
    "locator": "header \"Sales order\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-76eb0ceb907a151b",
@@ -68,7 +71,8 @@
    "locator": "header \"Customer invoice\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-ccc96c3b1c99925b",
@@ -89,7 +93,8 @@
    "locator": "header \"Order type\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-03c2e8557e79f1cb",
@@ -110,7 +115,8 @@
    "locator": "table 1 row 1 col \"Delivery note\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-0a0b1a834befe09c",
@@ -131,7 +137,8 @@
    "locator": "table 1 row 1 col \"Shipped on\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-591ddb9239212502",
@@ -152,7 +159,8 @@
    "locator": "table 1 row 1 col \"Carrier\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-89cc993bae294767",
@@ -173,7 +181,8 @@
    "locator": "table 1 row 1 col \"Site\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-047d6cc5524b0453",
@@ -194,7 +203,8 @@
    "locator": "table 1 row 1 col \"Journal entry\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-d462d06f90d2146e",
@@ -221,7 +231,8 @@
     "Journal entry": "GJ-2025-0000003"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

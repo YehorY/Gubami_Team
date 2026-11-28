@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-78334f11d18963e1dd04",
  "filename": "bank_statement-2025-01-01..2026-01-31_entry_1544.csv",
  "sha256": "d8e4916e5712dfbb1f853860094d72c565577aaa5287090c09ab9980c2157b9c",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "header \"Source\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2062c6f81ea23071",
@@ -47,7 +49,8 @@
    "locator": "header \"Period\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-affa7aa8ec611ed9",
@@ -68,7 +71,8 @@
    "locator": "header \"Account\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-a5768841d4af4512",
@@ -89,7 +93,8 @@
    "locator": "header \"Period from\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-b1e4f939af4407e6",
@@ -110,7 +115,8 @@
    "locator": "header \"Period to\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-df2dd6899d411605",
@@ -131,7 +137,8 @@
    "locator": "header \"Filter\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c00977cf9445f4d7",
@@ -152,7 +159,8 @@
    "locator": "header \"Items shown\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-30cb961617f5c5d7",
@@ -173,7 +181,8 @@
    "locator": "table 1 row 1 col \"Date\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-4cbc292ad49f4c71",
@@ -194,7 +203,8 @@
    "locator": "table 1 row 1 col \"Journal entry\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-be33b6d914552c98",
@@ -215,7 +225,8 @@
    "locator": "table 1 row 1 col \"Description\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-227c54dbe91b3c03",
@@ -236,7 +247,8 @@
    "locator": "table 1 row 1 col \"Paid out\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-8679d2727496a9b0",
@@ -266,7 +278,8 @@
     "Account": "ACCT-680687177429"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-452d65bc4c25ab96",
@@ -296,7 +309,8 @@
     "Account": "ACCT-680687177429"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

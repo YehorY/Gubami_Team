@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-245a7ab453a66dadea18",
  "filename": "rent_invoice-17.pdf",
  "sha256": "fcb9d8a647c6b7fc4fbed2b1994b5390fbb40af9ac38c8c6007d2428fbca4f77",
- "llm_pending": false,
+ "llm_pending": true,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [
   "page 1 line 17: joined a wrapped value of 'Premises'"
  ],
@@ -28,7 +29,8 @@
    "locator": "page 1 line 1 letterhead",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-5716f82239135810",
@@ -49,7 +51,8 @@
    "locator": "page 1 line 8-9",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-6fdba035d09761e4",
@@ -70,7 +73,8 @@
    "locator": "page 1 line 15",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-f47b990593f60477",
@@ -91,7 +95,8 @@
    "locator": "page 1 line 15-16",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c0cf418fc520356e",
@@ -112,7 +117,8 @@
    "locator": "page 1 line 16",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": true
   },
   {
    "fact_id": "fact-635c27d27cc9cb73",
@@ -133,7 +139,8 @@
    "locator": "page 1 line 18",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-aac360b17e962aec",
@@ -154,7 +161,8 @@
    "locator": "page 1 line 29",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-29dd06fe81842553",
@@ -175,7 +183,8 @@
    "locator": "page 1 table 24 row 1 col \"DESCRIPTION\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-6b671a2f75e5c8b1",
@@ -196,7 +205,8 @@
    "locator": "page 1 table 24 row 1 col \"AMOUNT\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-46b69440f67f8da8",
@@ -220,7 +230,8 @@
     "AMOUNT": "17000.00"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-36d521a9fffeb6ceb366",
  "filename": "personnel_file-p-00202.html",
  "sha256": "96c8d60c2b5351d0b8c3f069b7b760ffe23013bdb2c6b68f729666b7d351ac18",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "inline \"Employee number\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-7d5ce31c23e547e4",
@@ -47,7 +49,8 @@
    "locator": "table.kv row \"Employee\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c51fbe3fd66170e9",
@@ -68,7 +71,8 @@
    "locator": "table.kv row \"Person ID\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-388dbcf6a10413d8",
@@ -89,7 +93,8 @@
    "locator": "table.kv row \"Title\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-6aa9badc5cebc750",
@@ -110,7 +115,8 @@
    "locator": "table.kv row \"Department\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-584955c1bdfd9677",
@@ -131,7 +137,8 @@
    "locator": "table.kv row \"Role\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-3212bb5ed26dbc07",
@@ -152,7 +159,8 @@
    "locator": "table.kv row \"Site\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-4e3689f0b73e050a",
@@ -173,7 +181,8 @@
    "locator": "table.kv row \"Manager\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-d6d33ac4385912bb",
@@ -194,7 +203,8 @@
    "locator": "table.kv row \"Hire date\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-6e3fd0810b2eca2c",
@@ -215,7 +225,8 @@
    "locator": "table.kv row \"Approval limit\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-efe85ede8b3dad38",
@@ -236,7 +247,8 @@
    "locator": "table.kv row \"Home address\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c2e5fc130cd8c494",
@@ -257,7 +269,8 @@
    "locator": "table.kv row \"Payroll account\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-83e308fef30d2bd5",
@@ -278,7 +291,8 @@
    "locator": "table.kv row \"Monthly gross pay\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-bc6ad748190537de",
@@ -303,7 +317,8 @@
     "Address": "5629 Juniper Avenue; Tolland"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-df102f26ebfa1c44",
@@ -324,7 +339,8 @@
    "locator": "lines \"Emergency contacts and household\" row 1 col \"Relationship\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-9bff3e0cdcf8baa6",
@@ -349,7 +365,8 @@
     "Address": "5629 Juniper Avenue; Tolland"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

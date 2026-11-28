@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-b7631ca0f2af06dfbc95",
  "filename": "expense_claims_list-p-00339.csv",
  "sha256": "f38b42195aeda2512ce1c9ecbd178fa01fe175fe24be9572f6bf80e98e01f6da",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "header \"Source\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-fc92e0b762f948ea",
@@ -47,7 +49,8 @@
    "locator": "header \"Employee number\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-b932247ee6588e34",
@@ -68,7 +71,8 @@
    "locator": "header \"Name\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-16b9490e8bd36cbd",
@@ -89,7 +93,8 @@
    "locator": "header \"Person ID\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-5ec80dc9ca0fb824",
@@ -110,7 +115,8 @@
    "locator": "header \"Page\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-28cc57c6d1a1f56b",
@@ -131,7 +137,8 @@
    "locator": "header \"Further pages\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-7d09e30bf5747390",
@@ -159,7 +166,8 @@
     "Journal entry": "GJ-2025-0000995"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-ead67a7cfe27e6c8",
@@ -187,7 +195,8 @@
     "Journal entry": "GJ-2025-0001117"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-561ca66a5800a99a",
@@ -215,7 +224,8 @@
     "Journal entry": "GJ-2025-0001278"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-5b41f248d557e2b2",
@@ -243,7 +253,8 @@
     "Journal entry": "GJ-2025-0001394"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-a9fbdd2706d2c499",
@@ -271,7 +282,8 @@
     "Journal entry": "GJ-2025-0001704"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-a1470c1918fdf374",
@@ -299,7 +311,8 @@
     "Journal entry": "GJ-2025-0001747"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-4bdf38ee86b89017",
@@ -327,7 +340,8 @@
     "Journal entry": "GJ-2025-0003641"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-ebccf63ca46413e6",
@@ -355,7 +369,8 @@
     "Journal entry": "GJ-2025-0003733"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-02f0acc80d762cb3",
@@ -383,7 +398,8 @@
     "Journal entry": "GJ-2025-0003776"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-41860933b13c4e4c",
@@ -411,7 +427,8 @@
     "Journal entry": "GJ-2025-0004588"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-a0c3af276505b2da",
@@ -439,7 +456,8 @@
     "Journal entry": "GJ-2025-0007587"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-db0db84e30fe3217",
@@ -467,7 +485,8 @@
     "Journal entry": "GJ-2025-0009792"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-70daa5f793593827",
@@ -495,7 +514,8 @@
     "Journal entry": "GJ-2025-0010493"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-f9718272891cd0da",
@@ -523,7 +543,8 @@
     "Journal entry": "GJ-2025-0010556"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-24f182fbc9d71b28",
@@ -551,7 +572,8 @@
     "Journal entry": "GJ-2025-0010834"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-ec1c0d4e7104a0ff",
@@ -579,7 +601,8 @@
     "Journal entry": "GJ-2025-0010872"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2eba55af521ce7be",
@@ -607,7 +630,8 @@
     "Journal entry": "GJ-2025-0012112"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c3fb4a7389db3876",
@@ -635,7 +659,8 @@
     "Journal entry": "GJ-2025-0012718"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c55e7d21497be3a0",
@@ -663,7 +688,8 @@
     "Journal entry": "GJ-2025-0012954"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-684f25b7ca5058af",
@@ -691,7 +717,8 @@
     "Journal entry": "GJ-2025-0013366"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-7df3e62627aec347",
@@ -719,7 +746,8 @@
     "Journal entry": "GJ-2025-0013518"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-9c1ab35b0e09d17e",
@@ -747,7 +775,8 @@
     "Journal entry": "GJ-2025-0014052"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-0c246e83a1b961fb",
@@ -775,7 +804,8 @@
     "Journal entry": "GJ-2025-0014405"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-b9ddb357661e5832",
@@ -803,7 +833,8 @@
     "Journal entry": "GJ-2025-0015191"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-dae82eec1bff3cb8",
@@ -831,7 +862,8 @@
     "Journal entry": "GJ-2025-0015500"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-0e09131aabf19ebc",
@@ -859,7 +891,8 @@
     "Journal entry": "GJ-2025-0016483"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2d47b36dd4ce1409",
@@ -887,7 +920,8 @@
     "Journal entry": "GJ-2025-0016570"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-06e486409a6f8f74",
@@ -915,7 +949,8 @@
     "Journal entry": "GJ-2025-0016787"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-b5f82f745d05e4a2",
@@ -943,7 +978,8 @@
     "Journal entry": "GJ-2025-0016948"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-fc993470022251ba",
@@ -971,7 +1007,8 @@
     "Journal entry": "GJ-2025-0017367"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-8786ea723198fa40",
@@ -999,7 +1036,8 @@
     "Journal entry": "GJ-2025-0017823"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-6d02e755383375c5",
@@ -1027,7 +1065,8 @@
     "Journal entry": "GJ-2025-0018164"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-5d710b8797a32b58",
@@ -1055,7 +1094,8 @@
     "Journal entry": "GJ-2025-0018252"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-30040632d876bcbf",
@@ -1083,7 +1123,8 @@
     "Journal entry": "GJ-2025-0018554"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-96255fc2d9a43d6f",
@@ -1111,7 +1152,8 @@
     "Journal entry": "GJ-2025-0018851"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2687abd0133d104e",
@@ -1139,7 +1181,8 @@
     "Journal entry": "GJ-2025-0018917"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-e1cea1166a218e2b",
@@ -1167,7 +1210,8 @@
     "Journal entry": "GJ-2025-0019655"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-d165b0d70724918c",
@@ -1195,7 +1239,8 @@
     "Journal entry": "GJ-2025-0020561"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-5ff79cb9d4793fe0",
@@ -1223,7 +1268,8 @@
     "Journal entry": "GJ-2025-0020645"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-7710272ad76700e9",
@@ -1251,7 +1297,8 @@
     "Journal entry": "GJ-2025-0021173"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-0fa7e710549cad73",
@@ -1279,7 +1326,8 @@
     "Journal entry": "GJ-2025-0021336"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-f5e6cee744ed0b6b",
@@ -1307,7 +1355,8 @@
     "Journal entry": "GJ-2025-0021728"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-83dd70419a5667bf",
@@ -1335,7 +1384,8 @@
     "Journal entry": "GJ-2025-0022085"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-95fa4c3f6566e415",
@@ -1363,7 +1413,8 @@
     "Journal entry": "GJ-2025-0022218"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-98cb86e19c7b4a3b",
@@ -1391,7 +1442,8 @@
     "Journal entry": "GJ-2025-0022513"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-7a93cbced4ae4fdd",
@@ -1419,7 +1471,8 @@
     "Journal entry": "GJ-2025-0022544"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-65b96cd0e6babf8d",
@@ -1447,7 +1500,8 @@
     "Journal entry": "GJ-2025-0023314"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-41bfe0ccdcd740a3",
@@ -1475,7 +1529,8 @@
     "Journal entry": "GJ-2025-0023674"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-89e9dd1609cf6371",
@@ -1503,7 +1558,8 @@
     "Journal entry": "GJ-2025-0024142"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-750311bf1c8582fc",
@@ -1531,7 +1587,8 @@
     "Journal entry": "GJ-2025-0024333"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-00606e8a9afccb25",
@@ -1559,7 +1616,8 @@
     "Journal entry": "GJ-2025-0024617"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-ea362eded054d3cd",
@@ -1587,7 +1645,8 @@
     "Journal entry": "GJ-2025-0024724"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-cca793cb2329af60",
@@ -1615,7 +1674,8 @@
     "Journal entry": "GJ-2025-0025252"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-471957a9d702735e",
@@ -1643,7 +1703,8 @@
     "Journal entry": "GJ-2025-0026707"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-06f2a8b2165117b7",
@@ -1671,7 +1732,8 @@
     "Journal entry": "GJ-2025-0026768"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-ecf28d1b5e0d78fb",
@@ -1699,7 +1761,8 @@
     "Journal entry": "GJ-2025-0027634"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-d1d8fd7d76e107e3",
@@ -1727,7 +1790,8 @@
     "Journal entry": "GJ-2025-0027819"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-446fc01d5e2cbc01",
@@ -1755,7 +1819,8 @@
     "Journal entry": "GJ-2025-0028163"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2c1cb08bf5555c9e",
@@ -1783,7 +1848,8 @@
     "Journal entry": "GJ-2025-0028359"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-b09f4d3dfdd944e7",
@@ -1811,7 +1877,8 @@
     "Journal entry": "GJ-2025-0028563"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-bf1c281e4201a206",
@@ -1839,7 +1906,8 @@
     "Journal entry": "GJ-2025-0028643"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-29193398f2311f2a",
@@ -1867,7 +1935,8 @@
     "Journal entry": "GJ-2025-0029322"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-712e964c1382f39b",
@@ -1895,7 +1964,8 @@
     "Journal entry": "GJ-2025-0029461"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-9510d0de28b1acfe",
@@ -1923,7 +1993,8 @@
     "Journal entry": "GJ-2025-0029522"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-99a0cb3c91786ba3",
@@ -1951,7 +2022,8 @@
     "Journal entry": "GJ-2025-0030310"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-acdc00db8a25c4a5",
@@ -1979,7 +2051,8 @@
     "Journal entry": "GJ-2025-0030842"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-6173e6a897f34c5f",
@@ -2007,7 +2080,8 @@
     "Journal entry": "GJ-2025-0031640"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-fcf3f516cdfc3950",
@@ -2035,7 +2109,8 @@
     "Journal entry": "GJ-2025-0032510"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-d5339007dd746e97",
@@ -2063,7 +2138,8 @@
     "Journal entry": "GJ-2025-0033091"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-d554a606c40ebb15",
@@ -2091,7 +2167,8 @@
     "Journal entry": "GJ-2025-0034431"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-ea21d8213db2b3b4",
@@ -2119,7 +2196,8 @@
     "Journal entry": "GJ-2025-0035119"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2390333817b5e5f5",
@@ -2147,7 +2225,8 @@
     "Journal entry": "GJ-2025-0035542"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-338cdfc06289f316",
@@ -2175,7 +2254,8 @@
     "Journal entry": "GJ-2025-0036467"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-9d7292b105fda89d",
@@ -2203,7 +2283,8 @@
     "Journal entry": "GJ-2025-0037224"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-8d6abad0379cb79f",
@@ -2231,7 +2312,8 @@
     "Journal entry": "GJ-2025-0037273"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-147dbcf4045af137",
@@ -2259,7 +2341,8 @@
     "Journal entry": "GJ-2025-0039329"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-e3e3d7b3c94d2f5b",
@@ -2287,7 +2370,8 @@
     "Journal entry": "GJ-2025-0040754"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2bd66483661acdfc",
@@ -2315,7 +2399,8 @@
     "Journal entry": "GJ-2025-0041416"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-913b1563fb041ef5",
@@ -2343,7 +2428,8 @@
     "Journal entry": "GJ-2026-0044497"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

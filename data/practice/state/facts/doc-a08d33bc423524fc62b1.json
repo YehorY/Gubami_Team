@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-a08d33bc423524fc62b1",
  "filename": "bank_change_history-p-00023.csv",
  "sha256": "248c1553872c03e30097e3728a3e7a2772ebe7c7f8685d6f85f86523eb585e9b",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "header \"Source\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-1b6060b5a97ed39c",
@@ -47,7 +49,8 @@
    "locator": "header \"Employee number\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-04f195365f4fa1a9",
@@ -68,7 +71,8 @@
    "locator": "header \"Name\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-b9056ceda18d9835",
@@ -89,7 +93,8 @@
    "locator": "header \"Person ID\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-de55e40236d80eea",
@@ -110,7 +115,8 @@
    "locator": "table 1 row 1 col \"Changed on\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-b79e0d1319852b2a",
@@ -136,7 +142,8 @@
     "Request": "BCR-66430"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-f0d395fbcaf31ba9",
@@ -162,7 +169,8 @@
     "Request": "BCR-66430"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-58f804388508f965",
@@ -183,7 +191,8 @@
    "locator": "table 1 row 1 col \"Request\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-8db76896a1690d26",
@@ -209,7 +218,8 @@
     "Request": "BCR-66430"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

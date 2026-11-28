@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-6dbc3d83c9b14c9b48d9",
  "filename": "claim_adjustment_note-21317.html",
  "sha256": "23602390c39f856e3960028eb560138b9a02351dec004691e2a66c42e9b9fb63",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "ref \"Journal entry\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c64202725b35780a",
@@ -47,7 +49,8 @@
    "locator": "cell \"Expense claim\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-0bfb664a29845d51",
@@ -68,7 +71,8 @@
    "locator": "cell \"Reason\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-e473b83b50fab17f",
@@ -89,7 +93,8 @@
    "locator": "cell \"Amount\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

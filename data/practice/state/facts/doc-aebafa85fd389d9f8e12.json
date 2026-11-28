@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-aebafa85fd389d9f8e12",
  "filename": "payment_confirmation-3247.html",
  "sha256": "c908db125342ffe052800b0e6d1c0674f25236b26726dc3287ea7a48ccb2effd",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -27,7 +28,8 @@
    "locator": "letterhead",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c54e9485db51b2a9",
@@ -49,7 +51,8 @@
    "locator": "big \"Amount debited\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-ce5aa707d7f9f108",
@@ -71,7 +74,8 @@
    "locator": "table.kv row \"Reference\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-7f29e4fb88b42631",
@@ -93,7 +97,8 @@
    "locator": "table.kv row \"Value date\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-83f1868f85e7fdf2",
@@ -117,7 +122,8 @@
     "Lines": "Anron Manufacturing, Inc.; 7751 Birch Road; Wexcombe"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-51966129165fbe2d",
@@ -139,7 +145,8 @@
    "locator": "table.kv row \"Debited account\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-f518379fb81af1b7",
@@ -161,7 +168,8 @@
    "locator": "table.kv row \"Beneficiary name\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-1cc55ef19c6f54e9",
@@ -183,7 +191,8 @@
    "locator": "table.kv row \"Beneficiary account\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-df8cf153d84f73be",
@@ -205,7 +214,8 @@
    "locator": "table.kv row \"Beneficiary bank\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

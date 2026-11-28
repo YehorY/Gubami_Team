@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-e3bc0f0a6181ea393f07",
  "filename": "registry_extract-REG-98965561.html",
  "sha256": "355f413f4c2a2a884623f2e6b5e3d2b234161a60455ab35e71b65ce295b447f2",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -27,7 +28,8 @@
    "locator": "letterhead",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-eab26010d1f33779",
@@ -49,7 +51,8 @@
    "locator": "table.kv row \"Registration number\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-4abd9f74a27fae24",
@@ -71,7 +74,8 @@
    "locator": "table.kv row \"Entity\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c087e7bfd69e26ef",
@@ -93,7 +97,8 @@
    "locator": "table.kv row \"Legal form\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-8f3edda0108783b1",
@@ -115,7 +120,8 @@
    "locator": "table.kv row \"Jurisdiction\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-067d2d74209ff795",
@@ -137,7 +143,8 @@
    "locator": "table.kv row \"Incorporated on\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-0832d1cebe53352e",
@@ -159,7 +166,8 @@
    "locator": "table.kv row \"Status\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c9ecf0749061a3db",
@@ -181,7 +189,8 @@
    "locator": "table.kv row \"Registered address\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-55d21c5bde8e30c9",
@@ -207,7 +216,8 @@
     "Since": "2016-01-31"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-1d0b2c28da308f0d",
@@ -233,7 +243,8 @@
     "Since": "2016-01-31"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-b23aa85dbcda21ab",
@@ -259,7 +270,8 @@
     "Since": "2016-01-31"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-70ecc2b5a69500bc",
@@ -285,7 +297,8 @@
     "Appointed on": "2016-01-31"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-cd1e7fc75697aac3",
@@ -307,7 +320,8 @@
    "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-5b796133b67a6691",
@@ -329,7 +343,8 @@
    "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

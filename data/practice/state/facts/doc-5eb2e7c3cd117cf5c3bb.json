@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-5eb2e7c3cd117cf5c3bb",
  "filename": "loan_notice-3464.html",
  "sha256": "1b2f154fda6927bfb6d0646165c18eaa34f40b3c60ff91485469461b21db2127",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "letterhead",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-ad6973c6a2f9b627",
@@ -47,7 +49,8 @@
    "locator": "party \"To\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-66b109f6bb95d581",
@@ -68,7 +71,8 @@
    "locator": "party \"To\" address",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-b6c755a3c31bcbd8",
@@ -89,7 +93,8 @@
    "locator": "cell \"Value date\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-7731e7efde2ecb9f",
@@ -110,7 +115,8 @@
    "locator": "cell \"Reference\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-aee4773ca9660011",
@@ -131,7 +137,8 @@
    "locator": "cell \"Facility\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-38b287f9e84097fd",
@@ -152,7 +159,8 @@
    "locator": "cell \"Facility type\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-3b9f2388432cf99e",
@@ -173,7 +181,8 @@
    "locator": "cell \"Transaction\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-86c7a3757cebecf3",
@@ -194,7 +203,8 @@
    "locator": "cell \"Period\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-ec16669fc8c59b69",
@@ -215,7 +225,8 @@
    "locator": "cell \"Due on\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-6c81bc367ad5e231",
@@ -236,7 +247,8 @@
    "locator": "cell \"Amount\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

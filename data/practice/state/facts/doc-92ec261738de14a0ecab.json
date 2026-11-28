@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-92ec261738de14a0ecab",
  "filename": "timesheet-p-00023.csv",
  "sha256": "5e297c392103c1f62746a6fb00cacecc30f4fc2424c816498e39f143b8ff8d72",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "header \"Source\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-8dfd1c6f5cc25db7",
@@ -47,7 +49,8 @@
    "locator": "header \"Employee number\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-400e573d5623d4fd",
@@ -68,7 +71,8 @@
    "locator": "header \"Name\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-88f594418a51d832",
@@ -89,7 +93,8 @@
    "locator": "header \"Person ID\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-858aaeade7a0d0e0",
@@ -116,7 +121,8 @@
     "Payslip journal": "GJ-2025-0002034"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-22ae2f528b8f787c",
@@ -143,7 +149,8 @@
     "Payslip journal": "GJ-2025-0005284"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-0f71b69d66fd1485",
@@ -170,7 +177,8 @@
     "Payslip journal": "GJ-2025-0008460"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-ba87a1bd368ea019",
@@ -197,7 +205,8 @@
     "Payslip journal": "GJ-2025-0012186"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-8e696acf0f33158f",
@@ -224,7 +233,8 @@
     "Payslip journal": "GJ-2025-0015690"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2604e12909d3de73",
@@ -251,7 +261,8 @@
     "Payslip journal": "GJ-2025-0019313"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-77ade369c5a2e5f3",
@@ -278,7 +289,8 @@
     "Payslip journal": "GJ-2025-0022724"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-76aa1e4e188d9b1e",
@@ -305,7 +317,8 @@
     "Payslip journal": "GJ-2025-0026080"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-1f1bd6cfb3712d6d",
@@ -332,7 +345,8 @@
     "Payslip journal": "GJ-2025-0029700"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-561a4d91ed601ee9",
@@ -359,7 +373,8 @@
     "Payslip journal": "GJ-2025-0033516"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2fa25450b77ee12c",
@@ -386,7 +401,8 @@
     "Payslip journal": "GJ-2025-0037321"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-9d3a31a686f9741a",
@@ -413,7 +429,8 @@
     "Payslip journal": "GJ-2025-0040932"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-604c868cf564e9c9",
@@ -440,7 +457,8 @@
     "Payslip journal": "GJ-2026-0044181"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

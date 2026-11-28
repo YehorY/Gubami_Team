@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-e61abc7ffa3f02e4ef08",
  "filename": "journal_voucher-66.csv",
  "sha256": "b687d8577da694725e3bad6cb3611a059f344078ccf56d93c089659afb901fe9",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "header \"Source\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-ccdfcd0392f4f59f",
@@ -47,7 +49,8 @@
    "locator": "header \"Voucher\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-5e6df0b66e124020",
@@ -68,7 +71,8 @@
    "locator": "header \"Posting date\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-032fe1007d8fad7c",
@@ -89,7 +93,8 @@
    "locator": "header \"Journal entry\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-68d3d19b27b4ef45",
@@ -110,7 +115,8 @@
    "locator": "header \"Journal type\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-7e51db067a7f8465",
@@ -131,7 +137,8 @@
    "locator": "header \"Purpose\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-660b21254ef7d230",
@@ -152,7 +159,8 @@
    "locator": "header \"Reason\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c6cc79bb0c515402",
@@ -173,7 +181,8 @@
    "locator": "header \"Prepared by\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-f1e96483a33246f1",
@@ -194,7 +203,8 @@
    "locator": "header \"Approved by\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-daf54dccc2e31d62",
@@ -215,7 +225,8 @@
    "locator": "header \"Approval route\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-f28b70e17426cf11",
@@ -240,7 +251,8 @@
     "Credit": ""
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c0d51d1a0a75ac39",
@@ -265,7 +277,8 @@
     "Credit": "7230.10"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-9072f9f25082d32b",
@@ -290,7 +303,8 @@
     "Credit": "7230.10"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

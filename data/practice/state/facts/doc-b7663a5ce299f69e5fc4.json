@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-b7663a5ce299f69e5fc4",
  "filename": "wire_instruction-7992.html",
  "sha256": "57b19e472af6fe2a6d10572545093b512afa50bc75a9b0edf9c5c1209c34c30b",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "letterhead",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-1ddd52c96b157e63",
@@ -47,7 +49,8 @@
    "locator": "inline \"Wire reference\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-60232e4aa673e9f6",
@@ -68,7 +71,8 @@
    "locator": "inline \"Value date\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-0c251302bc7f6dc3",
@@ -89,7 +93,8 @@
    "locator": "div \"Amount\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-1c8f3b550f9970eb",
@@ -110,7 +115,8 @@
    "locator": "party \"To\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-6768c5beac186816",
@@ -131,7 +137,8 @@
    "locator": "table.kv row \"Journal entry\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-f13fd25f4887f47f",
@@ -152,7 +159,8 @@
    "locator": "table.kv row \"Voucher\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-5372ec5978236160",
@@ -173,7 +181,8 @@
    "locator": "table.kv row \"Debit account\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-7d0114c8f467c026",
@@ -194,7 +203,8 @@
    "locator": "table.kv row \"Beneficiary name\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-4bb46c7417ec1a3d",
@@ -215,7 +225,8 @@
    "locator": "table.kv row \"Beneficiary account\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-993362f22995a9c4",
@@ -236,7 +247,8 @@
    "locator": "table.kv row \"Beneficiary bank\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-ddb88120c548144f",
@@ -257,7 +269,8 @@
    "locator": "table.kv row \"Purpose\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-3e834e9c66fc360e",
@@ -278,7 +291,8 @@
    "locator": "table.kv row \"Prepared by\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-5b3344d5e0426471",
@@ -299,7 +313,8 @@
    "locator": "table.kv row \"Approved by\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

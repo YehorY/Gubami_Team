@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-8475841395c5776b3301",
  "filename": "goods_receipt-1105.html",
  "sha256": "3125700450e3274e8316362ba5a71b6080af786b54dadc9016464b83b2725898",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "kvm \"Purchase order\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-790a2d6750a06916",
@@ -47,7 +49,8 @@
    "locator": "kvm \"Accepted on\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-27a19855b28965a3",
@@ -68,7 +71,8 @@
    "locator": "kvm \"Supplier\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-76a238d126e6de6c",
@@ -89,7 +93,8 @@
    "locator": "kvm \"Category\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2bfe06444f81a233",
@@ -110,7 +115,8 @@
    "locator": "kvm \"Accepted by\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-67e2eb3696b40fb0",
@@ -131,7 +137,8 @@
    "locator": "lines 1 row 1 col \"Stores log entry\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-9618f90f35e685a4",
@@ -158,7 +165,8 @@
     "Site": "Spares depot"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-7ce2e9995554d711",
@@ -179,7 +187,8 @@
    "locator": "lines 1 row 1 col \"Bay\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-e0890862286240d7",
@@ -200,7 +209,8 @@
    "locator": "lines 1 row 1 col \"Carrier\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2470991c7cd0637e",
@@ -221,7 +231,8 @@
    "locator": "lines 1 row 1 col \"Site\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-6a050c459ab86ff1",
@@ -246,7 +257,8 @@
     "Quantity": "105 each"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-e4dba8c96b35ba75",
@@ -271,7 +283,8 @@
     "Quantity": "23 each"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-4bf0725d6796fc7d",
@@ -296,7 +309,8 @@
     "Quantity": "43 box"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

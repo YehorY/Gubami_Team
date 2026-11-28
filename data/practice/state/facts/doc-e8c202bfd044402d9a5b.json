@@ -1,10 +1,13 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-e8c202bfd044402d9a5b",
  "filename": "entry_correspondence-6.html",
  "sha256": "726b0f2655c38678c6d23ecd177212472c3d713c513d83d40d76d45a6a7a2302",
  "llm_pending": false,
  "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +29,8 @@
    "locator": "table.kv row \"Mail archive search\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-aaf246445d50b38e",
@@ -47,7 +51,8 @@
    "locator": "table.kv row \"Messages found\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-e179b59c5d50ef13",
@@ -68,7 +73,8 @@
    "locator": "table.kv row \"Further messages\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-7b7b900cd49f3d92",
@@ -94,7 +100,8 @@
     "To": "Bruno L. Caldworth (p-00294)"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c9fd96c953769dc2",
@@ -120,7 +127,8 @@
     "To": "Bruno L. Caldworth (p-00294)"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-48c534e8dabca6cb",
@@ -146,7 +154,8 @@
     "To": "Mei P. Hartson (p-00169)"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-de9f88b698270714",
@@ -172,7 +181,8 @@
     "To": "Mei P. Hartson (p-00169)"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-b49dc8dfbcca87f5",
@@ -198,7 +208,8 @@
     "To": "Bruno L. Caldworth (p-00294)"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-4e2ef320c6b47039",
@@ -224,7 +235,8 @@
     "To": "Bruno L. Caldworth (p-00294)"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-92c83e34be5eda93",
@@ -245,7 +257,8 @@
    "locator": "msg 1 body",
    "details": {},
    "source": "llm",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-06c45a23de54bd3b",
@@ -266,7 +279,8 @@
    "locator": "msg 2 body",
    "details": {},
    "source": "llm",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-79536832daa0616f",
@@ -287,7 +301,8 @@
    "locator": "msg 3 body",
    "details": {},
    "source": "llm",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

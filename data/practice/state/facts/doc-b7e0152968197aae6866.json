@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-b7e0152968197aae6866",
  "filename": "purchase_order-1105.html",
  "sha256": "70d9a4cb9aa0419190e3b18fd04c8a728cf310fde4348e06a22671daa17b09d3",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "letterhead",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c197feca1e1e4ff3",
@@ -47,7 +49,8 @@
    "locator": "table.kv row \"No.\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-f0f2e9a8b959f97a",
@@ -68,7 +71,8 @@
    "locator": "table.kv row \"Order date\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-93b888cf8f673cd5",
@@ -89,7 +93,8 @@
    "locator": "party \"Supplier\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-074e43c7d6d1dfee",
@@ -110,7 +115,8 @@
    "locator": "party \"Supplier\" address",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-0f29939451f31c10",
@@ -131,7 +137,8 @@
    "locator": "party \"Ship to\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-f017543279875a91",
@@ -152,7 +159,8 @@
    "locator": "party \"Ship to\" address",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-15a9c11f11d7b19e",
@@ -173,7 +181,8 @@
    "locator": "table.kv row \"Supplier ID\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-773aeef6aa37b958",
@@ -194,7 +203,8 @@
    "locator": "table.kv row \"Category\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-d71a014dea28d001",
@@ -215,7 +225,8 @@
    "locator": "table.kv row \"Requested by\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-25a3bc54a0bf3c09",
@@ -236,7 +247,8 @@
    "locator": "table.kv row \"Payment terms\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-cd287d91b043a74f",
@@ -257,7 +269,8 @@
    "locator": "table.kv row \"Delivery terms\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-41d1680f6cf18500",
@@ -278,7 +291,8 @@
    "locator": "table.totals row \"Order total\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c52fa5852e504917",
@@ -305,7 +319,8 @@
     "Amount": "3179.40"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-8a02064afcd53778",
@@ -332,7 +347,8 @@
     "Amount": "500.02"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-d9306c061e45a1e1",
@@ -359,7 +375,8 @@
     "Amount": "319.06"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2a63f5f42173b9e3",
@@ -386,7 +403,8 @@
     "Amount": "26.80"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-f33091dce3b3c8b6e8fe",
  "filename": "contract_file-customer-000641.pdf",
  "sha256": "952f5053164b6651bd8292589f56c698489f313863502524852e81f9c93117c5",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -28,7 +29,8 @@
    "locator": "page 1 line 1 letterhead",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-0599e8c8bb70241f",
@@ -51,7 +53,8 @@
    "locator": "page 1 line 1",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2ac98c9e331e0b21",
@@ -74,7 +77,8 @@
    "locator": "page 1 line 8 party 1",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-e8ace2732a340918",
@@ -97,7 +101,8 @@
    "locator": "page 1 line 8 party 2",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

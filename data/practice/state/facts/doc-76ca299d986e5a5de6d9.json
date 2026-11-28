@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-76ca299d986e5a5de6d9",
  "filename": "bonus_plan_statement-p-00269.csv",
  "sha256": "263773620f0eac620b57977f16c67883c1904769d6d935bcba1efc09bd8b7484",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "header \"Source\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-3bd7a3f583199bc6",
@@ -47,7 +49,8 @@
    "locator": "header \"Employee number\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2324c082e043875f",
@@ -68,7 +71,8 @@
    "locator": "header \"Employee\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-fd0b1f1cf07393f2",
@@ -89,7 +93,8 @@
    "locator": "header \"Person ID\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-589623b361b2764c",
@@ -110,7 +115,8 @@
    "locator": "header \"Title\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-1f7b7999810cbe9f",
@@ -131,7 +137,8 @@
    "locator": "header \"Department\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-fa3f3ca0184e1fe8",
@@ -152,7 +159,8 @@
    "locator": "table 1 row 1 col \"Plan\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-dfb2966601356604",
@@ -173,7 +181,8 @@
    "locator": "table 1 row 1 col \"Period\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-dbb369e5569c746c",
@@ -194,7 +203,8 @@
    "locator": "table 1 row 1 col \"Target\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-e815dbb193fe5c93",
@@ -215,7 +225,8 @@
    "locator": "table 1 row 1 col \"Booked\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-22e50bbc25bd4ec5",
@@ -236,7 +247,8 @@
    "locator": "table 1 row 1 col \"Payout\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-02cfbb451d5f5ff3",
@@ -264,7 +276,8 @@
     "Paid in": ""
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-ed0a83d5ba72aa12da96",
  "filename": "payroll_register-2025-01.csv",
  "sha256": "3250596471a6c16b752684fd5d0f54189bf4e0cd9442c55135add695f9cd23b0",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "header \"Source\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-83d1d0f366c96b0c",
@@ -47,7 +49,8 @@
    "locator": "header \"Number\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-5d533a4f224595cc",
@@ -68,7 +71,8 @@
    "locator": "header \"Filter\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-330173d969cb1100",
@@ -89,7 +93,8 @@
    "locator": "table 1 row 1 col \"Period\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-7e94620e1a251464",
@@ -110,7 +115,8 @@
    "locator": "table 1 row 1 col \"Headcount\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2fac4e5409288ac5",
@@ -131,7 +137,8 @@
    "locator": "table 1 row 1 col \"Gross pay\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-4c1e58092160208e",
@@ -152,7 +159,8 @@
    "locator": "table 1 row 1 col \"Withheld\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-cbb70910749c6fe8",
@@ -173,7 +181,8 @@
    "locator": "table 1 row 1 col \"Employer tax\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-36ac89d80966d8bd",
@@ -194,7 +203,8 @@
    "locator": "table 1 row 1 col \"Net pay\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-311258e6e5a179b4",
@@ -225,7 +235,8 @@
     "Funding journal": "GJ-2025-0002033"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-bf32f4b3a3e94258",
@@ -256,7 +267,8 @@
     "Funding journal": "GJ-2025-0002033"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-92605aa26f9a2f90",
@@ -277,7 +289,8 @@
    "locator": "table 1 row 1 col \"Funding journal\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

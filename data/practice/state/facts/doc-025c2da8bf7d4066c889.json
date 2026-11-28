@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-025c2da8bf7d4066c889",
  "filename": "personnel_file-p-00023.html",
  "sha256": "a7660222b37c362215140aa5f381eae26a3858f95ae60a1d42b21f30a2963803",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "inline \"Employee number\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-358220fbb54819c2",
@@ -47,7 +49,8 @@
    "locator": "table.kv row \"Employee\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-11d725851436a80c",
@@ -68,7 +71,8 @@
    "locator": "table.kv row \"Person ID\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-33d0d0621a5d902f",
@@ -89,7 +93,8 @@
    "locator": "table.kv row \"Title\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-c0a9a7813148cbe8",
@@ -110,7 +115,8 @@
    "locator": "table.kv row \"Department\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-d0ae6eb692ecb068",
@@ -131,7 +137,8 @@
    "locator": "table.kv row \"Role\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-ea78816f5b6909ee",
@@ -152,7 +159,8 @@
    "locator": "table.kv row \"Site\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-cc07124af9d424bd",
@@ -173,7 +181,8 @@
    "locator": "table.kv row \"Manager\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-958dba020bf7abdb",
@@ -194,7 +203,8 @@
    "locator": "table.kv row \"Hire date\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-9da0500409ad0bf5",
@@ -215,7 +225,8 @@
    "locator": "table.kv row \"Approval limit\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-e1be9ab0266de519",
@@ -236,7 +247,8 @@
    "locator": "table.kv row \"Home address\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-5175e6b94fd00df6",
@@ -257,7 +269,8 @@
    "locator": "table.kv row \"Payroll account\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2feea862ceaf2d2a",
@@ -278,7 +291,8 @@
    "locator": "table.kv row \"Monthly gross pay\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-1342be376d3f30b9",
@@ -303,7 +317,8 @@
     "Address": "166 Larch Road; Tolland"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-4042d493bbeb2d7a",
@@ -324,7 +339,8 @@
    "locator": "lines \"Emergency contacts and household\" row 1 col \"Relationship\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-6c3fbea2122f2837",
@@ -349,7 +365,8 @@
     "Address": "166 Larch Road; Tolland"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

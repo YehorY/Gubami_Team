@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-5aa3cdb3a73fe6efd5d1",
  "filename": "supplier_invoice-1105.html",
  "sha256": "dc7c7977f30a42f1b1ddf0d8d326f5ec451497e0165c4aa8fb1cc394d6668076",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "letterhead",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-518dec238d59cda5",
@@ -47,7 +49,8 @@
    "locator": "cell \"Purchase order\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2a37d8eb22f5b1d2",
@@ -68,7 +71,8 @@
    "locator": "cell \"Payment terms\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-64dfe8521abb2079",
@@ -89,7 +93,8 @@
    "locator": "inline \"No.\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-1c73a664b919e677",
@@ -110,7 +115,8 @@
    "locator": "inline \"Date\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-a4ea22784e1a74cf",
@@ -131,7 +137,8 @@
    "locator": "party \"Bill to\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-ac2dee18f8783a05",
@@ -152,7 +159,8 @@
    "locator": "party \"Bill to\" address",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-072f841a7ebaefd0",
@@ -173,7 +181,8 @@
    "locator": "table.totals row \"Total due\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-a82419c8d0e81ac8",
@@ -200,7 +209,8 @@
     "Amount": "3179.40"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-4d7c85ad5b752597",
@@ -227,7 +237,8 @@
     "Amount": "500.02"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-f2eebeb41041efbd",
@@ -254,7 +265,8 @@
     "Amount": "319.06"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-97153ec68d7b9d4c",
@@ -281,7 +293,8 @@
     "Amount": "26.80"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

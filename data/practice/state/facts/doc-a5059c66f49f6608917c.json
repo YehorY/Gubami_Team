@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-a5059c66f49f6608917c",
  "filename": "personnel_file-p-00317.html",
  "sha256": "3e7038354c3a159782198cc1f487698e21fdbc842d3eec0f4acae29a82dfa7fb",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "inline \"Employee number\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-7b980fe8b9eb477c",
@@ -47,7 +49,8 @@
    "locator": "table.kv row \"Employee\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-67d0e35cacda3f84",
@@ -68,7 +71,8 @@
    "locator": "table.kv row \"Person ID\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-4228df6c4f72a244",
@@ -89,7 +93,8 @@
    "locator": "table.kv row \"Title\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-8b08c3a0cfe9dac3",
@@ -110,7 +115,8 @@
    "locator": "table.kv row \"Department\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-dfe5eb88633675fc",
@@ -131,7 +137,8 @@
    "locator": "table.kv row \"Role\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-437b18352f430ff3",
@@ -152,7 +159,8 @@
    "locator": "table.kv row \"Site\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-582c8d1c08d8f984",
@@ -173,7 +181,8 @@
    "locator": "table.kv row \"Manager\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-0dcbe359a9006625",
@@ -194,7 +203,8 @@
    "locator": "table.kv row \"Hire date\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-4a6690918166cbde",
@@ -215,7 +225,8 @@
    "locator": "table.kv row \"Leave date\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-92c17bfcefd70289",
@@ -236,7 +247,8 @@
    "locator": "table.kv row \"Approval limit\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-b6fbc24a719bd5fa",
@@ -257,7 +269,8 @@
    "locator": "table.kv row \"Home address\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-183b33ec31f8ade6",
@@ -278,7 +291,8 @@
    "locator": "table.kv row \"Payroll account\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-ce277b1c1338fab4",
@@ -299,7 +313,8 @@
    "locator": "table.kv row \"Monthly gross pay\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-65da37eeed92de2f",
@@ -324,7 +339,8 @@
     "Address": "7723 Granary Street; Brightwater"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-afb08cceff74ad3a",
@@ -345,7 +361,8 @@
    "locator": "lines \"Emergency contacts and household\" row 1 col \"Relationship\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-85a1c10a8cf6dd3b",
@@ -370,7 +387,8 @@
     "Address": "7723 Granary Street; Brightwater"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2886f1dbadbf66ae",
@@ -396,7 +414,8 @@
     "Reference": "HR-69187"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-9526d90b98b5430e",
@@ -422,7 +441,8 @@
     "Reference": "HR-76150"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

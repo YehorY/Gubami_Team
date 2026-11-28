@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-1c4540f9e0df960f290b",
  "filename": "payslip-2034.html",
  "sha256": "c4531633309898502c946bbf5becc165a8857d2c8da3cc8b745117940f61d01b",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "letterhead",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-75009ffbc4d94d7d",
@@ -47,7 +49,8 @@
    "locator": "inline \"No.\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-9816b6e1dc0eeda1",
@@ -68,7 +71,8 @@
    "locator": "inline \"Pay date\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-7e9aa97f5c1755f4",
@@ -89,7 +93,8 @@
    "locator": "party \"Employee\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-4834bbfb8d1e6e28",
@@ -110,7 +115,8 @@
    "locator": "table.kv row \"Employee number\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-bb1606a7e9d0708b",
@@ -131,7 +137,8 @@
    "locator": "table.kv row \"Person ID\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-3484bef838419cc7",
@@ -152,7 +159,8 @@
    "locator": "table.kv row \"Title\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-916d3c28548f77e7",
@@ -173,7 +181,8 @@
    "locator": "table.kv row \"Department\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-157b95b32568664c",
@@ -194,7 +203,8 @@
    "locator": "table.kv row \"Pay period\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-20c5694856a7d29c",
@@ -215,7 +225,8 @@
    "locator": "table.kv row \"Pay type\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-71920e572e6cb901",
@@ -236,7 +247,8 @@
    "locator": "table.kv row \"Paid to account\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-4cba2d69b6bd80a7",
@@ -257,7 +269,8 @@
    "locator": "section \"Earnings\" table.totals row \"Gross pay\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-cb23537a65e0b8d3",
@@ -278,7 +291,8 @@
    "locator": "section \"Deductions\" table.totals row \"Total deductions\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-42870efb4042c1c1",
@@ -299,7 +313,8 @@
    "locator": "net \"Net pay\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-273e9b601dc351ad",
@@ -320,7 +335,8 @@
    "locator": "lines \"Earnings\" row 1 col \"Description\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-966631792d7f7b26",
@@ -341,7 +357,8 @@
    "locator": "lines \"Earnings\" row 1 col \"Amount\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-04d635d8c301fee4",
@@ -365,7 +382,8 @@
     "Amount": "4048.24"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-53fd61f79ca405a9",
@@ -386,7 +404,8 @@
    "locator": "lines \"Deductions\" row 1 col \"Description\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-279baa2fd39dcd88",
@@ -407,7 +426,8 @@
    "locator": "lines \"Deductions\" row 1 col \"Amount\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-516f59fbfbe3ae95",
@@ -431,7 +451,8 @@
     "Amount": "890.61"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

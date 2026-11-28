@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-52f863c55a2e129f3f4c",
  "filename": "vendor_master-supplier-00040.csv",
  "sha256": "924d134cac33bde14a0c570600b06ee6e5a88ff00585e38d9d26bdad23059648",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -27,7 +28,8 @@
    "locator": "header \"Source\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-645815251dc7fa6c",
@@ -49,7 +51,8 @@
    "locator": "header \"Number\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-6969e7528be93fc1",
@@ -71,7 +74,8 @@
    "locator": "table 1 row 1 col \"Supplier ID\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2a76c95600484790",
@@ -93,7 +97,8 @@
    "locator": "table 1 row 1 col \"Name\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-a59afe7dcaaf8539",
@@ -126,7 +131,8 @@
     "Delivery terms": ""
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-355c75f2bf3007e9",
@@ -148,7 +154,8 @@
    "locator": "table 1 row 1 col \"Category\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-434997354cc63e4d",
@@ -170,7 +177,8 @@
    "locator": "table 1 row 1 col \"Registry no\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-74ca309865ecd58c",
@@ -203,7 +211,8 @@
     "Delivery terms": ""
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-7cb48513aadc8c44",
@@ -225,7 +234,8 @@
    "locator": "table 1 row 1 col \"Onboarded on\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-5340e063903c7a77",
@@ -258,7 +268,8 @@
     "Delivery terms": ""
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-2f6ce77f88023302",
@@ -291,7 +302,8 @@
     "Delivery terms": ""
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

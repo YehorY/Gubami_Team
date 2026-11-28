@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-e4cb94d5b5f1953a05db",
  "filename": "purchase_order-328.html",
  "sha256": "d374493d4189d51d52977a2947b23b02b472ad66c6bb35a489b4a446ef3369cd",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "letterhead",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-d74796b904ee53e3",
@@ -47,7 +49,8 @@
    "locator": "table.kv row \"No.\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-147c56cde6fe8923",
@@ -68,7 +71,8 @@
    "locator": "table.kv row \"Order date\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-ef2dc496cff10c55",
@@ -89,7 +93,8 @@
    "locator": "party \"Supplier\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-dcb29edd271627a2",
@@ -110,7 +115,8 @@
    "locator": "party \"Supplier\" address",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-deee50a4f87bfdef",
@@ -131,7 +137,8 @@
    "locator": "party \"Ship to\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-bb14437d8620ac6a",
@@ -152,7 +159,8 @@
    "locator": "party \"Ship to\" address",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-f7fa3ad5a3c543b9",
@@ -173,7 +181,8 @@
    "locator": "table.kv row \"Supplier ID\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-96a4af4de4392deb",
@@ -194,7 +203,8 @@
    "locator": "table.kv row \"Category\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-0a0ecbda1be8e0ef",
@@ -215,7 +225,8 @@
    "locator": "table.kv row \"Requested by\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-16a68a9f31b8ecfa",
@@ -236,7 +247,8 @@
    "locator": "table.kv row \"Payment terms\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-26a5500073558b09",
@@ -257,7 +269,8 @@
    "locator": "table.kv row \"Delivery terms\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-02765e730d6b67eb",
@@ -278,7 +291,8 @@
    "locator": "table.totals row \"Order total\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-f4121918b4b5c736",
@@ -305,7 +319,8 @@
     "Amount": "2742.04"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-f2665df4ccf44f49",
@@ -332,7 +347,8 @@
     "Amount": "2530.53"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-1211dde20c3c0724",
@@ -359,7 +375,8 @@
     "Amount": "223.42"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

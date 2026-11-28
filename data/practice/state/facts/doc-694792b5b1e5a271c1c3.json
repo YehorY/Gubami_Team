@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-694792b5b1e5a271c1c3",
  "filename": "registry_extract-REG-12480740.pdf",
  "sha256": "1b8f555de5a2bdefd7fef3bd990fc8b9ed8c97a88e145b4ed87642425f12399d",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "page 1 line 1 letterhead",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-17a59a718724f695",
@@ -47,7 +49,8 @@
    "locator": "page 1 line 5",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-7beb9aecbc5f3ba2",
@@ -68,7 +71,8 @@
    "locator": "page 1 line 11",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-3b64797ba4cbec13",
@@ -89,7 +93,8 @@
    "locator": "page 1 line 14",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-5730871e4be9070b",
@@ -110,7 +115,8 @@
    "locator": "page 1 line 17",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-d5871dc34bf9d39f",
@@ -131,7 +137,8 @@
    "locator": "page 1 line 20",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-503a166cab5c4d54",
@@ -152,7 +159,8 @@
    "locator": "page 1 line 23",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-10fdcb9bde005640",
@@ -173,7 +181,8 @@
    "locator": "page 1 line 26",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-3b1f992588398014",
@@ -194,7 +203,8 @@
    "locator": "page 1 line 61",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-45db0d47d3d11524",
@@ -219,7 +229,8 @@
     "SINCE": "2021-03-23"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-b2e3566266221c89",
@@ -244,7 +255,8 @@
     "SINCE": "2021-03-23"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-7d479e82afb64965",
@@ -269,7 +281,8 @@
     "SINCE": "2021-03-23"
    },
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

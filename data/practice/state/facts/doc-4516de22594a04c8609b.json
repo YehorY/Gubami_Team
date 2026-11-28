@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-4516de22594a04c8609b",
  "filename": "vendor_change_history-supplier-00031.csv",
  "sha256": "cc70778cca9e83e602b3f88e74cfd71fbe6fd537416949c2b3b22661515e8634",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -28,7 +29,8 @@
    "locator": "header \"Source\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-889a3293b7073fec",
@@ -51,7 +53,8 @@
    "locator": "header \"Supplier ID\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-db7fd032bb30bfa3",
@@ -74,7 +77,8 @@
    "locator": "header \"Supplier\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-785fd19bb024a405",
@@ -97,7 +101,8 @@
    "locator": "header \"Onboarded on\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }

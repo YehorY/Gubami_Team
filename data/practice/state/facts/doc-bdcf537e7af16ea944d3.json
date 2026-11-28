@@ -1,10 +1,11 @@
 {
- "reader_version": 2,
+ "reader_version": 3,
  "document_id": "doc-bdcf537e7af16ea944d3",
  "filename": "expense_receipt-12954.2.html",
  "sha256": "2149c0bbc1fe3f579d5f3cfb0136a24627e30b34536885fd102564b884a664ad",
  "llm_pending": false,
  "llm_used": false,
+ "llm_steps": [],
  "parse_warnings": [],
  "facts": [
   {
@@ -26,7 +27,8 @@
    "locator": "letterhead",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-b94c34b72b9a5dae",
@@ -47,7 +49,8 @@
    "locator": "table row \"Receipt No.\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-b9c631d4cc67a402",
@@ -68,7 +71,8 @@
    "locator": "table row \"Date\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-8be850250bf35b29",
@@ -89,7 +93,8 @@
    "locator": "table row \"Paid by\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-f51e19d092febc01",
@@ -110,7 +115,8 @@
    "locator": "table row \"Travel\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-5ccbc1786627ee1f",
@@ -131,7 +137,8 @@
    "locator": "table row \"Tax\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   },
   {
    "fact_id": "fact-f1d07f3eb0885b0b",
@@ -152,7 +159,8 @@
    "locator": "table row \"Total\"",
    "details": {},
    "source": "parser",
-   "unverified_quote": false
+   "unverified_quote": false,
+   "needs_review": false
   }
  ]
 }
