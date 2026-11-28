@@ -106,7 +106,8 @@
         "payee_account_held_by_other",
         "manual_approval_band",
         "unregistered_payee",
-        "self_accepted_tied_supplier"
+        "self_accepted_tied_supplier",
+        "payee_account_tied_to_employee"
       ],
       "coverage": "partial",
       "coverage_note": "a supplier with no registry entry or no real address is not checked",

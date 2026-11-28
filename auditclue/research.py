@@ -1044,7 +1044,8 @@ _CONTROL = "a control weakness (segregation of duties), not a scheme"
 
 _SHELL_DETECTORS = ("fast_payment", "registry_owner_is_employee", "registry_owner_household_or_address",
                     "possible_relative_or_alias", "requester_accepted_no_stores", "payee_account_held_by_other",
-                    "manual_approval_band", "unregistered_payee", "self_accepted_tied_supplier")
+                    "manual_approval_band", "unregistered_payee", "self_accepted_tied_supplier",
+                    "payee_account_tied_to_employee")
 _PRICE_DETECTORS = ("price_drift", "invoice_price_above_standard")
 _PRICE_NOTE = ("invoice unit prices against the item master and the supplier's earlier price, per requester; the ledger "
                "finder needs item and quantity in the memos")
