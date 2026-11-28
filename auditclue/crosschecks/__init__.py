@@ -89,7 +89,7 @@ def run_crosschecks(facts: list[Fact], db, people: PeopleGraph | None) -> list[M
 def mismatches_to_leads(mismatches: list[Mismatch]) -> list[Lead]:
     leads = []
     for m in mismatches:
-        digest = hashlib.sha1(",".join(sorted(m.fact_ids)).encode()).hexdigest()[:10]
+        digest = hashlib.sha1(",".join(sorted(m.fact_ids)).encode(), usedforsecurity=False).hexdigest()[:10]
         pattern = f"crosscheck:{m.check}"
         leads.append(Lead(
             lead_id=f"{pattern}-{digest}", pattern=pattern, entry_ids=list(m.entry_ids),
