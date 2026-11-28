@@ -1,12 +1,21 @@
-import type { CaseSeverity, Hypothesis, Snapshot } from "./contract";
+import type { CaseSeverity, Finding, Hypothesis, NotToBlameRow, Snapshot } from "./contract";
 
 // How the case list groups hypotheses: by what the auditor has to do, findings first. Nothing here
 // changes a state; it only arranges what the snapshot says.
 
-export type CaseGroupId = "ready" | "approved" | "accused" | "strong" | "open" | "cleared" | "withdrawn";
+export type CaseGroupId =
+  | "ready"
+  | "merged"
+  | "approved"
+  | "accused"
+  | "strong"
+  | "open"
+  | "cleared"
+  | "withdrawn";
 
 export const CASE_GROUPS: { id: CaseGroupId; title: string; filter: string; hint: string }[] = [
   { id: "ready", title: "Needs your decision", filter: "Ready", hint: "verified and waiting for review" },
+  { id: "merged", title: "Part of another finding", filter: "Merged", hint: "decided with that person's finding" },
   { id: "approved", title: "Approved", filter: "Approved", hint: "in the tray or authorised, not sent" },
   { id: "accused", title: "Accused", filter: "Accused", hint: "sent" },
   { id: "strong", title: "Strong candidates", filter: "Strong candidate", hint: "never accused automatically" },
@@ -15,11 +24,49 @@ export const CASE_GROUPS: { id: CaseGroupId; title: string; filter: string; hint
   { id: "withdrawn", title: "Withdrawn", filter: "Withdrawn", hint: "recalled" },
 ];
 
+/** The findings whose primary case is this hypothesis: the ones decided here. */
+export const ownFindings = (snapshot: Snapshot, h: Hypothesis): Finding[] =>
+  snapshot.findings.filter((f) => f.hypothesis_id === h.hypothesis_id);
+
+/**
+ * Task 40: the findings of other hypotheses whose accusation also covers this one. The backend merges
+ * a person's ready cases into one finding; every merged case names it in `finding_ids`.
+ */
+export const carriedBy = (snapshot: Snapshot, h: Hypothesis): Finding[] =>
+  (h.finding_ids ?? []).flatMap((id) => {
+    const f = snapshot.findings.find((x) => x.finding_id === id);
+    return f && f.hypothesis_id !== h.hypothesis_id ? [f] : [];
+  });
+
+/** Every finding that covers this hypothesis, its own first. */
+export const findingsCovering = (snapshot: Snapshot, h: Hypothesis): Finding[] => [
+  ...ownFindings(snapshot, h),
+  ...carriedBy(snapshot, h).filter((f) => !ownFindings(snapshot, h).includes(f)),
+];
+
+/** Task 40: the sentences of the covering findings' "Not to blame" that name this person. */
+export function clearedIn(snapshot: Snapshot, h: Hypothesis, personId: string): NotToBlameRow[] {
+  return findingsCovering(snapshot, h).flatMap((f) =>
+    f.person_id === personId ? [] : (f.not_to_blame ?? []).filter((r) => r.person_ids.includes(personId)),
+  );
+}
+
+/**
+ * Task 40: a finding against this person that does not cover this hypothesis: they are the subject
+ * of their own case, never "the trap" here.
+ */
+export function ownCaseElsewhere(snapshot: Snapshot, h: Hypothesis, personId: string): Finding | null {
+  const covering = new Set(findingsCovering(snapshot, h).map((f) => f.finding_id));
+  return snapshot.findings.find((f) => f.person_id === personId && !covering.has(f.finding_id)) ?? null;
+}
+
 export function caseGroup(snapshot: Snapshot, h: Hypothesis): CaseGroupId {
   switch (h.state) {
     case "READY_FOR_REVIEW": {
       // The server records a review at once but moves the hypothesis only at the next export.
-      const findings = snapshot.findings.filter((f) => f.hypothesis_id === h.hypothesis_id);
+      const findings = ownFindings(snapshot, h);
+      // A case merged into another hypothesis's finding has nothing to decide here.
+      if (findings.length === 0 && carriedBy(snapshot, h).length > 0) return "merged";
       if (findings.some((f) => f.authorization || (f.review?.decision === "approved" && f.external_status === "not_accused"))) {
         return "approved";
       }
@@ -116,4 +163,9 @@ export function matchesSearch(snapshot: Snapshot, h: Hypothesis, query: string):
     ].join(" "),
   );
   return words.every((w) => hay.includes(w));
+}
+
+/** Task 40: the case the board opens on: the first in list order that carries its own finding. */
+export function defaultCase(snapshot: Snapshot, ordered: Hypothesis[]): Hypothesis | null {
+  return ordered.find((h) => ownFindings(snapshot, h).length > 0) ?? ordered[0] ?? null;
 }

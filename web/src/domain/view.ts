@@ -1,4 +1,4 @@
-import type { Edge, GraphNode, HiddenLink, Hypothesis, Ref, RunEvent, Snapshot, State } from "./contract";
+import type { Accusation, Edge, Finding, GraphNode, HiddenLink, Hypothesis, Ref, RunEvent, Snapshot, State } from "./contract";
 
 // Display helpers. Nothing here computes scores, severity or states: it only
 // arranges what the snapshot and the run log already say.
@@ -321,4 +321,15 @@ export function scatterZones(hypotheses: Hypothesis[]): { points: number | null;
         ? exposures[mid]
         : (exposures[mid - 1] + exposures[mid]) / 2,
   };
+}
+
+/**
+ * Task 40: whether an accusation's practice result belongs to the finding's current payload. The
+ * backend says so (`sent_payload_current`); an older snapshot without it is judged by the number of
+ * cited entries, which differs when the payload changed after it was sent.
+ */
+export function resultIsCurrent(a: Accusation | undefined, f: Finding): boolean {
+  if (!a?.practice_result) return false;
+  if (a.sent_payload_current != null) return a.sent_payload_current;
+  return a.practice_result.entries_cited === f.accusation.transaction_ids.length;
 }

@@ -85,6 +85,52 @@ describe("locateCsv", () => {
     expect(locateCsv(rows, { type: "field", quote: "…3318" })).toEqual({ header: 0, row: 1, column: 3 });
   });
 
+  // Task 40: the change-history shape: a key/value preamble, a table, then a titled second table.
+  const history = parseCsv(
+    [
+      "Record,Change history about a ledger entry",
+      'Source,"Mockridge Fabrication, Inc."',
+      "Journal entry,GJ-2025-0099001",
+      "Supplier onboarded by,Morgan E. Phantomly (p-99001)",
+      "",
+      "Changed at,Changed by,Record,Record type,Field,Old value,New value",
+      "2025-05-07 17:07,Casey L. Placeholder (p-99002),p-99003,people,record,-,created",
+      "",
+      "HR actions on the employee record",
+      "HR action,Effective on,Amount,Approved by,Reference",
+      "None recorded,-,-,-,-",
+    ].join("\n"),
+  );
+
+  it("marks the cell a field ref names by header_line, row and column, below a preamble", () => {
+    const ref = {
+      type: "field",
+      field: "Changed by",
+      quote: "Casey L. Placeholder (p-99002)",
+      row: 1,
+      row_key: "2025-05-07 17:07",
+      header_line: 5,
+    };
+    expect(locateCsv(history, ref)).toEqual({ header: 5, row: 6, column: 1 });
+    expect(history[6][1]).toBe("Casey L. Placeholder (p-99002)");
+  });
+
+  it("marks a row of the second, titled table by its own header line", () => {
+    expect(locateCsv(history, { type: "field", field: "HR action", row: 1, row_key: "None recorded", header_line: 9 })).toEqual({
+      header: 9,
+      row: 10,
+      column: 0,
+    });
+  });
+
+  it("marks a preamble key's value when the ref names a key above the header", () => {
+    expect(locateCsv(history, { type: "field", field: "Supplier onboarded by", quote: "Morgan E. Phantomly (p-99001)" })).toEqual({
+      header: 5,
+      row: 3,
+      column: 1,
+    });
+  });
+
   it("points at nothing when the reference says there is no matching row", () => {
     expect(locateCsv(rows, { type: "row", row: null, note: "no matching row" })).toEqual({
       header: 0,

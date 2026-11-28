@@ -14,24 +14,44 @@ const VIEWS: [View, string][] = [
   ["graph", "Graph"],
 ];
 
-export function ProfileStrip({ snapshot, mock }: { snapshot: Snapshot; mock?: boolean }) {
+/**
+ * Always on screen: which profile, which dataset and which backend this board is connected to. The
+ * Final is red and spelled out, so it cannot be mistaken for practice (task 35 B1).
+ */
+export function ProfileStrip({ snapshot, backend }: { snapshot: Snapshot; backend: Pick<Backend, "kind" | "address"> }) {
   const practice = snapshot.profile !== "final";
+  const source =
+    backend.kind === "live"
+      ? `backend ${backend.address}`
+      : backend.kind === "snapshot"
+        ? `read-only snapshot ${backend.address}`
+        : backend.address;
   return (
     <div
-      className="flex h-6 flex-none items-center justify-center border-b border-ink text-xs font-semibold uppercase tracking-widest"
+      data-testid="profile-strip"
+      data-profile={practice ? "practice" : "final"}
+      className={`flex flex-none items-center justify-center gap-3 overflow-hidden border-b border-ink px-4 text-xs font-semibold whitespace-nowrap ${
+        practice ? "h-6" : "h-8 text-sm"
+      }`}
       style={
         practice
           ? {
               background: "repeating-linear-gradient(135deg,var(--surface) 0 8px,var(--line) 8px 16px)",
               color: "var(--ink)",
             }
-          : { background: "var(--ink)", color: "var(--surface)" }
+          : { background: "var(--red)", color: "var(--on-red)" }
       }
     >
-      {mock ? "Mock data · " : ""}
-      {practice
-        ? "Practice profile · instant results"
-        : "Final profile · accusations are real · results after the event"}
+      <span className="uppercase tracking-widest">
+        {backend.kind === "mock" ? "Mock data · " : ""}
+        {practice
+          ? "Practice profile · instant results"
+          : "FINAL · accusations are real · results after the event"}
+      </span>
+      <span aria-hidden>|</span>
+      <span className="min-w-0 truncate font-mono normal-case tracking-normal" title={source}>
+        dataset {snapshot.dataset} · {source}
+      </span>
     </div>
   );
 }
@@ -44,7 +64,7 @@ function Culprits({ snapshot }: { snapshot: Snapshot }) {
 
   if (!latest) {
     return (
-      <div className="flex flex-col items-end">
+      <div className="flex flex-none flex-col items-end">
         <Caps>Accusations</Caps>
         <span className="text-base font-semibold">
           {sent === 0
@@ -55,7 +75,7 @@ function Culprits({ snapshot }: { snapshot: Snapshot }) {
     );
   }
   return (
-    <div className="flex items-center gap-3" aria-label={`Culprits found: ${latest.found} of ${latest.culprits}`}>
+    <div className="flex flex-none items-center gap-3" aria-label={`Culprits found: ${latest.found} of ${latest.culprits}`}>
       <div className="flex flex-col items-end">
         <Caps>Culprits found</Caps>
         <span className="text-base font-semibold">
@@ -134,11 +154,12 @@ export function Header({ snapshot, backend, view, onView, onOpenTray }: Props) {
 
   return (
     <>
-      <ProfileStrip snapshot={snapshot} mock={backend.kind === "mock"} />
-      <header className="relative flex h-16 flex-none items-center gap-6 whitespace-nowrap border-b border-line bg-surface px-6">
-        <div className="flex flex-col gap-0.5">
-          <div className="flex items-center gap-2.5">
-            <span className="text-lg font-semibold">{labels.company}</span>
+      <ProfileStrip snapshot={snapshot} backend={backend} />
+      {/* Task 40: only the company block shrinks (its second line truncates); the actions never leave the screen. */}
+      <header className="relative flex h-16 flex-none items-center gap-4 whitespace-nowrap border-b border-line bg-surface px-6 2xl:gap-6">
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="truncate text-lg font-semibold">{labels.company}</span>
             <span
               className="rounded-sm px-2 py-px text-xs font-semibold uppercase tracking-caps"
               style={
@@ -150,7 +171,7 @@ export function Header({ snapshot, backend, view, onView, onOpenTray }: Props) {
               {practice ? "Practice" : "Final"}
             </span>
           </div>
-          <div className="text-sm text-ink3">
+          <div className="truncate text-sm text-ink3">
             {snapshot.dataset}
             {engineText ? (
               <span
@@ -171,7 +192,7 @@ export function Header({ snapshot, backend, view, onView, onOpenTray }: Props) {
           </div>
         </div>
 
-        <nav aria-label="Views" className="flex gap-1 rounded-md border border-line bg-surface2 p-1">
+        <nav aria-label="Views" className="flex flex-none gap-1 rounded-md border border-line bg-surface2 p-1">
           {VIEWS.map(([id, label]) => (
             <button
               key={id}
@@ -187,10 +208,9 @@ export function Header({ snapshot, backend, view, onView, onOpenTray }: Props) {
           ))}
         </nav>
 
-        <div className="flex-1" />
         {/* What the run has paid, always beside what it has found. */}
         <div
-          className="flex flex-col items-end"
+          className="flex flex-none flex-col items-end"
           title={`Our count ${budget.spent}${budget.metered_units != null ? ` · metered by the organisers ${budget.metered_units}` : ""}${
             budget.floor != null ? ` · fewest possible ${budget.floor}` : ""
           } · our ceiling ${budget.cap}`}

@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { ApiError, type Backend } from "@/data/backend";
-import type { Evidence, Finding, HiddenLink, Hypothesis, RunEvent, Snapshot } from "@/domain/contract";
+import { carriedBy, clearedIn, ownCaseElsewhere } from "@/domain/cases";
+import type { Evidence, Finding, HiddenLink, Hypothesis, Ref, RunEvent, Snapshot } from "@/domain/contract";
 import { ACCUSATION_LIMITS, schemeDescription } from "@/domain/schemes";
 import {
   findNode,
@@ -11,6 +12,7 @@ import {
   linkLabel,
   money,
   pointsChange,
+  resultIsCurrent,
   roleLines,
   stateLine,
 } from "@/domain/view";
@@ -28,6 +30,8 @@ export interface PanelActions {
   /** Runs a backend action, then reloads the snapshot (also after a refusal). */
   run: (action: () => Promise<unknown>) => Promise<void>;
   openSource: (target: ViewerTarget) => void;
+  /** Opens another case on the board (a merged case's finding, a person's own case). */
+  select: (hypothesisId: string) => void;
 }
 
 interface Props {
@@ -55,6 +59,8 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
   const change = pointsChange(runlog, h.hypothesis_id);
   const loss = h.severity.verified_loss;
   const findings = snapshot.findings.filter((f) => f.hypothesis_id === h.hypothesis_id);
+  // Task 40: a ready case merged into the person's finding on another hypothesis is decided there.
+  const carriers = findings.length === 0 ? carriedBy(snapshot, h) : [];
   const policies = h.policy_refs.map(
     (id) => snapshot.policies.find((p) => p.policy_id === id) ?? { policy_id: id, value: null, source: "unknown", ref: null },
   );
@@ -127,6 +133,9 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
           </div>
           {findings.map((f) => (
             <Decision key={f.finding_id} snapshot={snapshot} finding={f} backend={backend} review={actions.review} />
+          ))}
+          {carriers.map((f) => (
+            <PartOf key={f.finding_id} snapshot={snapshot} finding={f} select={actions.select} />
           ))}
           {(snapshot.candidates ?? [])
             .filter((c) => c.hypothesis_id === h.hypothesis_id)
@@ -245,18 +254,33 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
           </div>
 
           <div className="flex flex-col gap-7 xl:sticky xl:top-6">
-          <People snapshot={snapshot} hypothesis={h} open={actions.openSource} />
+          <People snapshot={snapshot} hypothesis={h} open={actions.openSource} select={actions.select} />
           <section className="flex flex-col gap-2">
             <SectionTitle
               title="Finding"
               hint="One person held responsible under this hypothesis. Displayed as prepared; nothing here can be edited."
             />
-            {noFindingLines(snapshot, h, findings).map((line) => (
-              <div key={line} className="rounded border border-line bg-surface2 px-3 py-2 text-sm text-ink3">
-                {line}
+            {carriers.map((f) => (
+              <PartOf key={f.finding_id} snapshot={snapshot} finding={f} select={actions.select} />
+            ))}
+            {noFindingLines(snapshot, h, [...findings, ...carriers]).map((line) => (
+              <div
+                key={line.person_id ?? line.text}
+                className="rounded border border-line bg-surface2 px-3 py-2 text-sm text-ink3"
+              >
+                {line.text}
+                {line.own && (
+                  <button
+                    type="button"
+                    onClick={() => actions.select(line.own!.hypothesis_id)}
+                    className="ml-1.5 font-semibold text-ink underline underline-offset-2"
+                  >
+                    see their own case ({line.own.finding_id}) →
+                  </button>
+                )}
               </div>
             ))}
-            {findings.map((f) => (
+            {[...findings, ...carriers].map((f) => (
               <FindingCard key={f.finding_id} finding={f} open={actions.openSource}>
                 <NotToBlame snapshot={snapshot} hypothesis={h} finding={f} open={actions.openSource} />
               </FindingCard>
@@ -294,10 +318,12 @@ function People({
   snapshot,
   hypothesis: h,
   open,
+  select,
 }: {
   snapshot: Snapshot;
   hypothesis: Hypothesis;
   open: (target: ViewerTarget) => void;
+  select: (hypothesisId: string) => void;
 }) {
   const evidence = [...h.supporting_evidence, ...h.counter_evidence];
   return (
@@ -317,17 +343,25 @@ function People({
         {h.persons.map((p) => {
           const node = findNode(snapshot, p.person_id);
           const edge = snapshot.edges.find((e) => e.person_id === p.person_id && e.subject_id === h.subject_id);
-          const state = edge?.state ?? node?.state ?? "UNFLAGGED";
-          const grey = state === "UNFLAGGED";
+          // Task 40: cleared by the accusation text itself, or the subject of their own finding elsewhere.
+          const cleared = clearedIn(snapshot, h, p.person_id);
+          const own = ownCaseElsewhere(snapshot, h, p.person_id);
+          const rawState = edge?.state ?? node?.state ?? "UNFLAGGED";
+          const state = cleared.length > 0 && !own ? "NOT_TO_BLAME" : rawState;
+          const grey = rawState === "UNFLAGGED" || state === "NOT_TO_BLAME";
           const roles = edge ? roleLines(edge.roles) : p.roles.map(humanize);
           const hasFinding = snapshot.findings.some(
             (f) => f.hypothesis_id === h.hypothesis_id && f.person_id === p.person_id,
           );
           // The evidence itself is in the lists on the left; a card says who, in what role, and how far.
-          // The backend's own sentence wins; the generic line is only a fallback.
+          // The accusation's own sentence wins, then the backend's; the generic line is only a fallback,
+          // and never for someone with a finding of their own.
           const note =
+            cleared[0]?.text ??
             p.not_responsible_reason ??
-            (grey && !hasFinding ? "The trap: named on the ledger lines, no finding against them." : "");
+            (rawState === "UNFLAGGED" && !hasFinding && !own
+              ? "The trap: named on the ledger lines, no finding against them."
+              : "");
           const reasons = p.not_responsible_evidence_ids ?? [];
           const links = edge?.hidden_links ?? [];
           return (
@@ -349,10 +383,25 @@ function People({
                   <span className="font-mono whitespace-nowrap">{p.person_id}</span>
                 </div>
               </div>
-              {state !== h.state && (
-                <span className="self-start">
-                  <StateChip state={state} />
+              {state === "NOT_TO_BLAME" ? (
+                <span className="self-start rounded-sm border border-green px-2 py-px text-xs font-semibold text-green">
+                  ✓ Not to blame · per the finding
                 </span>
+              ) : (
+                state !== h.state && (
+                  <span className="self-start">
+                    <StateChip state={state} />
+                  </span>
+                )
+              )}
+              {own && (
+                <button
+                  type="button"
+                  onClick={() => select(own.hypothesis_id)}
+                  className="self-start text-left text-sm font-semibold text-ink underline underline-offset-2"
+                >
+                  Has their own finding ({own.finding_id}): see their own case →
+                </button>
               )}
               <div className="flex flex-col gap-0.5 text-sm">
                 {roles.map((role) => (
@@ -364,11 +413,12 @@ function People({
               ))}
               {note && (
                 <div className="text-sm text-pretty">
-                  {p.not_responsible_reason && <Caps className="block">Why not this person</Caps>}
+                  {(cleared.length > 0 || p.not_responsible_reason) && <Caps className="block">Why not this person</Caps>}
                   {note}
                 </div>
               )}
-              <EvidenceIds ids={reasons} evidence={evidence} open={open} />
+              {cleared[0] && <RefLinks refs={cleared[0].refs} open={open} />}
+              <EvidenceIds ids={cleared.length ? [] : reasons} evidence={evidence} open={open} />
             </div>
           );
         })}
@@ -437,11 +487,32 @@ function NotToBlame({
   open: (target: ViewerTarget) => void;
 }) {
   const evidence = [...h.supporting_evidence, ...h.counter_evidence];
-  const others = h.persons.filter((p) => p.person_id !== f.person_id && p.not_responsible_reason);
-  if (others.length === 0) return null;
+  // Task 40: the accusation's own "Not to blame" sentences come first, one line per person they name.
+  const fromText = (f.not_to_blame ?? []).flatMap((row) =>
+    row.person_ids.filter((id) => id !== f.person_id).map((id) => ({ id, row })),
+  );
+  const named = new Set(fromText.map((x) => x.id));
+  const others = h.persons.filter(
+    (p) => p.person_id !== f.person_id && p.not_responsible_reason && !named.has(p.person_id),
+  );
+  if (others.length === 0 && fromText.length === 0) return null;
   return (
-    <div className="flex flex-col gap-2 border-t border-line px-3 py-2.5">
-      <Caps>Not to blame · the others on these entries</Caps>
+    <div className="flex flex-col gap-2 border-t border-line px-3 py-2.5" data-testid="not-to-blame">
+      <Caps>Not to blame · as the accusation says</Caps>
+      {fromText.map(({ id, row }) => (
+        <div key={`${id}-${row.text}`} className="flex flex-col gap-0.5">
+          <span className="text-sm">
+            <span className="font-semibold">{findNode(snapshot, id)?.label ?? id}</span>
+            {findNode(snapshot, id)?.title && <span className="text-ink3"> · {findNode(snapshot, id)?.title}</span>}
+          </span>
+          <span className="text-sm text-pretty">{row.text}</span>
+          {row.refs.length > 0 ? (
+            <RefLinks refs={row.refs} open={open} />
+          ) : (
+            <span className="text-xs text-ink3">No document is cited for this sentence.</span>
+          )}
+        </div>
+      ))}
       {others.map((p) => (
         <div key={p.person_id} className="flex flex-col gap-0.5">
           <span className="text-sm">
@@ -599,21 +670,33 @@ function Entries(props: { snapshot: Snapshot; hypothesis: Hypothesis; open: (tar
   );
 }
 
-function noFindingLines(snapshot: Snapshot, h: Hypothesis, findings: Finding[]): string[] {
+interface NoFindingLine {
+  text: string;
+  person_id?: string;
+  /** Task 40: this person's own finding on another case. */
+  own?: Finding | null;
+}
+
+function noFindingLines(snapshot: Snapshot, h: Hypothesis, findings: Finding[]): NoFindingLine[] {
   if (!snapshot.labels.person_level) {
-    return ["No finding can be prepared: this dataset has no person-level data."];
+    return [{ text: "No finding can be prepared: this dataset has no person-level data." }];
   }
-  if (h.persons.length === 0) return ["No finding. No person is tied to these entries."];
-  const lines = h.persons
+  if (h.persons.length === 0) return [{ text: "No finding. No person is tied to these entries." }];
+  if (findings.length === 0 && h.state === "CLEARED_FOR_HYPOTHESIS") {
+    return [{ text: "No finding. Counter evidence cleared this hypothesis." }];
+  }
+  return h.persons
     .filter((p) => !findings.some((f) => f.person_id === p.person_id))
     .map((p) => {
       const label = findNode(snapshot, p.person_id)?.label ?? p.person_id;
+      const own = ownCaseElsewhere(snapshot, h, p.person_id);
+      if (own) return { person_id: p.person_id, own, text: `${label}: no finding on this case.` };
+      if (clearedIn(snapshot, h, p.person_id).length > 0) {
+        return { person_id: p.person_id, text: `${label}: not to blame, as the finding says.` };
+      }
       const preparerOnly = p.roles.length === 1 && p.roles[0] === "preparer";
-      return `${label}: no finding.${preparerOnly ? " Preparer only." : ""}`;
+      return { person_id: p.person_id, text: `${label}: no finding.${preparerOnly ? " Preparer only." : ""}` };
     });
-  return findings.length === 0 && h.state === "CLEARED_FOR_HYPOTHESIS"
-    ? ["No finding. Counter evidence cleared this hypothesis."]
-    : lines;
 }
 
 const canReviewLater = (f: Finding, backend: Backend) =>
@@ -663,7 +746,9 @@ function Decision(props: {
     }
   }
 
-  const result = accusation?.practice_result;
+  // Task 40: a result counts for this payload only when it belongs to it.
+  const result = resultIsCurrent(accusation, f) ? accusation?.practice_result : null;
+  const earlier = !result && accusation?.practice_result ? accusation.practice_result : null;
   const auth = f.authorization;
   const doneBox = withdrawn
     ? { text: "Withdrawn · accusation recalled", color: "var(--ink3)", bg: "transparent", strike: true }
@@ -671,10 +756,12 @@ function Decision(props: {
       ? {
           text: `■ Accused · sent${
             accusation?.withdrawal_requested_at
-              ? " · withdrawal requested"
+              ? " · withdrawal requested, sent with the next pipeline run"
               : result
                 ? ` · ${result.correct ? "correct" : "wrong"} · ${result.entries_matched} of ${result.entries_cited} entries matched`
-                : " · result after the event"
+                : earlier
+                  ? ` · result of an earlier version (${earlier.correct ? "correct" : "wrong"}, ${earlier.entries_matched} of ${earlier.entries_cited})`
+                  : " · result after the event"
           }`,
           color: "var(--red)",
           bg: "var(--red-bg)",
@@ -801,6 +888,15 @@ function Decision(props: {
           <label htmlFor={`reason-${f.finding_id}`} className="text-base">
             Reject <strong>{f.finding_id}</strong>. A reason is required.
           </label>
+          {/* Task 40: the server refuses a second decision on a finding in this run (409 already_decided). */}
+          <p role="note" className="max-w-[720px] text-sm font-semibold text-pretty text-red">
+            This cannot be undone in this run: once rejected, {f.finding_id} cannot be approved again here.
+            {auth
+              ? " It is authorised: rejecting it revokes the authorisation, and the pipeline will not send it."
+              : decision === "approved"
+                ? " It leaves the tray."
+                : ""}
+          </p>
           <textarea
             id={`reason-${f.finding_id}`}
             value={reason}
@@ -973,5 +1069,58 @@ function Within({ n, range, unit }: { n: number; range: readonly [number, number
       {n} {n === 1 ? unit.replace(/(ie)?s$/, (m) => (m === "ies" ? "y" : "")) : unit} · allowed {range[0]}–{range[1]}
       {ok ? "" : " · would be rejected"}
     </span>
+  );
+}
+
+/** Task 40: the clearing sources an accusation sentence cites, each opening in the viewer. */
+function RefLinks({ refs, open }: { refs: Ref[]; open: (target: ViewerTarget) => void }) {
+  if (refs.length === 0) return null;
+  return (
+    <div className="flex flex-col items-start gap-0.5">
+      {refs.map((ref) => (
+        <button
+          key={JSON.stringify(ref)}
+          type="button"
+          onClick={() => open({ ref })}
+          className="text-left font-mono text-xs underline underline-offset-2"
+        >
+          {formatRef(ref)} ↗
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Task 40: a ready case merged into the person's finding on another hypothesis: decided there. */
+function PartOf({
+  snapshot,
+  finding: f,
+  select,
+}: {
+  snapshot: Snapshot;
+  finding: Finding;
+  select: (hypothesisId: string) => void;
+}) {
+  const subject = findNode(snapshot, snapshot.hypotheses.find((x) => x.hypothesis_id === f.hypothesis_id)?.subject_id ?? "");
+  return (
+    <div
+      data-testid="part-of"
+      className="flex flex-wrap items-center justify-between gap-3 rounded border-[1.5px] border-ink bg-surface2 px-4 py-3"
+    >
+      <div className="flex min-w-0 flex-col gap-0.5">
+        <span className="text-base font-semibold">Part of the finding on {f.accusation.name}</span>
+        <span className="text-sm text-pretty text-ink2">
+          This case is covered by {f.finding_id}, one accusation for all of {f.accusation.name}&apos;s ready cases.
+          Review, approve or reject it there; nothing is decided here.
+        </span>
+      </div>
+      <button
+        type="button"
+        onClick={() => select(f.hypothesis_id)}
+        className="flex-none rounded-md border-[1.5px] border-ink bg-surface px-3 py-1.5 text-sm font-semibold"
+      >
+        Open the finding{subject?.label ? ` (${subject.label})` : ""} →
+      </button>
+    </div>
   );
 }

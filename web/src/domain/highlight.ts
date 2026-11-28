@@ -117,6 +117,11 @@ export function locateCsv(rows: string[][], ref: Ref | null | undefined): CsvHit
     const i = (rows[header] ?? []).findIndex((c) => loose(c) === loose(ref.field!));
     if (i >= 0) column = i;
   }
+  // Task 40: a key of the preamble above the header (`Supplier onboarded by,<value>`): its value cell.
+  if (row == null && column == null && ref?.type === "field" && ref.field) {
+    const i = rows.findIndex((r, index) => index < header && r.length > 1 && loose(r[0]) === loose(ref.field!));
+    if (i >= 0) return { header, row: i, column: 1 };
+  }
   const value = ref?.quote ?? ref?.document_value;
   if (value && column == null) {
     if (row != null) {

@@ -63,6 +63,16 @@ describe("mock backend", () => {
     expect(s.finding.external_status).toBe("withdrawn");
   });
 
+  it("checks an offline code that is sent, as the server does (task 40)", async () => {
+    const backend = createMockBackend({ profile: "final", twofa: "offline", pipeline: "later" });
+    await backend.review("F-004", "approved");
+    const otp = await backend.requestOtp(["F-004"]);
+    expect(otp.offline_code).toMatch(/^\d+$/);
+    await expect(backend.accuse(["F-004"], "000000")).rejects.toThrow(/403/);
+    const result = await backend.accuse(["F-004"], otp.offline_code!);
+    expect(result.accusations[0].status).toBe("authorized");
+  });
+
   it("skips the code when two-factor is offline", async () => {
     const backend = createMockBackend({ profile: "final", twofa: "offline" });
     await backend.review("F-004", "approved");

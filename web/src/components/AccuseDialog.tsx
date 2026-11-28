@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { AccuseResult, Backend, OtpChallenge } from "@/data/backend";
 import type { Finding, Snapshot } from "@/domain/contract";
-import { findNode, humanize, nextBatch } from "@/domain/view";
+import { findNode, humanize, nextBatch, resultIsCurrent } from "@/domain/view";
 import { ProfileStrip } from "./Header";
 import { smallButton, StateChip } from "./ui";
 
@@ -48,6 +48,8 @@ export function AccuseDialog({ snapshot, backend, run, onClose }: Props) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmWithdraw, setConfirmWithdraw] = useState<string | null>(null);
+  // Task 40: withdrawals this dialog requested (202), shown at once, before the snapshot carries them.
+  const [requested, setRequested] = useState<string[]>([]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -57,7 +59,9 @@ export function AccuseDialog({ snapshot, backend, run, onClose }: Props) {
 
   const findings = ids.flatMap((id) => snapshot.findings.find((f) => f.finding_id === id) ?? []);
   const vonage = otp?.twofa_mode !== "offline";
-  const codeOk = !vonage || /^\d{6}$/.test(code);
+  // Task 40: offline mode also takes the code (the contract checks any code that is sent), so the Final's
+  // code path, a wrong code included, is rehearsed without SMS. It is still not a second factor.
+  const codeOk = /^\d{4,8}$/.test(code);
 
   async function attempt(action: () => Promise<unknown>, then?: () => void) {
     setBusy(true);
@@ -119,7 +123,7 @@ export function AccuseDialog({ snapshot, backend, run, onClose }: Props) {
         onClick={(e) => e.stopPropagation()}
         className="flex max-h-[92%] w-[640px] max-w-[94%] flex-col overflow-hidden rounded-md bg-surface shadow-dialog"
       >
-        <ProfileStrip snapshot={snapshot} mock={backend.kind === "mock"} />
+        <ProfileStrip snapshot={snapshot} backend={backend} />
         <div className="flex items-center justify-between px-5 pt-3.5 pb-1.5">
           <span className="text-lg font-semibold">{title}</span>
           <button type="button" className={smallButton} onClick={onClose}>
@@ -137,10 +141,19 @@ export function AccuseDialog({ snapshot, backend, run, onClose }: Props) {
               practice={practice}
               busy={busy}
               confirming={confirmWithdraw === f.finding_id}
+              requested={requested.includes(f.finding_id)}
               onWithdraw={() => {
                 if (confirmWithdraw !== f.finding_id) return setConfirmWithdraw(f.finding_id);
                 const id = f.accusation_id;
-                if (id) void attempt(() => run(() => backend.withdraw(id)), () => setConfirmWithdraw(null));
+                if (id) {
+                  void attempt(
+                    () => run(() => backend.withdraw(id)),
+                    () => {
+                      setConfirmWithdraw(null);
+                      setRequested((r) => [...r, f.finding_id]);
+                    },
+                  );
+                }
               }}
             />
           ))}
@@ -202,16 +215,26 @@ export function AccuseDialog({ snapshot, backend, run, onClose }: Props) {
                   {otp.offline_code && (
                     <span className="text-sm text-ink2">
                       Offline code <span className="font-mono text-ink">{otp.offline_code}</span>
-                      {otp.expires_at ? ` · expires at ${clock(otp.expires_at)}` : ""}
+                      {otp.expires_at ? ` · expires at ${clock(otp.expires_at)}` : ""} · type it below, as on the
+                      Final; the server checks it against this batch
                     </span>
                   )}
+                  <input
+                    value={code}
+                    onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 8))}
+                    inputMode="numeric"
+                    autoComplete="off"
+                    aria-label="Offline code"
+                    placeholder="······"
+                    className="w-60 rounded-md border-[1.5px] border-ink bg-surface px-3 py-2 font-mono text-3xl tracking-[.4em]"
+                  />
                 </div>
               )}
               <div className="flex items-center gap-3">
                 <button
                   type="button"
                   disabled={!codeOk || busy}
-                  onClick={() => authorize(vonage ? code : null)}
+                  onClick={() => authorize(code)}
                   className="flex-none rounded-md bg-red px-5 py-2.5 text-md font-semibold whitespace-nowrap text-on-red"
                 >
                   Authorize {s(findings.length, "accusation")}
@@ -249,6 +272,8 @@ function Item(props: {
   practice: boolean;
   busy: boolean;
   confirming: boolean;
+  /** This dialog's DELETE was accepted (202); the snapshot may not carry it yet. */
+  requested: boolean;
   onWithdraw: () => void;
 }) {
   const { snapshot, finding: f, practice } = props;
@@ -258,8 +283,11 @@ function Item(props: {
   const sent = f.external_status === "accused";
   const authorization = f.authorization;
   const waiting = !sent && !withdrawn && (!!authorization || /authorized/.test(props.justAuthorized ?? ""));
-  const withdrawalRequested = accusation?.withdrawal_requested_at;
-  const result = accusation?.practice_result;
+  const withdrawalRequested = accusation?.withdrawal_requested_at ?? (props.requested ? new Date().toISOString() : null);
+  // Task 40: a result is shown as this payload's only when it belongs to it.
+  const anyResult = accusation?.practice_result;
+  const result = anyResult && resultIsCurrent(accusation, f) ? anyResult : null;
+  const earlier = anyResult && !result ? anyResult : null;
   const line = withdrawn ? "var(--line2)" : sent ? "var(--red)" : "var(--orange)";
   const good = result?.correct === true;
   // The offline label comes from the authorisation (or the 202), not from accusations[].twofa_mode.
@@ -299,41 +327,55 @@ function Item(props: {
           className="flex items-center gap-3.5 border-t-[1.5px] px-3 py-2.5"
           style={{
             borderColor: line,
-            background: withdrawn ? "transparent" : result ? (good ? "var(--green-bg)" : "var(--red-bg)") : "var(--surface2)",
+            background:
+              withdrawn || withdrawalRequested ? "transparent" : result ? (good ? "var(--green-bg)" : "var(--red-bg)") : "var(--surface2)",
           }}
         >
           <div className="flex flex-1 flex-col gap-px">
             <span
               className="text-md font-semibold"
-              style={{ color: withdrawn ? "var(--ink3)" : result ? (good ? "var(--green)" : "var(--red)") : "var(--ink)" }}
+              style={{
+                color:
+                  withdrawn || (sent && withdrawalRequested)
+                    ? "var(--ink)"
+                    : result
+                      ? good
+                        ? "var(--green)"
+                        : "var(--red)"
+                      : "var(--ink)",
+              }}
             >
               {withdrawn
                 ? "Withdrawn"
-                : result
-                  ? good
-                    ? "✓ Correct"
-                    : "✕ Wrong"
-                  : sent
-                    ? withdrawalRequested
-                      ? "Sent · withdrawal requested"
-                      : "Sent · result after the event"
-                    : waiting
-                      ? "Authorized — waiting to send"
-                      : "Approved · not yet authorized"}
+                : sent && withdrawalRequested
+                  ? "Withdrawal requested — sent with the next pipeline run"
+                  : result
+                    ? good
+                      ? "✓ Correct"
+                      : "✕ Wrong"
+                    : sent
+                      ? earlier
+                        ? "Sent · result of an earlier version"
+                        : "Sent · result after the event"
+                      : waiting
+                        ? "Authorized — waiting to send"
+                        : "Approved · not yet authorized"}
             </span>
             <span className="text-sm text-ink2">
               {withdrawn
                 ? "The accusation was recalled."
-                : result
-                  ? (result.message ??
-                    `Entries matched: ${result.entries_matched} of ${result.entries_cited} cited · culprits found so far: ${result.found} of ${result.culprits} · ${result.wrong} wrong`)
-                  : sent
-                    ? withdrawalRequested
-                      ? `Requested at ${clock(withdrawalRequested)}. The pipeline withdraws it.`
-                      : "You can withdraw until the event closes."
-                    : waiting
-                      ? `The pipeline sends it; the accused state arrives in a later snapshot.${twofa ? ` ${twofa}` : ""}`
-                      : ""}
+                : sent && withdrawalRequested
+                  ? `Requested at ${clock(withdrawalRequested)}. The pipeline withdraws it at the organisers; the status changes after that run.`
+                  : result
+                    ? (result.message ??
+                      `Entries matched: ${result.entries_matched} of ${result.entries_cited} cited · culprits found so far: ${result.found} of ${result.culprits} · ${result.wrong} wrong`)
+                    : earlier
+                      ? `Result of an earlier version: ${earlier.correct ? "correct" : "wrong"}, ${earlier.entries_matched} of ${earlier.entries_cited} cited entries matched. The text above is the current one and differs from what was sent.`
+                      : sent
+                        ? "You can withdraw until the event closes."
+                        : waiting
+                          ? `The pipeline sends it; the accused state arrives in a later snapshot.${twofa ? ` ${twofa}` : ""}`
+                          : ""}
             </span>
           </div>
           {!practice && sent && !withdrawn && !withdrawalRequested && (

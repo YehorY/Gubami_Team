@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ApiError, backendFromLocation, forgetToken, type Backend } from "@/data/backend";
-import { orderCases } from "@/domain/cases";
+import { ApiError, backendFromLocation, backendKey, forgetToken, type Backend } from "@/data/backend";
+import { defaultCase, orderCases } from "@/domain/cases";
 import type { RunEvent, Snapshot } from "@/domain/contract";
 import { buildSteps } from "@/domain/view";
 import { AccuseDialog } from "./AccuseDialog";
@@ -21,22 +22,33 @@ const urlParam = (key: string) =>
   typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get(key);
 
 /** The start screen, keeping the backend address so the auditor only re-enters the token. */
-function startScreenUrl(): string {
+function startScreenUrl(backend: Backend): string {
   const params = new URLSearchParams();
-  const api = urlParam("api");
-  if (api) params.set("api", api);
+  if (backend.kind === "live") params.set("api", backend.address);
   params.set("reason", "unauthorized");
   return `/?${params}`;
 }
 
-export function App() {
+/**
+ * The board for the backend the address names. The address is read from the router, not from
+ * `window.location`: right after the start screen's `router.push` the window still shows the start
+ * page's query, and the board would fall back to the build-time backend (task 35 B1). A new backend
+ * address mounts a new board, so nothing from the old backend is shown under the new one.
+ */
+export function Board() {
+  const params = useSearchParams();
+  const key = backendKey(params.toString());
+  return <App key={key} backendSearch={key} initialCase={params.get("case")} />;
+}
+
+export function App({ backendSearch, initialCase }: { backendSearch: string; initialCase: string | null }) {
   const [backend] = useState<Backend | null>(() =>
-    typeof window === "undefined" ? null : backendFromLocation(window.location.search),
+    typeof window === "undefined" ? null : backendFromLocation(backendSearch),
   );
   const [data, setData] = useState<{ snapshot: Snapshot; runlog: RunEvent[] } | null>(null);
   const [error, setError] = useState<string | null>(null);
   // The case on screen stays put while the run reorders the list; it lives in the URL (?case=, ?view=).
-  const [selectedId, setSelectedId] = useState<string | null>(() => urlParam("case"));
+  const [selectedId, setSelectedId] = useState<string | null>(() => initialCase);
   const [stepIndex, setStepIndex] = useState<number | null>(null);
   const [source, setSource] = useState<ViewerTarget | null>(null);
   const [trayOpen, setTrayOpen] = useState(false);
@@ -55,18 +67,20 @@ export function App() {
         const loaded = await backend.load();
         setData(loaded);
         setError(null);
-        // Pin the first case the list shows (the strongest ready case), once.
+        // Pin the first case that carries a finding (the strongest ready one), once.
         setSelectedId(
-          (prev) => prev ?? orderCases(loaded.snapshot, loaded.snapshot.hypotheses)[0]?.hypothesis_id ?? null,
+          (prev) =>
+            prev ??
+            defaultCase(loaded.snapshot, orderCases(loaded.snapshot, loaded.snapshot.hypotheses))?.hypothesis_id ??
+            null,
         );
       } catch (e) {
         if (e instanceof ApiError && e.status === 401) {
           // contract: on 401 go back to the start screen, and stop asking.
           stopped.current = true;
           // The stored token was refused: drop it, so it is neither offered again nor resent.
-          const api = urlParam("api") ?? process.env.NEXT_PUBLIC_API_URL?.trim();
-          if (api) forgetToken(api);
-          window.location.assign(startScreenUrl());
+          if (backend.kind === "live") forgetToken(backend.address);
+          window.location.assign(startScreenUrl(backend));
           return;
         }
         setError(e instanceof Error ? e.message : String(e));
@@ -142,8 +156,15 @@ export function App() {
     review: (id, decision, reason, fingerprint) => run(() => backend.review(id, decision, reason, fingerprint)),
     run,
     openSource: setSource,
+    select: (id) => {
+      setSelectedId(id);
+      setView("cases");
+    },
   };
   const end = runlog.find((e) => e.type === "run_end");
+  // The replay opens on the last step that concerns a hypothesis, not on a trailing manual request (task 40).
+  const lastWithHypothesis = steps.findLastIndex((st) => st.hypothesisIds.some(Boolean));
+  const lastWithHypothesisOrEnd = lastWithHypothesis >= 0 ? lastWithHypothesis : steps.length - 1;
   const live = backend.kind === "live" && !end;
 
   return (
@@ -199,7 +220,7 @@ export function App() {
         live={live}
         stopReason={typeof end?.stop_reason === "string" ? end.stop_reason : null}
         spent={snapshot.budget.spent}
-        current={Math.min(stepIndex ?? steps.length - 1, steps.length - 1)}
+        current={Math.min(stepIndex ?? lastWithHypothesisOrEnd, steps.length - 1)}
         onStep={setStepIndex}
       />
       {source && <DocViewer snapshot={snapshot} backend={backend} target={source} onClose={closeSource} />}

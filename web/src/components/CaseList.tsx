@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Hypothesis, Snapshot } from "@/domain/contract";
-import { caseGroup, CASE_GROUPS, matchesSearch, orderBySeriousness, severityOf, type CaseGroupId } from "@/domain/cases";
+import { carriedBy, caseGroup, CASE_GROUPS, matchesSearch, orderBySeriousness, severityOf, type CaseGroupId } from "@/domain/cases";
 import { findNode, humanize, money } from "@/domain/view";
 import { BandChip, Caps, StateChip } from "./ui";
 
@@ -137,6 +137,12 @@ export function CaseList({ snapshot, hypotheses, selectedId, onSelect }: Props) 
                   {humanize(h.scheme)} · <span className="font-mono">{h.hypothesis_id}</span>
                   {people.length > 0 && <span className="text-ink"> · {people.join(", ")}</span>}
                 </span>
+                {groupOf.get(h.hypothesis_id) === "merged" &&
+                  carriedBy(snapshot, h).map((f) => (
+                    <span key={f.finding_id} className="text-xs font-semibold text-ink">
+                      Part of the finding on {f.accusation.name} ({f.finding_id})
+                    </span>
+                  ))}
                 <span className="line-clamp-2 text-sm text-pretty text-ink2">{strongestReason(h)}</span>
                 <span className="mt-0.5 flex items-center justify-between gap-3">
                   <span className="flex items-center gap-1.5">

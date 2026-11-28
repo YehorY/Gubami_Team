@@ -147,7 +147,16 @@ export function LookupBox({ backend }: { backend: Backend }) {
         setOutcome({ kind: "blocked", message: e.message, rule: typeof e.details?.rule === "string" ? e.details.rule : null });
       } else {
         if (e instanceof ApiError && e.status === 429) setRetryAt(Date.now() + 10_000);
-        setOutcome({ kind: "note", message: e instanceof Error ? e.message : String(e) });
+        // Task 40: a server without a research key says so plainly, not with its configuration detail.
+        const unavailable = e instanceof ApiError && (e.code === "research_unavailable" || e.status === 503);
+        setOutcome({
+          kind: "note",
+          message: unavailable
+            ? "Research is not configured on this server. Nothing was searched; the case is unchanged."
+            : e instanceof Error
+              ? e.message
+              : String(e),
+        });
       }
     } finally {
       setBusy(false);

@@ -150,6 +150,19 @@ export interface Hypothesis {
   /** Task 25: one plain sentence per scheme value. */
   scheme_description?: string;
   delegation_refs?: string[];
+  /**
+   * Task 40: the findings whose accusation covers a ready case of this hypothesis. A person's ready
+   * cases are merged into one finding, whose `hypothesis_id` is the primary case; every other case it
+   * covers points to it here.
+   */
+  finding_ids?: string[];
+}
+
+/** Task 40: one sentence of the accusation's "Not to blame:" line, the staff it names and its sources. */
+export interface NotToBlameRow {
+  text: string;
+  person_ids: string[];
+  refs: Ref[];
 }
 
 export interface DocumentRecord {
@@ -198,6 +211,10 @@ export interface Finding {
   promotion?: { promoted_by: string; reason: string; at: string; case_fingerprint: string } | null;
   /** Task 25: how serious this one case is. */
   severity?: CaseSeverity | null;
+  /** Task 37: the person acted on a superior's written instruction; review who is responsible. */
+  review_notes?: string[];
+  /** Task 40: who the accusation text clears, sentence by sentence, with the sources it cites. */
+  not_to_blame?: NotToBlameRow[];
 }
 
 /** Task 25 (`findings[].severity`, `candidates[].severity`), computed by the adapter; no LLM. */
@@ -272,6 +289,8 @@ export interface Accusation {
   practice_result: PracticeResult | null;
   /** API overlay: a withdrawal was requested for this sent accusation. */
   withdrawal_requested_at?: string | null;
+  /** Task 40: on a sent or withdrawn accusation, whether the payload sent is the finding's current one. */
+  sent_payload_current?: boolean;
 }
 
 export interface Snapshot {

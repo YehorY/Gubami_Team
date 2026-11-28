@@ -94,6 +94,8 @@ export interface EngineView {
 /** Everything the UI needs from the investigation backend (contract §5 and API_CONTRACT.md). */
 export interface Backend {
   kind: "mock" | "live" | "snapshot";
+  /** What the board is connected to, shown on screen at all times: the API base, the snapshot URL, or "sample data". */
+  address: string;
   /** True when review and accusation actions are unavailable. */
   readOnly: boolean;
   load(): Promise<{ snapshot: Snapshot; runlog: RunEvent[] }>;
@@ -178,6 +180,17 @@ export function forgetToken(base: string): void {
  * otherwise the mock, with `?profile=final` and `?twofa=offline` to rehearse
  * the final flow, and `?send=later` to see authorised findings wait for the pipeline.
  */
+/** The query parameters that choose the backend; `?case=`, `?view=` and `?reason=` do not. */
+export const BACKEND_PARAMS = ["api", "golden", "snapshot", "runlog", "mock", "profile", "twofa", "send"] as const;
+
+/** Only the backend-choosing part of a query string, in a stable order: a new value means a new backend. */
+export function backendKey(search: string): string {
+  const params = new URLSearchParams(search);
+  const kept = new URLSearchParams();
+  for (const key of BACKEND_PARAMS) for (const value of params.getAll(key)) kept.append(key, value);
+  return kept.toString();
+}
+
 export function backendFromLocation(search: string): Backend {
   const params = new URLSearchParams(search);
   const api = params.get("api");
@@ -292,6 +305,7 @@ export function createHttpBackend(base: string, token: string | null = null): Ba
   let runId: string | null = null;
   return {
     kind: "live",
+    address: root,
     readOnly: false,
     async load() {
       const after = events.length ? events[events.length - 1].seq : 0;
@@ -388,6 +402,7 @@ export function createSnapshotBackend(
   };
   return {
     kind: "snapshot",
+    address: snapshotUrl,
     readOnly: true,
     async load() {
       const snapshot = (await (await send(snapshotUrl)).json()) as Snapshot;
@@ -484,6 +499,7 @@ export function createMockBackend(
 
   return {
     kind: "mock",
+    address: "sample data (no backend)",
     readOnly: false,
     async load() {
       for (const f of snapshot.findings) f.fingerprint = mockFingerprint(f);
@@ -531,6 +547,8 @@ export function createMockBackend(
       if (otpCode && otp && otp.ids.join() !== findingIds.join()) {
         fail(403, "otp_batch_mismatch", "The code was issued for a different batch. Ask for a new code.");
       }
+      // A code that is sent is always checked, offline too (API_CONTRACT.md §5).
+      if (otpCode && otp?.code && otpCode !== otp.code) fail(403, "otp_wrong", "403: wrong one-time code");
       otp = null;
       const batchId = `batch_${Date.now().toString(36)}`;
       const at = new Date().toISOString().replace(/\.\d+Z$/, "Z");
