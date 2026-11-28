@@ -28,7 +28,11 @@ Field conventions:
   parser and Gemini disagree about it (both versions are kept, each with `needs_review=True`; the
   reason is in the cache's `parse_warnings`). A consumer treats a fact as established only when
   `not fact.needs_review and not fact.unverified_quote`, and a person link as established only when,
-  in addition, `fact.resolution in ("id", "name")`.
+  in addition, `fact.resolution in ("id", "name")`. In a PDF about one employee (a payslip), the facts
+  the parser attributes to that employee (amounts, fields carrying the document's `Person ID`) also
+  carry `needs_review` until reconciliation has confirmed the employee.
+- Parser and Gemini facts are reconciled from Gemini's stored reading of the document (the cache's
+  `llm_reading`), so a new reader version re-reconciles without a new Gemini call.
 - `details` holds the whole table row (header -> normalised cell) for facts taken from a table,
   or extra context (message subject, address lines).
 """

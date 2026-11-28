@@ -892,23 +892,6 @@ def test_person_reference_names_of_any_shape(tmp_path):
     assert sorted(f.person_id for f in csv_facts if f.label == "Reviewed by") == ["p-00002", "p-00005"]
 
 
-def test_reused_llm_fact_that_no_longer_verifies_leaves_the_document_pending(tmp_path, monkeypatch):
-    doc = fixture_doc("entry_correspondence-21317")
-    llm = FakeLlm([{"kind": "statement", "subject_name": "Nico D. Garfield", "quote": "Keyed in error on my side.",
-                    "value": "admits a keying error", "message_index": 2}])
-    read_document(doc, PEOPLE, llm, cache_dir=tmp_path)
-    path = tmp_path / f"{doc.document_id}.json"
-    cached = json.loads(path.read_text())
-    for raw in cached["facts"]:
-        if raw["source"] == "llm":
-            raw["quote"] = "words that are not in the document"
-    path.write_text(json.dumps(cached))
-    monkeypatch.setattr(reader, "READER_VERSION", reader.READER_VERSION + 1)
-    read_document(doc, PEOPLE, None, cache_dir=tmp_path)
-    assert json.loads(path.read_text())["llm_pending"] is True
-
-
-
 # --- fix round 3: every PDF reconciled under strict agreement; parser fixes -------------------
 
 PAY_P = " " * 67
@@ -1027,6 +1010,7 @@ def test_old_cache_without_llm_steps_counts_as_not_reconciled(tmp_path):
     cached = json.loads(path.read_text())
     cached["reader_version"] = 2
     cached.pop("llm_steps")
+    cached.pop("llm_reading")  # caches older than v5 had no stored reading
     path.write_text(json.dumps(cached))
     facts, cached = facts_and_cache(tmp_path, doc)
     assert cached["llm_pending"] is True
@@ -1053,3 +1037,385 @@ def test_a_bare_name_under_an_unlisted_label_is_not_attributed_to_the_employee(t
     facts = read_document(fake_pdf(tmp_path, monkeypatch, "payslip-13.pdf", text), STAFF, None)
     approver = only(facts, "field", label="Approver 2")
     assert approver.value == "Bob C. Sample" and approver.person_id is None and approver.subject_name is None
+
+
+# --- task 6b: mixed-case owner tables, issuer blocks, stored Gemini readings, concurrency -----
+
+def test_mixed_case_registry_headings_give_owners_and_directors():
+    for part, entity, name, role in (
+            ("registry_extract-REG-99242942", "Ostside Realty", "Diego J. Elmstead", "manager"),
+            ("registry_extract-REG-56196554", "Braxway Resources Co", "Fatima R. Radcombe", "director")):
+        facts = read_document(fixture_doc(part), PEOPLE, None)
+        owner = only(facts, "owner_of", subject_name=name)
+        assert (owner.value, owner.counterparty) == ("100 percent", entity), part
+        director = only(facts, "director", subject_name=name)
+        assert (director.value, director.counterparty) == (role, entity), part
+
+
+def test_mixed_case_heading_is_found_by_layout_not_by_word_list(tmp_path, monkeypatch):
+    text = ("            REGISTRAR OF COMPANIES\n\nENTITY                                    Acme Co\n\n"
+            "STATUS                                    active\n\n"
+            "Persons holding shares\n\n"  # not a word the old upper-case rule knew, and mixed case
+            + "  " + "NAME".ljust(60) + "HOLDING".ljust(40) + "SINCE\n\n"
+            + "  " + "Ann B. Example".ljust(60) + "60 percent".ljust(40) + "23 Mar 2021\n\n"
+            "Board of directors\n\n"
+            + "  " + "NAME".ljust(60) + "ROLE".ljust(40) + "APPOINTED ON\n\n"
+            + "  " + "Bob C. Sample".ljust(60) + "director".ljust(40) + "23 Mar 2021\n")
+    facts = read_document(fake_pdf(tmp_path, monkeypatch, "registry_extract-REG-20.pdf", text), STAFF, None)
+    assert only(facts, "director", subject_name="Bob C. Sample").value == "director"
+    # "Persons holding shares" titles the table; no ownership word list knows "shares", so no owner
+    # is invented, but the title is kept on the rows
+    assert any('"Persons holding shares"' in f.locator for f in facts)
+
+
+def test_contract_signatories_under_labels_with_a_comma():
+    facts = read_document(fixture_doc("contract_file-customer-000389"), PEOPLE, None)
+    signed = {f.label: f.subject_name for f in facts if f.kind == "party" and (f.label or "").startswith("Signed")}
+    assert signed == {"Signed for Anron Manufacturing, Inc.": "Mateo Y. Thornley",
+                      "Signed for Monstone Deep Space Mining Corp": "Nico R. Bradman"}
+    assert only(facts, "field", label="Billing").value == "in advance of delivery"
+    assert only(facts, "date", label="SIGNED ON").value == "2024-09-17"
+    assert not [f for f in facts if f.kind == "line" and "Signed" in (f.value or "")]
+
+
+def test_signatories_and_mixed_case_owners_agree_with_the_recorded_gemini_reading(tmp_path):
+    cases = [
+        ("registry_extract-REG-99242942", [
+            {"kind": "owner_of", "subject_name": "Diego J. Elmstead", "value": "100 percent",
+             "quote": "Diego J. Elmstead 100 percent 23 Sep 2016"},
+            {"kind": "director", "subject_name": "Diego J. Elmstead", "value": "manager",
+             "quote": "Diego J. Elmstead manager 23 Sep 2016"}]),
+        ("contract_file-customer-000389", [
+            {"kind": "party", "label": "Signed for Anron Manufacturing, Inc.", "subject_name": "Mateo Y. Thornley",
+             "quote": "Signed for Anron Manufacturing, Inc. Mateo Y. Thornley"},
+            {"kind": "party", "label": "Signed for Monstone Deep Space Mining Corp", "subject_name": "Nico R. Bradman",
+             "quote": "Signed for Monstone Deep Space Mining Corp Nico R. Bradman"}]),
+    ]
+    for part, reading in cases:
+        facts = read_document(fixture_doc(part), PEOPLE, FakeLlm(reading), cache_dir=tmp_path / part)
+        for item in reading:
+            agreed = [f for f in facts if f.kind == item["kind"] and f.subject_name == item["subject_name"]
+                      and not f.needs_review]
+            assert len(agreed) == 1 and agreed[0].source == "parser", (part, item)
+            assert not [f for f in facts if f.source == "llm" and f.subject_name == item["subject_name"]]
+
+
+def test_issuer_registry_number_comes_from_the_sender_block_never_the_buyer():
+    issuer = only(read_document(fixture_doc("supplier_invoice-28949"), PEOPLE, None), "issuer")
+    assert (issuer.subject_name, issuer.value) == ("Paxbridge Legal Services Co", "REG-33565915")
+    assert not issuer.needs_review
+    issuer = only(read_document(fixture_doc("supplier_invoice-14650"), PEOPLE, None), "issuer")
+    assert (issuer.subject_name, issuer.value) == ("Corbridge Actuators Co", "REG-31070918")
+    assert not issuer.needs_review
+
+
+SWAPPED_INVOICE = (
+    " " * 50 + "Swanfield Tools Ltd\n"
+    + " " * 50 + "INVOICE R-1\n\n"
+    + "BILL TO".ljust(50) + "FROM\n"
+    + "Buyer Holdings Inc".ljust(50) + "12 Mill Road\n"
+    + "1 High Street".ljust(50) + "Tolland\n"
+    + "REG-22222222".ljust(50) + "REG-11111111\n\n"
+    + "Date".ljust(20) + "2025-09-01\n"
+    + "Purchase order".ljust(20) + "PO-1\n")
+
+
+def test_issuer_block_found_when_the_blocks_are_swapped(tmp_path, monkeypatch):
+    facts = read_document(fake_pdf(tmp_path, monkeypatch, "supplier_invoice-1.pdf", SWAPPED_INVOICE), STAFF, None)
+    issuer = only(facts, "issuer")
+    assert (issuer.subject_name, issuer.value) == ("Swanfield Tools Ltd", "REG-11111111")
+    assert not issuer.needs_review
+
+
+def test_buyer_registry_number_is_never_attached_to_the_issuer(tmp_path, monkeypatch):
+    text = ("Swanfield Tools Ltd\n\n"
+            + "BILL TO\nBuyer Holdings Inc\n1 High Street\n\nREG-22222222\n\n"
+            + "Date".ljust(20) + "2025-09-01\n" + "Purchase order".ljust(20) + "PO-1\n")
+    facts = read_document(fake_pdf(tmp_path, monkeypatch, "supplier_invoice-2.pdf", text), STAFF, None)
+    issuer = only(facts, "issuer")
+    assert issuer.subject_name == "Swanfield Tools Ltd" and issuer.value != "REG-22222222"
+    # the same number written again under the letterhead: never the supplier's; the block is unclear
+    text = ("Swanfield Tools Ltd".ljust(50) + "BILL TO\n" + "REG-22222222".ljust(50) + "Buyer Holdings Inc\n"
+            + " " * 50 + "REG-22222222\n\n" + "Date".ljust(20) + "2025-09-01\n" + "Purchase order".ljust(20) + "PO-1\n")
+    facts = read_document(fake_pdf(tmp_path, monkeypatch, "supplier_invoice-3.pdf", text), STAFF, None)
+    issuer = only(facts, "issuer")
+    assert issuer.subject_name == "Swanfield Tools Ltd" and issuer.value != "REG-22222222" and issuer.needs_review
+
+
+def test_pending_payslip_fields_need_review_until_the_employee_is_confirmed(tmp_path):
+    doc = fixture_doc("payslip-12322")
+    facts = read_document(doc, PEOPLE, None, cache_dir=tmp_path / "a")
+    attributed = [f for f in facts if f.person_id == "p-00317" and f.kind != "employee"]
+    assert len(attributed) >= 10 and all(f.needs_review for f in attributed)
+    confirmed = FakeLlm([{"kind": "employee", "subject_name": "Elena D. Halwood", "quote": "Elena D. Halwood"}])
+    facts = read_document(doc, PEOPLE, confirmed, cache_dir=tmp_path / "b")
+    assert not only(facts, "employee", source="parser").needs_review
+    gross = only(facts, "amount", label="Gross pay")
+    assert gross.person_id == "p-00317" and not gross.needs_review
+    unconfirmed = FakeLlm([{"kind": "employee", "subject_name": "Someone Else", "quote": "Elena D. Halwood"}])
+    facts = read_document(doc, PEOPLE, unconfirmed, cache_dir=tmp_path / "c")
+    assert only(facts, "amount", label="Gross pay").needs_review
+
+
+# item 4: Gemini's reading is stored; reconciliation is a pure function of parser output and reading
+
+REG_NAMES = ("Laura C. Halby", "Maria J. Winmore", "Tariq W. Cromworth")
+
+
+def test_version_bump_keeps_established_facts_without_an_llm_call(tmp_path, monkeypatch):
+    doc = fixture_doc("registry_extract-REG-12480740")
+    llm = FakeLlm([{"kind": "owner_of", "subject_name": n, "quote": n} for n in REG_NAMES])
+    llm.model = "fake-model-1"
+    first, cached = facts_and_cache(tmp_path, doc, llm)
+    reading = cached["llm_reading"]["document"]
+    assert reading["model"] == "fake-model-1" and reading["read_at"] and reading["sha256"] == reader._sha256(doc.path)
+    assert len(reading["facts"]) == 3
+    assert all(not f.needs_review for f in first if f.kind == "owner_of")
+    monkeypatch.setattr(reader, "READER_VERSION", reader.READER_VERSION + 1)
+    again, cached = facts_and_cache(tmp_path, doc, ExplodingLlm())
+    assert again == first and cached["reader_version"] == reader.READER_VERSION and not cached["llm_pending"]
+    monkeypatch.setattr(reader, "READER_VERSION", reader.READER_VERSION + 1)
+    offline, cached = facts_and_cache(tmp_path, doc, None)
+    assert offline == first and len(llm.calls) == 1
+
+
+def test_changed_parser_output_is_reconciled_again_against_the_stored_reading(tmp_path, monkeypatch):
+    two = REG_HEAD + "\n" + reg_row("Laura C. Halby", "Treasurer", "33 percent", "23 Mar 2021") + "\n"
+    three = two + reg_row("Bob C. Sample", "Treasurer", "34 percent", "23 Mar 2021") + "\n"
+    doc = fake_pdf(tmp_path, monkeypatch, "registry_extract-REG-30.pdf", two)  # an older parser misses Bob's row
+    llm = FakeLlm([{"kind": "owner_of", "subject_name": n, "quote": n} for n in ("Laura C. Halby", "Bob C. Sample")])
+    facts, _ = facts_and_cache(tmp_path, doc, llm)
+    assert [f.source for f in facts if f.subject_name == "Bob C. Sample"] == []  # quote not in this text: dropped
+    monkeypatch.setattr(reader, "pdf_pages", lambda path: [three])  # the parser improves
+    monkeypatch.setattr(reader, "READER_VERSION", reader.READER_VERSION + 1)
+    facts, cached = facts_and_cache(tmp_path, doc, ExplodingLlm())
+    bob = only(facts, "owner_of", subject_name="Bob C. Sample")
+    assert bob.source == "parser" and not bob.needs_review and not cached["llm_pending"]
+    assert len(llm.calls) == 1
+
+
+def test_changed_bytes_need_a_new_reading(tmp_path):
+    doc = blank_pdf_doc(tmp_path)
+    llm = FakeLlm([{"kind": "amount", "label": "Total", "quote": "Total 5.00", "value": "5.00"}])
+    read_document(doc, PEOPLE, llm, cache_dir=tmp_path / "facts")
+    doc.path.write_bytes(doc.path.read_bytes() + b"\n%changed")
+    _, cached = facts_and_cache(tmp_path, doc, None)
+    assert cached["llm_pending"] is True and "document" not in cached.get("llm_reading", {})
+
+
+def v4_cache(tmp_path, doc, llm, people=STAFF):
+    """A reader-v4 cache: facts and llm_steps, no stored reading."""
+    _, cached = facts_and_cache(tmp_path, doc, llm, people=people)
+    cached.pop("llm_reading")
+    cached.pop("llm_error", None)
+    cached["reader_version"] = 4
+    (tmp_path / "facts" / f"{doc.document_id}.json").write_text(json.dumps(cached))
+    return cached
+
+
+def test_v4_cache_of_a_reconciled_pdf_is_marked_for_one_new_reading(tmp_path):
+    doc = fixture_doc("registry_extract-REG-12480740")
+    v4_cache(tmp_path, doc, FakeLlm([{"kind": "owner_of", "subject_name": n, "quote": n} for n in REG_NAMES]))
+    facts, cached = facts_and_cache(tmp_path, doc, None)
+    assert cached["llm_pending"] is True and all(f.needs_review for f in facts if f.kind == "owner_of")
+    llm = FakeLlm([{"kind": "owner_of", "subject_name": n, "quote": n} for n in REG_NAMES])
+    facts, cached = facts_and_cache(tmp_path, doc, llm)
+    assert len(llm.calls) == 1 and not cached["llm_pending"] and "document" in cached["llm_reading"]
+
+
+def test_v4_cache_of_message_statements_is_migrated_without_a_call(tmp_path):
+    doc = fixture_doc("entry_correspondence-21317")
+    statement = {"kind": "statement", "subject_name": "Nico D. Garfield", "quote": "Keyed in error on my side.",
+                 "value": "admits a keying error", "message_index": 2}
+    before = v4_cache(tmp_path, doc, FakeLlm([statement]), people=PEOPLE)
+    facts, cached = facts_and_cache(tmp_path, doc, ExplodingLlm(), people=PEOPLE)
+    assert only(facts, "statement").quote == "Keyed in error on my side." and not cached["llm_pending"]
+    assert cached["llm_reading"]["messages"]["reconstructed"] is True
+    assert [f for f in cached["facts"] if f["source"] == "llm"] == [f for f in before["facts"] if f["source"] == "llm"]
+
+
+def test_stored_reading_quote_not_in_the_text_is_dropped_without_a_call(tmp_path, monkeypatch):
+    doc = fixture_doc("entry_correspondence-21317")
+    llm = FakeLlm([{"kind": "statement", "subject_name": "Nico D. Garfield", "quote": "Keyed in error on my side.",
+                    "value": "admits a keying error", "message_index": 2}])
+    read_document(doc, PEOPLE, llm, cache_dir=tmp_path / "facts")
+    path = tmp_path / "facts" / f"{doc.document_id}.json"
+    cached = json.loads(path.read_text())
+    cached["llm_reading"]["messages"]["facts"][0]["quote"] = "words that are not in the document"
+    path.write_text(json.dumps(cached))
+    monkeypatch.setattr(reader, "READER_VERSION", reader.READER_VERSION + 1)
+    facts, cached = facts_and_cache(tmp_path, doc, ExplodingLlm(), people=PEOPLE)
+    assert not [f for f in facts if f.kind == "statement"] and len(llm.calls) == 1
+
+
+# item 2: concurrent LLM steps
+
+
+def make_dataset(tmp_path, monkeypatch, parts):
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    documents = tmp_path / "practice" / "documents"
+    documents.mkdir(parents=True, exist_ok=True)
+    log = []
+    for number, part in enumerate(parts):
+        doc = fixture_doc(part)
+        (documents / doc.path.name).write_bytes(doc.path.read_bytes())
+        log.append({"entry_ids": [f"E{number}"], "units": 1, "status": "ready", "documents": [
+            {"document_id": doc.document_id, "filename": doc.filename, "content_type": doc.content_type,
+             "download_path": "/x", "sha256": None}]})
+    state = tmp_path / "practice" / "state"
+    state.mkdir(exist_ok=True)
+    (state / "pbc.jsonl").write_text("".join(json.dumps(line) + "\n" for line in log))
+    return state / "facts"
+
+
+LLM_PARTS = ("registry_extract-REG-12480740", "registry_extract-REG-99242942", "registry_extract-REG-56196554",
+             "contract_file-customer-000389", "supplier_invoice-28949", "supplier_invoice-14650", "payslip-12322",
+             "rent_invoice-17", "wire_instruction-24", "entry_correspondence-21317", "purchase_order-6")
+
+
+class ReadingLlm:
+    """Answers every call with the names written in the document (thread-safe call log)."""
+
+    model = "fake-model"
+
+    def __init__(self, fail_on: str | None = None):
+        import threading
+
+        self.lock = threading.Lock()
+        self.calls = []
+        self.fail_on = fail_on
+
+    def extract(self, parts, schema):
+        task = " ".join(p for p in parts if isinstance(p, str))
+        with self.lock:
+            self.calls.append(task[:80])
+        if self.fail_on and self.fail_on in task:
+            raise ValueError("400 bad document")
+        facts = [{"kind": "owner_of", "subject_name": n, "quote": n} for n in
+                 ("Laura C. Halby", "Diego J. Elmstead", "Fatima R. Radcombe")]
+        return schema.model_validate({"facts": facts})
+
+
+def facts_by_id(facts):
+    return sorted(f.model_dump_json() for f in facts)
+
+
+def test_concurrent_run_equals_the_sequential_run(tmp_path, monkeypatch):
+    make_dataset(tmp_path / "seq", monkeypatch, LLM_PARTS)
+    sequential = read_all("practice", PEOPLE, ReadingLlm(), llm_workers=1)
+    make_dataset(tmp_path / "par", monkeypatch, LLM_PARTS)
+    llm = ReadingLlm()
+    concurrent = read_all("practice", PEOPLE, llm, llm_workers=4)
+    assert facts_by_id(concurrent) == facts_by_id(sequential)
+    assert len(llm.calls) == 10  # 9 PDFs and one correspondence file; the HTML purchase order needs none
+
+
+def test_one_failing_document_does_not_affect_the_others(tmp_path, monkeypatch, capsys):
+    cache = make_dataset(tmp_path, monkeypatch, LLM_PARTS)
+    read_all("practice", PEOPLE, ReadingLlm(fail_on="supplier_invoice-14650"), llm_workers=3)
+    states = {json.loads(p.read_text())["filename"]: json.loads(p.read_text()) for p in cache.glob("*.json")}
+    failed = states.pop("supplier_invoice-14650.pdf")
+    assert failed["llm_pending"] is True and failed["llm_error"] == "ValueError"
+    assert all(not s["llm_pending"] for s in states.values())
+
+
+class Http429(Exception):
+    code = 429
+
+
+class Http503(Exception):
+    code = 503
+
+
+def test_429_moves_to_the_fallback_key_in_a_concurrent_run(tmp_path, monkeypatch):
+    from auditclue.config import Settings
+    from auditclue.gemini import GeminiClient
+
+    cache = make_dataset(tmp_path, monkeypatch, LLM_PARTS[:4])
+    used = []
+
+    def make(api_key):
+        client = type("FakeClient", (), {})()
+
+        class Models:
+            def generate_content(self, **kwargs):
+                used.append(api_key)
+                if api_key == "key-one":
+                    raise Http429("RESOURCE_EXHAUSTED")
+                return type("R", (), {"parsed": None, "text": '{"facts": []}'})()
+
+        client.models = Models()
+        return client
+
+    llm = GeminiClient(Settings(token="t", gemini_keys=["key-one", "key-two"]), client_factory=make)
+    read_all("practice", PEOPLE, llm, llm_workers=2)
+    assert "key-two" in used
+    assert all(not json.loads(p.read_text())["llm_pending"] for p in cache.glob("*.json"))
+
+
+def test_transient_errors_are_retried_at_most_twice(monkeypatch):
+    monkeypatch.setattr(reader, "_sleep", lambda seconds: None)
+
+    class Flaky:
+        model = "fake"
+
+        def __init__(self, failures, error):
+            self.failures, self.error, self.calls = failures, error, 0
+
+        def extract(self, parts, schema):
+            self.calls += 1
+            if self.calls <= self.failures:
+                raise self.error
+            return "ok"
+
+    for error in (Http503("503 UNAVAILABLE"), Http429("429"), TimeoutError("read timed out")):
+        flaky = Flaky(2, error)
+        assert reader.RetryingLlm(flaky).extract([], None) == "ok" and flaky.calls == 3
+    flaky = Flaky(3, Http503("503"))
+    with pytest.raises(Http503):
+        reader.RetryingLlm(flaky).extract([], None)
+    assert flaky.calls == 3
+    flaky = Flaky(1, ValueError("400 bad request"))  # not transient: no retry
+    with pytest.raises(ValueError):
+        reader.RetryingLlm(flaky).extract([], None)
+    assert flaky.calls == 1
+
+
+def test_interrupted_run_leaves_complete_cache_files(tmp_path, monkeypatch):
+    cache = make_dataset(tmp_path, monkeypatch, LLM_PARTS)
+
+    class Interrupting(ReadingLlm):
+        def extract(self, parts, schema):
+            with self.lock:
+                if len(self.calls) >= 4:
+                    raise KeyboardInterrupt
+            return super().extract(parts, schema)
+
+    with pytest.raises(KeyboardInterrupt):
+        read_all("practice", PEOPLE, Interrupting(), llm_workers=1)
+    states = [json.loads(p.read_text()) for p in cache.glob("*.json")]  # every file parses
+    assert len(states) == len(LLM_PARTS)
+    done = [s for s in states if s.get("llm_reading")]
+    assert len(done) == 4 and all(not s["llm_pending"] for s in done)
+    rest = ReadingLlm()
+    read_all("practice", PEOPLE, rest, llm_workers=2)
+    assert len(rest.calls) == 6
+    assert all(not json.loads(p.read_text())["llm_pending"] for p in cache.glob("*.json"))
+
+
+def test_llm_limit_still_caps_calls_in_a_concurrent_run(tmp_path, monkeypatch):
+    cache = make_dataset(tmp_path, monkeypatch, LLM_PARTS)
+    llm = ReadingLlm()
+    read_all("practice", PEOPLE, llm, llm_limit=3, llm_workers=4)
+    assert len(llm.calls) == 3
+    pending = [json.loads(p.read_text()) for p in cache.glob("*.json")]
+    assert sum(1 for s in pending if s["llm_pending"]) == 7
+
+
+def test_cli_summary_counts_documents_by_state(tmp_path, monkeypatch, capsys):
+    make_dataset(tmp_path, monkeypatch, ("purchase_order-6", "registry_extract-REG-12480740", "payslip-12322"))
+    reader.main(["practice", "--no-llm"])
+    out = capsys.readouterr().out
+    assert "parsed 1, reconciled 0, llm_pending 2" in out
+    assert "facts with needs_review:" in out
+    assert "registry_extract-REG-12480740.pdf" in out and "payslip-12322.pdf" in out

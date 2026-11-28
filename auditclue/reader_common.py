@@ -164,6 +164,19 @@ LABEL_KINDS: dict[str, str] = {
     "payment terms": "payment_terms", "terms (days)": "payment_terms", "terms": "payment_terms",
 }
 
+# A label starting with one of these words and going on with the party signed for names a signatory,
+# kept as a `party` with the label as written ("Signed for Acme Manufacturing, Inc."). Exact labels in
+# LABEL_KINDS win ("signed for by" is a goods receipt).
+LABEL_PREFIX_KINDS: tuple[tuple[str, str], ...] = (
+    ("signed for ", "party"), ("signed on behalf of ", "party"), ("for and on behalf of ", "party"),
+)
+
+# Block labels of a document's sender and of its addressee (an invoice's `FROM` block and its `BILL TO`
+# block). The PDF reader takes the issuer's registry ID from a sender block, never from an addressee block.
+SENDER_LABELS = frozenset({"from", "supplier", "seller", "vendor", "issuer", "sender", "landlord", "lessor"})
+BUYER_LABELS = frozenset({"bill to", "billed to", "ship to", "deliver to", "sold to", "invoice to", "buyer",
+                          "customer", "to", "tenant", "lessee"})
+
 # Labels with no specific kind that the PDF path must still recognise in running text.
 KNOWN_FIELD_LABELS = {
     "no.", "date", "reference", "value date", "journal entry", "voucher", "purpose", "beneficiary bank",
@@ -216,6 +229,9 @@ def label_kind(label: str, value: str) -> str:
     key = norm_label(label)
     if key in LABEL_KINDS:
         return LABEL_KINDS[key]
+    for prefix, kind in LABEL_PREFIX_KINDS:
+        if key.startswith(prefix) and len(key) > len(prefix):
+            return kind
     if normalise_amount(value) is not None and (
         any(hint in key for hint in AMOUNT_HINTS) or clean(value)[:1].isalpha() or re.search(r"\.\d{2}$", value)
     ):

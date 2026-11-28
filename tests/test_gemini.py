@@ -125,3 +125,30 @@ def test_default_client_uses_api_v1beta(monkeypatch):
     monkeypatch.setattr(google.genai, "Client", Client)
     gemini._default_factory("key-x")
     assert seen["http_options"]["api_version"] == "v1beta"
+
+
+def test_all_keys_over_quota_is_a_transient_unavailability():
+    from auditclue.gemini import LlmQuotaExhausted, LlmUnavailable, is_transient
+
+    client = GeminiClient(SETTINGS, client_factory=factory([], fail_keys={"key-one", "key-two"}))
+    with pytest.raises(LlmQuotaExhausted) as error:
+        client.extract(["x"], Answer)
+    assert isinstance(error.value, LlmUnavailable) and is_transient(error.value)
+    assert not is_transient(LlmUnavailable("LLM call budget for this run is spent"))
+    assert not is_transient(ValueError("400 bad request"))
+
+
+def test_default_client_has_a_request_timeout(monkeypatch):
+    from auditclue import gemini
+
+    seen = {}
+
+    class Client:
+        def __init__(self, **kwargs):
+            seen.update(kwargs)
+
+    import google.genai
+
+    monkeypatch.setattr(google.genai, "Client", Client)
+    gemini._default_factory("key-x")
+    assert seen["http_options"]["timeout"] >= 60_000

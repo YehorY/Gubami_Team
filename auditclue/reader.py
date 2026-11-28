@@ -1,16 +1,19 @@
 """Document reader: turns PBC documents into Facts (who did what, with source and quote).
 
 HTML, CSV and text PDFs are parsed in code (reader_html / reader_csv / reader_pdf find labelled
-values, tables and messages; reader_common maps labels to fact kinds). The LLM is used only for
-a document the code cannot read (no usable labels: scanned or unknown PDF, images, unknown types)
-and for free-text message bodies in correspondence. Facts are cached per document in
-`data/<dataset>/state/facts/<document_id>.json`.
+values, tables and messages; reader_common maps labels to fact kinds). Gemini reads a document the
+code cannot read (no usable labels: scanned or unknown PDF, images, unknown types), one the parser
+was unsure about, every PDF (reconciled with the parser under strict agreement), and free-text
+message bodies. Facts are cached per document in `data/<dataset>/state/facts/<document_id>.json`,
+together with Gemini's whole reading (`llm_reading`: model, time, sha256 of the bytes read, every
+fact returned); facts are a pure function of the parser's output and that reading, so a new reader
+version re-reconciles with no call. LLM steps run concurrently (`--llm-workers`, default 6).
 
 The reader never judges anyone. Person resolution: `Name (p-x)` resolves by the written ID; a bare
 name only by exact match (case/whitespace-normalised) on the staff list; otherwise it is kept as
 `subject_name` with `person_id=None`.
 
-    python -m auditclue.reader practice [--no-llm] [--llm-limit N]
+    python -m auditclue.reader practice [--no-llm] [--llm-limit N] [--llm-workers N]
 """
 
 import argparse
@@ -18,12 +21,15 @@ import hashlib
 import json
 import os
 import sys
+import threading
+import time
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from auditclue.config import Settings, case_dir
 from auditclue.facts import ACTOR_KINDS, Fact
-from auditclue.gemini import LlmUnavailable
+from auditclue.gemini import LlmUnavailable, is_transient
 from auditclue.models import Document
 from auditclue.reader_common import (
     KNOWN_FIELD_LABELS,
@@ -46,12 +52,16 @@ from auditclue.reader_facts import (
 )
 from auditclue.reader_html import parse_html
 from auditclue.reader_llm import (
+    LlmFact,
     _format,
     _squash,
+    attributed_to,
     complement,
-    llm_document_facts,
-    llm_messages,
+    document_reading_facts,
+    message_reading_facts,
     names_person,
+    read_document_step,
+    read_messages_step,
     reconcile,
 )
 from auditclue.reader_pdf import parse_pdf_text, pdf_pages
@@ -59,7 +69,12 @@ from auditclue.reader_pdf import parse_pdf_text, pdf_pages
 __all__ = ["READER_VERSION", "Fact", "PeopleLike", "PersonLike", "PersonResolver", "doc_kind", "normalise_amount",
            "normalise_date", "read_all", "read_document"]
 
-READER_VERSION = 4
+READER_VERSION = 5
+LLM_STEPS = ("document", "messages")
+DEFAULT_LLM_WORKERS = 6
+LLM_RETRIES = 2  # more tries per document after a 429, a 5xx or a timeout
+LLM_BACKOFF_SECONDS = 5.0
+PROGRESS_EVERY = 10
 USABLE_MIN_PAIRS = 3  # fewer labelled values than this (and no table rows) = the code could not read it
 
 
@@ -85,18 +100,41 @@ def _usable(parsed: Parsed | None) -> bool:
 
 
 class _Result:
-    def __init__(self, facts, pending=False, used=False, warnings=(), parsed=None, steps=()):
+    def __init__(self, facts, pending=False, used=False, warnings=(), parsed=None, steps=(), readings=None,
+                 error=None):
         self.facts, self.pending, self.used, self.warnings, self.parsed = facts, pending, used, list(warnings), parsed
-        self.steps = list(steps)  # LLM steps done for this file: "document", "messages"
+        self.steps = list(steps)  # LLM steps whose reading was used for this file: "document", "messages"
+        self.readings = dict(readings or {})  # step -> Gemini's stored reading (see reader_llm._reading)
+        self.error = error  # class name of the error that left an LLM step undone, if any
 
 
-def _extract(doc: Document, llm, reuse_llm: list[Fact] | None = None, reuse_steps: set[str] | None = None) -> _Result:
+def _combine(doc: Document, parsed: Parsed | None, builder: _Builder, readings: dict, needed: set[str],
+             reconciling: bool, is_pdf: bool) -> tuple[list[Fact], list[str]]:
+    """The document's facts from the parser's facts and Gemini's stored readings. A pure function: a new
+    parser (or reader version) gives its facts again from the same stored readings, with no call."""
+    facts, notes = builder.facts, []
+    if "document" in needed and "document" in readings:
+        document_facts = document_reading_facts(doc, parsed, readings["document"])
+        if reconciling:
+            facts, notes = reconcile(facts, document_facts, primary_id=builder.primary_id if is_pdf else None)
+        else:
+            facts = complement(facts, document_facts)
+    elif "document" in needed and is_pdf:
+        # not reconciled yet: no person named by a PDF is established, nor what it attributes to one
+        facts = [f.model_copy(update={"needs_review": True})
+                 if names_person(f) or attributed_to(f, builder.primary_id) else f for f in facts]
+    message_facts = (message_reading_facts(doc, parsed, readings["messages"])
+                     if "messages" in needed and "messages" in readings and parsed is not None else [])
+    return facts + message_facts, notes
+
+
+def _extract(doc: Document, llm, readings: dict | None = None) -> _Result:
     """Facts with written-ID resolution only (staff-list checks follow in `apply_people`).
 
-    The LLM reads the whole document when the code cannot read it (its facts complement the parser's)
-    or when the parser was unsure (its facts are reconciled with the parser's, see `reconcile`), and
-    it reads message bodies. `reuse_llm`/`reuse_steps`: LLM facts and steps cached for this very file
-    by an older reader version; they stand in for a call when their quotes still verify.
+    The LLM reads the whole document when the code cannot read it (its facts complement the parser's),
+    when the parser was unsure, and for every PDF (its facts are reconciled with the parser's, see
+    `reconcile`); it also reads message bodies. `readings`: Gemini's readings stored for these very bytes;
+    a step with a stored reading needs no call. A failing call leaves its step undone (pending).
     """
     parsed = _parse(doc)
     usable = _usable(parsed)
@@ -107,55 +145,25 @@ def _extract(doc: Document, llm, reuse_llm: list[Fact] | None = None, reuse_step
     is_pdf = _format(doc) == "pdf"
     # controller ruling: every PDF is read by the parser AND Gemini, and the two are reconciled
     reconciling = unsure or is_pdf
-    needs_document = not usable or reconciling
-    needs_messages = parsed is not None and any(m.body for m in parsed.messages)
-    needed = {"document"} if needs_document else set()
-    needed |= {"messages"} if needs_messages else set()
-    if not needed:
-        return _Result(builder.facts, warnings=warnings, parsed=parsed)
-
-    def combine(document_facts: list[Fact] | None, message_facts: list[Fact]) -> list[Fact]:
-        facts = builder.facts
-        if document_facts is not None:
-            if reconciling:
-                facts, notes = reconcile(facts, document_facts)
-                warnings.extend(notes)
-            else:
-                facts = complement(facts, document_facts)
-        elif is_pdf:  # not reconciled yet: no person named by a PDF is established
-            facts = [f.model_copy(update={"needs_review": True}) if names_person(f) else f for f in facts]
-        return facts + message_facts
-
-    if reuse_llm is not None:
-        steps = reuse_steps or set()  # an old cache without `llm_steps` counts as not reconciled
-        text = _squash(parsed.text) if parsed is not None and len(parsed.text.strip()) >= 20 else None
-        kept = [f.model_copy(update={"needs_review": False}) for f in reuse_llm
-                if text is None or _squash(f.quote) in text]
-        lost = len(kept) < len(reuse_llm)
-        if lost:
-            warnings.append("a cached LLM fact no longer matches the document text; the LLM must read it again")
-        document_facts = [f for f in kept if not f.locator.startswith("msg ")] if "document" in steps else None
-        message_facts = [f for f in kept if f.locator.startswith("msg ")]
-        pending = lost or not needed <= set(steps)
-        return _Result(combine(document_facts, message_facts), pending=pending, used=True, warnings=warnings,
-                       parsed=parsed, steps=sorted(set(steps) & needed))
-    if llm is None:
-        return _Result(combine(None, []), pending=True, warnings=warnings, parsed=parsed)
-    try:
-        document_facts = llm_document_facts(doc, parsed, llm) if needs_document else None
-        message_facts: list[Fact] = []
-        if needs_messages:
-            side = _Builder(doc, parsed)
-            llm_messages(parsed, side, llm)
-            message_facts = side.facts
-    except LlmUnavailable:
-        return _Result(combine(None, []), pending=True, warnings=warnings, parsed=parsed)
-    except Exception as error:  # noqa: BLE001 - one failing call must not stop a run over thousands of documents
-        print(f"LLM failed on {doc.document_id} ({type(error).__name__}: {str(error)[:200]}); left pending",
-              file=sys.stderr)
-        return _Result(combine(None, []), pending=True, warnings=warnings, parsed=parsed)
-    return _Result(combine(document_facts, message_facts), used=True, warnings=warnings, parsed=parsed,
-                   steps=sorted(needed))
+    needed = {"document"} if not usable or reconciling else set()
+    needed |= {"messages"} if parsed is not None and any(m.body for m in parsed.messages) else set()
+    readings = dict(readings or {})
+    error = None
+    missing = [step for step in LLM_STEPS if step in needed and step not in readings]
+    if missing and llm is not None:
+        try:
+            for step in missing:
+                reader_step = read_document_step if step == "document" else read_messages_step
+                readings[step] = reader_step(doc, parsed, llm)
+        except LlmUnavailable as failure:
+            error = type(failure).__name__
+        except Exception as failure:  # noqa: BLE001 - one failing call must not stop a run over thousands of documents
+            error = type(failure).__name__
+            print(f"LLM failed on {doc.document_id} ({error}: {str(failure)[:200]}); left pending", file=sys.stderr)
+    facts, notes = _combine(doc, parsed, builder, readings, needed, reconciling, is_pdf)
+    done = needed & set(readings)
+    return _Result(facts, pending=not needed <= done, used=bool(done), warnings=warnings + notes, parsed=parsed,
+                   steps=sorted(done), readings=readings, error=error)
 
 
 def _sha256(path: Path) -> str:
@@ -163,17 +171,52 @@ def _sha256(path: Path) -> str:
 
 
 def _write_cache(cache_path: Path, payload: dict) -> None:
+    """Atomic: a reader killed mid-write leaves the old file or the new one, never half of one."""
     cache_path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = cache_path.with_name(f"{cache_path.name}.{os.getpid()}.tmp")
+    temporary = cache_path.with_name(f"{cache_path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
     temporary.write_text(json.dumps(payload, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     os.replace(temporary, cache_path)
+
+
+def _migrated_messages(cached: dict, sha256: str) -> dict:
+    """A reader-v4 cache kept Gemini's message statements as facts (all of them that verified, which
+    is all a reading gives). They are turned back into a stored messages reading."""
+    items = []
+    for raw in cached.get("facts", []):
+        locator = raw.get("locator", "")
+        if raw.get("source") == "llm" and locator.startswith("msg "):
+            number = locator.split()[1]
+            items.append(LlmFact(kind="statement", subject_name=raw.get("subject_name"), label=raw.get("label"),
+                                 value=raw.get("value"), counterparty=raw.get("counterparty"), date=raw.get("date"),
+                                 quote=raw.get("quote") or "", message_index=int(number) if number.isdigit() else None
+                                 ).model_dump(mode="json"))
+    return {"model": None, "read_at": None, "sha256": sha256, "sent": "message bodies", "reconstructed": True,
+            "facts": items}
+
+
+def _stored_readings(cached: dict, sha256: str) -> dict:
+    """Gemini's readings stored for these very bytes (none when the file changed).
+
+    Migration of reader-v4 caches (no `llm_reading`): their message statements are rebuilt into a
+    reading; a v4 document reading cannot be rebuilt (Gemini's side of the facts it agreed on was not
+    kept), so such a document needs one new call."""
+    if cached.get("sha256") != sha256:
+        return {}
+    if "llm_reading" in cached:
+        return {step: reading for step, reading in (cached["llm_reading"] or {}).items()
+                if isinstance(reading, dict) and reading.get("sha256") == sha256}
+    if "messages" in cached.get("llm_steps", []):
+        return {"messages": _migrated_messages(cached, sha256)}
+    return {}
 
 
 def read_document(doc: Document, people: PeopleLike | None, llm=None, *, cache_dir: Path | None = None) -> list[Fact]:
     """Facts stated by one document. With `cache_dir`, reuse/write `<cache_dir>/<document_id>.json`.
 
     Staff-list checks (`apply_people`) run on every call, also on cached facts, so a cache never hides
-    a changed staff list. The cache file is rewritten when those checks change a fact.
+    a changed staff list. The cache file is rewritten when those checks change a fact. Gemini's readings
+    are kept in the cache (`llm_reading`); a new reader version reconciles again from them, and a new
+    call is made only for a step with no stored reading of these bytes.
     """
     sha256 = _sha256(doc.path)
     cache_path = cache_dir / f"{doc.document_id}.json" if cache_dir is not None else None
@@ -191,33 +234,61 @@ def read_document(doc: Document, people: PeopleLike | None, llm=None, *, cache_d
         if facts != stored and cache_path is not None:
             _write_cache(cache_path, {**cached, "facts": [f.model_dump(mode="json") for f in facts]})
         return facts
-    reuse = steps = None
-    if same_file and cached.get("llm_used") and (llm is None or not cached.get("llm_pending")):
-        reuse = [Fact.model_validate({**raw, "entry_ids": list(doc.entry_ids)}) for raw in cached.get("facts", [])
-                 if raw.get("source") == "llm"]
-        steps = set(cached["llm_steps"]) if "llm_steps" in cached else None
-    result = _extract(doc, llm, reuse_llm=reuse, reuse_steps=steps)
+    result = _extract(doc, llm, _stored_readings(cached, sha256))
     facts = apply_people(result.facts, people)
     if cache_path is not None:
         _write_cache(cache_path, {
             "reader_version": READER_VERSION, "document_id": doc.document_id, "filename": doc.filename,
             "sha256": sha256, "llm_pending": result.pending, "llm_used": result.used, "llm_steps": result.steps,
-            "parse_warnings": result.warnings, "facts": [fact.model_dump(mode="json") for fact in facts],
+            "llm_error": result.error, "parse_warnings": result.warnings,
+            "facts": [fact.model_dump(mode="json") for fact in facts], "llm_reading": result.readings,
         })
     return facts
 
 
 class _LlmBudget:
-    """Lets at most `limit` LLM calls through, then reports the LLM as unavailable."""
+    """Counts LLM calls (thread-safe) and lets at most `limit` through, then reports the LLM unavailable."""
 
-    def __init__(self, llm, limit: int):
+    def __init__(self, llm, limit: float):
         self.llm, self.limit, self.calls = llm, limit, 0
+        self._lock = threading.Lock()
+
+    @property
+    def model(self):
+        return getattr(self.llm, "model", None) or type(self.llm).__name__
 
     def extract(self, parts, schema):
-        if self.calls >= self.limit:
-            raise LlmUnavailable("LLM call budget for this run is spent")
-        self.calls += 1
+        with self._lock:
+            if self.calls >= self.limit:
+                raise LlmUnavailable("LLM call budget for this run is spent")
+            self.calls += 1
         return self.llm.extract(parts, schema)
+
+
+_sleep = time.sleep
+
+
+class RetryingLlm:
+    """At most `retries` more tries (for one document) after a 429, a 5xx or a timeout, with a short
+    backoff. The client's own key fallback on 429 happens inside each try."""
+
+    def __init__(self, llm, retries: int = LLM_RETRIES, backoff: float = LLM_BACKOFF_SECONDS):
+        self.llm, self.retries_left, self.backoff, self.used = llm, retries, backoff, 0
+
+    @property
+    def model(self):
+        return getattr(self.llm, "model", None) or type(self.llm).__name__
+
+    def extract(self, parts, schema):
+        while True:
+            try:
+                return self.llm.extract(parts, schema)
+            except Exception as error:
+                if self.retries_left <= 0 or not is_transient(error):
+                    raise
+                self.retries_left -= 1
+                _sleep(self.backoff * 2 ** self.used)
+                self.used += 1
 
 
 def held_documents(dataset: str) -> list[Document]:
@@ -237,19 +308,67 @@ def held_documents(dataset: str) -> list[Document]:
     return list(documents.values())
 
 
-def read_all(dataset: str, people: PeopleLike | None, llm=None, *, llm_limit: int | None = None) -> list[Fact]:
-    """Facts from every locally held document of `dataset` (cached in state/facts/)."""
+def _cached(cache_dir: Path, doc: Document) -> dict:
+    path = cache_dir / f"{doc.document_id}.json"
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _read_with_llm(documents: list[Document], people, llm: _LlmBudget, cache_dir: Path, workers: int,
+                   progress_every: int = PROGRESS_EVERY) -> dict[str, list[Fact]]:
+    """The LLM steps of `documents`, on a bounded thread pool. Each document is isolated: its failure
+    leaves only it pending (with the error class in its cache), and its cache file is written as soon as
+    it is done, so an interrupted run loses nothing already finished."""
+    results: dict[str, list[Fact]] = {}
+    started, failed = time.monotonic(), 0
+
+    def work(doc: Document) -> list[Fact]:
+        return read_document(doc, people, RetryingLlm(llm), cache_dir=cache_dir)
+
+    pool = ThreadPoolExecutor(max_workers=max(1, workers), thread_name_prefix="llm")
+    try:
+        futures = {pool.submit(work, doc): doc for doc in documents}
+        for done, future in enumerate(as_completed(futures), start=1):
+            doc = futures[future]
+            results[doc.document_id] = future.result()
+            failed += bool(_cached(cache_dir, doc).get("llm_pending"))
+            if done % progress_every == 0 or done == len(documents):
+                elapsed = time.monotonic() - started
+                print(f"llm: {done}/{len(documents)} documents done, {failed} still pending, {llm.calls} calls, "
+                      f"{elapsed:.0f} s", file=sys.stderr, flush=True)
+    except BaseException:
+        pool.shutdown(wait=True, cancel_futures=True)  # running documents finish and write their cache
+        raise
+    pool.shutdown(wait=True)
+    elapsed = time.monotonic() - started
+    rate = len(documents) / elapsed * 60 if elapsed else 0.0
+    print(f"llm run: {len(documents)} documents, {llm.calls} calls, {failed} left pending, {elapsed:.0f} s, "
+          f"{rate:.1f} documents/min, {workers} workers", file=sys.stderr, flush=True)
+    return results
+
+
+def read_all(dataset: str, people: PeopleLike | None, llm=None, *, llm_limit: int | None = None,
+             llm_workers: int = DEFAULT_LLM_WORKERS) -> list[Fact]:
+    """Facts from every locally held document of `dataset` (cached in state/facts/).
+
+    The code reads every document first (sequentially; a new reader version reconciles again from the
+    stored Gemini readings here, with no call). The documents that still need the LLM are then read
+    concurrently by `llm_workers` threads, at most `llm_limit` calls in total.
+    """
     cache_dir = case_dir(dataset) / "state" / "facts"
     if people is None:
         print("WARNING: read_all without a staff list: written IDs are not checked, no name resolves",
               file=sys.stderr)
-    if llm is not None and llm_limit is not None:
-        llm = _LlmBudget(llm, llm_limit)
-    facts: list[Fact] = []
-    for doc in held_documents(dataset):
-        if doc.path.exists():
-            facts.extend(read_document(doc, people, llm, cache_dir=cache_dir))
-    return facts
+    documents = [doc for doc in held_documents(dataset) if doc.path.exists()]
+    facts_by_doc = {doc.document_id: read_document(doc, people, None, cache_dir=cache_dir) for doc in documents}
+    if llm is not None:
+        waiting = [doc for doc in documents if _cached(cache_dir, doc).get("llm_pending")]
+        if waiting:
+            budget = _LlmBudget(llm, llm_limit if llm_limit is not None else float("inf"))
+            facts_by_doc.update(_read_with_llm(waiting, people, budget, cache_dir, llm_workers))
+    return [fact for doc in documents for fact in facts_by_doc[doc.document_id]]
 
 
 class StaffDirectory:
@@ -287,11 +406,26 @@ class StaffDirectory:
         return found[0] if len(found) == 1 else None
 
 
+def document_states(dataset: str, documents: list[Document] | None = None) -> dict[str, list[tuple[Document, dict]]]:
+    """Documents by state of their cache file: `parsed` (no LLM step needed), `reconciled` (every
+    needed LLM step done), `llm_pending` (an LLM step still to do), `unread` (no cache file)."""
+    cache_dir = case_dir(dataset) / "state" / "facts"
+    states: dict[str, list[tuple[Document, dict]]] = {"parsed": [], "reconciled": [], "llm_pending": [], "unread": []}
+    for doc in documents if documents is not None else held_documents(dataset):
+        cached = _cached(cache_dir, doc)
+        state = ("unread" if not cached else "llm_pending" if cached.get("llm_pending")
+                 else "reconciled" if cached.get("llm_steps") else "parsed")
+        states[state].append((doc, cached))
+    return states
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m auditclue.reader", description=__doc__.splitlines()[0])
     parser.add_argument("dataset")
     parser.add_argument("--no-llm", action="store_true", help="never call the LLM (documents needing it stay pending)")
     parser.add_argument("--llm-limit", type=int, default=None, help="at most N LLM calls in this run")
+    parser.add_argument("--llm-workers", type=int, default=DEFAULT_LLM_WORKERS,
+                        help=f"LLM steps run concurrently on N threads (default {DEFAULT_LLM_WORKERS})")
     args = parser.parse_args(argv)
     root = case_dir(args.dataset)
     people = StaffDirectory.load(root / "records" / "company" / "staff-directory.csv")
@@ -306,7 +440,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             print("no Gemini key configured: running without the LLM", file=sys.stderr)
     documents = [doc for doc in held_documents(args.dataset) if doc.path.exists()]
-    facts = read_all(args.dataset, people, llm, llm_limit=args.llm_limit)
+    facts = read_all(args.dataset, people, llm, llm_limit=args.llm_limit, llm_workers=args.llm_workers)
     by_doc = Counter(fact.document_id for fact in facts)
     print(f"{len(documents)} documents, {len(facts)} facts")
     print("\nfacts per document kind:")
@@ -320,21 +454,22 @@ def main(argv: list[str] | None = None) -> int:
     print(f"\nperson/party references: {len(actors)} (by id {resolution['id']}, by exact name {resolution['name']}, "
           f"unresolved {resolution['unresolved']})")
     print(f"facts from the LLM: {sum(1 for f in facts if f.source == 'llm')}")
+    review = [f for f in facts if f.needs_review]
+    print(f"facts with needs_review: {len(review)} (person-naming: {sum(1 for f in review if names_person(f))})")
     empty = [doc for doc in documents if not by_doc[doc.document_id]]
     print(f"\ndocuments with zero facts: {len(empty)}")
     for doc in empty:
         print(f"  {doc.document_id} {doc.filename}")
-    cache_dir = root / "state" / "facts"
-    pending = []
-    for doc in documents:
-        path = cache_dir / f"{doc.document_id}.json"
-        if path.exists() and json.loads(path.read_text(encoding="utf-8")).get("llm_pending"):
-            pending.append(doc)
-    pdfs = [doc for doc in pending if _format(doc) == "pdf"]
-    print(f"\n{len(pdfs)} PDFs awaiting Gemini (their person facts need review until reconciled)")
+    states = document_states(args.dataset, documents)
+    print(f"\ndocuments by state: parsed {len(states['parsed'])}, reconciled {len(states['reconciled'])}, "
+          f"llm_pending {len(states['llm_pending'])}" + (f", unread {len(states['unread'])}" if states["unread"] else ""))
+    pending = states["llm_pending"]
+    pdfs = [doc for doc, _ in pending if _format(doc) == "pdf"]
+    print(f"{len(pdfs)} PDFs awaiting Gemini (their person facts need review until reconciled)")
     print(f"documents waiting for the LLM: {len(pending)}")
-    for doc in pending:
-        print(f"  {doc.document_id} {doc.filename}")
+    for doc, cached in pending:
+        error = f"  [{cached['llm_error']}]" if cached.get("llm_error") else ""
+        print(f"  {doc.document_id} {doc.filename}{error}")
     return 0
 
 

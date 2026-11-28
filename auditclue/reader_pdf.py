@@ -11,26 +11,47 @@ segments with their column offsets. Rules, in order, for each line:
 - a segment directly under a labelled value, at the same column, continues that value;
 - a known label pairs with the next segment, or splits off a value it starts (`Value date 2025-01-02`);
 - any other short label-like segment followed by a value is kept as a pair too (no label is dropped);
-- the letterhead organisation (with its registry ID just below, when present) is the issuer, and a
-  line made only of organisation names (contract title blocks) names the parties.
+- a section title is found by layout, in any case: a short line of words (no digits) directly above a
+  table header titles that table (`Members`, `Directors and officers`, `SHAREHOLDERS`); a lone line
+  that runs across two columns of an open table (`CT-2828 - advance billing`) ends the table;
+- the letterhead organisation is the issuer. Its registry ID comes only from the issuer's own block:
+  the column under the letterhead name, a sender-labelled block (`FROM`, `Supplier`, ...) or a block
+  headed by the same name; never from a buyer block (`BILL TO`, `Customer`, ...). A name wrapped onto
+  a line holding only a legal-form word (`Corbridge Actuators` / `Co`) is joined. When the block is
+  unclear (several numbers, or the buyer's number under the letterhead) the issuer is `uncertain`;
+- a line made only of organisation names (contract title blocks) names the parties.
 """
 
 import re
 from pathlib import Path
 
 from auditclue.facts import ACTOR_KINDS
-from auditclue.reader_common import LABEL_KINDS, Pair, Parsed, Table, is_empty, norm_label
+from auditclue.reader_common import (
+    BUYER_LABELS,
+    LABEL_KINDS,
+    SENDER_LABELS,
+    Pair,
+    Parsed,
+    Table,
+    is_empty,
+    norm_label,
+)
 
 _SEGMENT = re.compile(r"\S+(?: \S+)*")
 _GLUED = re.compile(r"(\d)([A-Z][a-z])")
 _HEADING = re.compile(r"^[A-Z][A-Z &/()-]*$")  # a section title: upper-case words, no digits
 _PAGE_FOOTER = re.compile(r"\bPage \d+ of \d+\b")
 _HEADER_CELL = re.compile(r"^[A-Z][A-Z0-9 ()./&-]*$")
-_LABEL_LIKE = re.compile(r"^[A-Z][A-Za-z'/&().-]*(?: [A-Za-z0-9'/&().-]+){0,5}:?$")  # "Approver 2" too
+# "Approver 2", "Signed for Acme Manufacturing, Inc." too
+_LABEL_LIKE = re.compile(r"^[A-Z][A-Za-z'/&().-]*(?: [A-Za-z0-9'/&().,-]+){0,7}:?$")
+# a section title in any case: words without digits ("Members", "Directors and officers")
+_TITLE_SHAPE = re.compile(r"^[A-Z][A-Za-z&/,'() -]*[A-Za-z)]$")
+_TITLE_MAX_WORDS, _TITLE_MAX_CHARS, _TITLE_GAP = 6, 50, 4
 _COLON_PAIR = re.compile(r"^(?P<label>[A-Z][^:]{0,48}?):\s+(?P<value>\S.*)$")  # "Approved by: Ann B. Example"
 _ORG = re.compile(r"\b(?:Inc|LLC|Ltd|Limited|Co|Corp|Corporation|Company|Bank|plc|LLP|GmbH|AG|Trust|Registrar)\b",
                   re.IGNORECASE)
 _REGISTRY_ID = re.compile(r"^[A-Z]{2,}-\d{4,}$")
+_ISSUER_BLOCK_LINES = 15  # how far below the letterhead name its block (address, registry ID) may go
 _LETTERHEAD_LINES = 8
 _TABLE_GAP = 4  # more blank lines than this between rows ends a table
 _ENDS_WITH_REF = re.compile(r"\(\s*p-\d+\s*\)\s*$")
@@ -121,6 +142,9 @@ class _Page:
         self.carried = False  # the open table started on an earlier page
         self.break_noted = True
         self.heading: str | None = None
+        self.title_candidate: tuple[int, str] | None = None  # the previous line, when it is title-shaped
+        self.header_lines: set[int] = set()  # line numbers of this page that look like table headers
+        self.last_number = -10  # the previous non-empty line of this page
         self.pending: list[tuple[int, int, str, int]] = []  # lone labels: start, end, label, line
         # labelled values that a wrapped line may continue: label start, value start, value end, pair, line
         self.previous_pairs: list[tuple[int, int, int, Pair, int]] = []
@@ -128,6 +152,7 @@ class _Page:
     def new_page(self, page_number: int) -> None:
         self.page = page_number
         self.pending, self.previous_pairs, self.heading = [], [], None
+        self.title_candidate, self.header_lines, self.last_number = None, set(), -10
         if self.table is not None:
             self.carried, self.break_noted = True, False
             # line numbers restart; nothing on the new page continues the last row of the old one
@@ -145,6 +170,8 @@ class _Page:
     def start_table(self, number: int, segs: list[tuple[int, str]]) -> None:
         texts = [t for _, t in segs]
         title = self.heading
+        if self.title_candidate is not None:
+            title = self.title_candidate[1]  # the title line directly above the header, in any case
         base = f'page {self.page} table "{title}"' if title else f"page {self.page} table {number}"
         self.table = Table(texts, [], base, title)
         self.spans = [(s, s + len(t)) for s, t in segs]
@@ -171,6 +198,9 @@ class _Page:
         assert self.table is not None
         if number - max(self.last_row_line, self.header_line) > _TABLE_GAP:
             return False  # a wide vertical gap ends the table
+        if len(segs) == 1 and sum(1 for span in self.spans if _distance(span, segs[0][0], segs[0][0]
+                                                                         + len(segs[0][1])) == 0) >= 2:
+            return False  # one piece of text across two columns is a title or a paragraph, not a cell
         columns = _columns(self.spans, segs)
         cells: list[list[str]] = [[] for _ in self.spans]
         for column, (_, text) in zip(columns, segs, strict=True):
@@ -211,10 +241,27 @@ class _Page:
 
     # --- one line ----------------------------------------------------------------------------
 
-    def line(self, number: int, segs: list[tuple[int, str]], consumed: set[int]) -> None:
+    def is_title(self, number: int, segs: list[tuple[int, str]], following: int | None) -> bool:
+        """A section title, found by layout: one short line of words, set apart from the line above,
+        with a table header as the next line (`Members`, `Directors and officers`)."""
+        return (len(segs) == 1 and _title_shaped(segs[0][1]) and not self.is_label(segs[0][1])
+                and number - self.last_number >= 2 and following in self.header_lines
+                and following - number <= _TITLE_GAP)
+
+    def line(self, number: int, segs: list[tuple[int, str]], consumed: set[int], following: int | None) -> None:
+        if self.is_title(number, segs, following):
+            self.table = None  # a title ends the table above it
+            self.pending, self.previous_pairs = [], []
+            self.title_candidate = (number, segs[0][1])
+        else:
+            self._line(number, segs, consumed)
+            self.title_candidate = None
+        self.last_number = number
+
+    def _line(self, number: int, segs: list[tuple[int, str]], consumed: set[int]) -> None:
         texts = [t for _, t in segs]
         locator = f"page {self.page} line {number}"
-        if len(texts) >= 2 and all(_HEADER_CELL.match(t) for t in texts):
+        if _is_header(texts):
             if self.table is not None and [norm_label(t) for t in texts] == [norm_label(h) for h in
                                                                                self.table.headers]:
                 self.header_line = number  # the header repeated on a new page: the same table goes on
@@ -290,7 +337,8 @@ class _Page:
                 self.previous_pairs.append((start, start + len(text) - len(split[1]), start + len(text), pair,
                                             number))
             elif (following is not None and _LABEL_LIKE.match(text) and not self.is_label(following[1])
-                  and not (_LABEL_LIKE.match(following[1]) and " " not in following[1])):
+                  and not (_LABEL_LIKE.match(following[1]) and " " not in following[1])
+                  and norm_label(following[1].rstrip(" ·")) != norm_label(text)):  # a repeated watermark
                 pair = Pair(text.rstrip(":"), [following[1]], locator)
                 self.parsed.pairs.append(pair)
                 self.previous_pairs.append((start, following[0], following[0] + len(following[1]), pair, number))
@@ -299,28 +347,144 @@ class _Page:
             index += 1
 
 
-def _letterhead(segments: list[list[tuple[int, str]]], parsed: Parsed) -> dict[int, set[int]]:
-    """The first organisation name on page 1 (and a registry ID alone on a line just below it)."""
+def _is_header(texts: list[str]) -> bool:
+    return len(texts) >= 2 and all(_HEADER_CELL.match(t) for t in texts)
+
+
+def _title_shaped(text: str) -> bool:
+    return (bool(_TITLE_SHAPE.match(text)) and len(text) <= _TITLE_MAX_CHARS
+            and len(text.split()) <= _TITLE_MAX_WORDS and not text.endswith(":"))
+
+
+def _org_word(text: str) -> bool:
+    """`text` carries a legal-form or organisation word written as one (capitalised: "Co", not "co")."""
+    return any(match.group(0)[:1].isupper() for match in _ORG.finditer(text))
+
+
+def _only_org_words(text: str) -> bool:
+    """`text` is nothing but legal-form words ("Co", "Inc.", "Pty Ltd"): the wrapped tail of a name."""
+    return bool(text) and _ORG.sub("", text).strip(" .,&") == ""
+
+
+def _aligned(start: int, column: int) -> bool:
+    return abs(start - column) <= 3
+
+
+def _block_below(segments: list[list[tuple[int, str]]], line: int, column: int, last: int,
+                 stop) -> list[tuple[int, int]]:
+    """(line, segment index) of the segments under (line, column) in the same column, down to `last`,
+    until `stop(text)` says a segment there starts another block."""
+    found = []
+    for number in range(line + 1, min(len(segments), last + 1)):
+        for index, (start, text) in enumerate(segments[number]):
+            if _aligned(start, column):
+                if stop(text):
+                    return found
+                found.append((number, index))
+    return found
+
+
+def _letterhead(segments: list[list[tuple[int, str]]], parsed: Parsed, known: set[str]) -> dict[int, set[int]]:
+    """The issuer: the first organisation name on page 1, with the registry ID of its own block.
+
+    The issuer's block is the column under the letterhead name (down to the next label that is not a
+    sender label), any block labelled as the sender (`FROM`, `Supplier`, ...) and any block headed by the
+    same name again. Addressee blocks (`BILL TO`, `Customer`, ...) are never the issuer's: a registry ID
+    found there, or equal to one found there, is never attached to the issuer.
+    """
     consumed: dict[int, set[int]] = {}
     seen = 0
+    found = None
+    previous: tuple[int, list[tuple[int, str]]] | None = None
     for number, segs in enumerate(segments):
         if not segs:
             continue
         seen += 1
         if seen > _LETTERHEAD_LINES:
             break
-        for index, (_, text) in enumerate(segs):
-            if _ORG.search(text) and not re.search(r"\d", text):
-                registry = None
-                for later in range(number + 1, min(len(segments), number + 15)):
-                    if len(segments[later]) == 1 and _REGISTRY_ID.match(segments[later][0][1]):
-                        registry = segments[later][0][1]
-                        break
-                name = f"{text} ({registry})" if registry else text
-                parsed.pairs.append(Pair("Issuer", [name], f"page 1 line {number + 1} letterhead"))
-                consumed.setdefault(number, set()).add(index)
-                return consumed
+        for index, (start, text) in enumerate(segs):
+            if _org_word(text) and not re.search(r"\d", text) and norm_label(text) not in known:
+                found = (number, index, start, text)
+                if _only_org_words(text) and previous is not None:
+                    # a name wrapped onto a line of its own legal form: "Corbridge Actuators" / "Co"
+                    head = next(((i, t) for i, (s, t) in enumerate(previous[1]) if _aligned(s, start)
+                                 and not re.search(r"\d", t) and norm_label(t) not in known), None)
+                    if head is not None:
+                        consumed.setdefault(previous[0], set()).add(head[0])
+                        found = (number, index, previous[1][head[0]][0], f"{head[1]} {text}")
+                break
+        if found:
+            break
+        previous = (number, segs)
+    if not found:
+        return consumed
+    number, index, column, name = found
+    consumed.setdefault(number, set()).add(index)
+    last = min(len(segments) - 1, number + _ISSUER_BLOCK_LINES)
+
+    def party_label(text: str) -> bool:
+        return norm_label(text) in BUYER_LABELS or norm_label(text) in SENDER_LABELS
+
+    def ends_block(text: str) -> bool:
+        return norm_label(text) in known or party_label(text)
+
+    def ends_issuer_column(text: str) -> bool:  # a sender label under the letterhead goes on with it
+        return ends_block(text) and norm_label(text) not in SENDER_LABELS
+
+    # 1. the letterhead's own block: the column under the name, the lines between the name and the first
+    #    party label (a sender address set apart under a centred name), a block headed by the same name
+    own_cells = _block_below(segments, number, column, last, ends_issuer_column)
+    first_party = next((line for line in range(number + 1, last + 1)
+                        if any(party_label(text) for _, text in segments[line])), last + 1)
+    own_cells += [(line, i) for line in range(number + 1, first_party) for i in range(len(segments[line]))]
+    # 2. blocks labelled as the sender, and 3. blocks labelled as the addressee
+    sender_cells: list[tuple[int, int]] = []
+    buyer_cells: list[tuple[int, int]] = []
+    for line in range(number, last + 1):
+        for seg_index, (start, text) in enumerate(segments[line]):
+            if norm_label(text) in BUYER_LABELS:
+                buyer_cells += _block_below(segments, line, start, last, ends_block)
+            elif norm_label(text) in SENDER_LABELS:
+                sender_cells += _block_below(segments, line, start, last, ends_block)
+            elif line != number and clean_name(text) == clean_name(name):
+                own_cells += _block_below(segments, line, start, last, ends_block)
+
+    def labelled(line: int, seg_index: int) -> bool:
+        """The segment is the value of a label beside it or just above it ("Registration number  REG-1")."""
+        start, text = segments[line][seg_index]
+        if seg_index > 0 and norm_label(segments[line][seg_index - 1][1]) in known:
+            return True
+        above = next((n for n in range(line - 1, -1, -1) if segments[n]), None)
+        return above is not None and any(norm_label(t) in known and _below(s, s + len(t), (start, text))
+                                         for s, t in segments[above])
+
+    def registries(cells: list[tuple[int, int]]) -> list[str]:
+        return list(dict.fromkeys(segments[line][i][1] for line, i in cells
+                                  if _REGISTRY_ID.match(segments[line][i][1]) and not labelled(line, i)))
+
+    buyer = set(registries(buyer_cells))
+    uncertain = False
+    candidates: list[str] = []
+    for cells in (own_cells, sender_cells):  # the letterhead's own block first
+        found_here = registries(cells)
+        if any(r in buyer for r in found_here):
+            uncertain = True
+            parsed.warnings.append(f"page 1 a registry ID in the issuer block of {name!r} is the addressee's; "
+                                   "it is not attached to the issuer")
+        candidates = [r for r in found_here if r not in buyer]
+        if candidates or uncertain:
+            break
+    if len(candidates) > 1:
+        uncertain = True
+        parsed.warnings.append(f"page 1 several registry IDs in the issuer block of {name!r}; none attached")
+    registry = candidates[0] if len(candidates) == 1 else None
+    value = f"{name} ({registry})" if registry else name
+    parsed.pairs.append(Pair("Issuer", [value], f"page 1 line {number + 1} letterhead", uncertain=uncertain))
     return consumed
+
+
+def clean_name(text: str) -> str:
+    return " ".join(text.split()).casefold()
 
 
 def parse_pdf_text(pages: list[str], known_labels: set[str]) -> Parsed:
@@ -333,11 +497,14 @@ def parse_pdf_text(pages: list[str], known_labels: set[str]) -> Parsed:
         segments = [[seg for seg in _segments(line) if not _PAGE_FOOTER.search(seg[1])] for line in lines]
         segments = [[] if any(_PAGE_FOOTER.search(t) for _, t in _segments(line)) else segs
                     for line, segs in zip(lines, segments, strict=True)]
-        consumed = _letterhead(segments, parsed) if page_number == 1 else {}
+        consumed = _letterhead(segments, parsed, known_labels) if page_number == 1 else {}
         state.new_page(page_number)
-        for number, segs in enumerate(segments, start=1):
-            if segs:
-                state.line(number, segs, set(consumed.get(number - 1, set())))
+        state.header_lines = {number for number, segs in enumerate(segments, start=1)
+                              if _is_header([t for _, t in segs])}
+        filled = [number for number, segs in enumerate(segments, start=1) if segs]
+        for position, number in enumerate(filled):
+            following = filled[position + 1] if position + 1 < len(filled) else None
+            state.line(number, segments[number - 1], set(consumed.get(number - 1, set())), following)
         for _start, _end, label, line_number in state.pending:
             if LABEL_KINDS.get(norm_label(label)) in ACTOR_KINDS:
                 state.warn(f"line {line_number}: no value found for {label!r}")

@@ -2,8 +2,15 @@
 
 Every fact the LLM returns must quote the document; a quote that is not found in the document text
 (or in the message body) is dropped. The prompts ask for statements only, never for judgement.
+
+A call and its use are separate: `read_document_step` / `read_messages_step` make the call and return
+Gemini's whole structured reading (stored in the cache as `llm_reading`); `document_reading_facts` /
+`message_reading_facts` turn a stored reading into facts against the current parse, and `reconcile`
+compares them with the parser's facts. So a new parser re-reconciles from the stored reading with no call.
 """
 
+import hashlib
+from datetime import UTC, datetime
 from typing import Any
 
 from pydantic import BaseModel
@@ -73,22 +80,38 @@ def _mime(doc: Document) -> str:
     return known.get(doc.path.suffix.lower()) or (doc.content_type or "application/octet-stream")
 
 
-def llm_document_facts(doc, parsed, llm) -> list[Fact]:
-    """Gemini reads the whole document (PDF and image bytes as such, other types as text) against
-    the fact schema. Quotes are checked against the extracted text when there is any."""
+def _reading(llm, result: "LlmExtraction", data: bytes, sent: str) -> dict:
+    """Gemini's whole reading as stored in the cache: the model, when, a hash of the bytes the reading
+    is of (the document file), what was sent, and every fact Gemini returned (before any filtering)."""
+    return {"model": str(getattr(llm, "model", None) or type(llm).__name__),
+            "read_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "sha256": hashlib.sha256(data).hexdigest(), "sent": sent,
+            "facts": [item.model_dump(mode="json") for item in result.facts]}
+
+
+def read_document_step(doc, parsed, llm) -> dict:
+    """One call: Gemini reads the whole document (PDF and image bytes as such, other types as text)
+    against the fact schema. Returns the reading to store (see `_reading`)."""
     fmt = _format(doc)
     data = doc.path.read_bytes()
     if fmt in ("pdf", "image"):
         content: Any = (data, _mime(doc))
     else:
         content = data.decode("utf-8", errors="replace")
-    side = _Builder(doc, parsed or Parsed())
-    task = DOCUMENT_TASK.format(kind=side.kind, filename=doc.filename)
+    task = DOCUMENT_TASK.format(kind=_Builder(doc, parsed or Parsed()).kind, filename=doc.filename)
     result = llm.extract([task, content], LlmExtraction)
+    return _reading(llm, result, data, f"{fmt} bytes" if fmt in ("pdf", "image") else "document text")
+
+
+def document_reading_facts(doc, parsed, reading: dict) -> list[Fact]:
+    """Facts from a stored document reading. Quotes are checked against the extracted text when
+    there is any; a quote not found there is dropped (never keep an unquoted claim)."""
+    side = _Builder(doc, parsed or Parsed())
     haystack = _squash(parsed.text) if parsed is not None and len(clean(parsed.text)) >= 20 else None
-    for item in result.facts:
+    for raw in reading.get("facts", []):
+        item = LlmFact.model_validate(raw)
         if haystack is not None and _squash(item.quote) not in haystack:
-            continue  # not found in the document: never keep an unquoted claim
+            continue
         _add_llm_fact(side, item, f"llm {item.label or item.kind}", unverified=haystack is None)
     return side.facts
 
@@ -118,11 +141,21 @@ def _agree(a: Fact, b: Fact) -> bool:
     return same_name(a.subject_name or "", b.subject_name or "")
 
 
-def reconcile(parser_facts: list[Fact], llm_facts: list[Fact]) -> tuple[list[Fact], list[str]]:
+def attributed_to(fact: Fact, person_id: str | None) -> bool:
+    """A non-person fact the parser attributed to the person the document is about (a payslip's amounts)."""
+    return bool(person_id) and fact.source == "parser" and fact.person_id == person_id and not names_person(fact)
+
+
+def reconcile(parser_facts: list[Fact], llm_facts: list[Fact], primary_id: str | None = None
+              ) -> tuple[list[Fact], list[str]]:
     """Parser and Gemini read the same document. A person-naming fact is established only where both
     agree on (kind, person) (see `_agree`); otherwise both versions are kept with `needs_review=True` and
     the reason is returned. Non-person parser facts stay as they are (an uncertain one is confirmed when
-    Gemini states the same value); facts only Gemini produced are kept with `needs_review=True`."""
+    Gemini states the same value); facts only Gemini produced are kept with `needs_review=True`.
+
+    `primary_id`: the person the document is about (its `Person ID` row). Facts attributed to that
+    person (a payslip's amounts) are established only when a fact naming that person is established.
+    A pure function: the same parser facts and the same Gemini facts always give the same result."""
     warnings: list[str] = []
     llm_people = [f for f in llm_facts if names_person(f)]
     matched: set[int] = set()
@@ -146,20 +179,41 @@ def reconcile(parser_facts: list[Fact], llm_facts: list[Fact]) -> tuple[list[Fac
         if index not in matched:
             warnings.append(f"review: Gemini read {fact.kind} {fact.subject_name!r}; the parser did not")
             result.append(fact.model_copy(update={"needs_review": True}))
+    if primary_id:
+        confirmed = any(names_person(f) and f.person_id == primary_id and not f.needs_review for f in result)
+        if not confirmed:
+            flagged = [f for f in result if attributed_to(f, primary_id) and not f.needs_review]
+            if flagged:
+                warnings.append(f"review: Gemini did not confirm the person {primary_id} this document is about; "
+                                f"{len(flagged)} fact(s) attributed to them need review")
+            result = [f.model_copy(update={"needs_review": True}) if attributed_to(f, primary_id) else f
+                      for f in result]
     extra = complement(result, [f for f in llm_facts if not names_person(f)])[len(result):]
     if extra:
         warnings.append(f"review: Gemini read {len(extra)} other fact(s) the parser did not")
     return result + [f.model_copy(update={"needs_review": True}) for f in extra], warnings
 
 
-def llm_messages(parsed, builder, llm) -> None:
+def read_messages_step(doc, parsed, llm) -> dict:
+    """One call: Gemini reads the message bodies. Returns the reading to store (see `_reading`)."""
     lines = [MESSAGES_TASK]
     for m in parsed.messages:
         lines.append(f"\nMessage {m.index}\nFrom: {m.sender}\nTo: {m.to}\nDate: {m.at}\nSubject: {m.subject}\n"
                      f"Body: {m.body}")
     result = llm.extract(["\n".join(lines)], LlmExtraction)
+    return _reading(llm, result, doc.path.read_bytes(), "message bodies")
+
+
+def message_reading_facts(doc, parsed, reading: dict) -> list[Fact]:
+    """Statements from a stored messages reading, each checked against its message body."""
+    builder = _Builder(doc, parsed)
+    _message_facts(parsed, builder, [LlmFact.model_validate(raw) for raw in reading.get("facts", [])])
+    return builder.facts
+
+
+def _message_facts(parsed, builder, items: list[LlmFact]) -> None:
     by_index = {m.index: m for m in parsed.messages}
-    for item in result.facts:
+    for item in items:
         message = by_index.get(item.message_index or 0)
         bodies = [message] if message else parsed.messages
         message = next((m for m in bodies if _squash(item.quote) in _squash(m.body)), None)

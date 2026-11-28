@@ -2,8 +2,10 @@
 
 Keys come from `Settings.gemini_keys` (first key first); on a 429 / quota error the client moves to
 the next key and stays there. Keys are never printed, logged or put in exception messages.
+One client may be shared by several threads (the reader runs its LLM steps concurrently).
 """
 
+import threading
 from collections.abc import Callable
 from typing import Any
 
@@ -12,6 +14,7 @@ from pydantic import BaseModel
 from auditclue.config import Settings
 
 DEFAULT_MODEL = "gemini-3.1-pro-preview"  # an explicit name: the -latest aliases 404 on some API versions
+REQUEST_TIMEOUT_MS = 240_000  # one document read; a hung request must not hold a worker for ever
 
 SYSTEM_PROMPT = """You read company documents for an audit and extract facts as structured data.
 Rules:
@@ -27,6 +30,10 @@ class LlmUnavailable(RuntimeError):
     """The LLM cannot be used right now (every key over quota, or a run's call budget spent)."""
 
 
+class LlmQuotaExhausted(LlmUnavailable):
+    """Every key answered 429 on this call. Transient: worth one more try after a short wait."""
+
+
 def _is_quota_error(error: Exception) -> bool:
     if getattr(error, "code", None) == 429 or getattr(error, "status_code", None) == 429:
         return True
@@ -34,11 +41,28 @@ def _is_quota_error(error: Exception) -> bool:
     return "RESOURCE_EXHAUSTED" in text or "429" in text.split(" ", 1)[0]
 
 
+def is_transient(error: BaseException) -> bool:
+    """A 429, a 5xx or a timeout: the same call may well work a moment later. A spent call budget
+    (`LlmUnavailable` other than `LlmQuotaExhausted`) and any 4xx other than 429 are not transient."""
+    if isinstance(error, LlmQuotaExhausted) or (isinstance(error, Exception) and _is_quota_error(error)):
+        return True
+    if isinstance(error, LlmUnavailable):
+        return False
+    code = getattr(error, "code", None) or getattr(error, "status_code", None)
+    if isinstance(code, int) and 500 <= code < 600:
+        return True
+    if isinstance(error, TimeoutError) or "timeout" in type(error).__name__.lower():
+        return True
+    text = str(error)
+    return any(word in text for word in ("UNAVAILABLE", "DEADLINE_EXCEEDED", "INTERNAL")) or \
+        text.split(" ", 1)[0] in ("500", "502", "503", "504")
+
+
 def _default_factory(api_key: str) -> Any:
     from google import genai
 
     # the preview models and structured output are served on v1beta (this SDK defaults to v1)
-    return genai.Client(api_key=api_key, http_options={"api_version": "v1beta"})
+    return genai.Client(api_key=api_key, http_options={"api_version": "v1beta", "timeout": REQUEST_TIMEOUT_MS})
 
 
 class GeminiClient:
@@ -62,14 +86,16 @@ class GeminiClient:
         self._factory = client_factory or _default_factory
         self._clients: dict[int, Any] = {}
         self._current = 0
+        self._lock = threading.Lock()
 
     def __repr__(self) -> str:
         return f"GeminiClient(model={self.model!r}, keys={len(self._keys)})"
 
     def _client(self, index: int) -> Any:
-        if index not in self._clients:
-            self._clients[index] = self._factory(self._keys[index])
-        return self._clients[index]
+        with self._lock:
+            if index not in self._clients:
+                self._clients[index] = self._factory(self._keys[index])
+            return self._clients[index]
 
     def extract(self, parts: list, schema: type[BaseModel]) -> BaseModel:
         from google.genai import types
@@ -90,12 +116,13 @@ class GeminiClient:
                 if _is_quota_error(error):
                     continue
                 raise
-            self._current = index
+            with self._lock:
+                self._current = max(self._current, index)
             parsed = getattr(response, "parsed", None)
             if isinstance(parsed, schema):
                 return parsed
             return schema.model_validate_json(response.text or "{}")
-        raise LlmUnavailable(f"all {len(self._keys)} Gemini key(s) hit their quota (HTTP 429)")
+        raise LlmQuotaExhausted(f"all {len(self._keys)} Gemini key(s) hit their quota (HTTP 429)")
 
     @staticmethod
     def _part(part: Any, types: Any) -> Any:
