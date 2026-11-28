@@ -126,14 +126,49 @@ export interface Backend {
   fetchDocument(viewUrl: string): Promise<Blob>;
 }
 
-/** Where the start screen keeps the access token: this browser tab only. */
+/** Where the start screen keeps the access token: this browser tab only, one entry per backend origin. */
 export const TOKEN_KEY = "auditclue.token";
 
-function storedToken(): string | null {
+/**
+ * The storage key for the token of the backend at `base`, or null when `base` is not an http(s) URL.
+ * Keyed by origin, so a link with another `?api=` never receives a token entered for this backend.
+ */
+export function tokenKey(base: string): string | null {
   try {
-    return window.sessionStorage.getItem(TOKEN_KEY);
+    const url = new URL(base.trim());
+    return url.protocol === "http:" || url.protocol === "https:" ? `${TOKEN_KEY}@${url.origin}` : null;
   } catch {
     return null;
+  }
+}
+
+export function readToken(base: string): string | null {
+  const key = tokenKey(base);
+  if (!key) return null;
+  try {
+    return window.sessionStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+export function saveToken(base: string, token: string): void {
+  const key = tokenKey(base);
+  if (!key) return;
+  try {
+    window.sessionStorage.setItem(key, token);
+  } catch {
+    // Storage can be unavailable; the board then asks the backend without a token.
+  }
+}
+
+export function forgetToken(base: string): void {
+  const key = tokenKey(base);
+  try {
+    if (key) window.sessionStorage.removeItem(key);
+    window.sessionStorage.removeItem(TOKEN_KEY); // the unscoped entry older builds wrote
+  } catch {
+    // nothing stored
   }
 }
 
@@ -146,13 +181,13 @@ function storedToken(): string | null {
 export function backendFromLocation(search: string): Backend {
   const params = new URLSearchParams(search);
   const api = params.get("api");
-  if (api) return createHttpBackend(api, storedToken());
+  if (api) return createHttpBackend(api, readToken(api));
   if (params.has("golden")) return createSnapshotBackend("/golden/snapshot.json", "/golden/run.jsonl", "/golden");
   const snapshot = params.get("snapshot");
   if (snapshot) return createSnapshotBackend(snapshot, params.get("runlog"));
   // A configured backend is never silently replaced by sample data; `?mock` asks for it explicitly.
   const configured = process.env.NEXT_PUBLIC_API_URL?.trim();
-  if (configured && !params.has("mock")) return createHttpBackend(configured, storedToken());
+  if (configured && !params.has("mock")) return createHttpBackend(configured, readToken(configured));
   return createMockBackend({
     profile: params.get("profile") === "final" ? "final" : "practice",
     twofa: params.get("twofa") === "offline" ? "offline" : "vonage",
@@ -206,15 +241,30 @@ export function parseRunlog(body: string): RunEvent[] {
 }
 
 /**
- * A `view_url` from the snapshot is a path on the API (`/documents/…`, `/records/…`). Anything else
- * (an absolute or protocol-relative URL, a backslash) would carry the bearer token elsewhere: refused.
+ * A `view_url` from the snapshot is a path on the API under `/documents/` or `/records/`. Anything
+ * else (an absolute or protocol-relative URL, a backslash, a `.`/`..` segment, another API route)
+ * would carry the bearer token elsewhere: refused.
  */
 export function checkViewUrl(viewUrl: string): string {
-  if (!/^\/(?![/\\])/.test(viewUrl) || viewUrl.includes("\\")) {
+  if (!isViewUrl(viewUrl)) {
     throw new ApiError(0, "bad_view_url", "This reference does not point to a file on the backend.");
   }
   return viewUrl;
 }
+
+function isViewUrl(viewUrl: string): boolean {
+  if (!/^\/(?:documents|records)\/[^\\]+$/.test(viewUrl)) return false;
+  return viewUrl.split("/").every((segment) => {
+    try {
+      const decoded = decodeURIComponent(segment);
+      return decoded !== "." && decoded !== ".." && !/[\\/]/.test(decoded);
+    } catch {
+      return false;
+    }
+  });
+}
+
+const viewUrlOrNull = (viewUrl: string | undefined) => (viewUrl && isViewUrl(viewUrl) ? viewUrl : null);
 
 export function createHttpBackend(base: string, token: string | null = null): Backend {
   const root = base.replace(/\/+$/, "");
@@ -305,7 +355,10 @@ export function createHttpBackend(base: string, token: string | null = null): Ba
     async researchLookup(description) {
       return (await (await json("POST", "/research/lookup", { description })).json()) as LookupResult;
     },
-    documentUrl: (viewUrl) => (viewUrl && /^\/(?![/\\])/.test(viewUrl) ? root + viewUrl : null),
+    documentUrl: (viewUrl) => {
+      const checked = viewUrlOrNull(viewUrl);
+      return checked ? root + checked : null;
+    },
     fetchDocument: async (viewUrl) => (await request(root + checkViewUrl(viewUrl))).blob(),
   };
 }
@@ -350,10 +403,13 @@ export function createSnapshotBackend(
     engine: async () => null,
     schemeBrief: async () => null,
     researchLookup: readOnly,
-    documentUrl: (viewUrl) => (documentsBase && viewUrl ? documentsBase + viewUrl : null),
+    documentUrl: (viewUrl) => {
+      const checked = viewUrlOrNull(viewUrl);
+      return documentsBase && checked ? documentsBase + checked : null;
+    },
     async fetchDocument(viewUrl) {
       if (!documentsBase) throw new Error("This snapshot comes without its files.");
-      return (await send(documentsBase + viewUrl)).blob();
+      return (await send(documentsBase + checkViewUrl(viewUrl))).blob();
     },
   };
 }

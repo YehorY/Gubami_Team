@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ApiError, backendFromLocation, type Backend } from "@/data/backend";
+import { ApiError, backendFromLocation, forgetToken, type Backend } from "@/data/backend";
 import { orderCases } from "@/domain/cases";
 import type { RunEvent, Snapshot } from "@/domain/contract";
 import { buildSteps } from "@/domain/view";
@@ -63,6 +63,9 @@ export function App() {
         if (e instanceof ApiError && e.status === 401) {
           // contract: on 401 go back to the start screen, and stop asking.
           stopped.current = true;
+          // The stored token was refused: drop it, so it is neither offered again nor resent.
+          const api = urlParam("api") ?? process.env.NEXT_PUBLIC_API_URL?.trim();
+          if (api) forgetToken(api);
           window.location.assign(startScreenUrl());
           return;
         }

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { probeHealth, TOKEN_KEY } from "@/data/backend";
+import { forgetToken, probeHealth, readToken, saveToken, tokenKey } from "@/data/backend";
 import { Caps } from "./ui";
 
 const delay = (ms: number) => ({ animationDelay: `${ms}ms` });
@@ -78,13 +78,8 @@ function Enter() {
   const [api, setApi] = useState(
     () => new URLSearchParams(search).get("api") ?? process.env.NEXT_PUBLIC_API_URL ?? "",
   );
-  const [token, setToken] = useState(() => {
-    try {
-      return window.sessionStorage.getItem(TOKEN_KEY) ?? "";
-    } catch {
-      return "";
-    }
-  });
+  // The token is kept per backend origin: it is offered again only for the backend it was entered for.
+  const [token, setToken] = useState(() => readToken(api) ?? "");
   const [open, setOpen] = useState(api !== "" || new URLSearchParams(search).has("reason"));
   const address = api.trim();
   const unauthorized = new URLSearchParams(search).get("reason") === "unauthorized";
@@ -126,14 +121,12 @@ function Enter() {
       kept.delete("reason");
       return router.push(`/board${kept.size ? `?${kept}` : ""}`);
     }
+    // Only an http(s) address is a backend; a token is never stored for anything else.
+    if (!tokenKey(address)) return setHealth({ address, ok: false, text: "The backend address must start with http:// or https://" });
     const secret = token.trim();
-    try {
-      // The token stays in this tab's storage. It is never written into the link.
-      if (secret) window.sessionStorage.setItem(TOKEN_KEY, secret);
-      else window.sessionStorage.removeItem(TOKEN_KEY);
-    } catch {
-      // Storage can be unavailable; the board then asks the backend without a token.
-    }
+    // The token stays in this tab's storage, under this backend's origin. It is never written into the link.
+    if (secret) saveToken(address, secret);
+    else forgetToken(address);
     router.push(`/board?api=${encodeURIComponent(address)}`);
   }
 
