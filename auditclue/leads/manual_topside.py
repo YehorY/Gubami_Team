@@ -141,4 +141,5 @@ def find(db, people: PeopleGraph) -> tuple[list[Lead], list[str]]:
                                innocent_checks=INNOCENT, summary=summary,
                                tags=[f"preparer: {pid}"] + sorted({f"period: {end}" for _, end, _, _ in items})))
     leads.sort(key=lambda lead: (-lead.strength, lead.lead_id))
+    leads = books.cap_leads(leads, notes, PATTERN)
     return leads, notes

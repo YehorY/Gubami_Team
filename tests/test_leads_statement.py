@@ -461,3 +461,13 @@ def test_ratio_not_recomputed_when_period_profit_is_too_small(tmp_path_factory, 
         links, _ = motives.link_leads([lead], found, db)
     assert [k for k in links if k.period == "2025-Q3" and k.kind == "covenant"] == []
     assert "too small" in lead.summary
+
+
+def test_output_is_capped_with_a_note():
+    from auditclue.leads import make_lead
+    leads = [make_lead("x", [f"E-{i}"], counterparties=[], candidate_person_ids=[], proving_document_kinds=["k"],
+                       strength=i / 100, innocent_checks=["c"], summary="s") for i in range(60)]
+    notes: list[str] = []
+    kept = books.cap_leads(leads, notes, "x", limit=40)
+    assert len(kept) == 40 and kept[0].strength == 0.59
+    assert notes and "20 weaker" in notes[0]

@@ -448,3 +448,15 @@ def median(values) -> float:
         return 0.0
     mid = len(values) // 2
     return values[mid] if len(values) % 2 else (values[mid - 1] + values[mid]) / 2
+
+
+MAX_LEADS = 40
+
+
+def cap_leads(leads: list, notes: list[str], pattern: str, limit: int = MAX_LEADS) -> list:
+    """Keep the `limit` strongest leads (sorted by strength) and say in a note how many were dropped."""
+    leads = sorted(leads, key=lambda lead: (-lead.strength, lead.lead_id))
+    if len(leads) > limit:
+        notes.append(f"{pattern}: {len(leads) - limit} weaker lead(s) dropped (kept the {limit} strongest, "
+                     f"down to strength {leads[limit - 1].strength:.2f})")
+    return leads[:limit]

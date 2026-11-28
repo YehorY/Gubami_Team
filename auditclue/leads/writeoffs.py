@@ -198,4 +198,5 @@ def find(db, people: PeopleGraph) -> tuple[list[Lead], list[str]]:
         if any(len(ids & set(k.entry_ids)) >= OVERLAP * len(ids) for k in kept):
             continue
         kept.append(lead)
+    kept = books.cap_leads(kept, notes, PATTERN)
     return kept, notes

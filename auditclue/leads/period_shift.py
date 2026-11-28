@@ -270,4 +270,5 @@ def find(db, people: PeopleGraph) -> tuple[list[Lead], list[str]]:
             leads.append(lead)
     leads += _bunching(rows, cal, periods, typical, people)
     leads.sort(key=lambda lead: (-lead.strength, lead.lead_id))
+    leads = books.cap_leads(leads, notes, PATTERN)
     return leads, notes

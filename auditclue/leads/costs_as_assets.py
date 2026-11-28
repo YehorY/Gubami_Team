@@ -165,4 +165,5 @@ def find(db, people: PeopleGraph) -> tuple[list[Lead], list[str]]:
                                                                                  "entry_correspondence"],
                                strength=round(score, 4), innocent_checks=INNOCENT, summary=summary,
                                tags=["reclass"] + ([f"period: {end}"] if end else [])))
+    leads = books.cap_leads(leads, notes, PATTERN)
     return leads, notes

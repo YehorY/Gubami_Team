@@ -16,7 +16,8 @@ within AMOUNT_TOL of a. For each (payee, customer) the number of cycles k is com
 expected if the receipts fell at random in time: E = (pairs with matching amounts, whatever their
 dates) * WINDOW_DAYS / ledger span. by_chance = P(Poisson(E) >= k); strength = common strength(
 1 - by_chance, cycled amount, typical receipt, k) * (1 - by_chance), a single cycle capped at
-SINGLE_CAP.
+SINGLE_CAP. One lead per customer (its strongest circle; other payees named in the summary), at most
+books.MAX_LEADS leads (a note counts the dropped ones).
 """
 
 from __future__ import annotations
@@ -200,4 +201,18 @@ def find(db, people: PeopleGraph) -> tuple[list[Lead], list[str]]:
                                strength=round(score, 4), innocent_checks=INNOCENT, summary=summary,
                                tags=["circular_funding"] + ([f"link: {reason}"] if reason else [])))
     leads.sort(key=lambda lead: (-lead.strength, lead.lead_id))
+    # one lead per customer: its strongest money circle, the other payees named in the summary
+    per_customer: dict[str, Lead] = {}
+    others: dict[str, list[str]] = defaultdict(list)
+    for lead in leads:
+        cust = lead.counterparties[0]
+        if cust in per_customer:
+            others[cust].append(lead.counterparties[-1])
+        else:
+            per_customer[cust] = lead
+    for cust, extra in others.items():
+        lead = per_customer[cust]
+        lead.summary += f" Weaker circles with the same customer through: {', '.join(sorted(set(extra))[:5])}."
+    leads = list(per_customer.values())
+    leads = books.cap_leads(leads, notes, PATTERN)
     return leads, notes
