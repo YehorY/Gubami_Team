@@ -727,5 +727,5 @@ from auditclue.leads import (  # noqa: E402,F401
 )
 # Person-approved invoices where the system normally approves (from the practice coverage sweep).
 from auditclue.leads import manual_approval_band  # noqa: E402,F401
-# Approvals the person was not allowed to give (task 18).
-from auditclue.leads import self_approval  # noqa: E402,F401
+# Approvals the person was not allowed to give, and payees in no list (task 18).
+from auditclue.leads import self_approval, unregistered_payee  # noqa: E402,F401

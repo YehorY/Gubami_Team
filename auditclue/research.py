@@ -1044,7 +1044,7 @@ _CONTROL = "a control weakness (segregation of duties), not a scheme"
 
 _SHELL_DETECTORS = ("fast_payment", "registry_owner_is_employee", "registry_owner_household_or_address",
                     "possible_relative_or_alias", "requester_accepted_no_stores", "payee_account_held_by_other",
-                    "manual_approval_band")
+                    "manual_approval_band", "unregistered_payee")
 _OWNER_DETECTORS = ("registry_owner_is_employee", "registry_owner_household_or_address", "possible_relative_or_alias")
 _REDIRECT_DETECTORS = ("payee_account_vs_master", "bank_change_before_payment", "payment_account_vs_bank")
 
@@ -1067,7 +1067,7 @@ REVIEW: dict[str, ReviewEntry] = {
     "phantom-contractor-scheme": ReviewEntry(
         "shell_vendor", "unfindable_supplier", "partial",
         ("registry_owner_is_employee", "payee_account_held_by_other", "requester_accepted_no_stores",
-         "manual_approval_band"),
+         "manual_approval_band", "unregistered_payee"),
         "a contractor with no registry entry or no real address is not checked"),
     "duplicate-invoice-scheme": ReviewEntry(
         "duplicate_or_overpayment", "invoice_paid_twice", "full", ("duplicate_payment",)),

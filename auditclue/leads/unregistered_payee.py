@@ -1,6 +1,7 @@
-"""Payments with their payee as written, and the delegation windows of the free records.
+"""unregistered_payee: money paid to a name that is in none of the supplier, customer or staff lists.
 
-The shared building blocks of the approval finders (`self_approval`, `approval_over_limit`).
+Also the shared building blocks of the approval finders (`self_approval`, `approval_over_limit`): payments with
+their payee as written, and the delegation windows of the free records.
 
 Payments are entries that credit a cash account: the accounts the payment sources (see `source_roles`) credit
 in most of their entries; without payment sources, the account credited in the most distinct sources (said in
@@ -20,24 +21,60 @@ A source whose payments yield no slot at all is reported as "no payee name could
 
 A payee is registered when a supplier, customer or staff name (normalised: lower case, punctuation as
 spaces) equals the payee name or starts it at a word break, or when the memo names a staff employee number.
+
+One lead per unregistered payee. Strength = strength(extremity, total, median payment, number of payments):
+- the strong signal is the intersection with self-approval: payments whose Preparer ID and Approver ID are the
+  same person and whose date lies outside every delegation to that person. Then extremity = 0.6 + 0.4 x the
+  share of such payments, + 0.05 for a regular recurrence (fixed cadence or near-constant amounts), no cap;
+- otherwise extremity = 0.5 (+ 0.2 when the name resembles a registered party: same first word of four
+  letters or more, or a close spelling) and the strength is scaled into UNREGISTERED_CAP (multiplied by it, so
+  the order is kept): an unlisted payee alone is common (one-off professional services);
+- look-alikes are scaled into LOOKALIKE_CAP instead unless they carry the intersection: a payee named in a contract-like
+  record (lease, loan, insurance, agreement: by name in its text, or by its record id in the memo) or in another
+  record table (tax filings, share register); a payee paid on a fixed cadence and always through the normal
+  workflow (approved by someone other than the preparer, or by no person); a single payment.
+At most MAX_LEADS leads (the rest counted in a note). The request entry is the largest self-approved payment
+outside delegation, otherwise the largest payment (most recent on ties).
 """
 
 import difflib
 import re
+import statistics
 from datetime import date
+from pathlib import Path
 
-from auditclue.leads import query_rows, source_roles, sql_list
+from auditclue.leads import finder, make_lead, money, query_rows, source_roles, sql_list, strength
+from auditclue.models import Lead
 from auditclue.people import PeopleGraph, ref_id, table_columns
 from auditclue.reader_common import normalise_date
 
 PATTERN = "unregistered_payee"
 TEMPLATE_MIN = 3
 PREFIX_MAX = 4
+UNREGISTERED_CAP = 0.3
+LOOKALIKE_CAP = 0.15
+MAX_LEADS = 40
+CADENCE_CV = 0.35          # gaps between payments varying less than this: a fixed cadence
+CONSTANT_AMOUNTS = 1.5     # max / min amount at most this: near-constant amounts
 NEAR_RATIO = 0.85
 CONNECTORS = {"of", "and", "&", "de", "du", "la", "le", "van", "von", "der", "den", "y", "e", "et"}
+CONTRACT_KINDS = re.compile(r"lease|loan|agreement|contract|insurance|polic|facility", re.I)
+# Record tables that list parties or interests rather than contract counterparties.
+PARTY_TABLES = {"staff", "suppliers", "customers", "disclosures", "delegations", "records_index", "authority_matrix",
+                "access_rights", "ledger_lines", "entries"}
+
 PAYMENT_REQUIRES = ["entries.entry_number", "entries.posting_date", "entries.source", "entries.memo",
                     "entries.amount", "ledger_lines.entry_number", "ledger_lines.account", "ledger_lines.debit",
                     "ledger_lines.credit"]
+PROVING = ["payment_instruction", "payment_confirmation", "bank_statement", "account_holder", "payee_setup",
+           "registry_extract", "entry_correspondence", "entry_change_history"]
+INNOCENT = [
+    "The payee is a statutory body, landlord, lender or insurer paid under a contract on file.",
+    "The payee is a real one-off service provider that never needed a supplier record.",
+    "The payment was a refund to a customer or employee written under another name.",
+    "The payment instruction and bank confirmation show a registered party's own account.",
+]
+
 
 # ---------------------------------------------------------------- shared: words and names
 
@@ -349,3 +386,198 @@ def is_person(people: PeopleGraph, person_id: str) -> bool:
     if people.persons():
         return people.by_id(pid) is not None
     return not re.fullmatch(r"[A-Z_]+", pid)
+
+
+# ---------------------------------------------------------------- free records naming a payee
+
+
+def _records_dir(db) -> Path | None:
+    path = getattr(db, "_path", None)
+    if not path:
+        return None
+    folder = Path(path).parent / "records"
+    return folder if folder.is_dir() else None
+
+
+def _html_text(path: Path) -> str:
+    text = path.read_text(encoding="utf-8", errors="replace")
+    text = re.sub(r"(?is)<(style|script)[^>]*>.*?</\1>", " ", text)
+    return re.sub(r"<[^>]+>", " ", text)
+
+
+def record_names(db) -> tuple[str, set[str], list[str]]:
+    """(normalised text of contract-like record documents and of non-party record tables, record ids from the
+    records index, notes)."""
+    return _run_cache(db, "record_names", lambda: _record_names(db))
+
+
+def _record_names(db) -> tuple[str, set[str], list[str]]:
+    columns = table_columns(db)
+    texts: list[str] = []
+    ids: set[str] = set()
+    notes: list[str] = []
+    for table, cols in columns.items():
+        if table in PARTY_TABLES:
+            continue
+        exprs = ", ".join(f"toString(`{c}`)" for c in sorted(cols))
+        for row in query_rows(db, f"SELECT arrayStringConcat([{exprs}], ' | ') AS t FROM `{table}` LIMIT 20000"):
+            texts.append(row["t"])
+    if "records_index" not in columns:
+        notes.append(f"{PATTERN}: note — no records index, so landlords and lenders named in agreements are not "
+                     f"recognised")
+        return norm(" | ".join(texts)), ids, notes
+    cols = columns["records_index"]
+    id_col = next((c for c in sorted(cols) if "subject" in c or c.endswith("ids")), None)
+    rows = query_rows(db, "SELECT " + ", ".join(f"toString(`{c}`) AS `{c}`" for c in sorted(cols))
+                      + " FROM records_index")
+    folder = _records_dir(db)
+    unread = 0
+    for row in rows:
+        if id_col:
+            for token in re.split(r"[\s,;]+", row.get(id_col, "")):
+                if len(token) >= 4 and any(c.isdigit() for c in token):
+                    ids.add(token.upper())
+        kind = " ".join(str(row.get(c, "")) for c in ("kind", "title") if c in row)
+        rel = row.get("path", "")
+        if not CONTRACT_KINDS.search(kind) or not rel:
+            continue
+        file = folder / rel if folder else None
+        if file is None or not file.is_file():
+            unread += 1
+        elif file.suffix.lower() in (".html", ".htm"):
+            texts.append(_html_text(file))
+        elif file.suffix.lower() in (".csv", ".txt"):
+            texts.append(file.read_text(encoding="utf-8", errors="replace"))
+        else:
+            unread += 1
+    if unread:
+        notes.append(f"{PATTERN}: note — {unread} contract-like record(s) of the records index could not be read "
+                     f"as text (PDF or missing), so a counterparty named only there is not recognised")
+    return norm(" | ".join(texts)), ids, notes
+
+
+# ---------------------------------------------------------------- the finder
+
+
+def regular(rows: list[dict]) -> bool:
+    """A fixed cadence (gaps between payments varying little) or near-constant amounts, over 3+ payments."""
+    if len(rows) < 3:
+        return False
+    days = sorted(date.fromisoformat(r["posting_date"][:10]) for r in rows)
+    gaps = [(b - a).days for a, b in zip(days, days[1:])]
+    cadence = statistics.mean(gaps) > 0 and statistics.pstdev(gaps) / statistics.mean(gaps) <= CADENCE_CV
+    amounts = [float(r["amount"]) for r in rows if float(r["amount"]) > 0]
+    constant = bool(amounts) and max(amounts) <= CONSTANT_AMOUNTS * min(amounts)
+    return cadence or constant
+
+
+def self_outside(rows: list[dict], people: PeopleGraph, windows) -> list[dict]:
+    """Payments prepared and approved by the same person, outside every delegation to that person."""
+    return [r for r in rows if r["preparer_id"] and r["preparer_id"] == r["approver_id"]
+            and is_person(people, r["preparer_id"]) and not covered(windows, r["preparer_id"], r["posting_date"])]
+
+
+def unregistered_groups(db, people: PeopleGraph) -> tuple[dict[str, list[dict]], dict]:
+    """Normalised payee -> its payment rows, for unregistered payees; and the payments() result."""
+    data = payments(db, people)
+    groups: dict[str, list[dict]] = {}
+    for r in data["rows"]:
+        if r["payee"] and r["registered"] is None:
+            groups.setdefault(norm(r["payee"]), []).append(r)
+    return groups, data
+
+
+def _lookalike(rows: list[dict], name: str, text: str, ids: set[str], people: PeopleGraph) -> str | None:
+    key = norm(name)
+    if key and f" {key} " in text:
+        return "named in the free records (an agreement, a filing or a register), so a contract is on file"
+    tokens = {re.sub(r"^\W+|\W+$", "", t).upper() for r in rows for t in str(r["memo"]).split()}
+    if tokens & ids:
+        return f"the memos cite record {sorted(tokens & ids)[0]} of the records index, so a contract is on file"
+    if len(rows) == 1:
+        return "a single payment (one-offs such as refunds look like this)"
+    workflow = all(not is_person(people, r["approver_id"]) or r["approver_id"] != r["preparer_id"] for r in rows)
+    if workflow and regular(rows) and len(rows) >= 3:
+        return ("paid on a fixed cadence and always through the normal workflow (approved by someone other than "
+                "the preparer, or by the system), as statutory and contract payments are")
+    return None
+
+
+def _lead(name_key: str, rows: list[dict], ctx: dict, people: PeopleGraph, windows) -> Lead:
+    rows = sorted(rows, key=lambda r: (float(r["amount"]), r["posting_date"]), reverse=True)
+    name = rows[0]["payee"]
+    total = sum(float(r["amount"]) for r in rows)
+    flagged = self_outside(rows, people, windows)
+    near = ctx["registry"].resembles(name)
+    lookalike = _lookalike(rows, name, ctx["text"], ctx["ids"], people)
+    recurring = regular(rows)
+    if flagged and windows is not None:
+        extremity = 0.6 + 0.4 * len(flagged) / len(rows) + (0.05 if recurring else 0.0)
+        score = strength(extremity, total, ctx["typical"], len(rows))
+    else:  # scaled into the cap, so payees keep their order below it
+        extremity = 0.5 + (0.2 if near else 0.0)
+        score = (LOOKALIKE_CAP if lookalike else UNREGISTERED_CAP) * strength(extremity, total, ctx["typical"], len(rows))
+    preparers = sorted({r["preparer_id"] for r in rows if r["preparer_id"]})
+    approvers = sorted({r["approver_id"] for r in rows if r["approver_id"]})
+    selfs = sorted({r["preparer_id"] for r in flagged})
+    if selfs:
+        candidates = [p for p in selfs if people.by_id(p)]
+    else:
+        candidates = [p for p in dict.fromkeys(preparers + approvers) if people.by_id(p)]
+    request = (max(flagged, key=lambda r: (float(r["amount"]), r["posting_date"])) if flagged else rows[0])
+    sources = sorted({r["source"] for r in rows})
+    listed = "; ".join(f"{r['entry_number']} {r['posting_date']} {money(float(r['amount']))} prepared by "
+                       f"{r['preparer_id'] or '-'}, approved by {r['approver_id'] or '-'}" for r in rows[:10])
+    parts = [f"{name}: {len(rows)} payment(s) totalling {money(total)} from source(s) {', '.join(sources)} to a "
+             f"payee in none of the supplier, customer or staff lists"
+             + (f" (missing lists: {', '.join(ctx['registry'].missing)})" if ctx["registry"].missing else "") + "."]
+    if flagged:
+        who = ", ".join(people.describe(p) for p in selfs)
+        parts.append(f"{len(flagged)} of them were prepared and approved by the same person ({who}): the entries' "
+                     f"Preparer ID and Approver ID both name them, on dates outside every delegation to them"
+                     + ("" if windows is not None else " (no delegation register could be read, so this is weak)")
+                     + ".")
+    inside = [r for r in rows if r["preparer_id"] and r["preparer_id"] == r["approver_id"] and r not in flagged]
+    if inside:
+        parts.append(f"{len(inside)} payment(s) were self-approved inside a valid delegation window, which the "
+                     f"delegation allows.")
+    if near:
+        parts.append(f"The name resembles the registered party {near}.")
+    if recurring:
+        parts.append("The payments recur regularly (fixed cadence or near-constant amounts).")
+    if lookalike and not (flagged and windows is not None):
+        parts.append(f"Likely innocent: {lookalike}.")
+    parts.append(f"Payments: {listed}. The payment instruction, bank confirmation and account holder of the "
+                 f"requested payment show who was paid.")
+    parts.append("Candidates (hints, not accusations): " + (", ".join(people.describe(p) for p in candidates)
+                                                             or "none in the staff directory") + ".")
+    return make_lead(PATTERN, [r["entry_number"] for r in rows], request_entry_id=request["entry_number"],
+                     counterparties=[name], candidate_person_ids=candidates, proving_document_kinds=PROVING,
+                     strength=round(score, 4), innocent_checks=INNOCENT, summary=" ".join(parts), subject=name,
+                     tags=(["self_approved_outside_delegation"] if flagged else [])
+                     + ([f"lookalike: {lookalike.split(',')[0]}"] if lookalike else []))
+
+
+@finder(PATTERN, requires=PAYMENT_REQUIRES + ["suppliers.name"], needs_prepared=False)
+def find(db, people: PeopleGraph):
+    """Payees paid by the company that are in none of the supplier, customer or staff lists."""
+    groups, data = unregistered_groups(db, people)
+    notes = list(data["notes"])
+    if data["registry"].missing:
+        notes.append(f"{PATTERN}: degraded — no {', '.join(data['registry'].missing)}, so a payee listed there "
+                     f"counts as unregistered")
+    windows, reason = delegation_windows(db, people)
+    if reason:
+        notes.append(f"{PATTERN}: note — {reason}; self-approval cannot strengthen a payee")
+    if not groups:
+        return [], notes + [f"{PATTERN}: note — no payment to an unregistered payee"]
+    text, ids, more = record_names(db)
+    notes += more
+    amounts = [float(r["amount"]) for rows in groups.values() for r in rows]
+    ctx = {"registry": data["registry"], "text": f" {text} ", "ids": ids, "typical": statistics.median(amounts) or 1.0}
+    leads = sorted((_lead(k, rows, ctx, people, windows) for k, rows in groups.items()),
+                   key=lambda lead: (-lead.strength, lead.lead_id))
+    if len(leads) > MAX_LEADS:
+        notes.append(f"{PATTERN}: note — {len(leads) - MAX_LEADS} weaker lead(s) dropped (cap {MAX_LEADS})")
+        leads = leads[:MAX_LEADS]
+    return leads, notes
