@@ -25,6 +25,7 @@ from pathlib import Path
 
 from chdb import session as chs
 
+from auditclue import chlog
 from auditclue import parsing
 from auditclue.config import case_dir
 
@@ -196,8 +197,9 @@ def read_record_csv(path: Path) -> tuple[dict[str, str], list[dict[str, str]]]:
 
 
 def open_db(dataset: str) -> chs.Session:
-    """Open the dataset's persistent chDB session (caller closes it)."""
-    return chs.Session(str(case_dir(dataset) / "db"))
+    """Open the dataset's persistent chDB session (caller closes it); its queries are journaled (auditclue.chlog)."""
+    case = case_dir(dataset)
+    return chlog.wrap(chs.Session(str(case / "db")), case / "state")
 
 
 def _record_files(records: Path) -> tuple[dict[str, Path], dict[str, str]]:
@@ -600,6 +602,7 @@ def ingest(dataset: str, *, summary: dict | None = None) -> dict[str, int]:
             for table in ["ledger_lines", "entries", *records]
         }
         report["counts"] = counts
+        chlog.write_stats(db, case / "state")  # for GET /engine, which never opens the database
         (case / "state" / SUMMARY_FILE).write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
         _print_summary(report)
         if summary is not None:

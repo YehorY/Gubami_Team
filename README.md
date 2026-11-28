@@ -99,11 +99,13 @@ suite in one process).
 
 ### ClickHouse (embedded chDB)
 
-The ledger and every records CSV are loaded into a persistent embedded chDB database per dataset, with typed
-columns and validation of raw values (`auditclue/ingest.py`). The free lead finders are SQL over that database
-(`auditclue/leads/`, e.g. `split_under_limit.py`, `duplicate_payment.py`, `unregistered_payee.py`,
-`manual_approval_band.py`, shared helpers in `auditclue/leads/__init__.py` and `books.py`), and the people graph
-reads staff and delegations from it (`auditclue/people.py`). No server is needed.
+Each case lives in a persistent embedded ClickHouse database (chDB, no server), built by `auditclue/ingest.py`:
+typed `ledger_lines` and `entries` MergeTree tables plus one table per records CSV. The lead finders, the people
+graph and part of the cross-checks are SQL over it: word-suffix `ARRAY JOIN` matching of memos to suppliers,
+window functions for split invoices, exact medians for fast payments. Embedded because the case data must not
+leave the auditor's machine. Every query is journaled with its caller and timing; see it with
+`uv run python -m auditclue.run clickhouse practice` or `GET /engine`. Schema, quoted queries and measured
+timings (practice and a 1M-line synthetic ledger): [docs/CLICKHOUSE.md](docs/CLICKHOUSE.md).
 
 ### Gemini
 

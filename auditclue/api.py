@@ -1004,6 +1004,22 @@ def create_app(
                                         "current": row.case_fingerprint == cand.case_fingerprint}
         return JSONResponse(data)
 
+    @app.get("/engine")
+    def get_engine() -> JSONResponse:
+        """The embedded ClickHouse panel (task 33): version, tables, query journal. Read from the stats file
+        written at ingest and the query journal; the database itself is never opened here (chDB allows one
+        process per database path, and the loop may hold it)."""
+        from auditclue.chlog import engine_view
+
+        state_dir = getattr(app.state, "engine_state_dir", None)
+        if state_dir is None:
+            snap = snapshot_file.get()
+            dataset = snap.dataset if snap is not None else None
+            if dataset not in ("practice", "final"):
+                raise ApiError(503, "engine_unavailable", "No dataset known yet: no snapshot has been written.")
+            state_dir = case_dir(dataset) / "state"
+        return JSONResponse(engine_view(Path(state_dir)), headers={"Cache-Control": "no-store"})
+
     @app.get("/runlog")
     def get_runlog(after_seq: int = Query(0, ge=0)) -> Response:
         events = [e for e in runlog_file.get() if e["seq"] > after_seq]
@@ -1470,6 +1486,8 @@ def main(argv: list[str] | None = None) -> None:
     except ValueError as exc:  # the messages name settings, never their values
         parser.error(str(exc))
     log.info("approvals file: %s", app.state.approvals_path.name)
+    if args.dataset:
+        app.state.engine_state_dir = case_dir(args.dataset) / "state"  # GET /engine
 
     import uvicorn
 

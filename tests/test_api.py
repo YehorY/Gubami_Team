@@ -866,7 +866,7 @@ def test_exactly_these_routes(client):
         ("GET", "/records/{path:path}"), ("POST", "/findings/{finding_id}/review"),
         ("POST", "/accusations/otp"), ("POST", "/accusations"), ("DELETE", "/accusations/{accusation_id}"),
         ("POST", "/candidates/{hypothesis_id}/promote"), ("POST", "/candidates/{hypothesis_id}/promotion/revoke"),
-        ("GET", "/research/schemes/{scheme}"), ("POST", "/research/lookup"),
+        ("GET", "/research/schemes/{scheme}"), ("POST", "/research/lookup"), ("GET", "/engine"),
     }
 
 
@@ -1980,3 +1980,42 @@ def test_main_passes_the_dataset_facts_dir(run_dir, monkeypatch, fake_uvicorn, t
     assert fake_uvicorn.ran[0][0].state.facts_dir == tmp_path / "data" / "final" / "state" / "facts"
     api_module.main(["--run-dir", str(run_dir), "--facts-dir", str(tmp_path / "f")])
     assert fake_uvicorn.ran[1][0].state.facts_dir == tmp_path / "f"
+
+
+# ---------------------------------------------------------------- GET /engine (task 33)
+
+def test_engine_needs_the_token_and_serves_stats_and_journal(run_dir, clock, tmp_path):
+    from auditclue import chlog
+
+    state = tmp_path / "state"
+    state.mkdir()
+    (state / chlog.STATS).write_text(json.dumps({
+        "engine": chlog.ENGINE, "version": "25.8.2.1", "ledger_lines": 107930,
+        "tables": [{"name": "ledger_lines", "rows": 107930, "bytes": 3392198, "engine": "MergeTree"}]}))
+    (state / chlog.JOURNAL).write_text(
+        json.dumps({"label": "leads.fast_payment:find", "sql": "SELECT 1", "ms": 12.5, "rows": 3}) + "\n"
+        + json.dumps({"label": "people:table_columns", "sql": "SELECT 2", "ms": 2.0, "rows": 9}) + "\n{torn")
+    client = make_client(run_dir, clock)
+    client.app.state.engine_state_dir = state
+    assert_error(client.get("/engine", headers={"Authorization": ""}), 401, "unauthorized")
+    response = client.get("/engine")
+    assert response.status_code == 200
+    assert response.json() == {
+        "engine": "ClickHouse (chDB embedded)", "version": "25.8.2.1",
+        "tables": [{"name": "ledger_lines", "rows": 107930, "bytes": 3392198}],
+        "queries": {"count": 2, "total_ms": 14.5, "slowest": [
+            {"label": "leads.fast_payment:find", "ms": 12.5, "rows": 3, "sql": "SELECT 1"},
+            {"label": "people:table_columns", "ms": 2.0, "rows": 9, "sql": "SELECT 2"}]},
+        "ledger_lines": 107930}
+
+
+def test_engine_without_stats_or_journal_is_empty_not_an_error(run_dir, clock, tmp_path):
+    client = make_client(run_dir, clock)
+    client.app.state.engine_state_dir = tmp_path
+    body = client.get("/engine").json()
+    assert body["version"] is None and body["tables"] == [] and body["queries"]["count"] == 0
+
+
+def test_engine_without_snapshot_or_dataset_is_503(run_dir, clock):
+    (run_dir / "snapshot.json").unlink()
+    assert_error(make_client(run_dir, clock).get("/engine"), 503, "engine_unavailable")

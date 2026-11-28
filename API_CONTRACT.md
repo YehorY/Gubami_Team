@@ -518,6 +518,37 @@ The UI is served over HTTPS, so the browser can only call an HTTPS API. The opti
 
 **Exposure:** the run directory holds the audited company's records and every requested document. With a tunnel they are reachable from the internet by **anyone who holds the UI token**, and that token is typed into a browser, so treat it like a password: a fresh random token per event, never in a link, a screenshot or the repo, and stop the tunnel when it is not needed. The token is the only access control (no accounts); the second factor protects only authorisation. Anyone with the token can read the case and record reviews or promotions. A tunnel address that is quick to create is also public, so `GET /health` is reachable by anyone; it shows only the contract version, profile and whether auth is on.
 
+### Engine panel (`GET /engine`, task 33)
+
+A read-only route for a "Powered by ClickHouse" panel, e.g. "Powered by ClickHouse: 1,000,000 ledger lines, 2,140 queries, 31.2 s". Same bearer token as every other route. The server never opens the database for it (chDB allows one process per database, and the pipeline holds it while it runs): `tables`, `version` and `ledger_lines` come from `data/<dataset>/state/clickhouse_stats.json`, written by `ingest` (and refreshed by `uv run python -m auditclue.run clickhouse <dataset>`); `queries` from the query journal `data/<dataset>/state/clickhouse_queries.jsonl`, which every pipeline query appends to. The dataset is `--dataset` of the server, else the snapshot's `dataset`; with neither the route answers `503 engine_unavailable`. Before the first ingest `version` and `ledger_lines` are `null` and `tables` is empty. `queries` counts every query since the journal began (it rotates at 64 MiB); `slowest` is the top 10 by time, `sql` whitespace-collapsed and cut at 2,000 characters; `bytes` is the table's compressed size on disk.
+
+Example (practice, shortened to three tables and two queries):
+
+```json
+{
+  "engine": "ClickHouse (chDB embedded)",
+  "version": "25.8.2.1",
+  "tables": [
+    {"name": "entries", "rows": 45165, "bytes": 1522380},
+    {"name": "ledger_lines", "rows": 107930, "bytes": 3392198},
+    {"name": "staff", "rows": 350, "bytes": 12759}
+  ],
+  "queries": {
+    "count": 166,
+    "total_ms": 18972.0,
+    "slowest": [
+      {"label": "leads:source_roles", "ms": 2347.5, "rows": 2,
+       "sql": "WITH cp_parties AS ( SELECT party_id, min(name) AS party_name, norm, ..."},
+      {"label": "leads.employees:prepare_employee_table", "ms": 1861.3, "rows": 0,
+       "sql": "CREATE TEMPORARY TABLE ac_emp_c8793293 ENGINE = Memory AS WITH emp_staff AS ( ..."}
+    ]
+  },
+  "ledger_lines": 107930
+}
+```
+
+`label` is the pipeline module and function that ran the query; `rows` is the number of result rows (0 for a `CREATE ... AS SELECT`). Poll it rarely (once a minute is plenty); it is cheap but re-reads the journal file.
+
 ## Inconsistencies and open questions in the contract
 
 1. **Route count.** §5 says "7 routes" but its table lists 6. The 7th, `POST /accusations/otp`, is only in a bullet below the table. Count: `GET /snapshot`, `GET /runlog`, `GET /documents/{id}`, `POST /findings/{id}/review`, `POST /accusations/otp`, `POST /accusations`, `DELETE /accusations/{id}` = 7. With `GET /records/{path}` (0.3) there are 8.
