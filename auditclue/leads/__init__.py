@@ -729,3 +729,5 @@ from auditclue.leads import (  # noqa: E402,F401
 from auditclue.leads import manual_approval_band  # noqa: E402,F401
 # Approvals the person was not allowed to give, and payees in no list (task 18).
 from auditclue.leads import self_approval, unregistered_payee  # noqa: E402,F401
+# Price drift per supplier and item where the ledger carries item and quantity (task 19b).
+from auditclue.leads import price_drift  # noqa: E402,F401
