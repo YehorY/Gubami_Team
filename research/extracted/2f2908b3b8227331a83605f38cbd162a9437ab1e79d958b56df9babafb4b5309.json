@@ -1,0 +1,112 @@
+{
+  "schemes": [
+    {
+      "name": "Personal purchases on corporate card",
+      "description": "An employee uses a company credit or purchasing card to buy personal goods, services, travel, dining, or subscriptions outside legitimate business purposes.",
+      "ledger_signals": [
+        "Weekend spend or charges in the cardholder's home city during periods with no business travel",
+        "Charges at unusual times or in locations where the team does not operate",
+        "Charges at restricted or out-of-policy merchants such as residential retailers, casinos, or bars",
+        "Sudden spending spikes or jumps in unusual merchant categories",
+        "Charges with missing documentation or vague expense descriptions"
+      ],
+      "proving_documents": [
+        "expense_receipt",
+        "bank_statement",
+        "expense_claims_list",
+        "claim_form"
+      ],
+      "innocent_lookalikes": [
+        "An employee buys a legitimate business item at a consumer retailer and intends to report it",
+        "An employee accidentally selects a corporate card saved in a mobile wallet, food delivery app, hotel profile, or rideshare account for a personal purchase",
+        "An employee mistakenly uses a corporate card instead of personal funds to buy lunch",
+        "An employee forgets to cancel a trial subscription"
+      ],
+      "source_urls": [
+        "https://www.appzen.com/learn/corporate-credit-card-fraud-seven-patterns-how-to-catch-them",
+        "https://cpahalltalk.com/steal-with-company-credit-cards",
+        "https://www.order.co/blog/finance/corporate-credit-card-fraud",
+        "https://www.concur.com/blog/article/what-to-do-when-corporate-cards-are-used-for-personal-purchases"
+      ]
+    },
+    {
+      "name": "Cash advances and cash equivalents",
+      "description": "An employee uses a company-issued card to obtain unauthorized cash advances or cash-equivalent purchases outside legitimate business expenses.",
+      "ledger_signals": [
+        "Card charges posting for cash advance withdrawals or cash-equivalent transactions"
+      ],
+      "proving_documents": [
+        "bank_statement",
+        "expense_receipt",
+        "expense_claims_list"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.appzen.com/learn/corporate-credit-card-fraud-seven-patterns-how-to-catch-them"
+      ]
+    },
+    {
+      "name": "Purchase structuring to bypass approval limits",
+      "description": "An employee splits a large unauthorized or personal card purchase into multiple smaller transactions to avoid spending limits or approval workflows.",
+      "ledger_signals": [
+        "Multiple small card charges occurring in close succession or just under approval thresholds",
+        "Multiple transactions at the same merchant structured to evade individual purchase limits"
+      ],
+      "proving_documents": [
+        "bank_statement",
+        "expense_receipt",
+        "expense_claims_list",
+        "claim_form"
+      ],
+      "innocent_lookalikes": [
+        "An employee accidentally submits the same receipt twice"
+      ],
+      "source_urls": [
+        "https://www.appzen.com/learn/corporate-credit-card-fraud-seven-patterns-how-to-catch-them",
+        "https://www.order.co/blog/finance/corporate-credit-card-fraud"
+      ]
+    },
+    {
+      "name": "Post-employment card misuse",
+      "description": "An employee continues to charge expenses to a company-issued card after leaving the organization.",
+      "ledger_signals": [
+        "Card charges posting under the account of a cardholder whose employment has ended",
+        "Card activity dates occurring subsequent to an employee's termination date"
+      ],
+      "proving_documents": [
+        "personnel_file",
+        "bank_statement",
+        "expense_receipt",
+        "expense_claims_list"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.appzen.com/learn/corporate-credit-card-fraud-seven-patterns-how-to-catch-them",
+        "https://www.order.co/blog/finance/corporate-credit-card-fraud"
+      ]
+    },
+    {
+      "name": "Card expense misclassification and falsification",
+      "description": "An employee conceals unauthorized personal card spend by intentionally misclassifying charges into business accounts or submitting false receipts and fraudulent accounting entries.",
+      "ledger_signals": [
+        "Accounting entries debiting general expense accounts such as office supplies or grant funds that disguise personal purchases",
+        "Discrepancies between general ledger account descriptions and underlying merchant descriptions",
+        "Entries supported by vague expense descriptions or falsified receipts"
+      ],
+      "proving_documents": [
+        "expense_receipt",
+        "journal_voucher",
+        "bank_statement",
+        "claim_form",
+        "expense_claims_list"
+      ],
+      "innocent_lookalikes": [
+        "An employee submits a personal expense as a business expense by mistake"
+      ],
+      "source_urls": [
+        "https://cpahalltalk.com/steal-with-company-credit-cards",
+        "https://www.order.co/blog/finance/corporate-credit-card-fraud"
+      ]
+    }
+  ]
+}

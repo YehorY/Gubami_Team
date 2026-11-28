@@ -1,0 +1,26 @@
+{
+  "schemes": [
+    {
+      "name": "Improper capitalization of expenses",
+      "description": "This occurs when a company fails to recognize a cost that should be recorded in the income statement, instead recording it as an asset on the balance sheet. It represents an incorrect classification that artificially inflates a company's earnings in the short term, as it defers the recognition of expenses.",
+      "ledger_signals": [
+        "recorded money spent on expenses as though it had been spent on acquiring assets which would have held their value into following reporting periods.",
+        "classified them as capital expenditures, treating them as assets on their balance sheet",
+        "Management then capitalized expenses related to these fictitious assets, spreading the costs over several years instead of expensing them immediately."
+      ],
+      "proving_documents": [
+        "journal_voucher",
+        "supplier_invoice",
+        "supplier_contract_file"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.transparently.ai/blog/improper-capitalization-of-expenses",
+        "https://transparently.ai/blog/improper-capitalization-of-expenses",
+        "https://www.transparently.ai/blog/worst-cases-of-improper-expense-recognition",
+        "https://today.usc.edu/usc-expert-spotting-fictitious-financial-statements",
+        "https://onlinelibrary.wiley.com/doi/10.1002/9781118527436.ch6"
+      ]
+    }
+  ]
+}

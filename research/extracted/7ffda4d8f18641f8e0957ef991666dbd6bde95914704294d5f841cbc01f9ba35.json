@@ -1,0 +1,50 @@
+{
+  "schemes": [
+    {
+      "name": "Ghost Employee Scheme",
+      "description": "Fraudsters typically exploit payroll or HR system access to create fictitious workers or reactivate terminated employees, routing wages to accounts they control. Some schemes manipulate legitimate profiles—padding hours, bonuses, or overtime—while keeping pay levels and patterns ordinary so entries blend into routine reports.",
+      "ledger_signals": [
+        "Duplicate bank routing/account numbers across \"different\" employees",
+        "Records with unusually low or no tax withholding and missing benefits elections",
+        "Payroll totals that don’t match headcount: If your payroll runs for 28 employees but your office directory lists 25, those three missing names need explanation.",
+        "The same bank account number is used for multiple employees, potentially indicating a ghost employee's paycheck is being deposited into the same account another employee uses. Multiple bank accounts for one employee's paycheck could potentially indicate that a ghost employee's paycheck is being split between co-conspirators, Wilder said.",
+        "Multiple checks are issued to an employee within one pay period, or an image of the payroll check shows it was endorsed by someone with a name different from the payee's.",
+        "An employee receives a bonus at a time different from the company's typical bonus distribution, or an employee receives multiple pay increases within one year.",
+        "Creating multiple records for the same worker allows for double payments."
+      ],
+      "proving_documents": [
+        "payroll_register",
+        "bank_statement",
+        "personnel_file",
+        "timesheet",
+        "bank_change_history",
+        "payment_confirmation",
+        "Form W-4",
+        "performance_review"
+      ],
+      "innocent_lookalikes": [
+        "Legitimate duplicates happen (married couples, roommates), but they should be rare and explainable."
+      ],
+      "source_urls": [
+        "https://tax.thomsonreuters.com/news/ghosts-on-the-ledger-how-payroll-analytics-can-help-exorcise-phantom-employees-and-employers",
+        "https://stephsbooks.com/blog/ghost-payroll-fraud",
+        "https://www.shrm.org/topics-tools/news/ghost-employees-may-haunting-workplace",
+        "https://www.aprio.com/insights-events/unmasking-ghost-employees-ins-article",
+        "https://www.papayaglobal.com/blog/ghost-employee-fraud-detection-and-strategies"
+      ]
+    },
+    {
+      "name": "Ghost Employer Scheme",
+      "description": "Ghost employers issue Forms W‑2 but fail to file employment tax returns or make federal deposits.",
+      "ledger_signals": [],
+      "proving_documents": [
+        "Form W-2",
+        "employment_tax_return"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://tax.thomsonreuters.com/news/ghosts-on-the-ledger-how-payroll-analytics-can-help-exorcise-phantom-employees-and-employers"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,429 @@
+{
+  "suggestions": [
+    {
+      "scheme_id": "vendor-kickbacks-and-procurement-collusion",
+      "approach": "document cross-check",
+      "reason": "Verifying uncompetitive pricing and lack of bidding requires comparing vendor contracts, bids, and purchase orders."
+    },
+    {
+      "scheme_id": "bid-rigging",
+      "approach": "document cross-check",
+      "reason": "Detecting bid rotation and matching pricing requires comparing tender bid submissions and supplier contracts across bidders."
+    },
+    {
+      "scheme_id": "duplicate-expense-reimbursements",
+      "approach": "ledger finder",
+      "reason": "Querying general ledger expense entries identifies matching dates, amounts, and employee counterparties across claims."
+    },
+    {
+      "scheme_id": "fictitious-expense-documentation",
+      "approach": "document cross-check",
+      "reason": "Confirming expense legitimacy requires comparing claim forms against actual merchant receipts and invoices."
+    },
+    {
+      "scheme_id": "mischaracterized-personal-expenses",
+      "approach": "document cross-check",
+      "reason": "Determining if purchases were personal requires reviewing underlying receipt line items against stated business purposes."
+    },
+    {
+      "scheme_id": "personal-purchase-scheme",
+      "approach": "document cross-check",
+      "reason": "Identifying personal purchases requires comparing supplier invoices and receipts against authorized purchase orders."
+    },
+    {
+      "scheme_id": "improper-expense-capitalization",
+      "approach": "document cross-check",
+      "reason": "Determining whether capitalized assets are operating expenses requires reviewing underlying supplier invoices and contracts."
+    },
+    {
+      "scheme_id": "inventory-misappropriation-via-false-write-offs",
+      "approach": "document cross-check",
+      "reason": "Validating inventory write-offs requires reconciling journal vouchers with physical stock count sheets and disposal records."
+    },
+    {
+      "scheme_id": "unrecorded-cash-skimming",
+      "approach": "document cross-check",
+      "reason": "Unrecorded transactions leave no ledger trace and require reconciling physical inventory counts and sales orders against cash receipts."
+    },
+    {
+      "scheme_id": "cash-larceny",
+      "approach": "document cross-check",
+      "reason": "Identifying cash shortages requires comparing physical cash count sheets and bank deposit slips with recorded cash ledger balances."
+    },
+    {
+      "scheme_id": "channel-stuffing",
+      "approach": "document cross-check",
+      "reason": "Detecting unfulfilled or premature shipments requires comparing customer invoices against delivery notes and subsequent credit notes."
+    },
+    {
+      "scheme_id": "contract-price-inflation",
+      "approach": "document cross-check",
+      "reason": "Identifying pricing in excess of contract terms requires cross-checking supplier invoices and POs against supplier contracts."
+    },
+    {
+      "scheme_id": "cookie-jar-accounting",
+      "approach": "ledger finder",
+      "reason": "Querying reserve and accrual accounts over successive periods identifies abnormal balance fluctuations and income-smoothing reversals."
+    },
+    {
+      "scheme_id": "falsified-hours-and-overtime",
+      "approach": "document cross-check",
+      "reason": "Verifying reported work hours requires comparing timesheets and badge login records against the payroll register."
+    },
+    {
+      "scheme_id": "liability-and-expense-omission",
+      "approach": "document cross-check",
+      "reason": "Unrecorded liabilities require cross-checking post-period supplier invoices and bank statements against accounts payable."
+    },
+    {
+      "scheme_id": "management-override-via-manual-journal-entries",
+      "approach": "ledger finder",
+      "reason": "Querying the general ledger filters manual entries by user ID, posting times outside business hours, and vague descriptions."
+    },
+    {
+      "scheme_id": "round-tripping",
+      "approach": "document cross-check",
+      "reason": "Identifying reciprocal or circular sales arrangements requires matching sales contracts and delivery notes against purchase agreements."
+    },
+    {
+      "scheme_id": "bill-and-hold-revenue-recognition-scheme",
+      "approach": "document cross-check",
+      "reason": "Confirming that billed goods were not shipped requires comparing customer invoices against dispatch records and stock counts."
+    },
+    {
+      "scheme_id": "commission-scheme",
+      "approach": "document cross-check",
+      "reason": "Verifying commission calculations requires comparing incentive plan statements and payroll records against sales orders."
+    },
+    {
+      "scheme_id": "fictitious-revenue-and-sales",
+      "approach": "document cross-check",
+      "reason": "Confirming fake sales requires verifying recorded customer invoices against authentic dispatch records and customer master data."
+    },
+    {
+      "scheme_id": "lapping-of-accounts-receivable",
+      "approach": "document cross-check",
+      "reason": "Detecting delayed payment applications requires matching customer receipt advices and bank deposit details against AR sub-ledger postings."
+    },
+    {
+      "scheme_id": "non-accomplice-vendor-scheme",
+      "approach": "ledger finder",
+      "reason": "Querying accounts payable disbursements directly detects duplicate invoice amounts, double payments, or abnormal payment frequency."
+    },
+    {
+      "scheme_id": "outright-theft",
+      "approach": "document cross-check",
+      "reason": "Identifying missing physical assets requires reconciling physical stock count sheets against perpetual inventory records."
+    },
+    {
+      "scheme_id": "pay-rate-alteration",
+      "approach": "document cross-check",
+      "reason": "Detecting unauthorized pay rates requires cross-checking rates on payroll registers against authorized personnel files."
+    },
+    {
+      "scheme_id": "personal-purchases-on-corporate-card",
+      "approach": "document cross-check",
+      "reason": "Identifying unauthorized personal spend requires cross-referencing expense receipts and merchant descriptions against travel claim forms."
+    },
+    {
+      "scheme_id": "revenue-cut-off-manipulation-via-subsequent-credit-notes",
+      "approach": "ledger finder",
+      "reason": "Querying the general ledger detects large credit notes posted early in a new period that reverse prior period revenue."
+    },
+    {
+      "scheme_id": "below-threshold-expense-manipulation",
+      "approach": "ledger finder",
+      "reason": "A ledger query directly identifies expense claims clustering just below policy approval thresholds."
+    },
+    {
+      "scheme_id": "fake-invoice-scheme",
+      "approach": "document cross-check",
+      "reason": "Identifying fake vendor invoices requires three-way matching among supplier invoices, purchase orders, and goods receipts."
+    },
+    {
+      "scheme_id": "overbilling-and-false-billing",
+      "approach": "document cross-check",
+      "reason": "Detecting overbilled amounts requires comparing supplier invoices against purchase orders, timesheets, and goods receipts."
+    },
+    {
+      "scheme_id": "premature-revenue-recognition",
+      "approach": "document cross-check",
+      "reason": "Verifying proper revenue cut-off requires matching sales invoice dates against delivery notes and contract terms."
+    },
+    {
+      "scheme_id": "unauthorized-and-faux-account-openings",
+      "approach": "document cross-check",
+      "reason": "Verifying account openings requires comparing customer master entries and contract files against actual customer activity."
+    },
+    {
+      "scheme_id": "understated-sales",
+      "approach": "document cross-check",
+      "reason": "Identifying sales recorded below actual collections requires cross-checking customer receipts against recorded invoices."
+    },
+    {
+      "scheme_id": "approving-inflated-invoices",
+      "approach": "document cross-check",
+      "reason": "Identifying inflated prices requires comparing supplier invoices against purchase orders and physical delivery notes."
+    },
+    {
+      "scheme_id": "card-expense-misclassification-and-falsification",
+      "approach": "document cross-check",
+      "reason": "Verifying proper expense classification requires comparing underlying merchant receipts against journal voucher descriptions."
+    },
+    {
+      "scheme_id": "cash-misappropriation",
+      "approach": "document cross-check",
+      "reason": "Identifying unauthorized disbursements requires comparing bank statements and payment confirmations against approved payment instructions."
+    },
+    {
+      "scheme_id": "failure-to-disclose-warranty-costs-and-liabilities",
+      "approach": "document cross-check",
+      "reason": "Identifying missing warranty provisions requires reviewing product sales contracts against the absence of warranty accruals."
+    },
+    {
+      "scheme_id": "failure-to-account-for-uncollectible-customer-accounts",
+      "approach": "ledger finder",
+      "reason": "Querying accounts receivable aging schedules identifies past-due customer balances lacking bad-debt allowance entries."
+    },
+    {
+      "scheme_id": "fake-or-altered-invoice-fraud",
+      "approach": "document cross-check",
+      "reason": "Detecting altered payment instructions requires comparing supplier invoices against vendor master records and purchase orders."
+    },
+    {
+      "scheme_id": "falsified-shipments",
+      "approach": "document cross-check",
+      "reason": "Verifying whether shipments occurred requires cross-checking dispatch records and delivery notes against stock movement logs."
+    },
+    {
+      "scheme_id": "fictitious-receivables-with-fixed-asset-offsetting",
+      "approach": "ledger finder",
+      "reason": "Querying journal entries reveals offsetting entry patterns linking accounts receivable, fixed assets, and cash accounts."
+    },
+    {
+      "scheme_id": "inflated-invoice-scheme",
+      "approach": "document cross-check",
+      "reason": "Detecting padded quantities or rates requires matching supplier invoices against purchase orders and goods receipts."
+    },
+    {
+      "scheme_id": "off-balance-sheet-liabilities",
+      "approach": "document cross-check",
+      "reason": "Detecting unrecorded liabilities requires reviewing loan notices, registry extracts, and off-balance-sheet contract files."
+    },
+    {
+      "scheme_id": "pay-and-return-scheme",
+      "approach": "ledger finder",
+      "reason": "Querying accounts payable records directly detects vendor overpayments followed by refunds or credit balance adjustments."
+    },
+    {
+      "scheme_id": "phantom-inventory",
+      "approach": "document cross-check",
+      "reason": "Confirming the physical existence of recorded inventory requires reconciling stock count sheets against perpetual inventory records."
+    },
+    {
+      "scheme_id": "post-employment-card-misuse",
+      "approach": "document cross-check",
+      "reason": "Detecting post-termination charges requires comparing card transaction dates on bank statements against personnel termination dates."
+    },
+    {
+      "scheme_id": "sandbagging-results-across-periods",
+      "approach": "ledger finder",
+      "reason": "Querying revenue postings by date identifies abnormal sales dips right before period-end followed by immediate surges."
+    },
+    {
+      "scheme_id": "billing-schemes",
+      "approach": "document cross-check",
+      "reason": "Verifying whether billed goods or services were received requires three-way matching of invoices, POs, and goods receipts."
+    },
+    {
+      "scheme_id": "carrot-and-stick-benefit-swapping",
+      "approach": "document cross-check",
+      "reason": "Detecting swapped promotional benefits requires cross-checking customer master records against incentive payout statements."
+    },
+    {
+      "scheme_id": "cash-advances-and-cash-equivalents",
+      "approach": "document cross-check",
+      "reason": "Confirming cash advance or equivalent transactions requires inspecting bank statements and detailed expense receipts."
+    },
+    {
+      "scheme_id": "certified-payroll-fraud",
+      "approach": "document cross-check",
+      "reason": "Identifying non-compliant wage rates requires comparing certified payroll registers against project contract wage requirements."
+    },
+    {
+      "scheme_id": "change-order-fraud",
+      "approach": "document cross-check",
+      "reason": "Evaluating change order disbursements requires matching payment instructions against original supplier contract files."
+    },
+    {
+      "scheme_id": "check-writing-and-bank-reconciliation-overlap",
+      "approach": "ledger finder",
+      "reason": "Querying user IDs on check disbursement entries and bank reconciliation adjustments reveals segregation of duties overlaps."
+    },
+    {
+      "scheme_id": "colluding-to-overcharge-customers",
+      "approach": "document cross-check",
+      "reason": "Detecting customer overcharging requires comparing sales invoices against contracted price schedules."
+    },
+    {
+      "scheme_id": "colluding-with-vendors",
+      "approach": "document cross-check",
+      "reason": "Verifying collusion requires cross-referencing supplier invoices against employee expense claim forms."
+    },
+    {
+      "scheme_id": "fake-inventory-counts",
+      "approach": "document cross-check",
+      "reason": "Detecting falsified inventory requires comparing physical stock count sheets against recorded inventory system counts."
+    },
+    {
+      "scheme_id": "fictitious-sales-or-phantom-dispatch-entries",
+      "approach": "document cross-check",
+      "reason": "Confirming phantom dispatches requires matching ERP sales orders against physical stock movement and delivery notes."
+    },
+    {
+      "scheme_id": "fictitious-sales-to-related-parties",
+      "approach": "ledger finder",
+      "reason": "Querying customer ledger accounts reveals related-party sales entries lacking subsequent cash collections."
+    },
+    {
+      "scheme_id": "fictitious-product-returns-via-historical-order-data",
+      "approach": "document cross-check",
+      "reason": "Verifying return validity requires cross-checking returned items against original sales orders."
+    },
+    {
+      "scheme_id": "fraudulent-vendor-debit-memos",
+      "approach": "document cross-check",
+      "reason": "Validating debit memos requires cross-referencing AP adjustment notes against supplier contracts and invoices."
+    },
+    {
+      "scheme_id": "fraudulent-vendor-onboarding",
+      "approach": "document cross-check",
+      "reason": "Validating new vendor legitimacy requires cross-checking payee setup forms against vendor registries and contracts."
+    },
+    {
+      "scheme_id": "ghost-employer-scheme",
+      "approach": "document cross-check",
+      "reason": "Detecting fictitious employer filings requires comparing Form W-2 records against employment tax returns."
+    },
+    {
+      "scheme_id": "inflated-customer-invoices",
+      "approach": "document cross-check",
+      "reason": "Detecting inflated customer billing requires comparing customer invoices against underlying sales orders and contracts."
+    },
+    {
+      "scheme_id": "inflating-sales-numbers",
+      "approach": "ledger finder",
+      "reason": "Querying period-end revenue debits and subsequent reversing credit notes identifies inflated sales patterns."
+    },
+    {
+      "scheme_id": "invoice-fraud",
+      "approach": "document cross-check",
+      "reason": "Detecting duplicate or fabricated invoices requires verifying supplier invoices against purchase orders and project completion."
+    },
+    {
+      "scheme_id": "lien-and-fake-lien-claims",
+      "approach": "document cross-check",
+      "reason": "Validating lien disbursements requires cross-referencing payment confirmations against verified lien waivers and contracts."
+    },
+    {
+      "scheme_id": "manipulating-performance-metrics",
+      "approach": "document cross-check",
+      "reason": "Detecting manipulated metrics requires comparing journal voucher allocations against bonus and incentive plan statements."
+    },
+    {
+      "scheme_id": "misleading-customer-routing-for-referral-bonuses",
+      "approach": "document cross-check",
+      "reason": "Verifying referral commissions requires comparing internal referral codes on payroll registers against customer call records."
+    },
+    {
+      "scheme_id": "multiple-job-reporting",
+      "approach": "document cross-check",
+      "reason": "Detecting concurrent full-time roles requires cross-referencing timesheets and payroll registers across personnel files."
+    },
+    {
+      "scheme_id": "overstatement-of-accounts-receivable-to-conceal-cash-thefts",
+      "approach": "document cross-check",
+      "reason": "Identifying missing cash requires reconciling accounts receivable balances against bank statements and receipt advices."
+    },
+    {
+      "scheme_id": "partners-in-profit-promotional-account-manipulation",
+      "approach": "document cross-check",
+      "reason": "Detecting short-duration promotional abuse requires comparing customer account lifespan in customer master against incentive statements."
+    },
+    {
+      "scheme_id": "pass-through-scheme",
+      "approach": "document cross-check",
+      "reason": "Detecting pass-through entities requires comparing vendor master and registry addresses against employee personnel files."
+    },
+    {
+      "scheme_id": "phantom-contractor-scheme",
+      "approach": "document cross-check",
+      "reason": "Verifying contractor legitimacy requires cross-checking contractor invoices and disbursements against vendor master files."
+    },
+    {
+      "scheme_id": "phantom-revenue-posting",
+      "approach": "document cross-check",
+      "reason": "Detecting prebilled or fictitious sales requires matching customer invoices against shipping dispatch records and delivery notes."
+    },
+    {
+      "scheme_id": "procurement-initiation-recording-and-payment-manipulation",
+      "approach": "ledger finder",
+      "reason": "Querying user IDs on procurement and disbursement entries detects transactions initiated and approved by a single person."
+    },
+    {
+      "scheme_id": "product-substitution",
+      "approach": "document cross-check",
+      "reason": "Detecting substandard goods requires comparing product specifications on purchase orders against goods receipt notes."
+    },
+    {
+      "scheme_id": "progress-over-billing-scheme",
+      "approach": "document cross-check",
+      "reason": "Verifying progress billings requires comparing supplier invoices against field delivery notes and contract milestones."
+    },
+    {
+      "scheme_id": "retainage-manipulation",
+      "approach": "document cross-check",
+      "reason": "Validating retainage releases requires cross-checking retainage account debits against contract milestone completion documents."
+    },
+    {
+      "scheme_id": "rigged-specifications",
+      "approach": "document cross-check",
+      "reason": "Detecting biased contract awards requires analyzing supplier contract specifications against purchase orders."
+    },
+    {
+      "scheme_id": "sales-posted-with-anticipated-subsequent-returns",
+      "approach": "ledger finder",
+      "reason": "Querying period-end AR sales entries followed by early next-period credit note reversals detects this pattern."
+    },
+    {
+      "scheme_id": "sales-recorded-with-unfulfilled-conditions-or-unpassed-risk-",
+      "approach": "document cross-check",
+      "reason": "Verifying fulfillment of revenue conditions requires comparing customer invoices against sales contracts and dispatch records."
+    },
+    {
+      "scheme_id": "shifting-revenue-timing",
+      "approach": "ledger finder",
+      "reason": "Querying revenue posting dates around period-end cutoffs identifies abnormal timing shifts and volume spikes."
+    },
+    {
+      "scheme_id": "timesheet-approval-and-payroll-distribution-violation",
+      "approach": "ledger finder",
+      "reason": "Querying employee user IDs on payroll entries and payment distribution confirms single-user processing violations."
+    },
+    {
+      "scheme_id": "unauthorized-benefit-claims",
+      "approach": "document cross-check",
+      "reason": "Confirming authorization for benefit payments requires comparing payroll registers against claim forms and personnel files."
+    },
+    {
+      "scheme_id": "underreporting-inventory",
+      "approach": "document cross-check",
+      "reason": "Identifying unrecorded inventory requires comparing physical stock count sheets against general ledger inventory accounts."
+    },
+    {
+      "scheme_id": "understating-expenses",
+      "approach": "document cross-check",
+      "reason": "Identifying omitted expenses requires cross-checking post-period supplier invoices and goods receipts against recorded AP vouchers."
+    }
+  ]
+}

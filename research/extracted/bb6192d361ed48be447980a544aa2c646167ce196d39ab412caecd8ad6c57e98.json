@@ -1,0 +1,114 @@
+{
+  "schemes": [
+    {
+      "name": "Phantom Inventory",
+      "description": "Fictitious inventory records are created for products that do not exist to artificially inflate inventory value on the balance sheet. This is accomplished using unsupported journal entries, inflated inventory count sheets, bogus shipping or receiving reports, and fake purchase orders.",
+      "ledger_signals": [
+        "Inventory rising faster than total assets",
+        "Falling cost of sales as a percentage of sales",
+        "Cost of goods sold on the books not agreeing with tax returns",
+        "Significant adjusting entries that have increased the inventory balance",
+        "Ratio of cost of sales to total sales decreased over time",
+        "Inventory turnover slowed over time",
+        "Falling shipping costs compared with total inventory",
+        "Unsupported journal entries increasing inventory"
+      ],
+      "proving_documents": [
+        "stock_count_sheet",
+        "delivery_note",
+        "goods_receipt",
+        "purchase_order",
+        "supplier_invoice",
+        "journal_voucher"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.journalofaccountancy.com/issues/2001/jun/ghostgoodshowtospotphantominventory",
+        "https://www.bonadio.com/article/understanding-preventing-inventory-fraud"
+      ]
+    },
+    {
+      "name": "Fake Inventory Counts",
+      "description": "Physical inventory counts are altered to show more or less stock than is actually present. Count deflation can be used by employees to steal inventory without detection, while count inflation misrepresents total inventory value.",
+      "ledger_signals": [
+        "Suspicious entries in the inventory system",
+        "Sudden increase in cost of goods sold percentage while sales remain the same",
+        "Discrepancies in recorded inventory counts compared to physical inventory"
+      ],
+      "proving_documents": [
+        "stock_count_sheet"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.bonadio.com/article/understanding-preventing-inventory-fraud"
+      ]
+    },
+    {
+      "name": "Underreporting Inventory",
+      "description": "The quantity or value of on-hand inventory is intentionally underreported. This is done to reduce tax obligations, meet debt covenant requirements, or inflate profitability measures.",
+      "ledger_signals": [
+        "Deflated inventory balances",
+        "Discrepancies between physical stock levels and general ledger inventory balances"
+      ],
+      "proving_documents": [
+        "stock_count_sheet"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.bonadio.com/article/understanding-preventing-inventory-fraud"
+      ]
+    },
+    {
+      "name": "Bill and Hold Schemes",
+      "description": "Sales of inventory that have not yet been dispatched to customers are falsely recorded to inflate revenue. The inventory may be retained on-site or relocated to third-party warehouses while being recognized as sold.",
+      "ledger_signals": [
+        "Revenue recorded without corresponding actual shipments",
+        "Discrepancies between recognized sales volume and inventory reductions"
+      ],
+      "proving_documents": [
+        "customer_invoice",
+        "dispatch_record",
+        "delivery_note",
+        "sales_order"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.bonadio.com/article/understanding-preventing-inventory-fraud"
+      ]
+    },
+    {
+      "name": "Fictitious Sales or Phantom Dispatch Entries",
+      "description": "Inventory records in the enterprise system reflect high turnover and fast movement of goods while the physical items remain static on warehouse shelves.",
+      "ledger_signals": [
+        "High paper turnover and fast-moving SKUs in the ERP while physical stock does not move"
+      ],
+      "proving_documents": [
+        "dispatch_record",
+        "stock_movements",
+        "sales_order",
+        "delivery_note"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.linkedin.com/posts/rabiu-ridwan-45a451313_internalcontrols-inventoryaudit-fraudprevention-activity-7447533733303218176-WkrE"
+      ]
+    },
+    {
+      "name": "Ghost Vendors",
+      "description": "Fictitious suppliers that lack a genuine physical presence, online footprint, or formal corporate registration are introduced into the supply chain to facilitate improper transactions.",
+      "ledger_signals": [
+        "Purchases and payables recorded against suppliers lacking standard registration details or verifiable addresses"
+      ],
+      "proving_documents": [
+        "vendor_master",
+        "registry_extract",
+        "supplier_invoice",
+        "payment_instruction"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.linkedin.com/posts/rabiu-ridwan-45a451313_internalcontrols-inventoryaudit-fraudprevention-activity-7447533733303218176-WkrE"
+      ]
+    }
+  ]
+}

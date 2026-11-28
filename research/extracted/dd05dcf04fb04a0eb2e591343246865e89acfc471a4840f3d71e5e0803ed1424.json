@@ -1,0 +1,62 @@
+{
+  "schemes": [
+    {
+      "name": "Bid Rigging",
+      "description": "Contractors agree to submit complementary high bids to allow preselected contractors to win. The limiting of competition allows for manipulating higher costs to the government and more profit for the contractors.",
+      "ledger_signals": [
+        "Significant increase in pricing",
+        "Continuous use of vendor without business reason",
+        "Multiple companies raising prices by the exact same amount from one year to the next",
+        "When bid prices remain stubbornly flat over time despite changing market costs, or if discounts or price volatility suddenly disappear, those are warning signs."
+      ],
+      "proving_documents": [
+        "supplier_contract_file",
+        "vendor_master",
+        "registry_extract",
+        "entry_correspondence",
+        "purchase_order"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.gsaig.gov/red-flags-fraud",
+        "https://www.fraudconference.com/uploadedfiles/fraud_conference/content/course-materials/presentations/22nd/ppt/5a_paul_zikmund.pdf",
+        "https://iacrc.org/fraud-and-corruption/the-most-common-procurement-fraud-schemes-and-their-primary-red-flags",
+        "https://veridion.com/insights/articles/bid-rigging-fraud",
+        "https://whistleblowerjustice.net/procurement-fraud-red-flags"
+      ]
+    },
+    {
+      "name": "Fictitious Vendor",
+      "description": "In a weakly controlled environment, an employee with procurement responsibilities, or in accounts payable, or an outsider, can submit bills from a non-existent vendor. Normally fictitious vendors claim to provide services or consumables, rather than goods or works that can be verified.",
+      "ledger_signals": [
+        "submit bills from a non-existent vendor",
+        "Normally fictitious vendors claim to provide services or consumables, rather than goods or works that can be verified."
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "vendor_master",
+        "registry_extract",
+        "payment_confirmation"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://iacrc.org/fraud-and-corruption/the-most-common-procurement-fraud-schemes-and-their-primary-red-flags"
+      ]
+    },
+    {
+      "name": "Rigged Specifications",
+      "description": "Unduly narrow specifications allow only a favored contractor to qualify, and unduly broad specs can be used to qualify an otherwise unqualified contractor to bid. Broad specs can also be used in connection with later contract amendments and change orders to facilitate a corruption scheme.",
+      "ledger_signals": [
+        "High number of competitive or sole source awards to one supplier"
+      ],
+      "proving_documents": [
+        "supplier_contract_file",
+        "purchase_order"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://iacrc.org/fraud-and-corruption/the-most-common-procurement-fraud-schemes-and-their-primary-red-flags"
+      ]
+    }
+  ]
+}

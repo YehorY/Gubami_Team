@@ -1,0 +1,180 @@
+{
+  "schemes": [
+    {
+      "name": "Unauthorized and Faux Account Openings",
+      "description": "Employees secretly open unauthorized deposit and credit card accounts or faux customer accounts without consumer consent to satisfy unrealistic sales goals and earn financial rewards under incentive programs.",
+      "ledger_signals": [
+        "Creation of new account entries, account opening fees, or initial funding transfers without corresponding customer activity",
+        "Entries reflecting commission or incentive payout expenses associated with newly opened customer accounts"
+      ],
+      "proving_documents": [
+        "customer_master",
+        "contract_file",
+        "bonus_plan_statement",
+        "incentive_statement",
+        "payroll_register",
+        "bank_statement"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.consumerfinance.gov/archive/newsroom/cfpb-warns-financial-companies-about-sales-and-production-incentives-may-lead-fraud-or-consumer-abuse",
+        "https://compliancepodcastnetwork.net/compliance-lessons-from-sales-incentive-pitfalls",
+        "https://www.abi.org/feed-item/cfpb-warns-financial-companies-about-linking-bonuses-to-sales-goals"
+      ]
+    },
+    {
+      "name": "Partners in Profit Promotional Account Manipulation",
+      "description": "Personal bankers or business development staff team up with customers, coaching them to open accounts to take advantage of promotional deals to earn commissions, and then close the accounts once the promotion ends.",
+      "ledger_signals": [
+        "Short-duration account balances with immediate inflows followed by complete outflows at the end of promotional terms",
+        "Incentive and commission expense debits linked to customer accounts that are closed shortly after opening"
+      ],
+      "proving_documents": [
+        "customer_master",
+        "contract_file",
+        "incentive_statement",
+        "bank_statement",
+        "bonus_plan_statement"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://compliancepodcastnetwork.net/compliance-lessons-from-sales-incentive-pitfalls"
+      ]
+    },
+    {
+      "name": "Sandbagging Results Across Periods",
+      "description": "Sales personnel intentionally underreport or delay sales and deals from one period to another to artificially maximize bonuses in a subsequent period.",
+      "ledger_signals": [
+        "Unusually low sales revenue recorded near the close of a quarter or period, followed by an immediate spike in revenue at the start of the next period",
+        "Sales entries delayed relative to underlying transaction activity"
+      ],
+      "proving_documents": [
+        "sales_order",
+        "customer_invoice",
+        "dispatch_record",
+        "contract_file",
+        "bonus_plan_statement",
+        "incentive_statement"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://compliancepodcastnetwork.net/compliance-lessons-from-sales-incentive-pitfalls",
+        "https://www.isolvedhcm.com/blog/employee-bonus-fraud"
+      ]
+    },
+    {
+      "name": "Carrot and Stick Benefit Swapping",
+      "description": "Sales agents offer unauthorized side benefits, such as waiving operational fees during check-in, to induce customers to sign up for products like credit cards so the agents can earn generous bonuses.",
+      "ledger_signals": [
+        "Fee waivers or reduced revenue entries paired with newly opened promotional accounts or product applications",
+        "Incentive commission payout entries tied to product sales originating from operational service points"
+      ],
+      "proving_documents": [
+        "sales_order",
+        "customer_invoice",
+        "customer_master",
+        "incentive_statement",
+        "bonus_plan_statement"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://compliancepodcastnetwork.net/compliance-lessons-from-sales-incentive-pitfalls"
+      ]
+    },
+    {
+      "name": "Misleading Customer Routing for Referral Bonuses",
+      "description": "Sales representatives falsely inform customers that transactions cannot be completed over the phone and route them to in-house financial advisers to generate higher referral bonuses.",
+      "ledger_signals": [
+        "Referral commission debits and bonus payouts recorded for transactions originating from customer phone interactions",
+        "Associated commission expense accounts tied to internal referral codes"
+      ],
+      "proving_documents": [
+        "customer_master",
+        "bonus_plan_statement",
+        "incentive_statement",
+        "payroll_register"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://compliancepodcastnetwork.net/compliance-lessons-from-sales-incentive-pitfalls"
+      ]
+    },
+    {
+      "name": "Inflating Sales Numbers",
+      "description": "Revenue is overstated to meet bonus thresholds, with adjustments made later to offset discrepancies.",
+      "ledger_signals": [
+        "Debits to accounts receivable and credits to revenue near period-end to hit thresholds, followed by credit notes or negative adjustments in the subsequent period",
+        "Entries showing inflated sales amounts followed by offsetting reversal entries"
+      ],
+      "proving_documents": [
+        "sales_order",
+        "customer_invoice",
+        "credit_note",
+        "journal_voucher",
+        "bonus_plan_statement",
+        "incentive_statement"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.isolvedhcm.com/blog/employee-bonus-fraud"
+      ]
+    },
+    {
+      "name": "Shifting Revenue Timing",
+      "description": "Deals are pulled forward or delayed across reporting periods so that a specific quarter meets bonus criteria, distorting financial accuracy.",
+      "ledger_signals": [
+        "Premature revenue recognition entries near period end before fulfillment, or postponed journal entries at period end",
+        "Unusual spikes or troughs in revenue accounts coinciding with bonus cycle cut-off dates"
+      ],
+      "proving_documents": [
+        "sales_order",
+        "customer_invoice",
+        "dispatch_record",
+        "contract_file",
+        "bonus_plan_statement",
+        "incentive_statement"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.isolvedhcm.com/blog/employee-bonus-fraud"
+      ]
+    },
+    {
+      "name": "Manipulating Performance Metrics",
+      "description": "Operational metrics like customer retention, productivity, and cost savings are selectively calculated or redefined to trigger bonus payouts.",
+      "ledger_signals": [
+        "Distorted expense allocations or delayed operating expense entries calculated to artificially lower costs to meet bonus thresholds",
+        "Bonus payout entries tied to selectively defined metric criteria"
+      ],
+      "proving_documents": [
+        "journal_voucher",
+        "bonus_plan_statement",
+        "incentive_statement",
+        "payroll_register"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.isolvedhcm.com/blog/employee-bonus-fraud"
+      ]
+    },
+    {
+      "name": "Colluding to Overcharge Customers",
+      "description": "Sales staff collude to intentionally overcharge customers for products or services in order to inflate product revenue and meet sales targets that determine bonus amounts.",
+      "ledger_signals": [
+        "Sales invoices and revenue entries reflecting higher-than-standard prices or rates for products",
+        "Bonus expense entries reflecting payouts based on inflated customer payments"
+      ],
+      "proving_documents": [
+        "customer_invoice",
+        "sales_order",
+        "contract_file",
+        "bonus_plan_statement",
+        "incentive_statement"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "http://es.consumersinternational.org/media/1269/sales-incentive-report_riskybusiness_final2_151014.pdf"
+      ]
+    }
+  ]
+}

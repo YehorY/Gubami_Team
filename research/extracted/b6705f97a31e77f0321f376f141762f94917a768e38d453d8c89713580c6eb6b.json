@@ -1,0 +1,121 @@
+{
+  "schemes": [
+    {
+      "name": "Fictitious receivables with fixed asset offsetting",
+      "description": "A company records fictitious sales to non-existing or phantom customers, then enters offsetting cash and accounts receivable transactions that leave fictitious fixed assets and revenues on the books.",
+      "ledger_signals": [
+        "Debit accounts receivable and credit sales",
+        "Debit fixed assets and credit cash",
+        "Debit cash and credit accounts receivable",
+        "Unusual growth in days sales in receivables",
+        "Sales recorded by corporate headquarters",
+        "Transactions with entities whose substance and ownership is not known"
+      ],
+      "proving_documents": [
+        "customer_master",
+        "customer_invoice",
+        "sales_order",
+        "dispatch_record",
+        "bank_statement"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.experts.com/content/articles/james_provenzano_1_financial_statement_fraud_schemes.pdf",
+        "https://www.nationalinsiderthreatsig.org/itrmresources/Fraud%20Risk%20Exposures%20And%20Descriptions%20Guide.pdf"
+      ]
+    },
+    {
+      "name": "Sales posted with anticipated subsequent returns",
+      "description": "Sales are posted to customers who return the items early the following month without paying for them, overstating revenues and accounts receivable in the current period.",
+      "ledger_signals": [
+        "Sales posted to accounts receivable in one period",
+        "Reductions to accounts receivable in the next accounting period",
+        "Gradual rise in days in accounts receivable over three to five quarters"
+      ],
+      "proving_documents": [
+        "customer_invoice",
+        "credit_note",
+        "dispatch_record",
+        "sales_order"
+      ],
+      "innocent_lookalikes": [
+        "Credit policies that are too liberal"
+      ],
+      "source_urls": [
+        "https://www.dummies.com/article/business-careers-money/business/accounting/calculation-analysis/how-financial-report-readers-can-detect-problems-in-overstated-assets-157447"
+      ]
+    },
+    {
+      "name": "Inflated customer invoices",
+      "description": "A company uses legitimate customers and inflates or alters invoices to reflect amounts higher than actual sales.",
+      "ledger_signals": [
+        "Invoices recorded at values exceeding actual transaction terms",
+        "Unusual growth in days sales in receivables"
+      ],
+      "proving_documents": [
+        "customer_invoice",
+        "sales_order",
+        "contract_file",
+        "dispatch_record"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.experts.com/content/articles/james_provenzano_1_financial_statement_fraud_schemes.pdf"
+      ]
+    },
+    {
+      "name": "Sales recorded with unfulfilled conditions or unpassed risk of ownership",
+      "description": "Revenues and receivables are recognized on sales where terms or conditions have not been completed and rights of risk of ownership have not passed to the purchaser.",
+      "ledger_signals": [
+        "Revenue and accounts receivable entries recorded prior to fulfillment of contract conditions",
+        "Unusual growth in days sales in receivables"
+      ],
+      "proving_documents": [
+        "contract_file",
+        "customer_invoice",
+        "dispatch_record",
+        "sales_order"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.experts.com/content/articles/james_provenzano_1_financial_statement_fraud_schemes.pdf"
+      ]
+    },
+    {
+      "name": "Failure to account for uncollectible customer accounts",
+      "description": "A company overvalues accounts receivable by failing to properly identify past-due accounts that will not get paid and omitting additions to the allowance for doubtful accounts.",
+      "ledger_signals": [
+        "Past-due accounts receivable retained without corresponding additions to the allowance for doubtful accounts",
+        "Gradual increase in days in accounts receivable over multiple quarters"
+      ],
+      "proving_documents": [
+        "customer_invoice",
+        "receipt_advice",
+        "customer_master"
+      ],
+      "innocent_lookalikes": [
+        "Credit policies that are too liberal"
+      ],
+      "source_urls": [
+        "https://www.nationalinsiderthreatsig.org/itrmresources/Fraud%20Risk%20Exposures%20And%20Descriptions%20Guide.pdf",
+        "https://www.dummies.com/article/business-careers-money/business/accounting/calculation-analysis/how-financial-report-readers-can-detect-problems-in-overstated-assets-157447"
+      ]
+    },
+    {
+      "name": "Overstatement of accounts receivable to conceal cash thefts",
+      "description": "Accounts receivable entries are fraudulently recorded or overstated to cover thefts of cash while overstating company assets.",
+      "ledger_signals": [
+        "Accounts receivable ledger balances that do not reflect underlying cash collections or existing assets"
+      ],
+      "proving_documents": [
+        "bank_statement",
+        "receipt_advice",
+        "customer_invoice"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.cliffsnotes.com/study-notes/4689382"
+      ]
+    }
+  ]
+}

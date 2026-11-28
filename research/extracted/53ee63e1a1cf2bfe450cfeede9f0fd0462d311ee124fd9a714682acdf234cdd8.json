@@ -1,0 +1,60 @@
+{
+  "schemes": [
+    {
+      "name": "Duplicate invoice scheme",
+      "description": "A vendor or perpetrator deliberately submits an invoice that has already been paid, often with minor alterations to invoice numbers, dates, or line item amounts to bypass detection controls and obtain duplicate payments.",
+      "ledger_signals": [
+        "Duplicate payment amounts to the same vendor within a timeframe",
+        "Payments with amounts adjusted slightly or line items altered by a few dollars",
+        "Invoices with dates shifted by a week or submitted well after original payment processing",
+        "Sequential invoice numbers on different invoices for the same transaction",
+        "Gaps or jumps in sequential invoice numbering from a single vendor",
+        "Invoice volume increasing without a corresponding increase in purchase order activity"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "purchase_order",
+        "ap_voucher",
+        "payment_confirmation",
+        "bank_statement",
+        "ap_adjustment_note"
+      ],
+      "innocent_lookalikes": [
+        "System-generated duplicate invoices from vendor accounting systems due to internal coordination or system errors",
+        "Legitimate recurring purchases or monthly service invoices featuring identical amounts"
+      ],
+      "source_urls": [
+        "https://peakflo.co/blog/prevent-duplicate-invoices-payments-accounts-payable",
+        "https://www.ashconversions.com/blog/ap-automation/accounts-payable-fraud-red-flags",
+        "https://www.lseg.com/en/risk-intelligence/glossary/payment-fraud/accounts-payable-fraud",
+        "https://acarp-edu.org/red-flags-for-accounts-payable-fraud",
+        "https://blog.approvalmax.com/accounts-payable-fraud-types-red-flags-and-how-to-prevent-it"
+      ]
+    },
+    {
+      "name": "Shell company vendor fraud",
+      "description": "Employees establish fictitious vendor entities to route unauthorized company payments to themselves, or accept kickbacks from vendors in exchange for favorable treatment.",
+      "ledger_signals": [
+        "Sudden spikes or sharp increases in payment volume to newly created or single vendors",
+        "Round-number invoice amounts such as $5,000.00 or $10,000.00 exactly",
+        "Invoices entered just below approval thresholds",
+        "Invoice entries lacking corresponding purchase order references",
+        "Payments processed outside normal accounts payable cycles"
+      ],
+      "proving_documents": [
+        "vendor_master",
+        "payee_setup",
+        "supplier_invoice",
+        "purchase_order",
+        "bank_statement",
+        "registry_extract",
+        "bank_change_history"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.ashconversions.com/blog/ap-automation/accounts-payable-fraud-red-flags",
+        "https://blog.approvalmax.com/accounts-payable-fraud-types-red-flags-and-how-to-prevent-it"
+      ]
+    }
+  ]
+}

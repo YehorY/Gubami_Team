@@ -1,0 +1,116 @@
+{
+  "schemes": [
+    {
+      "name": "Duplicate Expense Claims",
+      "description": "An employee submits the same expense multiple times, potentially across different reporting cycles, through both corporate card and out-of-pocket channels, or with cosmetic alterations, to receive multiple reimbursements.",
+      "ledger_signals": [
+        "The same transaction appearing twice through different routes such as a corporate card feed and an out-of-pocket claim",
+        "Identical or near-match amounts, dates, and merchants appearing across different reporting cycles or multiple claims",
+        "Repeated identical expense amounts suggesting reuse of the same receipt values"
+      ],
+      "proving_documents": [
+        "expense_receipt",
+        "claim_form",
+        "bank_statement",
+        "expense_claims_list"
+      ],
+      "innocent_lookalikes": [
+        "Honest resubmissions",
+        "Corporate card feed overlaps",
+        "Shared expenses legitimately split and claimed by two colleagues"
+      ],
+      "source_urls": [
+        "https://navan.com/blog/expense-report-fraud-warning-signs-and-prevention-tips",
+        "https://www.emburse.com/resources/complete-guide-to-expense-fraud-detection",
+        "https://www.appzen.com/learn/duplicate-expense-how-to-catch-one",
+        "https://www.appzen.com/learn/expense-fraud-detection-nine-red-flags-and-likely-explanations",
+        "https://www.docklands.ai/blog/employee-expense-fraud-detection-a-modern-workflow-to-stop-altered-and-duplicate-receipts"
+      ]
+    },
+    {
+      "name": "Receipt Alteration and Manipulation",
+      "description": "An employee modifies legitimate receipt information—such as totals, tip amounts, dates, line items, or vendor names—to increase reimbursement amounts or force expenses into compliance with policy rules.",
+      "ledger_signals": [
+        "Inflated totals and tip amounts relative to original merchant transactions",
+        "Transaction dates shifted or edited to fit within policy submission windows",
+        "Line items modified or non-compliant purchases swapped for compliant items",
+        "Vendor names modified from personal merchants to business-acceptable counterparties"
+      ],
+      "proving_documents": [
+        "expense_receipt",
+        "claim_form",
+        "bank_statement"
+      ],
+      "innocent_lookalikes": [
+        "Tips that post two days after the initial transaction causing near matches or timing discrepancies"
+      ],
+      "source_urls": [
+        "https://navan.com/blog/expense-report-fraud-warning-signs-and-prevention-tips",
+        "https://www.emburse.com/resources/complete-guide-to-expense-fraud-detection",
+        "https://www.docklands.ai/blog/employee-expense-fraud-detection-a-modern-workflow-to-stop-altered-and-duplicate-receipts",
+        "https://www.appzen.com/learn/expense-fraud-detection-nine-red-flags-and-likely-explanations"
+      ]
+    },
+    {
+      "name": "Synthetic and Fabricated Receipts",
+      "description": "An employee submits artificially generated or fabricated receipts that simulate legitimate documentation without an actual underlying business transaction taking place.",
+      "ledger_signals": [
+        "Recurring round-number claims",
+        "Repeated identical dollar amounts unsupported by standard merchant pricing",
+        "Spending entries for merchants inconsistent with the stated business purpose or employee role"
+      ],
+      "proving_documents": [
+        "expense_receipt",
+        "bank_statement",
+        "claim_form"
+      ],
+      "innocent_lookalikes": [
+        "An employee who lost an original receipt and used a tool to recreate or replace it for an actual incurred business expense"
+      ],
+      "source_urls": [
+        "https://www.emburse.com/resources/complete-guide-to-expense-fraud-detection",
+        "https://www.appzen.com/learn/expense-fraud-detection-nine-red-flags-and-likely-explanations",
+        "https://www.docklands.ai/blog/employee-expense-fraud-detection-a-modern-workflow-to-stop-altered-and-duplicate-receipts"
+      ]
+    },
+    {
+      "name": "Below-Threshold Expense Manipulation",
+      "description": "An employee repeatedly submits expense claims just under mandatory receipt or approval thresholds to bypass secondary review and automated approval limits.",
+      "ledger_signals": [
+        "Repeated expense amounts landing just below approval thresholds (such as claims of $49 against a $50 policy limit)",
+        "Meal and expense claims consistently clustering at or hitting the exact maximum allowable daily limit"
+      ],
+      "proving_documents": [
+        "claim_form",
+        "expense_receipt",
+        "expense_claims_list"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://navan.com/blog/expense-report-fraud-warning-signs-and-prevention-tips",
+        "https://www.emburse.com/resources/complete-guide-to-expense-fraud-detection",
+        "https://www.appzen.com/learn/expense-fraud-detection-nine-red-flags-and-likely-explanations"
+      ]
+    },
+    {
+      "name": "Personal Spending Claimed as Business Expense",
+      "description": "An employee submits non-business, personal expenditures or out-of-territory purchases disguised as legitimate company business expenses.",
+      "ledger_signals": [
+        "Expense entries with merchant types inconsistent with employee roles or stated business purposes",
+        "Out-of-territory charges posted to general business accounts",
+        "Personal transactions relabeled to business expense categories"
+      ],
+      "proving_documents": [
+        "expense_receipt",
+        "claim_form",
+        "bank_statement"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.emburse.com/resources/complete-guide-to-expense-fraud-detection",
+        "https://www.appzen.com/learn/expense-fraud-detection-nine-red-flags-and-likely-explanations",
+        "https://www.docklands.ai/blog/employee-expense-fraud-detection-a-modern-workflow-to-stop-altered-and-duplicate-receipts"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "schemes": [
+    {
+      "name": "Fictitious Vendor / Shell Company Scheme",
+      "description": "Employees or external actors set up fictitious vendors or shell companies and submit false invoices for goods or services never delivered to divert payments to themselves.",
+      "ledger_signals": [
+        "Invoices lacking purchase order references",
+        "Round-number invoice amounts without itemization",
+        "Sequential invoice numbers from the same vendor in a single batch or from supposedly unrelated vendors",
+        "Invoices priced just below internal approval thresholds",
+        "Payments processed outside normal AP cycles",
+        "Sudden increases in the frequency or size of transactions to unfamiliar or newly added vendors",
+        "Unexpected modifications to vendor bank account details shortly prior to a payment run"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "purchase_order",
+        "vendor_master",
+        "vendor_change_history",
+        "payee_setup",
+        "payment_instruction",
+        "payment_confirmation",
+        "bank_statement",
+        "registry_extract",
+        "goods_receipt"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://blog.approvalmax.com/accounts-payable-fraud-types-red-flags-and-how-to-prevent-it",
+        "https://iacrc.org/fraud-and-corruption/the-most-common-procurement-fraud-schemes-and-their-primary-red-flags",
+        "https://peakflo.co/blog/accounts-payable-fraud-detection-prevention-guide",
+        "https://acarp-edu.org/red-flags-for-accounts-payable-fraud",
+        "https://www.netsuite.com/portal/resource/articles/accounting/accounts-payable-fraud.shtml"
+      ]
+    },
+    {
+      "name": "Duplicate Payment Scheme",
+      "description": "Submitting the same invoice more than once, or with slightly altered invoice numbers, causing the organization to issue duplicate payments that perpetrators can collect or skim.",
+      "ledger_signals": [
+        "Multiple entries or payments with identical or slightly altered invoice numbers",
+        "Identical payment amounts disbursed multiple times to the same supplier",
+        "Unusual adjustments or write-offs in accounts payable records"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "ap_voucher",
+        "ap_adjustment_note",
+        "payment_instruction",
+        "payment_confirmation",
+        "bank_statement"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://blog.approvalmax.com/accounts-payable-fraud-types-red-flags-and-how-to-prevent-it",
+        "https://acarp-edu.org/red-flags-for-accounts-payable-fraud",
+        "https://www.netsuite.com/portal/resource/articles/accounting/accounts-payable-fraud.shtml"
+      ]
+    },
+    {
+      "name": "Vendor Kickback Scheme",
+      "description": "Internal employees collude with suppliers to approve inflated invoices or provide favorable contract treatment in exchange for cash or personal benefits.",
+      "ledger_signals": [
+        "Inflated pricing or invoices without detailed itemization",
+        "Unusual concentration of business with specific vendors",
+        "Unexplained spikes in transaction volume or purchase amounts with select suppliers"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "purchase_order",
+        "supplier_contract_file",
+        "payment_instruction",
+        "payment_confirmation",
+        "bank_statement"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://blog.approvalmax.com/accounts-payable-fraud-types-red-flags-and-how-to-prevent-it",
+        "https://peakflo.co/blog/accounts-payable-fraud-detection-prevention-guide"
+      ]
+    },
+    {
+      "name": "Check Tampering Scheme",
+      "description": "An employee steals, intercepts, or forges company checks and converts the funds for personal use.",
+      "ledger_signals": [
+        "Missing check numbers in disbursement sequences",
+        "Discrepancies where payments are recorded as settled in company ledgers while suppliers report late or non-payment",
+        "Inconsistent signatures or unapproved payees on issued instruments"
+      ],
+      "proving_documents": [
+        "bank_statement",
+        "payment_instruction",
+        "payment_confirmation",
+        "ap_voucher"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.netsuite.com/portal/resource/articles/accounting/accounts-payable-fraud.shtml"
+      ]
+    },
+    {
+      "name": "Vendor Phishing Scheme",
+      "description": "External bad actors impersonate legitimate vendors by sending fake invoices and altered payment instructions to infiltrate systems and divert company disbursements.",
+      "ledger_signals": [
+        "Sudden alterations in vendor payment instructions or banking details",
+        "Rush payment requests or unexpected changes in payment patterns",
+        "Invoices mimicking existing vendor names with slight spelling variations"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "vendor_master",
+        "vendor_change_history",
+        "payment_instruction",
+        "payment_confirmation",
+        "bank_statement"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://peakflo.co/blog/accounts-payable-fraud-detection-prevention-guide",
+        "https://acarp-edu.org/red-flags-for-accounts-payable-fraud",
+        "https://www.netsuite.com/portal/resource/articles/accounting/accounts-payable-fraud.shtml"
+      ]
+    }
+  ]
+}

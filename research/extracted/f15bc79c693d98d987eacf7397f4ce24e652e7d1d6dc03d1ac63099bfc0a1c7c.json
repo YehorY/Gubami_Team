@@ -1,0 +1,107 @@
+{
+  "schemes": [
+    {
+      "name": "Kickback Scheme",
+      "description": "A supplier or vendor offers personal incentives, payments, or perks to an employee with procurement authority in exchange for favorable treatment such as contract awards, preferential pricing, or approval of inflated invoices.",
+      "ledger_signals": [
+        "Unusually high prices compared to market benchmarks",
+        "Vendors consistently receiving payments faster than standard terms",
+        "Invoices clustered near month-end or fiscal year-end",
+        "Repeated contract awards to the same supplier without competitive bidding",
+        "Frequent contract changes or unusual purchasing approvals",
+        "Increases in costs that do not match the scope of work"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "purchase_order",
+        "supplier_contract_file",
+        "payment_confirmation",
+        "vendor_master",
+        "entry_correspondence"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.hyperbots.com/glossary/kickback-scheme",
+        "https://msnforenzix.com/procurement-vendor-fraud-supply-chains",
+        "https://quailcreek.bank/bid-rigging-kickbacks-overbilling-heres-how-to-protect-your-business",
+        "https://forensicstrategic.com/vendor-fraud-recognizing-the-risks-and-protecting-your-business",
+        "https://transparentglobal.com/blog/what-kickback-arrangements-can-accounts-payable-audits-detect"
+      ]
+    },
+    {
+      "name": "Product Substitution",
+      "description": "A vendor fulfills an order by substituting inferior or cheaper products while charging the organization for the specified higher-quality items to pocket the price difference.",
+      "ledger_signals": [
+        "Invoiced amounts reflecting charges for specified higher-quality items against received lower-quality goods"
+      ],
+      "proving_documents": [
+        "purchase_order",
+        "supplier_invoice",
+        "delivery_note",
+        "goods_receipt"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://msnforenzix.com/procurement-vendor-fraud-supply-chains"
+      ]
+    },
+    {
+      "name": "Conflict of Interest and Related-Party Transactions",
+      "description": "An employee with procurement authority directs business to a company in which they hold an undisclosed ownership interest or personal relationship, causing the organization to pay above-market prices.",
+      "ledger_signals": [
+        "Purchasing and disbursements at above-market prices directed to specific vendors tied to an employee"
+      ],
+      "proving_documents": [
+        "supplier_contract_file",
+        "vendor_master",
+        "registry_extract",
+        "personnel_file"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://msnforenzix.com/procurement-vendor-fraud-supply-chains"
+      ]
+    },
+    {
+      "name": "Overbilling and False Billing",
+      "description": "A vendor overcharges by padding invoices, exaggerating hours, or generating false invoices for services or items that were never delivered, sometimes in collusion with dishonest employees.",
+      "ledger_signals": [
+        "Invoices that do not match purchase orders",
+        "Repeated billing for the same service",
+        "Charges for services or items never received",
+        "Vague or confusing invoice descriptions",
+        "Padding of invoices or exaggerated hours billed"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "purchase_order",
+        "goods_receipt",
+        "timesheet",
+        "ap_voucher"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://msnforenzix.com/procurement-vendor-fraud-supply-chains",
+        "https://quailcreek.bank/bid-rigging-kickbacks-overbilling-heres-how-to-protect-your-business",
+        "https://forensicstrategic.com/vendor-fraud-recognizing-the-risks-and-protecting-your-business"
+      ]
+    },
+    {
+      "name": "Bid Rigging",
+      "description": "Supposedly competing vendors secretly collude to fix prices or outcomes, such as having partners submit non-competitive high bids or taking turns winning contracts in rotation.",
+      "ledger_signals": [
+        "The same companies consistently winning contracts in a rotation",
+        "Payments on contracts where bids come in unusually close in price"
+      ],
+      "proving_documents": [
+        "supplier_contract_file",
+        "purchase_order",
+        "tender_bid_submission"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://quailcreek.bank/bid-rigging-kickbacks-overbilling-heres-how-to-protect-your-business"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "schemes": [
+    {
+      "name": "Liability and Expense Omission",
+      "description": "Concealing liabilities or expenses by failing to record them, such as ignoring large monetary legal judgments or throwing away or stuffing vendor invoices into drawers rather than posting them into the accounts payable system.",
+      "ledger_signals": [
+        "Missing transactions leaving no recorded audit trail",
+        "Post-financial-statement-date accounts payable increases and decreases",
+        "Unusual decreases in liability accounts",
+        "Key expense ratios inconsistent with revenue trends",
+        "Unusually high accounts payable turnover"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "ap_voucher",
+        "bank_statement"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://listening.com/doc/financial-statement-fraud-concealed-liabilities-and-expenses-xbZkg_5J8Cw4",
+        "https://www.experts.com/content/articles/james_provenzano_1_financial_statement_fraud_schemes.pdf",
+        "https://harvestcpafirm.com/financial-statements-how-to-detect-fraud-through-financial-statement-analysis",
+        "https://www.netsuite.com/portal/resource/articles/accounting/financial-statement-fraud.shtml",
+        "https://www.peasebell.com/insights/cooking-the-books"
+      ]
+    },
+    {
+      "name": "Off-Balance Sheet Liabilities",
+      "description": "Fraudulently excluding liabilities from financial statements by hiding them in off-balance sheet affiliates or arrangements.",
+      "ledger_signals": [
+        "Undisclosed obligations in off-balance-sheet arrangements and related party transactions",
+        "Significant increases in the debt-to-equity ratio or debt-to-asset ratio"
+      ],
+      "proving_documents": [
+        "contract_file",
+        "supplier_contract_file",
+        "registry_extract",
+        "loan_notice"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.experts.com/content/articles/james_provenzano_1_financial_statement_fraud_schemes.pdf",
+        "https://harvestcpafirm.com/financial-statements-how-to-detect-fraud-through-financial-statement-analysis"
+      ]
+    },
+    {
+      "name": "Capitalized Expenses",
+      "description": "Improperly capitalizing operating expenses rather than recording them as expenses to conceal costs and inflate reported earnings.",
+      "ledger_signals": [
+        "Expenses recorded as capital expenditures or asset additions rather than operating expenses"
+      ],
+      "proving_documents": [
+        "journal_voucher",
+        "supplier_invoice",
+        "purchase_order"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.experts.com/content/articles/james_provenzano_1_financial_statement_fraud_schemes.pdf"
+      ]
+    },
+    {
+      "name": "Failure to Disclose Warranty Costs and Liabilities",
+      "description": "Concealing liabilities by failing to record or disclose warranty costs and obligations attached to sales on financial statements.",
+      "ledger_signals": [
+        "Absence of warranty liability provisions or warranty expense entries associated with sales transactions"
+      ],
+      "proving_documents": [
+        "sales_order",
+        "customer_invoice",
+        "contract_file"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.experts.com/content/articles/james_provenzano_1_financial_statement_fraud_schemes.pdf",
+        "https://www.netsuite.com/portal/resource/articles/accounting/financial-statement-fraud.shtml"
+      ]
+    },
+    {
+      "name": "Fraudulent Vendor Debit Memos",
+      "description": "Creating debit memos for chargebacks to vendors under the claim of permitted rebates or allowances solely to generate additional income.",
+      "ledger_signals": [
+        "Debit memos created and posted against vendor accounts to generate income"
+      ],
+      "proving_documents": [
+        "ap_adjustment_note",
+        "credit_note",
+        "supplier_contract_file",
+        "supplier_invoice"
+      ],
+      "innocent_lookalikes": [
+        "Permitted rebates or allowances claimed from vendors"
+      ],
+      "source_urls": [
+        "https://listening.com/doc/financial-statement-fraud-concealed-liabilities-and-expenses-xbZkg_5J8Cw4"
+      ]
+    }
+  ]
+}

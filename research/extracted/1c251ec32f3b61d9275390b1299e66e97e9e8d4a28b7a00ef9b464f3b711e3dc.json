@@ -1,0 +1,71 @@
+{
+  "schemes": [
+    {
+      "name": "Cash Larceny",
+      "description": "An asset misappropriation scheme where cash or checks are taken after they have already been recorded in an organization's financial system, such as from petty cash, register cash, or during bank deposit preparation.",
+      "ledger_signals": [
+        "Discrepancies between cash on hand and recorded balances",
+        "Frequent cash shortages or overages",
+        "Unsupported journal entries, often to suspense or miscellaneous accounts, to force the cash account to agree with records (force balancing)",
+        "Frequent reversing entries or a large amount of reversals and voids",
+        "Reversing credits with fictitious discounts, write-offs, or adjustments",
+        "Unusual or unauthorized write-offs, discounts, or credits applied to customer accounts",
+        "Worsening accounts receivable aging schedules without explanation",
+        "Declining ratio of cash deposits or cash-to-total receipts while sales remain stable",
+        "Deposit lags and deposits in transit that never clear"
+      ],
+      "proving_documents": [
+        "bank_statement",
+        "journal_voucher",
+        "credit_note",
+        "stock_count_sheet",
+        "deposit slips",
+        "cash count sheets",
+        "customer complaints"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.linkedin.com/pulse/understanding-cash-larceny-identifying-preventing-common-jwule",
+        "https://trustedinstitute.com/concept/acfe-cfe/asset-misappropriation-cash-receipts/preventing-and-detecting-cash-larceny",
+        "https://www.studocu.com/en-us/document/southern-new-hampshire-university/detectionprevention-fraudulent-financial-statements/acc-423-2-2-homework/44715292",
+        "https://joeyfriedmancpa.com/asset-misappropriation-a-cpas-field-guide-for-detection-and-investigation",
+        "https://www.dodig.mil/resources/fraud-detection-resources/fraud-red-flags"
+      ]
+    },
+    {
+      "name": "Cash Skimming",
+      "description": "An asset misappropriation scheme where cash is taken before it enters the accounting system or is recorded, such as an employee taking cash at the point of sale without recording the sale or failing to report received payments.",
+      "ledger_signals": [
+        "Absence of cash entries in the records despite operational activity",
+        "Lack of correlation between reported revenue and operational metrics such as foot traffic, sales volume, or inventory levels"
+      ],
+      "proving_documents": [
+        "bank_statement",
+        "sales_order",
+        "stock_count_sheet"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://joeyfriedmancpa.com/asset-misappropriation-a-cpas-field-guide-for-detection-and-investigation"
+      ]
+    },
+    {
+      "name": "Billing Schemes",
+      "description": "A fraudulent disbursement scheme where an employee causes the organization to pay for goods or services that were never actually received, or that were received at inflated prices.",
+      "ledger_signals": [
+        "Payments recorded for goods or services that were not received or at inflated prices"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "purchase_order",
+        "goods_receipt",
+        "vendor_master",
+        "bank_statement"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://joeyfriedmancpa.com/asset-misappropriation-a-cpas-field-guide-for-detection-and-investigation"
+      ]
+    }
+  ]
+}

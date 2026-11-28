@@ -1,0 +1,20 @@
+{
+  "description": "expense claim line higher than the amount on its receipt, many claims just below a round threshold",
+  "known": true,
+  "matching_scheme_ids": [
+    "overstated-expenses",
+    "receipt-alteration-and-manipulation",
+    "below-threshold-expense-manipulation"
+  ],
+  "summary": "Under schemes such as overstated expenses, receipt alteration, and below-threshold expense manipulation, claims may be submitted above actual spend or kept intentionally beneath mandatory approval thresholds to bypass secondary review. Legitimate explanations include data entry errors, foreign currency conversion adjustments, or the addition of unitemized tips and taxes not printed on the merchant receipt. Additionally, standard travel allowances or daily meal limits established by organizational policy may naturally lead to recurring purchases clustering just below a round number.",
+  "sources": [
+    "https://www.eisneramper.com/insights/tax/expense-fraud-1115",
+    "https://www.eisneramper.com/insights/litigation-services/overcoming-expense-reimbursement-fraud-1116",
+    "https://www.sage.com/en-us/blog/what-is-expense-report-fraud",
+    "https://www.bonadio.com/article/expense-reimbursement-fraud-common-schemes-and-how-to-prevent-them",
+    "https://www.emburse.com/resources/complete-guide-to-expense-fraud-detection",
+    "https://navan.com/blog/expense-report-fraud-warning-signs-and-prevention-tips",
+    "https://www.docklands.ai/blog/employee-expense-fraud-detection-a-modern-workflow-to-stop-altered-and-duplicate-receipts",
+    "https://www.appzen.com/learn/expense-fraud-detection-nine-red-flags-and-likely-explanations"
+  ]
+}

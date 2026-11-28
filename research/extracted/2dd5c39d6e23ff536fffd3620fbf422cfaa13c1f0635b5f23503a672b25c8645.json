@@ -1,0 +1,84 @@
+{
+  "schemes": [
+    {
+      "name": "Fictitious vendor creation and unauthorized payments",
+      "description": "An employee with combined access to create vendors and approve payments establishes a fictitious vendor and authorizes unauthorized payments without detection.",
+      "ledger_signals": [
+        "Payments to a vendor occurring much faster than the normal approval cycle",
+        "Transactions initiated and approved by the same individual in the general ledger without oversight"
+      ],
+      "proving_documents": [
+        "vendor_master",
+        "payee_setup",
+        "vendor_change_history",
+        "supplier_invoice",
+        "payment_instruction",
+        "payment_confirmation",
+        "bank_statement"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://wd.cpa/2026/11/16/segregation-of-duties-critical-to-internal-controls",
+        "https://www.bdo.com/insights/assurance/segregation-of-duties-more-than-an-accounting-control"
+      ]
+    },
+    {
+      "name": "Timesheet approval and payroll distribution violation",
+      "description": "An employee takes advantage of an internal control weakness to both approve timesheets and distribute paychecks or sign off on payroll checks for fraudulent purposes.",
+      "ledger_signals": [
+        "Payroll accounting entries and check sign-off or distributions executed by the same employee"
+      ],
+      "proving_documents": [
+        "timesheet",
+        "payslip",
+        "payroll_register",
+        "payment_confirmation",
+        "bank_statement"
+      ],
+      "innocent_lookalikes": [
+        "Smaller organizations where fewer people are available so a single employee handles an entire process, such as handling both accounting and check sign-off"
+      ],
+      "source_urls": [
+        "https://www.techtarget.com/news/segregation-of-duties-SoD/872412"
+      ]
+    },
+    {
+      "name": "Procurement initiation, recording, and payment manipulation",
+      "description": "An employee initiates procurements, records transactions in the general ledger, and issues vendor payments, allowing them to conceal kickbacks, bribery, or conversion of purchases to personal use.",
+      "ledger_signals": [
+        "Procurements and vendor payments initiated, recorded, and issued by the same individual",
+        "Transactions in the general ledger initiated, approved, and recorded by a single employee"
+      ],
+      "proving_documents": [
+        "purchase_order",
+        "goods_receipt",
+        "delivery_note",
+        "supplier_invoice",
+        "payment_instruction",
+        "payment_confirmation",
+        "bank_statement"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://sao.wa.gov/sites/default/files/2023-05/Segregation-of-Duties-Guide%20%283%29.pdf"
+      ]
+    },
+    {
+      "name": "Check writing and bank reconciliation overlap",
+      "description": "An employee with check-writing capabilities also reconciles the bank account, allowing them to write checks and conceal improper activity during account reconciliation.",
+      "ledger_signals": [
+        "Check disbursement entries and corresponding bank account reconciliation adjustments performed by the same individual"
+      ],
+      "proving_documents": [
+        "payment_confirmation",
+        "bank_statement",
+        "journal_voucher",
+        "ap_voucher"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.bdo.com/insights/assurance/segregation-of-duties-more-than-an-accounting-control"
+      ]
+    }
+  ]
+}

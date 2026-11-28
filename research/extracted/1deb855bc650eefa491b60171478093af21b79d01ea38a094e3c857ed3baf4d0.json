@@ -1,0 +1,31 @@
+{
+  "schemes": [
+    {
+      "name": "Cookie Jar Accounting",
+      "description": "A company intentionally overstates reserves, accruals, or expenses during profitable periods to stash away profits, and subsequently reverses or releases those reserves during weaker periods to artificially inflate earnings and smooth reported results.",
+      "ledger_signals": [
+        "Overstatement of expense accruals and reserve accounts, such as allowance for doubtful accounts and warranty reserves, during profitable periods",
+        "Reversals or reductions of reserve liabilities credited to boost income or reduce operating expenses during leaner periods",
+        "Uncharacteristically stable or smooth reported earnings over successive periods despite underlying business volatility",
+        "Unexplained or sharp balance fluctuations in reserve and liability accrual accounts"
+      ],
+      "proving_documents": [
+        "journal_voucher",
+        "entry_change_history",
+        "entry_correspondence",
+        "bonus_plan_statement",
+        "incentive_statement"
+      ],
+      "innocent_lookalikes": [
+        "Legitimate discretionary estimation and recognition of liabilities required by law, contract, or established accounting standards, such as standard periodic provisioning for bad debts and warranty expenses."
+      ],
+      "source_urls": [
+        "https://investmentfraudattorneys.com/uncategorized/cookie-jar-accounting",
+        "https://www.linkedin.com/pulse/cookie-jar-reserves-illusion-smooth-earnings-gary-bihwe",
+        "https://cookie-jar-reserves-accounting.pages.dev/posts/cookie-jar-reserves-accounting",
+        "https://fastercapital.com/content/Cookie-Jar-Accounting--The-Fine-Line-between-Materiality-and-Manipulation.html",
+        "https://www.superfastcpa.com/what-is-cookie-jar-accounting"
+      ]
+    }
+  ]
+}

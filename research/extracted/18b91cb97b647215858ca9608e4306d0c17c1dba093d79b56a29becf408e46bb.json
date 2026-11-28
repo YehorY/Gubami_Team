@@ -1,0 +1,52 @@
+{
+  "schemes": [
+    {
+      "name": "Vendor Email Spoofing",
+      "description": "A fraudster impersonates a trusted vendor or transaction party using a spoofed or slightly altered email address to deliver altered wire instructions that divert funds.",
+      "ledger_signals": [
+        "Urgent requests to send payment again with modified payment instructions",
+        "Routing payments to a bank or branch located in a different state or country than the vendor",
+        "Transfers directed to an account in a third party's name",
+        "New payment instructions modifying material details such as beneficiary names, routing numbers, and addresses"
+      ],
+      "proving_documents": [
+        "payment_instruction",
+        "wire_instruction",
+        "entry_correspondence",
+        "bank_statement",
+        "vendor_change_history",
+        "bank_change_history"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.jpmorgan.com/content/dam/jpm/commercial-banking/documents/cybersecurity-fraud/protect-your-business-from-wire-fraud.pdf",
+        "https://www.nhbar.org/wire-transfer-fraud-best-practices",
+        "https://www.adamsstreetpartners.com/insights/never-trust-always-verify-how-to-avoid-wire-fraud",
+        "https://scholarship.law.unc.edu/cgi/viewcontent.cgi?article=1628&context=ncbi"
+      ]
+    },
+    {
+      "name": "Compromised Vendor Email Wire Fraud",
+      "description": "A hacker compromises a vendor's email system, monitors billing communications, and follows up an authentic invoice with instructions from the genuine account claiming the vendor changed banks and directing funds elsewhere.",
+      "ledger_signals": [
+        "Wire instructions contrary to previous payment instructions",
+        "Wire transfers routed to a different bank or a bank in a state or country different from the vendor's location",
+        "Funds sent to an account registered in a third party's name"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "payment_instruction",
+        "wire_instruction",
+        "entry_correspondence",
+        "bank_statement",
+        "vendor_change_history",
+        "bank_change_history"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.strausstroy.com/articles/who-is-legally-responsible-for-a-wire-transfer-when-a-hacker-sent-the-instructions",
+        "https://www.adamsstreetpartners.com/insights/never-trust-always-verify-how-to-avoid-wire-fraud"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schemes": [
+    {
+      "name": "Altered Check / Check Washing",
+      "description": "A legitimate check is modified after issuance—using chemical solvents, abrasive tools, or rewriting—to change details such as the payee name, dollar amount, signature, memo, or account numbers.",
+      "ledger_signals": [
+        "Inflated payment amount",
+        "Uncharacteristic payee",
+        "First-time payee account activity"
+      ],
+      "proving_documents": [
+        "bank_statement",
+        "payment_instruction",
+        "payee_setup",
+        "vendor_master"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.caseiq.com/resources/how-to-identify-an-altered-check",
+        "https://www.caseiq.com/resources/articles/how-to-identify-an-altered-check",
+        "https://www.parkebank.com/could-you-spot-a-check-scam-learn-the-warning-signs-and-how-to-protect-yourself",
+        "https://www.occ.gov/publications-and-resources/publications/banker-education/files/pub-check-fraud.pdf",
+        "https://verafin.com/wp-content/uploads/2025/10/eBook-Understanding-Check-Fraud-Typologies.pdf"
+      ]
+    },
+    {
+      "name": "Fake Check Scam",
+      "description": "Scammers send counterfeit checks and convince victims to deposit them, requesting funds to be sent back, payments made, items purchased, or funds transferred before the check is discovered as fraudulent and returned.",
+      "ledger_signals": [
+        "Incoming check deposit followed by outgoing transfers or payments",
+        "Returned check debit after deposit funds are withdrawn"
+      ],
+      "proving_documents": [
+        "bank_statement",
+        "payment_instruction",
+        "wire_instruction"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.parkebank.com/could-you-spot-a-check-scam-learn-the-warning-signs-and-how-to-protect-yourself"
+      ]
+    },
+    {
+      "name": "Forged Endorsement",
+      "description": "Legitimate checks are stolen or intercepted and deposited or cashed into unauthorized accounts using a forged signature or endorsement on the back.",
+      "ledger_signals": [
+        "Customer complaints about missing or misdirected payments",
+        "First-time payee account activity",
+        "First-time deposits to a new account",
+        "Multiple checks endorsed by the same unknown individual"
+      ],
+      "proving_documents": [
+        "bank_statement",
+        "payment_confirmation",
+        "payee_setup"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.occ.gov/publications-and-resources/publications/banker-education/files/pub-check-fraud.pdf",
+        "https://verafin.com/wp-content/uploads/2025/10/eBook-Understanding-Check-Fraud-Typologies.pdf"
+      ]
+    },
+    {
+      "name": "Counterfeit Checks",
+      "description": "Fraudulent reproductions of legitimate checks are created and drawn on accounts, often using stolen originals as templates.",
+      "ledger_signals": [
+        "Check debits cleared against an account without authorized issuance"
+      ],
+      "proving_documents": [
+        "bank_statement",
+        "payment_confirmation"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.parkebank.com/could-you-spot-a-check-scam-learn-the-warning-signs-and-how-to-protect-yourself",
+        "https://www.occ.gov/publications-and-resources/publications/banker-education/files/pub-check-fraud.pdf",
+        "https://verafin.com/wp-content/uploads/2025/10/eBook-Understanding-Check-Fraud-Typologies.pdf"
+      ]
+    }
+  ]
+}

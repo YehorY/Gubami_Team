@@ -1,0 +1,46 @@
+{
+  "schemes": [
+    {
+      "name": "Revenue cut-off manipulation via subsequent credit notes",
+      "description": "Orders are recognized to report performance results in a financial reporting period, and are subsequently reversed as returns or credit notes weeks into the following period.",
+      "ledger_signals": [
+        "Orders reversed as returns or credit notes six to ten weeks into the new period",
+        "Revenue and tax reduced in the period of the credit note"
+      ],
+      "proving_documents": [
+        "credit_note",
+        "sales_order",
+        "customer_invoice"
+      ],
+      "innocent_lookalikes": [
+        "A post-supply year-end volume discount requiring reversal via credit note when purchases cross a qualifying threshold"
+      ],
+      "source_urls": [
+        "https://www.linkedin.com/posts/jacques-van-wyk-jgl_the-call-a-group-financial-controller-preparing-activity-7510941564475445248-WLp5",
+        "https://help.fiskl.com/invoicing/credit-notes",
+        "https://northropindia.com/insights/articles/the-revenue-recognition-judgment-trap-how-legitimate-revenue-accounting-can-become-a-vehicle-for-financial-manipulation",
+        "https://www.facebook.com/manimarank/posts/post-supply-discount-after-the-sale-gst-credit-note-rule-changed-can-you-reduce/10246678678919950"
+      ]
+    },
+    {
+      "name": "Credit note payment diversion concealment",
+      "description": "An employee diverts a customer bank transfer payment into a personal account and issues an unauthorized or manipulated credit note to offset the invoice balance and conceal missing funds.",
+      "ledger_signals": [
+        "Credit note created offsetting a customer invoice balance where no corresponding bank payment is recorded in company accounts",
+        "Artificial credit adjustments distorting receivable balances and reducing recorded revenue"
+      ],
+      "proving_documents": [
+        "credit_note",
+        "customer_invoice",
+        "bank_statement"
+      ],
+      "innocent_lookalikes": [
+        "A credit note issued to reverse all or part of a sale that has already been invoiced"
+      ],
+      "source_urls": [
+        "https://www.hyperbots.com/glossary/credit-note-fraud",
+        "https://help.fiskl.com/invoicing/credit-notes"
+      ]
+    }
+  ]
+}

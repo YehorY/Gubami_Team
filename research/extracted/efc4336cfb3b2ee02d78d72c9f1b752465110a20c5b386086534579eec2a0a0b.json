@@ -1,0 +1,108 @@
+{
+  "schemes": [
+    {
+      "name": "Fictitious Revenue and Sales",
+      "description": "Revenues that have not been completely earned are recorded by billing products that were not ordered or creating phony sales involving fake or legitimate customers.",
+      "ledger_signals": [
+        "Recurring negative operating cash flows despite reported earnings",
+        "Long-overdue accounts receivable, especially when customers are difficult to verify",
+        "Inflated sales near period-end or to entities not subject to normal audit scrutiny",
+        "Complex or last-minute transactions lacking economic substance",
+        "High Days Sales Outstanding (DSO) ratios without a clear business rationale",
+        "Significant related-party transactions or dealings with entities outside normal operations"
+      ],
+      "proving_documents": [
+        "customer_invoice",
+        "sales_order",
+        "dispatch_record",
+        "delivery_note",
+        "customer_master"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.linkedin.com/posts/sahil-shah-664a5312a_red-flags-in-revenue-recognition-key-activity-7362320573604986880-uJg5",
+        "https://www.mgocpa.com/perspective/red-flags-of-financial-reporting-fraud-for-your-business",
+        "https://www.legal500.com/intelligence/united-states/criminal-law/recognizing-financial-statement-fraud-red-flags",
+        "https://www.purdueglobal.edu/blog/business/guide-financial-statement-fraud"
+      ]
+    },
+    {
+      "name": "Premature Revenue Recognition",
+      "description": "Legitimate sales are recorded prematurely through timing differences before revenue recognition criteria are met in order to show earnings.",
+      "ledger_signals": [
+        "Sales posted prematurely or early recording of sales",
+        "Inflated sales near period-end",
+        "Complex or last-minute transactions lacking economic substance"
+      ],
+      "proving_documents": [
+        "customer_invoice",
+        "sales_order",
+        "dispatch_record",
+        "delivery_note",
+        "contract_file"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.mgocpa.com/perspective/red-flags-of-financial-reporting-fraud-for-your-business",
+        "https://www.dodig.mil/Portals/48/Documents/Components/PO/APO/Fraud-Resources/GenFraudScenarios/FraudScenario-ImproperRevenueRecognition.pdf",
+        "https://www.legal500.com/intelligence/united-states/criminal-law/recognizing-financial-statement-fraud-red-flags"
+      ]
+    },
+    {
+      "name": "Phantom Revenue Posting",
+      "description": "A company posts to revenue items that are under consignment, posts sales before they are made or prior to payment, reinvoices past due accounts, or prebills for future sales.",
+      "ledger_signals": [
+        "Revenue postings for items under consignment",
+        "Sales posted before they are made or prior to payment",
+        "Reinvoiced past due accounts",
+        "Prebilled future sales"
+      ],
+      "proving_documents": [
+        "customer_invoice",
+        "sales_order",
+        "dispatch_record",
+        "receipt_advice",
+        "contract_file"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.purdueglobal.edu/blog/business/guide-financial-statement-fraud"
+      ]
+    },
+    {
+      "name": "Aggressive Bill-and-Hold Sales",
+      "description": "Transactions where the company bills for goods it still physically holds, which can violate revenue recognition principles.",
+      "ledger_signals": [
+        "Billing for goods physically held by the company"
+      ],
+      "proving_documents": [
+        "customer_invoice",
+        "dispatch_record",
+        "delivery_note",
+        "stock_count_sheet",
+        "stock_movements"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.linkedin.com/posts/sahil-shah-664a5312a_red-flags-in-revenue-recognition-key-activity-7362320573604986880-uJg5"
+      ]
+    },
+    {
+      "name": "Understating Expenses",
+      "description": "Deliberately delaying the recognition of expenses or not recording them at all to inflate earnings.",
+      "ledger_signals": [
+        "Delayed recognition of expenses or absent expense entries"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "purchase_order",
+        "ap_voucher",
+        "goods_receipt"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.mgocpa.com/perspective/red-flags-of-financial-reporting-fraud-for-your-business"
+      ]
+    }
+  ]
+}

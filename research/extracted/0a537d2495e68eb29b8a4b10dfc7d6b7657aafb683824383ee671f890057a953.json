@@ -1,0 +1,57 @@
+{
+  "schemes": [
+    {
+      "name": "Bill-and-hold fraud",
+      "description": "Companies improperly record anticipated future sales as current sales without delivering the product, often using backdated letters or customer collusion where buyers later cancel or accept altered terms.",
+      "ledger_signals": [
+        "Premature increase in sales revenue in current period",
+        "Increase to accounts receivable without corresponding physical shipment",
+        "Subsequent cancellations or concessions affecting sales in later periods"
+      ],
+      "proving_documents": [
+        "sales_order",
+        "customer_invoice",
+        "dispatch_record",
+        "delivery_note",
+        "entry_correspondence",
+        "contract_file"
+      ],
+      "innocent_lookalikes": [
+        "Bill-and-hold arrangements where certain permissible conditions are met"
+      ],
+      "source_urls": [
+        "https://www.forensicrisk.com/news-and-insights/a-revenue-recognition-classic---bill-and-hold-arrangements",
+        "https://www.sidley.com/-/media/files/publications/2008/10/charting-a-course-revenue-recognition-practices-__/files/view-article/fileattachment/chartingacourse.pdf"
+      ]
+    },
+    {
+      "name": "Channel stuffing",
+      "description": "Inducing buyers or distributors to place excessive orders or take excessive shipments—often via discounts, contingent terms, bill-and-hold arrangements, or rights of return—to prematurely inflate sales in the current reporting period.",
+      "ledger_signals": [
+        "Artificially inflated sales revenue in the current period",
+        "Subsequent periods facing earnings shortfalls or revenue drops",
+        "High subsequent sales returns and adjustments to receivables",
+        "Increased reserves or understatements of reserves for sales returns and bad debts"
+      ],
+      "proving_documents": [
+        "sales_order",
+        "customer_invoice",
+        "delivery_note",
+        "dispatch_record",
+        "credit_note",
+        "contract_file",
+        "entry_correspondence"
+      ],
+      "innocent_lookalikes": [
+        "Pure channel stuffing where revenue is pulled from later periods without GAAP failure"
+      ],
+      "source_urls": [
+        "https://www.forensicrisk.com/news-and-insights/a-revenue-recognition-classic---bill-and-hold-arrangements",
+        "https://www.sidley.com/-/media/files/publications/2008/10/charting-a-course-revenue-recognition-practices-__/files/view-article/fileattachment/chartingacourse.pdf",
+        "https://www.researchgate.net/publication/244023363_SUNBEAM_CORPORATION_CASE_BILL_AND_HOLD_SALES_CHANNEL_STUFFING_AND_LOTS_OF_RETURNS_THE_EFFECTS_ON_REVENUE_INVENTORIES_AND_RECEIVABLES",
+        "https://quizlet.com/study-guides/revenue-recognition-fraud-bill-and-hold-sham-transactions-se-76ce4353-d125-44a7-b831-22da82e8a313",
+        "https://www.sec.gov/enforcement-litigation/administrative-proceedings/33-7976"
+      ]
+    }
+  ]
+}

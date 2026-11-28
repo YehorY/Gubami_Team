@@ -1,0 +1,89 @@
+{
+  "schemes": [
+    {
+      "name": "Outright theft",
+      "description": "Products, equipment, or supplies are physically taken from the organization without authorization.",
+      "ledger_signals": [
+        "Unexplained inventory shrinkage",
+        "Discrepancies in records where missing assets remain active in the fixed asset register",
+        "Blank audit trails for missing equipment"
+      ],
+      "proving_documents": [
+        "stock_count_sheet",
+        "stock_movements",
+        "dispatch_record",
+        "check-in check-out logs",
+        "physical verification records"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://joeyfriedmancpa.com/asset-misappropriation-a-cpas-field-guide-for-detection-and-investigation",
+        "https://redbeam.com/blog/misappropriation-of-assets",
+        "https://tagmyassets.com/fixed-asset-disposal-review"
+      ]
+    },
+    {
+      "name": "Falsified shipments",
+      "description": "Products are shipped to addresses controlled by an employee rather than legitimate company destinations.",
+      "ledger_signals": [
+        "Transactions that do not line up with expectations, such as unusual amounts or unexpected destination entries"
+      ],
+      "proving_documents": [
+        "delivery_note",
+        "dispatch_record",
+        "customer_invoice",
+        "sales_order"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://joeyfriedmancpa.com/asset-misappropriation-a-cpas-field-guide-for-detection-and-investigation",
+        "https://www.linkedin.com/top-content/technology/fraud-detection-methods/how-to-detect-asset-misappropriation"
+      ]
+    },
+    {
+      "name": "Inventory misappropriation via false write-offs",
+      "description": "Inventory or assets are falsely reported as scrapped, damaged, or disposed of when they were actually diverted.",
+      "ledger_signals": [
+        "Significant gains or losses on disposal that lack supporting documentation",
+        "Scrap sale proceeds that cannot be reconciled",
+        "Disposal accounting entries removing asset costs and accumulated depreciation without corresponding authorization"
+      ],
+      "proving_documents": [
+        "journal_voucher",
+        "customer_invoice",
+        "scrap receipts",
+        "destruction certificates",
+        "auction records",
+        "stock_count_sheet"
+      ],
+      "innocent_lookalikes": [
+        "Assets transferred between locations mistakenly recorded as disposals",
+        "Fully depreciated assets remaining in use without periodic review"
+      ],
+      "source_urls": [
+        "https://joeyfriedmancpa.com/asset-misappropriation-a-cpas-field-guide-for-detection-and-investigation",
+        "https://tagmyassets.com/fixed-asset-disposal-review"
+      ]
+    },
+    {
+      "name": "Cash misappropriation",
+      "description": "The theft of cash, checks, or other negotiable instruments before or after they enter the organization's accounting records.",
+      "ledger_signals": [
+        "Unexplained transactions",
+        "Weird transaction amounts or unauthorized vendor entries",
+        "Discrepancies in cash-related records"
+      ],
+      "proving_documents": [
+        "bank_statement",
+        "payment_confirmation",
+        "journal_voucher",
+        "payment_instruction"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://joeyfriedmancpa.com/asset-misappropriation-a-cpas-field-guide-for-detection-and-investigation",
+        "https://www.linkedin.com/top-content/technology/fraud-detection-methods/how-to-detect-asset-misappropriation"
+      ]
+    }
+  ]
+}

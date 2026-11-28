@@ -1,0 +1,34 @@
+{
+  "schemes": [
+    {
+      "name": "Split Purchases / Bid-Splitting",
+      "description": "Large procurements or contracts are divided into multiple smaller purchase orders or contracts to stay below review, authorization, or competitive bidding thresholds to avoid scrutiny.",
+      "ledger_signals": [
+        "Multiple purchase orders to one vendor in the same or similar amounts from the same requesting group",
+        "Identical items purchased in different amounts simultaneously or within short periods of time",
+        "Purchase orders or contracts split by type of work, such as one for labor and another for material",
+        "Recurring purchases that fall just under review, authorization, or competitive bidding thresholds",
+        "Sequential purchase orders or invoices under upper level review or competitive bidding limits",
+        "Contracts or awards made below competitive bid limits that are followed by change orders exceeding those limits",
+        "Consecutive related purchases from the same contractor",
+        "Round-sum or split transactions around approval limits"
+      ],
+      "proving_documents": [
+        "purchase_order",
+        "supplier_invoice",
+        "contract_file",
+        "supplier_contract_file"
+      ],
+      "innocent_lookalikes": [
+        "Commercial practice"
+      ],
+      "source_urls": [
+        "https://www.oversight.com/blog/purchase-order-fraud-procure-to-pay-red-flags",
+        "https://iacrc.org/fraud-and-corruption/the-most-common-procurement-fraud-schemes-and-their-primary-red-flags",
+        "https://www.linkedin.com/pulse/procurement-fraud-10-red-flags-could-costing-you-millions-vadali-kxq9f",
+        "https://www.fraudconference.com/uploadedFiles/Fraud_Conference/Content/Course-Materials/presentations/23rd/ppt/post-06-Fraud-in-Procurement-Without-Competition.pdf",
+        "https://zoetalentsolutions.com/fraud-red-flags-in-financial-processes-and-internal-controls"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schemes": [
+    {
+      "name": "Vendor bank account change fraud",
+      "description": "A fraudster convinces an accounts payable team to update a supplier's banking details to a fraudulent account, causing subsequent payments intended for the supplier to be redirected to the fraudster. This is commonly initiated by email using spoofed domains or compromised vendor mailboxes.",
+      "ledger_signals": [
+        "New IBAN in a different country from where the supplier operates",
+        "Account name does not match the registered company name",
+        "BIC or SWIFT code points to a different bank than previously used",
+        "New account is at a payment institution or neobank rather than a traditional bank",
+        "Multiple suppliers changing accounts around the same time",
+        "Payment released to new or modified bank details"
+      ],
+      "proving_documents": [
+        "vendor_master",
+        "vendor_change_history",
+        "entry_correspondence",
+        "payment_instruction",
+        "payment_confirmation",
+        "bank_statement",
+        "supplier_contract_file"
+      ],
+      "innocent_lookalikes": [
+        "A legitimate supplier moving banks or updating remittance details"
+      ],
+      "source_urls": [
+        "https://monitorpay.ai/supplier-bank-account-change-fraud-how-to-spot-it-stop-it-and-recover-lost-payments",
+        "https://trustpair.com/blog/how-to-secure-vendor-bank-account-changes-without-slowing-procurement",
+        "https://www.pereztechnologygroup.com/blog-vendor-bank-change-verification",
+        "https://www.brightworksit.com/blog/year-end-payment-fraud-fake-invoices-vendor-bank-changes",
+        "https://www.apexanalytix.com/resources/blog/ai-driven-supplier-payment-fraud"
+      ]
+    },
+    {
+      "name": "Fake or altered invoice fraud",
+      "description": "An invoice is fabricated to match a real vendor's format or a legitimate invoice is intercepted, duplicated, or modified with altered remittance instructions so payment is sent to an attacker.",
+      "ledger_signals": [
+        "Invoice entries matching standard vendor formats with altered payment instructions",
+        "Duplicated invoice entries resulting in diverted payments"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "purchase_order",
+        "goods_receipt",
+        "ap_voucher",
+        "payment_confirmation",
+        "bank_statement"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.brightworksit.com/blog/year-end-payment-fraud-fake-invoices-vendor-bank-changes",
+        "https://www.apexanalytix.com/resources/blog/ai-driven-supplier-payment-fraud"
+      ]
+    },
+    {
+      "name": "Fraudulent vendor onboarding",
+      "description": "Perpetrators submit falsified supplier onboarding documentation or impersonate legitimate vendors to insert fraudulent bank account details before payments begin.",
+      "ledger_signals": [
+        "New vendor record created followed by payment disbursements"
+      ],
+      "proving_documents": [
+        "payee_setup",
+        "vendor_master",
+        "supplier_contract_file",
+        "registry_extract",
+        "payment_confirmation",
+        "bank_statement"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.apexanalytix.com/resources/blog/ai-driven-supplier-payment-fraud"
+      ]
+    }
+  ]
+}

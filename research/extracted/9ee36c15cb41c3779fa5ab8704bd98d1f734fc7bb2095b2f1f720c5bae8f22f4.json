@@ -1,0 +1,70 @@
+{
+  "schemes": [
+    {
+      "name": "Unrecorded sales skimming",
+      "description": "Cash is stolen from a victim entity before it is entered into the accounting system. Neither the sales transaction nor the stolen funds are recorded, leaving the books in balance with no direct audit trail.",
+      "ledger_signals": [
+        "Absence of recorded sales transactions or entries in accounts receivable",
+        "Unexplained declines in revenue while costs remain steady",
+        "Books remain in balance with no discrepancy between books and recorded cash"
+      ],
+      "proving_documents": [
+        "stock_count_sheet",
+        "stock_movements",
+        "bank_statement",
+        "receipt_advice"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://trustedinstitute.com/concept/acfe-cfe/asset-misappropriation-cash-receipts/preventing-and-detecting-skimming",
+        "https://www.bill.com/learning/accounts-receivable-fraud",
+        "https://www.nationalinsiderthreatsig.org/itrmresources/Fraud%20Risk%20Exposures%20And%20Descriptions%20Guide.pdf",
+        "https://www.zouzias.com/custom13.php",
+        "https://quizlet.com/531027848/fraud-examination-chapter-2-skimming-flash-cards"
+      ]
+    },
+    {
+      "name": "Understated sales",
+      "description": "A transaction is posted to the books, but for a lower amount than what the perpetrator actually collected from the customer. The perpetrator skims the difference by altering receipts or preparing false receipts showing lower sales prices.",
+      "ledger_signals": [
+        "Sales transactions recorded at lower amounts than actually paid by customers",
+        "Merchant copy of receipt reflects a lower sales price than customer payment"
+      ],
+      "proving_documents": [
+        "customer_invoice",
+        "receipt_advice"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://trustedinstitute.com/concept/acfe-cfe/asset-misappropriation-cash-receipts/preventing-and-detecting-skimming",
+        "https://www.nationalinsiderthreatsig.org/itrmresources/Fraud%20Risk%20Exposures%20And%20Descriptions%20Guide.pdf",
+        "https://www.zouzias.com/custom13.php"
+      ]
+    },
+    {
+      "name": "Lapping of accounts receivable",
+      "description": "Customer payments are stolen and the shortage is concealed by applying subsequent payments from other customers to the first account. The process involves crediting one account through the abstraction of money from another account in a continuous cycle.",
+      "ledger_signals": [
+        "Aging reports showing accounts slow to clear or delayed posting of payments",
+        "Frequent reapplications of payments and persistent timing differences",
+        "Accounts that require repeated manual intervention",
+        "Unusual write-offs, credits, discounts, or adjustments to receivables",
+        "Different amounts recorded in accounts than actually paid by customers"
+      ],
+      "proving_documents": [
+        "bank_statement",
+        "receipt_advice",
+        "customer_invoice",
+        "credit_note",
+        "journal_voucher"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://trustedinstitute.com/concept/acfe-cfe/asset-misappropriation-cash-receipts/preventing-and-detecting-skimming",
+        "https://www.bill.com/learning/accounts-receivable-fraud",
+        "https://www.nationalinsiderthreatsig.org/itrmresources/Fraud%20Risk%20Exposures%20And%20Descriptions%20Guide.pdf",
+        "https://www.zouzias.com/custom13.php"
+      ]
+    }
+  ]
+}

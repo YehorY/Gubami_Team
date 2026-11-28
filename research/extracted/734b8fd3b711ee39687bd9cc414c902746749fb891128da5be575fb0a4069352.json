@@ -1,0 +1,87 @@
+{
+  "schemes": [
+    {
+      "name": "Non-accomplice vendor scheme",
+      "description": "An employee uses invoices in the name of existing legitimate vendors who are not part of the fraud to generate payments, or intentionally overpays, double pays, pays the wrong vendor, or buys excess goods to request and intercept refund checks.",
+      "ledger_signals": [
+        "duplicate payments by invoice amount",
+        "duplicate payments masked by individual checks paying multiple invoices",
+        "intentional overpayment of invoices",
+        "double payments of invoices",
+        "payments to incorrect vendors",
+        "vendor billings occurring more frequently than once a month",
+        "changes in billed amounts",
+        "changes in billing patterns, such as bi-monthly changed to bi-weekly"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "payment_instruction",
+        "payment_confirmation",
+        "vendor_master",
+        "vendor_change_history",
+        "bank_statement"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.redflagreporting.com/understanding-billing-scheme-frauds",
+        "https://www.eisneramper.com/insights/litigation-services/fraudulent-disbursements-billing-schemes-1116",
+        "https://www.gma-cpa.com/blog/billing-schemes-3-ways-fraudsters-can-cash-in-on-your-nonprofit",
+        "https://greeneforensicas.com/abom-fraudulent-billing-cash-disbursement-schemes"
+      ]
+    },
+    {
+      "name": "Personal purchase scheme",
+      "description": "An employee submits invoices for personal purchases to the organization for payment, a manager approves payments for personal purchases, or an employee uses a company credit card for personal purchases.",
+      "ledger_signals": [
+        "invoice disbursements for personal purchases",
+        "manager-approved payments for personal purchases",
+        "company credit card charges for personal purchases",
+        "changes in billed amounts"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "payment_instruction",
+        "payment_confirmation",
+        "bank_statement",
+        "expense_receipt"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.redflagreporting.com/understanding-billing-scheme-frauds",
+        "https://www.cpabr.com/alert-do-not-fall-for-invoice-fraud-schemes",
+        "https://www.eisneramper.com/insights/litigation-services/fraudulent-disbursements-billing-schemes-1116",
+        "https://www.gma-cpa.com/blog/billing-schemes-3-ways-fraudsters-can-cash-in-on-your-nonprofit",
+        "https://greeneforensicas.com/abom-fraudulent-billing-cash-disbursement-schemes"
+      ]
+    },
+    {
+      "name": "Shell company scheme",
+      "description": "An employee submits invoices for payment from a fictitious company controlled by the employee, or sets up fake vendors, issues invoices from them, and approves the invoices for disbursement.",
+      "ledger_signals": [
+        "consistent presence of unknown or new vendors",
+        "frequent changes in vendor names or billing addresses",
+        "vendors that have only a post office box address",
+        "vendor addresses that match employee addresses",
+        "changes in billing patterns",
+        "changes in billed amounts"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "payee_setup",
+        "vendor_master",
+        "vendor_change_history",
+        "payment_instruction",
+        "payment_confirmation",
+        "bank_statement"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.redflagreporting.com/understanding-billing-scheme-frauds",
+        "https://www.cpabr.com/alert-do-not-fall-for-invoice-fraud-schemes",
+        "https://www.eisneramper.com/insights/litigation-services/fraudulent-disbursements-billing-schemes-1116",
+        "https://www.gma-cpa.com/blog/billing-schemes-3-ways-fraudsters-can-cash-in-on-your-nonprofit",
+        "https://greeneforensicas.com/abom-fraudulent-billing-cash-disbursement-schemes"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "schemes": [
+    {
+      "name": "Duplicate invoice scheme",
+      "description": "Perpetrators deliberately submit the same invoice twice or alter invoice attributes like invoice numbers, dates, or amounts to evade exact-match checks and trigger a second payment.",
+      "ledger_signals": [
+        "Repeated invoice numbers and matching amounts",
+        "Two invoices from the same supplier for the exact same amount",
+        "Near-duplicate transactions with slightly altered amounts or dates",
+        "An invoice arriving outside the supplier's normal billing cycle"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "purchase_order",
+        "payment_confirmation",
+        "entry_correspondence"
+      ],
+      "innocent_lookalikes": [
+        "A second invoice that follows a supplier's normal billing cycle, matches the purchase order, and is consistent with historical pricing"
+      ],
+      "source_urls": [
+        "https://www.highradius.com/resources/Blog/generative-ai-for-ap-fraud-n-anomaly-detection",
+        "https://www.linkedin.com/pulse/can-ai-detect-all-types-fraud-accounts-payable-serrala-qctff",
+        "https://blog.approvalmax.com/accounts-payable-fraud-types-red-flags-and-how-to-prevent-it"
+      ]
+    },
+    {
+      "name": "Invoice redirection scheme",
+      "description": "Fraudulent payment requests or altered vendor payment details direct disbursements to unauthorized accounts, often initiated through compromised vendor communications.",
+      "ledger_signals": [
+        "Invoices featuring a new bank account or a new country on an established vendor",
+        "First-ever urgent payment requests",
+        "Unusually round payment amounts",
+        "Transactions that deviate from typical vendor billing rhythms and amounts"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "payment_instruction",
+        "vendor_change_history",
+        "bank_statement",
+        "entry_correspondence"
+      ],
+      "innocent_lookalikes": [
+        "A supplier legitimately changing its payment details, increasing pricing, or submitting an unusually large invoice"
+      ],
+      "source_urls": [
+        "https://www.highradius.com/resources/Blog/generative-ai-for-ap-fraud-n-anomaly-detection",
+        "https://www.adaptivesecurity.com/blog/email-advanced-threat-protection-false-positives",
+        "https://www.linkedin.com/pulse/can-ai-detect-all-types-fraud-accounts-payable-serrala-qctff"
+      ]
+    },
+    {
+      "name": "Ghost vendor and shell company scheme",
+      "description": "Employees create fictitious vendor records to route company disbursements to themselves, or accept kickbacks from vendors in exchange for favorable treatment.",
+      "ledger_signals": [
+        "Vendor records where the address, bank account, or tax ID matches employee records",
+        "Vendors registered with PO box addresses only",
+        "Sudden spikes in payment volume for a particular vendor",
+        "Vendors with only a single client"
+      ],
+      "proving_documents": [
+        "vendor_master",
+        "personnel_file",
+        "supplier_invoice",
+        "purchase_order",
+        "bank_statement"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.linkedin.com/pulse/can-ai-detect-all-types-fraud-accounts-payable-serrala-qctff",
+        "https://blog.approvalmax.com/accounts-payable-fraud-types-red-flags-and-how-to-prevent-it"
+      ]
+    },
+    {
+      "name": "Invoice splitting scheme",
+      "description": "Invoices are subdivided into smaller dollar values to circumvent approval workflows and avoid management authorization limits.",
+      "ledger_signals": [
+        "Multiple invoices split to stay under approval thresholds",
+        "Clusters of invoice amounts falling just below policy authorization limits"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "purchase_order",
+        "ap_voucher"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.linkedin.com/pulse/can-ai-detect-all-types-fraud-accounts-payable-serrala-qctff"
+      ]
+    },
+    {
+      "name": "Fake invoice scheme",
+      "description": "Fictitious or inflated invoices, which may use a legitimate supplier's details, are submitted without corresponding purchase orders or independent verification.",
+      "ledger_signals": [
+        "Invoices that do not match against purchase orders",
+        "Descriptions that differ significantly from previous vendor invoices",
+        "Transaction amounts with first-digit frequencies that deviate from Benford's Law distributions"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "purchase_order",
+        "goods_receipt",
+        "ap_voucher"
+      ],
+      "innocent_lookalikes": [
+        "An unusually large invoice from an existing supplier",
+        "Legitimate price increases by an established supplier"
+      ],
+      "source_urls": [
+        "https://www.highradius.com/resources/Blog/generative-ai-for-ap-fraud-n-anomaly-detection",
+        "https://www.getyooz.com/accounts-payable-fraud",
+        "https://blog.approvalmax.com/accounts-payable-fraud-types-red-flags-and-how-to-prevent-it"
+      ]
+    }
+  ]
+}

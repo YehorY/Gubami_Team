@@ -1,0 +1,132 @@
+{
+  "schemes": [
+    {
+      "name": "Receipt fraud",
+      "description": "Cybercriminals generate or alter receipts using stolen data, phishing kits, or dark web templates. These fake receipts are used to return goods that were never purchased.",
+      "ledger_signals": [],
+      "proving_documents": [
+        "expense_receipt",
+        "purchase_order"
+      ],
+      "innocent_lookalikes": [
+        "legitimate consumer behavior"
+      ],
+      "source_urls": [
+        "https://www.bitsight.com/blog/how-scammers-commit-refund-fraud",
+        "https://www.eftsure.com/finance-glossary/refund-scams"
+      ]
+    },
+    {
+      "name": "Airline refund scam via forged documents",
+      "description": "A fake travel agency booked real flights for clients, then canceled them using fraudulent death or medical certificates to claim refunds from airlines. The fraudster pocketed most or all of the refund while the customer was left stranded or misled.",
+      "ledger_signals": [],
+      "proving_documents": [
+        "medical certificates",
+        "death certificates"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.bitsight.com/blog/how-scammers-commit-refund-fraud"
+      ]
+    },
+    {
+      "name": "Wardrobing",
+      "description": "Individuals purchase items (e.g., clothing, electronics) with the intent to use them temporarily and return them. This abuse thrives under lenient return windows and no-questions-asked refund policies.",
+      "ledger_signals": [],
+      "proving_documents": [],
+      "innocent_lookalikes": [
+        "legitimate consumer behavior"
+      ],
+      "source_urls": [
+        "https://www.bitsight.com/blog/how-scammers-commit-refund-fraud"
+      ]
+    },
+    {
+      "name": "Switch fraud",
+      "description": "In this scheme, a fraudster buys a new product, removes it from its packaging, and replaces it with a used or defective version—returning the swapped item as if it were new.",
+      "ledger_signals": [],
+      "proving_documents": [],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.bitsight.com/blog/how-scammers-commit-refund-fraud"
+      ]
+    },
+    {
+      "name": "Return abuse",
+      "description": "Fraudsters exploit generous or poorly enforced return policies by repeatedly returning items, often using multiple identities or retail locations.",
+      "ledger_signals": [],
+      "proving_documents": [],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.bitsight.com/blog/how-scammers-commit-refund-fraud"
+      ]
+    },
+    {
+      "name": "Price switching",
+      "description": "If a customer removes the barcode from a cheaper item and places it on a product they want to buy, they are price switching, which is a refund scam. The scammer can then attempt to return the item at the \"higher price,\" getting a bigger refund than what they paid in the first place.",
+      "ledger_signals": [],
+      "proving_documents": [],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.eftsure.com/finance-glossary/refund-scams"
+      ]
+    },
+    {
+      "name": "Chargeback fraud",
+      "description": "When a customer calls their bank to dispute a charge or claim that they didn’t make that specific purchase when they actually did, they are committing chargeback fraud.",
+      "ledger_signals": [
+        "reclaiming the funds from the retailer"
+      ],
+      "proving_documents": [
+        "bank_statement"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.eftsure.com/finance-glossary/refund-scams"
+      ]
+    },
+    {
+      "name": "Tax return fraud",
+      "description": "A different form of refund fraud, tax return fraud takes place when an individual or a business files a fake tax return in hopes of getting a tax refund that isn’t theirs.",
+      "ledger_signals": [],
+      "proving_documents": [],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.eftsure.com/finance-glossary/refund-scams"
+      ]
+    },
+    {
+      "name": "Credit note fraud",
+      "description": "A customer pays an invoice of $12,500 by bank transfer, but the employee diverts the payment into a personal account. To conceal the missing funds, the employee creates a credit note in the accounting system that offsets the customer’s invoice balance.",
+      "ledger_signals": [
+        "creates a credit note in the accounting system that offsets the customer’s invoice balance",
+        "invoice appears resolved even though the payment was never recorded properly",
+        "unauthorized credit adjustments: Issuing credits without documented returns or billing errors",
+        "posting credit notes to hide missing customer payments"
+      ],
+      "proving_documents": [
+        "credit_note",
+        "customer_invoice",
+        "bank_statement"
+      ],
+      "innocent_lookalikes": [
+        "documented returns or billing errors"
+      ],
+      "source_urls": [
+        "https://www.hyperbots.com/glossary/credit-note-fraud"
+      ]
+    },
+    {
+      "name": "Fictitious product returns via historical order data",
+      "description": "Based on historical order information, the attackers process fictitious product returns on behalf of legitimate customers.",
+      "ledger_signals": [],
+      "proving_documents": [
+        "sales_order"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://internalauditor.theiia.org/en/voices/2026/september/when-a-refund-becomes-a-fraud-scheme"
+      ]
+    }
+  ]
+}

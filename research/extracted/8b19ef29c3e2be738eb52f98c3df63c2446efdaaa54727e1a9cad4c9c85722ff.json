@@ -1,0 +1,148 @@
+{
+  "schemes": [
+    {
+      "name": "Contract price inflation",
+      "description": "Suppliers inflate contract price lists or increase prices with the approval of procurement personnel, who may explain increases as market movements or shortages while sharing in the proceeds.",
+      "ledger_signals": [
+        "High value transactions and unexplained price increases",
+        "Significant increase in pricing with continuous use of the same vendor",
+        "Charges that do not match the contract",
+        "Prices that stay high after scope has narrowed"
+      ],
+      "proving_documents": [
+        "purchase_order",
+        "supplier_invoice",
+        "supplier_contract_file",
+        "payment_confirmation"
+      ],
+      "innocent_lookalikes": [
+        "A price increase explained by a market movement, a shortage, or an unavoidable supplier adjustment",
+        "A price increase reflecting a real change in scope",
+        "Legitimate differences in product specification, grade, manufacturer, food contact requirements, or prime versus off-spec quality"
+      ],
+      "source_urls": [
+        "https://forensicrestitution.com/blog/finding-procurement-fraud",
+        "http://rsisinternational.org/journals/ijriss/uploads/vol10-iss6-pg10424-10441-202607_pdf.pdf",
+        "https://rmsiusa.com/situational-awareness/procurement-fraud",
+        "https://www.fraudconference.com/uploadedfiles/fraud_conference/content/course-materials/presentations/22nd/ppt/5a_paul_zikmund.pdf",
+        "https://www.procuredesk.com/procurement-fraud"
+      ]
+    },
+    {
+      "name": "Approving inflated invoices",
+      "description": "A vendor submits an invoice with inflated unit prices or charges for goods and services that were less expensive or never delivered, and the procurement team approves it without proper validation.",
+      "ledger_signals": [
+        "Unit price a few cents over the purchase order",
+        "Quantities billed that never arrived",
+        "Invoices with vague descriptions or charges exceeding the contract"
+      ],
+      "proving_documents": [
+        "purchase_order",
+        "supplier_invoice",
+        "goods_receipt",
+        "delivery_note"
+      ],
+      "innocent_lookalikes": [
+        "A delivery record sitting in another department",
+        "A duplicate invoice number or discrepancy resulting from a clerical error"
+      ],
+      "source_urls": [
+        "https://rmsiusa.com/situational-awareness/procurement-fraud",
+        "https://www.procuredesk.com/procurement-fraud"
+      ]
+    },
+    {
+      "name": "Kickbacks and procurement collusion",
+      "description": "An employee awards contracts or approves price adjustments for a vendor in return for personal gain, such as money, family employment, or other gratuities.",
+      "ledger_signals": [
+        "Repeated awards to the same vendor without expected competition",
+        "Continuous use of the same vendor without business reason",
+        "Significant increases in pricing"
+      ],
+      "proving_documents": [
+        "supplier_contract_file",
+        "purchase_order",
+        "supplier_invoice",
+        "vendor_master",
+        "vendor_change_history"
+      ],
+      "innocent_lookalikes": [
+        "A close relationship between an employee and a supplier requiring disclosure that is not improper"
+      ],
+      "source_urls": [
+        "https://forensicrestitution.com/blog/finding-procurement-fraud",
+        "https://rmsiusa.com/situational-awareness/procurement-fraud",
+        "https://www.fraudconference.com/uploadedfiles/fraud_conference/content/course-materials/presentations/22nd/ppt/5a_paul_zikmund.pdf",
+        "https://www.procuredesk.com/procurement-fraud"
+      ]
+    },
+    {
+      "name": "Bid rigging",
+      "description": "Firms collude among themselves or with the procurement team to coordinate bids or tailor specifications so only a favored vendor is selected, eliminating competitive pricing.",
+      "ledger_signals": [
+        "Rotation of bids among vendors",
+        "Continuous use of a vendor without business reason",
+        "Increased pricing for contracts or project work"
+      ],
+      "proving_documents": [
+        "supplier_contract_file",
+        "purchase_order",
+        "supplier_invoice"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "http://rsisinternational.org/journals/ijriss/uploads/vol10-iss6-pg10424-10441-202607_pdf.pdf",
+        "https://rmsiusa.com/situational-awareness/procurement-fraud",
+        "https://www.fraudconference.com/uploadedfiles/fraud_conference/content/course-materials/presentations/22nd/ppt/5a_paul_zikmund.pdf",
+        "https://www.procuredesk.com/procurement-fraud"
+      ]
+    },
+    {
+      "name": "Shell company or ghost vendor",
+      "description": "A fraudster establishes a fake supplier entity or account to submit invoices for goods or services that were never delivered.",
+      "ledger_signals": [
+        "Payments to a vendor with no purchase order and no receipt",
+        "Invoices for services nobody can describe from a vendor appearing just before a purchase",
+        "Unusually fast approvals and payments to a supplier with inconsistent banking details or a residential address"
+      ],
+      "proving_documents": [
+        "vendor_master",
+        "payee_setup",
+        "bank_statement",
+        "purchase_order",
+        "supplier_invoice",
+        "goods_receipt"
+      ],
+      "innocent_lookalikes": [
+        "A growing supplier that has moved address",
+        "A purchase that was urgent for a documented reason",
+        "A delivery record sitting in another department"
+      ],
+      "source_urls": [
+        "http://rsisinternational.org/journals/ijriss/uploads/vol10-iss6-pg10424-10441-202607_pdf.pdf",
+        "https://rmsiusa.com/situational-awareness/procurement-fraud",
+        "https://www.procuredesk.com/procurement-fraud"
+      ]
+    },
+    {
+      "name": "Duplicate or split billing",
+      "description": "A fraudster submits the same invoice twice to receive double payment, or deliberately splits invoices to circumvent individual approval thresholds.",
+      "ledger_signals": [
+        "Same invoice paid twice",
+        "Multiple invoices split to stay under an approval limit"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "ap_voucher",
+        "payment_confirmation"
+      ],
+      "innocent_lookalikes": [
+        "A duplicate invoice number caused by a clerical error"
+      ],
+      "source_urls": [
+        "https://rmsiusa.com/situational-awareness/procurement-fraud",
+        "https://www.procuredesk.com/procurement-fraud"
+      ]
+    }
+  ]
+}

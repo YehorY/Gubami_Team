@@ -1,0 +1,283 @@
+{
+  "schemes": [
+    {
+      "name": "Shell company scheme",
+      "description": "An employee establishes or adds a fictitious entity to the master vendor file and submits fraudulent invoices for goods or services never delivered to source payments for their own benefit.",
+      "ledger_signals": [
+        "Consecutively numbered or mis-numbered invoices",
+        "Invoices lacking detail or physical addresses, or listing PO box addresses only",
+        "Vendor addresses matching or closely matching employee addresses",
+        "Invoices with round-number amounts or missing purchase order references",
+        "Abnormal levels of purchases from a particular supplier",
+        "Frequent changes in vendor names or billing addresses",
+        "Vendors with only a single client or unapproved vendors not on the approved vendor list"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "vendor_master",
+        "payee_setup",
+        "purchase_order",
+        "bank_statement",
+        "registry_extract",
+        "personnel_file"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.redflagreporting.com/understanding-billing-scheme-frauds",
+        "https://blog.approvalmax.com/accounts-payable-fraud-types-red-flags-and-how-to-prevent-it",
+        "https://www.eisneramper.com/insights/litigation-services/fraudulent-disbursements-billing-schemes-1116",
+        "https://wizedu.com/questions/754878/how-do-you-detect-billing-scheme-fraud",
+        "https://www.corpay.com/resources/blog/construction-payment-fraud"
+      ]
+    },
+    {
+      "name": "Duplicate payment scheme",
+      "description": "An invoice is deliberately submitted twice, such as once by email and once via a portal or under slightly altered invoice numbers, to trigger a second unauthorized payment.",
+      "ledger_signals": [
+        "Matching invoice amounts and dates",
+        "Identical invoice numbers or slightly altered invoice numbers submitted for payment",
+        "Multiple payments issued against the same vendor reference"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "payment_confirmation",
+        "purchase_order",
+        "ap_voucher"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://blog.approvalmax.com/accounts-payable-fraud-types-red-flags-and-how-to-prevent-it",
+        "https://www.corpay.com/resources/blog/construction-payment-fraud"
+      ]
+    },
+    {
+      "name": "Inflated invoice scheme",
+      "description": "Legitimate invoices have their billed amounts, quantities, or unit rates padded slightly to skim the excess difference from the paying company.",
+      "ledger_signals": [
+        "Changes in billed amounts or rates",
+        "Padded quantities or unit rates exceeding standard terms",
+        "Round-number invoice amounts or missing purchase order references"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "purchase_order",
+        "delivery_note",
+        "goods_receipt"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://blog.approvalmax.com/accounts-payable-fraud-types-red-flags-and-how-to-prevent-it",
+        "https://www.corpay.com/resources/blog/construction-payment-fraud"
+      ]
+    },
+    {
+      "name": "Pay-and-return scheme",
+      "description": "An employee intentionally causes an overpayment to a vendor and then embezzles the refund check when the vendor returns the overpayment to the company.",
+      "ledger_signals": [
+        "Overpayments issued to vendor accounts",
+        "Recorded vendor overpayment refunds or credit balance adjustments",
+        "Abnormal fluctuations in billed and paid amounts"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "payment_confirmation",
+        "bank_statement",
+        "credit_note",
+        "ap_adjustment_note"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.eisneramper.com/insights/litigation-services/fraudulent-disbursements-billing-schemes-1116",
+        "https://wizedu.com/questions/754878/how-do-you-detect-billing-scheme-fraud"
+      ]
+    },
+    {
+      "name": "Personal purchase scheme",
+      "description": "An employee submits invoices for personal purchases to the organization for payment, or uses a company credit card to pay for personal goods and services.",
+      "ledger_signals": [
+        "Invoices or claims for non-business purchases submitted to accounts payable",
+        "Credit card ledger charges for personal expenses",
+        "Missing purchase order references or irregular merchant descriptions"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "expense_receipt",
+        "expense_claims_list",
+        "purchase_order",
+        "bank_statement"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.redflagreporting.com/understanding-billing-scheme-frauds",
+        "https://blog.approvalmax.com/accounts-payable-fraud-types-red-flags-and-how-to-prevent-it",
+        "https://www.eisneramper.com/insights/litigation-services/fraudulent-disbursements-billing-schemes-1116",
+        "https://wizedu.com/questions/754878/how-do-you-detect-billing-scheme-fraud"
+      ]
+    },
+    {
+      "name": "Pass-through scheme",
+      "description": "An employee sets up a shell company to purchase goods or services required by their employer, marks up the prices, and resells them to the employer to pocket the mark-up.",
+      "ledger_signals": [
+        "Purchases routed through an intermediary vendor at inflated prices",
+        "Abnormal volume of purchases directed through a specific vendor",
+        "Matches between vendor contact details and employee personnel information"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "purchase_order",
+        "vendor_master",
+        "registry_extract",
+        "personnel_file"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://wizedu.com/questions/754878/how-do-you-detect-billing-scheme-fraud"
+      ]
+    },
+    {
+      "name": "Vendor kickback scheme",
+      "description": "Employees accept kickbacks or improper benefits from real vendors in exchange for granting them favorable business treatment.",
+      "ledger_signals": [
+        "Vendors with a single client",
+        "Vendor setups approved by the same employee who manages or approves invoice payments",
+        "Unusual vendor payment volumes or uncompetitive pricing patterns"
+      ],
+      "proving_documents": [
+        "vendor_master",
+        "payee_setup",
+        "supplier_contract_file",
+        "purchase_order",
+        "bank_statement"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://blog.approvalmax.com/accounts-payable-fraud-types-red-flags-and-how-to-prevent-it"
+      ]
+    },
+    {
+      "name": "Change-order fraud",
+      "description": "Fraudulent, unverified, or excessive change orders are submitted on contracts to drive unauthorized disbursements.",
+      "ledger_signals": [
+        "Disbursements and accounting entries driven by change orders",
+        "Frequent adjustments to contract values and project budgets"
+      ],
+      "proving_documents": [
+        "contract_file",
+        "supplier_contract_file",
+        "payment_instruction",
+        "supplier_invoice"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.corpay.com/resources/blog/construction-payment-fraud"
+      ]
+    },
+    {
+      "name": "Progress over-billing scheme",
+      "description": "Subcontractors submit pay applications that over-bill for progress, claiming payment for work that has not yet been performed in the field.",
+      "ledger_signals": [
+        "Discrepancies between progress billing amounts and verified field completion",
+        "Irregular timing or acceleration in progress billing patterns"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "contract_file",
+        "payment_instruction",
+        "delivery_note"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.corpay.com/resources/blog/construction-payment-fraud"
+      ]
+    },
+    {
+      "name": "Lien and fake-lien claims",
+      "description": "Parties file fraudulent, unearned, or duplicate mechanic's lien claims against projects to extract unauthorized payments.",
+      "ledger_signals": [
+        "Unexpected or disputed lien payment claims posted to project liabilities",
+        "Disbursements made without verified lien waivers"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "contract_file",
+        "payment_confirmation"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.corpay.com/resources/blog/construction-payment-fraud"
+      ]
+    },
+    {
+      "name": "Business email compromise and bank-change fraud",
+      "description": "Fraudsters impersonate legitimate vendors or compromise communications to request unauthorized updates to vendor banking information, diverting payments.",
+      "ledger_signals": [
+        "Sudden modifications to vendor bank accounts or routing details shortly before disbursements",
+        "Disbursements routed to altered banking coordinates"
+      ],
+      "proving_documents": [
+        "bank_change_history",
+        "vendor_change_history",
+        "wire_instruction",
+        "payment_instruction",
+        "entry_correspondence"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.corpay.com/resources/blog/construction-payment-fraud"
+      ]
+    },
+    {
+      "name": "Check fraud",
+      "description": "Fraudsters forge, alter, or issue unauthorized paper checks to misappropriate organizational funds.",
+      "ledger_signals": [
+        "Discrepancies between check disbursement register entries and bank clearance records",
+        "Checks issued with altered payee names or unauthorized amounts"
+      ],
+      "proving_documents": [
+        "bank_statement",
+        "payment_confirmation",
+        "payment_instruction"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.corpay.com/resources/blog/construction-payment-fraud"
+      ]
+    },
+    {
+      "name": "Certified-payroll fraud",
+      "description": "Subcontractors misrepresent payroll figures, wage rates, or worker classifications on certified payroll filings to bill for non-compliant labor.",
+      "ledger_signals": [
+        "Discrepancies between certified payroll reporting entries and contract wage requirements",
+        "Abnormal labor billing rates on project accounts"
+      ],
+      "proving_documents": [
+        "payroll_register",
+        "timesheet",
+        "payslip",
+        "supplier_invoice"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.corpay.com/resources/blog/construction-payment-fraud"
+      ]
+    },
+    {
+      "name": "Retainage manipulation",
+      "description": "Retainage liability balances on contracts are manipulated or released prematurely without obtaining proper sign-offs.",
+      "ledger_signals": [
+        "Premature or unapproved debits to retainage liability accounts",
+        "Entries releasing retained funds without matching project completion milestones"
+      ],
+      "proving_documents": [
+        "contract_file",
+        "supplier_contract_file",
+        "payment_confirmation",
+        "supplier_invoice"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.corpay.com/resources/blog/construction-payment-fraud"
+      ]
+    }
+  ]
+}

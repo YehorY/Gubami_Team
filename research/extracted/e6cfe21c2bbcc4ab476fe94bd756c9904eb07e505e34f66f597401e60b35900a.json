@@ -1,0 +1,89 @@
+{
+  "schemes": [
+    {
+      "name": "Mischaracterized expenses",
+      "description": "Perpetrators submit expenses which do not qualify for reimbursement under company policies. Employees submit a personal cost as if it were a legitimate business expense or mislabel an out-of-policy purchase.",
+      "ledger_signals": [],
+      "proving_documents": [
+        "expense_receipt",
+        "supplier_invoice",
+        "claim_form"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.eisneramper.com/insights/tax/expense-fraud-1115",
+        "https://www.eisneramper.com/insights/litigation-services/overcoming-expense-reimbursement-fraud-1116",
+        "https://www.sage.com/en-us/blog/what-is-expense-report-fraud",
+        "https://www.bonadio.com/article/expense-reimbursement-fraud-common-schemes-and-how-to-prevent-them",
+        "https://www.emburse.com/resources/complete-guide-to-expense-fraud-detection"
+      ]
+    },
+    {
+      "name": "Overstated expenses",
+      "description": "Perpetrators request reimbursement in excess of actual costs, typically through manipulation of receipts or mileage records. An employee may manipulate the invoice or receipt to inflate the actual expense amount or exaggerate out of pocket expenses when a receipt is not required.",
+      "ledger_signals": [],
+      "proving_documents": [
+        "expense_receipt",
+        "supplier_invoice",
+        "claim_form",
+        "mileage records"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.eisneramper.com/insights/tax/expense-fraud-1115",
+        "https://www.eisneramper.com/insights/litigation-services/overcoming-expense-reimbursement-fraud-1116",
+        "https://www.sage.com/en-us/blog/what-is-expense-report-fraud",
+        "https://www.bonadio.com/article/expense-reimbursement-fraud-common-schemes-and-how-to-prevent-them",
+        "https://www.emburse.com/resources/complete-guide-to-expense-fraud-detection"
+      ]
+    },
+    {
+      "name": "Fictitious expenses",
+      "description": "Perpetrator submits expenses for reimbursement which were not incurred. This may involve fake receipts created with software or blank receipts filled in manually.",
+      "ledger_signals": [],
+      "proving_documents": [
+        "expense_receipt",
+        "supplier_invoice",
+        "claim_form"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.eisneramper.com/insights/tax/expense-fraud-1115",
+        "https://www.eisneramper.com/insights/litigation-services/overcoming-expense-reimbursement-fraud-1116",
+        "https://www.sage.com/en-us/blog/what-is-expense-report-fraud",
+        "https://www.bonadio.com/article/expense-reimbursement-fraud-common-schemes-and-how-to-prevent-them",
+        "https://www.emburse.com/resources/complete-guide-to-expense-fraud-detection"
+      ]
+    },
+    {
+      "name": "Multiple reimbursements",
+      "description": "Perpetrator submits the same expense for reimbursement multiple times. A variation of this fraud involves submitting to the company for reimbursement the same expense that was already reimbursed by an external organization.",
+      "ledger_signals": [],
+      "proving_documents": [
+        "expense_receipt",
+        "claim_form"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.eisneramper.com/insights/tax/expense-fraud-1115",
+        "https://www.eisneramper.com/insights/litigation-services/overcoming-expense-reimbursement-fraud-1116",
+        "https://www.sage.com/en-us/blog/what-is-expense-report-fraud",
+        "https://www.bonadio.com/article/expense-reimbursement-fraud-common-schemes-and-how-to-prevent-them",
+        "https://www.emburse.com/resources/complete-guide-to-expense-fraud-detection"
+      ]
+    },
+    {
+      "name": "Colluding with vendors",
+      "description": "Employees collude with vendors to commit expense reimbursement fraud.",
+      "ledger_signals": [],
+      "proving_documents": [
+        "supplier_invoice",
+        "claim_form"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.sage.com/en-us/blog/what-is-expense-report-fraud"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "groups": [
+    {
+      "ids": [
+        "shell-company-scheme",
+        "fictitious-vendor-shell-company-scheme",
+        "shell-company-vendor-fraud",
+        "ghost-vendors",
+        "fictitious-vendors",
+        "fictitious-vendor",
+        "shell-company-or-ghost-vendor",
+        "fictitious-vendor-creation-and-unauthorized-payments",
+        "ghost-vendor-and-shell-company-scheme"
+      ],
+      "name": "Shell Company and Fictitious Vendor Scheme",
+      "description": "Perpetrators set up non-existent supplier entities or paper companies and submit fraudulent invoices for goods or services that were never provided to divert disbursements to themselves."
+    },
+    {
+      "ids": [
+        "duplicate-payment-scheme",
+        "duplicate-invoice-scheme"
+      ],
+      "name": "Duplicate Invoice Scheme",
+      "description": "The same invoice is submitted more than once, often with minor alterations, to cause the organization to issue duplicate disbursements that are intercepted or pocketed."
+    },
+    {
+      "ids": [
+        "business-email-compromise-and-bank-change-fraud",
+        "vendor-bank-account-change-fraud",
+        "vendor-email-spoofing",
+        "compromised-vendor-email-wire-fraud",
+        "invoice-redirection-scheme"
+      ],
+      "name": "Vendor Impersonation and Bank Details Redirection",
+      "description": "Fraudsters impersonate legitimate vendors or compromise their email accounts to request unauthorized updates to banking remittance details, diverting payments into attacker-controlled accounts."
+    },
+    {
+      "ids": [
+        "check-fraud",
+        "check-tampering-scheme",
+        "altered-check-check-washing",
+        "forged-endorsement",
+        "counterfeit-checks"
+      ],
+      "name": "Check Tampering and Forgery",
+      "description": "Perpetrators forge, alter, intercept, or counterfeit organizational checks to divert funds into unauthorized accounts."
+    },
+    {
+      "ids": [
+        "ghost-employee-scheme",
+        "ghost-employee"
+      ],
+      "name": "Ghost Employee Scheme",
+      "description": "Fictitious individuals or terminated workers are maintained on payroll systems to generate unearned wage disbursements routed to accounts controlled by perpetrators."
+    },
+    {
+      "ids": [
+        "mischaracterized-expenses",
+        "personal-spending-claimed-as-business-expense"
+      ],
+      "name": "Mischaracterized Personal Expenses",
+      "description": "Employees submit non-business or personal expenditures disguised as valid, reimbursable company business expenses."
+    },
+    {
+      "ids": [
+        "fictitious-expenses",
+        "synthetic-and-fabricated-receipts"
+      ],
+      "name": "Fictitious Expense Documentation",
+      "description": "Employees generate or submit fabricated, synthetic receipts and claims for expenses that were never actually incurred."
+    },
+    {
+      "ids": [
+        "multiple-reimbursements",
+        "duplicate-expense-claims"
+      ],
+      "name": "Duplicate Expense Reimbursements",
+      "description": "An employee submits the exact same expense multiple times across different channels or periods to receive multiple reimbursements."
+    },
+    {
+      "ids": [
+        "vendor-kickback-scheme",
+        "kickback-scheme",
+        "kickbacks-and-procurement-collusion"
+      ],
+      "name": "Vendor Kickbacks and Procurement Collusion",
+      "description": "Suppliers provide personal incentives, cash, or benefits to employees with procurement authority in exchange for contracts, preferential terms, or the approval of inflated invoices."
+    },
+    {
+      "ids": [
+        "unrecorded-sales-skimming",
+        "cash-skimming"
+      ],
+      "name": "Unrecorded Cash Skimming",
+      "description": "Perpetrators steal incoming cash receipts before transactions are entered into the financial or accounting system, leaving no direct audit trail."
+    },
+    {
+      "ids": [
+        "credit-note-fraud",
+        "credit-note-payment-diversion-concealment"
+      ],
+      "name": "Credit Note Diversion Concealment",
+      "description": "An employee diverts incoming customer bank payments into a personal account and issues an unauthorized credit note to erase the receivable balance."
+    },
+    {
+      "ids": [
+        "bill-and-hold-schemes",
+        "aggressive-bill-and-hold-sales",
+        "bill-and-hold-fraud"
+      ],
+      "name": "Bill-and-Hold Revenue Recognition Scheme",
+      "description": "Transactions are improperly recognized as sales and revenue before goods have been delivered or shipped, often retaining items in warehouses."
+    },
+    {
+      "ids": [
+        "improper-capitalization-of-expenses",
+        "capitalized-expenses"
+      ],
+      "name": "Improper Expense Capitalization",
+      "description": "Operating costs that belong on the income statement are improperly classified as balance sheet assets to artificially defer expenses and inflate reported earnings."
+    },
+    {
+      "ids": [
+        "split-purchases-bid-splitting",
+        "invoice-splitting-scheme"
+      ],
+      "name": "Split Purchasing and Invoice Splitting",
+      "description": "Procurements, contracts, or invoices are subdivided into smaller dollar amounts to stay below mandatory review, approval, or competitive bidding thresholds."
+    }
+  ],
+  "out_of_scope_ids": [
+    "receipt-fraud",
+    "airline-refund-scam-via-forged-documents",
+    "wardrobing",
+    "switch-fraud",
+    "return-abuse",
+    "price-switching",
+    "chargeback-fraud",
+    "tax-return-fraud",
+    "fake-check-scam"
+  ]
+}

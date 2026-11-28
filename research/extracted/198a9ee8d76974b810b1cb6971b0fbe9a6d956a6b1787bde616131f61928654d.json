@@ -1,0 +1,105 @@
+{
+  "schemes": [
+    {
+      "name": "Undisclosed Related-Party Purchases and Inflated Vendor Payments",
+      "description": "A company directs business or awards contracts to undisclosed entities connected to management or relatives, paying inflated or above-market prices, or disbursing funds for unauthorized or non-existent services.",
+      "ledger_signals": [
+        "Payments to entities linked to employees or management",
+        "Payments to unfamiliar entities or expenses with no identifiable business purpose",
+        "Transactions with unusual pricing or terms",
+        "Disbursements that skip normal approvals or bypass established approval procedures"
+      ],
+      "proving_documents": [
+        "supplier_contract_file",
+        "supplier_invoice",
+        "purchase_order",
+        "payment_instruction",
+        "payment_confirmation",
+        "vendor_master",
+        "registry_extract",
+        "bank_statement",
+        "goods_receipt",
+        "entry_correspondence"
+      ],
+      "innocent_lookalikes": [
+        "Legitimate related-party transactions conducted on commercial terms with proper disclosure and authorization",
+        "Transactions that are poorly documented due to bookkeeping errors"
+      ],
+      "source_urls": [
+        "https://aaptcorp.com/financial-fraud-red-flags-cfo",
+        "https://www.lodhs.com/blog/the-5-red-flags-your-business-partner-is-committing-fraud-and-what-to-do-first",
+        "http://web.nacva.com/JFIA/Issues/JFIA-2012-1_7.pdf",
+        "https://kpmg.com/in/en/blogs/2025/10/fraud-in-related-party-transactions-can-we-spot-the-rot.html"
+      ]
+    },
+    {
+      "name": "Fictitious Sales to Related Parties",
+      "description": "A company inflates reported revenue or misstates financial statements by recording fictitious sales transactions to a related party.",
+      "ledger_signals": [
+        "Sales entries posted to related party accounts without matching cash collections",
+        "Unusual revenue growth paired with weak collections"
+      ],
+      "proving_documents": [
+        "sales_order",
+        "customer_invoice",
+        "dispatch_record",
+        "receipt_advice",
+        "customer_master",
+        "bank_statement"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "http://web.nacva.com/JFIA/Issues/JFIA-2012-1_7.pdf"
+      ]
+    },
+    {
+      "name": "Undisclosed or Uncommercial Related-Party Loans and Advances",
+      "description": "Company funds are transferred to related parties in the form of loans or advances without clear commercial purpose, at below-market interest rates, disguised as disbursements, or overvalued to inflate balance sheet assets.",
+      "ledger_signals": [
+        "Loans or advances recorded without clear commercial purpose",
+        "Disbursements characterized as loans that transfer wealth to related parties",
+        "Lending recorded at below-market interest rates",
+        "Over-valuation of loan receivables inflating assets on the balance sheet"
+      ],
+      "proving_documents": [
+        "loan_notice",
+        "contract_file",
+        "payment_instruction",
+        "wire_instruction",
+        "bank_statement",
+        "journal_voucher"
+      ],
+      "innocent_lookalikes": [
+        "Legitimate corporate loans or advances that have authorized business justifications and commercial terms"
+      ],
+      "source_urls": [
+        "https://aaptcorp.com/financial-fraud-red-flags-cfo",
+        "http://web.nacva.com/JFIA/Issues/JFIA-2012-1_7.pdf"
+      ]
+    },
+    {
+      "name": "Siphoning of Capital Through Opaque Related Entities and Shell Companies",
+      "description": "Company assets or capital raised from markets are diverted and misappropriated through opaque related-party transactions, shell companies, or complex corporate and trust structures to strip assets and evade disclosure.",
+      "ledger_signals": [
+        "Unexplained transfers to unfamiliar accounts or shell entities",
+        "Transfers lacking supporting documentation or justification for arm's length pricing",
+        "Asset diversions routed through complex corporate or trust structures"
+      ],
+      "proving_documents": [
+        "bank_statement",
+        "wire_instruction",
+        "payment_instruction",
+        "registry_extract",
+        "supplier_contract_file",
+        "vendor_master"
+      ],
+      "innocent_lookalikes": [
+        "Poorly documented legitimate commercial payments or transactions affected by bookkeeping inconsistencies"
+      ],
+      "source_urls": [
+        "https://www.lodhs.com/blog/the-5-red-flags-your-business-partner-is-committing-fraud-and-what-to-do-first",
+        "https://kpmg.com/in/en/blogs/2025/10/fraud-in-related-party-transactions-can-we-spot-the-rot.html"
+      ]
+    }
+  ]
+}

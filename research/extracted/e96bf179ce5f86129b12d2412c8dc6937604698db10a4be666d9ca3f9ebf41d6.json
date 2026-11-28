@@ -1,0 +1,38 @@
+{
+  "schemes": [
+    {
+      "name": "Management override via manual journal entries",
+      "description": "Senior management bypasses internal controls to manipulate financial statements by posting manual or top-side journal entries. This includes capitalizing costs, booking nonexistent receivables or revenues, premature revenue recognition, or shifting amounts from the income statement to the balance sheet.",
+      "ledger_signals": [
+        "Entries posted outside normal business hours",
+        "Transactions bypassing standard approval workflows",
+        "Large or unusual adjustments near period close or end of an accounting period",
+        "Exceptions approved but never reviewed",
+        "Capitalizing expenses that should be recorded as costs",
+        "Shifting amounts from income statement to balance sheet to hide losses",
+        "Entries posted by users outside the finance function or senior management who do not typically post entries",
+        "Entries with missing or vague descriptions such as 'adjustment' or 'reclassification'",
+        "Entries materially affecting revenue, cost of goods sold, or operating expenses",
+        "Accruing fake revenue or booking next-period revenue in the current period (e.g., January revenue in December)"
+      ],
+      "proving_documents": [
+        "journal_voucher",
+        "entry_change_history",
+        "entry_correspondence",
+        "customer_invoice",
+        "sales_order",
+        "dispatch_record"
+      ],
+      "innocent_lookalikes": [
+        "Urgent override to approve a critical payment so vendor onboarding can be completed"
+      ],
+      "source_urls": [
+        "https://www.zengrc.com/blog/what-is-management-override-of-internal-controls",
+        "https://pasai.squarespace.com/s/isa-240.pdf",
+        "https://cpahalltalk.com/management-override-internal-controls",
+        "https://www.rillet.com/blog/journal-entry-testing",
+        "https://www.journalofaccountancy.com/issues/2007/jul/ariskbasedapproachtojournalentrytesting"
+      ]
+    }
+  ]
+}

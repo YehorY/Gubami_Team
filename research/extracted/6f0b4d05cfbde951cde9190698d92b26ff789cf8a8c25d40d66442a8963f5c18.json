@@ -1,0 +1,65 @@
+{
+  "schemes": [
+    {
+      "name": "Conflict of Interest",
+      "description": "An employee improperly directs business to a vendor they own, control, or maintain a personal relationship with, or procurement personnel have undisclosed interests in a supplier or contractor.",
+      "ledger_signals": [
+        "Unexplained or unusual favoritism of particular contractor or vendor",
+        "Unusual preferences given to a particular vendor"
+      ],
+      "proving_documents": [
+        "vendor_master",
+        "supplier_contract_file",
+        "purchase_order",
+        "supplier_invoice",
+        "payment_instruction",
+        "registry_extract",
+        "conflict_of_interest_disclosure"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://iacrc.org/fraud-and-corruption/the-most-common-procurement-fraud-schemes-and-their-primary-red-flags",
+        "https://www.dfinsolutions.com/knowledge-hub/blog/what-is-procurement-fraud",
+        "https://www.linkedin.com/pulse/procurement-integrity-conflict-interest-fraud-risks-bidder-rashid--cvivc",
+        "https://weaver.com/resources/how-companies-can-spot-procurement-fraud-minimize-risk",
+        "https://www.int-comp.org/insight/procurement-fraud-the-hidden-threat-facing-businesses-of-every-size"
+      ]
+    },
+    {
+      "name": "Fictitious Vendors",
+      "description": "A fraudster establishes a fake vendor account that exists only on paper and submits invoices for goods or services never delivered.",
+      "ledger_signals": [
+        "Vendors not included in the vendor master file",
+        "Duplicate vendor numbers or names in the vendor master file",
+        "Vendors with missing or incomplete information",
+        "Payments made to the fictitious vendor"
+      ],
+      "proving_documents": [
+        "vendor_master",
+        "supplier_invoice"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.dfinsolutions.com/knowledge-hub/blog/what-is-procurement-fraud",
+        "https://weaver.com/resources/how-companies-can-spot-procurement-fraud-minimize-risk"
+      ]
+    },
+    {
+      "name": "Invoice Fraud",
+      "description": "A scheme involving duplicate invoices, inflated billings, fabricated charges, or invoices tied to incomplete work where approvals occur without adequate supporting documentation or review.",
+      "ledger_signals": [
+        "Duplicate invoices",
+        "Inflated billings",
+        "Fabricated charges",
+        "Invoices tied to incomplete work"
+      ],
+      "proving_documents": [
+        "supplier_invoice"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://www.dfinsolutions.com/knowledge-hub/blog/what-is-procurement-fraud"
+      ]
+    }
+  ]
+}

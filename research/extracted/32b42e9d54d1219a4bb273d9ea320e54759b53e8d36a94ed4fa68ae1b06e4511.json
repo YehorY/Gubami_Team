@@ -1,0 +1,93 @@
+{
+  "groups": [
+    {
+      "ids": [
+        "ghost-employee-scheme",
+        "ghost-employee"
+      ],
+      "name": "Ghost Employee Scheme",
+      "description": "An individual creates a fictitious worker or retains a terminated employee on payroll to route unearned wage disbursements to an account controlled by the perpetrator."
+    },
+    {
+      "ids": [
+        "duplicate-payment-scheme",
+        "duplicate-invoice-scheme"
+      ],
+      "name": "Duplicate Invoice Scheme",
+      "description": "A perpetrator deliberately submits the same invoice more than once, often with minor alterations, causing an organization to issue duplicate disbursements."
+    },
+    {
+      "ids": [
+        "multiple-reimbursements",
+        "duplicate-expense-claims"
+      ],
+      "name": "Duplicate Expense Claims",
+      "description": "An employee submits the same expense for reimbursement multiple times across reporting cycles or through different payment channels to obtain multiple payouts."
+    },
+    {
+      "ids": [
+        "mischaracterized-expenses",
+        "personal-spending-claimed-as-business-expense"
+      ],
+      "name": "Mischaracterized Expenses",
+      "description": "An employee submits personal, non-business costs disguised as legitimate company business expenses to obtain reimbursement."
+    },
+    {
+      "ids": [
+        "improper-capitalization-of-expenses",
+        "capitalized-expenses"
+      ],
+      "name": "Improper Capitalization of Expenses",
+      "description": "Operating costs are recorded as balance sheet assets rather than recognized on the income statement, deferring expenses and inflating reported earnings."
+    },
+    {
+      "ids": [
+        "credit-note-fraud",
+        "credit-note-payment-diversion-concealment"
+      ],
+      "name": "Credit Note Payment Diversion",
+      "description": "An employee diverts a customer payment into a personal account and creates an unauthorized credit note to offset the customer's balance and conceal the missing funds."
+    },
+    {
+      "ids": [
+        "shell-company-vendor-fraud",
+        "ghost-vendor-and-shell-company-scheme"
+      ],
+      "name": "Shell Company Vendor Fraud",
+      "description": "Employees establish fictitious vendor entities to route unauthorized company payments to themselves, or accept kickbacks from vendors in exchange for favorable treatment."
+    },
+    {
+      "ids": [
+        "business-email-compromise-and-bank-change-fraud",
+        "vendor-bank-account-change-fraud"
+      ],
+      "name": "Vendor Bank Account Change Fraud",
+      "description": "Perpetrators impersonate legitimate vendors or compromise email communications to request unauthorized updates to vendor banking information, diverting payments to fraudulent accounts."
+    },
+    {
+      "ids": [
+        "conflict-of-interest",
+        "conflict-of-interest-and-related-party-transactions"
+      ],
+      "name": "Procurement Conflict of Interest",
+      "description": "An employee with procurement authority directs company business to a vendor in which they maintain an undisclosed ownership interest or personal relationship."
+    },
+    {
+      "ids": [
+        "vendor-kickback-scheme",
+        "kickback-scheme",
+        "kickbacks-and-procurement-collusion"
+      ],
+      "name": "Vendor Kickback Scheme",
+      "description": "Suppliers offer cash, personal incentives, or other gratuities to employees with procurement authority in exchange for favorable contract awards, preferential pricing, or the approval of inflated invoices."
+    },
+    {
+      "ids": [
+        "fictitious-vendors",
+        "shell-company-or-ghost-vendor"
+      ],
+      "name": "Fictitious Vendor Scheme",
+      "description": "A perpetrator establishes a fake supplier entity or account that exists only on paper and submits invoices for goods or services that were never delivered."
+    }
+  ]
+}

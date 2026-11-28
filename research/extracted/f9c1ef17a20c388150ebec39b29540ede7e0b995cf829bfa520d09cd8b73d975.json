@@ -1,0 +1,171 @@
+{
+  "schemes": [
+    {
+      "name": "Ghost Employee",
+      "description": "A scheme where an individual adds a fictitious worker or retains a terminated employee on payroll, diverting unearned wage payments to an account controlled by the perpetrator.",
+      "ledger_signals": [
+        "A paid name with no worker behind it, or a leaver still paid",
+        "Payments dated after the HRIS termination date",
+        "Former employees who remain on the payroll register after their termination date",
+        "Employee records that share Social Security numbers, addresses, names, contact information, or bank account direct deposit details",
+        "Employees who have few or no payroll deductions or withholdings for payroll taxes or benefits",
+        "Excessive budget to actual variances for payroll by cost center"
+      ],
+      "proving_documents": [
+        "payroll_register",
+        "personnel_file",
+        "bank_statement",
+        "timesheet",
+        "bank_change_history"
+      ],
+      "innocent_lookalikes": [
+        "Paying former employees after their termination date due to an administrative error"
+      ],
+      "source_urls": [
+        "https://complead.ai/knowledge-base/payroll-fraud",
+        "https://www.bonadio.com/article/payroll-fraud-common-schemes-red-flags-prevention-strategies",
+        "https://www.sentra.app/articles/payroll-fraud",
+        "https://www.papayaglobal.com/blog/10-types-of-payroll-fraud-and-how-to-prevent-them",
+        "https://sumsub.com/blog/payroll-fraud"
+      ]
+    },
+    {
+      "name": "Falsified Hours and Overtime",
+      "description": "An employee inflates the number of hours or overtime reported, logs unworked shifts, or has colleagues clock in on their behalf to receive unearned pay.",
+      "ledger_signals": [
+        "Hours or overtime above the approved schedule",
+        "Inconsistent overtime hours for a cost center, during a slow business period, or for employees who typically do not have overtime wages",
+        "Hours that do not match schedules, badge, or login records",
+        "Excessive budget to actual variances for payroll by cost center"
+      ],
+      "proving_documents": [
+        "timesheet",
+        "payroll_register",
+        "payslip"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://complead.ai/knowledge-base/payroll-fraud",
+        "https://www.bonadio.com/article/payroll-fraud-common-schemes-red-flags-prevention-strategies",
+        "https://www.sentra.app/articles/payroll-fraud",
+        "https://www.papayaglobal.com/blog/10-types-of-payroll-fraud-and-how-to-prevent-them",
+        "https://sumsub.com/blog/payroll-fraud"
+      ]
+    },
+    {
+      "name": "Pay Rate Alteration",
+      "description": "Hourly or salaried employees or payroll staff improperly increase pay rates in the system, alter personnel records, or process timesheets with unauthorized higher rates.",
+      "ledger_signals": [
+        "Net pay rising with no rate change",
+        "Tax shown but not withheld",
+        "Excessive budget to actual variances for payroll by cost center"
+      ],
+      "proving_documents": [
+        "personnel_file",
+        "payroll_register",
+        "payslip",
+        "timesheet"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://complead.ai/knowledge-base/payroll-fraud",
+        "https://www.bonadio.com/article/payroll-fraud-common-schemes-red-flags-prevention-strategies",
+        "https://www.sentra.app/articles/payroll-fraud",
+        "https://www.papayaglobal.com/blog/10-types-of-payroll-fraud-and-how-to-prevent-them"
+      ]
+    },
+    {
+      "name": "Commission Scheme",
+      "description": "An employee inflates generated sales by creating fictitious sales with real or fake customers, alters sales documentation, or wrongfully increases their commission rate to obtain higher commission compensation.",
+      "ledger_signals": [
+        "Commission above the sales it rests on",
+        "Inconsistent sales amounts for an employee and/or unusual levels of uncollected receivables"
+      ],
+      "proving_documents": [
+        "customer_invoice",
+        "sales_order",
+        "incentive_statement",
+        "bonus_plan_statement",
+        "personnel_file",
+        "payroll_register"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://complead.ai/knowledge-base/payroll-fraud",
+        "https://www.bonadio.com/article/payroll-fraud-common-schemes-red-flags-prevention-strategies",
+        "https://www.sentra.app/articles/payroll-fraud",
+        "https://www.papayaglobal.com/blog/10-types-of-payroll-fraud-and-how-to-prevent-them"
+      ]
+    },
+    {
+      "name": "Diverted Direct Deposits",
+      "description": "An internal or external perpetrator uses stolen credentials or unauthorized system access to alter direct deposit information and redirect an employee's earned wages.",
+      "ledger_signals": [
+        "Payroll disbursement redirected to altered bank account details",
+        "Employee records sharing bank account direct deposit details"
+      ],
+      "proving_documents": [
+        "bank_change_history",
+        "payee_setup",
+        "bank_statement",
+        "wire_instruction"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://complead.ai/knowledge-base/payroll-fraud",
+        "https://www.sentra.app/articles/payroll-fraud",
+        "https://sumsub.com/blog/payroll-fraud"
+      ]
+    },
+    {
+      "name": "Phantom Contractor Scheme",
+      "description": "A scheme where payments are generated and issued for non-existent outsourced or temporary contractors, often used to divert company funds or for money laundering.",
+      "ledger_signals": [
+        "Disbursements issued to non-existent temporary or outsourced contractors"
+      ],
+      "proving_documents": [
+        "supplier_invoice",
+        "ap_voucher",
+        "vendor_master",
+        "payment_confirmation",
+        "bank_statement"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://sumsub.com/blog/payroll-fraud"
+      ]
+    },
+    {
+      "name": "Multiple Job Reporting",
+      "description": "An employee claims to perform multiple full-time roles simultaneously across different employers to collect multiple full-time pays.",
+      "ledger_signals": [
+        "Full-time wage and payroll disbursements recorded concurrently with other full-time roles"
+      ],
+      "proving_documents": [
+        "timesheet",
+        "payroll_register",
+        "personnel_file"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://sumsub.com/blog/payroll-fraud"
+      ]
+    },
+    {
+      "name": "Unauthorized Benefit Claims",
+      "description": "Employees submit claims for benefits to which they are not entitled in order to inflate their overall compensation.",
+      "ledger_signals": [
+        "Payroll compensation entries reflecting unauthorized benefit payments"
+      ],
+      "proving_documents": [
+        "claim_form",
+        "payroll_register",
+        "personnel_file"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://sumsub.com/blog/payroll-fraud"
+      ]
+    }
+  ]
+}

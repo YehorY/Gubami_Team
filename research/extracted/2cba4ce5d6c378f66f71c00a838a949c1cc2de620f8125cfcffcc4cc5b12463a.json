@@ -1,0 +1,46 @@
+{
+  "schemes": [
+    {
+      "name": "Round-tripping",
+      "description": "Round tripping involves the transfer of funds between entities, often within related parties, controlled entities, or even ghost companies. The funds are ultimately returned to the originating entity, creating a circular movement of money.",
+      "ledger_signals": [
+        "Company A records the transaction as revenue or profit, inflating its financials. Company B returns the funds to Company A in a subsequent period, often disguised as a refund, loan repayment, or another contrived transaction.",
+        "In March 2025, Company A sells goods worth ₹5 Crores to Company B (a related entity). Company B pays the amount to Company A. Reversal: In April 2025, Company B returns the goods, and Company A refunds the ₹5 Crores to Company B.",
+        "Increase in sales without a commensurate uptick in amounts receivable, i.e. amounts owed by customers.",
+        "attempt to conceal the transaction substance by netting the receivables balances against the corresponding liability, i.e. amount owed to the supplier.",
+        "If one or both companies within a round-tripping scheme record the outflow of funds as the purchase of an asset (for example, a fixed asset), this creates a mismatch in the accounting effects of the corresponding transactions.",
+        "Inventory maintained at artificially high levels to support fictitious sales volumes used to create an artificial impression of demand.",
+        "selling an unused asset to another company, while at the same time agreeing to buy back the same or similar assets at about the same price.",
+        "money would leave the bank Wirecard owned in Germany, show its face on the balance sheet of a dormant subsidiary in Hong Kong, depart to sit momentarily in the books of an external 'customer', then travel back to Wirecard in India, where it would look to local auditors like legitimate business revenue.",
+        "recording revenue from online advertising placed by a network of companies (including Homestore.com) using funds originating from Time Warner, transferred to them as overpayments, waived discounts, legal claim settlements and referral schemes."
+      ],
+      "proving_documents": [
+        "bank_statement",
+        "customer_invoice",
+        "supplier_invoice",
+        "sales_order",
+        "purchase_order",
+        "credit_note",
+        "contract_file",
+        "delivery_note",
+        "goods_receipt",
+        "dispatch_record",
+        "payment_confirmation",
+        "wire_instruction",
+        "stock_movements",
+        "stock_count_sheet"
+      ],
+      "innocent_lookalikes": [
+        "properly disclosed open and closed transactions such as sale and return contracts or swap trades",
+        "Companies that experience a legitimate growth in sales will typically observe an increase in accounts receivable."
+      ],
+      "source_urls": [
+        "https://carajput.com/blog/round-tripping-of-funds",
+        "https://www.linkedin.com/posts/shashank77dixit_financialfraud-investmentscam-aml-activity-7401546178573869058-y7uA",
+        "https://seduloforensic.co.uk/crime-fraud/to-me-to-you-round-tripping-fraud",
+        "https://www.forensicrisk.com/news-and-insights/revenue-recognition-frauds-for-lawyers-round-tripping",
+        "https://en.wikipedia.org/wiki/Round-tripping_(finance)"
+      ]
+    }
+  ]
+}

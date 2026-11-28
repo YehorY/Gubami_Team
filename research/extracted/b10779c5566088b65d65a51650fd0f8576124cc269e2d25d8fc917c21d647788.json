@@ -1,0 +1,66 @@
+{
+  "schemes": [
+    {
+      "name": "Inventory misappropriation via false write-offs",
+      "description": "Inventory shortages resulting from theft or diversion are concealed by falsely reporting the items as scrapped, obsolete, or damaged. The perpetrator adjusts inventory records and posts write-offs to match the reduced physical stock.",
+      "ledger_signals": [
+        "Frequent inventory write-offs",
+        "Significant transfers to scrap accounts or inventory write-off accounts",
+        "Posting false obsolete-stock write-offs that flow through perpetual records and the ledger",
+        "Lack of approval requirements for journal entries or write-offs",
+        "Inventory shrinkage exceeding industry norms"
+      ],
+      "proving_documents": [
+        "journal_voucher",
+        "stock_count_sheet",
+        "stock_movements"
+      ],
+      "innocent_lookalikes": [
+        "Legitimate disposal and write-offs of genuinely damaged, obsolete, or returned items"
+      ],
+      "source_urls": [
+        "https://joeyfriedmancpa.com/asset-misappropriation-a-cpas-field-guide-for-detection-and-investigation",
+        "https://trustedinstitute.com/concept/acfe-cfe/asset-misappropriation-inventory-and-other-assets/preventing-inventory-theft",
+        "https://trustedinstitute.com/concept/acfe-cfe/asset-misappropriation-inventory-and-other-assets/inventory-theft-schemes",
+        "https://www.chegg.com/homework-help/questions-and-answers/following-red-flag-inventory-larceny-group-answer-choices-frequent-inventory-write-offs-hi-q250777355",
+        "https://www.dodig.mil/resources/fraud-detection-resources/fraud-red-flags"
+      ]
+    },
+    {
+      "name": "Falsified shipments",
+      "description": "Company products are misappropriated by arranging for them to be shipped directly to addresses controlled by an employee.",
+      "ledger_signals": [
+        "Inventory shrinkage exceeding industry norms",
+        "Missing or backdated documentation"
+      ],
+      "proving_documents": [
+        "dispatch_record",
+        "delivery_note",
+        "sales_order",
+        "stock_movements"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://joeyfriedmancpa.com/asset-misappropriation-a-cpas-field-guide-for-detection-and-investigation"
+      ]
+    },
+    {
+      "name": "Outright theft",
+      "description": "Products, equipment, or supplies are physically taken directly from the organization. When left unconcealed in records, this creates unexplained inventory shortages.",
+      "ledger_signals": [
+        "Unconcealed shrinkage",
+        "Inventory shrinkage exceeding industry norms",
+        "Inventory variances between physical counts and perpetual records"
+      ],
+      "proving_documents": [
+        "stock_count_sheet",
+        "stock_movements"
+      ],
+      "innocent_lookalikes": [],
+      "source_urls": [
+        "https://joeyfriedmancpa.com/asset-misappropriation-a-cpas-field-guide-for-detection-and-investigation",
+        "https://trustedinstitute.com/concept/acfe-cfe/asset-misappropriation-inventory-and-other-assets/inventory-theft-schemes"
+      ]
+    }
+  ]
+}
