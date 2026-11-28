@@ -312,6 +312,10 @@ min_reliability = 0.35
 max_reliability = 1.35
 dry_lead_factor = 0.5         # dampen leads whose held documents produced zero supporting doc facts
 partial_confirm_boost = 1.25  # boost leads with a level-2 doc fact needing confirmation
+# Anti-cascade caps: never spiral into repeated buys on the same subject or actor group
+max_entries_per_subject = 1      # normal hard cap: 1 bought entry per supplier/employee
+max_entries_per_subject_gap = 2  # hard ceiling even when an actionable gap (L2 doc / unavailable) exists
+max_entries_per_actor_group = 1  # 1 bought entry covers an actor group without snowballing
 [prioritize.weights]          # orthogonal grey-zone criteria (legacy topsis also reads sources/rules/declared)
 points = 1.5
 exposure = 1.0

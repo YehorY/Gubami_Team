@@ -374,3 +374,58 @@ def test_delegated_approval_does_not_grant_control_breach_basis(tmp_path, monkey
     got = {f["finding_id"]: f for f in query("SELECT finding_id, basis, state FROM findings")}
     assert got["counterparty:shadow agency|p-003"]["basis"] == []
     assert got["counterparty:shadow agency|p-003"]["state"] == "SUSPICION"
+
+
+def test_anti_cascade_lifecycle_freezes_ready_cleared_and_exhausted_subjects(run):
+    cfg = load_case_config("practice", S2 / "case.toml")
+    rerun = run_pipeline("practice", ("S4",), cfg=cfg)
+    s4 = json.loads((rerun.path / "S4.summary.json").read_text())
+    lc = {r["hypothesis_id"]: r["lifecycle"] for r in query("SELECT hypothesis_id, lifecycle FROM ranking")}
+    # READY findings (already passed S7) and CLEARED decoys are strictly frozen
+    assert lc["counterparty:known supplier co"] == "READY"
+    assert lc["person:p-004"] == "READY"
+    assert lc["person:p-007"] == "READY"
+    assert lc["counterparty:declared agency"] == "CLEARED"
+    # p-005 had 1 held entry (E22) with an unavailable gap (poor_quality) -> GAP_OPEN (1 follow-up allowed)
+    assert lc["person:p-005"] == "GAP_OPEN"
+    # Frozen subjects must never receive new paid requests in request_plan
+    paid = query("SELECT entry_number, unit, tier FROM request_plan WHERE units = 1")
+    frozen = {h for h, st in lc.items() if st in ("READY", "CLEARED", "EXHAUSTED")}
+    assert not ({p["unit"] for p in paid} & frozen)
+    assert "lifecycle" in s4["metrics"]
+
+
+def test_anti_cascade_loop_stops_on_dry_rounds_and_respects_global_cap(run, monkeypatch):
+    from auditclue import s5_acquire
+
+    cfg = load_case_config("practice", S2 / "case.toml")
+    # Global cap = 3 across all rounds combined, batch_size = 2, rounds = 5 -> must stop at cap (never spend > 3)
+    capped_cfg = cfg.model_copy(update={"acquire": {**cfg.acquire, "unit_cap": 3}})
+    calls = []
+
+    def fake_acquire(db, c, ds, live=False, *, unit_cap_override=None):
+        planned = rows(db, "SELECT entry_number FROM request_plan WHERE units = 1")
+        cap = unit_cap_override if unit_cap_override is not None else int(c.acquire.get("unit_cap", 0))
+        bought = min(len(planned), cap)
+        calls.append({"cap": cap, "planned": len(planned), "bought": bought})
+        return {
+            "status": "ok",
+            "tables": {"documents": 0, "unavailable": 0},
+            "metrics": {"units_spent_this_run": bought, "entries_held": 4 + sum(x["bought"] for x in calls)},
+            "checks": [],
+        }
+
+    monkeypatch.setattr(s5_acquire, "acquire", fake_acquire)
+    loop_run, history = run_loop("practice", rounds=5, batch_size=2, max_dry_rounds=5, cfg=capped_cfg, live=True, skip_free=True)
+    summary = json.loads((loop_run.path / "loop.summary.json").read_text())
+    assert summary["stop_reason"] == "budget_cap"
+    assert summary["total_units_spent"] == 3
+    assert [c["cap"] for c in calls] == [3, 1]  # round 1: cap 3 (buys 2); round 2: remaining cap 1 (buys 1)
+
+    # Dry-rounds stop: with high cap (10) and max_dry_rounds=2, stops after 2 dry rounds instead of running all 5
+    calls.clear()
+    high_cfg = cfg.model_copy(update={"acquire": {**cfg.acquire, "unit_cap": 10}})
+    loop_run2, history2 = run_loop("practice", rounds=5, batch_size=1, max_dry_rounds=2, cfg=high_cfg, live=True, skip_free=True)
+    summary2 = json.loads((loop_run2.path / "loop.summary.json").read_text())
+    assert summary2["stop_reason"] == "dry_rounds_limit"
+    assert len(history2) == 3  # round 1 baseline + 2 consecutive dry rounds -> immediate halt

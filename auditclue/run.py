@@ -143,17 +143,20 @@ def cmd_loop(args: argparse.Namespace) -> None:
             args.dataset,
             rounds=args.rounds,
             batch_size=args.batch_size,
+            max_dry_rounds=args.max_dry_rounds,
             live=args.live,
             skip_free=args.skip_free,
         )
     except InvariantError as exc:
         print("FAILED", exc)
         raise SystemExit(1) from None
-    print("loop run", run.run_id, run.manifest["status"], run.path)
+    loop_summary = json.loads((run.path / "loop.summary.json").read_text(encoding="utf-8"))
+    print("loop run", run.run_id, run.manifest["status"], "stop_reason=" + loop_summary["stop_reason"], run.path)
     for r in history:
         print(
             f"  round {r['round']}: planned={r['planned_units']} spent={r['units_spent']} "
-            f"held={r['entries_held']} ready={r['ready_for_review']} ({', '.join(r['ready_persons']) or 'none'})"
+            f"(total={r['total_units_spent']}) held={r['entries_held']} ready={r['ready_for_review']} "
+            f"({', '.join(r['ready_persons']) or 'none'})"
         )
 
 
@@ -206,6 +209,7 @@ def main(argv: list[str] | None = None) -> None:
     loop_parser.add_argument("dataset", choices=DATASETS)
     loop_parser.add_argument("--rounds", type=int, default=3, help="max buy->read->rerank rounds (default: 3)")
     loop_parser.add_argument("--batch-size", type=int, default=5, help="entries per round (default: 5)")
+    loop_parser.add_argument("--max-dry-rounds", type=int, default=2, help="stop after N consecutive dry rounds (default: 2)")
     loop_parser.add_argument("--live", action="store_true", help="S5 buys planned entries (metered; capped by [acquire] unit_cap)")
     loop_parser.add_argument("--skip-free", action="store_true", help="reuse existing S0-S3 tables in chDB")
     loop_parser.set_defaults(func=cmd_loop)

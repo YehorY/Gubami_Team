@@ -27,10 +27,17 @@ def _kind(filename: str) -> str:
     return stem.split("-", 1)[0]
 
 
-def acquire(db: chs.Session, cfg: CaseConfig, dataset: str, live: bool = False) -> dict:
+def acquire(
+    db: chs.Session,
+    cfg: CaseConfig,
+    dataset: str,
+    live: bool = False,
+    *,
+    unit_cap_override: int | None = None,
+) -> dict:
     checks = CheckList("S5")
     params = cfg.acquire
-    unit_cap = int(params.get("unit_cap", 0))
+    unit_cap = int(unit_cap_override if unit_cap_override is not None else params.get("unit_cap", 0))
     allow_final = bool(params.get("allow_final", False))
     settings = load_settings() if live else Settings(token="", gemini_keys=[])
     if live and not settings.token:

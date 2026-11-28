@@ -89,24 +89,34 @@ def run_loop(
     *,
     rounds: int = 3,
     batch_size: int = 5,
+    max_dry_rounds: int = 2,
     cfg: CaseConfig | None = None,
     live: bool = False,
     skip_free: bool = False,
 ) -> tuple[Run, list[dict]]:
     """Iterative Step-2 loop: run free stages (S0-S3), then repeat (S4 plan -> S5 buy batch -> S6 read -> S7 verify).
 
-    Reference bounds fitted on round 1 are frozen and reused across all later rounds so fixed-reference MCDA
-    scores remain strictly comparable (0% rank reversal, valid stop_floor) as dynamic reliability updates.
-    Stops early when a round buys zero new entries (cache-only mode runs 1 round), unit cap is reached,
-    or no planned units remain.
+    Anti-cascade guarantees (no recursive snowballing):
+    - Reference bounds fitted on round 1 are frozen and reused across all later rounds (0% rank reversal).
+    - Global unit cap (`[acquire] unit_cap`) is enforced across ALL rounds combined, never per round.
+    - Subject/actor caps in S4 freeze READY / CLEARED / EXHAUSTED / COVERED hypotheses.
+    - Hard termination stops early on: cache-only mode, global budget exhausted, zero open units above
+      stop_floor, zero entries bought, or `max_dry_rounds` consecutive rounds yielding zero new level 2+
+      document evidence and zero new ready findings.
     """
     if rounds < 1:
         raise ValueError("rounds must be >= 1")
     cfg = cfg if cfg is not None else load_case_config(dataset)
+    global_cap = int(cfg.acquire.get("unit_cap", 0))
     free_stages = () if skip_free else ("S0", "S1", "S2", "S3")
     run = Run(dataset, cfg.config_hash, [*free_stages, "S4", "S5", "S6", "S7"])
     history: list[dict] = []
     frozen_bounds: tuple[np.ndarray, np.ndarray] | None = None
+    total_spent = 0
+    dry_rounds = 0
+    prev_doc_evidence = -1
+    prev_ready: set[str] = set()
+    stop_reason = "max_rounds"
     current = None
     try:
         for stage in free_stages:
@@ -129,10 +139,17 @@ def run_loop(
                 db.close()
 
         for rd in range(1, rounds + 1):
+            remaining = max(0, global_cap - total_spent) if live else batch_size
+            if live and remaining == 0:
+                stop_reason = "budget_cap"
+                break
+            effective_batch = min(batch_size, remaining) if live else batch_size
             db = open_db(dataset)
             try:
                 current = f"R{rd}:S4"
-                s4 = s4_prioritize.prioritize(db, cfg, dataset, plan_size_override=batch_size, reference_bounds=frozen_bounds)
+                s4 = s4_prioritize.prioritize(
+                    db, cfg, dataset, plan_size_override=effective_batch, reference_bounds=frozen_bounds
+                )
                 if frozen_bounds is None and s4["metrics"].get("reference_bounds") is not None:
                     lo, hi = s4["metrics"]["reference_bounds"]
                     frozen_bounds = (np.array(lo, dtype=float), np.array(hi, dtype=float))
@@ -140,7 +157,7 @@ def run_loop(
                 run.write_summary("S4", s4)
 
                 current = f"R{rd}:S5"
-                s5 = s5_acquire.acquire(db, cfg, dataset, live)
+                s5 = s5_acquire.acquire(db, cfg, dataset, live, unit_cap_override=remaining if live else None)
                 s5["exported"] = [run.export_table(db, "S5", t) for t in s5_acquire.OUTPUT_TABLES]
                 run.write_summary("S5", s5)
 
@@ -153,24 +170,60 @@ def run_loop(
                 s7 = s7_verify.verify(db, cfg, dataset)
                 s7["exported"] = [run.export_table(db, "S7", t) for t in s7_verify.OUTPUT_TABLES]
                 run.write_summary("S7", s7)
+
+                from auditclue.sql import rows as sql_rows
+                doc_ev_count = int(sql_rows(
+                    db, "SELECT count() AS n FROM evidence WHERE kind = 'supporting' AND source = 'document' AND level >= 2"
+                )[0]["n"])
             finally:
                 db.close()
 
             spent = int(s5["metrics"]["units_spent_this_run"])
+            total_spent += spent
             planned = int(s4["metrics"]["plan_units"])
+            ready_now = set(s7["metrics"]["ready_persons"])
+            new_doc_ev = 0 if prev_doc_evidence < 0 else max(0, doc_ev_count - prev_doc_evidence)
+            new_ready = sorted(ready_now - prev_ready)
+            is_dry = (rd > 1) and (new_doc_ev == 0) and (not new_ready)
+            dry_rounds = dry_rounds + 1 if is_dry else 0
+            prev_doc_evidence = doc_ev_count
+            prev_ready = ready_now
+
             rec = {
                 "round": rd,
                 "planned_units": planned,
                 "units_spent": spent,
+                "total_units_spent": total_spent,
                 "entries_held": int(s5["metrics"]["entries_held"]),
+                "doc_evidence_l2_plus": doc_ev_count,
+                "new_doc_evidence": new_doc_ev,
                 "ready_for_review": int(s7["metrics"]["ready_for_review"]),
-                "ready_persons": s7["metrics"]["ready_persons"],
+                "ready_persons": sorted(ready_now),
+                "new_ready_persons": new_ready,
+                "lifecycle": s4["metrics"].get("lifecycle", {}),
                 "reliability_by_scheme": s4["metrics"]["reliability_by_scheme"],
             }
             history.append(rec)
-            if not live or planned == 0 or spent == 0:
+            if not live:
+                stop_reason = "cache_only"
                 break
-        (run.path / "loop.summary.json").write_text(json.dumps({"rounds": history}, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            if planned == 0:
+                stop_reason = "no_open_units"
+                break
+            if spent == 0:
+                stop_reason = "zero_bought"
+                break
+            if total_spent >= global_cap:
+                stop_reason = "budget_cap"
+                break
+            if max_dry_rounds > 0 and dry_rounds >= max_dry_rounds:
+                stop_reason = "dry_rounds_limit"
+                break
+        (run.path / "loop.summary.json").write_text(
+            json.dumps({"stop_reason": stop_reason, "total_units_spent": total_spent, "global_unit_cap": global_cap,
+                        "rounds": history}, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
     except InvariantError as exc:
         run.write_summary(exc.stage, exc.summary)
         run.finish("failed", str(exc))

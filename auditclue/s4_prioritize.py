@@ -105,6 +105,78 @@ def _tiers(db: chs.Session, hyps: list[dict]) -> dict[str, str]:
     return tiers
 
 
+def _lifecycle_states(
+    db: chs.Session,
+    hyps: list[dict],
+    held: set[str],
+    tiers: dict[str, str],
+    params: dict,
+) -> tuple[dict[str, str], dict[str, int]]:
+    """Monotonic anti-cascade lifecycle state per hypothesis and held-entry count per subject.
+
+    Prevents recursive / snowball re-buying on the same subject:
+      READY      already has a READY_FOR_REVIEW or ALREADY_FOUND finding in S7 -> never buy more
+      CLEARED    excluded tier or counter-evidence / SHOWN_WRONG -> never buy more
+      EXHAUSTED  subject already reached its hard held-entry cap (`max_entries_per_subject` normally,
+                 or `max_entries_per_subject_gap` only when the hypothesis has an actionable gap:
+                 a level-2 partial document confirmation or an unavailable-document gap) -> frozen
+      COVERED    at least one entry of this hypothesis/subject is held and no actionable gap warrants a 2nd buy
+      GAP_OPEN   1 entry held, actionable gap present, and still below `max_entries_per_subject_gap`
+      OPEN       no entry held for this subject yet -> eligible for first-pass acquisition
+    """
+    max_per_subject = int(params.get("max_entries_per_subject", 1))
+    max_with_gap = max(max_per_subject, int(params.get("max_entries_per_subject_gap", 2)))
+
+    held_by_hyp: dict[str, set[str]] = defaultdict(set)
+    held_by_subject: dict[str, set[str]] = defaultdict(set)
+    if held:
+        held_list = "(" + ", ".join(quote(e) for e in sorted(held)) + ")"
+        hyp_to_subj = {h["hypothesis_id"]: f"{h['subject_type']}:{h['subject_id']}" for h in hyps}
+        for r in rows(db, f"SELECT hypothesis_id, entry_number FROM hypothesis_entries WHERE entry_number IN {held_list}"):
+            hid, en = r["hypothesis_id"], r["entry_number"]
+            held_by_hyp[hid].add(en)
+            if hid in hyp_to_subj:
+                held_by_subject[hyp_to_subj[hid]].add(en)
+
+    ready_hyps: set[str] = set()
+    if table_exists(db, "findings"):
+        ready_hyps = {r["hypothesis_id"] for r in rows(
+            db, "SELECT DISTINCT hypothesis_id FROM findings WHERE state IN ('READY_FOR_REVIEW', 'ALREADY_FOUND')")}
+
+    doc_max_level: dict[str, int] = defaultdict(int)
+    gap_hyps: set[str] = set()
+    if table_exists(db, "evidence"):
+        for r in rows(db, "SELECT hypothesis_id, kind, source, max(level) AS lvl FROM evidence GROUP BY hypothesis_id, kind, source"):
+            if r["kind"] == "gap":
+                gap_hyps.add(r["hypothesis_id"])
+            elif r["kind"] == "supporting" and r["source"] == "document":
+                doc_max_level[r["hypothesis_id"]] = max(doc_max_level[r["hypothesis_id"]], int(r["lvl"]))
+
+    states: dict[str, str] = {}
+    subject_counts: dict[str, int] = {}
+    for h in hyps:
+        hid = h["hypothesis_id"]
+        subj = f"{h['subject_type']}:{h['subject_id']}"
+        n_subj = len(held_by_subject.get(subj, set()))
+        subject_counts[hid] = n_subj
+        if hid in ready_hyps:
+            states[hid] = "READY"
+        elif tiers[hid] == "excluded":
+            states[hid] = "CLEARED"
+        elif n_subj == 0:
+            states[hid] = "OPEN"
+        else:
+            # Actionable gap: held document showed a level-2 signal needing confirmation or an unavailable doc gap
+            has_gap = (doc_max_level[hid] == 2) or (hid in gap_hyps)
+            if has_gap and n_subj < max_with_gap:
+                states[hid] = "GAP_OPEN"
+            elif n_subj >= max_per_subject:
+                states[hid] = "EXHAUSTED"
+            else:
+                states[hid] = "COVERED"
+    return states, subject_counts
+
+
 def _dynamic_reliability(
     db: chs.Session,
     hyps: list[dict],
@@ -277,15 +349,16 @@ def prioritize(
 
     hyps = rows(
         db,
-        "SELECT hypothesis_id, subject_name, points, toFloat64(exposure) AS exposure, linked, length(sources) AS sources, "
-        "length(rules) AS rules, flags, toUInt8(length(declared_by) > 0) AS declared, l2_rules, l3_rules, schemes "
-        "FROM hypotheses ORDER BY hypothesis_id",
+        "SELECT hypothesis_id, subject_type, subject_id, subject_name, points, toFloat64(exposure) AS exposure, linked, "
+        "length(sources) AS sources, length(rules) AS rules, flags, toUInt8(length(declared_by) > 0) AS declared, "
+        "l2_rules, l3_rules, schemes FROM hypotheses ORDER BY hypothesis_id",
     )
     for table in ("ranking", "request_plan"):
         db.query(f"DROP TABLE IF EXISTS {table}")
     db.query(
         "CREATE TABLE ranking (hypothesis_id String, rank UInt32, score Float64, reliability Float64, "
-        "method LowCardinality(String), tier LowCardinality(String)) ENGINE = MergeTree ORDER BY rank"
+        "lifecycle LowCardinality(String), method LowCardinality(String), tier LowCardinality(String)) "
+        "ENGINE = MergeTree ORDER BY rank"
     )
     db.query(
         "CREATE TABLE request_plan (step UInt32, entry_number String, units UInt8, cached UInt8, unit String, "
@@ -300,26 +373,44 @@ def prioritize(
 
     held = _held_entries(dataset)
     tiers = _tiers(db, hyps)
+    lifecycle, subject_held = _lifecycle_states(db, hyps, held, tiers, params)
     reliability, scheme_stats = _dynamic_reliability(db, hyps, held, params)
     score, result, used_bounds = _score_hypotheses(hyps, tiers, reliability, params, bounds=reference_bounds)
     info = {h["hypothesis_id"]: h for h in hyps}
     # Tier first, then EV score; deterministic tie-breaks.
     order = sorted(info, key=lambda h: (TIER_ORDER[tiers[h]], -score[h], -info[h]["points"], -info[h]["exposure"], h))
     db.query("INSERT INTO ranking VALUES " + ", ".join(
-        f"({quote(h)}, {rank + 1}, {score[h]!r}, {reliability[h]!r}, {quote(result.method)}, {quote(tiers[h])})"
+        f"({quote(h)}, {rank + 1}, {score[h]!r}, {reliability[h]!r}, {quote(lifecycle[h])}, "
+        f"{quote(result.method)}, {quote(tiers[h])})"
         for rank, h in enumerate(order)))
 
-    # Actor groups worth buying for: not already answered by practice feedback, not made only of excluded/noise cases.
+    # Anti-cascade unit selection:
+    # - only OPEN or GAP_OPEN hypotheses are eligible for new paid requests (READY / CLEARED / EXHAUSTED / COVERED are frozen)
+    # - actor groups are hard-capped at `max_entries_per_actor_group` (default 1) held entries across their hypotheses
+    max_per_actor = int(params.get("max_entries_per_actor_group", 1))
+    eligible = {"OPEN", "GAP_OPEN"}
     persons = {p["person_id"]: p for p in rows(db, "SELECT person_id, name, employee_no FROM persons")}
     answered = set(by_person(load_feedback(dataset), persons)) if params.get("skip_answered_actors", True) else set()
-    live_groups = [g for g in groups if g["person_id"] not in answered
-                   and any(tiers.get(h) in ("obvious", "grey") for h in g["hypotheses"])]
+    live_groups = [
+        g for g in groups
+        if g["person_id"] not in answered
+        and any(tiers.get(h) in ("obvious", "grey") and lifecycle.get(h) in eligible for h in g["hypotheses"])
+        and sum(subject_held.get(h, 0) for h in g["hypotheses"]) < max_per_actor
+    ]
     live_groups.sort(key=lambda g: (-g["n_hypotheses"], -sum(score.get(h, 0.0) for h in g["hypotheses"]), g["group_id"]))
-    obvious = [h for h in order if tiers[h] == "obvious"]
-    grey = [h for h in order if tiers[h] == "grey" and score[h] >= stop_floor][:horizon]
-    units = [("obvious", h, [h]) for h in obvious] + [("actor", g["group_id"], g["hypotheses"]) for g in live_groups] + \
-        [("grey", h, [h]) for h in grey]
-    plan = _plan(db, units, held, plan_size)
+    # GAP_OPEN cases (partial L2 confirmation needing 1 follow-up) come right after obvious, before fresh grey cases
+    gap_open = [h for h in order if lifecycle[h] == "GAP_OPEN" and tiers[h] in ("obvious", "grey")]
+    obvious = [h for h in order if tiers[h] == "obvious" and lifecycle[h] == "OPEN"]
+    grey = [h for h in order if tiers[h] == "grey" and lifecycle[h] == "OPEN" and score[h] >= stop_floor][:horizon]
+    units = (
+        [("obvious", h, [h]) for h in obvious]
+        + [("gap", h, [h]) for h in gap_open]
+        + [("actor", g["group_id"], [h for h in g["hypotheses"] if lifecycle.get(h) in eligible]) for g in live_groups]
+        + [("grey", h, [h]) for h in grey]
+    )
+    # Also pass already-held hypotheses so free cache coverage is still reflected in request_plan step 1..k
+    held_units = [("held", h, [h]) for h in order if subject_held.get(h, 0) > 0 and tiers[h] in ("obvious", "grey")]
+    plan = _plan(db, units, held_units, held, plan_size, info)
     if plan:
         db.query("INSERT INTO request_plan VALUES " + ", ".join(
             f"({p['step']}, {quote(p['entry_number'])}, {p['units']}, {p['cached']}, {quote(p['unit'])}, {quote(p['tier'])}, "
@@ -334,6 +425,9 @@ def prioritize(
     tier_counts: dict[str, int] = {}
     for t in tiers.values():
         tier_counts[t] = tier_counts.get(t, 0) + 1
+    lifecycle_counts: dict[str, int] = {}
+    for st in lifecycle.values():
+        lifecycle_counts[st] = lifecycle_counts.get(st, 0) + 1
     summary["tables"] = {"ranking": len(order), "request_plan": len(plan), "actor_groups": len(groups)}
     summary["metrics"] = {
         "method": result.method,
@@ -344,12 +438,13 @@ def prioritize(
         if used_bounds is not None else None,
         "reliability_by_scheme": scheme_stats,
         "tiers": tier_counts,
+        "lifecycle": lifecycle_counts,
         "actor_groups": len(groups),
         "actor_groups_planned_for": len(live_groups),
         "top_actor_groups": [{k: g[k] for k in ("group_id", "n_hypotheses", "roles", "points")} for g in live_groups[:10]],
         "plan_units": spent,
         "plan_cached_entries": sum(p["cached"] for p in plan),
-        "plan_by_tier": {t: sum(1 for p in plan if p["tier"] == t and p["units"]) for t in ("obvious", "actor", "grey")},
+        "plan_by_tier": {t: sum(1 for p in plan if p["tier"] == t and p["units"]) for t in ("obvious", "gap", "actor", "grey")},
         "units_total": len(units),
         "units_covered": len(covered_units),
         "horizon": horizon,
@@ -367,16 +462,56 @@ def prioritize(
     return summary
 
 
-def _plan(db: chs.Session, units: list[tuple[str, str, list[str]]], held: set[str], plan_size: int) -> list[dict]:
-    """units: (tier, unit_id, hypotheses) in priority order. Returns plan steps covering units."""
-    if not units:
+def _entry_key(m: dict, covered: set[str], primary_schemes: set[str]) -> tuple:
+    """Scheme-aware entry ranking inside a unit (higher tuple wins).
+
+    - Always maximizes newly covered open units first (coverage-first efficiency).
+    - Then adapts tie-breaks to the scheme:
+      * period_end_sales: prefer the December sales invoice over the January credit note;
+      * ghost_payroll / duplicate_payments: prefer the later posting date (where bank redirect / override
+        or post-termination pay happens);
+      * default: more flags, larger amount, deterministic entry_number.
+    """
+    open_covered = len(m["units"] - covered)
+    flags = m["flags"] or 0
+    amount = m["amount"]
+    d = m.get("posting_date", "")
+    pat = m.get("pattern_id", "")
+    if "period_end_sales" in primary_schemes:
+        is_sale = int("credit" not in pat)
+        return (open_covered, is_sale, flags, amount, d, m["entry_number"])
+    if primary_schemes & {"ghost_payroll", "duplicate_payments"}:
+        return (open_covered, flags, d, amount, m["entry_number"])
+    return (open_covered, flags, amount, m["entry_number"])
+
+
+def _plan(
+    db: chs.Session,
+    units: list[tuple[str, str, list[str]]],
+    held_units: list[tuple[str, str, list[str]]],
+    held: set[str],
+    plan_size: int,
+    info: dict[str, dict],
+) -> list[dict]:
+    """units: (tier, unit_id, hypotheses) in priority order. Returns plan steps covering units.
+
+    Enforces subject-level non-duplication within a single plan: at most one new paid entry per subject
+    per batch, preventing within-batch cascades.
+    """
+    all_units = units + held_units
+    if not all_units:
         return []
-    all_hyps = sorted({h for _, _, hs in units for h in hs})
+    all_hyps = sorted({h for _, _, hs in all_units for h in hs})
+    if not all_hyps:
+        return []
     ids = "(" + ", ".join(quote(h) for h in all_hyps) + ")"
     membership = rows(
         db,
-        "SELECT he.entry_number AS entry_number, groupArray(he.hypothesis_id) AS hyps, any(f.n) AS flags, toFloat64(any(e.amount)) AS amount "
+        "SELECT he.entry_number AS entry_number, groupArray(he.hypothesis_id) AS hyps, any(f.n) AS flags, "
+        "toFloat64(any(e.amount)) AS amount, toString(any(e.posting_date)) AS posting_date, "
+        "any(ep.pattern_id) AS pattern_id "
         "FROM hypothesis_entries AS he INNER JOIN entries AS e ON e.entry_number = he.entry_number "
+        "LEFT ANY JOIN entry_parties AS ep ON ep.entry_number = he.entry_number "
         "LEFT ANY JOIN (SELECT entry_number, count() AS n FROM flags GROUP BY entry_number) AS f ON f.entry_number = he.entry_number "
         f"WHERE he.hypothesis_id IN {ids} GROUP BY he.entry_number",
     )
@@ -384,32 +519,49 @@ def _plan(db: chs.Session, units: list[tuple[str, str, list[str]]], held: set[st
     for _, uid, hs in units:
         for h in hs:
             unit_of_hyp.setdefault(h, set()).add(uid)
+    held_unit_of_hyp: dict[str, set[str]] = {}
+    for _, uid, hs in held_units:
+        for h in hs:
+            held_unit_of_hyp.setdefault(h, set()).add(uid)
     by_unit: dict[str, list[dict]] = {}
     for m in membership:
         m["hyps"] = set(m["hyps"])
         m["units"] = set().union(*(unit_of_hyp.get(h, set()) for h in m["hyps"]))
+        m["held_units"] = set().union(*(held_unit_of_hyp.get(h, set()) for h in m["hyps"]))
         for u in m["units"]:
             by_unit.setdefault(u, []).append(m)
     tier_of = {uid: tier for tier, uid, _ in units}
 
     covered: set[str] = set()
+    covered_held: set[str] = set()
     plan: list[dict] = []
     for m in sorted(membership, key=lambda m: m["entry_number"]):  # free coverage first
-        if m["entry_number"] in held and not m["units"] <= covered:
-            plan.append(_step(len(plan) + 1, m, m["units"] - covered, 0, "", "held", "already held (PBC log): free"))
+        all_m_units = m["units"] | m["held_units"]
+        if m["entry_number"] in held and not (all_m_units <= (covered | covered_held)):
+            new_u = (m["units"] - covered) | (m["held_units"] - covered_held)
+            plan.append(_step(len(plan) + 1, m, new_u, 0, "", "held", "already held (PBC log): free"))
             covered |= m["units"]
+            covered_held |= m["held_units"]
     spent = 0
-    for tier, uid, _ in units:
+    planned_entries = {p["entry_number"] for p in plan}
+    planned_subjects: set[str] = set()  # anti-cascade: at most 1 new paid entry per subject in a single batch
+    for tier, uid, hs in units:
         if uid in covered or spent >= plan_size:
             continue
-        options = [m for m in by_unit.get(uid, []) if m["entry_number"] not in held and m["entry_number"] not in {p["entry_number"] for p in plan}]
+        unit_subjects = {f"{info[h]['subject_type']}:{info[h]['subject_id']}" for h in hs if h in info}
+        if tier != "actor" and unit_subjects and unit_subjects <= planned_subjects:
+            continue
+        options = [m for m in by_unit.get(uid, []) if m["entry_number"] not in held and m["entry_number"] not in planned_entries]
         if not options:
             continue
-        best = max(options, key=lambda m: (len(m["units"] - covered), m["flags"] or 0, m["amount"], m["entry_number"]))
+        primary_schemes = {s for h in hs if h in info for s in info[h].get("schemes", [])}
+        best = max(options, key=lambda m: _entry_key(m, covered, primary_schemes))
         new = best["units"] - covered
         plan.append(_step(len(plan) + 1, best, new, 1, uid, tier,
                           f"{tier} unit {uid}; serves {len(new)} open units; {best['flags']} flags; amount {best['amount']:.2f}"))
         covered |= best["units"]
+        planned_entries.add(best["entry_number"])
+        planned_subjects |= {f"{info[h]['subject_type']}:{info[h]['subject_id']}" for h in best["hyps"] if h in info}
         spent += 1
     for p in plan:
         p["groups"] = sorted(u for u in p["covered_units"] if tier_of.get(u) == "actor")
