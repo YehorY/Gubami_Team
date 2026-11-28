@@ -188,6 +188,7 @@ The server reads the run's files and records the auditor's decisions. It never c
   - an `Origin` that is sent must be an allowed origin, otherwise `403 origin_not_allowed`;
   - a POST or DELETE needs `Content-Type: application/json`, otherwise `403 json_required`; an empty body counts as no body;
   - error responses to an allowed origin carry the CORS header, so the UI can read them.
+- **Limits and headers (task 31):** a request body over 1 MiB (with or without `Content-Length`) gives `413 body_too_large`; a malformed `Host` (e.g. `[::1]evil.com`) counts as not allowed. Every response carries `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY` and `Cache-Control: no-store`; JSON answers also `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'` (documents keep their own policy). In vonage mode at most 30 codes are sent per run (`429 otp_cap_reached`). The server binds to loopback; a public `--host` needs `--allow-host` and is refused with `--no-auth`.
 - **CORS:** the allowed origins (see above; never `*`), no credentials, methods `GET, POST, DELETE, OPTIONS`, request headers `Authorization, Content-Type`, exposed `Content-Type, Content-Disposition`.
 
 ### `GET /health` (no token)
