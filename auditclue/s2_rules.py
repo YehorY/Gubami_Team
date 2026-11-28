@@ -61,12 +61,15 @@ def _self_approved() -> str:
 
 def _self_approval(cfg, db):
     """Preparer approved their own entry. Entries inside a written delegation to that person are excluded
-    respecting delegation scope:
-    - 'standing journal' delegations cover all self-approved entries in window (confirmed by practice: Kofi);
-    - 'period-end close' delegations cover internal closing journals only, NOT third-party wires/payments;
+    respecting delegation scope (explicit whitelist):
+    - broad scopes matching `broad_delegation_scopes` (default: standing, general, all) cover all entries in window;
+    - narrow or unknown scopes (including 'period-end close') cover internal closing journals only, NEVER third-party wires;
     set `exclude_delegated = false` in [rules.self_approval] to flag them anyway."""
-    if not cfg.rule("self_approval").get("exclude_delegated", True):
+    rule_cfg = cfg.rule("self_approval")
+    if not rule_cfg.get("exclude_delegated", True):
         return f"SELECT en AS entry_number, approver AS subject_id, 'preparer approved their own entry' AS detail FROM ({_self_approved()})"
+    broad_scopes = rule_cfg.get("broad_delegation_scopes", ["standing", "general", "all"])
+    broad_cond = " OR ".join(f"positionCaseInsensitiveUTF8(dl.scope, {quote(str(tok))}) > 0" for tok in broad_scopes) or "0"
     return (
         "SELECT s.en AS entry_number, s.approver AS subject_id, "
         "'preparer approved their own entry, outside any applicable delegation window' AS detail "
@@ -74,7 +77,7 @@ def _self_approval(cfg, db):
         f"SELECT s2.en FROM ({_self_approved()}) AS s2 INNER JOIN ({_delegations(db)}) AS dl ON dl.to_id = s2.approver "
         "LEFT ANY JOIN entry_parties AS ep ON ep.entry_number = s2.en "
         "WHERE s2.d BETWEEN dl.d1 AND dl.d2 "
-        "AND (positionCaseInsensitiveUTF8(dl.scope, 'period-end') = 0 OR ep.subject_kind = 'internal'))"
+        f"AND (({broad_cond}) OR ep.subject_kind = 'internal'))"
     )
 
 

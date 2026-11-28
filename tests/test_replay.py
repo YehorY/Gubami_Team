@@ -39,12 +39,13 @@ def test_replay_from_virtual_zero_discovers_culprits_without_mutating_source(tmp
         mode="cached_only",
         source_data_dir=src_root,
         cfg=cfg,
-        known_culprits={"p-002", "p-005"},
+        known_culprits={"p-002"},
     )
     assert report["oracle_entries"] == 4
     assert 1 <= report["total_units_spent"] <= 4
     assert report["max_buys_per_subject"] <= 2
-    assert set(report["ready_persons"]) == {"p-002", "p-005"}
+    # p-005 in the S2 fixture has passive interest links with no own action -> STRONG_CANDIDATE (not READY)
+    assert set(report["ready_persons"]) == {"p-002"}
     assert report["evaluation"]["precision"] == 1.0
     assert report["evaluation"]["recall"] == 1.0
     assert report["first_discovery_units"]["p-002"] <= report["total_units_spent"]

@@ -59,6 +59,14 @@ ACTIVE_ARRANGEMENT_ROLES = {
     "doc:Changed by",
     "doc:HR actions on the employee record:Approved by",
 }
+OWN_ACTION_ROLES = ACTIVE_ARRANGEMENT_ROLES | {
+    "approver",
+    "preparer",
+    "doc:Prepared by",
+    "doc:Approved by",
+    "doc:Logged by",
+    "doc:message from",
+}
 
 
 def _arr(values) -> str:
@@ -141,6 +149,29 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
                 add(h, r["person_id"], "supporting", "document", 2, f"{r['person_name']} named as '{r['role']}' in {doc_kind.get(r['document_id'], 'document')}",
                     r["entry_number"], r["document_id"], r["role"])
 
+    # Subject-level own actions on ANY held document or ledger entry of the same counterparty/employee.
+    # Never grants a standalone basis to unrelated staff, but proves whether an `interested_party` actively
+    # participated in transactions with the linked payee (e.g. onboarded the supplier or requested POs on
+    # invoice entries even when the rule flagged the matching payment entry).
+    subject_action_docs: dict[tuple[str, str], list[tuple[str, str, str]]] = defaultdict(list)
+    entry_subject_hyps = defaultdict(set)
+    for r in rows(db, "SELECT entry_number, subject_key FROM entry_parties WHERE subject_key != ''"):
+        h_cp = f"counterparty:{r['subject_key']}"
+        if h_cp in hyps:
+            entry_subject_hyps[r["entry_number"]].add(h_cp)
+    for r in rows(db, "SELECT entry_number, person_id FROM person_roles WHERE role = 'beneficiary' AND person_id != ''"):
+        h_p = f"person:{r['person_id']}"
+        if h_p in hyps:
+            entry_subject_hyps[r["entry_number"]].add(h_p)
+    for r in doc_role_rows:
+        if f"doc:{r['role']}" not in OWN_ACTION_ROLES:
+            continue
+        for h in entry_subject_hyps.get(r["entry_number"], ()):
+            subject_action_docs[(h, r["person_id"])].append((r["document_id"], r["entry_number"], r["role"]))
+    for r in rows(db, "SELECT entry_number, person_id, role FROM person_roles WHERE role IN ('approver', 'preparer')"):
+        for h in entry_subject_hyps.get(r["entry_number"], ()):
+            subject_action_docs[(h, r["person_id"])].append(("", r["entry_number"], r["role"]))
+
     # 2. Interest links
     redirected = defaultdict(set)  # person P -> staff Q who holds P's account
     links = rows(db, "SELECT person_id, person_name, subject_key, subject_name, link_type, value, household, payee_document, "
@@ -210,8 +241,13 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
                       "INNER JOIN entries AS en ON en.entry_number = f.entry_number WHERE f.subject_type = 'person' "
                       f"AND f.rule_id IN ({', '.join(quote(r) for r in sorted(control_rules)) or quote('')})"):
         ruled[r["p"]].append(r)
+    broad_scopes = tuple(
+        s.lower() for s in cfg.rule("self_approval").get("broad_delegation_scopes", ["standing", "general", "all"])
+    )
+
     def _delegation_covers(entry_num: str, scope: str) -> bool:
-        return ("period-end" not in scope.lower()) or (entry_kinds.get(entry_num, "") == "internal")
+        sc = scope.lower()
+        return any(tok in sc for tok in broad_scopes) or (entry_kinds.get(entry_num, "") == "internal")
 
     for p, flagged in ruled.items():
         inside = [
@@ -280,6 +316,20 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
     for g in rows(db, "SELECT entry_number, reference, status, reason FROM unavailable"):
         for h in entry_hyps.get(g["entry_number"], ()):
             add(h, "", "gap", "document", 0, f"{g['status']}: {g['reference']} ({g['reason']})", g["entry_number"])
+
+    # Cite subject-level own actions for interested parties so documents proving their active role are surfaced
+    for (h, p), rs in list(roles.items()):
+        if "interested_party" not in rs or (rs & OWN_ACTION_ROLES):
+            continue
+        acts = subject_action_docs.get((h, p), [])
+        if not acts:
+            continue
+        who = persons.get(p, {}).get("name", p)
+        unique_roles = sorted({role for _, _, role in acts})
+        doc_id, entry_id, _ = next(((d, e, rl) for d, e, rl in acts if d), acts[0])
+        add(h, p, "supporting", "document" if doc_id else "history", 0,
+            f"{who} ({p}) acted on transactions with {hyps[h]['subject_name']} ({', '.join(unique_roles[:4])})",
+            entry_id, doc_id, "own_action")
 
     # Findings
     ev_by_h = defaultdict(list)
@@ -353,9 +403,11 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
             or ("personal_benefit" in msg_labels_here)
         )
         min_repeat = int(params.get("min_repeat_entries", 2))
+        require_action_interest = bool(params.get("require_action_for_interest", True))
+        has_own_action = bool(rs & OWN_ACTION_ROLES) or bool(subject_action_docs.get((h, p)))
         has_knowledge = (
             bool(msg_labels_here & KNOWLEDGE_MSG_LABELS)
-            or ("interested_party" in basis)
+            or ("interested_party" in basis and (has_own_action or not require_action_interest))
             or ("common_actor" in basis)
             or ("self-acceptance" in doc_fields_here)
             or ("claim_above_receipt" in doc_fields_here and "beneficiary" in basis)
@@ -604,13 +656,14 @@ def _document_facts(db: chs.Session, params: dict, entry_hyps: dict, hyps: dict)
         val = _money(r["value"])
         if val is not None:
             receipts_by_entry[r["entry_number"]].append((r["document_id"], val))
+    receipt_tol = float(params.get("claim_receipt_tolerance", 1.0))
     for entry, (claim_doc, claimed, pid, n_lines) in claim_totals.items():
         if entry in repaid_entries:
             continue
         recs = receipts_by_entry.get(entry, [])
         if recs and len(recs) >= max(1, n_lines):
             rec_sum = sum(v for _, v in recs)
-            if claimed > rec_sum + 0.01:
+            if claimed > rec_sum + receipt_tol:
                 targets = set(entry_hyps.get(entry, ()))
                 if pid and f"person:{pid}" in hyps:
                     targets.add(f"person:{pid}")

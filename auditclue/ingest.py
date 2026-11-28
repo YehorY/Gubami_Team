@@ -199,16 +199,19 @@ def _drop_all_tables(db: chs.Session) -> None:
         db.query(f"DROP TABLE IF EXISTS {_ident(name[0])}")
 
 
-def ingest(dataset: str) -> dict[str, int]:
+def ingest(dataset: str, db: chs.Session | None = None) -> dict[str, int]:
     """Rebuild the dataset's database from raw/ledger.csv.gz and records/; return row counts.
 
     Inputs are validated before anything is dropped, so a bad input leaves the old tables intact.
+    When an existing `db` session is supplied, it is reused and left open for the caller.
     """
     case = case_dir(dataset)
     ledger = case / "raw" / "ledger.csv.gz"
     _unzip_records_if_missing(case)
     records = {table: _parse_record_csv(path) for table, path in _record_files(case / "records").items()}
-    db = open_db(dataset)
+    owns_db = db is None
+    if db is None:
+        db = open_db(dataset)
     try:
         _check_ledger(db, ledger)
         _drop_all_tables(db)
@@ -221,4 +224,5 @@ def ingest(dataset: str) -> dict[str, int]:
             for table in ["ledger_lines", "entries", *records]
         }
     finally:
-        db.close()
+        if owns_db:
+            db.close()

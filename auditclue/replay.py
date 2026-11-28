@@ -120,9 +120,9 @@ def replay(
 
         os.environ["AUDIT_CLUE_DATA_DIR"] = str(tmp_root)
         try:
-            loaded = ingest(dataset)
             db = open_db(dataset)
             try:
+                loaded = ingest(dataset, db=db)
                 check_ingest(db, dataset, loaded)
                 normalize(db, cfg)
                 run_rules(db, cfg)

@@ -140,14 +140,13 @@ def _lifecycle_states(
                 held_by_subject[hyp_to_subj[hid]].add(en)
 
     ready_hyps: set[str] = set()
-    cleared_hyps: set[str] = set()
     strong_hyps: set[str] = set()
     if table_exists(db, "findings"):
-        for r in rows(db, "SELECT DISTINCT hypothesis_id, state FROM findings WHERE state IN ('READY_FOR_REVIEW', 'ALREADY_FOUND', 'STRONG_CANDIDATE', 'SHOWN_WRONG')"):
+        # Note: SHOWN_WRONG is person-specific in S7 and does NOT freeze the whole hypothesis as CLEARED,
+        # because a different person on the same hypothesis may still be the real culprit.
+        for r in rows(db, "SELECT DISTINCT hypothesis_id, state FROM findings WHERE state IN ('READY_FOR_REVIEW', 'ALREADY_FOUND', 'STRONG_CANDIDATE')"):
             if r["state"] in ("READY_FOR_REVIEW", "ALREADY_FOUND"):
                 ready_hyps.add(r["hypothesis_id"])
-            elif r["state"] == "SHOWN_WRONG":
-                cleared_hyps.add(r["hypothesis_id"])
             else:
                 strong_hyps.add(r["hypothesis_id"])
 
@@ -171,7 +170,7 @@ def _lifecycle_states(
         subject_counts[hid] = n_subj
         if hid in ready_hyps:
             states[hid] = "READY"
-        elif tiers[hid] == "excluded" or hid in cleared_hyps:
+        elif tiers[hid] == "excluded":
             states[hid] = "CLEARED"
         elif n_subj == 0:
             states[hid] = "OPEN"
@@ -403,7 +402,12 @@ def prioritize(
     #   first bought document already named that person in a `doc:` role of the group (resolves the 1-entry vs
     #   2-documented-cases conflict without uncontrolled snowballing)
     max_per_actor = int(params.get("max_entries_per_actor_group", 1))
-    max_per_actor_confirmed = max(max_per_actor, int(params.get("max_entries_per_actor_group_confirmed", 2)))
+    min_doc_threshold = int(cfg.actors.get("min_documented", cfg.actors.get("min_hypotheses", 2)))
+    max_per_actor_confirmed = max(
+        max_per_actor,
+        int(params.get("max_entries_per_actor_group_confirmed", min_doc_threshold)),
+        min_doc_threshold,
+    )
     eligible = {"OPEN", "GAP_OPEN"}
     persons = {p["person_id"]: p for p in rows(db, "SELECT person_id, name, employee_no FROM persons")}
     answered = set(by_person(load_feedback(dataset), persons)) if params.get("skip_answered_actors", True) else set()
@@ -433,7 +437,7 @@ def prioritize(
     held_units = [("held", h, [h]) for h in order if subject_held.get(h, 0) > 0 and tiers[h] in ("obvious", "grey")]
     # Depth-1 profile follow-up (anti-cascade: at most 1 payroll/expense entry per active candidate missing a personnel_file).
     # Unlocks former payroll accounts (`bank_change_history`) and home addresses (`personnel_file`) for suspects named on
-    # held vendor/wire documents (practice: Clara N. Merwell, Cyrus C. Halworth, Nora S. Keston) without snowballing.
+    # held vendor/wire documents without snowballing.
     profile_steps = _profile_followups(db, held, params, info, allowed_entries=allowed_entries)
     plan = _plan(db, units, held_units, held, plan_size, info, profile_steps=profile_steps, allowed_entries=allowed_entries)
     if plan:

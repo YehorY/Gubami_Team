@@ -52,34 +52,35 @@ def test_all_stages_ok_and_every_rule_active(run):
     assert {r["status"] for r in s2["metrics"]["rules"]} == {"active"}
 
 
-@pytest.mark.parametrize(
-    ("rule_id", "expected"),
-    [
-        ("self_approval", [("p-003", "E14")]),
+def test_rule_flags(run):
+    by_rule: dict[str, list[tuple[str, str]]] = {}
+    for r in query("SELECT rule_id, subject_id, entry_number FROM flags ORDER BY rule_id, subject_id, entry_number"):
+        by_rule.setdefault(r["rule_id"], []).append((r["subject_id"], r["entry_number"]))
+    expected_by_rule = {
+        "self_approval": [("p-003", "E14")],
         # E15 is above the limit too, but inside p-003's delegation window
-        ("approval_over_limit", [("p-003", "E14")]),
+        "approval_over_limit": [("p-003", "E14")],
         # the statutory wire (E17) and registered suppliers are not flagged
-        ("unregistered_payee", [("declared agency", "E16"), ("shadow agency", "E14")]),
-        ("fast_payment", [("quick supplier co", "E06")]),
+        "unregistered_payee": [("declared agency", "E16"), ("shadow agency", "E14")],
+        "fast_payment": [("quick supplier co", "E06")],
         # E07 pays an invoice settled from the opening items
-        ("payment_without_invoice", [("known supplier co", "E08")]),
+        "payment_without_invoice": [("known supplier co", "E08")],
         # E11/E13 have the same amount, but invoice 1021 was voided as a duplicate
-        ("duplicate_amount", [("known supplier co", "E09"), ("known supplier co", "E10"), ("split supplier co", "E31"), ("split supplier co", "E32")]),
+        "duplicate_amount": [("known supplier co", "E09"), ("known supplier co", "E10"), ("split supplier co", "E31"), ("split supplier co", "E32")],
         # two invoices in one week, each below the buyer's 10,000 limit, together above it
-        ("split_purchases", [("split supplier co", "E31"), ("split supplier co", "E32")]),
+        "split_purchases": [("split supplier co", "E31"), ("split supplier co", "E32")],
         # sales in the last 15 days of 2025 credited to the same customer in January
-        ("period_end_reversal", [("big customer inc", "E28"), ("big customer inc", "E33"), ("big customer inc", "E34")]),
-        ("payroll_after_final_pay", [("p-004", "E21")]),
+        "period_end_reversal": [("big customer inc", "E28"), ("big customer inc", "E33"), ("big customer inc", "E34")],
+        "payroll_after_final_pay": [("p-004", "E21")],
         # p-004 has one claim in the band, below min_claims
-        ("expense_below_second_approval", [("p-005", "E22"), ("p-005", "E23"), ("p-005", "E24")]),
-        ("sales_without_shipment", [("big customer inc", "E28"), ("big customer inc", "E33")]),
-        ("staff_paid_outside_payroll", [("p-005", "E18")]),
-        ("capitalised_from_repair_supplier", [("repair co", "E30")]),
-        ("off_cycle_payment", [("quick supplier co", "E06")]),
-    ],
-)
-def test_rule_flags(run, rule_id, expected):
-    assert flagged(rule_id) == expected
+        "expense_below_second_approval": [("p-005", "E22"), ("p-005", "E23"), ("p-005", "E24")],
+        "sales_without_shipment": [("big customer inc", "E28"), ("big customer inc", "E33")],
+        "staff_paid_outside_payroll": [("p-005", "E18")],
+        "capitalised_from_repair_supplier": [("repair co", "E30")],
+        "off_cycle_payment": [("quick supplier co", "E06")],
+    }
+    for rule_id, expected in expected_by_rule.items():
+        assert by_rule.get(rule_id, []) == expected
 
 
 def test_delegation_coverage_is_counted(run):
@@ -202,14 +203,18 @@ def findings():
 def test_s7_ready_findings_need_a_document_link_and_independent_sources(run):
     f = findings()
     ready = sorted(k for k, v in f.items() if v["state"] == "READY_FOR_REVIEW")
-    # Production strict gate (require_benefit_for_common_actor = true): only findings with all 3 components pass
-    assert ready == ["counterparty:known supplier co|p-002", "counterparty:quick supplier co|p-005", "counterparty:shadow agency|p-005"]
+    # Strict oracle-free gate:
+    # - known supplier co|p-002 has contradiction + benefit + own action/knowledge -> READY_FOR_REVIEW
+    # - shadow agency|p-005 and quick supplier co|p-005 have passive interest links with NO own action -> STRONG_CANDIDATE
+    assert ready == ["counterparty:known supplier co|p-002"]
     shadow = f["counterparty:shadow agency|p-005"]
+    assert shadow["state"] == "STRONG_CANDIDATE"
     assert shadow["basis"] == ["interested_party"]
     assert shadow["sources"] == ["document", "registry"]
     assert shadow["points"] == 12  # unregistered payee (3) + payee account is the employee's (9)
     assert shadow["transaction_ids"] == ["E14"] and shadow["document_ids"] == ["doc-a2"]
     assert "doc-a2" in shadow["reasoning"] and 50 <= len(shadow["reasoning"]) <= 4000
+    assert f["counterparty:quick supplier co|p-005"]["state"] == "STRONG_CANDIDATE"
     assert f["counterparty:quick supplier co|p-005"]["points"] == 11  # two level-1 rules capped at 2, + 9
 
 
@@ -228,11 +233,10 @@ def test_s7_gate_and_checks_explain_failures(run):
 
 def test_s7_payload_is_one_accusation_per_person(run):
     s7 = json.loads((run.path / "S7.summary.json").read_text())
-    assert s7["metrics"]["ready_persons"] == ["p-002", "p-005"]
-    payload = next(p for p in s7["metrics"]["payloads"] if p["employee_id"] == "p-005")
-    assert payload["name"] == "Dana Payee" and payload["employee_id"] == "p-005"
-    assert payload["transaction_ids"] == ["E14", "E06"]
-    assert payload["document_ids"] == ["doc-a2", "doc-a3"]
+    assert s7["metrics"]["ready_persons"] == ["p-002"]
+    payload = next(p for p in s7["metrics"]["payloads"] if p["employee_id"] == "p-002")
+    assert payload["name"] == "Bob Controller" and payload["employee_id"] == "p-002"
+    assert payload["transaction_ids"] == ["E09", "E10", "E08"]
     assert 50 <= len(payload["reasoning"]) <= 4000
     evidence = query("SELECT kind, source, level, person_id FROM evidence WHERE hypothesis_id = 'counterparty:declared agency' AND kind = 'counter'")
     assert evidence == [{"kind": "counter", "source": "registry", "level": 0, "person_id": "p-004"}]
@@ -240,12 +244,16 @@ def test_s7_payload_is_one_accusation_per_person(run):
 
 def test_s7_blocks_people_already_shown_wrong_and_scores_feedback(run):
     state = run.path.parents[1] / "state"
+    # Test with require_action_for_interest=false so p-005 has two READY findings to exercise SHOWN_WRONG + per-entry scoping,
+    # AND verify that SHOWN_WRONG on one person does NOT freeze the whole hypothesis as CLEARED in S4!
+    cfg = load_case_config("practice", S2 / "case.toml")
+    loose_interest = cfg.model_copy(update={"verify": {**cfg.verify, "require_action_for_interest": False}})
     (state / "team_accusations.json").write_text(json.dumps({"accusations": [
         {"name": "Dana Payee", "employee_id": "1005", "correct": False, "transaction_ids": ["E14"]},
         {"name": "Bob Controller", "employee_id": "p-002", "correct": True, "transaction_ids": ["E09"]},
     ]}))
     try:
-        rerun = run_pipeline("practice", ("S7",), cfg=load_case_config("practice", S2 / "case.toml"))
+        rerun = run_pipeline("practice", ("S7",), cfg=loose_interest)
         f = findings()
         assert f["counterparty:shadow agency|p-005"]["state"] == "SHOWN_WRONG"   # same entry as the wrong accusation
         assert f["counterparty:quick supplier co|p-005"]["state"] == "READY_FOR_REVIEW"  # different entries: still allowed
@@ -254,13 +262,13 @@ def test_s7_blocks_people_already_shown_wrong_and_scores_feedback(run):
         assert s7["feedback"]["wrong_people_we_would_still_send"] == ["p-005"]
         # p-002 is answered correct in this feedback: ALREADY_FOUND, so no new draft for them
         assert [p["transaction_ids"] for p in s7["payloads"]] == [["E06"]]
-        # S4 lifecycle must treat SHOWN_WRONG as CLEARED so we do not keep spending on a disproved lead
-        run_pipeline("practice", ("S4",), cfg=load_case_config("practice", S2 / "case.toml"))
+        # S4 lifecycle must NOT mark the whole hypothesis CLEARED just because one person was SHOWN_WRONG
+        run_pipeline("practice", ("S4",), cfg=loose_interest)
         lc = {r["hypothesis_id"]: r["lifecycle"] for r in query("SELECT hypothesis_id, lifecycle FROM ranking")}
-        assert lc["counterparty:shadow agency"] == "CLEARED"
+        assert lc["counterparty:shadow agency"] != "CLEARED"
     finally:
         (state / "team_accusations.json").unlink()
-        run_pipeline("practice", ("S7",), cfg=load_case_config("practice", S2 / "case.toml"))
+        run_pipeline("practice", ("S7",), cfg=cfg)
 
 
 
@@ -331,17 +339,22 @@ def test_common_actor_across_cases_of_one_scheme(run):
         run_pipeline("practice", ("S7",), cfg=cfg)
 
 
-@pytest.mark.parametrize("method", ["hybrid_topsis_wpm", "fixed_topsis", "wpm", "vikor", "wsm", "simple"])
-def test_s4_supports_all_mcda_methods_with_reliability(run, method):
+def test_s4_supports_all_mcda_methods_with_reliability(run):
+    from auditclue import s4_prioritize
+
     cfg = load_case_config("practice", S2 / "case.toml")
-    m_cfg = cfg.model_copy(update={"prioritize": {**cfg.prioritize, "method": method}})
-    rerun = run_pipeline("practice", ("S4",), cfg=m_cfg)
-    s4 = json.loads((rerun.path / "S4.summary.json").read_text())
-    assert s4["metrics"]["method"] == method
-    rows_r = query("SELECT rank, score, reliability FROM ranking ORDER BY rank")
-    assert [r["rank"] for r in rows_r] == list(range(1, 12))
-    assert all(0.0 <= r["score"] <= 1.0 for r in rows_r)
-    assert all(r["reliability"] > 0.0 for r in rows_r)
+    db = open_db("practice")
+    try:
+        for method in ("hybrid_topsis_wpm", "fixed_topsis", "wpm", "vikor", "wsm", "simple"):
+            m_cfg = cfg.model_copy(update={"prioritize": {**cfg.prioritize, "method": method}})
+            s4 = s4_prioritize.prioritize(db, m_cfg, "practice")
+            assert s4["metrics"]["method"] == method
+            rows_r = rows(db, "SELECT rank, score, reliability FROM ranking ORDER BY rank")
+            assert [r["rank"] for r in rows_r] == list(range(1, 12))
+            assert all(0.0 <= r["score"] <= 1.0 for r in rows_r)
+            assert all(r["reliability"] > 0.0 for r in rows_r)
+    finally:
+        db.close()
 
 
 def test_step2_loop_runs_and_writes_loop_summary(run):
@@ -403,9 +416,14 @@ def test_delegated_approval_respects_delegation_scope(tmp_path, monkeypatch):
     got = {f["finding_id"]: f for f in query("SELECT finding_id, basis, state FROM findings")}
     assert "approver_with_control_breach" in got["counterparty:shadow agency|p-003"]["basis"]
 
-    # Now switch delegation scope to 'standing journal' -> covers E90 too, clearing control-breach basis
+    # Now switch delegation scope to an unknown narrow scope -> whitelist must fail safe (wire STILL flagged!)
     deleg_csv = case / "records" / "delegations" / "all.csv"
-    deleg_csv.write_text(deleg_csv.read_text(encoding="utf-8").replace("period-end close", "standing journal"), encoding="utf-8")
+    deleg_csv.write_text(deleg_csv.read_text(encoding="utf-8").replace("period-end close", "quarterly tax filing"), encoding="utf-8")
+    run_pipeline("practice", cfg=cfg)
+    assert flagged("self_approval") == [("p-003", "E90")]
+
+    # Now switch delegation scope to 'standing journal' (whitelisted broad scope) -> covers E90 too, clearing control-breach basis
+    deleg_csv.write_text(deleg_csv.read_text(encoding="utf-8").replace("quarterly tax filing", "standing journal"), encoding="utf-8")
     run_pipeline("practice", cfg=cfg)
     assert flagged("self_approval") == []
     got2 = {f["finding_id"]: f for f in query("SELECT finding_id, basis, state FROM findings")}
@@ -420,8 +438,6 @@ def test_anti_cascade_lifecycle_freezes_ready_cleared_and_exhausted_subjects(run
     lc = {r["hypothesis_id"]: r["lifecycle"] for r in query("SELECT hypothesis_id, lifecycle FROM ranking")}
     # READY findings (already passed S7) and CLEARED decoys are strictly frozen
     assert lc["counterparty:known supplier co"] == "READY"
-    assert lc["counterparty:shadow agency"] == "READY"
-    assert lc["counterparty:quick supplier co"] == "READY"
     assert lc["counterparty:declared agency"] == "CLEARED"
     # p-005 had 1 held entry (E22) with an unavailable gap (poor_quality) -> GAP_OPEN (1 follow-up allowed)
     assert lc["person:p-005"] == "GAP_OPEN"
@@ -430,6 +446,47 @@ def test_anti_cascade_lifecycle_freezes_ready_cleared_and_exhausted_subjects(run
     frozen = {h for h, st in lc.items() if st in ("READY", "CLEARED", "EXHAUSTED")}
     assert not ({p["unit"] for p in paid} & frozen)
     assert "lifecycle" in s4["metrics"]
+
+
+def test_interested_party_requires_own_action_and_subject_level_action_promotes_to_ready(run):
+    """Passive registry/account interest links stay STRONG_CANDIDATE until an own action is documented
+    (including an action on another entry of the same supplier, e.g. PO/onboarding on an invoice entry)."""
+    cfg = load_case_config("practice", S2 / "case.toml")
+    f_before = findings()
+    # Quick Supplier Co has E05 (invoice) and E06 (fast payment); p-005 has spouse in registry (doc-a3) but no action yet
+    assert f_before["counterparty:quick supplier co|p-005"]["state"] == "STRONG_CANDIDATE"
+    db = open_db("practice")
+    try:
+        # Document p-005 requesting the PO on E05 (the supplier's invoice entry, not the flagged E06 payment entry!)
+        db.query("INSERT INTO documents (document_id, entry_number, kind, filename, content_type, path, on_disk) VALUES ('doc-po-q1', 'E05', 'purchase_order', 'po-q1.html', 'text/html', '', 1)")
+        db.query("INSERT INTO doc_roles VALUES ('doc-po-q1', 'E05', 'purchase_order', 'p-005', 'Dana Payee', 'Requested by')")
+    finally:
+        db.close()
+    try:
+        run_pipeline("practice", ("S7",), cfg=cfg)
+        f_after = findings()
+        assert f_after["counterparty:quick supplier co|p-005"]["state"] == "READY_FOR_REVIEW"
+        assert "doc-po-q1" in f_after["counterparty:quick supplier co|p-005"]["document_ids"]
+    finally:
+        db = open_db("practice")
+        try:
+            db.query("ALTER TABLE doc_roles DELETE WHERE document_id = 'doc-po-q1' SETTINGS mutations_sync = 1")
+            db.query("ALTER TABLE documents DELETE WHERE document_id = 'doc-po-q1' SETTINGS mutations_sync = 1")
+        finally:
+            db.close()
+        run_pipeline("practice", ("S7",), cfg=cfg)
+
+
+def test_min_documented_three_blocks_two_case_actor_group(run):
+    """Production min_documented = 3 must not grant common_actor on only 2 documented hypotheses."""
+    cfg = load_case_config("practice", S2 / "case.toml")
+    strict_actors = cfg.model_copy(update={"actors": {**cfg.actors, "min_documented": 3}})
+    try:
+        run_pipeline("practice", ("S7",), cfg=strict_actors)
+        f = findings()
+        assert "common_actor" not in f["person:p-004|p-003"]["basis"]
+    finally:
+        run_pipeline("practice", ("S7",), cfg=cfg)
 
 
 def test_s3_drops_stale_evidence_so_s2_s7_matches_s0_s7(tmp_path, monkeypatch):

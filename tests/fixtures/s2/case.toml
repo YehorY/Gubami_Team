@@ -161,6 +161,8 @@ control_roles = [
   "Billing release overridden by",
 ]
 require_benefit_for_common_actor = true
+require_action_for_interest = true
+claim_receipt_tolerance = 1.0
 # Rules whose flag on a person is itself a control breach by that person.
 control_rules = ["self_approval", "approval_over_limit"]
 max_transactions = 100   # API limits for one accusation
@@ -197,3 +199,4 @@ doc_roles = [
   "Changed by", "HR actions on the employee record:Approved by", "Manager",
 ]
 min_hypotheses = 2
+min_documented = 2

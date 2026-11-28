@@ -113,14 +113,33 @@ MESSAGES = [
 
 def test_validation_keeps_only_quotes_and_persons_found_in_the_message():
     reading = Reading.model_validate({"signals": [
+        # Packed string with one real ID and one hallucinated ID: must NEVER leak p-999!
         {"row": 0, "label": "admission", "quote": "I signed the  receipts myself",
-         "persons": ["Dana Payee (p-005)", "Hallucinated Person (p-999)"]},
+         "persons": ["Dana Payee (p-005)", "Dana (p-005) and Ghost (p-999)", "Hallucinated Person (p-999)", "Ann Clerk (p-001)"]},
         {"row": 0, "label": "pressure", "quote": "pay it immediately or else"},   # not in the text: dropped
         {"row": 1, "label": "routine", "quote": "It is in the next run."},       # routine: dropped
         {"row": 7, "label": "admission", "quote": "I signed"},                   # no such message: dropped
     ]})
     kept = validate(reading, MESSAGES)
-    assert [(s.row, s.label, s.persons) for s in kept] == [(0, "admission", ["Dana Payee (p-005)"])]
+    # p-001 is ONLY in the `to` header of row 0 -> excluded for `admission`; p-999 is hallucinated -> dropped!
+    assert len(kept) == 1
+    assert kept[0].row == 0 and kept[0].label == "admission"
+    assert all("p-999" not in p and "p-001" not in p for p in kept[0].persons)
+    assert any("p-005" in p for p in kept[0].persons)
+
+
+def test_read_pdf_catches_corrupt_internal_errors(monkeypatch, tmp_path):
+    import zlib
+    import pypdf
+
+    pdf = tmp_path / "broken.pdf"
+    pdf.write_bytes(b"%PDF-1.4 broken")
+
+    def boom(*args, **kwargs):
+        raise zlib.error("bad stream")
+
+    monkeypatch.setattr(pypdf, "PdfReader", boom)
+    assert read_pdf(pdf).status == "needs_reader"
 
 
 def test_reader_caches_answers_and_skips_without_key(tmp_path):

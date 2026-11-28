@@ -58,32 +58,20 @@ def run_pipeline(dataset: str, stages: tuple[str, ...] = STAGES, cfg: CaseConfig
     run = Run(dataset, cfg.config_hash, list(stages))
     current = None
     try:
-        db_stages = [s for s in stages if s != "S0"]
-        if "S0" in stages:
-            current = "S0"
-            loaded = ingest(dataset)  # opens and closes its own session
-            db = open_db(dataset)
-            try:
-                run.write_summary("S0", check_ingest(db, dataset, loaded))
-                for stage in db_stages:
-                    current = stage
-                    function, tables = DB_STAGES[stage]
-                    summary = function(db, cfg, dataset, live)
-                    summary["exported"] = [run.export_table(db, stage, table) for table in tables]
-                    run.write_summary(stage, summary)
-            finally:
-                db.close()
-        elif db_stages:
-            db = open_db(dataset)
-            try:
-                for stage in db_stages:
-                    current = stage
-                    function, tables = DB_STAGES[stage]
-                    summary = function(db, cfg, dataset, live)
-                    summary["exported"] = [run.export_table(db, stage, table) for table in tables]
-                    run.write_summary(stage, summary)
-            finally:
-                db.close()
+        db = open_db(dataset)
+        try:
+            for stage in stages:
+                current = stage
+                if stage == "S0":
+                    loaded = ingest(dataset, db=db)
+                    run.write_summary("S0", check_ingest(db, dataset, loaded))
+                    continue
+                function, tables = DB_STAGES[stage]
+                summary = function(db, cfg, dataset, live)
+                summary["exported"] = [run.export_table(db, stage, table) for table in tables]
+                run.write_summary(stage, summary)
+        finally:
+            db.close()
     except InvariantError as exc:
         run.write_summary(exc.stage, exc.summary)
         run.finish("failed", str(exc))
@@ -150,27 +138,19 @@ def run_loop(
     stop_reason = "max_rounds"
     current = None
     try:
-        for stage in free_stages:
-            current = stage
-            if stage == "S0":
-                loaded = ingest(dataset)
-                db = open_db(dataset)
-                try:
+        db = open_db(dataset)
+        try:
+            for stage in free_stages:
+                current = stage
+                if stage == "S0":
+                    loaded = ingest(dataset, db=db)
                     run.write_summary("S0", check_ingest(db, dataset, loaded))
-                finally:
-                    db.close()
-                continue
-            function, tables = DB_STAGES[stage]
-            db = open_db(dataset)
-            try:
+                    continue
+                function, tables = DB_STAGES[stage]
                 summary = function(db, cfg, dataset, live)
                 summary["exported"] = [run.export_table(db, stage, table) for table in tables]
                 run.write_summary(stage, summary)
-            finally:
-                db.close()
 
-        db = open_db(dataset)
-        try:
             for rd in range(1, rounds + 1):
                 if live:
                     rem_run = max(0, global_cap - total_spent)

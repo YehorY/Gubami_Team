@@ -15,6 +15,8 @@ The reader never decides anything; S6 turns fields into facts.
 import csv
 import io
 import re
+import struct
+import zlib
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 from pathlib import Path
@@ -245,7 +247,7 @@ def read_pdf(path: Path) -> ParsedDocument:
     try:
         reader = PdfReader(str(path))
         pages = [(page.extract_text(extraction_mode="layout") or "") for page in reader.pages]
-    except (PdfReadError, OSError, ValueError, KeyError, TypeError):
+    except (PdfReadError, OSError, ValueError, KeyError, TypeError, IndexError, AttributeError, zlib.error, struct.error, UnicodeDecodeError):
         return ParsedDocument(status="needs_reader")
 
     return _parse_pdf_pages(pages)

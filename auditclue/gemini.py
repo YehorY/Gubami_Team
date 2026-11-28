@@ -67,18 +67,30 @@ def validate(reading: Reading, messages: list[dict]) -> list[Signal]:
         quote = _squash(s.quote)
         if not (quote and quote in body):
             continue
-        haystack = _squash(" ".join(str(msg.get(k, "")) for k in ("from", "to", "subject", "body")))
+        # For self-incriminating / directive labels, never blame a passive `to` recipient unless mentioned in from/subject/body
+        fields_to_check = ("from", "subject", "body") if s.label in ("admission", "concealment", "bypass_instruction") else ("from", "to", "subject", "body")
+        haystack = _squash(" ".join(str(msg.get(k, "")) for k in fields_to_check))
         valid_ids = set(PERSON_ID_RE.findall(haystack))
-        verified_persons = []
+        verified_persons: list[str] = []
+        seen_persons: set[str] = set()
         for p in s.persons:
             pids = PERSON_ID_RE.findall(str(p))
             if pids:
-                if any(pid in valid_ids for pid in pids):
-                    verified_persons.append(p)
+                if len(pids) == 1:
+                    if pids[0] in valid_ids and p not in seen_persons:
+                        verified_persons.append(p)
+                        seen_persons.add(p)
+                else:
+                    # Multiple IDs packed into one string: emit ONLY individually verified IDs (never leak a hallucinated ID)
+                    for pid in pids:
+                        if pid in valid_ids and pid not in seen_persons:
+                            verified_persons.append(pid)
+                            seen_persons.add(pid)
             else:
                 name_sq = _squash(str(p))
-                if name_sq and name_sq in haystack:
+                if name_sq and name_sq in haystack and p not in seen_persons:
                     verified_persons.append(p)
+                    seen_persons.add(p)
         kept.append(s.model_copy(update={"persons": verified_persons}))
     return kept
 
