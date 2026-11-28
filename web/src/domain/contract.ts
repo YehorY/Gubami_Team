@@ -145,6 +145,10 @@ export interface Hypothesis {
   policy_refs: string[];
   /** Evidence ids of this hypothesis that cite a disclosure or delegation record. */
   disclosure_refs?: string[];
+  /** Task 25: 1…n, conclusions first (topsis_score is 0 on decided hypotheses). */
+  display_order?: number;
+  /** Task 25: one plain sentence per scheme value. */
+  scheme_description?: string;
   delegation_refs?: string[];
 }
 
@@ -192,6 +196,29 @@ export interface Finding {
   promoted?: true | null;
   missing_elements?: string[] | null;
   promotion?: { promoted_by: string; reason: string; at: string; case_fingerprint: string } | null;
+  /** Task 25: how serious this one case is. */
+  severity?: CaseSeverity | null;
+}
+
+/** Task 25 (`findings[].severity`, `candidates[].severity`), computed by the adapter; no LLM. */
+export interface CaseSeverity {
+  documented_amount: number;
+  documented_entries: string[];
+  extent_amount?: number;
+  extent_entries?: string[];
+  gain_to_person?: number;
+  gain_basis?: string;
+  exposure?: number;
+  exposure_entry_count?: number;
+  period_first?: string | null;
+  period_last?: string | null;
+  entry_count?: number;
+  band: "low" | "medium" | "high" | "very_high" | string;
+  band_basis?: string;
+  scale_source?: string;
+  median_entry?: number;
+  approval_limit?: number;
+  sentence: string;
 }
 
 export interface FindingAuthorization {
@@ -214,6 +241,8 @@ export interface Candidate {
   refusals: string[];
   promotable: boolean;
   promoted: boolean;
+  /** Task 25. */
+  severity?: CaseSeverity | null;
   /** API overlay: the standing promotion; `current: false` means the evidence changed and it lapsed. */
   promotion?: {
     promoted_by: string;
@@ -263,8 +292,12 @@ export interface Snapshot {
     unit: string;
     cap: number;
     spent: number;
-    floor: number;
-    control_reserved: number;
+    /** Optional since task 25: absent when the number of people to find is not known; never 0. */
+    floor?: number | null;
+    /** Optional since task 25: absent when no control sample is reserved. */
+    control_reserved?: number | null;
+    /** Task 25: the organisers' metered total, next to our own `spent`. */
+    metered_units?: number | null;
     control_spent: number;
   };
   stage0: {
@@ -273,6 +306,9 @@ export interface Snapshot {
     parse_rate_by_source: Record<string, number>;
     active_rules: string[];
     disabled_rules: { rule_id: string; missing: string[] }[];
+    /** Task 25: the literal "chDB, embedded ClickHouse". */
+    engine?: string;
+    timings_seconds?: Record<string, number>;
   };
   policies: Policy[];
   nodes: GraphNode[];

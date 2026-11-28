@@ -153,13 +153,20 @@ export function Header({ snapshot, backend, view, onView, onOpenTray }: Props) {
 
         <div className="flex-1" />
         {/* What the run has paid, always beside what it has found. */}
-        <div className="flex flex-col items-end" title={`Fewest possible ${budget.floor} · our ceiling ${budget.cap}`}>
-          <Caps>Units spent</Caps>
+        <div
+          className="flex flex-col items-end"
+          title={`Our count ${budget.spent}${budget.metered_units != null ? ` · metered by the organisers ${budget.metered_units}` : ""}${
+            budget.floor != null ? ` · fewest possible ${budget.floor}` : ""
+          } · our ceiling ${budget.cap}`}
+        >
+          <Caps>{budget.metered_units != null ? "Units metered" : "Units spent"}</Caps>
           <span className="text-base font-semibold">
-            <span className="font-mono">{budget.spent}</span>
+            {/* The organisers' metered figure is the one that counts; ours only when they gave none. */}
+            <span className="font-mono">{budget.metered_units ?? budget.spent}</span>
             <span className="text-sm font-normal text-ink3">
               {" "}
-              of {budget.cap} · floor {budget.floor}
+              of {budget.cap}
+              {budget.floor != null ? ` · floor ${budget.floor}` : ""}
             </span>
           </span>
         </div>
@@ -205,15 +212,26 @@ export function Header({ snapshot, backend, view, onView, onOpenTray }: Props) {
               <span className="font-mono font-semibold">{budget.spent}</span>
             </div>
             <div className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-0.5 text-ink2">
-              <span>Fewest possible: one per accusation</span>
-              <span className="font-mono">{budget.floor}</span>
+              {budget.metered_units != null && (
+                <>
+                  <span>Metered by the organisers</span>
+                  <span className="font-mono">{budget.metered_units}</span>
+                </>
+              )}
+              {budget.floor != null && (
+                <>
+                  <span>Fewest possible: one per accusation</span>
+                  <span className="font-mono">{budget.floor}</span>
+                </>
+              )}
               <span>Our own ceiling</span>
               <span className="font-mono">{budget.cap}</span>
-              {(budget.control_reserved > 0 || budget.control_spent > 0) && (
+              {((budget.control_reserved ?? 0) > 0 || budget.control_spent > 0) && (
                 <>
                   <span>Control requests on unflagged entries</span>
                   <span className="font-mono">
-                    {budget.control_spent} of {budget.control_reserved}
+                    {budget.control_spent}
+                    {budget.control_reserved != null ? ` of ${budget.control_reserved}` : ""}
                   </span>
                 </>
               )}

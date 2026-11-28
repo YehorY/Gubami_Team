@@ -56,6 +56,32 @@ export interface RevokeRequest {
   reason: string;
 }
 
+/** `GET /research/schemes/{scheme}` (task 29): background from web research; it never changes a case. */
+export interface SchemeBrief {
+  scheme: string;
+  cluster_id?: string;
+  title: string;
+  description: string;
+  ledger_signals: { text: string; sourced: boolean }[];
+  documents: string[];
+  free_records?: string[];
+  innocent_lookalikes: string[];
+  sources: { title: string; url: string }[];
+  practice?: string | null;
+  related: { cluster_id: string; title: string }[];
+  basis?: string;
+}
+
+/** `200` from `POST /research/lookup`; a blocked query is `400 unsafe_query` (an ApiError). */
+export interface LookupResult {
+  query: string;
+  check: { result: "passed" | string; rule: string | null };
+  cached: boolean;
+  results: { title: string; url: string; snippet: string }[];
+  summary: string | null;
+  notice: string;
+}
+
 /** Everything the UI needs from the investigation backend (contract §5 and API_CONTRACT.md). */
 export interface Backend {
   kind: "mock" | "live" | "snapshot";
@@ -76,6 +102,10 @@ export interface Backend {
   /** Records an auditor's promotion of a strong candidate. Sends nothing and authorises nothing. */
   promote(hypothesisId: string, body: PromoteRequest): Promise<{ notice?: string }>;
   revokePromotion(hypothesisId: string, body: RevokeRequest): Promise<void>;
+  /** The scheme brief, or null when there is none (404) or this backend has no research. */
+  schemeBrief(scheme: string): Promise<SchemeBrief | null>;
+  /** A generic web lookup behind the server's case-name firewall. Never prefilled from the case. */
+  researchLookup(description: string): Promise<LookupResult>;
   /** Where the browser can open a cached document, or null if it cannot. */
   documentUrl(viewUrl: string | undefined): string | null;
   /**
@@ -245,6 +275,17 @@ export function createHttpBackend(base: string, token: string | null = null): Ba
     async revokePromotion(hypothesisId, body) {
       await json("POST", `/candidates/${encodeURIComponent(hypothesisId)}/promotion/revoke`, body);
     },
+    async schemeBrief(scheme) {
+      try {
+        return (await (await request(`${root}/research/schemes/${encodeURIComponent(scheme)}`)).json()) as SchemeBrief;
+      } catch (e) {
+        if (e instanceof ApiError && e.status === 404) return null;
+        throw e;
+      }
+    },
+    async researchLookup(description) {
+      return (await (await json("POST", "/research/lookup", { description })).json()) as LookupResult;
+    },
     documentUrl: (viewUrl) => (viewUrl && /^\/(?![/\\])/.test(viewUrl) ? root + viewUrl : null),
     fetchDocument: async (viewUrl) => (await request(root + checkViewUrl(viewUrl))).blob(),
   };
@@ -287,6 +328,8 @@ export function createSnapshotBackend(
     withdraw: readOnly,
     promote: readOnly,
     revokePromotion: readOnly,
+    schemeBrief: async () => null,
+    researchLookup: readOnly,
     documentUrl: (viewUrl) => (documentsBase && viewUrl ? documentsBase + viewUrl : null),
     async fetchDocument(viewUrl) {
       if (!documentsBase) throw new Error("This snapshot comes without its files.");
@@ -294,6 +337,27 @@ export function createSnapshotBackend(
     },
   };
 }
+
+/** Sample briefs for the mock: invented wording, no real sources. */
+const MOCK_BRIEFS: Record<string, SchemeBrief> = {
+  phantom_supplier: {
+    scheme: "phantom_supplier",
+    cluster_id: "fictitious_vendor",
+    title: "Paying a supplier that does not exist",
+    description: "Invoices from a supplier set up by someone inside, paid into an account they control.",
+    ledger_signals: [
+      { text: "A supplier paid often but missing from the approved supplier list", sourced: true },
+      { text: "Supplier bank details equal an employee's payroll account", sourced: false },
+    ],
+    documents: ["payee_setup", "invoice"],
+    free_records: ["supplier list", "staff directory"],
+    innocent_lookalikes: ["A new supplier onboarded in a hurry whose master record lags behind"],
+    sources: [{ title: "Sample source (mock data)", url: "https://example.org/sample-brief" }],
+    practice: "mock data",
+    related: [],
+    basis: "Mock data: invented for the sample board. A live backend serves the team's reviewed research.",
+  },
+};
 
 /** A stand-in for the server's approval hash: any change to the payload changes it. Mock only. */
 export function mockFingerprint(f: Pick<Finding, "hypothesis_id" | "person_id" | "accusation">): string {
@@ -512,6 +576,39 @@ export function createMockBackend(
       c!.promoted = false;
       snapshot.findings = snapshot.findings.filter((f) => !(f.hypothesis_id === hypothesisId && f.person_id === body.person_id));
       setState(hypothesisId, body.person_id, "SUSPICION");
+    },
+    async schemeBrief(scheme) {
+      return MOCK_BRIEFS[scheme] ?? null;
+    },
+    async researchLookup(description) {
+      // The server's firewall, reduced: a word of a name on the board, or an identifying number, blocks it.
+      const text = description.replace(/\s+/g, " ").trim();
+      if (!text || text.length > 300) fail(422, "invalid_request", "Describe the pattern in 1 to 300 characters.");
+      const names = [snapshot.labels.company, ...snapshot.nodes.map((n) => n.label ?? "")]
+        .flatMap((l) => l.toLowerCase().split(/[^a-z]+/))
+        .filter((w) => w.length > 3 && !["supply", "staffing", "realty", "freight", "tooling", "employee"].includes(w));
+      if (text.toLowerCase().split(/[^a-z]+/).some((w) => names.includes(w))) {
+        fail(400, "unsafe_query", "query contains a name from the case; describe the finding generically. Nothing was searched.", {
+          rule: "case_name",
+        });
+      }
+      if (/\d{4,}/.test(text) && !/\b(19|20)\d\d\b/.test(text)) {
+        fail(400, "unsafe_query", "query contains a number that could identify something. Nothing was searched.", { rule: "number" });
+      }
+      return {
+        query: `${text} fraud scheme red flags`,
+        check: { result: "passed", rule: null },
+        cached: false,
+        results: [
+          {
+            title: "Sample result (mock data, nothing was searched)",
+            url: "https://example.org/sample",
+            snippet: "The mock backend does not search the web. A live backend answers with up to five sources here.",
+          },
+        ],
+        summary: null,
+        notice: "Mock data: nothing was searched. A live lookup changes no case and no one's status.",
+      };
     },
     documentUrl: () => null,
     async fetchDocument(viewUrl) {

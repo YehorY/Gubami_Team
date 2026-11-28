@@ -15,6 +15,7 @@ import {
   stateLine,
 } from "@/domain/view";
 import { CandidateCard } from "./Candidates";
+import { LookupBox, SchemeBriefDrawer } from "./Research";
 import { Caps, docStatus, HintMark, SectionTitle, StateChip, type ViewerTarget } from "./ui";
 
 export interface PanelActions {
@@ -70,7 +71,8 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
     ...h.counter_evidence,
     ...h.supporting_evidence.filter((e) => flagged.has(e.evidence_id)),
   ];
-  const description = schemeDescription(h.scheme);
+  // The backend's own sentence (task 25) wins over the local table.
+  const description = h.scheme_description ?? schemeDescription(h.scheme);
 
   return (
     <section aria-label="Case" className="flex min-h-0 min-w-0 flex-1 flex-col bg-bg">
@@ -95,6 +97,7 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
             <strong className="font-semibold text-ink first-letter:uppercase inline-block">{humanize(h.scheme)}</strong>
             {description ? `. ${description}` : ""}
           </p>
+          <SchemeBriefDrawer backend={backend} scheme={h.scheme} />
           <div className="flex flex-wrap items-start gap-x-10 gap-y-2">
             <dl className="contents">
               <Num value={money(h.severity.suspected_exposure, currency)} label="suspected exposure" />
@@ -176,6 +179,8 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
               empty="Nothing found that speaks against this hypothesis."
             />
           </section>
+
+          {backend.kind !== "snapshot" && <LookupBox backend={backend} />}
 
           {(h.gaps.length > 0 || policies.length > 0) && (
             <section className="flex flex-col gap-2">
