@@ -1,0 +1,142 @@
+# Case config for the S2-S4 fixture: the practice patterns that the fixture ledger uses, all rules on.
+[checks]
+min_parse_rate = 0.95
+
+[[normalize.patterns]]
+id = "ap_void_duplicate"
+source = "Accounts Payable"
+kind = "supplier"
+regex = '^Void duplicate entry - (?P<subject>.+?) inv (?P<invoice>\S+)$'
+
+[[normalize.patterns]]
+id = "ap_invoice"
+source = "Accounts Payable"
+kind = "supplier"
+regex = '^(?P<subject>.+?) inv (?P<invoice>\S+)$'
+
+[[normalize.patterns]]
+id = "ap_payment"
+source = "Cash Disbursements"
+kind = "supplier"
+regex = '^AP pymt - (?P<subject>.+?) inv (?P<invoice>\S+)$'
+
+[[normalize.patterns]]
+id = "sales_invoice"
+source = "Sales"
+kind = "customer"
+regex = '^(?P<subject>.+?) inv (?P<invoice>\S+) SR (?P<rep_no>\d+)$'
+
+[[normalize.patterns]]
+id = "payroll"
+source = "Payroll"
+kind = "employee"
+regex = '^Payroll (?P<ref>\d{4}-\d{2}) employee (?P<employee_no>\d+)'
+
+[[normalize.patterns]]
+id = "expense_claim"
+source = "Expense Claims"
+kind = "employee"
+regex = '^Expense claim (?P<invoice>EC-\d+) employee (?P<employee_no>\d+)$'
+
+[[normalize.patterns]]
+id = "general_internal"
+source = "General"
+kind = "internal"
+regex = '^Accrual - '
+
+[[normalize.patterns]]
+id = "general_wire"
+source = "General"
+kind = "payee"
+regex = '^Wire payment - (?P<subject>.+?) (?P<ref>per agreement|sales tax|relocation allowance)$'
+
+[[normalize.patterns]]
+id = "inventory_cogs"
+source = "Inventory"
+kind = "internal"
+regex = '^Cost of goods sold relief on shipment (?P<ref>DN-\d+) for (?P<invoice>INV-\d+)$'
+
+[policies.payment_run_weekdays]
+value = ["Tuesday", "Thursday"]
+ref = "fixture"
+[policies.expense_second_approval_from]
+value = 500.0
+ref = "fixture"
+[policies.goods_revenue_on_shipment]
+value = "yes"
+ref = "fixture"
+
+[rules.self_approval]
+[rules.approval_over_limit]
+[rules.unregistered_payee]
+statutory_refs = ["sales tax"]
+[rules.fast_payment]
+invoice_patterns = ["ap_invoice"]
+payment_patterns = ["ap_payment"]
+quantile = 0.0
+[rules.payment_without_invoice]
+invoice_patterns = ["ap_invoice"]
+payment_patterns = ["ap_payment"]
+[rules.duplicate_amount]
+invoice_patterns = ["ap_invoice"]
+void_patterns = ["ap_void_duplicate"]
+window_days = 30
+[rules.payroll_after_final_pay]
+payroll_patterns = ["payroll"]
+final_markers = ["final pay", "severance"]
+[rules.payroll_new_hire]
+payroll_patterns = ["payroll"]
+final_markers = ["final pay", "severance"]
+[rules.expense_below_second_approval]
+claim_patterns = ["expense_claim"]
+band_share = 0.9
+min_claims = 3
+[rules.sales_without_shipment]
+sales_patterns = ["sales_invoice"]
+shipment_patterns = ["inventory_cogs"]
+goods_account_like = "%Product sales%"
+[rules.staff_paid_outside_payroll]
+[rules.off_cycle_payment]
+payment_patterns = ["ap_payment"]
+[rules.capitalised_from_repair_supplier]
+asset_account_like = "%FIXED ASSET%"
+repair_account_like = "%REPAIRS%"
+invoice_patterns = ["ap_invoice"]
+
+[prioritize]
+plan_size = 3
+horizon = 9
+
+[acquire]
+unit_cap = 0
+
+[read]
+gemini_model = "fixture-model"
+gemini_kinds = ["entry_correspondence"]
+links = [
+  {kind = "personnel_file", type = "account", value = "Payroll account", name = "Employee", party = "staff"},
+  {kind = "personnel_file", type = "address", value = "Home address", name = "Employee", party = "staff"},
+  {kind = "personnel_file", type = "address", value = "Emergency contacts and household:Address", name = "Employee", party = "household"},
+  {kind = "payee_setup", type = "account", value = "Account", name = "Payee name as keyed", party = "payee"},
+  {kind = "vendor_master", type = "account", value = "table1:Remittance account", name = "table1:Name", party = "payee"},
+  {kind = "vendor_master", type = "address", value = "table1:Registered address", name = "table1:Name", party = "payee"},
+]
+[read.registry]
+kind = "registry_extract"
+entity = "Entity"
+people_sections = ["Shareholders"]
+people_field = "Name"
+
+# --- Verification (S7) -------------------------------------------------------------------------------
+[verify]
+# Document fields that record a control being bypassed: naming someone here is a documented control breach.
+control_roles = [
+  "Duplicate check overridden by",
+  "Beneficiary account keyed manually by",
+  "Billing release overridden by",
+  "Account entered on that payment by",
+]
+# Rules whose flag on a person is itself a control breach by that person.
+control_rules = ["self_approval", "approval_over_limit"]
+max_transactions = 100   # API limits for one accusation
+max_documents = 20

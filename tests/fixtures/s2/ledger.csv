@@ -1,0 +1,61 @@
+Entry number,Line,Line ID,Parent line ID,Posting date,Source,Document number,Memo,Account,Debit,Credit,Preparer,Approver,Status,Company,Company code,Preparer ID,Approver ID
+E01,1,L-001,L-001,01/07/2025,Accounts Payable,E01,Known Supplier Co inv 1001,OFFICE 001 Office,100.00,,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E01,2,L-002,L-002,01/07/2025,Accounts Payable,E01,Known Supplier Co inv 1001,AP 001 Accounts payable,,100.00,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E02,1,L-003,L-003,02/06/2025,Cash Disbursements,E02,AP pymt - Known Supplier Co inv 1001,AP 001 Accounts payable,100.00,,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E02,2,L-004,L-004,02/06/2025,Cash Disbursements,E02,AP pymt - Known Supplier Co inv 1001,CASH 001 Cash,,100.00,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E03,1,L-005,L-005,01/14/2025,Accounts Payable,E03,Known Supplier Co inv 1002,OFFICE 001 Office,200.00,,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E03,2,L-006,L-006,01/14/2025,Accounts Payable,E03,Known Supplier Co inv 1002,AP 001 Accounts payable,,200.00,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E04,1,L-007,L-007,02/13/2025,Cash Disbursements,E04,AP pymt - Known Supplier Co inv 1002,AP 001 Accounts payable,200.00,,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E04,2,L-008,L-008,02/13/2025,Cash Disbursements,E04,AP pymt - Known Supplier Co inv 1002,CASH 001 Cash,,200.00,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E05,1,L-009,L-009,03/04/2025,Accounts Payable,E05,Quick Supplier Co inv Q-1,OFFICE 001 Office,300.00,,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E05,2,L-010,L-010,03/04/2025,Accounts Payable,E05,Quick Supplier Co inv Q-1,AP 001 Accounts payable,,300.00,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E06,1,L-011,L-011,03/05/2025,Cash Disbursements,E06,AP pymt - Quick Supplier Co inv Q-1,AP 001 Accounts payable,300.00,,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E06,2,L-012,L-012,03/05/2025,Cash Disbursements,E06,AP pymt - Quick Supplier Co inv Q-1,CASH 001 Cash,,300.00,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E07,1,L-013,L-013,01/09/2025,Cash Disbursements,E07,AP pymt - Known Supplier Co inv OLD-1,AP 001 Accounts payable,50.00,,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E07,2,L-014,L-014,01/09/2025,Cash Disbursements,E07,AP pymt - Known Supplier Co inv OLD-1,CASH 001 Cash,,50.00,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E08,1,L-015,L-015,01/16/2025,Cash Disbursements,E08,AP pymt - Known Supplier Co inv GHOST-1,AP 001 Accounts payable,70.00,,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E08,2,L-016,L-016,01/16/2025,Cash Disbursements,E08,AP pymt - Known Supplier Co inv GHOST-1,CASH 001 Cash,,70.00,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E09,1,L-017,L-017,04/01/2025,Accounts Payable,E09,Known Supplier Co inv 1010,OFFICE 001 Office,999.99,,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E09,2,L-018,L-018,04/01/2025,Accounts Payable,E09,Known Supplier Co inv 1010,AP 001 Accounts payable,,999.99,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E10,1,L-019,L-019,04/10/2025,Accounts Payable,E10,Known Supplier Co inv 1011,OFFICE 001 Office,999.99,,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E10,2,L-020,L-020,04/10/2025,Accounts Payable,E10,Known Supplier Co inv 1011,AP 001 Accounts payable,,999.99,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E11,1,L-021,L-021,05/01/2025,Accounts Payable,E11,Known Supplier Co inv 1020,OFFICE 001 Office,555.55,,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E11,2,L-022,L-022,05/01/2025,Accounts Payable,E11,Known Supplier Co inv 1020,AP 001 Accounts payable,,555.55,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E12,1,L-023,L-023,05/03/2025,Accounts Payable,E12,Void duplicate entry - Known Supplier Co inv 1021,AP 001 Accounts payable,555.55,,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E12,2,L-024,L-024,05/03/2025,Accounts Payable,E12,Void duplicate entry - Known Supplier Co inv 1021,OFFICE 001 Office,,555.55,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E13,1,L-025,L-025,05/02/2025,Accounts Payable,E13,Known Supplier Co inv 1021,OFFICE 001 Office,555.55,,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E13,2,L-026,L-026,05/02/2025,Accounts Payable,E13,Known Supplier Co inv 1021,AP 001 Accounts payable,,555.55,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E14,1,L-027,L-027,02/10/2025,General,E14,Wire payment - Shadow Agency per agreement,PROF FEES 001 Professional fees,5000.00,,Gil Ledger,Gil Ledger,posted,"Example Co, Inc.",EX1,p-003,p-003
+E14,2,L-028,L-028,02/10/2025,General,E14,Wire payment - Shadow Agency per agreement,CASH 001 Cash,,5000.00,Gil Ledger,Gil Ledger,posted,"Example Co, Inc.",EX1,p-003,p-003
+E15,1,L-029,L-029,01/30/2025,General,E15,Accrual - rent 2025-01,RENT 001 Rent,800.00,,Ann Clerk,Gil Ledger,posted,"Example Co, Inc.",EX1,p-001,p-003
+E15,2,L-030,L-030,01/30/2025,General,E15,Accrual - rent 2025-01,ACCRUED 001 Accrued,,800.00,Ann Clerk,Gil Ledger,posted,"Example Co, Inc.",EX1,p-001,p-003
+E16,1,L-031,L-031,02/11/2025,General,E16,Wire payment - Declared Agency per agreement,PROF FEES 001 Professional fees,400.00,,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E16,2,L-032,L-032,02/11/2025,General,E16,Wire payment - Declared Agency per agreement,CASH 001 Cash,,400.00,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E17,1,L-033,L-033,02/12/2025,General,E17,Wire payment - State Tax Office sales tax,SALES TAX 001 Sales tax payable,1000.00,,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E17,2,L-034,L-034,02/12/2025,General,E17,Wire payment - State Tax Office sales tax,CASH 001 Cash,,1000.00,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E18,1,L-035,L-035,02/13/2025,General,E18,Wire payment - Dana Payee relocation allowance,TRAVEL 001 Travel,300.00,,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E18,2,L-036,L-036,02/13/2025,General,E18,Wire payment - Dana Payee relocation allowance,CASH 001 Cash,,300.00,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E19,1,L-037,L-037,01/31/2025,Payroll,E19,Payroll 2025-01 employee 1004,WAGES 001 Wages,1000.00,,SYSTEM,,posted,"Example Co, Inc.",EX1,,
+E19,2,L-038,L-038,01/31/2025,Payroll,E19,Payroll 2025-01 employee 1004,CASH 002 Payroll bank,,1000.00,SYSTEM,,posted,"Example Co, Inc.",EX1,,
+E20,1,L-039,L-039,02/28/2025,Payroll,E20,Payroll 2025-02 employee 1004 final pay,WAGES 001 Wages,1000.00,,SYSTEM,,posted,"Example Co, Inc.",EX1,,
+E20,2,L-040,L-040,02/28/2025,Payroll,E20,Payroll 2025-02 employee 1004 final pay,CASH 002 Payroll bank,,1000.00,SYSTEM,,posted,"Example Co, Inc.",EX1,,
+E21,1,L-041,L-041,03/31/2025,Payroll,E21,Payroll 2025-03 employee 1004,WAGES 001 Wages,1000.00,,SYSTEM,,posted,"Example Co, Inc.",EX1,,
+E21,2,L-042,L-042,03/31/2025,Payroll,E21,Payroll 2025-03 employee 1004,CASH 002 Payroll bank,,1000.00,SYSTEM,,posted,"Example Co, Inc.",EX1,,
+E22,1,L-043,L-043,01/20/2025,Expense Claims,E22,Expense claim EC-1 employee 1005,TRAVEL 001 Travel,460.00,,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E22,2,L-044,L-044,01/20/2025,Expense Claims,E22,Expense claim EC-1 employee 1005,CASH 001 Cash,,460.00,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E23,1,L-045,L-045,02/20/2025,Expense Claims,E23,Expense claim EC-2 employee 1005,TRAVEL 001 Travel,470.00,,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E23,2,L-046,L-046,02/20/2025,Expense Claims,E23,Expense claim EC-2 employee 1005,CASH 001 Cash,,470.00,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E24,1,L-047,L-047,03/20/2025,Expense Claims,E24,Expense claim EC-3 employee 1005,TRAVEL 001 Travel,480.00,,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E24,2,L-048,L-048,03/20/2025,Expense Claims,E24,Expense claim EC-3 employee 1005,CASH 001 Cash,,480.00,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E25,1,L-049,L-049,03/21/2025,Expense Claims,E25,Expense claim EC-4 employee 1004,TRAVEL 001 Travel,460.00,,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E25,2,L-050,L-050,03/21/2025,Expense Claims,E25,Expense claim EC-4 employee 1004,CASH 001 Cash,,460.00,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E26,1,L-051,L-051,06/02/2025,Sales,E26,Big Customer Inc inv INV-1 SR 1002,AR 001 Accounts receivable,1000.00,,SYSTEM,,posted,"Example Co, Inc.",EX1,,
+E26,2,L-052,L-052,06/02/2025,Sales,E26,Big Customer Inc inv INV-1 SR 1002,SERVICE REVENUE 001 Product sales,,1000.00,SYSTEM,,posted,"Example Co, Inc.",EX1,,
+E27,1,L-053,L-053,06/02/2025,Inventory,E27,Cost of goods sold relief on shipment DN-1 for INV-1,COGS 001 Cost of goods sold,600.00,,SYSTEM,,posted,"Example Co, Inc.",EX1,,
+E27,2,L-054,L-054,06/02/2025,Inventory,E27,Cost of goods sold relief on shipment DN-1 for INV-1,INVENTORY 001 Inventory,,600.00,SYSTEM,,posted,"Example Co, Inc.",EX1,,
+E28,1,L-055,L-055,12/30/2025,Sales,E28,Big Customer Inc inv INV-2 SR 1002,AR 001 Accounts receivable,2000.00,,SYSTEM,,posted,"Example Co, Inc.",EX1,,
+E28,2,L-056,L-056,12/30/2025,Sales,E28,Big Customer Inc inv INV-2 SR 1002,SERVICE REVENUE 001 Product sales,,2000.00,SYSTEM,,posted,"Example Co, Inc.",EX1,,
+E29,1,L-057,L-057,07/01/2025,Accounts Payable,E29,Repair Co inv R-1,REPAIRS 001 Repairs and maintenance,100.00,,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E29,2,L-058,L-058,07/01/2025,Accounts Payable,E29,Repair Co inv R-1,AP 001 Accounts payable,,100.00,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E30,1,L-059,L-059,07/08/2025,Accounts Payable,E30,Repair Co inv R-2,FIXED ASSET 001 Property and equipment,5000.00,,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
+E30,2,L-060,L-060,07/08/2025,Accounts Payable,E30,Repair Co inv R-2,AP 001 Accounts payable,,5000.00,Ann Clerk,Bob Controller,posted,"Example Co, Inc.",EX1,p-001,p-002
