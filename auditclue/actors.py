@@ -48,6 +48,7 @@ def build_actor_groups(db: chs.Session, cfg: CaseConfig) -> list[dict]:
     ledger_roles = [r for r in p.get("ledger_roles", ["approver"]) if r != "preparer"]
     doc_roles = p.get("doc_roles", [])
     least = int(p.get("min_hypotheses", 2))
+    min_documented = int(p.get("min_documented", least))
     min_coverage = float(p.get("min_coverage", 0.6))
     dominance = float(p.get("dominance", 1.5))
     min_lift = float(p.get("min_lift", 2.0))
@@ -96,7 +97,7 @@ def build_actor_groups(db: chs.Session, cfg: CaseConfig) -> list[dict]:
             runner_up = max((len(v) for q, v in ranked if q != pid), default=0)
             coverage = len(hs) / len(documented) if documented else 0.0
             if source_of[role] == "document":
-                ok, why = coverage >= min_coverage and len(hs) >= dominance * runner_up, \
+                ok, why = len(documented) >= min_documented and coverage >= min_coverage and len(hs) >= dominance * runner_up, \
                     f"{role[4:]} on {len(hs)}/{len(documented)} documented cases (runner-up {runner_up})"
             else:
                 lf = lift.get((sch, pid, role), 0.0)

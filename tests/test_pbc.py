@@ -140,6 +140,21 @@ def test_unit_cap_blocks_before_sending():
     assert gw.units_used() == 0
 
 
+def test_total_cap_enforces_cumulative_limit_across_runs():
+    api = FakeApi()
+    gw1 = gateway(api, unit_cap=5, total_cap=2)
+    gw1.request(["GJ-1", "GJ-2"])
+    assert gw1.units_used() == 2
+
+    # Second gateway instance (new run) sees cumulative 2 units in pbc.jsonl and refuses GJ-3
+    api.calls.clear()
+    gw2 = gateway(api, unit_cap=5, total_cap=2)
+    with pytest.raises(UnitCapExceeded, match="cumulative total cap"):
+        gw2.request(["GJ-3"])
+    assert api.calls == []
+    assert gw2.units_used() == 2
+
+
 def test_dry_run_sends_nothing(data_dir):
     api = FakeApi()
     gw = gateway(api, dry_run=True)

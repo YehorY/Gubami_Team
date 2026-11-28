@@ -50,6 +50,18 @@ def _safe_filename(name: str) -> str:
     return cleaned or "document"
 
 
+def logged_units_used(dataset: str) -> int:
+    """Cumulative PBC units recorded in `data/<dataset>/state/pbc.jsonl` across all runs."""
+    log_path = case_dir(dataset) / "state" / "pbc.jsonl"
+    if not log_path.is_file():
+        return 0
+    return sum(
+        int(json.loads(line).get("units", 0))
+        for line in log_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    )
+
+
 class PbcGateway:
     """Cached, capped access to `/api/<dataset>/pbc`.
 
@@ -62,12 +74,14 @@ class PbcGateway:
         settings: Settings,
         *,
         unit_cap: int,
+        total_cap: int | None = None,
         dry_run: bool = False,
         allow_final: bool = False,
         transport: httpx.BaseTransport | None = None,
     ):
         self.dataset = dataset
         self.unit_cap = unit_cap
+        self.total_cap = total_cap
         self.dry_run = dry_run
         self.allow_final = allow_final
         self.would_send: list[str] = []  # IDs a dry run would have requested
@@ -154,6 +168,11 @@ class PbcGateway:
                 raise UnitCapExceeded(
                     f"{len(new)} new ID(s) would bring this run to {self._spent + len(new)} units, "
                     f"over the cap of {self.unit_cap}; nothing was sent"
+                )
+            if self.total_cap is not None and self.units_used() + len(new) > self.total_cap:
+                raise UnitCapExceeded(
+                    f"{len(new)} new ID(s) would bring total dataset spend to {self.units_used() + len(new)} units, "
+                    f"over the cumulative total cap of {self.total_cap}; nothing was sent"
                 )
             if self.dry_run:
                 self.would_send.extend(entry_id for entry_id in new if entry_id not in self.would_send)

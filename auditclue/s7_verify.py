@@ -45,8 +45,8 @@ CONTRADICTION_FIELDS = {
     "account", "address", "registry", "off_master_account", "claim_above_receipt",
     "price_above_standard", "short_po_terms", "no_manager", "no_time_record", "self-acceptance",
 }
-# Ledger rules that themselves establish an objective factual contradiction (ghost payroll after final pay / fixed anomaly)
-CONTRADICTION_RULES = {"payroll_after_final_pay", "payroll_fixed_above_norm"}
+# Ledger rules that themselves establish an objective factual contradiction (not statistical anomalies)
+CONTRADICTION_RULES = {"payroll_after_final_pay"}
 KNOWLEDGE_MSG_LABELS = {"admission", "bypass_instruction", "concealment", "personal_benefit"}
 ACTIVE_ARRANGEMENT_ROLES = {
     "doc:Account entered on that payment by",
@@ -98,10 +98,13 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
     feedback = by_person(load_feedback(dataset), persons)  # practice answers: person -> accusations
     amounts = {}
     entry_dates = {}
-    for r in rows(db, "SELECT entry_number, toFloat64(amount) AS a, toString(posting_date) AS d FROM entries "
-                      "WHERE entry_number IN (SELECT entry_number FROM hypothesis_entries)"):
+    entry_kinds = {}
+    for r in rows(db, "SELECT e.entry_number AS entry_number, toFloat64(e.amount) AS a, toString(e.posting_date) AS d, "
+                      "any(ep.subject_kind) AS k FROM entries AS e LEFT JOIN entry_parties AS ep ON ep.entry_number = e.entry_number "
+                      "WHERE e.entry_number IN (SELECT entry_number FROM hypothesis_entries) GROUP BY e.entry_number, e.amount, e.posting_date"):
         amounts[r["entry_number"]] = r["a"]
         entry_dates[r["entry_number"]] = r["d"]
+        entry_kinds[r["entry_number"]] = r["k"] or ""
     approved_entries = defaultdict(set)  # (hypothesis, person) -> entries the person approved on that hypothesis
     for r in rows(db, "SELECT he.hypothesis_id AS h, pr.person_id AS p, he.entry_number AS e "
                       "FROM hypothesis_entries AS he INNER JOIN person_roles AS pr ON pr.entry_number = he.entry_number "
@@ -207,10 +210,19 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
                       "INNER JOIN entries AS en ON en.entry_number = f.entry_number WHERE f.subject_type = 'person' "
                       f"AND f.rule_id IN ({', '.join(quote(r) for r in sorted(control_rules)) or quote('')})"):
         ruled[r["p"]].append(r)
+    def _delegation_covers(entry_num: str, scope: str) -> bool:
+        return ("period-end" not in scope.lower()) or (entry_kinds.get(entry_num, "") == "internal")
+
     for p, flagged in ruled.items():
-        inside = [r for r in flagged if any(a <= r["d"] <= b for a, b, _ in windows.get(p, []))]
+        inside = [
+            r for r in flagged
+            if any(a <= r["d"] <= b and _delegation_covers(r["e"], sc) for a, b, sc in windows.get(p, []))
+        ]
         if flagged and len(inside) == len(flagged):
-            scopes = sorted({sc for a, b, sc in windows[p] if any(a <= r["d"] <= b for r in inside)})
+            scopes = sorted({
+                sc for a, b, sc in windows[p]
+                if any(a <= r["d"] <= b and _delegation_covers(r["e"], sc) for r in inside)
+            })
             add(f"person:{p}", p, "counter", "registry", 0, f"all {len(flagged)} flagged approvals fall inside a written "
                 f"delegation to {p} ({', '.join(scopes)}): approval authority was delegated")
 
@@ -240,14 +252,26 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
             add(h, g["person_id"], "supporting", "document" if doc else "history", 2,
                 f"{who} ({g['person_id']}) is the common actor of {g['scheme']}: {g['why']} (actor pattern)", field="common_actor")
 
-    # 3. Gemini message signals: exact-quote context (never adds points; feeds `knowledge` / `benefit_or_motive` in the 3-component gate)
+    # 3. Gemini message signals: exact-quote context (never adds points; feeds `knowledge` / `benefit_or_motive` ONLY
+    # when attributed to a verified person_id from the message, never broadcast to every candidate on the hypothesis)
+    msg_sender = {
+        (r["document_id"], int(r["row"])): r["from_id"]
+        for r in rows(db, "SELECT document_id, row, from_id FROM doc_messages WHERE from_id != ''")
+    }
     for m in rows(db, "SELECT document_id, entry_number, row, label, quote, persons FROM message_signals"):
         pids = sorted({pid for text in (m.get("persons") or []) for pid in PERSON_ID_RE.findall(str(text))})
-        targets = pids or [""]
+        if not pids and m["label"] in ("admission", "concealment"):
+            sender = msg_sender.get((m["document_id"], int(m["row"])))
+            if sender:
+                pids = [sender]
         for h in entry_hyps.get(m["entry_number"], ()):
-            for pid in targets:
-                add(h, pid, "supporting", "document", 0, f"message ({m['label']}): \"{m['quote']}\"",
-                    m["entry_number"], m["document_id"], f"message:{m['label']}")
+            if pids:
+                for pid in pids:
+                    add(h, pid, "supporting", "document", 0, f"message ({m['label']}): \"{m['quote']}\"",
+                        m["entry_number"], m["document_id"], f"message:{m['label']}")
+            else:
+                add(h, "", "supporting", "document", 0, f"message ({m['label']}): \"{m['quote']}\"",
+                    m["entry_number"], m["document_id"], "message_context")
 
     # 4. Declared interests and unavailable documents
     for h, hyp in hyps.items():
@@ -287,7 +311,7 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
         p_windows = windows.get(p, [])
         p_approved = approved_entries.get((h, p), set())
         approved_outside_delegation = any(
-            not any(a <= entry_dates.get(e, "") <= b for a, b, _ in p_windows)
+            not any(a <= entry_dates.get(e, "") <= b and _delegation_covers(e, sc) for a, b, sc in p_windows)
             for e in p_approved
         )
         if (approved_outside_delegation or is_subject) and (ruled_breach or documented_breach):
@@ -498,11 +522,6 @@ def _document_facts(db: chs.Session, params: dict, entry_hyps: dict, hyps: dict)
     for r in rows(db, "SELECT name_key, value_key FROM doc_links WHERE party = 'payee' AND link_type = 'account' "
                       f"AND kind IN ({', '.join(quote(k) for k in params.get('master_account_kinds', ['vendor_master'])) })"):
         master[r["name_key"]].add(r["value_key"])
-    for r in rows(db, "SELECT lowerUTF8(trimBoth(s.value)) AS k, lowerUTF8(trimBoth(a.value)) AS acct FROM doc_fields AS a "
-                      "INNER JOIN doc_fields AS s ON s.document_id = a.document_id AND s.section = '' AND s.field = 'Supplier' "
-                      "WHERE a.kind = 'vendor_change_history' AND a.field = 'New remittance account' "
-                      "AND lowerUTF8(trimBoth(a.value)) NOT IN ('', '-', 'none recorded')"):
-        master[r["k"]].add(r["acct"])
     paid_kinds = params.get("paid_account_kinds", ["payment_instruction", "payment_confirmation", "wire_instruction"])
     for r in rows(db, "SELECT document_id, entry_number, name, name_key, value, value_key FROM doc_links WHERE party = 'payee' "
                       f"AND link_type = 'account' AND kind IN ({', '.join(quote(k) for k in paid_kinds)})"):

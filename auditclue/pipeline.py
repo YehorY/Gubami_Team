@@ -16,6 +16,7 @@ the run at that stage with the summary recorded.
 from collections.abc import Callable
 
 import json
+import shutil
 
 import numpy as np
 from chdb import session as chs
@@ -23,8 +24,10 @@ from chdb import session as chs
 from auditclue.case_config import CaseConfig, load_case_config
 from auditclue.checks import InvariantError
 from auditclue.ingest import ingest, open_db
+from auditclue.pbc import logged_units_used
 from auditclue.runs import Run
 from auditclue.s0_ingest import check_ingest
+from auditclue.sql import quote, rows as sql_rows
 from auditclue import s1_normalize, s2_rules, s3_hypotheses, s4_prioritize, s5_acquire, s6_read, s7_verify
 
 STAGES = ("S0", "S1", "S2", "S3", "S4", "S5", "S6", "S7")
@@ -92,6 +95,22 @@ def run_pipeline(dataset: str, stages: tuple[str, ...] = STAGES, cfg: CaseConfig
     return run
 
 
+def _record_round_stage(
+    run: Run, db: chs.Session, stage: str, tables: tuple[str, ...], summary: dict, rd: int
+) -> None:
+    """Save both the latest stage summary/tables (`S4.*`) and a per-round snapshot (`R{rd}.S4.*`)."""
+    exported = [run.export_table(db, stage, t) for t in tables]
+    summary["exported"] = exported
+    run.write_summary(stage, summary)
+    r_prefix = f"R{rd}."
+    r_exported = []
+    for name in exported:
+        r_name = f"{r_prefix}{name}"
+        shutil.copy2(run.path / name, run.path / r_name)
+        r_exported.append(r_name)
+    run.write_summary(stage, {**summary, "round": rd, "exported": r_exported}, prefix=r_prefix)
+
+
 def run_loop(
     dataset: str,
     *,
@@ -106,16 +125,20 @@ def run_loop(
 
     Anti-cascade guarantees (no recursive snowballing):
     - Reference bounds fitted on round 1 are frozen and reused across all later rounds (0% rank reversal).
-    - Global unit cap (`[acquire] unit_cap`) is enforced across ALL rounds combined, never per round.
-    - Subject/actor caps in S4 freeze READY / CLEARED / EXHAUSTED / COVERED hypotheses.
-    - Hard termination stops early on: cache-only mode, global budget exhausted, zero open units above
-      stop_floor, zero entries bought, or `max_dry_rounds` consecutive rounds yielding zero new level 2+
-      document evidence and zero new ready findings.
+    - Global unit cap (`[acquire] unit_cap`) and cumulative `total_unit_cap` are enforced across ALL rounds.
+    - Subject/actor caps in S4 freeze READY / CLEARED / EXHAUSTED hypotheses.
+    - Hard termination stops early on: cache-only mode, global/cumulative budget exhausted, zero open units
+      above stop_floor, zero entries bought, or `max_dry_rounds` consecutive rounds yielding zero new
+      documentary contradictions and zero new ready findings.
     """
     if rounds < 1:
         raise ValueError("rounds must be >= 1")
     cfg = cfg if cfg is not None else load_case_config(dataset)
     global_cap = int(cfg.acquire.get("unit_cap", 0))
+    total_cap_raw = cfg.acquire.get("total_unit_cap")
+    total_cap = int(total_cap_raw) if total_cap_raw is not None else None
+    initial_logged = logged_units_used(dataset)
+    contra_sql = ", ".join(quote(f) for f in sorted(s7_verify.CONTRADICTION_FIELDS))
     free_stages = () if skip_free else ("S0", "S1", "S2", "S3")
     run = Run(dataset, cfg.config_hash, [*free_stages, "S4", "S5", "S6", "S7"])
     history: list[dict] = []
@@ -149,7 +172,15 @@ def run_loop(
         db = open_db(dataset)
         try:
             for rd in range(1, rounds + 1):
-                remaining = max(0, global_cap - total_spent) if live else batch_size
+                if live:
+                    rem_run = max(0, global_cap - total_spent)
+                    if total_cap is not None:
+                        cum_used = max(logged_units_used(dataset), initial_logged + total_spent)
+                        remaining = min(rem_run, max(0, total_cap - cum_used))
+                    else:
+                        remaining = rem_run
+                else:
+                    remaining = batch_size
                 if live and remaining == 0:
                     stop_reason = "budget_cap"
                     break
@@ -161,27 +192,24 @@ def run_loop(
                 if frozen_bounds is None and s4["metrics"].get("reference_bounds") is not None:
                     lo, hi = s4["metrics"]["reference_bounds"]
                     frozen_bounds = (np.array(lo, dtype=float), np.array(hi, dtype=float))
-                s4["exported"] = [run.export_table(db, "S4", t) for t in s4_prioritize.OUTPUT_TABLES]
-                run.write_summary("S4", s4)
+                _record_round_stage(run, db, "S4", s4_prioritize.OUTPUT_TABLES, s4, rd)
 
                 current = f"R{rd}:S5"
                 s5 = s5_acquire.acquire(db, cfg, dataset, live, unit_cap_override=remaining if live else None)
-                s5["exported"] = [run.export_table(db, "S5", t) for t in s5_acquire.OUTPUT_TABLES]
-                run.write_summary("S5", s5)
+                _record_round_stage(run, db, "S5", s5_acquire.OUTPUT_TABLES, s5, rd)
 
                 current = f"R{rd}:S6"
                 s6 = s6_read.read_documents(db, cfg, dataset)
-                s6["exported"] = [run.export_table(db, "S6", t) for t in s6_read.OUTPUT_TABLES]
-                run.write_summary("S6", s6)
+                _record_round_stage(run, db, "S6", s6_read.OUTPUT_TABLES, s6, rd)
 
                 current = f"R{rd}:S7"
                 s7 = s7_verify.verify(db, cfg, dataset)
-                s7["exported"] = [run.export_table(db, "S7", t) for t in s7_verify.OUTPUT_TABLES]
-                run.write_summary("S7", s7)
+                _record_round_stage(run, db, "S7", s7_verify.OUTPUT_TABLES, s7, rd)
 
-                from auditclue.sql import rows as sql_rows
                 doc_ev_count = int(sql_rows(
-                    db, "SELECT count() AS n FROM evidence WHERE kind = 'supporting' AND source = 'document' AND level >= 2"
+                    db,
+                    "SELECT count() AS n FROM evidence WHERE kind = 'supporting' AND source = 'document' "
+                    f"AND (level >= 3 OR field IN ({contra_sql}))",
                 )[0]["n"])
 
                 spent = int(s5["metrics"]["units_spent_this_run"])
@@ -201,7 +229,7 @@ def run_loop(
                     "units_spent": spent,
                     "total_units_spent": total_spent,
                     "entries_held": int(s5["metrics"]["entries_held"]),
-                    "doc_evidence_l2_plus": doc_ev_count,
+                    "doc_contradictions": doc_ev_count,
                     "new_doc_evidence": new_doc_ev,
                     "ready_for_review": int(s7["metrics"]["ready_for_review"]),
                     "ready_persons": sorted(ready_now),
@@ -219,7 +247,8 @@ def run_loop(
                 if spent == 0:
                     stop_reason = "zero_bought"
                     break
-                if total_spent >= global_cap:
+                cum_after = max(logged_units_used(dataset), initial_logged + total_spent)
+                if total_spent >= global_cap or (total_cap is not None and cum_after >= total_cap):
                     stop_reason = "budget_cap"
                     break
                 if max_dry_rounds > 0 and dry_rounds >= max_dry_rounds:
@@ -229,7 +258,7 @@ def run_loop(
             db.close()
         (run.path / "loop.summary.json").write_text(
             json.dumps({"stop_reason": stop_reason, "total_units_spent": total_spent, "global_unit_cap": global_cap,
-                        "rounds": history}, indent=2, sort_keys=True) + "\n",
+                        "total_unit_cap": total_cap, "rounds": history}, indent=2, sort_keys=True) + "\n",
             encoding="utf-8",
         )
     except InvariantError as exc:

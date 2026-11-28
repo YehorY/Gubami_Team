@@ -47,16 +47,39 @@ def _squash(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().lower()
 
 
+PERSON_ID_RE = re.compile(r"\bp-\d+\b")
+
+
 def validate(reading: Reading, messages: list[dict]) -> list[Signal]:
-    """Keep only signals whose row exists, whose label is not routine and whose quote is in that body."""
-    bodies = {m["row"]: _squash(m["body"]) for m in messages}
+    """Keep only signals whose row exists, whose label is not routine, and whose quote is in that body.
+
+    Also verifies every entry in `persons`: only person strings whose `p-XXXXX` ID (or name) actually
+    appears in that message's body, from, or to header are kept (prevents LLM-hallucinated person IDs
+    from feeding S7's gate components).
+    """
+    by_row = {m["row"]: m for m in messages}
     kept = []
     for s in reading.signals:
-        if s.label == "routine" or s.row not in bodies:
+        if s.label == "routine" or s.row not in by_row:
             continue
+        msg = by_row[s.row]
+        body = _squash(msg["body"])
         quote = _squash(s.quote)
-        if quote and quote in bodies[s.row]:
-            kept.append(s)
+        if not (quote and quote in body):
+            continue
+        haystack = _squash(" ".join(str(msg.get(k, "")) for k in ("from", "to", "subject", "body")))
+        valid_ids = set(PERSON_ID_RE.findall(haystack))
+        verified_persons = []
+        for p in s.persons:
+            pids = PERSON_ID_RE.findall(str(p))
+            if pids:
+                if any(pid in valid_ids for pid in pids):
+                    verified_persons.append(p)
+            else:
+                name_sq = _squash(str(p))
+                if name_sq and name_sq in haystack:
+                    verified_persons.append(p)
+        kept.append(s.model_copy(update={"persons": verified_persons}))
     return kept
 
 

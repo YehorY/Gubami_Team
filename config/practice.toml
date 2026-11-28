@@ -316,6 +316,7 @@ partial_confirm_boost = 1.25  # boost leads with a level-2 doc fact needing conf
 max_entries_per_subject = 1      # normal hard cap: 1 bought entry per supplier/employee
 max_entries_per_subject_gap = 2  # hard ceiling even when an actionable gap (L2 doc / unavailable) exists
 max_entries_per_actor_group = 1  # 1 bought entry covers an actor group without snowballing
+max_entries_per_actor_group_confirmed = 2  # allow a second entry once the first doc confirms the actor's role
 profile_followups = true         # depth-1 personnel_file follow-up for active suspects missing a profile
 max_profile_followups_per_plan = 3
 [prioritize.weights]          # orthogonal grey-zone criteria (legacy topsis also reads sources/rules/declared)
@@ -330,6 +331,7 @@ declared = 1.0
 # --- Acquisition (S5) and reading (S6) ------------------------------------------------------------------
 [acquire]
 unit_cap = 40          # most units one live run may spend (practice units do not count; the final ones do)
+total_unit_cap = 40    # cumulative unit ceiling across all runs recorded in pbc.jsonl
 allow_final = false    # set true only on Sunday, for dataset "final"
 
 [read]
@@ -381,8 +383,6 @@ control_roles = [
   "Duplicate check overridden by",
   "Beneficiary account keyed manually by",
   "Billing release overridden by",
-  "Account entered on that payment by",
-  "Approval recorded by",
 ]
 require_benefit_for_common_actor = true
 # Rules whose flag on a person is itself a control breach by that person.
@@ -421,6 +421,7 @@ doc_roles = [
   "Changed by", "HR actions on the employee record:Approved by", "Manager",
 ]
 min_hypotheses = 2
+min_documented = 3
 min_coverage = 0.6
 dominance = 1.5
 min_lift = 2.0

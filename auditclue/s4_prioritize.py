@@ -39,6 +39,7 @@ from auditclue.checks import CheckList
 from auditclue.config import Settings
 from auditclue.feedback import by_person, load as load_feedback
 from auditclue.pbc import PbcGateway
+from auditclue.s7_verify import CONTRADICTION_FIELDS
 from auditclue.sql import quote, rows, table_exists
 from auditclue.topsis import MCDA_METHODS, TopsisResult, fit_reference_bounds
 
@@ -139,22 +140,27 @@ def _lifecycle_states(
                 held_by_subject[hyp_to_subj[hid]].add(en)
 
     ready_hyps: set[str] = set()
+    cleared_hyps: set[str] = set()
     strong_hyps: set[str] = set()
     if table_exists(db, "findings"):
-        for r in rows(db, "SELECT DISTINCT hypothesis_id, state FROM findings WHERE state IN ('READY_FOR_REVIEW', 'ALREADY_FOUND', 'STRONG_CANDIDATE')"):
+        for r in rows(db, "SELECT DISTINCT hypothesis_id, state FROM findings WHERE state IN ('READY_FOR_REVIEW', 'ALREADY_FOUND', 'STRONG_CANDIDATE', 'SHOWN_WRONG')"):
             if r["state"] in ("READY_FOR_REVIEW", "ALREADY_FOUND"):
                 ready_hyps.add(r["hypothesis_id"])
+            elif r["state"] == "SHOWN_WRONG":
+                cleared_hyps.add(r["hypothesis_id"])
             else:
                 strong_hyps.add(r["hypothesis_id"])
 
-    doc_max_level: dict[str, int] = defaultdict(int)
+    doc_contradiction: set[str] = set()
     gap_hyps: set[str] = set()
     if table_exists(db, "evidence"):
-        for r in rows(db, "SELECT hypothesis_id, kind, source, max(level) AS lvl FROM evidence GROUP BY hypothesis_id, kind, source"):
+        cfields = "(" + ", ".join(quote(f) for f in sorted(CONTRADICTION_FIELDS)) + ")"
+        for r in rows(db, f"SELECT DISTINCT hypothesis_id, kind FROM evidence WHERE kind = 'gap' "
+                          f"OR (kind = 'supporting' AND source = 'document' AND (level >= 3 OR field IN {cfields}))"):
             if r["kind"] == "gap":
                 gap_hyps.add(r["hypothesis_id"])
-            elif r["kind"] == "supporting" and r["source"] == "document":
-                doc_max_level[r["hypothesis_id"]] = max(doc_max_level[r["hypothesis_id"]], int(r["lvl"]))
+            else:
+                doc_contradiction.add(r["hypothesis_id"])
 
     states: dict[str, str] = {}
     subject_counts: dict[str, int] = {}
@@ -165,19 +171,17 @@ def _lifecycle_states(
         subject_counts[hid] = n_subj
         if hid in ready_hyps:
             states[hid] = "READY"
-        elif tiers[hid] == "excluded":
+        elif tiers[hid] == "excluded" or hid in cleared_hyps:
             states[hid] = "CLEARED"
         elif n_subj == 0:
             states[hid] = "OPEN"
         else:
-            # Actionable gap: STRONG_CANDIDATE (contradiction + benefit, missing knowledge) or L2 doc fact / unavailable doc gap
-            has_gap = (hid in strong_hyps) or (doc_max_level[hid] == 2) or (hid in gap_hyps)
+            # Actionable gap: STRONG_CANDIDATE, real document contradiction needing follow-up, or unavailable doc gap
+            has_gap = (hid in strong_hyps) or (hid in doc_contradiction) or (hid in gap_hyps)
             if has_gap and n_subj < max_with_gap:
                 states[hid] = "GAP_OPEN"
-            elif n_subj >= max_per_subject:
-                states[hid] = "EXHAUSTED"
             else:
-                states[hid] = "COVERED"
+                states[hid] = "EXHAUSTED"
     return states, subject_counts
 
 
@@ -214,17 +218,20 @@ def _dynamic_reliability(
     if not inspected_hyps:
         return {h["hypothesis_id"]: 1.0 for h in hyps}, {}
 
-    doc_max_level: dict[str, int] = defaultdict(int)
+    # Only real documentary contradictions (or level 3+ doc evidence) count as confirmations — never routine workflow roles!
+    cfields = "(" + ", ".join(quote(f) for f in sorted(CONTRADICTION_FIELDS)) + ")"
+    confirmed_hyps: set[str] = set()
     has_counter: set[str] = set()
     has_gap: set[str] = set()
-    for r in rows(db, "SELECT hypothesis_id, kind, source, max(level) AS lvl FROM evidence GROUP BY hypothesis_id, kind, source"):
+    for r in rows(db, f"SELECT DISTINCT hypothesis_id, kind FROM evidence WHERE kind IN ('counter', 'gap') "
+                      f"OR (kind = 'supporting' AND source = 'document' AND (level >= 3 OR field IN {cfields}))"):
         hid = r["hypothesis_id"]
         if r["kind"] == "counter":
             has_counter.add(hid)
         elif r["kind"] == "gap":
             has_gap.add(hid)
-        elif r["kind"] == "supporting" and r["source"] == "document":
-            doc_max_level[hid] = max(doc_max_level[hid], int(r["lvl"]))
+        else:
+            confirmed_hyps.add(hid)
 
     # Scheme-level empirical reliability from inspected hypotheses
     scheme_inspected: dict[str, int] = defaultdict(int)
@@ -233,7 +240,7 @@ def _dynamic_reliability(
         hid = h["hypothesis_id"]
         if hid not in inspected_hyps:
             continue
-        confirmed = doc_max_level[hid] >= 2 and hid not in has_counter
+        confirmed = hid in confirmed_hyps and hid not in has_counter
         for sch in h["schemes"]:
             scheme_inspected[sch] += 1
             if confirmed:
@@ -255,9 +262,9 @@ def _dynamic_reliability(
         mults = [scheme_rel[s] for s in h["schemes"] if s in scheme_rel]
         base = sum(mults) / len(mults) if mults else 1.0
         if hid in inspected_hyps:
-            if doc_max_level[hid] >= 2 and hid not in has_counter:
+            if hid in confirmed_hyps and hid not in has_counter:
                 base *= partial_boost
-            elif doc_max_level[hid] == 0 and hid not in has_gap:
+            elif hid not in confirmed_hyps and hid not in has_gap:
                 base *= dry_factor
         rel[hid] = round(max(r_min, min(r_max, base)), 4)
     return rel, scheme_stats
@@ -309,8 +316,9 @@ def _score_hypotheses(
         dtype=float,
     )
     if bounds is None:
-        # Domain bounds on discrete L2 points (3..6 in grey zone) avoid collapsing when all grey cases share 3 pts
-        domain = {"points": (3.0, max(6.0, float(g_matrix[:, 0].max())))} if np.ptp(g_matrix[:, 0]) > 0 else None
+        # Always anchor discrete L2 points to [3.0, max(6.0, max_pts)] so the criterion never collapses when
+        # all round-1 grey hypotheses start with 3 points and remains active across later rounds
+        domain = {"points": (3.0, max(6.0, float(g_matrix[:, 0].max())))}
         bounds = fit_reference_bounds(g_matrix, names, domain_bounds=domain)
     fallback = g_matrix[:, 0] * g_matrix[:, 1]
     result = MCDA_METHODS[method](g_matrix, names, weights, GREY_CRITERIA, fallback, bounds=bounds)
@@ -390,18 +398,26 @@ def prioritize(
         for rank, h in enumerate(order)))
 
     # Anti-cascade unit selection:
-    # - only OPEN or GAP_OPEN hypotheses are eligible for new paid requests (READY / CLEARED / EXHAUSTED / COVERED are frozen)
-    # - actor groups are hard-capped at `max_entries_per_actor_group` (default 1) held entries across their hypotheses
+    # - only OPEN or GAP_OPEN hypotheses are eligible for new paid requests (READY / CLEARED / EXHAUSTED are frozen)
+    # - actor groups get 1 entry normally, or up to `max_entries_per_actor_group_confirmed` (default 2) ONLY if the
+    #   first bought document already named that person in a `doc:` role of the group (resolves the 1-entry vs
+    #   2-documented-cases conflict without uncontrolled snowballing)
     max_per_actor = int(params.get("max_entries_per_actor_group", 1))
+    max_per_actor_confirmed = max(max_per_actor, int(params.get("max_entries_per_actor_group_confirmed", 2)))
     eligible = {"OPEN", "GAP_OPEN"}
     persons = {p["person_id"]: p for p in rows(db, "SELECT person_id, name, employee_no FROM persons")}
     answered = set(by_person(load_feedback(dataset), persons)) if params.get("skip_answered_actors", True) else set()
-    live_groups = [
-        g for g in groups
-        if g["person_id"] not in answered
-        and any(tiers.get(h) in ("obvious", "grey") and lifecycle.get(h) in eligible for h in g["hypotheses"])
-        and sum(subject_held.get(h, 0) for h in g["hypotheses"]) < max_per_actor
-    ]
+    live_groups = []
+    for g in groups:
+        if g["person_id"] in answered:
+            continue
+        if not any(tiers.get(h) in ("obvious", "grey") and lifecycle.get(h) in eligible for h in g["hypotheses"]):
+            continue
+        held_on_group = sum(subject_held.get(h, 0) for h in g["hypotheses"])
+        has_doc_role = any(r.startswith("doc:") for r in g["roles"])
+        cap_for_group = max_per_actor_confirmed if has_doc_role else max_per_actor
+        if held_on_group < cap_for_group:
+            live_groups.append(g)
     live_groups.sort(key=lambda g: (-g["n_hypotheses"], -sum(score.get(h, 0.0) for h in g["hypotheses"]), g["group_id"]))
     # GAP_OPEN cases (partial L2 confirmation needing 1 follow-up) come right after obvious, before fresh grey cases
     gap_open = [h for h in order if lifecycle[h] == "GAP_OPEN" and tiers[h] in ("obvious", "grey")]
@@ -653,6 +669,11 @@ def _plan(
         })
         planned_entries.add(pf["entry_number"])
         spent += 1
+    actor_entries: dict[str, set[str]] = defaultdict(set)
+    for r in rows(db, f"SELECT pr.person_id AS pid, he.entry_number AS en FROM hypothesis_entries AS he "
+                      f"INNER JOIN person_roles AS pr ON pr.entry_number = he.entry_number "
+                      f"WHERE he.hypothesis_id IN {ids} AND pr.role != 'preparer'"):
+        actor_entries[r["pid"]].add(r["en"])
     for tier, uid, hs in units:
         if uid in covered or spent >= plan_size:
             continue
@@ -667,6 +688,11 @@ def _plan(
         ]
         if not options:
             continue
+        if tier == "actor" and "|" in uid:
+            actor_pid = uid.split("|", 1)[1]
+            actor_matched = [m for m in options if m["entry_number"] in actor_entries.get(actor_pid, set())]
+            if actor_matched:
+                options = actor_matched
         primary_schemes = {s for h in hs if h in info for s in info[h].get("schemes", [])}
         best = max(options, key=lambda m: _entry_key(m, covered, primary_schemes))
         new = best["units"] - covered

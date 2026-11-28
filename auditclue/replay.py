@@ -28,12 +28,13 @@ import numpy as np
 from auditclue import s4_prioritize, s5_acquire, s6_read, s7_verify
 from auditclue.case_config import CaseConfig, load_case_config
 from auditclue.config import case_dir
+from auditclue.gemini import MessageReader
 from auditclue.ingest import ingest, open_db
 from auditclue.s0_ingest import check_ingest
 from auditclue.s1_normalize import normalize
 from auditclue.s2_rules import run_rules
 from auditclue.s3_hypotheses import build_hypotheses
-from auditclue.sql import rows
+from auditclue.sql import quote, rows
 
 
 def _load_oracle(pbc_log: Path) -> dict[str, dict]:
@@ -109,6 +110,13 @@ def replay(
         # Start from ZERO held entries (empty virtual pbc.jsonl; no team_accusations oracle leak!)
         virtual_log = dst_case / "state" / "pbc.jsonl"
         virtual_log.write_text("", encoding="utf-8")
+        # Copy cached Gemini answers if present, and force an offline reader (api_keys=[]) so replay NEVER calls the network.
+        src_gcache = src_case / "state" / "gemini_cache.jsonl"
+        dst_gcache = dst_case / "state" / "gemini_cache.jsonl"
+        if src_gcache.is_file():
+            shutil.copy2(src_gcache, dst_gcache)
+        offline_reader = MessageReader(str(cfg.read.get("gemini_model", "")), [], dst_gcache)
+        contra_sql = ", ".join(quote(f) for f in sorted(s7_verify.CONTRADICTION_FIELDS))
 
         os.environ["AUDIT_CLUE_DATA_DIR"] = str(tmp_root)
         try:
@@ -203,15 +211,17 @@ def replay(
                             for subj in entry_subjects.get(p["entry_number"], ()):
                                 bought_per_subject[subj] = bought_per_subject.get(subj, 0) + 1
 
-                    # Run real S5 (cache-only materialises virtual_log -> documents table), S6, S7
+                    # Run real S5 (cache-only materialises virtual_log -> documents table), offline S6, S7
                     s5_acquire.acquire(db, cfg, dataset, live=False)
-                    s6_read.read_documents(db, cfg, dataset)
+                    s6_read.read_documents(db, cfg, dataset, reader=offline_reader)
                     s7 = s7_verify.verify(db, cfg, dataset)
 
                     spent = len(to_buy)
                     total_spent += spent
                     doc_ev_count = int(rows(
-                        db, "SELECT count() AS n FROM evidence WHERE kind = 'supporting' AND source = 'document' AND level >= 2"
+                        db,
+                        "SELECT count() AS n FROM evidence WHERE kind = 'supporting' AND source = 'document' "
+                        f"AND (level >= 3 OR field IN ({contra_sql}))",
                     )[0]["n"])
                     ready_now = set(s7["metrics"]["ready_persons"])
                     strong_now = set(s7["metrics"].get("strong_persons", []))
@@ -231,7 +241,7 @@ def replay(
                         "units_spent": spent,
                         "total_units_spent": total_spent,
                         "cache_misses": round_misses[:10] if mode == "full" else [],
-                        "doc_evidence_l2_plus": doc_ev_count,
+                        "doc_contradictions": doc_ev_count,
                         "new_doc_evidence": new_doc_ev,
                         "ready_persons": sorted(ready_now),
                         "new_ready_persons": new_ready,
@@ -270,7 +280,7 @@ def replay(
                         "true_positives": tp,
                         "false_positives": fp,
                         "false_negatives": fn,
-                        "precision": round(len(tp) / len(final_ready), 4) if final_ready else 1.0,
+                        "precision": round(len(tp) / len(final_ready), 4) if final_ready else None,
                         "recall": round(len(tp) / len(known_culprits), 4) if known_culprits else 0.0,
                     }
                 return metrics

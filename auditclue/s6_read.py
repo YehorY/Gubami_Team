@@ -107,9 +107,13 @@ def read_documents(db: chs.Session, cfg: CaseConfig, dataset: str, reader: Messa
         "FROM interest_links ORDER BY person_id, subject_name",
     )
     checks.warn("interest_links", not links, f"{len(links)} employee-payee interest links found in documents", links)
+    unreadable_by_kind: dict[str, int] = {}
+    for nr in needs_reader:
+        unreadable_by_kind[nr["kind"]] = unreadable_by_kind.get(nr["kind"], 0) + 1
     summary["metrics"] = {
         "documents": len(docs),
         "read_status": status_count,
+        "unreadable_by_kind": dict(sorted(unreadable_by_kind.items(), key=lambda kv: -kv[1])),
         "roles_by_label": {r["role"]: r["n"] for r in rows(db, "SELECT role, count() AS n FROM doc_roles GROUP BY role ORDER BY n DESC LIMIT 25")},
         "messages": summary["tables"]["doc_messages"],
         "interest_links": len(links),

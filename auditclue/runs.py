@@ -21,7 +21,7 @@ from auditclue.config import REPO_ROOT, case_dir
 from auditclue.sql import ident
 
 RUN_ID = re.compile(r"^\d{8}T\d{6}Z-[0-9a-f]{4}$")
-STAGE = re.compile(r"^S[0-9]$")
+STAGE = re.compile(r"^(?:R\d+\.)?S[0-9]$")
 
 
 def _now() -> str:
@@ -83,15 +83,16 @@ class Run:
     def _save_manifest(self) -> None:
         _write_json(self.path / "manifest.json", self.manifest)
 
-    def write_summary(self, stage: str, summary: dict) -> None:
-        _write_json(self.path / f"{stage}.summary.json", {"stage": stage, **summary})
-        if summary.get("status") == "ok" and stage not in self.manifest["stages_done"]:
+    def write_summary(self, stage: str, summary: dict, *, prefix: str = "") -> None:
+        label = f"{prefix}{stage}"
+        _write_json(self.path / f"{label}.summary.json", {"stage": label, **summary})
+        if not prefix and summary.get("status") == "ok" and stage not in self.manifest["stages_done"]:
             self.manifest["stages_done"].append(stage)
             self._save_manifest()
 
-    def export_table(self, db: chs.Session, stage: str, table: str) -> str:
-        """Write `table` to `<stage>.<table>.parquet` and return the file name."""
-        name = f"{stage}.{table}.parquet"
+    def export_table(self, db: chs.Session, stage: str, table: str, *, prefix: str = "") -> str:
+        """Write `table` to `<prefix><stage>.<table>.parquet` and return the file name."""
+        name = f"{prefix}{stage}.{table}.parquet"
         data = db.query(f"SELECT * FROM {ident(table)}", "Parquet").bytes()
         partial = self.path / (name + ".part")
         partial.write_bytes(data)

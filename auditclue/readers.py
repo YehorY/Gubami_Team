@@ -49,6 +49,7 @@ class _Html(HTMLParser):
         self.msg: dict | None = None
         self.msgs = 0
         self.skip = 0  # inside <style>/<script>
+        self.is_receipt = False
 
     # -- helpers -------------------------------------------------------------------------------
     def _start(self, what: str):
@@ -68,6 +69,8 @@ class _Html(HTMLParser):
         cls = dict(attrs).get("class", "") or ""
         self.stack.append((tag, cls))
         classes = set(cls.split())
+        if tag == "body" and ({"g-receipt", "t-expense_receipt"} & classes):
+            self.is_receipt = True
         if tag in ("style", "script"):
             self.skip += 1
         elif tag == "h1" and not self.doc.title:
@@ -144,7 +147,7 @@ class _Html(HTMLParser):
         if t["kind"] == "kv" or (
             len(cells) == 2
             and not t["header"]
-            and ((cells[0][0] == "th" and cells[1][0] == "td") or (cells[0][0] == "td" and cells[1][0] == "td"))
+            and ((cells[0][0] == "th" and cells[1][0] == "td") or (self.is_receipt and cells[0][0] == "td" and cells[1][0] == "td"))
             and cells[0][1]
         ):
             self._add("", 0, cells[0][1], cells[1][1])
@@ -224,16 +227,31 @@ def _norm_pdf_label(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().rstrip(":").lower()
 
 
+_PDF_CONTINUATION = re.compile(r"^(?:of|to|for|by|on|in|at|from|with|and|or)\b", re.IGNORECASE)
+_PDF_VALUE_START = re.compile(r"^(?:\d|USD|EUR|GBP|ACCT-|REGX?-|INV-|EC-|p-\d)", re.IGNORECASE)
+
+
 def read_pdf(path: Path) -> ParsedDocument:
-    """Lightweight text-layer PDF parser via pypdf; returns status='needs_reader' if unreadable or scanned."""
+    """Lightweight text-layer PDF parser via pypdf.
+
+    Raises RuntimeError loudly if `pypdf` is not installed (never silently falls back to needs_reader).
+    Returns status='needs_reader' only when the file itself is malformed or has no extractable text layer.
+    """
     try:
         from pypdf import PdfReader
-
+        from pypdf.errors import PdfReadError
+    except ImportError as exc:
+        raise RuntimeError("pypdf is required to read PDF documents; run `uv sync`") from exc
+    try:
         reader = PdfReader(str(path))
         pages = [(page.extract_text(extraction_mode="layout") or "") for page in reader.pages]
-    except Exception:
+    except (PdfReadError, OSError, ValueError, KeyError, TypeError):
         return ParsedDocument(status="needs_reader")
 
+    return _parse_pdf_pages(pages)
+
+
+def _parse_pdf_pages(pages: list[str]) -> ParsedDocument:
     doc = ParsedDocument()
     labels_sorted = sorted(PDF_LABELS, key=len, reverse=True)
     section = ""
@@ -292,9 +310,13 @@ def read_pdf(path: Path) -> ParsedDocument:
                 else:
                     lowered = txt.lower()
                     for lbl in labels_sorted:
-                        if lowered.startswith(lbl + " ") and len(txt) > len(lbl) + 1:
+                        if lowered.startswith(lbl + ":") or (lowered.startswith(lbl + " ") and len(txt) > len(lbl) + 1):
+                            has_colon = lowered.startswith(lbl + ":")
                             val = txt[len(lbl):].strip().lstrip(":").strip()
-                            if val and (" " in lbl or re.search(r"\d", val)):
+                            if not val or _PDF_CONTINUATION.match(val):
+                                break
+                            # Single-word labels without a colon only split when the value looks like a concrete value
+                            if has_colon or " " in lbl or _PDF_VALUE_START.match(val):
                                 doc.fields.append(("", 0, txt[:len(lbl)].rstrip(":"), val))
                             break
                 i += 1

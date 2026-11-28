@@ -38,11 +38,13 @@ def acquire(
     checks = CheckList("S5")
     params = cfg.acquire
     unit_cap = int(unit_cap_override if unit_cap_override is not None else params.get("unit_cap", 0))
+    total_cap_raw = params.get("total_unit_cap")
+    total_cap = int(total_cap_raw) if total_cap_raw is not None else None
     allow_final = bool(params.get("allow_final", False))
     settings = load_settings() if live else Settings(token="", gemini_keys=[])
     if live and not settings.token:
         raise PbcError("live mode needs AUDIT_CLUE_TOKEN in .env or the environment")
-    gateway = PbcGateway(dataset, settings, unit_cap=unit_cap, dry_run=not live, allow_final=allow_final)
+    gateway = PbcGateway(dataset, settings, unit_cap=unit_cap, total_cap=total_cap, dry_run=not live, allow_final=allow_final)
     units_before = gateway.units_used()
 
     plan = rows(db, "SELECT step, entry_number, units FROM request_plan ORDER BY step")
@@ -107,6 +109,11 @@ def acquire(
     missing = rows(db, "SELECT count() AS n FROM documents WHERE on_disk = 0")[0]["n"]
     spent = units_after - units_before
     checks.error("within_unit_cap", spent <= unit_cap, f"{spent} units spent, cap {unit_cap}")
+    if total_cap is not None:
+        if live and spent > 0:
+            checks.error("within_total_unit_cap", units_after <= total_cap, f"{units_after} total units in log, total cap {total_cap}")
+        else:
+            checks.warn("within_total_unit_cap", units_after <= total_cap, f"{units_after} total units in log, total cap {total_cap}")
     checks.warn("documents_on_disk", missing == 0, f"{missing} logged documents are not on disk (download them in live mode)")
     not_sent = [o for o in outcomes if o["outcome"].startswith("not sent")]
     checks.warn("plan_executed", not not_sent, f"{len(not_sent)} planned entries not bought (cache-only mode)",

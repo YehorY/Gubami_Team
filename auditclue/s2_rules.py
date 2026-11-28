@@ -60,17 +60,21 @@ def _self_approved() -> str:
 
 
 def _self_approval(cfg, db):
-    """Preparer approved their own entry. Entries inside a written delegation to that person are not flagged
-    (practice feedback: self-approval under the period-end / standing journal delegation was a look-alike);
+    """Preparer approved their own entry. Entries inside a written delegation to that person are excluded
+    respecting delegation scope:
+    - 'standing journal' delegations cover all self-approved entries in window (confirmed by practice: Kofi);
+    - 'period-end close' delegations cover internal closing journals only, NOT third-party wires/payments;
     set `exclude_delegated = false` in [rules.self_approval] to flag them anyway."""
     if not cfg.rule("self_approval").get("exclude_delegated", True):
         return f"SELECT en AS entry_number, approver AS subject_id, 'preparer approved their own entry' AS detail FROM ({_self_approved()})"
     return (
         "SELECT s.en AS entry_number, s.approver AS subject_id, "
-        "'preparer approved their own entry, outside any delegation window' AS detail "
+        "'preparer approved their own entry, outside any applicable delegation window' AS detail "
         f"FROM ({_self_approved()}) AS s WHERE s.en NOT IN ("
         f"SELECT s2.en FROM ({_self_approved()}) AS s2 INNER JOIN ({_delegations(db)}) AS dl ON dl.to_id = s2.approver "
-        "WHERE s2.d BETWEEN dl.d1 AND dl.d2)"
+        "LEFT ANY JOIN entry_parties AS ep ON ep.entry_number = s2.en "
+        "WHERE s2.d BETWEEN dl.d1 AND dl.d2 "
+        "AND (positionCaseInsensitiveUTF8(dl.scope, 'period-end') = 0 OR ep.subject_kind = 'internal'))"
     )
 
 
@@ -97,8 +101,8 @@ def _payroll_fixed_above_norm(cfg, db):
 
 def _delegations(db) -> str:
     if table_exists(db, "delegations"):
-        return "SELECT extract(`to`, 'p-[0-9]+') AS to_id, toDate(valid_from) AS d1, toDate(valid_to) AS d2 FROM delegations"
-    return "SELECT '' AS to_id, toDate('1970-01-01') AS d1, toDate('1970-01-01') AS d2 WHERE 0"
+        return "SELECT extract(`to`, 'p-[0-9]+') AS to_id, toDate(valid_from) AS d1, toDate(valid_to) AS d2, scope FROM delegations"
+    return "SELECT '' AS to_id, toDate('1970-01-01') AS d1, toDate('1970-01-01') AS d2, '' AS scope WHERE 0"
 
 
 def _over_limit_entries() -> str:
@@ -348,7 +352,7 @@ RULES = (
          needs_params=("payroll_patterns", "min_months", "min_peers", "ratio")),
     Rule("expense_below_second_approval", "expense_claims", 2, "history", "person", _expense_below_second_approval,
          needs_policies=("expense_second_approval_from",), needs_params=("claim_patterns", "band_share", "min_claims")),
-    Rule("expense_repeated_amounts", "expense_claims", 2, "history", "person", _expense_repeated_amounts,
+    Rule("expense_repeated_amounts", "expense_claims", 1, "history", "person", _expense_repeated_amounts,
          needs_params=("claim_patterns", "min_repeats")),
     Rule("sales_without_shipment", "revenue_without_shipment", 1, "history", "counterparty", _sales_without_shipment,
          needs_policies=("goods_revenue_on_shipment",), needs_params=("sales_patterns", "shipment_patterns", "goods_account_like")),

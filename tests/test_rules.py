@@ -202,8 +202,8 @@ def findings():
 def test_s7_ready_findings_need_a_document_link_and_independent_sources(run):
     f = findings()
     ready = sorted(k for k, v in f.items() if v["state"] == "READY_FOR_REVIEW")
-    assert ready == ["counterparty:known supplier co|p-002", "counterparty:quick supplier co|p-005", "counterparty:shadow agency|p-005",
-                     "person:p-004|p-003", "person:p-007|p-003"]
+    # Production strict gate (require_benefit_for_common_actor = true): only findings with all 3 components pass
+    assert ready == ["counterparty:known supplier co|p-002", "counterparty:quick supplier co|p-005", "counterparty:shadow agency|p-005"]
     shadow = f["counterparty:shadow agency|p-005"]
     assert shadow["basis"] == ["interested_party"]
     assert shadow["sources"] == ["document", "registry"]
@@ -228,7 +228,7 @@ def test_s7_gate_and_checks_explain_failures(run):
 
 def test_s7_payload_is_one_accusation_per_person(run):
     s7 = json.loads((run.path / "S7.summary.json").read_text())
-    assert s7["metrics"]["ready_persons"] == ["p-002", "p-003", "p-005"]
+    assert s7["metrics"]["ready_persons"] == ["p-002", "p-005"]
     payload = next(p for p in s7["metrics"]["payloads"] if p["employee_id"] == "p-005")
     assert payload["name"] == "Dana Payee" and payload["employee_id"] == "p-005"
     assert payload["transaction_ids"] == ["E14", "E06"]
@@ -242,7 +242,7 @@ def test_s7_blocks_people_already_shown_wrong_and_scores_feedback(run):
     state = run.path.parents[1] / "state"
     (state / "team_accusations.json").write_text(json.dumps({"accusations": [
         {"name": "Dana Payee", "employee_id": "1005", "correct": False, "transaction_ids": ["E14"]},
-        {"name": "Gil Ledger", "employee_id": "p-003", "correct": True, "transaction_ids": ["E14"]},
+        {"name": "Bob Controller", "employee_id": "p-002", "correct": True, "transaction_ids": ["E09"]},
     ]}))
     try:
         rerun = run_pipeline("practice", ("S7",), cfg=load_case_config("practice", S2 / "case.toml"))
@@ -252,8 +252,12 @@ def test_s7_blocks_people_already_shown_wrong_and_scores_feedback(run):
         s7 = json.loads((rerun.path / "S7.summary.json").read_text())["metrics"]
         assert s7["feedback"]["answered_people"] == 2 and s7["feedback"]["correct_people"] == 1
         assert s7["feedback"]["wrong_people_we_would_still_send"] == ["p-005"]
-        # p-003 is answered correct in this feedback: ALREADY_FOUND, so no new draft for them
-        assert [p["transaction_ids"] for p in s7["payloads"]] == [["E09", "E10", "E08"], ["E06"]]
+        # p-002 is answered correct in this feedback: ALREADY_FOUND, so no new draft for them
+        assert [p["transaction_ids"] for p in s7["payloads"]] == [["E06"]]
+        # S4 lifecycle must treat SHOWN_WRONG as CLEARED so we do not keep spending on a disproved lead
+        run_pipeline("practice", ("S4",), cfg=load_case_config("practice", S2 / "case.toml"))
+        lc = {r["hypothesis_id"]: r["lifecycle"] for r in query("SELECT hypothesis_id, lifecycle FROM ranking")}
+        assert lc["counterparty:shadow agency"] == "CLEARED"
     finally:
         (state / "team_accusations.json").unlink()
         run_pipeline("practice", ("S7",), cfg=load_case_config("practice", S2 / "case.toml"))
@@ -304,13 +308,27 @@ def test_self_approval_inside_a_delegation_window_is_not_flagged(run):
 def test_common_actor_across_cases_of_one_scheme(run):
     groups = query("SELECT group_id, n_hypotheses, roles FROM actor_groups WHERE person_id = 'p-003'")
     assert {"group_id": "ghost_payroll|p-003", "n_hypotheses": 2, "roles": ["doc:Changed by"]} in groups
+    # Under production strict gate (require_benefit_for_common_actor = true), common_actor alone without
+    # a money/household benefit link is NEVER READY_FOR_REVIEW:
+    # - p-004 has payroll_after_final_pay (contradiction + knowledge -> STRONG_CANDIDATE, triggers profile follow-up)
+    # - p-007 has only statistical payroll_fixed_above_norm (knowledge only -> SUSPICION)
     f = findings()
-    for h in ("person:p-004|p-003", "person:p-007|p-003"):
-        assert f[h]["basis"] == ["common_actor"] and f[h]["state"] == "READY_FOR_REVIEW"
-    # the ghost employees themselves are not accused: no document evidence against them
-    assert f["person:p-007|p-007"]["state"] == "SUSPICION"
-    payload = next(p for p in json.loads((run.path / "S7.summary.json").read_text())["metrics"]["payloads"] if p["employee_id"] == "p-003")
-    assert payload["transaction_ids"] == ["E21", "E35", "E36"] and payload["document_ids"] == ["doc-c1", "doc-c2"]
+    assert f["person:p-004|p-003"]["basis"] == ["common_actor"] and f["person:p-004|p-003"]["state"] == "STRONG_CANDIDATE"
+    assert f["person:p-007|p-003"]["basis"] == ["common_actor"] and f["person:p-007|p-003"]["state"] == "SUSPICION"
+    # With require_benefit_for_common_actor = false, payroll_after_final_pay (objective contradiction) passes,
+    # while payroll_fixed_above_norm (statistical anomaly only) still requires a documentary contradiction.
+    cfg = load_case_config("practice", S2 / "case.toml")
+    loose_cfg = cfg.model_copy(update={"verify": {**cfg.verify, "require_benefit_for_common_actor": False}})
+    try:
+        rerun = run_pipeline("practice", ("S7",), cfg=loose_cfg)
+        f_loose = findings()
+        assert f_loose["person:p-004|p-003"]["state"] == "READY_FOR_REVIEW"
+        assert f_loose["person:p-007|p-003"]["state"] == "SUSPICION"
+        assert f_loose["person:p-007|p-007"]["state"] == "SUSPICION"
+        payload = next(p for p in json.loads((rerun.path / "S7.summary.json").read_text())["metrics"]["payloads"] if p["employee_id"] == "p-003")
+        assert payload["transaction_ids"] == ["E21"] and payload["document_ids"] == ["doc-c1"]
+    finally:
+        run_pipeline("practice", ("S7",), cfg=cfg)
 
 
 @pytest.mark.parametrize("method", ["hybrid_topsis_wpm", "fixed_topsis", "wpm", "vikor", "wsm", "simple"])
@@ -332,22 +350,31 @@ def test_step2_loop_runs_and_writes_loop_summary(run):
     assert loop_run.manifest["status"] == "ok"
     assert len(history) == 1  # cache-only mode stops cleanly after round 1
     assert (loop_run.path / "loop.summary.json").is_file()
+    # Per-round snapshots must be preserved alongside latest S4..S7 summaries
+    for st in ("S4", "S5", "S6", "S7"):
+        assert (loop_run.path / f"R1.{st}.summary.json").is_file()
+    assert (loop_run.path / "R1.S4.ranking.parquet").is_file()
 
 
-def test_delegated_approval_does_not_grant_control_breach_basis(tmp_path, monkeypatch):
-    """Approvals inside a person's own delegation window must not trigger approver_with_control_breach
-    even when a document names them in 'Account entered on that payment by' (practice: Clara N. Merwell)."""
+def test_delegated_approval_respects_delegation_scope(tmp_path, monkeypatch):
+    """'standing journal' delegation covers self-approvals in window (no control-breach basis);
+    'period-end close' delegation covers internal closing entries ONLY, NOT third-party wires."""
     monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
     monkeypatch.delenv("AUDIT_CLUE_ENV_FILE", raising=False)
     case = tmp_path / "practice"
     (case / "raw").mkdir(parents=True)
-    # Minimal ledger: p-003 self-approves a wire to Shadow Agency INSIDE their 2025-01-29..2025-01-31 delegation window
     ledger = (
         "Entry number,Line,Line ID,Parent line ID,Posting date,Source,Document number,Memo,Account,Debit,Credit,"
         "Preparer,Approver,Status,Company,Company code,Preparer ID,Approver ID\n"
+        # E90: third-party wire inside p-003's period-end close delegation window -> MUST still be flagged!
         "E90,1,L-901,L-901,01/30/2025,General,E90,Wire payment - Shadow Agency per agreement,OFFICE 001,5000.00,,"
         "Gil Ledger,Gil Ledger,posted,Example Co,EX1,p-003,p-003\n"
         "E90,2,L-902,L-902,01/30/2025,General,E90,Wire payment - Shadow Agency per agreement,CASH 001,,5000.00,"
+        "Gil Ledger,Gil Ledger,posted,Example Co,EX1,p-003,p-003\n"
+        # E91: internal accrual inside p-003's period-end close delegation window -> covered, NOT flagged!
+        "E91,1,L-903,L-903,01/30/2025,General,E91,Accrual - utilities 2025-01,OFFICE 001,1000.00,,"
+        "Gil Ledger,Gil Ledger,posted,Example Co,EX1,p-003,p-003\n"
+        "E91,2,L-904,L-904,01/30/2025,General,E91,Accrual - utilities 2025-01,AP 001,,1000.00,"
         "Gil Ledger,Gil Ledger,posted,Example Co,EX1,p-003,p-003\n"
     )
     with gzip.open(case / "raw" / "ledger.csv.gz", "wb") as dst:
@@ -365,15 +392,25 @@ def test_delegated_approval_does_not_grant_control_breach_basis(tmp_path, monkey
         "<html><body><div class='fx'>"
         "<div class='cell'><div class='lb'>Payee name as keyed</div><div class='vl'>Shadow Agency</div></div>"
         "<div class='cell'><div class='lb'>Account</div><div class='vl'>ACCT-9</div></div>"
-        "<div class='cell'><div class='lb'>Account entered on that payment by</div><div class='vl'>Gil Ledger (p-003)</div></div>"
+        "<div class='cell'><div class='lb'>Beneficiary account keyed manually by</div><div class='vl'>Gil Ledger (p-003)</div></div>"
         "</div></body></html>",
         encoding="utf-8",
     )
     cfg = load_case_config("practice", S2 / "case.toml")
     run_pipeline("practice", cfg=cfg)
+    # Period-end close delegation covers internal accrual E91, but NOT third-party wire E90
+    assert flagged("self_approval") == [("p-003", "E90")]
     got = {f["finding_id"]: f for f in query("SELECT finding_id, basis, state FROM findings")}
-    assert got["counterparty:shadow agency|p-003"]["basis"] == []
-    assert got["counterparty:shadow agency|p-003"]["state"] == "SUSPICION"
+    assert "approver_with_control_breach" in got["counterparty:shadow agency|p-003"]["basis"]
+
+    # Now switch delegation scope to 'standing journal' -> covers E90 too, clearing control-breach basis
+    deleg_csv = case / "records" / "delegations" / "all.csv"
+    deleg_csv.write_text(deleg_csv.read_text(encoding="utf-8").replace("period-end close", "standing journal"), encoding="utf-8")
+    run_pipeline("practice", cfg=cfg)
+    assert flagged("self_approval") == []
+    got2 = {f["finding_id"]: f for f in query("SELECT finding_id, basis, state FROM findings")}
+    assert got2["counterparty:shadow agency|p-003"]["basis"] == []
+    assert got2["counterparty:shadow agency|p-003"]["state"] == "SUSPICION"
 
 
 def test_anti_cascade_lifecycle_freezes_ready_cleared_and_exhausted_subjects(run):
@@ -383,8 +420,8 @@ def test_anti_cascade_lifecycle_freezes_ready_cleared_and_exhausted_subjects(run
     lc = {r["hypothesis_id"]: r["lifecycle"] for r in query("SELECT hypothesis_id, lifecycle FROM ranking")}
     # READY findings (already passed S7) and CLEARED decoys are strictly frozen
     assert lc["counterparty:known supplier co"] == "READY"
-    assert lc["person:p-004"] == "READY"
-    assert lc["person:p-007"] == "READY"
+    assert lc["counterparty:shadow agency"] == "READY"
+    assert lc["counterparty:quick supplier co"] == "READY"
     assert lc["counterparty:declared agency"] == "CLEARED"
     # p-005 had 1 held entry (E22) with an unavailable gap (poor_quality) -> GAP_OPEN (1 follow-up allowed)
     assert lc["person:p-005"] == "GAP_OPEN"
@@ -393,6 +430,80 @@ def test_anti_cascade_lifecycle_freezes_ready_cleared_and_exhausted_subjects(run
     frozen = {h for h, st in lc.items() if st in ("READY", "CLEARED", "EXHAUSTED")}
     assert not ({p["unit"] for p in paid} & frozen)
     assert "lifecycle" in s4["metrics"]
+
+
+def test_s3_drops_stale_evidence_so_s2_s7_matches_s0_s7(tmp_path, monkeypatch):
+    """Rerunning S2-S7 after a full S0-S7 run must drop stale evidence/findings in S3 so S4 sees a clean state."""
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    monkeypatch.delenv("AUDIT_CLUE_ENV_FILE", raising=False)
+    case = tmp_path / "practice"
+    (case / "raw").mkdir(parents=True)
+    with open(S2 / "ledger.csv", "rb") as src, gzip.open(case / "raw" / "ledger.csv.gz", "wb") as dst:
+        shutil.copyfileobj(src, dst)
+    shutil.copytree(S2 / "records", case / "records")
+    shutil.copytree(S2 / "state", case / "state")
+    shutil.copytree(S2 / "documents", case / "documents")
+    cfg = load_case_config("practice", S2 / "case.toml")
+    r1 = run_pipeline("practice", cfg=cfg)
+    s4_first = json.loads((r1.path / "S4.summary.json").read_text())["metrics"]["tiers"]
+    r2 = run_pipeline("practice", ("S2", "S3", "S4", "S5", "S6", "S7"), cfg=cfg)
+    s4_second = json.loads((r2.path / "S4.summary.json").read_text())["metrics"]["tiers"]
+    assert s4_second == s4_first
+
+
+def test_unattributed_gemini_signal_is_not_broadcast_to_all_candidates(tmp_path, monkeypatch):
+    """A Gemini signal with empty persons[] and no matching doc_messages sender must NOT grant knowledge to candidates."""
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    monkeypatch.delenv("AUDIT_CLUE_ENV_FILE", raising=False)
+    case = tmp_path / "practice"
+    (case / "raw").mkdir(parents=True)
+    ledger = (
+        "Entry number,Line,Line ID,Parent line ID,Posting date,Source,Document number,Memo,Account,Debit,Credit,"
+        "Preparer,Approver,Status,Company,Company code,Preparer ID,Approver ID\n"
+        "E95,1,L-951,L-951,05/10/2025,General,E95,Wire payment - Shadow Agency per agreement,OFFICE 001,1500.00,,"
+        "Ann Clerk,Bob Controller,posted,Example Co,EX1,p-001,p-002\n"
+        "E95,2,L-952,L-952,05/10/2025,General,E95,Wire payment - Shadow Agency per agreement,CASH 001,,1500.00,"
+        "Ann Clerk,Bob Controller,posted,Example Co,EX1,p-001,p-002\n"
+    )
+    with gzip.open(case / "raw" / "ledger.csv.gz", "wb") as dst:
+        dst.write(ledger.encode("utf-8"))
+    shutil.copytree(S2 / "records", case / "records")
+    (case / "state").mkdir()
+    (case / "documents").mkdir()
+    (case / "state" / "pbc.jsonl").write_text(
+        json.dumps({"entry_ids": ["E95"], "units": 1, "documents": [
+            {"document_id": "doc-po95", "filename": "purchase_order-95.html", "content_type": "text/html"},
+            {"document_id": "doc-inv95", "filename": "supplier_invoice-95.html", "content_type": "text/html"},
+        ], "unavailable": []}) + "\n",
+        encoding="utf-8",
+    )
+    (case / "documents" / "doc-po95__purchase_order-95.html").write_text(
+        "<html><body><div class='fx'>"
+        "<div class='cell'><div class='lb'>Requested by</div><div class='vl'>Bob Controller (p-002)</div></div>"
+        "<div class='cell'><div class='lb'>Payment terms</div><div class='vl'>5 days</div></div>"
+        "</div></body></html>",
+        encoding="utf-8",
+    )
+    (case / "documents" / "doc-inv95__supplier_invoice-95.html").write_text(
+        "<html><body><div class='fx'>"
+        "<div class='cell'><div class='lb'>Payment terms</div><div class='vl'>30 days</div></div>"
+        "</div></body></html>",
+        encoding="utf-8",
+    )
+    cfg = load_case_config("practice", S2 / "case.toml")
+    run_pipeline("practice", cfg=cfg)
+    db = open_db("practice")
+    try:
+        # Inject an UNATTRIBUTED admission signal (persons=[], no doc_messages sender)
+        db.query(
+            "INSERT INTO message_signals VALUES ('doc-po95', 'E95', 0, 'admission', 'someone set 5 day terms', [], 'test-model')"
+        )
+    finally:
+        db.close()
+    run_pipeline("practice", ("S7",), cfg=cfg)
+    f = query("SELECT components, state FROM findings WHERE finding_id = 'counterparty:shadow agency|p-002'")[0]
+    assert f["components"] == ["contradiction", "benefit_or_motive"]
+    assert f["state"] == "STRONG_CANDIDATE"
 
 
 def test_anti_cascade_loop_stops_on_dry_rounds_and_respects_global_cap(run, monkeypatch):

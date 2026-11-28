@@ -159,8 +159,8 @@ control_roles = [
   "Duplicate check overridden by",
   "Beneficiary account keyed manually by",
   "Billing release overridden by",
-  "Account entered on that payment by",
 ]
+require_benefit_for_common_actor = true
 # Rules whose flag on a person is itself a control breach by that person.
 control_rules = ["self_approval", "approval_over_limit"]
 max_transactions = 100   # API limits for one accusation
