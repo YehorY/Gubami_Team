@@ -70,10 +70,14 @@ class FakeApi:
         return httpx.Response(200, content=body, headers={"X-Content-SHA256": hashlib.sha256(body).hexdigest()})
 
 
+SLEEPS: list[float] = []
+
+
 @pytest.fixture(autouse=True)
 def data_dir(tmp_path, monkeypatch):
     monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
-    monkeypatch.setattr("auditclue.pbc.time.sleep", lambda seconds: None)
+    SLEEPS.clear()
+    monkeypatch.setattr("auditclue.pbc.time.sleep", SLEEPS.append)
     return tmp_path
 
 
@@ -315,6 +319,290 @@ def test_cli_prints_paths_and_units(monkeypatch, capsys, data_dir):
     assert len(out) == 3 and all(str(data_dir / "practice" / "documents") in line for line in out[:2])
     assert TOKEN not in "\n".join(out)
 
-    run.main(["pbc", "practice", "GJ-1", "GJ-2", "--unit-cap", "1", "--dry-run"])
+    run.main(["pbc", "practice", "GJ-1", "GJ-2", "--unit-cap", "2", "--dry-run"])
     out = capsys.readouterr().out.splitlines()
     assert "GJ-2 would request" in out and out[-1] == "units 1"
+
+
+# --- fix round 1 -------------------------------------------------------------------------------
+
+
+def retryable(status: int, retry_after: str | None = None) -> httpx.Response:
+    headers = {"Retry-After": retry_after} if retry_after is not None else {}
+    return httpx.Response(status, json={"code": "BUSY", "message": "later", "retryable": True}, headers=headers)
+
+
+def pbc_keys(api: FakeApi) -> list[str]:
+    return [r.headers["Idempotency-Key"] for r in api.calls if r.url.path.endswith("/pbc")]
+
+
+def state_file(data_dir, name: str) -> str:
+    path = data_dir / "practice" / "state" / name
+    return path.read_text() if path.exists() else ""
+
+
+def test_kill_after_post_before_log_replays_same_key(data_dir, monkeypatch):
+    api = FakeApi()
+    gw = gateway(api)
+
+    def killed(entry):
+        raise KeyboardInterrupt("killed after the server served the POST")
+
+    monkeypatch.setattr(gw, "_append_log", killed)
+    with pytest.raises(KeyboardInterrupt):
+        gw.request(["GJ-1"])
+    assert "GJ-1" in state_file(data_dir, "pbc.pending.jsonl")
+    assert TOKEN not in state_file(data_dir, "pbc.pending.jsonl")
+
+    reborn = gateway(api)
+    assert len(reborn.request(["GJ-1"])) == 2
+
+    keys = pbc_keys(api)
+    assert len(keys) == 2 and keys[0] == keys[1]
+    assert api.pbc_calls() == [["GJ-1"], ["GJ-1"]]
+    assert reborn.units_used() == 1 and reborn.held("GJ-1")
+    assert len(reborn.log()) == 1
+    api.calls.clear()
+    gateway(api).request(["GJ-1"])
+    assert api.calls == []
+
+
+def test_pending_intent_is_replayed_before_anything_new(monkeypatch):
+    api = FakeApi()
+    gw = gateway(api)
+    monkeypatch.setattr(gw, "_append_log", lambda entry: (_ for _ in ()).throw(KeyboardInterrupt()))
+    with pytest.raises(KeyboardInterrupt):
+        gw.request(["GJ-1"])
+
+    gateway(api).request(["GJ-2"])
+
+    assert api.pbc_calls() == [["GJ-1"], ["GJ-1"], ["GJ-2"]]
+    keys = pbc_keys(api)
+    assert keys[0] == keys[1] != keys[2]
+
+
+def test_retries_exhausted_then_restart_reuses_key(data_dir):
+    api = FakeApi()
+    api.pbc_responses = [retryable(503, "1")] * 5
+    gw = gateway(api)
+
+    with pytest.raises(PbcError):
+        gw.request(["GJ-1"])
+    assert not gw.held("GJ-1")
+
+    reborn = gateway(api)
+    assert len(reborn.request(["GJ-1"])) == 2
+    keys = pbc_keys(api)
+    assert len(keys) == 6 and len(set(keys)) == 1
+    assert reborn.units_used() == 1
+
+
+def test_transport_timeout_is_retried_with_same_key():
+    api = FakeApi()
+    timeouts = [httpx.ReadTimeout("slow"), httpx.ConnectError("down")]
+
+    def flaky(ids):
+        raise timeouts.pop(0)
+
+    api.pbc_responses = [flaky, flaky]
+    gw = gateway(api)
+
+    assert len(gw.request(["GJ-1"])) == 2
+    keys = pbc_keys(api)
+    assert len(keys) == 3 and len(set(keys)) == 1
+    assert SLEEPS == [2, 4]
+
+
+def test_5xx_on_final_attempt_raises_and_keeps_pending(data_dir):
+    api = FakeApi()
+    api.pbc_responses = [retryable(500)] * 5
+    gw = gateway(api, unit_cap=1)
+
+    with pytest.raises(PbcError, match="HTTP 500"):
+        gw.request(["GJ-1"])
+
+    assert len(pbc_keys(api)) == 5
+    assert "GJ-1" in state_file(data_dir, "pbc.pending.jsonl")
+    with pytest.raises(UnitCapExceeded):  # the pending ID counts as spent
+        gateway(api, unit_cap=1).request(["GJ-2"])
+
+
+def test_retry_after_is_honoured_and_capped():
+    api = FakeApi()
+    api.pbc_responses = [retryable(503, "1"), retryable(429, "7"), retryable(503, "600"), retryable(502)]
+    gw = gateway(api)
+
+    gw.request(["GJ-1"])
+
+    assert SLEEPS == [1.0, 7.0, 60.0, 16.0]
+    assert len(set(pbc_keys(api))) == 1
+
+
+def test_409_with_retry_after_is_retried_with_same_key():
+    api = FakeApi()
+    api.pbc_responses = [retryable(409, "3")]
+    gw = gateway(api)
+
+    assert len(gw.request(["GJ-1"])) == 2
+    keys = pbc_keys(api)
+    assert len(keys) == 2 and keys[0] == keys[1]
+    assert SLEEPS == [3.0]
+
+
+def test_malformed_200_keeps_pending_intent(data_dir):
+    api = FakeApi()
+    api.pbc_responses = [httpx.Response(200, content=b"<html>proxy page</html>")]
+    gw = gateway(api)
+
+    with pytest.raises(PbcError):
+        gw.request(["GJ-1"])
+    assert not gw.held("GJ-1")
+    assert "GJ-1" in state_file(data_dir, "pbc.pending.jsonl")
+
+    assert len(gateway(api).request(["GJ-1"])) == 2
+    keys = pbc_keys(api)
+    assert keys[0] == keys[1]
+
+
+def test_definitive_rejection_clears_pending_intent():
+    api = FakeApi()
+    api.pbc_responses = [
+        httpx.Response(422, json={"code": "UNKNOWN_TRANSACTION", "message": "not in ledger", "retryable": False})
+    ]
+    gw = gateway(api, unit_cap=1)
+    with pytest.raises(UnknownTransaction):
+        gw.request(["JEL-9"])
+
+    gateway(api, unit_cap=1).request(["GJ-1"])  # the rejected ID is free and no longer pending
+
+    assert api.pbc_calls() == [["JEL-9"], ["GJ-1"]]
+
+
+def test_torn_log_tail_is_terminated_and_recovered(data_dir, monkeypatch):
+    api = FakeApi()
+    gateway(api).request(["GJ-A"])
+    gw = gateway(api)
+    real_append = gw._append_log
+
+    def torn(entry):
+        line = json.dumps(entry)
+        with (data_dir / "practice" / "state" / "pbc.jsonl").open("a") as handle:
+            handle.write(line[: len(line) // 2])
+        raise KeyboardInterrupt("power cut mid-write")
+
+    monkeypatch.setattr(gw, "_append_log", torn)
+    with pytest.raises(KeyboardInterrupt):
+        gw.request(["GJ-C"])
+    del real_append
+
+    reborn = gateway(api)
+    assert reborn.units_used() == 1 and not reborn.held("GJ-C")
+    reborn.request(["GJ-C"])
+    keys = pbc_keys(api)
+    assert keys[-1] == keys[-2]  # replayed with the same key
+
+    again = gateway(api)
+    assert again.units_used() == 2
+    assert again.held("GJ-A") and again.held("GJ-C")
+    api.calls.clear()
+    again.request(["GJ-C", "GJ-D"])
+    assert api.pbc_calls() == [["GJ-D"]]
+    assert gateway(api).units_used() == 3
+    text = state_file(data_dir, "pbc.jsonl")
+    assert text.endswith("\n") and len(text.splitlines()) == 4  # A, fragment kept, C, D
+
+
+def test_torn_line_without_pending_intent_refuses_to_send(data_dir):
+    api = FakeApi()
+    gateway(api).request(["GJ-A"])
+    with (data_dir / "practice" / "state" / "pbc.jsonl").open("a") as handle:
+        handle.write('{"entry_ids": ["GJ-X"], "idem')
+
+    gw = gateway(api)
+    assert gw.units_used() == 1 and gw.held("GJ-A")
+    api.calls.clear()
+    with pytest.raises(PbcError, match="pbc.jsonl"):
+        gw.request(["GJ-B"])
+    assert api.calls == []
+
+
+def test_unit_cap_is_a_lifetime_ceiling_across_instances():
+    api = FakeApi()
+    gateway(api, unit_cap=1).request(["GJ-1"])
+
+    with pytest.raises(UnitCapExceeded):
+        gateway(api, unit_cap=1).request(["GJ-2"])
+
+    assert api.pbc_calls() == [["GJ-1"]]
+    gateway(api, unit_cap=2).request(["GJ-2"])
+    assert api.pbc_calls() == [["GJ-1"], ["GJ-2"]]
+
+
+def test_dry_run_counts_would_send_against_cap():
+    api = FakeApi()
+    gw = gateway(api, unit_cap=2, dry_run=True)
+    gw.request(["GJ-1"])
+    gw.request(["GJ-1", "GJ-2"])
+
+    with pytest.raises(UnitCapExceeded):
+        gw.request(["GJ-3"])
+    assert gw.would_send == ["GJ-1", "GJ-2"]
+    assert api.calls == []
+
+
+def test_second_instance_rereads_log_before_sending():
+    api = FakeApi()
+    first, second = gateway(api), gateway(api)  # both loaded an empty log
+
+    first.request(["GJ-1"])
+    api.calls.clear()
+    docs = second.request(["GJ-1"])
+
+    assert api.calls == []
+    assert len(docs) == 2 and second.units_used() == 1
+
+
+def test_download_path_outside_dataset_is_refused():
+    api = FakeApi()
+    evil = doc_json("practice", "d-1", "x.pdf")
+    evil["download_path"] = "https://evil.test/api/practice/documents/d-1"
+    sneaky = doc_json("practice", "d-2", "y.pdf")
+    sneaky["download_path"] = "/api/practice/documents/../usage"
+    for bad in (evil, sneaky):
+        api.pbc_responses = [lambda ids, bad=bad: httpx.Response(200, json=ready("practice", ids, [bad]))]
+        gw = gateway(api)
+        api.calls.clear()
+        with pytest.raises(PbcError, match="download_path"):
+            gw.request([f"GJ-{bad['document_id']}"])
+        assert [r.url.path for r in api.calls] == ["/api/practice/pbc"]
+
+
+def test_document_id_is_sanitised_in_file_path(data_dir):
+    api = FakeApi()
+    hostile = doc_json("practice", "d-9", "../../evil.pdf")
+    hostile["document_id"] = "../../../outside"
+    hostile["download_path"] = "/api/practice/documents/d-9"
+    api.pbc_responses = [lambda ids: httpx.Response(200, json=ready("practice", ids, [hostile]))]
+
+    [doc] = gateway(api).request(["GJ-1"])
+
+    assert doc.path.parent == data_dir / "practice" / "documents"
+    assert doc.path.exists()
+
+
+def test_cli_errors_exit_nonzero_without_traceback(monkeypatch, capsys):
+    import functools
+
+    from auditclue import run
+
+    api = FakeApi()
+    monkeypatch.setattr(run, "load_settings", lambda: SETTINGS)
+    monkeypatch.setattr(run, "PbcGateway", functools.partial(PbcGateway, transport=httpx.MockTransport(api)))
+
+    with pytest.raises(SystemExit) as excinfo:
+        run.main(["pbc", "practice", "GJ-1", "GJ-2", "--unit-cap", "1"])
+
+    assert excinfo.value.code not in (0, None)
+    err = capsys.readouterr().err
+    assert "unit cap" in err.lower() and "Traceback" not in err
+    assert api.calls == []

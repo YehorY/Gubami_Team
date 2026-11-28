@@ -1,10 +1,11 @@
 """Command line entry point: `python -m auditclue.run <command> ...`."""
 
 import argparse
+import sys
 
 from auditclue.config import DATASETS, load_settings
 from auditclue.ingest import ingest
-from auditclue.pbc import PbcGateway
+from auditclue.pbc import PbcError, PbcGateway
 
 
 def cmd_ingest(args: argparse.Namespace) -> None:
@@ -20,17 +21,21 @@ def cmd_pbc(args: argparse.Namespace) -> None:
         dry_run=args.dry_run,
         allow_final=args.allow_final,
     )
-    gateway.request(args.entry_ids)  # checks the cap for all new IDs, then sends one ID per call
-    for entry_id in gateway.would_send:
-        print(entry_id, "would request")
-    for entry_id in args.entry_ids:
-        if not gateway.held(entry_id):
-            continue
-        documents = gateway.documents_for(entry_id)
-        if not documents:
-            print(entry_id, "no documents")
-        for document in documents:
-            print(entry_id, document.content_type, document.path)
+    try:
+        gateway.request(args.entry_ids)  # checks the cap for all new IDs, then sends one ID per call
+        for entry_id in gateway.would_send:
+            print(entry_id, "would request")
+        for entry_id in args.entry_ids:
+            if not gateway.held(entry_id):
+                continue
+            documents = gateway.documents_for(entry_id)
+            if not documents:
+                print(entry_id, "no documents")
+            for document in documents:
+                print(entry_id, document.content_type, document.path)
+    except PbcError as exc:  # messages never contain the token
+        print(f"pbc: {type(exc).__name__}: {exc}", file=sys.stderr)
+        sys.exit(2)
     print("units", gateway.units_used())
 
 
@@ -43,7 +48,7 @@ def main(argv: list[str] | None = None) -> None:
     pbc_parser = commands.add_parser("pbc", help="request PBC documents for ledger entries (metered)")
     pbc_parser.add_argument("dataset", choices=DATASETS)
     pbc_parser.add_argument("entry_ids", nargs="+", metavar="entry_id")
-    pbc_parser.add_argument("--unit-cap", type=int, required=True, help="max units this run may spend")
+    pbc_parser.add_argument("--unit-cap", type=int, required=True, help="maximum total units ever spent on this dataset")
     pbc_parser.add_argument("--dry-run", action="store_true", help="show what would be requested; send nothing")
     pbc_parser.add_argument("--allow-final", action="store_true", help="permit requests to dataset final")
     pbc_parser.set_defaults(func=cmd_pbc)

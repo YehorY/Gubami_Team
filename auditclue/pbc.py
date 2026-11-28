@@ -1,17 +1,29 @@
 """PBC gateway: the only code allowed to call the metered document API.
 
 Every served request costs one unit per transaction ID, and asking again is charged again, so
-the gateway keeps an append-only log in `data/<dataset>/state/pbc.jsonl` and never sends an ID
-that the log already holds. A log line is written (and flushed) before its documents are
-downloaded; downloads are free, so missing files are re-fetched lazily from their `download_path`.
+the gateway keeps an append-only log in `data/<dataset>/state/pbc.jsonl` (one line per served
+request) and never sends an ID that the log already holds.
+
+Crash safety: before each POST, the intent (IDs + Idempotency-Key) is appended and fsynced to
+`state/pbc.pending.jsonl`. An intent stays open until its log line is durably written or the
+API definitively rejected it (a free 4xx). Open intents count as spent against the cap and are
+replayed with the same key and body before anything new is sent; the API answers a same-key,
+same-body replay for free. A log line is written before its documents are downloaded;
+downloads are free, so missing files are re-fetched lazily from their `download_path`.
+
+`request()` holds an exclusive `flock` on the log and re-reads the state after acquiring it, so
+two processes never send the same ID.
 """
 
+import fcntl
 import hashlib
 import json
 import os
 import re
 import time
 import uuid
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -22,15 +34,18 @@ from auditclue.models import Document
 
 MAX_IDS_PER_REQUEST = 100
 MAX_ATTEMPTS = 5
+MAX_RETRY_SLEEP = 60.0
 RETRY_STATUSES = {429, 500, 502, 503, 504}
+DOWNLOAD_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
+KEY_IN_FRAGMENT = re.compile(r'"idempotency_key":\s*"([^"]+)"')
 
 
 class PbcError(RuntimeError):
-    """The API refused or failed a call."""
+    """The API refused or failed a call, or the local state forbids sending."""
 
 
 class UnitCapExceeded(PbcError):
-    """Sending these IDs would spend more units than this gateway is allowed."""
+    """Sending these IDs would take the dataset's total units over the cap."""
 
 
 class FinalNotAllowed(PbcError):
@@ -45,15 +60,47 @@ class UnknownTransaction(PbcError):
         self.entry_ids = entry_ids
 
 
-def _safe_filename(name: str) -> str:
+def _safe_name(name: str) -> str:
     cleaned = re.sub(r"[/\\\x00-\x1f]", "_", name).lstrip(".")
     return cleaned or "document"
 
 
-class PbcGateway:
-    """Cached, capped access to `/api/<dataset>/pbc`.
+def _read_jsonl(path: Path) -> tuple[list[tuple[int, dict]], list[tuple[int, str]], bool]:
+    """Return (parsed lines, unparseable lines, whether the file ends in an unterminated line)."""
+    if not path.exists():
+        return [], [], False
+    text = path.read_text(encoding="utf-8")
+    good, bad = [], []
+    for number, line in enumerate(text.splitlines(), start=1):
+        if not line.strip():
+            continue
+        try:
+            good.append((number, json.loads(line)))
+        except json.JSONDecodeError:
+            bad.append((number, line))
+    return good, bad, bool(text) and not text.endswith("\n")
 
-    `unit_cap` limits the units this instance may spend; `units_used()` is the total over the log.
+
+def _append_line(path: Path, record: dict) -> None:
+    """Append one JSON line and fsync it, first terminating any torn (unterminated) tail."""
+    with path.open("a+", encoding="utf-8") as handle:
+        handle.seek(0, os.SEEK_END)
+        prefix = ""
+        if handle.tell() > 0:
+            handle.seek(handle.tell() - 1)
+            if handle.read(1) != "\n":
+                prefix = "\n"
+        handle.write(prefix + json.dumps(record) + "\n")
+        handle.flush()
+        os.fsync(handle.fileno())
+
+
+class PbcGateway:
+    """Cached, capped, crash-safe access to `/api/<dataset>/pbc`.
+
+    `unit_cap` is a lifetime ceiling for the dataset: a request is refused when the units in the
+    log, plus open intents (plus, in a dry run, the IDs this instance would send), plus the new
+    IDs would exceed it.
     """
 
     def __init__(
@@ -74,39 +121,98 @@ class PbcGateway:
         self._settings = settings
         self._transport = transport
         self._client: httpx.Client | None = None
-        self._spent = 0
         root = case_dir(dataset)
         self._log_path = root / "state" / "pbc.jsonl"
+        self._pending_path = root / "state" / "pbc.pending.jsonl"
         self._documents_dir = root / "documents"
-        self._log: list[dict] = self._read_log()
+        self._download_prefix = f"/api/{dataset}/documents/"
+        self._load()
 
-    # --- cache -------------------------------------------------------------------------------
+    # --- state -------------------------------------------------------------------------------
 
-    def _read_log(self) -> list[dict]:
-        if not self._log_path.exists():
-            return []
-        lines = self._log_path.read_text(encoding="utf-8").splitlines()
-        entries = []
-        for number, line in enumerate(lines, start=1):
-            if not line.strip():
-                continue
-            try:
-                entries.append(json.loads(line))
-            except json.JSONDecodeError:
-                if number == len(lines):  # torn final write: that response was never recorded
-                    break
-                raise
-        return entries
+    def _load(self) -> None:
+        """(Re-)read the log and pending intents; work out which intents are open and whether any
+        unparseable log line makes it unsafe to send."""
+        good, bad, torn_tail = _read_jsonl(self._log_path)
+        self._log = [entry for _, entry in good]
+        logged_keys = {entry.get("idempotency_key") for entry in self._log}
 
-    def _append_log(self, entry: dict) -> None:
+        intents: dict[str, list[str]] = {}
+        resolved: set[str] = set()
+        torn_lines: dict[int, str] = {}
+        for _, record in _read_jsonl(self._pending_path)[0]:  # a torn pending line was never acted on
+            op = record.get("op")
+            if op == "intent":
+                intents[record["key"]] = record["entry_ids"]
+            elif op == "resolved":
+                resolved.add(record["key"])
+            elif op == "torn":
+                torn_lines[record["line"]] = record["key"]
+        self._open = {k: ids for k, ids in intents.items() if k not in resolved and k not in logged_keys}
+
+        self._problem: str | None = None
+        self._torn_tail: tuple[int, str] | None = None
+        last_line = bad[-1][0] if bad else None
+        for number, fragment in bad:
+            if number in torn_lines:
+                key = torn_lines[number]
+                if key in logged_keys or key in self._open:
+                    continue
+            elif torn_tail and number == last_line:
+                key = self._key_for_fragment(fragment)
+                if key is not None:
+                    self._torn_tail = (number, key)
+                    continue
+            self._problem = (
+                f"{self._log_path} line {number} is not valid JSON and no pending intent explains it; "
+                "refusing to send until it is inspected"
+            )
+
+    def _key_for_fragment(self, fragment: str) -> str | None:
+        """The open intent a torn log line belongs to, or None if it cannot be reconciled."""
+        match = KEY_IN_FRAGMENT.search(fragment)
+        if match:
+            return match.group(1) if match.group(1) in self._open else None
+        return next(iter(self._open)) if len(self._open) == 1 else None
+
+    def _repair_torn_tail(self) -> None:
+        """Terminate a torn last log line (keeping the fragment) and record which intent it was."""
+        if self._torn_tail is None:
+            return
+        number, key = self._torn_tail
         with self._log_path.open("a", encoding="utf-8") as handle:
-            handle.write(json.dumps(entry, sort_keys=True) + "\n")
+            handle.write("\n")
             handle.flush()
             os.fsync(handle.fileno())
+        _append_line(self._pending_path, {"op": "torn", "line": number, "key": key})
+        self._torn_tail = None
+
+    @contextmanager
+    def _locked(self) -> Iterator[None]:
+        self._log_path.parent.mkdir(parents=True, exist_ok=True)
+        with self._log_path.open("a", encoding="utf-8") as handle:
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+            try:
+                self._load()
+                yield
+            finally:
+                fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+
+    def _append_log(self, entry: dict) -> None:
+        _append_line(self._log_path, entry)
         self._log.append(entry)
 
+    def _record_intent(self, key: str, entry_ids: list[str]) -> None:
+        at = datetime.now(UTC).isoformat(timespec="seconds")
+        _append_line(self._pending_path, {"op": "intent", "key": key, "entry_ids": list(entry_ids), "at": at})
+        self._open[key] = list(entry_ids)
+
+    def _resolve(self, key: str, outcome: str) -> None:
+        _append_line(self._pending_path, {"op": "resolved", "key": key, "outcome": outcome})
+        self._open.pop(key, None)
+
     def log(self) -> list[dict]:
-        return [dict(entry) for entry in self._log]
+        return [json.loads(json.dumps(entry)) for entry in self._log]
 
     def units_used(self) -> int:
         return sum(entry["units"] for entry in self._log)
@@ -126,7 +232,7 @@ class PbcGateway:
         return list(documents.values())
 
     def _materialise(self, raw: dict, entry_ids: list[str]) -> Document:
-        path = self._documents_dir / f"{raw['document_id']}__{_safe_filename(raw['filename'])}"
+        path = self._documents_dir / f"{_safe_name(raw['document_id'])}__{_safe_name(raw['filename'])}"
         sha256 = raw.get("sha256")
         if not path.exists() and not self.dry_run:
             sha256 = self._download(raw["download_path"], path, sha256)
@@ -147,73 +253,111 @@ class PbcGateway:
         """Documents for `entry_ids`. Held IDs come from the cache; new ones are sent one per call
         (or up to 100 per call with `batch=True`, which loses the per-entry document mapping)."""
         wanted = list(dict.fromkeys(entry_ids))
-        new = [entry_id for entry_id in wanted if not self.held(entry_id)]
-        if new:
-            self._check_final()
-            if self._spent + len(new) > self.unit_cap:
-                raise UnitCapExceeded(
-                    f"{len(new)} new ID(s) would bring this run to {self._spent + len(new)} units, "
-                    f"over the cap of {self.unit_cap}; nothing was sent"
-                )
-            if self.dry_run:
-                self.would_send.extend(entry_id for entry_id in new if entry_id not in self.would_send)
-            else:
-                size = MAX_IDS_PER_REQUEST if batch else 1
-                for start in range(0, len(new), size):
-                    self._fetch(new[start : start + size])
+        if self.dry_run:
+            self._load()
+            self._plan(wanted)
+        else:
+            with self._locked():
+                self._plan(wanted, batch=batch)
         documents: dict[str, Document] = {}
         for entry_id in wanted:
             for document in self.documents_for(entry_id):
                 documents.setdefault(document.document_id, document)
         return list(documents.values())
 
+    def _plan(self, wanted: list[str], *, batch: bool = False) -> None:
+        new = [entry_id for entry_id in wanted if not self.held(entry_id)]
+        if not new:
+            return
+        self._check_final()
+        pending_ids = {entry_id for ids in self._open.values() for entry_id in ids}
+        planned = set(self.would_send) if self.dry_run else set()
+        fresh = [entry_id for entry_id in new if entry_id not in pending_ids and entry_id not in planned]
+        committed = self.units_used() + len(pending_ids) + len(planned)
+        if committed + len(fresh) > self.unit_cap:
+            raise UnitCapExceeded(
+                f"{len(fresh)} new ID(s) would bring {self.dataset} to {committed + len(fresh)} units "
+                f"(log {self.units_used()}, pending {len(pending_ids)}), over the unit cap of {self.unit_cap}; "
+                "nothing was sent"
+            )
+        if self.dry_run:
+            self.would_send.extend(fresh)
+            return
+        if self._problem:
+            raise PbcError(self._problem)
+        self._repair_torn_tail()
+        for key, ids in list(self._open.items()):  # replay before sending anything new
+            self._send(key, ids)
+        fresh = [entry_id for entry_id in fresh if not self.held(entry_id)]
+        size = MAX_IDS_PER_REQUEST if batch else 1
+        for start in range(0, len(fresh), size):
+            self._fetch(fresh[start : start + size])
+
     def _fetch(self, entry_ids: list[str]) -> None:
         key = str(uuid.uuid4())
+        self._record_intent(key, entry_ids)
+        self._send(key, entry_ids)
+
+    def _send(self, key: str, entry_ids: list[str]) -> None:
+        """POST one intent. The intent stays open unless the answer is logged or a free rejection."""
         response = self._http(
             "POST", f"/api/{self.dataset}/pbc", json={"transaction_ids": entry_ids}, headers={"Idempotency-Key": key}
         )
         if response.status_code == 200:
-            body = response.json()
-            units = (body.get("metered") or {}).get("transaction_units", len(entry_ids))
-            self._spent += units
+            body = self._error(response)
+            if not isinstance(body.get("documents"), list) or not isinstance(body.get("unavailable"), list):
+                raise PbcError(
+                    f"malformed 200 from POST /api/{self.dataset}/pbc for {', '.join(entry_ids)}; "
+                    "the intent stays pending and will be replayed with the same key"
+                )
+            metered = body.get("metered") if isinstance(body.get("metered"), dict) else {}
+            units = metered.get("transaction_units", len(entry_ids))
             self._append_log(
                 self._log_entry(entry_ids, key, "ready", units, body, body["documents"], body["unavailable"])
             )
+            self._resolve(key, "logged")
             for raw in body["documents"]:
                 self._materialise(raw, entry_ids)
             return
         error = self._error(response)
         if response.status_code == 422 and error.get("code") == "CLARIFICATION_REQUIRED":
             if error.get("reason") == "too_broad" and len(entry_ids) > 1:
+                self._resolve(key, "too_broad")
                 middle = len(entry_ids) // 2
                 self._fetch(entry_ids[:middle])
                 self._fetch(entry_ids[middle:])
                 return
             if error.get("reason") == "no_evidence":
                 self._append_log(self._log_entry(entry_ids, key, "no_evidence", 0, error, [], []))
+                self._resolve(key, "logged")
                 return
-        if response.status_code == 422 and error.get("code") == "UNKNOWN_TRANSACTION":
-            raise UnknownTransaction(entry_ids, error.get("message", ""))
+        if 400 <= response.status_code < 500 and not self._retryable(response):
+            self._resolve(key, f"rejected {response.status_code}")
+            if response.status_code == 422 and error.get("code") == "UNKNOWN_TRANSACTION":
+                raise UnknownTransaction(entry_ids, error.get("message", ""))
         raise PbcError(self._describe(response, error))
 
     def _log_entry(
         self, entry_ids: list[str], key: str, status: str, units: int, body: dict, documents: list, unavailable: list
     ) -> dict:
         return {
-            "at": datetime.now(UTC).isoformat(timespec="seconds"),
-            "dataset": self.dataset,
-            "dataset_version": body.get("dataset_version"),
-            "request_id": body.get("request_id"),
             "idempotency_key": key,
             "entry_ids": list(entry_ids),
             "status": status,
             "units": units,
-            "documents": documents,
-            "unavailable": unavailable,
+            "at": datetime.now(UTC).isoformat(timespec="seconds"),
+            "dataset": self.dataset,
+            "dataset_version": body.get("dataset_version"),
+            "request_id": body.get("request_id"),
             "server_usage": body.get("usage"),
+            "unavailable": unavailable,
+            "documents": documents,
         }
 
     def _download(self, download_path: str, path: Path, expected: str | None) -> str:
+        name = download_path.removeprefix(self._download_prefix)
+        if not download_path.startswith(self._download_prefix) or not DOWNLOAD_NAME.fullmatch(name) or ".." in name:
+            raise PbcError(f"refusing download_path {download_path!r}: not under {self._download_prefix}")
         response = self._http("GET", download_path)
         if response.status_code != 200:
             raise PbcError(self._describe(response, self._error(response)))
@@ -222,7 +366,7 @@ class PbcGateway:
         for claimed in (response.headers.get("X-Content-SHA256"), expected):
             if claimed and claimed.lower() != actual:
                 raise PbcError(f"checksum mismatch for {download_path}: expected {claimed}, got {actual}")
-        partial = path.with_name(path.name + ".part")
+        partial = path.with_name(f"{path.name}.{os.getpid()}.{uuid.uuid4().hex[:8]}.part")
         partial.write_bytes(content)
         os.replace(partial, path)
         return actual
@@ -234,7 +378,8 @@ class PbcGateway:
             raise FinalNotAllowed("calls to dataset 'final' require allow_final=True")
 
     def _http(self, method: str, path: str, **kwargs) -> httpx.Response:
-        """One logical call, retried (same Idempotency-Key) on timeouts, 5xx and 429."""
+        """One logical call, retried (same headers, so same Idempotency-Key) on transport errors,
+        timeouts, 5xx, 429 and retryable 409."""
         self._check_final()
         if self.dry_run:
             raise PbcError("dry run: no HTTP calls are made")
@@ -251,19 +396,27 @@ class PbcGateway:
             except httpx.TransportError as exc:
                 if attempt == MAX_ATTEMPTS:
                     raise PbcError(f"{method} {path} failed after {attempt} attempts: {type(exc).__name__}") from None
-                time.sleep(min(2**attempt, 30))
+                time.sleep(min(2**attempt, MAX_RETRY_SLEEP))
                 continue
-            if response.status_code not in RETRY_STATUSES or attempt == MAX_ATTEMPTS:
+            if not self._retryable(response) or attempt == MAX_ATTEMPTS:
                 return response
             time.sleep(self._retry_after(response, attempt))
         raise AssertionError("unreachable")
 
+    def _retryable(self, response: httpx.Response) -> bool:
+        if response.status_code in RETRY_STATUSES:
+            return True
+        if response.status_code == 409:
+            return "Retry-After" in response.headers or self._error(response).get("retryable") is True
+        return False
+
     @staticmethod
     def _retry_after(response: httpx.Response, attempt: int) -> float:
         try:
-            return max(0.0, float(response.headers["Retry-After"]))
+            seconds = max(0.0, float(response.headers["Retry-After"]))
         except (KeyError, ValueError):
-            return float(min(2**attempt, 30))
+            seconds = float(2**attempt)
+        return min(seconds, MAX_RETRY_SLEEP)
 
     @staticmethod
     def _error(response: httpx.Response) -> dict:
