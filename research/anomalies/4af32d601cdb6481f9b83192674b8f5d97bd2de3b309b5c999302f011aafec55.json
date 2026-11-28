@@ -2,20 +2,20 @@
   "description": "severance payment sent to a bank account held by a different employee",
   "known": true,
   "matching_scheme_ids": [
-    "ghost-employee-scheme",
-    "diverted-direct-deposits"
+    "diverted-direct-deposits",
+    "ghost-employee-scheme"
   ],
-  "summary": "Under a ghost employee scheme or diverted direct deposits scheme, payroll or banking records may be manipulated to siphon a departing worker's severance disbursement into an account controlled by another employee. In contrast, innocent explanations include a clerical data entry mistake during payroll setup or a legitimate joint bank account shared by family members who both work at the organization.",
+  "summary": "Under a diverted direct deposits or ghost employee scheme, an unauthorized party alters banking details or exploits post-termination pay cycles to route a departing employee's severance disbursement into an account controlled by another staff member. Innocently, this can occur if payroll staff make a clerical data-entry error when inputting direct deposit coordinates, or if the two employees are related, such as spouses or household members sharing a joint bank account.",
   "sources": [
+    "https://complead.ai/knowledge-base/payroll-fraud",
+    "https://www.sentra.app/articles/payroll-fraud",
+    "https://sumsub.com/blog/payroll-fraud",
     "https://tax.thomsonreuters.com/news/ghosts-on-the-ledger-how-payroll-analytics-can-help-exorcise-phantom-employees-and-employers",
     "https://stephsbooks.com/blog/ghost-payroll-fraud",
     "https://www.shrm.org/topics-tools/news/ghost-employees-may-haunting-workplace",
     "https://www.aprio.com/insights-events/unmasking-ghost-employees-ins-article",
     "https://www.papayaglobal.com/blog/ghost-employee-fraud-detection-and-strategies",
-    "https://complead.ai/knowledge-base/payroll-fraud",
     "https://www.bonadio.com/article/payroll-fraud-common-schemes-red-flags-prevention-strategies",
-    "https://www.sentra.app/articles/payroll-fraud",
-    "https://www.papayaglobal.com/blog/10-types-of-payroll-fraud-and-how-to-prevent-them",
-    "https://sumsub.com/blog/payroll-fraud"
+    "https://www.papayaglobal.com/blog/10-types-of-payroll-fraud-and-how-to-prevent-them"
   ]
 }
