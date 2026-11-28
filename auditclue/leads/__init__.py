@@ -680,3 +680,5 @@ def counterparty_label(supplier_id: str, supplier_name: str) -> str:
 from auditclue.leads import (  # noqa: E402,F401
     duplicate_payment, expense_claims, fast_payment, payroll_outliers, split_under_limit,
 )
+# Statement schemes (books made to look better, no money taken): task 16.
+from auditclue.leads import costs_as_assets, period_shift  # noqa: E402,F401
