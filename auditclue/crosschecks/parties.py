@@ -10,13 +10,16 @@ from auditclue.crosschecks.base import (
     MISSING,
     NOT_LATE,
     SAME_NAME,
+    PAYMENT_SOURCE_WORDS,
     SIGNED_TOPIC,
     Mismatch,
     Severity,
     crosscheck,
     fact_date,
     has_word,
+    quoted,
     to_date,
+    words,
 )
 from auditclue.crosschecks.context import Context
 from auditclue.people import normalise, ref_id
@@ -74,11 +77,13 @@ def requester_accepted_no_stores(ctx: Context) -> list[Mismatch]:
                                           filter(None, (fact_date(f) for f in ctx.doc_facts(doc)))):
             text += "; a delegation to this person was valid on the receipt date"
             severity.explained = True
-        said = ctx.said(pid, SIGNED_TOPIC)
+        order_docs = {doc} | {r.document_id for r in same}
+        said = ctx.said(pid, SIGNED_TOPIC, docs=order_docs, refs={accepted.counterparty})
         if said:
             severity.knowledge = True
             facts += said
-            text += "; the correspondence shows: " + "; ".join(f"on {f.date} {f.subject_name}: \"{f.value}\"" for f in said)
+            text += "; the correspondence shows: " + "; ".join(f"on {f.date} {f.subject_name} wrote: {quoted(f)}"
+                                                               for f in said)
         owned = _owned_supplier(ctx, pid, doc, [r.document_id for r in same])
         if owned:
             severity.benefit = True
@@ -86,7 +91,9 @@ def requester_accepted_no_stores(ctx: Context) -> list[Mismatch]:
             text += (f"; the registry names {ctx.person_name(pid) or pid} as {_role_text(owned[0])} of "
                      f"{owned[0].counterparty}")
         found.append(ctx.mismatch("requester_accepted_no_stores", facts, text + ".", severity, innocent,
-                                  counterparties=[accepted.counterparty]))
+                                  counterparties=[accepted.counterparty],
+                                  person_components={pid: {"benefit": severity.benefit,
+                                                           "knowledge": severity.knowledge}}))
     return found
 
 
@@ -123,7 +130,14 @@ def _first_payment(ctx: Context, entity: str, ids: set[str]) -> tuple[date | Non
     found = [(p.day, f"the first payment in the documents held ({p.entry or p.document_id})") for p in ctx.payments()
              if p.day and p.source != "account_record" and (p.payee_key in ids or normalise(p.payee_name or "") == wanted)]
     if ctx.ledger is not None and entity:
-        row = ctx.ledger.first_entry_naming(entity)
+        # payment-type ledger sources: those of the payment entries the documents show for this party; else the
+        # sources whose name says they record payables or payments
+        sources = {r["source"] for p in ctx.payments() if p.entry and p.source != "account_record"
+                   and (p.payee_key in ids or normalise(p.payee_name or "") == wanted)
+                   and (r := ctx.ledger.entry(p.entry)) and r.get("source")}
+        if not sources:
+            sources = {s for s in ctx.ledger.sources() if words(s) & PAYMENT_SOURCE_WORDS}
+        row = ctx.ledger.first_entry_naming(entity, sources)
         if row and to_date(row["posting_date"]):
             found.append((to_date(row["posting_date"]), f"the first ledger entry naming {entity} ({row['entry_number']}: "
                                                          f"{row['memo']})"))
@@ -222,7 +236,8 @@ def registry_owner_is_employee(ctx: Context) -> list[Mismatch]:
             else:
                 text += f", and no declared interest in {entity} was found"
             found.append(ctx.mismatch("registry_owner_is_employee", [f], text + ".", severity, innocent,
-                                      persons=[(pid, f.kind)], counterparties=[entity]))
+                                      persons=[(pid, f.kind)], counterparties=[entity],
+                                      person_components={pid: {"benefit": True}}))
             continue
         matches = ctx.name_matches(f.subject_name) if f.resolution is None and not f.person_id else []
         if len(matches) > 1:
@@ -310,9 +325,28 @@ def possible_relative_or_alias(ctx: Context) -> list[Mismatch]:
             if (f.subject_name and not f.person_id and not ctx.name_matches(f.subject_name)
                     and not ref_id(f.subject_name) and len(normalise(f.subject_name).split()) >= 2):
                 by_name[normalise(f.subject_name)].append(f)
+    contacts = defaultdict(list)
+    for f in ctx.by_kind.get("household_contact", []):
+        if f.subject_name:
+            contacts[normalise(f.subject_name)].append(f)
     found = []
     for name, facts in by_name.items():
         tokens = name.split()
+        if contacts.get(name):
+            # the run shows who this person is to an employee: say that, never a surname bystander list
+            contact = contacts[name][0]
+            employee = next((ctx.resolve(g) for g in ctx.doc_facts(contact.document_id)
+                             if g.kind == "employee" and ctx.resolve(g)), None) or (
+                contact.counterparty if ctx.person_name(contact.counterparty) else None)
+            if employee:
+                roles = sorted({f.kind for f in facts})
+                text = (f"{facts[0].subject_name} ({', '.join(roles)}) matches no employee but is listed as "
+                        f"{contact.value or 'household contact'} (household contact) in the personnel file of "
+                        f"{ctx.describe(employee)}.")
+                found.append(ctx.mismatch("possible_relative_or_alias", facts + [contact], text, Severity(conduct=0.1),
+                                          [DECLARED], context=[(employee, "lists_household_contact")],
+                                          names=[facts[0].subject_name], doc_context=False))
+                continue
         candidates = staff.get(tokens[-1], [])
         if not candidates:
             continue

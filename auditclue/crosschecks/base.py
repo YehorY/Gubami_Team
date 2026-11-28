@@ -60,6 +60,30 @@ LEAVING_ACTIONS = {"termination", "terminated", "resignation", "dismissal", "ret
 REHIRE_ACTIONS = {"rehire", "rehired", "reinstatement", "reinstated", "reengagement", "extension"}
 SETTLEMENT_ACTIONS = {"severance", "settlement", "final"}
 NEGATED_ACTIONS = {"withdrawn", "withdraw", "cancelled", "canceled", "rescinded", "reversed", "revoked", "void"}
+NEGATIONS = NEGATED_ACTIONS | {"no", "not", "non"}
+STATUS_FIELDS = {"payroll", "employment", "employee"}
+PAYMENT_SOURCE_WORDS = {"payable", "payables", "disbursement", "disbursements", "payment", "payments", "cash"}  # the status field that says whether someone is employed
+# Claim knowledge: a discrepancy phrase AND an amount/receipt/claim word, matched on the verbatim quote and summary.
+DISCREPANCY = re.compile(r"\b(differs?|difference|discrepanc\w*|mismatch\w*|does not match|do not match|"
+                         r"doesn't match|not match|exceeds?|higher than|more than|over the receipt)\b", re.I)
+CLAIM_OBJECT = re.compile(r"\b(amounts?|totals?|receipts?|claim|claims|claimed)\b", re.I)
+# Holder knowledge: what a message by the arranger must be about besides naming the party.
+BANK_TOPIC = re.compile(r"\b(bank|account|remittance|re-?issued|re-?numbered|new number)\b", re.I)
+
+
+def leaving_action(action: str | None) -> bool:
+    """An HR action type that as a whole means leaving: its last word is a leaving word and nothing negates it
+    ('termination', 'resignation'; not 'retirement_plan_enrolment', 'end_of_probation_no_termination')."""
+    tokens = re.findall(r"[a-z]+", (action or "").casefold())
+    return bool(tokens) and tokens[-1] in LEAVING_ACTIONS and not set(tokens) & NEGATIONS
+
+
+def quoted(fact) -> str:
+    """What a document says, verbatim and in quotation marks; a summary is never put in quotation marks."""
+    text = (fact.quote or "").strip()
+    if text and text.casefold() not in ("q",):
+        return f'"{text}"'
+    return f"(summary) {fact.value}" if fact.value else "(no text)"
 # A label defines leaving only when it is a leave/termination date, not a leave of absence ("Parental leave from").
 LEAVING_LABELS = ({"leave", "date"}, {"leaving", "date"}, {"termination", "date"}, {"termination"},
                   {"last", "working", "day"})
@@ -154,6 +178,8 @@ class Mismatch(BaseModel):
     innocent_checks: list[str] = Field(default_factory=list)
     severity_hint: float = Field(ge=0.0, le=1.0)
     severity_components: dict = Field(default_factory=dict)  # see Severity: contradiction, benefit, knowledge, ...
+    # per candidate: which components rest on THIS person (benefit and knowledge are personal)
+    person_components: dict[str, dict] = Field(default_factory=dict)
 
 
 @dataclass
@@ -272,6 +298,7 @@ class Holder:
     pid: str | None
     fact: Fact
     address_fact: Fact | None = None
+    placeholder: bool = False  # the document's "name" is placeholder text with no capital letter
 
 
 @dataclass
@@ -312,7 +339,8 @@ class Ledger:
     def entry(self, entry_id: str) -> dict | None:
         if entry_id not in self._entries:
             rows = self._query(f"SELECT entry_number, toString(posting_date) AS posting_date, document_number, memo, "
-                               f"toString(amount) AS amount FROM entries WHERE entry_number = {self._q(entry_id)}")
+                               f"toString(amount) AS amount, toString(source) AS source FROM entries "
+                               f"WHERE entry_number = {self._q(entry_id)}")
             lines = self._query(f"SELECT account, toString(debit) AS debit, toString(credit) AS credit FROM "
                                 f"ledger_lines WHERE entry_number = {self._q(entry_id)} ORDER BY line")
             if rows:
@@ -344,17 +372,35 @@ class Ledger:
     def entries_mentioning(self, token: str, after: date) -> list[dict]:
         """Ledger entries after a date whose memo names the token as a whole word (e.g. an employee number)."""
         pattern = self._q(r"(^|[^0-9A-Za-z])" + re.escape(token) + r"($|[^0-9A-Za-z])")
-        rows = self._query(f"SELECT entry_number, toString(posting_date) AS day, memo FROM entries "
-                           f"WHERE posting_date > toDate({self._q(after.isoformat())}) AND match(memo, {pattern}) "
-                           f"ORDER BY entries.posting_date, entry_number LIMIT 20")
-        return [{"entry_number": r["entry_number"], "posting_date": r["day"], "memo": r["memo"]} for r in rows]
+        rows = self._query(f"SELECT entry_number, toString(posting_date) AS day, memo, toString(source) AS src "
+                           f"FROM entries WHERE posting_date > toDate({self._q(after.isoformat())}) "
+                           f"AND match(memo, {pattern}) ORDER BY entries.posting_date, entry_number LIMIT 20")
+        return [{"entry_number": r["entry_number"], "posting_date": r["day"], "memo": r["memo"], "source": r["src"]}
+                for r in rows]
 
-    def first_entry_naming(self, name: str) -> dict | None:
-        """The earliest ledger entry whose memo names this party exactly."""
-        rows = self._query(f"SELECT entry_number, toString(posting_date) AS day, memo FROM entries "
-                           f"WHERE position(memo, {self._q(name)}) > 0 ORDER BY entries.posting_date, entry_number LIMIT 1")
-        return {"entry_number": rows[0]["entry_number"], "posting_date": rows[0]["day"], "memo": rows[0]["memo"]} \
-            if rows else None
+    def sources(self) -> list[str]:
+        return [r["src"] for r in self._query("SELECT DISTINCT toString(source) AS src FROM entries")]
+
+    def sources_naming(self, token: str, until: date) -> list[str]:
+        """Ledger sources of entries up to a date whose memo names the token, most frequent first."""
+        pattern = self._q(r"(^|[^0-9A-Za-z])" + re.escape(token) + r"($|[^0-9A-Za-z])")
+        rows = self._query(f"SELECT toString(source) AS src, count() AS n FROM entries "
+                           f"WHERE posting_date <= toDate({self._q(until.isoformat())}) AND match(memo, {pattern}) "
+                           f"GROUP BY src ORDER BY n DESC")
+        return [r["src"] for r in rows]
+
+    def first_entry_naming(self, name: str, sources: set[str] | None = None) -> dict | None:
+        """The earliest ledger entry whose memo names this party as a whole name (not as the start of a longer
+        name such as '<name> Holdings'), among entries of the given ledger sources (payment-type sources)."""
+        rows = self._query(f"SELECT entry_number, toString(posting_date) AS day, memo, toString(source) AS src "
+                           f"FROM entries WHERE position(memo, {self._q(name)}) > 0 "
+                           f"ORDER BY entries.posting_date, entry_number LIMIT 200")
+        whole = re.compile(r"(^|[^0-9A-Za-z])" + re.escape(name) + r"(?!\s+[A-Z])($|[^0-9A-Za-z])")
+        for r in rows:
+            if whole.search(r["memo"] or "") and (sources is None or r["src"] in sources):
+                return {"entry_number": r["entry_number"], "posting_date": r["day"], "memo": r["memo"],
+                        "source": r["src"]}
+        return None
 
     def rights(self) -> dict[str, list[str]]:
         """Access rights by normalised title (empty when the records have none)."""

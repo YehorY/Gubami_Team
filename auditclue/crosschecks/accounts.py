@@ -10,6 +10,7 @@ from collections import Counter, defaultdict
 from datetime import date
 
 from auditclue.crosschecks.base import (
+    BANK_TOPIC,
     CHANGE_REQUEST,
     HOUSEHOLD,
     MISSING,
@@ -24,11 +25,13 @@ from auditclue.crosschecks.base import (
     crosscheck,
     words,
     median_or_none,
+    quoted,
+    row_key,
     to_amount,
     to_date,
 )
 from auditclue.crosschecks.context import Context
-from auditclue.people import normalise
+from auditclue.people import normalise, ref_id
 
 GENERIC_FIELD_WORDS = {"ref", "id", "no", "number", "bank", "account", "details"}
 
@@ -119,25 +122,114 @@ def payee_account_vs_master(ctx: Context) -> list[Mismatch]:
 # --- payee account held by someone else -------------------------------------------------------
 
 
-def arrangers(ctx: Context, payee: str, account: str) -> list[tuple[object, str]]:
-    """Facts showing who put THIS account on the payee's record or on the payment: a bank-detail change row
-    for the account, or a payee setup 'entered by'. These are the only candidates of a holder mismatch."""
-    found = []
-    for c in ctx.changes():
-        if c.record == payee and c.new == account:
-            for f in c.facts:
-                if f.kind == "changed_by":
-                    found.append((f, f"{c.changer_name} changed {c.field_name or 'the bank details'} to {c.new} "
-                                     f"on {c.day.isoformat() if c.day else '?'}"))
+def arrangers(ctx: Context, payee: str, account: str) -> tuple[list[tuple], list[tuple]]:
+    """Who the documents show put THIS account on the payee's record or on the payment:
+    ([(fact, plain words, person ID, inferred)], [(person ID, role, fact)] context).
+
+    A bank-detail change row setting the account, or a payee setup 'entered by', shows it directly. Only when no
+    such change row is held does the creator of the record that carries the account count, and then as an
+    inference; a record 'created at request of X' makes X a context actor and the clerk no candidate."""
+    found, context = [], []
+    rows = [c for c in ctx.changes() if c.record == payee and c.new == account]
+    for c in rows:
+        for f in c.facts:
+            if f.kind == "changed_by":
+                found.append((f, f"{c.changer_name} changed {c.field_name or 'the bank details'} to {c.new} "
+                                 f"on {c.day.isoformat() if c.day else '?'}", ctx.resolve(f), False))
     for f in _account_doc_facts(ctx, account, "entered_by"):
-        found.append((f, f"{f.subject_name} keyed the account by hand"))
-    if account in {m.account for m in ctx.masters_by_key().get(payee, [])}:
-        for f in ctx.by_kind.get("changed_by", []):  # creating the record that carries the account puts it there
+        found.append((f, f"{f.subject_name} keyed the account by hand", ctx.resolve(f), False))
+    if not rows and account in {m.account for m in ctx.masters_by_key().get(payee, [])}:
+        for f in ctx.by_kind.get("changed_by", []):
             _, new = _old_new_text(f.details)
-            if f.counterparty == payee and "created" in words(new) and ctx.resolve(f):
-                found.append((f, f"{f.subject_name} created the record of {ctx.person_name(payee) or payee}, which "
-                                 f"carries the account, on {f.date or '?'}"))
-    return found
+            if f.counterparty != payee or "created" not in words(new) or not ctx.resolve(f):
+                continue
+            record = ctx.person_name(payee) or payee
+            requester = ref_id(f"x ({m.group(0)})") if (m := re.search(r"\bp-\d+\b", new)) else None
+            if "request" in words(new) and requester:
+                context.append((requester, "requested_record", f))
+                context.append((ctx.resolve(f), "created_record", f))
+            else:
+                found.append((f, f"{f.subject_name} created the record of {record}, which carries the account, on "
+                                 f"{f.date or '?'} (inferred: no change row putting the account there is held, so the "
+                                 f"record's creator is taken to have entered it)", ctx.resolve(f), True))
+    return found, context
+
+
+def _arranger_benefit(ctx: Context, pid: str, account: str, holder_name: str | None, holder_address,
+                      holder_pid: str | None, keys: list[str]) -> tuple[list[str], list, list]:
+    """Why the arranger benefits, as plain words with the facts that show it: the holder is the arranger, is
+    listed in the arranger's household, lives at the arranger's home address, or the account is the arranger's
+    own (former) account. Returns (texts, cited facts, context facts)."""
+    name = ctx.person_name(pid) or pid
+    texts, cited, around = [], [], []
+    if holder_pid and holder_pid == pid:
+        texts.append(f"the bank details name {name} as the holder")
+    if holder_name:
+        for f in ctx.by_kind.get("household_contact", []):
+            if f.subject_name and normalise(f.subject_name) == normalise(holder_name) and (
+                    f.counterparty == pid or pid in ctx.doc_subjects(f.document_id)):
+                texts.append(f"the holder {holder_name} is listed as {f.value or 'household contact'} in the "
+                             f"personnel file of {name}")
+                cited += [f] + [g for g in ctx.doc_facts(f.document_id) if g.kind == "address" and g.details
+                                and row_key(g) == row_key(f)]
+    if holder_address is not None:
+        home = next((a for a in ctx.address_facts_of(pid)
+                     if normalise(a.value) == normalise(holder_address.value)), None)
+        if home is not None:
+            texts.append(f"the holder address {holder_address.value} is {name}'s home address")
+            cited += [holder_address, home]
+    for c in ctx.changes():
+        if c.record == pid and c.old == account and c.day:
+            texts.append(f"{account} is {name}'s former payroll account ({name}'s record was changed from it on "
+                         f"{c.day.isoformat()} by {c.changer_name or 'an unrecorded person'})")
+            around += c.facts
+    paid = sorted({p.day for p in ctx.payments() if p.payee_pid == pid and p.account == account and p.day})
+    if paid:
+        texts.append(f"{name} was paid into this account ({', '.join(d.isoformat() for d in paid)})")
+        cited += [p.account_fact for p in ctx.payments() if p.payee_pid == pid and p.account == account
+                  and p.account_fact]
+    return list(dict.fromkeys(texts)), cited, around
+
+
+def _arranger_knowledge(ctx: Context, pid: str, account: str, party_names: list[str], party_ids: list[str],
+                        n_records: int) -> tuple[list[str], list]:
+    """What shows the arranger knew: a message or statement by them about these parties' bank details or about
+    paying reissued/re-numbered invoices to them; or repetition (the account on two or more records, or three or
+    more payment dates into it)."""
+    texts, cited = [], []
+    wanted = [n for n in party_names if n] + [i for i in party_ids if i]
+    seen = set()
+    for f in ctx.by_kind.get("sent_message", []) + ctx.by_kind.get("statement", []):
+        text = f"{f.value or ''} {f.quote or ''}"
+        message = (f.document_id, f.locator.replace(" body", ""))
+        if (ctx.resolve(f) == pid and message not in seen and BANK_TOPIC.search(text)
+                and any(w.casefold() in text.casefold() for w in wanted)):
+            seen.add(message)
+            cited.append(f)
+    for f in sorted(cited, key=lambda f: (f.date or "", f.locator)):
+        subject = f" ({f.value})" if f.kind == "sent_message" and f.value else ""
+        texts.append(f"on {f.date} {f.subject_name} wrote{subject}: {quoted(f)}")
+    days = {p.day for p in ctx.payments() if p.account == account and p.day and p.source != "account_record"}
+    if n_records >= 2:
+        texts.append(f"the same account is on {n_records} records")
+    elif len(days) >= 3:
+        texts.append(f"{len(days)} payment dates went into this account")
+    return list(dict.fromkeys(texts)), cited
+
+
+def _score_arrangers(ctx: Context, acted, account, holder_name, holder_address, holder_pid, keys, party_names,
+                     n_records):
+    """Benefit and knowledge per arranger: (person components, texts, cited, context facts)."""
+    components, texts, cited, around = {}, [], [], []
+    for pid in dict.fromkeys(p for _, _, p, _ in acted if p):
+        b_texts, b_cited, b_around = _arranger_benefit(ctx, pid, account, holder_name, holder_address, holder_pid,
+                                                       keys)
+        k_texts, k_cited = _arranger_knowledge(ctx, pid, account, party_names, keys, n_records)
+        components[pid] = {"benefit": bool(b_texts), "knowledge": bool(k_texts)}
+        texts += b_texts + k_texts
+        cited += b_cited + k_cited
+        around += b_around
+    return components, texts, cited, around
 
 
 def record_context(ctx: Context, payee: str) -> list[tuple[object, str]]:
@@ -225,13 +317,18 @@ def payee_account_held_by_other(ctx: Context) -> list[Mismatch]:
         claim_names[key].add(name)
 
     holders_by_account: dict[str, dict[str, list]] = defaultdict(lambda: defaultdict(list))
+    placeholders: dict[str, list] = defaultdict(list)
     for h in ctx.holders():  # one group per holder identity (account holder and payee name often agree)
-        holders_by_account[h.account][h.pid or normalise(h.name)].append(h)
+        if h.placeholder:
+            placeholders[h.account].append(h)
+        else:
+            holders_by_account[h.account][h.pid or normalise(h.name)].append(h)
 
     found = []
     for account, by_key in claims.items():
         groups = holders_by_account.get(account, {})
         parties = _parties(list(by_key), claim_names)
+        names = [display.get(k) or ctx.person_name(k) or "" for p in parties for k in p]
         for party in parties:
             key = next((k for k in party if not k.startswith("name:")), party[0])
             facts = [f for k in party for f in by_key[k]]
@@ -241,10 +338,10 @@ def payee_account_held_by_other(ctx: Context) -> list[Mismatch]:
                 if any(_same_party(ctx, h.pid, h.name, k, claim_names[k]) for k in party):
                     continue
                 found.append(_holder_mismatch(ctx, account, key, display.get(key) or display.get(party[0]), facts,
-                                              group, others))
+                                              group, others, len(parties), names))
         if not groups and len(parties) > 1:
             found.append(_shared_mismatch(ctx, account, {p[0]: [f for k in p for f in by_key[k]] for p in parties},
-                                          display))
+                                          display, placeholders.get(account, []), names))
     return found
 
 
@@ -260,22 +357,36 @@ def _parties(keys: list[str], claim_names: dict[str, set[str]]) -> list[list[str
     return parties
 
 
-def _shared_mismatch(ctx: Context, account: str, by_key: dict, display: dict) -> Mismatch:
+def _shared_mismatch(ctx: Context, account: str, by_key: dict, display: dict, placeholders: list,
+                     names: list[str]) -> Mismatch:
     keys = list(by_key)
-    facts = [f for k in keys for f in by_key[k]]
-    acted = [pair for k in keys for pair in arrangers(ctx, k, account)]
-    names = " and ".join(_who(ctx, k, display.get(k)) for k in keys)
-    text = f"Account {account} is on file or paid for {names}, and no bank details on file say who holds it"
-    text += ("; " + "; ".join(dict.fromkeys(t for _, t in acted))) if acted else (
-        "; who put it on these records is not shown by the documents held (bank-detail change history or a payee "
-        "setup 'entered by' would show it)")
-    # benefit: someone who put the account on another party's record is themselves paid into that account
-    severity = Severity(contradiction=0.5, benefit=any(ctx.resolve(f) in keys for f, _ in acted))
-    if severity.benefit:
-        text += "; the person who put it there is also paid into the same account"
-    return ctx.mismatch("payee_account_held_by_other", facts + [f for f, _ in acted], text + ".", severity,
-                        [HOUSEHOLD, NOT_ARRANGED, MISSING],
-                        context=[(k, "payee") for k in keys if ctx.person_name(k)], counterparties=[account, *keys])
+    facts = [f for k in keys for f in by_key[k]] + [h.fact for h in placeholders]
+    acted, context_extra = [], []
+    for k in keys:
+        a, c = arrangers(ctx, k, account)
+        acted += a
+        context_extra += c
+    listed = " and ".join(_who(ctx, k, display.get(k)) for k in keys)
+    text = f"Account {account} is on file or paid for {listed}, and no bank details on file give its holder's name"
+    if placeholders:
+        text += f" (the holder is given as '{placeholders[0].name}', which is not a name)"
+    severity = Severity(contradiction=0.5)
+    components, b_texts, b_cited, around = _score_arrangers(ctx, acted, account, None, None, None, keys, names,
+                                                            len(keys))
+    if acted:
+        text += "; the documents show who put it there: " + "; ".join(dict.fromkeys(t for _, t, _, _ in acted))
+    else:
+        text += ("; who put it on these records is not shown by the documents held (bank-detail change history or a "
+                 "payee setup 'entered by' would show it)")
+    text += "".join(f"; {t}" for t in b_texts)
+    severity.benefit = any(c["benefit"] for c in components.values())
+    severity.knowledge = any(c["knowledge"] for c in components.values())
+    context = [(k, "payee") for k in keys if ctx.person_name(k)] + [(p, r) for p, r, _ in context_extra if p]
+    return ctx.mismatch("payee_account_held_by_other", facts + [f for f, _, _, _ in acted] + b_cited, text + ".",
+                        severity, [HOUSEHOLD, NOT_ARRANGED, MISSING], context=context,
+                        context_facts=around + [f for _, _, f in context_extra],
+                        names=[h.name for h in placeholders][:1], counterparties=[account, *keys],
+                        person_components=components)
 
 
 def _household_contact(ctx: Context, payee: str, holder_name: str):
@@ -288,7 +399,7 @@ def _household_contact(ctx: Context, payee: str, holder_name: str):
 
 
 def _holder_mismatch(ctx: Context, account: str, key: str, name: str | None, facts: list, group: list,
-                     others: list[str] = ()) -> Mismatch:
+                     others: list[str] = (), n_records: int = 1, party_names: list[str] = ()) -> Mismatch:
     h = group[0]
     payee_is_person = bool(ctx.person_name(key))
     payee = _who(ctx, key, name)
@@ -332,11 +443,16 @@ def _holder_mismatch(ctx: Context, account: str, key: str, name: str | None, fac
         text += f"; {own}"
         severity.adjust -= 0.15
         cited += own_facts
-    acted = arrangers(ctx, key, account)
+    acted, context_extra = arrangers(ctx, key, account)
+    holder_address = next((g.address_fact for g in group if g.address_fact), None)
+    components, b_texts, b_cited, around_b = _score_arrangers(ctx, acted, account, h.name, holder_address, h.pid,
+                                                              [key], list(party_names), n_records)
     if acted:
-        text += "; the documents show who put the account there: " + "; ".join(dict.fromkeys(t for _, t in acted))
-        cited += [f for f, _ in acted]
-        severity.benefit = bool(h.pid) and any(ctx.resolve(f) == h.pid for f, _ in acted)
+        text += "; the documents show who put the account there: " + "; ".join(dict.fromkeys(t for _, t, _, _ in acted))
+        cited += [f for f, _, _, _ in acted] + b_cited
+        text += "".join(f"; {t}" for t in b_texts)
+        severity.benefit = any(c["benefit"] for c in components.values())
+        severity.knowledge = any(c["knowledge"] for c in components.values())
     else:
         text += (f"; who put {account} on {name or 'the payee'}'s record is not shown by the documents held "
                  f"(a bank-detail change history row or a payee setup 'entered by' for the account would show it)")
@@ -346,9 +462,11 @@ def _holder_mismatch(ctx: Context, account: str, key: str, name: str | None, fac
     context = [(key, "payee")] if payee_is_person else []
     if h.pid:
         context += [(h.pid, g.fact.kind) for g in group]
+    context += [(p, r) for p, r, _ in context_extra if p]
     return ctx.mismatch("payee_account_held_by_other", cited, text + ".", severity, innocent, context=context,
-                        context_facts=[f for f, _ in around], names=[] if h.pid else [h.name],
-                        counterparties=[account, key], entries=[own_entry])
+                        context_facts=[f for f, _ in around] + around_b + [f for _, _, f in context_extra],
+                        names=[] if h.pid else [h.name], counterparties=[account, key], entries=[own_entry],
+                        person_components=components)
 
 
 # --- bank details changed before a payment -----------------------------------------------------
@@ -366,8 +484,12 @@ def _cycle(days: list[date]) -> float | None:
 
 
 def _next_payment(ctx: Context, change: Change) -> Payment | None:
+    """The next payment into the new account after the change: to the payee whose record changed when the
+    documents show one, otherwise to anyone (the description then names that payee)."""
     later = [p for p in ctx.payments() if p.account == change.new and p.day and change.day and p.day >= change.day]
-    return min(later, key=lambda p: (p.day, p.source != "document", p.source != "bank")) if later else None
+    own = [p for p in later if p.payee_key == change.record]
+    pool = own or later
+    return min(pool, key=lambda p: (p.day, p.source != "document", p.source != "bank")) if pool else None
 
 
 def _departments(ctx: Context, changes: list[Change]) -> set[str]:
@@ -442,6 +564,8 @@ def bank_change_before_payment(ctx: Context) -> list[Mismatch]:
                 reason, severity.conduct = "the department matches the other bank-detail changes held", 0.25
             else:
                 continue
+        elif rights_note:
+            reason, severity.conduct = "no other bank-detail changes are held to compare with", 0.3
         else:
             reason, severity.conduct = ("no other bank-detail changes and no access-rights records in the documents "
                                         "held show who normally makes such changes"), 0.3
@@ -461,14 +585,18 @@ def bank_change_before_payment(ctx: Context) -> list[Mismatch]:
                     f"{change.day.isoformat()} by {who}")
         else:
             what = f"Account {change.new} was set up on the record of {record} on {change.day.isoformat()} by {who}"
-        timing = f"the next payment into it was on {payment.day.isoformat()}"
+        to_whom = "" if payment.payee_key == change.record else (
+            f", to {_who(ctx, payment.payee_key, payment.payee_name)}" if payment.payee_key else "")
+        timing = f"the next payment into it{to_whom} was on {payment.day.isoformat()}"
         timing += f" ({payment.entry})" if payment.entry else ""
         timing += f", {gap} day(s) later"
         if cycle is not None:
             timing += f" (payments into it are typically {cycle:g} days apart over {len(days)} payment dates)"
         text = f"{what}; {timing}; {reason}."
         context = [(change.record, "record_subject")] if ctx.person_name(change.record) else []
+        personal = {change.changer_pid: {"benefit": severity.benefit}} if change.changer_pid else {}
         found.append(ctx.mismatch("bank_change_before_payment", change.facts + [payment.account_fact, payment.date_fact],
                                   text, severity, [CHANGE_REQUEST, MISSING], context=context,
-                                  counterparties=[change.new, change.record or ""], entries=[payment.entry]))
+                                  counterparties=[change.new, change.record or ""], entries=[payment.entry],
+                                  person_components=personal))
     return found

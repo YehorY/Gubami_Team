@@ -16,7 +16,8 @@ from auditclue.crosschecks.base import (
     LEAVING_ACTIONS,
     LEAVING_STATUS,
     MISSING,
-    NEGATED_ACTIONS,
+    NEGATIONS,
+    STATUS_FIELDS,
     REHIRE,
     REHIRE_ACTIONS,
     SETTLEMENT,
@@ -25,6 +26,7 @@ from auditclue.crosschecks.base import (
     Severity,
     crosscheck,
     fact_date,
+    leaving_action,
     leaving_label,
     median_or_none,
     money,
@@ -88,7 +90,10 @@ def _leaving(ctx: Context, rows: dict[str, list]) -> dict[str, tuple[date, list,
             add(f.counterparty, to_date(new), f, f"{f.value} set to {new} by {f.subject_name} on {f.date}")
     for pid, fs in rows.items():
         for f in fs:
-            if _action(f) & LEAVING_ACTIONS and not _action(f) & NEGATED_ACTIONS:
+            # leaving only when the action type as a whole means leaving, or when a leave date / leaving status
+            # on the record corroborates an action that names leaving (never when negated)
+            corroborated = pid in found and _action(f) & LEAVING_ACTIONS and not _action(f) & NEGATIONS
+            if leaving_action(_cell(f.details, "action")) or corroborated:
                 add(pid, _effective(f), f, _hr_text(f))
     return found
 
@@ -164,11 +169,12 @@ def leaver_paid_or_reactivated(ctx: Context) -> list[Mismatch]:
         # status set back from a leaving status to active, on or after the leave date
         reactivations = []
         for f in ctx.by_kind.get("changed_by", []):
-            if f.counterparty != pid or "status" not in words(f.value):
+            if f.counterparty != pid or "status" not in words(f.value) or not words(f.value) & STATUS_FIELDS:
                 continue
             old, new = _old_new_text(f.details)
             day = fact_date(f)
-            if day and day >= leave_day and words(old) & LEAVING_STATUS and words(new) & ACTIVE_STATUS:
+            if (day and day >= leave_day and words(old) & LEAVING_STATUS and words(new) & ACTIVE_STATUS
+                    and not words(new) & NEGATIONS):
                 reactivations.append(f)
                 facts.append(f)
                 problems.append(f"had {f.value} changed from {old} to {new} by {f.subject_name} on {f.date}")
@@ -195,15 +201,32 @@ def leaver_paid_or_reactivated(ctx: Context) -> list[Mismatch]:
         if ctx.ledger is not None and person is not None and person.employee_no:
             since = last_paid or leave_day
             seen_entries = {p.entry for p in payments.values()}
+            # only entries in the ledger source of the employee's own pay count as pay after leaving
+            pay_sources = {r["source"] for e in seen_entries if e and (r := ctx.ledger.entry(e)) and r.get("source")}
+            if not pay_sources:
+                pay_sources = set(ctx.ledger.sources_naming(person.employee_no, leave_day)[:1])
             later = [r for r in ctx.ledger.entries_mentioning(person.employee_no, since)
                      if r["entry_number"] not in seen_entries]
-            if later:
-                listed = "; ".join(f"{r['entry_number']} on {r['posting_date']} ('{r['memo']}')" for r in later)
-                problems.append(f"the ledger shows later entries naming employee number {person.employee_no}: {listed}")
+            pay_later = [r for r in later if r.get("source") in pay_sources]
+            other_later = [r for r in later if r.get("source") not in pay_sources]
+            listed = lambda rows: "; ".join(f"{r['entry_number']} on {r['posting_date']} ('{r['memo']}')" for r in rows)
+            if pay_later:
+                problems.append(f"the ledger shows later {', '.join(sorted(pay_sources))} entries naming employee number "
+                                f"{person.employee_no}: {listed(pay_later)}")
                 severity.contradiction = max(severity.contradiction, 0.8)
-            else:
+            elif not later:
                 ledger_text = (f"the ledger shows no later entry naming employee number {person.employee_no} "
                                f"after {since.isoformat()}")
+            elif pay_sources:
+                ledger_text = (f"the ledger shows no later {', '.join(sorted(pay_sources))} entry naming employee "
+                               f"number {person.employee_no} after {since.isoformat()}")
+            else:
+                ledger_text = ("the ledger holds no earlier entry naming the employee number, so whether its later "
+                               "entries are pay cannot be told")
+            if other_later:
+                ledger_text += (f"{'; ' if ledger_text else ''}the ledger also names employee number "
+                                f"{person.employee_no} later outside its pay entries (not pay after leaving): "
+                                f"{listed(other_later)}")
         elif person is not None:
             ledger_text = "the ledger was not available to confirm that nothing was paid after"
         hard = [p for p in problems if not p.startswith("had ")]

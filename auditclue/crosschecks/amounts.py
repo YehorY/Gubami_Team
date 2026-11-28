@@ -9,7 +9,6 @@ from collections import defaultdict
 from decimal import Decimal
 
 from auditclue.crosschecks.base import (
-    CLAIM_TOPIC,
     MISSING,
     NOT_TOTAL_WORDS,
     REVERSED,
@@ -21,6 +20,7 @@ from auditclue.crosschecks.base import (
     fact_date,
     has_word,
     money,
+    quoted,
     row_key,
     to_amount,
 )
@@ -256,19 +256,21 @@ def claim_above_receipt(ctx: Context) -> list[Mismatch]:
             text = (f"Claim {reference} line {number} ({merchant}) claims {money(claimed)}, but this receipt shows a "
                     f"total of {money(total)}: {money(excess)} more than this receipt shows")
             claimant_pid = ctx.resolve(claimant)
-            told = ctx.told(claimant_pid, CLAIM_TOPIC) if claimant_pid else []
+            tells, replies = ctx.told_about_claim(claimant_pid, doc, reference) if claimant_pid else ([], [])
+            told = sorted(tells + replies, key=lambda f: (f.date or "", f.locator))
             severity = Severity(contradiction=0.5 + 0.5 * float(min(Decimal(1), excess / (total or Decimal(1)))),
-                                benefit=bool(claimant_pid), knowledge=bool(told))
+                                benefit=bool(claimant_pid), knowledge=bool(tells))
             facts = [line, total_fact, *actors, *told]
             if told:
-                said = "; ".join(f"on {f.date} {f.subject_name} wrote to {f.counterparty}: \"{f.value}\"" for f in told)
+                said = "; ".join(f"on {f.date} {f.subject_name} wrote: {quoted(f)}" for f in told)
                 text += f"; the correspondence shows: {said}"
             repaid = [f for f in _repayments(ctx, doc, reference) if (a := to_amount(f.value)) is not None and a >= excess]
             if repaid:
                 text += f"; a later document naming {reference} records {money(to_amount(repaid[0].value))}"
                 severity.explained = True
                 facts += repaid
+            personal = {claimant_pid: {"benefit": True, "knowledge": bool(tells)}} if claimant_pid else {}
             found.append(ctx.mismatch("claim_above_receipt", facts, text + ".", severity,
                                       [REVERSED, MISSING, "second receipt: check whether another receipt covers the rest"],
-                                      counterparties=[reference or "", merchant]))
+                                      counterparties=[reference or "", merchant], person_components=personal))
     return found

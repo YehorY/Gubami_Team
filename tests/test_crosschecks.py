@@ -1292,7 +1292,8 @@ def test_full_month_hours_after_the_settlement_month_stay_high(pdb):
 
 
 def test_ledger_payroll_entry_after_the_settlement_stays_high():
-    db = p_ledger([("GJ-2025-0000020", "2025-05-26", "Payroll", "PAYSLIP-X", "Payroll 2025-05 employee 1001", "900")])
+    db = p_ledger([(GE, "2025-04-25", "Payroll", "PAYSLIP-1", "Payroll 2025-04 employee 1001 severance", "3412.37"),
+                   ("GJ-2025-0000020", "2025-05-26", "Payroll", "PAYSLIP-X", "Payroll 2025-05 employee 1001", "900")])
     try:
         [m] = p_run(PF_LEFT + SEVERANCE + [REACT] + PAY, LEAVER, db=db)
     finally:
@@ -1470,32 +1471,33 @@ def test_withdrawn_resignation_is_not_leaving():
 
 
 def test_placeholder_holder_text_is_not_a_name_and_two_payees_on_one_account_are_reported():
-    acct = "ACCT-779773792037"
+    acct = "ACCT-246813579024"
     facts = (p_payslip(acct) + p_payslip(acct, pid="p-2", name="Bea R. Holder", doc="ps2", entry="GJ-2025-0000009")
              + p_holder(acct, "name as keyed on the payment"))
     [m] = p_run(facts, HOLDER)
-    assert "name as keyed" not in " ".join(m.names)
+    assert m.names == ["name as keyed on the payment"]  # kept as an unresolved name (round 3), flagged as not a name
+    assert "not a name" in m.description
     assert "Ann Q. Payee" in m.description and "Bea R. Holder" in m.description
 
 
 def test_one_mismatch_per_party_on_a_shared_supplier_account():
-    acct = "ACCT-785719231206"
-    facts = (p_pinstr(sid="supplier-21", acct=acct, name="Yarview Consulting Ltd", entry="GJ-2025-0000021")
-             + p_bankrow("GJ-2025-0000021", acct, "500.00", cpname="Yarview Consulting Ltd", doc="bsy")
+    acct = "ACCT-135792468013"
+    facts = (p_pinstr(sid="supplier-21", acct=acct, name="Yar Consulting Ltd", entry="GJ-2025-0000021")
+             + p_bankrow("GJ-2025-0000021", acct, "500.00", cpname="Yar Consulting Ltd", doc="bsy")
              + [P("pj", "payment_instruction", f.kind, f.label, e=("GJ-2025-0000023",), name=(
-                 "Vexford Security LLC" if f.kind == "party" else f.subject_name), cp="PAYREF-2",
+                 "Vex Security LLC" if f.kind == "party" else f.subject_name), cp="PAYREF-2",
                   value=("supplier-23" if f.kind == "party" else f.value)) for f in p_pinstr(acct=acct)]
-             + p_holder(acct, "Maria A. Weswell", addr="1 Elsewhere"))
+             + p_holder(acct, "Pat L. Outside", addr="1 Elsewhere"))
     found = p_run(facts, HOLDER)
-    assert len(found) == 2  # Yarview once (by ID and by name), Vexford once
+    assert len(found) == 2  # Yar once (by ID and by name), Vex once
     assert all("also" in m.description for m in found)
 
 
 def test_a_transaction_documents_own_reference_is_not_a_party_record():
     facts = [P("ra", "receipt_advice", "field", "Reference", cp="RCPT-1", value="RCPT-1"),
              P("ra", "receipt_advice", "date", "Value date", cp="RCPT-1", value="2025-10-15", date="2025-10-15"),
-             P("ra", "receipt_advice", "payer", "Payer", name="Selmont Mining Inc", cp="RCPT-1", value="customer-5"),
-             P("ra", "receipt_advice", "bank_account", "Payer account", cp="RCPT-1", value="ACCT-658509624654")]
+             P("ra", "receipt_advice", "payer", "Payer", name="Selby Mines Inc", cp="RCPT-1", value="customer-5"),
+             P("ra", "receipt_advice", "bank_account", "Payer account", cp="RCPT-1", value="ACCT-112233445566")]
     ctx = Context(facts, None, PG())
     assert not ctx.master_accounts()
 
@@ -1509,9 +1511,9 @@ def test_a_claimant_named_twice_gives_one_mismatch():
 
 
 def test_change_putting_an_outsiders_account_on_a_supplier_record_names_the_changer():
-    acct = "ACCT-785719231206"
-    facts = (p_pinstr(sid="supplier-21", acct=acct, name="Yarview Consulting Ltd", entry="GJ-2025-0000021")
-             + p_holder(acct, "Maria A. Weswell", addr="1 Elsewhere")
+    acct = "ACCT-135792468013"
+    facts = (p_pinstr(sid="supplier-21", acct=acct, name="Yar Consulting Ltd", entry="GJ-2025-0000021")
+             + p_holder(acct, "Pat L. Outside", addr="1 Elsewhere")
              + [p_change("Dan T. Buyer", "p-4", "supplier-21", "2025-02-04T10:00", acct, old="ACCT-1",
                          field="remittance_account")])
     [m] = p_run(facts, HOLDER)
@@ -1528,16 +1530,16 @@ def test_identical_mismatches_are_merged():
 
 def test_a_receipt_matching_one_line_exactly_is_not_reused_for_another_line():
     # two lines at the same merchant on the same day; only one receipt is readable, and it matches line 3
-    lines = [("1", "Harbor View Hotel", "2025-06-30", {"Claimed": "1457.20"}),
-             ("3", "Harbor View Hotel", "2025-06-30", {"Claimed": "145.77"})]
-    receipts = [("r3", "Harbor View Hotel", "2025-06-30", [("Travel", "137.52"), ("Tax", "8.25"), ("Total", "145.77")])]
+    lines = [("1", "Seaview Inn", "2025-06-30", {"Claimed": "1234.50"}),
+             ("3", "Seaview Inn", "2025-06-30", {"Claimed": "123.45"})]
+    receipts = [("r3", "Seaview Inn", "2025-06-30", [("Travel", "116.46"), ("Tax", "6.99"), ("Total", "123.45")])]
     run = run_crosschecks_report(p_claim(lines, receipts), None, PG())
     assert not checks_of(run.mismatches, "claim_above_receipt")
     assert any("receipt" in n for n in run.notes.get("claim_above_receipt", []))
 
 
 def test_creator_of_a_record_carrying_their_own_former_account_is_a_candidate_with_benefit():
-    acct = "ACCT-779773792037"
+    acct = "ACCT-246813579024"
     created = p_change("Bea R. Holder", "p-2", "p-1", "2025-05-07T16:50", "created", old="", field="record",
                        doc="ch5")
     facts = (p_payslip(acct, day="2025-12-26") + p_file(acct)
@@ -1548,3 +1550,383 @@ def test_creator_of_a_record_carrying_their_own_former_account_is_a_candidate_wi
     assert m.severity_components["benefit"] is True
     assert m.severity_hint >= 0.6
     assert "created the record" in m.description
+
+
+# =============================================================================================
+# Round 3 (task-13-review-3.md): household routing as benefit, record creation as inference,
+# verbatim quotes, tight knowledge, leaver tests. Invented names and accounts only.
+# =============================================================================================
+
+R3STAFF = PSTAFF + [
+    Person(person_id="p-20", name="Kit B. Manager", title="Department manager", department="Production",
+           employee_no="2020"),
+    Person(person_id="p-21", name="Sam D. Super", title="Accounts payable supervisor", department="Finance",
+           employee_no="2121"),
+    Person(person_id="p-22", name="Lou H. Partner", title="HR business partner", department="People",
+           employee_no="2222"),
+    Person(person_id="p-23", name="Ned G. Newhire", title="Maintenance engineer", department="Maintenance",
+           employee_no="2323"),
+]
+SHARED = "ACCT-787878P"  # an outside-held account put on supplier records
+OUT_HOME = "7 Quarry Lane; East"
+
+
+def RG(disclosures=None) -> PeopleGraph:
+    return PeopleGraph(R3STAFF, disclosures or [], [], [])
+
+
+def r_run(facts, check, db=None):
+    return [m for m in run_crosschecks(facts, db, RG()) if m.check == check]
+
+
+def r_supplier_pay(sid, name, acct, entry, day, n):
+    k = dict(e=(entry,), cp=f"PAYREF-{n}")
+    return [P(f"pi{n}", "payment_instruction", "party", "Supplier", name=name, value=sid, **k),
+            P(f"pi{n}", "payment_instruction", "date", "Payment date", value=day, date=day, **k),
+            P(f"pi{n}", "payment_instruction", "field", "Journal entry", value=entry, **k),
+            P(f"pi{n}", "payment_instruction", "payee_account", "Beneficiary account", value=acct, **k),
+            P(f"pi{n}", "payment_instruction", "amount", "Amount", value="3209.41", **k)]
+
+
+def r_holder_doc(acct, who, addr):
+    return [P("ah" + acct, "account_holder", "bank_account", "Account", cp=acct, value=acct),
+            P("ah" + acct, "account_holder", "account_holder", "Account holder", name=who, cp=acct),
+            P("ah" + acct, "account_holder", "address", "Holder address", cp=acct, value=addr)]
+
+
+def r_notice(by, pid, sid, at, acct, doc, entry):
+    return [p_records(doc, entry, sid),
+            p_change(by, pid, sid, at, acct, old="", field="bank_notice", doc=doc, entry=entry)]
+
+
+def r_mgr_file(pid="p-20", name="Kit B. Manager", partner="Pat L. Outside", home=OUT_HOME, doc="pfm",
+               entry="GJ-2025-0000031", payroll="ACCT-121212M"):
+    k = dict(e=(entry,), name=name, pid=pid, cp=pid)
+    return [P(doc, "personnel_file", "employee", "Employee", **k),
+            P(doc, "personnel_file", "address", "Home address", value=home, **k),
+            P(doc, "personnel_file", "bank_account", "Payroll account", value=payroll, **k),
+            P(doc, "personnel_file", "household_contact", "Contact", e=(entry,), name=partner, cp=pid, value="partner",
+              details={"Contact": partner, "Relationship": "partner", "Address": home})]
+
+
+def r_message(by, pid, to, day, subject, body, *, entry="GJ-2025-0000031", doc="co", n=1):
+    return [Fact(document_id=doc, doc_kind="entry_correspondence", entry_ids=[entry], kind="sent_message", label="From",
+                 subject_name=by, person_id=pid, resolution="id", counterparty=to, value=subject, date=day, quote=body,
+                 locator=f"msg {n}", details={"Subject": subject, "From": f"{by} ({pid})", "To": to}),
+            Fact(document_id=doc, doc_kind="entry_correspondence", entry_ids=[entry], kind="statement",
+                 subject_name=by, person_id=pid, resolution="id", counterparty=to, value="States: " + body,
+                 date=day, quote=body, locator=f"msg {n} body", source="llm")]
+
+
+ONE_SUPPLIER = (r_supplier_pay("supplier-21", "Yar Consulting Ltd", SHARED, "GJ-2025-0000031", "2025-11-04", 1)
+                + r_holder_doc(SHARED, "Pat L. Outside", OUT_HOME)
+                + r_notice("Kit B. Manager", "p-20", "supplier-21", "2025-02-04T09:55", SHARED, "ch21", "GJ-2025-0000031"))
+TWO_SUPPLIERS = (ONE_SUPPLIER
+                 + r_supplier_pay("supplier-23", "Vex Security LLC", SHARED, "GJ-2025-0000032", "2025-09-30", 2)
+                 + r_notice("Kit B. Manager", "p-20", "supplier-23", "2025-01-22T10:40", SHARED, "ch23",
+                            "GJ-2025-0000032"))
+
+
+# --- Important 1: routing an account to one's own household is own benefit ------------------------
+
+
+def test_household_routing_on_one_supplier_is_benefit_with_cited_facts():
+    facts = ONE_SUPPLIER + r_mgr_file()
+    [m] = r_run(facts, HOLDER)
+    assert m.persons == ["p-20"]
+    assert m.severity_components["benefit"] is True and m.severity_hint >= 0.6
+    assert m.person_components["p-20"]["benefit"] is True
+    assert "partner" in m.description and "personnel file" in m.description and "home address" in m.description
+    cited = {f.fact_id for f in facts if f.document_id == "pfm" and f.kind in ("household_contact", "address")}
+    assert cited <= set(m.fact_ids)
+
+
+def test_without_the_arrangers_personnel_file_no_benefit_is_asserted():
+    [m] = r_run(ONE_SUPPLIER, HOLDER)
+    assert m.persons == ["p-20"]
+    assert m.severity_components["benefit"] is False
+    assert m.severity_hint < 0.6
+
+
+def test_message_about_the_suppliers_bank_details_and_repetition_are_knowledge():
+    said = r_message("Kit B. Manager", "p-20", "Gus V. Clerk (p-7)", "2025-02-09", "Bank details Vex Security LLC",
+                     "The supplier has changed bank. The notice is on the supplier record; please use it.",
+                     entry="GJ-2025-0000032", doc="co23")
+    found = r_run(TWO_SUPPLIERS + r_mgr_file() + said, HOLDER)
+    assert len(found) == 2
+    for m in found:
+        assert m.severity_components["knowledge"] is True and m.severity_hint >= 0.8
+        assert m.person_components["p-20"]["knowledge"] is True
+    vex = next(m for m in found if "Vex Security LLC (supplier-23)" in m.description.split(", but")[0])
+    assert '"The supplier has changed bank.' in vex.description
+
+
+def test_record_creator_routing_pay_to_his_former_account_is_benefit():
+    acct = "ACCT-246813579024"
+    moved = p_change("Taylor N. Clerk", "p-9", "p-22", "2025-01-31T14:07", "ACCT-999888777A", old=acct, doc="chf")
+    created = p_change("Lou H. Partner", "p-22", "p-23", "2025-05-07T16:50", "created", old="", field="record",
+                       doc="chn")
+    facts = (p_payslip(acct, pid="p-22", name="Lou H. Partner", day="2025-01-27", doc="psf", entry="GJ-2025-0000061")
+             + p_payslip(acct, pid="p-23", name="Ned G. Newhire", day="2025-12-26", doc="psn", entry="GJ-2025-0000062")
+             + p_file(acct, pid="p-23", name="Ned G. Newhire", doc="pfn") + [moved, created])
+    [m] = r_run(facts, HOLDER)
+    assert m.persons == ["p-22"]
+    assert m.severity_components["benefit"] is True and m.severity_hint >= 0.6
+    assert "former payroll account" in m.description and "inferred" in m.description
+    assert "p-9" not in m.persons  # the clerk who moved his pay off the account is context
+
+
+def test_record_creator_whose_partner_holds_the_account_is_benefit():
+    acct = "ACCT-951951951E"
+    created = p_change("Lou H. Partner", "p-22", "p-23", "2025-05-07T17:07", "created", old="", field="record",
+                       doc="chn")
+    facts = (p_payslip(acct, pid="p-23", name="Ned G. Newhire", doc="psn", entry="GJ-2025-0000062")
+             + p_file(acct, pid="p-23", name="Ned G. Newhire", home="1 Tannery Ave; Town", doc="pfn")
+             + r_holder_doc(acct, "Mo V. Elmtree", "4 Quarry Avenue; Bright") + [created]
+             + r_mgr_file(pid="p-22", name="Lou H. Partner", partner="Mo V. Elmtree", home="4 Quarry Avenue; Bright",
+                          doc="pfl", payroll="ACCT-707070L"))
+    [m] = r_run(facts, HOLDER)
+    assert m.persons == ["p-22"]
+    assert m.severity_components["benefit"] is True and m.severity_hint >= 0.6
+    assert "inferred" in m.description
+
+
+# --- Important 2: the creator only when no change row put the account there ------------------------
+
+
+def _creator_base():
+    return (p_payslip("ACCT-555555A") + p_file("ACCT-555555A", home="1 Other St; Town")
+            + p_holder("ACCT-555555A", "Pat L. Outside", addr="5 Holder Lane; Town"))
+
+
+def test_a_later_change_row_supersedes_the_record_creator():
+    created = p_change("Hana R. Partner", "p-12", "p-1", "2024-02-01T09:00", "created", old="", field="record", doc="chc")
+    later = p_change("Cal S. Payroll", "p-3", "p-1", "2025-03-01T10:00", "ACCT-555555A", old="ACCT-111111O", doc="chl")
+    [m] = r_run(_creator_base() + [created, later], HOLDER)
+    assert m.persons == ["p-3"]
+
+
+def test_record_creator_alone_is_an_inferred_candidate():
+    created = p_change("Hana R. Partner", "p-12", "p-1", "2024-02-01T09:00", "created", old="", field="record", doc="chc")
+    [m] = r_run(_creator_base() + [created], HOLDER)
+    assert m.persons == ["p-12"]
+    assert "inferred" in m.description
+
+
+def test_a_record_created_at_someones_request_does_not_make_the_clerk_a_candidate():
+    vm = [P("vm21", "vendor_master", "field", "Supplier ID", e=("GJ-2025-0000031",), cp="supplier-21", value="supplier-21"),
+          P("vm21", "vendor_master", "field", "Name", e=("GJ-2025-0000031",), cp="supplier-21", value="Yar Consulting Ltd"),
+          P("vm21", "vendor_master", "bank_account", "Remittance account", e=("GJ-2025-0000031",), cp="supplier-21",
+            value=SHARED)]
+    created = p_change("Sam D. Super", "p-21", "supplier-21", "2024-03-05T12:00", "created at request of p-20", old="",
+                       field="record", doc="chv", entry="GJ-2025-0000031")
+    [m] = r_run(ONE_SUPPLIER + vm + [created], HOLDER)
+    assert m.persons == ["p-20"]
+    alone = [f for f in ONE_SUPPLIER if f.kind != "changed_by"] + vm + [created]
+    [m2] = r_run(alone, HOLDER)
+    assert "p-21" not in m2.persons
+    assert "p-20" in m2.context_persons
+
+
+# --- Important 3: verbatim quotes, never the summary -----------------------------------------------
+
+
+def _claim_with(statements):
+    lines = [("2", "Drivewell Car Rental", "2025-04-05", {"Claimed": "96.58"})]
+    receipts = [("r2", "Drivewell Car Rental", "2025-04-05", [("Total", "71.36")])]
+    return p_claim(lines, receipts) + statements
+
+
+def _st(who, pid, to, day, summary, quote, n, doc="co", entry="GJ-2025-0000003"):
+    return Fact(document_id=doc, doc_kind="entry_correspondence", entry_ids=[entry], kind="statement",
+                subject_name=who, person_id=pid, resolution="id", counterparty=to, value=summary, date=day,
+                quote=quote, locator=f"msg {n} body", source="llm")
+
+
+def test_descriptions_quote_the_document_not_the_summary():
+    facts = _claim_with([
+        _st("Gus V. Clerk", "p-7", "Ann Q. Payee (p-1)", "2025-05-01",
+            "Requests confirmation because a receipt total differs from the amount claimed.",
+            "One receipt total differs from the amount claimed on your latest claim. Which is right?", 1),
+        _st("Ann Q. Payee", "p-1", "Gus V. Clerk (p-7)", "2025-05-02", "Confirms that the amounts are as submitted.",
+            "The amounts are as submitted.", 2)])
+    [m] = p_run(facts, "claim_above_receipt")
+    assert '"The amounts are as submitted."' in m.description
+    assert "Confirms that" not in m.description
+
+
+# --- Important 4: claim knowledge is tied and tight --------------------------------------------------
+
+
+def test_unrelated_messages_are_not_knowledge():
+    facts = _claim_with([
+        _st("Gus V. Clerk", "p-7", "Ann Q. Payee (p-1)", "2023-02-01",
+            "Asks for one more receipt for claim EC-0007 and notes the cost centre is different.",
+            "Please send one more receipt for EC-0007; the cost centre is different.", 1),
+        _st("Ann Q. Payee", "p-1", "Gus V. Clerk (p-7)", "2024-08-02", "Asks where visitors should park.",
+            "Where should visitors park?", 2)])
+    [m] = p_run(facts, "claim_above_receipt")
+    assert m.severity_components["knowledge"] is False
+
+
+def test_discrepancy_wording_in_the_verbatim_quote_is_knowledge():
+    facts = _claim_with([
+        _st("Gus V. Clerk", "p-7", "Ann Q. Payee (p-1)", "2025-05-01", "Asks a question about the claim.",
+            "There is a discrepancy: the receipt total does not match the amount claimed.", 1),
+        _st("Ann Q. Payee", "p-1", "Gus V. Clerk (p-7)", "2025-05-02", "Replies.", "The amounts are as submitted.", 2)])
+    [m] = p_run(facts, "claim_above_receipt")
+    assert m.severity_components["knowledge"] is True
+
+
+def test_a_late_unrelated_reply_is_not_cited():
+    parking = _st("Ann Q. Payee", "p-1", "Gus V. Clerk (p-7)", "2026-03-02", "Asks where visitors should park.",
+                  "Where should visitors park?", 9)
+    facts = _claim_with([
+        _st("Gus V. Clerk", "p-7", "Ann Q. Payee (p-1)", "2025-05-01", "Asks about the claim.",
+            "A receipt total differs from the amount claimed.", 1),
+        _st("Gus V. Clerk", "p-7", "Ann Q. Payee (p-1)", "2025-06-01", "Sends the travel policy.",
+            "Here is the travel policy.", 3), parking])
+    [m] = p_run(facts, "claim_above_receipt")
+    assert m.severity_components["knowledge"] is True
+    assert parking.fact_id not in m.fact_ids
+
+
+def test_addressee_falls_back_to_the_received_message():
+    tell = _st("Gus V. Clerk", "p-7", "Drivewell Car Rental", "2025-05-01", "Asks about the claim.",
+               "A receipt total differs from the amount claimed.", 1)
+    received = P("co", "entry_correspondence", "received_message", "To", e=("GJ-2025-0000003",), name="Ann Q. Payee",
+                 pid="p-1", cp="Gus V. Clerk (p-7)", value="Claim query", date="2025-05-01", loc="msg 1")
+    [m] = p_run(_claim_with([tell, received]), "claim_above_receipt")
+    assert m.severity_components["knowledge"] is True
+
+
+def test_person_components_separate_claimant_from_approver():
+    facts = _claim_with([
+        _st("Gus V. Clerk", "p-7", "Ann Q. Payee (p-1)", "2025-05-01", "Asks.", "A receipt total differs from the claim.", 1)])
+    [m] = p_run(facts, "claim_above_receipt")
+    assert m.person_components["p-1"]["benefit"] is True and m.person_components["p-1"]["knowledge"] is True
+    assert m.person_components["p-8"]["benefit"] is False and m.person_components["p-8"]["knowledge"] is False
+
+
+# --- Important 5 and 6, leaver minors ----------------------------------------------------------------
+
+
+def test_a_later_non_payroll_ledger_entry_does_not_unexplain_the_settlement():
+    db = p_ledger([("GJ-2025-0000005", "2025-04-25", "Payroll", "PAYSLIP-1", "Payroll 2025-04 employee 1001 severance",
+                    "3412.37"),
+                   ("GJ-2025-0000900", "2025-06-10", "Expense Claims", "EC-9", "Expense claim EC-9 employee 1001", "40")])
+    try:
+        [m] = p_run(PF_LEFT + SEVERANCE + [REACT] + PAY, LEAVER, db=db)
+    finally:
+        db.close()
+    assert m.severity_hint <= 0.35 and m.severity_components["explained"] is True
+    assert "GJ-2025-0000900" in m.description
+
+
+def test_hr_actions_that_only_mention_a_leaving_word_do_not_define_leaving():
+    pays = (p_payslip("ACCT-555555A", day="2025-01-25", net="900.00", doc="psa", entry="GJ-2025-0000051")
+            + p_payslip("ACCT-555555A", day="2025-02-25", net="900.00", doc="psb", entry="GJ-2025-0000052"))
+    for action in ("retirement_plan_enrolment", "end_of_probation_no_termination"):
+        facts = p_file("ACCT-555555A") + [p_records("ch", GE, "p-1"), p_hr(action, "150.00", eff="2024-06-01")] + pays
+        assert not p_run(facts, LEAVER), action
+
+
+def test_non_active_and_benefit_statuses_are_not_reactivations(pdb):
+    for change in (p_change("Cal S. Payroll", "p-3", "p-1", "2025-04-02T09:00", "non-active", old="terminated",
+                            field="payroll_status"),
+                   p_change("Hana R. Partner", "p-12", "p-1", "2025-04-02T09:00", "active (continuation cover)",
+                            old="leaver", field="benefits_status")):
+        assert not p_run(PF_LEFT + SEVERANCE + PAY + [change], LEAVER, db=pdb), change.details
+
+
+# --- minors: disclosures, requester statement, wording, payees ---------------------------------------
+
+
+def test_first_payment_from_the_ledger_ignores_other_parties_and_sales_entries():
+    db = p_ledger([("GJ-2022-0000002", "2022-05-01", "Accounts Payable", "INV-1",
+                    "Dorway Bearings LLC Holdings inv INV-7", "100"),
+                   ("GJ-2021-0000003", "2021-02-01", "Sales", "S-1", "Credit note re Dorway Bearings LLC dispute", "5")])
+    try:
+        facts = p_registry("Zara K. Pemwood", pid="p-6", res="name") + p_master() + p_pinstr(day="2025-02-04")
+        found = p_run(facts, "registry_owner_is_employee", db=db, graph=PG([_disc("2023-01-04")]))
+    finally:
+        db.close()
+    assert all(m.severity_hint <= 0.15 for m in found)
+
+
+def test_a_signing_statement_about_another_order_is_not_knowledge():
+    statement = P("co9", "entry_correspondence", "statement", None, e=("E99",), name="Dan T. Buyer", pid="p-4",
+                  cp="Eli U. Stores (p-5)", value="States that he signed for the deliveries himself.",
+                  date="2025-02-01", loc="msg 1 body")
+    m = one(order_chain() + [statement], "requester_accepted_no_stores")
+    assert m.severity_components["knowledge"] is False
+
+
+def test_rights_listed_without_claiming_there_are_no_rights_records(pdb):
+    base = p_file("ACCT-888888N") + p_monthly("ACCT-888888N", ["2025-01-25", "2025-02-25", "2025-03-25", "2025-04-25"])
+    change = p_change("Dan T. Buyer", "p-4", "p-1", "2025-01-05T10:00", "ACCT-888888N", old="ACCT-111111O")
+    for m in p_run(base + [change], "bank_change_before_payment", db=pdb):
+        assert "no access-rights records" not in m.description
+
+
+def test_the_next_payment_named_is_to_the_record_whose_details_changed():
+    facts = (r_supplier_pay("supplier-23", "Vex Security LLC", SHARED, "GJ-2025-0000032", "2025-01-30", 2)
+             + r_supplier_pay("supplier-21", "Yar Consulting Ltd", SHARED, "GJ-2025-0000031", "2025-11-04", 1)
+             + r_notice("Kit B. Manager", "p-20", "supplier-21", "2025-01-22T10:40", SHARED, "ch21", "GJ-2025-0000031"))
+    for m in r_run(facts, "bank_change_before_payment"):
+        assert "2025-11-04" in m.description and "2025-01-30" not in m.description
+
+
+def test_a_household_contact_is_named_as_such_not_as_a_surname_bystander():
+    facts = p_registry("Pat L. Outside") + r_mgr_file()
+    graph = PeopleGraph(R3STAFF + [Person(person_id="p-30", name="Bo C. Outside", title="Clerk")], [], [], [])
+    found = [m for m in run_crosschecks(facts, None, graph) if m.check == "possible_relative_or_alias"]
+    assert len(found) == 1
+    assert "household contact" in found[0].description and "p-30" not in found[0].persons
+
+
+# --- full ground truth ordering, invented names -------------------------------------------------------
+
+
+def test_ordering_for_the_full_ground_truth(pdb):
+    lines = [("2", "Drivewell Car Rental", "2025-04-05", {"Claimed": "96.58"})]
+    receipts = [("r2", "Drivewell Car Rental", "2025-04-05", [("Total", "71.36")])]
+    culprit_a = p_claim(lines, receipts, claimant=("Zara K. Pemwood", "p-6")) + [
+        _st("Gus V. Clerk", "p-7", "Zara K. Pemwood (p-6)", "2025-05-01", "Asks.",
+            "One receipt total differs from the amount claimed.", 1),
+        _st("Zara K. Pemwood", "p-6", "Gus V. Clerk (p-7)", "2025-05-02", "Replies.", "The amounts are as submitted.", 2)]
+    culprit_b = ONE_SUPPLIER + r_mgr_file()
+    acct = "ACCT-246813579024"
+    culprit_c = (p_payslip(acct, pid="p-22", name="Lou H. Partner", day="2025-01-27", doc="psf", entry="GJ-2025-0000061")
+                 + p_payslip(acct, pid="p-23", name="Ned G. Newhire", day="2025-12-26", doc="psn",
+                             entry="GJ-2025-0000062")
+                 + p_file(acct, pid="p-23", name="Ned G. Newhire", doc="pfn")
+                 + [p_change("Taylor N. Clerk", "p-9", "p-22", "2025-01-31T14:07", "ACCT-999888777A", old=acct, doc="chf"),
+                    p_change("Lou H. Partner", "p-22", "p-23", "2025-05-07T16:50", "created", old="", field="record",
+                             doc="chn")])
+    buyer = order_chain(onboarded=("Dan T. Buyer", "p-4"))
+    home = "9 Weaver Road; Town"
+    severance = (PF_LEFT + SEVERANCE + [REACT, p_timesheet("2025-04")] + PAY
+                 + p_holder("ACCT-555555A", "Bea R. Holder", "p-2", addr=home, first="2025-01-14",
+                            first_entry="GJ-2025-0000004")
+                 + p_bankrow(GE, "ACCT-555555A", "3412.37", cpname="Ann Q. Payee", cppid="p-1", day="2025-04-25"))
+    found = run_crosschecks(culprit_a + culprit_b + culprit_c + buyer + severance, pdb, RG())
+    by = lambda check, pred=lambda m: True: max(m.severity_hint for m in found if m.check == check and pred(m))
+    a = by("claim_above_receipt")
+    b = by(HOLDER, lambda m: "p-20" in m.persons)
+    c = by(HOLDER, lambda m: "p-22" in m.persons)
+    buy = by("requester_accepted_no_stores")
+    sev = by(LEAVER)
+    passive = by(HOLDER, lambda m: "Bea R. Holder" in m.description)
+    assert a >= 0.8 and b >= 0.6 and c >= 0.6
+    assert min(b, c) > buy and buy <= 0.45 and buy > sev and sev <= 0.35 and sev > passive
+
+
+def test_person_components_follow_the_actor_in_every_check():
+    statement = P("co", "entry_correspondence", "statement", None, e=("E6",), name="Dan T. Buyer", pid="p-4",
+                  cp="Eli U. Stores (p-5)", value="States that he signed for the deliveries himself.", date="2025-02-01",
+                  loc="msg 1 body")
+    m = one(order_chain() + [statement], "requester_accepted_no_stores")
+    assert m.person_components["p-4"]["knowledge"] is True
+    owner = one(registry("Zara K. Pemwood"), "registry_owner_is_employee")
+    assert owner.person_components["p-6"]["benefit"] is True

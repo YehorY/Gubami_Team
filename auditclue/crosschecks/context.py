@@ -15,6 +15,8 @@ from decimal import Decimal
 from auditclue.crosschecks.base import (
     ACCOUNT_LIKE,
     ACTING_KINDS,
+    CLAIM_OBJECT,
+    DISCREPANCY,
     NOT_TOTAL_WORDS,
     PAYMENT_DATE_WORDS,
     ROLE_KINDS,
@@ -199,32 +201,80 @@ class Context:
     # --- knowledge: what statements and messages show a person was told, or said ----------------
 
     def _addressee(self, fact: Fact) -> str | None:
-        """The person a statement or message is addressed to (its counterparty), when identified."""
+        """The person a statement or message is addressed to: its counterparty when that is a person; otherwise
+        the `received_message` fact of the same message (the reader sometimes puts the subject's party there)."""
         pid = ref_id(fact.counterparty or "")
         if pid and self.person_name(pid):
             return pid
         matches = self.name_matches(fact.counterparty)
-        return matches[0] if len(matches) == 1 else None
+        if len(matches) == 1:
+            return matches[0]
+        message = fact.locator.replace(" body", "")
+        for f in self.doc_facts(fact.document_id):
+            if f.kind == "received_message" and f.locator == message and self.resolve(f):
+                return self.resolve(f)
+        return None
 
-    def told(self, pid: str, topic) -> list[Fact]:
-        """Statements by someone else, addressed to this person, about the topic; with this person's replies."""
+    def message_gap(self) -> float:
+        """The typical days between consecutive messages in a correspondence document (data-derived)."""
+        def build():
+            gaps = []
+            for doc in self.by_doc:
+                days = sorted({d for f in self.doc_facts(doc) if f.kind == "statement" and (d := fact_date(f))})
+                gaps += [(b - a).days for a, b in zip(days, days[1:])]
+            return float(sorted(gaps)[len(gaps) // 2]) if gaps else 31.0
+        return self._cached("message_gap", build)
+
+    def told_about_claim(self, pid: str, claim_doc: str, ref: str | None) -> tuple[list[Fact], list[Fact]]:
+        """(tells, replies): statements by someone else, addressed to the claimant, that name a discrepancy AND an
+        amount/receipt/claim (verbatim quote or summary), tied to this claim (same entries, or naming it) and not
+        naming another claim; and per tell the claimant's next statement to that sender in the same document,
+        before the sender writes again and within the typical gap between messages."""
+        entries = set(self.doc_entries(claim_doc))
+        shape = re.sub(r"\d", "0", ref) if ref else None
+        statements = self.by_kind.get("statement", [])
+        tells, replies = [], []
+        for f in statements:
+            teller, day = self.resolve(f), fact_date(f)
+            if not teller or teller == pid or self._addressee(f) != pid:
+                continue
+            text = f"{f.quote} {f.value}"
+            if not (DISCREPANCY.search(text) and CLAIM_OBJECT.search(text)):
+                continue
+            refs = {t for t in re.findall(r"\b[A-Z]{1,5}-\d+\b", text) if shape and re.sub(r"\d", "0", t) == shape}
+            if (refs and ref not in refs) or not (set(f.entry_ids) & entries or (ref and ref in text)):
+                continue
+            tells.append(f)
+            if day is None:
+                continue
+            again = [d for g in statements if g.document_id == f.document_id and self.resolve(g) == teller
+                     and self._addressee(g) == pid and (d := fact_date(g)) and d > day]
+            cutoff = min(again, default=None)
+            answers = sorted((g for g in statements if g.document_id == f.document_id and self.resolve(g) == pid
+                              and self._addressee(g) == teller and (d := fact_date(g)) and d >= day
+                              and (cutoff is None or d < cutoff) and (d - day).days <= self.message_gap()),
+                             key=lambda g: (fact_date(g), g.locator))
+            if answers and answers[0] not in replies:
+                replies.append(answers[0])
+        return tells, replies
+
+    def said(self, pid: str, topic, docs: set[str] = frozenset(), refs: set[str] = frozenset()) -> list[Fact]:
+        """Statements by this person about the topic, in correspondence tied to the given documents (sharing an
+        entry with them) or naming one of the references; matched on the verbatim quote and the summary."""
+        entries = {e for d in docs for e in self.doc_entries(d)}
         found = []
         for f in self.by_kind.get("statement", []):
-            teller = self.resolve(f)
-            if teller and teller != pid and self._addressee(f) == pid and about(f.value, topic):
+            text = f"{f.quote} {f.value}"
+            tied = bool(set(f.entry_ids) & entries) or any(r and r in text for r in refs)
+            if self.resolve(f) == pid and tied and about(text, topic):
                 found.append(f)
-                found += [r for r in self.by_kind.get("statement", []) if self.resolve(r) == pid
-                          and self._addressee(r) == teller and (r.date or "") >= (f.date or "") and r not in found]
-        return sorted(found, key=lambda f: (f.date or "", f.locator))
-
-    def said(self, pid: str, topic) -> list[Fact]:
-        """Statements made by this person about the topic."""
-        return [f for f in self.by_kind.get("statement", []) if self.resolve(f) == pid and about(f.value, topic)]
+        return found
 
     def mismatch(self, check: str, facts: list[Fact], description: str, severity: Severity,
                  innocent: list[str], *, persons: list[tuple[str, str]] = (), context: list[tuple[str, str]] = (),
                  names: list[str] = (), counterparties: list[str] = (), entries: list[str] = (),
-                 doc_context: bool = True, auto_persons: bool = True, context_facts: list[Fact] = ()) -> Mismatch:
+                 doc_context: bool = True, auto_persons: bool = True, context_facts: list[Fact] = (),
+                 person_components: dict[str, dict] | None = None) -> Mismatch:
         """Candidates: people the cited facts show acting (ACTING_KINDS) plus `persons`. Everyone else named
         on the cited facts, or in the header of the documents, is context."""
         facts = [f for f in facts if f is not None]
@@ -264,6 +314,11 @@ class Context:
                     if f.kind in ROLE_KINDS and not f.details and (pid := self.resolve(f)):
                         add(context_roles, pid, f.kind)
         context_roles = {pid: r for pid, r in context_roles.items() if pid not in roles}
+        components = {pid: {"contradiction": round(severity.contradiction, 3), "benefit": False, "knowledge": False}
+                      for pid in roles}
+        for pid, values in (person_components or {}).items():
+            if pid in components:
+                components[pid].update(values)
         return Mismatch(
             check=check, entry_ids=list(entry_ids), document_ids=docs,
             document_kinds=list(dict.fromkeys(self.doc_kind(d) for d in docs)), fact_ids=fact_ids,
@@ -271,7 +326,7 @@ class Context:
             names=list(dict.fromkeys(n for n in names if n)),
             counterparties=list(dict.fromkeys(c for c in counterparties if c)),
             description=description, innocent_checks=list(dict.fromkeys(innocent)),
-            severity_hint=severity.score(), severity_components=severity.components(),
+            severity_hint=severity.score(), severity_components=severity.components(), person_components=components,
         )
 
     # --- derived indexes (computed once) -----------------------------------------------------
@@ -410,12 +465,15 @@ class Context:
             found = []
             for kind in ("account_holder", "payee_name"):
                 for f in self.by_kind.get(kind, []):
-                    if not f.subject_name or not re.search(r"[A-Z]", f.subject_name):
-                        continue  # placeholder text such as "name as keyed on the payment" is not a name
+                    if not f.subject_name:
+                        continue
                     if f.counterparty in self.known_accounts() and not self.is_payment_doc(f.document_id):
                         address = next((g for g in self.doc_facts(f.document_id)
                                         if g.kind == "address" and g.counterparty == f.counterparty and g.value), None)
-                        found.append(Holder(f.counterparty, f.subject_name, self.resolve(f), f, address))
+                        # placeholder text such as "name as keyed on the payment" is kept, flagged as not a name
+                        placeholder = not re.search(r"[A-Z]", f.subject_name)
+                        found.append(Holder(f.counterparty, f.subject_name, None if placeholder else self.resolve(f),
+                                            f, address, placeholder))
             return found
         return self._cached("holders", build)
 
