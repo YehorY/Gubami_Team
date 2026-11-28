@@ -45,7 +45,7 @@ ACT_KINDS = {"changed_by", "entered_by", "onboarded_by", "claimed_by", "requeste
              "statement", "overridden_by", "approved_by", "released_by"}
 OWN_PAY_KINDS = {"payee_account"}
 DUPLICATE = re.compile(r"duplicate", re.IGNORECASE)
-OWN_CLAIM_ROLES = {"claimed_by", "payee"}
+OWN_CLAIM_ROLES = {"claimed_by", "payee", "claimed_same_receipt"}  # task 46: a receipt on two claims is not own pay
 FORBIDDEN = re.compile(r"confiden|probe|calibrat|\btool\b|score|strength|cross-?check|hypothes|\bgate\b|\bLLM\b|"
                        r"\bmodel\b|probabil|likel(y|ihood)", re.IGNORECASE)
 ID_TOKEN = re.compile(r"\b(?:doc-[A-Za-z0-9]+|[A-Za-z]{1,6}-[A-Za-z0-9-]*[0-9][A-Za-z0-9]*)\b")
@@ -464,6 +464,22 @@ def _entry_kind(row: dict | None) -> str:
     return ""
 
 
+def _paid_pairs(rows: dict[str, dict], kinds: dict[str, str]) -> tuple[set[str], set[str]]:
+    """(cited invoice numbers a cited payment's memo names, the cited payments that name one): an invoice and its own
+    payment are one transaction (task 46: shared by the amount line and "It happened")."""
+    invoices = {str(rows[e].get("document_number") or "") for e in rows if kinds.get(e) == "invoice"}
+    paid, paying = set(), set()
+    for e in rows:
+        if kinds.get(e) != "payment":
+            continue
+        named = {inv for inv in invoices if inv and re.search(rf"(?<![\w-]){re.escape(inv)}(?![\w-])",
+                                                              str(rows[e].get("memo") or ""))}
+        if named:
+            paid |= named
+            paying.add(e)
+    return paid, paying
+
+
 def _span(days: list[str]) -> str:
     """'(7 Apr–8 Jul 2025)', '(on 2 Apr 2025)' or '(3 Dec 2024–8 Jan 2025)' for ISO dates."""
     days = sorted(d[:10] for d in days if _day_text(d))
@@ -686,7 +702,8 @@ class _Story:
             if field == "record" and new.lower() == "created":
                 text = f"{on}{self.name} created the {noun} of {whose}"
             elif "bank" in field.lower():
-                what = "the payroll bank account of" if rtype == "people" else f"the bank account on the {noun} of"
+                what = ("the expense bank account of" if "expense" in field.lower() else  # task 46
+                        "the payroll bank account of") if rtype == "people" else f"the bank account on the {noun} of"
                 text = f"{on}{self.name} changed {what} {whose}" + (f" from {old}" if old else "") + \
                        (f" to {new}" if new else "")
             elif field == "approval":
@@ -776,7 +793,9 @@ class _Story:
             line = f" line {d['Line']}" if d.get("Line") else ""
             merchant = f" for {d['Merchant']}" if d.get("Merchant") else ""
             day = _day_text(d.get("Expense date") or f.date)
-            claim = f"Claim {claim_ids[0]}" if claim_ids else "The claim"
+            own = next((g.counterparty for g in self.held.get(f.document_id, []) if g.kind == "claimed_by"
+                        and g.counterparty), "")  # task 46: the number of this line's own claim
+            claim = f"Claim {own or claim_ids[0]}" if own or claim_ids else "The claim"
             on = f" on {day}" if day else ""
             copies = self.copies.get(f.fact_id, [f.document_id])
             if not self.gains() and len(copies) > 1 and len(claim_ids) > 1:  # task 26: one line on several claims
@@ -973,7 +992,7 @@ class _Story:
             if f.person_id == self.pid or "told_or_asserted" in self.routes.get(f.fact_id, set()) or \
                     self.pid in (f.counterparty or ""):
                 out.append(f)
-        out.sort(key=lambda f: ((f.date or "")[:10], f.details.get("At", ""), f.person_id != self.pid,
+        out.sort(key=lambda f: ((f.date or "")[:10], f.details.get("At", ""), f.person_id == self.pid,  # task 46
                                 self.doc_rank(f.document_id), f.fact_id))
         once, kept = set(), []
         for f in out:
@@ -997,11 +1016,13 @@ class _Story:
 
     def words(self) -> list[_Line]:
         out, seen, again, previous = [], set(), [], None
-        self.asked = 0
+        self.asked, pending = 0, 0  # task 46: a question counts as asked once the person wrote after it
         for f in self.messages():
             key = (f.person_id, self.body(f))
             if f.person_id != self.pid:
-                self.asked += 1
+                pending += 1
+            else:
+                self.asked, pending = self.asked + pending, 0
             self.used.add(f.fact_id)
             if key in seen:
                 again.append(f)
@@ -1102,8 +1123,10 @@ class _Story:
         elif "entered_by" in mine:
             act = "entered the account"
         elif {"prepared_by", "approved_by"} <= mine or {"prepared_by", "approval_recorded_by"} <= mine:
-            n = len({f.document_id for f in self.mine("prepared_by")})
-            act = f"prepared and approved the {_many('payment', n)}"
+            prepared = self.mine("prepared_by")
+            n = len({f.document_id for f in prepared})
+            paying = self.gains() or any(re.search(r"pay|wire|cheque|remit", f.doc_kind or "") for f in prepared)
+            act = f"prepared and approved the {_many('payment' if paying else 'entry', n)}"  # task 46: a voucher too
         elif {"requested_by", "received_by"} <= mine:
             act = "requested the orders and accepted the goods"
         elif "overridden_by" in mine:  # task 26
@@ -1129,14 +1152,18 @@ class _Story:
             out.append(f"{self.name} was asked about it {_times(self.asked)} and stood by it each time."
                        if self.asked > 1 else f"{self.name} was asked about it and stood by it." if self.asked
                        else f"{self.name} vouched for it in writing.")
-        if len(self.entries) > 1:
+        times = len(self.entries)
+        if times > 1 and self.ledger is not None:  # task 46: an invoice and its own payment happened once
+            rows = self.ledger.rows(self.entries)
+            times -= len(_paid_pairs(rows, {e: _entry_kind(r) for e, r in rows.items()})[1])
+        if times > 1:
             days = []
             if self.ledger is not None:
                 days = [str(r.get("posting_date", ""))[:10] for r in self.ledger.rows(self.entries).values()]
             days = sorted(d for d in days if _day_text(d))
             span = f" between {_day_text(days[0])} and {_day_text(days[-1])}" if len(days) > 1 and days[0] != days[-1] \
                 else ""
-            out.append(f"It happened {_times(len(self.entries))}{span}.")
+            out.append(f"It happened {_times(times)}{span}.")
         return out[:2]
 
     # -------------------------------------------------- the entries
@@ -1159,8 +1186,13 @@ class _Story:
             person = next((self.who(f.person_id) for f in self.by_ref.get(number, []) if f.doc_kind == "payslip"
                            and f.person_id), "") or party
             return f"the payroll entry of {amount} for {person}" + (f" on {day}" if day else "") + cite
-        if kind == "claim":
-            return f"the expense claim {number} of {self.name} for {amount}{cite}"
+        if kind == "claim":  # task 46: the claimant the claim form names, else the employee number in the memo
+            claimant = next((self.who(f.person_id) for f in self.by_ref.get(number, []) if number
+                             and f.doc_kind == "claim_form" and f.kind == "claimed_by" and f.person_id), "")
+            staff = re.search(r"\bemployee (\d+)\b", memo)
+            claimant = claimant or next((self.who(p.person_id) for p in self.people.persons() if staff
+                                         and p.employee_no == staff.group(1) and p.person_id != self.pid), "")
+            return f"the expense claim {number} of {claimant or self.name} for {amount}{cite}"
         if kind == "invoice":
             return f"the invoice {number} of {party} for {amount}{cite}" if party else \
                 f"the invoice {number} for {amount}{cite}"
@@ -1208,9 +1240,10 @@ class _Story:
                  "journal_voucher", "bank_statement")
         def rank(doc: str, kind: str) -> tuple:
             return (order.index(kind) if kind in order else len(order), self.doc_rank(doc))
-        if number:
-            own = sorted({(f.document_id, f.doc_kind) for f in self.by_ref.get(number, []) if f.document_id in self.allowed},
-                         key=lambda dk: rank(*dk))
+        if re.search(r"\d", number):  # task 46: never a placeholder ("-", "N/A"); this entry's own document first
+            held = [f for f in self.by_ref.get(number, []) if f.document_id in self.allowed]
+            mine = [f for f in held if entry in f.entry_ids] or [f for f in held if f.doc_kind in order]
+            own = sorted({(f.document_id, f.doc_kind) for f in mine}, key=lambda dk: rank(*dk))
             if own:
                 return own[0][0]
         if statement is not None and statement.document_id in self.allowed:
@@ -1253,22 +1286,23 @@ class _Story:
                     number = next(iter(rows.values())).get("document_number") or ""
                     return f"Amount: {excess:,.2f} above the receipt, on expense claim {number} of {total:,.2f} in all."
             return f"Amount: {total:,.2f} documented over {len(rows)} {_many('expense claim', len(rows))}{_span(days)}."
-        invoices = {str(rows[e].get("document_number") or ""): e for e in rows if kinds[e] == "invoice"}
-        paid = {inv for e in rows if kinds[e] == "payment" for inv in invoices
-                if inv and re.search(rf"(?<![\w-]){re.escape(inv)}(?![\w-])", str(rows[e].get("memo") or ""))}
+        paid, paying = _paid_pairs(rows, kinds)
         total = sum(a for e, a in amounts.items() if kinds[e] != "invoice" or
                     str(rows[e].get("document_number") or "") not in paid)
-        count = {k: sum(1 for v in kinds.values() if v == k) for k in ("invoice", "payment", "payroll")}
+        count = {k: sum(1 for v in kinds.values() if v == k) for k in ("invoice", "payment", "payroll", "claim")}
         parts = []
-        if paid:
+        if paid:  # task 46: one payment can pay several cited invoices (a batch): count each side as it is
             n = len(paid)
-            parts.append(f"{n} {_many('invoice', n)} and {'their payments' if n > 1 else 'its payment'}")
+            pays = "their payments" if len(paying) > 1 else "their payment" if n > 1 else "its payment"
+            parts.append(f"{n} {_many('invoice', n)} and {pays}")
         if count["invoice"] - len(paid):
             parts.append(f"{count['invoice'] - len(paid)} {_many('invoice', count['invoice'] - len(paid))}")
-        if count["payment"] - len(paid):
-            parts.append(f"{count['payment'] - len(paid)} {_many('payment', count['payment'] - len(paid))}")
+        if count["payment"] - len(paying):
+            parts.append(f"{count['payment'] - len(paying)} {_many('payment', count['payment'] - len(paying))}")
         if count["payroll"]:
             parts.append(f"{count['payroll']} {_many('payroll entry', count['payroll'])}")
+        if count["claim"]:
+            parts.append(f"{count['claim']} {_many('expense claim', count['claim'])}")
         return f"Amount: {total:,.2f} documented over {_join(parts)}{_span(days)}."
 
     def motive_lines(self) -> list[_Line]:
@@ -1283,11 +1317,14 @@ class _Story:
                              r"entries the threshold would have been missed \((?P<ref>[^;)]*)", comp.summary or "")
                 if not m:
                     continue
-                ref = re.match(r"^(?P<path>[\w./-]+/[\w.-]+\.\w+)(?:\s+(?P<where>.+))?$", m.group("ref").strip())
+                ref = re.match(r"^(?P<path>[\w./-]+\.\w+)(?:\s+(?P<where>.+))?$", m.group("ref").strip())
                 where = (ref.group("where") or "").split(":")[0].strip() if ref else ""  # "line 6", not the row's cells
-                records = f"{ref.group('path')} {where}".strip() if ref else ""
+                held = re.match(r"^(doc-[0-9a-f]+)__", ref.group("path")) if ref else None
+                # task 46: a statement held as a document (documents/<doc_id>__<name>) is cited by its document ID
+                docs = [held.group(1)] if held and held.group(1) in self.allowed else []
+                records = f"{ref.group('path')} {where}".strip() if ref and not held else ""
                 out.append(_Line(f"{self.name} certifies, is measured by or is paid on {m.group('what')}; without the "
-                                 f"cited entries the threshold would have been missed", [], records=records))
+                                 f"cited entries the threshold would have been missed", docs, records=records))
         return out
 
     # -------------------------------------------------- who is not to blame
@@ -1724,6 +1761,49 @@ def _acceptable(template: str, reworded: Reworded, people: PeopleGraph) -> bool:
     return declared <= ids and {i for i in ids if i.startswith("doc-")} <= set(reworded.document_ids) | declared
 
 
+QUOTED = re.compile(r'"([^"\n]+)"')
+
+
+def _tidy(lines: list[str]) -> list[str]:
+    """Task 46: after lines were dropped, renumber "What the records show:" and drop a heading left with no line."""
+    out, n = [], 0
+    for line in lines:
+        if line.endswith(":") and out and out[-1].endswith(":"):
+            out.pop()
+        m = re.match(r"^\d+\. ", line)
+        if m:
+            n += 1
+            line = f"{n}. {line[m.end():]}"
+        out.append(line)
+    if out and out[-1].endswith(":"):
+        out.pop()
+    return out
+
+
+def _fit(lines: list[str], limit: int) -> str:
+    """Task 46: the reasoning never exceeds `limit` (the API refuses more than MAX_REASONING with a 422). When the
+    person's own words alone are too long: the longest quotation is shortened (marked with " …") down to 160
+    characters, then the latest quoted lines go (the first stays), and as a last resort the text is cut at a line."""
+    text = "\n".join(lines)
+    while len(text) > limit:
+        longest = max(QUOTED.finditer(text), key=lambda m: len(m.group(1)), default=None)
+        if longest is None or len(longest.group(1)) <= 160:
+            break
+        short = _quote(longest.group(1), max(160, len(longest.group(1)) - (len(text) - limit) - 2))
+        text = text[:longest.start(1)] + short + text[longest.end(1):]
+    lines = text.split("\n")
+    while len("\n".join(lines)) > limit:
+        quoted = [i for i, line in enumerate(lines) if re.match(r"^\d+\. ", line) and '"' in line]
+        if len(quoted) < 2:
+            break
+        del lines[quoted[-1]]
+        lines = _tidy(lines)
+    text = "\n".join(lines)
+    if len(text) > limit:
+        text = text[:limit].rsplit("\n", 1)[0]
+    return text
+
+
 def write_reasoning(case: CaseFile, people: PeopleGraph, llm=None, *, facts: Iterable[Fact] | dict[str, Fact],
                     around: Iterable[CaseFile] = (), also: Iterable[CaseFile] = (), ledger: LedgerLike | None = None,
                     received: set[str] | None = None, promotion: "Promotion | None" = None) -> str:
@@ -1756,7 +1836,7 @@ def write_reasoning(case: CaseFile, people: PeopleGraph, llm=None, *, facts: Ite
                 break
             if '"' not in lines[i] and not lines[i].endswith(":"):
                 del lines[i]
-        text = "\n".join(lines)
+        text = _fit(_tidy(lines), limit)
     if judgement:
         return f"{text}\n{judgement}".strip()
     if llm is not None:
@@ -2448,10 +2528,12 @@ def reconcile(dataset: str, settings: Settings, *, transport: httpx.BaseTranspor
         listed = None
     if not isinstance(listed, list):
         return []
+    withdrawn = _withdrawn_ids(dataset)
     settled = []
     for record in open_:
         payload = record.get("payload") or {}
         match = next((a for a in listed if isinstance(a, dict)
+                      and not _gone(a, withdrawn)  # task 46: a withdrawn accusation listed is not standing
                       and ((payload.get("employee_id") and a.get("employee_id") == payload.get("employee_id"))
                            or a.get("name") == payload.get("name"))), None)
         if match is None:
@@ -2464,6 +2546,12 @@ def reconcile(dataset: str, settings: Settings, *, transport: httpx.BaseTranspor
         _append(dataset, row)
         settled.append(row)
     return settled
+
+
+def _gone(item: dict, withdrawn: set[str]) -> bool:
+    """An item of GET /accuse that does not stand: marked withdrawn (as `_listed` reads it), or one we withdrew."""
+    return item.get("withdrawn") is True or item.get("status") == "withdrawn" or bool(item.get("withdrawn_at")) \
+        or item.get("accusation_id") in withdrawn
 
 
 def mark_not_sent(dataset: str, person: str) -> int:

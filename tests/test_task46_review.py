@@ -1,0 +1,299 @@
+"""Task 46: the outside review's findings on the accusation text, the payload and the export (gemreview1).
+
+Invented names and numbers throughout; mock transports only."""
+
+import json
+import re
+
+import httpx
+import pytest
+
+import test_accuse as ta
+from auditclue import accuse, adapter
+from auditclue.gate import MismatchRef
+
+fact, comp, people = ta.fact, ta.comp, ta.people
+CULPRIT, CLERK, GHOST = ta.CULPRIT, ta.CLERK, ta.GHOST
+
+
+@pytest.fixture(autouse=True)
+def data_dir(tmp_path, monkeypatch):
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    return tmp_path
+
+
+# ------------------------------------------------------------------ carbon 1: rightful pay vs a receipt claimed twice
+
+
+def test_a_receipt_claimed_twice_is_not_rightful_pay_of_the_claimant():
+    case, facts, _ = ta.ghost_case()
+    e1, e2 = "EC-0901", "EC-0902"
+    for doc, entry in (("doc-cl1", e1), ("doc-cl2", e2)):
+        facts += [fact(doc, "claim_form", "field", [entry], label="Person ID", value=CULPRIT,
+                       quote=f"Person ID: {CULPRIT}"),
+                  fact(doc, "claim_form", "payee_account", [entry], CULPRIT, label="Reimbursed to account",
+                       value="ACCT-321", quote="Reimbursed to account: ACCT-321")]
+    case.hypothesis.mismatches = [MismatchRef(check="receipt_claimed_twice", entry_ids=[e1, e2], persons=[CULPRIT],
+                                              person_roles={CULPRIT: ["claimed_same_receipt"]},
+                                              severity_components={"contradiction": 0.5})]
+    case.scheme_entry_ids = [e1, e2]
+    assert [e.entry_id for e in accuse.select_entries(case, facts, people())] == [e1, e2]
+
+
+# ------------------------------------------------------------------ carbon 3: reconcile vs withdrawn listings
+
+
+@pytest.mark.parametrize("item", [{"status": "withdrawn"}, {"withdrawn": True},
+                                  {"withdrawn_at": "2026-11-29T10:00:00Z"}])
+def test_reconcile_never_takes_a_withdrawn_listing_for_a_standing_accusation(item):
+    _, payload, _ = ta.ready_payload()
+    accuse._append("final", {"at": "2026-11-29T11:00:00+00:00", "attempt_id": "u-1", "outcome": "unknown",
+                             "person_id": CULPRIT, "payload": payload})
+    listed = [{"accusation_id": "acc-old", "employee_id": payload["employee_id"], "name": payload["name"], **item}]
+    tr = httpx.MockTransport(lambda r: httpx.Response(200, json={"limit": 200, "accusations": listed}))
+    assert accuse.reconcile("final", ta.SETTINGS, transport=tr, allow_final=True) == []
+    assert accuse.accusations("final") == [] and len(accuse.unresolved_unknowns("final")) == 1
+
+
+def test_reconcile_skips_an_accusation_we_withdrew_even_when_the_listing_does_not_say_so():
+    _, payload, _ = ta.ready_payload()
+    accuse._append("final", {"at": "2026-11-29T09:00:00+00:00", "attempt_id": "a-0", "outcome": "recorded",
+                             "person_id": CULPRIT, "payload": payload, "response": {"accusation_id": "acc-old"}})
+    accuse._append("final", {"at": "2026-11-29T10:00:00+00:00", "withdrawn_at": "2026-11-29T10:00:00+00:00",
+                             "accusation_id": "acc-old", "http": 200, "outcome": "withdrawn"})
+    accuse._append("final", {"at": "2026-11-29T11:00:00+00:00", "attempt_id": "u-1", "outcome": "unknown",
+                             "person_id": CULPRIT, "payload": payload})
+    listed = [{"accusation_id": "acc-old", "employee_id": payload["employee_id"], "name": payload["name"]}]
+    tr = httpx.MockTransport(lambda r: httpx.Response(200, json={"limit": 200, "accusations": listed}))
+    assert accuse.reconcile("final", ta.SETTINGS, transport=tr, allow_final=True) == []
+
+
+# ------------------------------------------------------------------ carbon 4: a motive in a held (flat) document
+
+
+def test_a_target_motive_in_a_held_document_cites_that_document():
+    doc = "doc-0123456789abcdef0123"
+    case, facts, around = ta.routed_case()
+    case.components.append(comp("motive", "Lior S. Benwick certifies, is measured by or paid on the sales bonus target "
+                                          "(FY2025); without the contradicted entries the threshold would have been "
+                                          f"missed ({doc}__incentive_statement-p-90001.csv line 6: Target | 50000)",
+                                [], [], [ta.ROUTED_PAY], route="target_motive"))
+    case.received.append(doc)
+    text = accuse.write_reasoning(case, people(), facts=facts, around=around)
+    line = next(ln for ln in ta.numbered(text) if "sales bonus target" in ln)
+    assert line.endswith(f"would have been missed [{doc}].")
+    payload = accuse.build_payload(case, people(), text, facts=facts, received=set(case.received))
+    assert doc in payload["document_ids"]
+
+
+def test_a_target_motive_in_a_document_not_received_cites_nothing():
+    case, facts, around = ta.routed_case()
+    case.components.append(comp("motive", "Lior S. Benwick certifies, is measured by or paid on the sales bonus target "
+                                          "(FY2025); without the contradicted entries the threshold would have been "
+                                          "missed (doc-0123456789abcdef0999__incentive_statement-p-90001.csv line 6)",
+                                [], [], [ta.ROUTED_PAY], route="target_motive"))
+    text = accuse.write_reasoning(case, people(), facts=facts, around=around)
+    assert "doc-0123456789abcdef0999" not in text and "__incentive" not in text
+
+
+# ------------------------------------------------------------------ carbon 5 / neon 7: each claim by its own number
+
+
+def two_claims():
+    case, facts, clerk = ta.ghost_case()
+    new = []
+    for doc, ref, day, value, entry in (("doc-c1", "EC-1", "2025-03-01", "90.00", ta.GHOST_PAY),
+                                         ("doc-c2", "EC-2", "2025-04-01", "120.00", ta.GHOST_PAY2)):
+        new.append(fact(doc, "claim_form", "claimed_by", [entry], CULPRIT, counterparty=ref, label="Claimant",
+                        quote="Claimant: Lior S. Benwick", date=day))
+        line = fact(doc, "claim_form", "amount", [entry], CULPRIT, counterparty="Drivewell", value=value,
+                    label="Claimed", quote=f"1 | Travel | Drivewell | {day} | {value} | -", date=day)
+        line.details = {"Line": "1", "Merchant": "Drivewell", "Expense date": day, "Claimed": value}
+        new.append(line)
+    facts += new
+    case.components = [comp("contradiction", "claim above receipt", [f.fact_id for f in new], ["doc-c1", "doc-c2"],
+                            [ta.GHOST_PAY, ta.GHOST_PAY2], route="claim_above_receipt")]
+    case.received += ["doc-c1", "doc-c2"]
+    return case, facts, clerk
+
+
+def test_each_claim_line_carries_the_number_of_its_own_claim():
+    case, facts, clerk = two_claims()
+    text = accuse.write_reasoning(case, people(), facts=facts, around=[clerk])
+    assert "Claim EC-1 line 1 asks for 90.00 for Drivewell on 1 Mar 2025 [doc-c1]." in text
+    assert "Claim EC-2 line 1 asks for 120.00 for Drivewell on 1 Apr 2025 [doc-c2]." in text
+
+
+# ------------------------------------------------------------------ carbon 6 / neon 1: never over 4,000 characters
+
+
+def test_forty_long_quotes_still_fit_the_api_limit_and_the_payload_builds():
+    case, facts, around = ta.routed_case()
+    msgs = []
+    for i in range(40):
+        body = f"Message {i:02d}: " + " ".join(f"please release payment {i} for the Brackwell order today" for _ in range(6))
+        msgs.append(fact(f"doc-m{i:02d}", "entry_correspondence", "sent_message", [ta.ROUTED_PAY], CULPRIT, quote=body,
+                         counterparty="Odo T. Marrick (p-90002)", date=f"2025-02-{10 + i % 18:02d}", value=f"m{i}"))
+    facts += msgs
+    case.components.append(comp("knowledge", "told", [m.fact_id for m in msgs], [m.document_id for m in msgs],
+                                [ta.ROUTED_PAY], route="told_or_asserted"))
+    case.received += [m.document_id for m in msgs]
+    text = accuse.write_reasoning(case, people(), facts=facts, around=around)
+    assert accuse.MIN_REASONING <= len(text) <= accuse.MAX_REASONING
+    payload = accuse.build_payload(case, people(), text, facts=facts, received=set(case.received))
+    accuse.validate_payload(payload, case)
+    assert "Message 00" in text  # the person's own words are shortened, not all dropped
+    block = text.split("What the records show:", 1)[1].split("\n\n", 1)[0]
+    numbers = [int(m.group(1)) for m in re.finditer(r"(?m)^(\d+)\. ", block)]
+    assert numbers == list(range(1, len(numbers) + 1))  # numbered without gaps
+    assert not re.search(r"(?m)^[A-Z][a-z ]+:\n(?=[A-Z][a-z ]+:|\Z)", text)  # no header left without its lines
+
+
+# ------------------------------------------------------------------ carbon 7: same-day order and "stood by it"
+
+
+def test_on_the_same_day_the_question_comes_before_the_reply():
+    case, facts, clerk = ta.ghost_case()
+    ask = fact("doc-mail", "entry_correspondence", "statement", [ta.GHOST_PAY], CLERK, quote="Where is the receipt?",
+               counterparty="Lior S. Benwick (p-90001)", date="2025-03-05", value="asks")
+    say = fact("doc-mail", "entry_correspondence", "statement", [ta.GHOST_PAY], CULPRIT, quote="It is on file.",
+               counterparty="Odo T. Marrick (p-90002)", date="2025-03-05", value="answers")
+    facts += [say, ask]
+    case.components.append(comp("knowledge", "told", [say.fact_id, ask.fact_id], ["doc-mail"], [ta.GHOST_PAY],
+                                route="told_or_asserted"))
+    case.received.append("doc-mail")
+    _, text = ta.built(case, facts, clerk)
+    assert text.index("Where is the receipt?") < text.index("It is on file.")
+    assert 'Lior S. Benwick replied: "It is on file."' in text
+
+
+def test_an_unanswered_question_is_not_standing_by_it():
+    case, facts, clerk = ta.ghost_case()
+    said = fact("doc-c1", "entry_correspondence", "sent_message", [ta.GHOST_PAY], CULPRIT, quote="Pay this today.",
+                counterparty="Odo T. Marrick (p-90002)", date="2025-03-01", value="m1")
+    ask = fact("doc-c2", "entry_correspondence", "sent_message", [ta.GHOST_PAY], CLERK, quote="Where is the receipt?",
+               counterparty="Lior S. Benwick (p-90001)", date="2025-03-20", value="m2")
+    facts += [said, ask]
+    case.components.append(comp("knowledge", "told", [said.fact_id, ask.fact_id], ["doc-c1", "doc-c2"],
+                                [ta.GHOST_PAY], route="told_or_asserted"))
+    case.received += ["doc-c1", "doc-c2"]
+    _, text = ta.built(case, facts, clerk)
+    assert "stood by it" not in text
+
+
+# carbon 8 (registers named by table, no path): not changed here. A bare table name is deliberately never given an
+# invented records path (test_accuse.test_t22_a_register_without_a_records_path_is_never_given_one); the row numbers
+# are the register's parsed rows, not proven file rows. The source (gate_counters / roles) should carry the path.
+
+
+# ------------------------------------------------------------------ neon 3: an entry's own document only
+
+
+def test_another_documents_reference_to_the_same_number_is_never_the_entrys_document():
+    case, facts, around = ta.routed_case()
+    facts.append(fact("doc-other", "entry_correspondence", "field", ["GJ-9999"], counterparty="INV-77", value="x"))
+    received = set(case.received) | {"doc-other"}
+    ledger = accuse.ListLedger(ta.ROUTED_LEDGER)
+    text = accuse.write_reasoning(case, people(), facts=facts, around=around, ledger=ledger, received=received)
+    payload = accuse.build_payload(case, people(), text, facts=facts, received=received, ledger=ledger)
+    assert "doc-other" not in payload["document_ids"]
+
+
+def test_a_placeholder_document_number_names_no_document():
+    case, facts, around = ta.routed_case()
+    facts.append(fact("doc-dash", "supplier_invoice", "amount", ["GJ-9999"], counterparty="-", value="1.00"))
+    rows = [dict(r, document_number="-") for r in ta.ROUTED_LEDGER]
+    received = set(case.received) | {"doc-dash"}
+    text = accuse.write_reasoning(case, people(), facts=facts, around=around, ledger=accuse.ListLedger(rows),
+                                  received=received)
+    assert "doc-dash" not in text
+
+
+# ------------------------------------------------------------------ neon 4: whose claim, which bank account
+
+
+def test_another_employees_expense_claim_is_theirs_and_an_expense_account_is_not_payroll():
+    case, facts, clerk = ta.ghost_case()
+    chg = fact("doc-chg", "entry_change_history", "changed_by", ["EC-10"], CULPRIT, counterparty=GHOST,
+               value="expense_bank_ref", date="2025-03-01",
+               quote="2025-03-01 10:00 | Lior S. Benwick (p-90001) | p-90004 | people | expense_bank_ref | ACCT-1 | ACCT-555")
+    claim = fact("doc-ec", "claim_form", "claimed_by", ["EC-10"], GHOST, counterparty="EC-99", label="Claimant",
+                 quote="Claimant: Kenji Q. Shade")
+    facts += [chg, claim]
+    case.components.append(comp("own_benefit", "changed it", [chg.fact_id], ["doc-chg"], ["EC-10"], route="test"))
+    case.received += ["doc-chg", "doc-ec"]
+    case.scheme_entry_ids = ["EC-10"]
+    ledger = accuse.ListLedger([{"entry_number": "EC-10", "posting_date": "2025-03-05", "source": "Expense Claims",
+                                 "document_number": "EC-99", "memo": "Expense claim EC-99 employee 700004",
+                                 "amount": "500"}])
+    text = accuse.write_reasoning(case, people(), facts=facts, around=[clerk], ledger=ledger)
+    assert "payroll bank account" not in text and "changed the expense bank account of Kenji Q. Shade" in text
+    assert "expense claim EC-99 of Lior S. Benwick" not in text
+    assert "expense claim EC-99 of Kenji Q. Shade for 500.00" in text
+
+
+# ------------------------------------------------------------------ neon 5: why it is not an error
+
+
+def story(case, facts, rows):
+    by_id = {f.fact_id: f for f in facts}
+    return accuse._Story(case, people(), by_id, [], [], [r["entry_number"] for r in rows], accuse.ListLedger(rows))
+
+
+def test_a_journal_voucher_prepared_and_approved_is_not_called_a_payment():
+    case, facts, _ = ta.ghost_case()
+    jv = [fact("doc-jv", "journal_voucher", kind, [ta.GHOST_PAY], CULPRIT, counterparty="JV-7", label=label,
+               quote=f"{label}: Lior S. Benwick") for kind, label in (("prepared_by", "Prepared by"),
+                                                                       ("approved_by", "Approved by"))]
+    facts = [*jv]
+    case.components = [comp("contradiction", "booked without a count", [f.fact_id for f in jv], ["doc-jv"],
+                            [ta.GHOST_PAY], route="test")]
+    s = story(case, facts, [{"entry_number": ta.GHOST_PAY, "posting_date": "2025-06-30", "source": "General Journal",
+                             "document_number": "JV-7", "memo": "Inventory adjustment", "amount": "900"}])
+    why = " ".join(s.why())
+    assert "payment" not in why and "prepared and approved the entry personally" in why
+
+
+def test_an_invoice_and_its_own_payment_happened_once():
+    case, facts, around = ta.routed_with_entry_documents()
+    text = accuse.write_reasoning(case, people(), facts=facts, around=around, ledger=accuse.ListLedger(ta.ROUTED_LEDGER))
+    assert "It happened twice" not in text
+
+
+# ------------------------------------------------------------------ neon 6: a batch payment of two invoices
+
+
+BATCH = [
+    {"entry_number": "AP-1", "posting_date": "2025-02-01", "source": "Accounts Payable", "document_number": "INV-1",
+     "memo": "S inv INV-1", "amount": "100"},
+    {"entry_number": "AP-2", "posting_date": "2025-02-02", "source": "Accounts Payable", "document_number": "INV-2",
+     "memo": "S inv INV-2", "amount": "200"},
+    {"entry_number": "CD-1", "posting_date": "2025-02-10", "source": "Cash Disbursements", "document_number": "PAY-1",
+     "memo": "AP pymt INV-1 INV-2", "amount": "300"},
+]
+
+
+def test_a_batch_payment_of_two_cited_invoices_counts_no_negative_payments():
+    case, facts, _ = ta.routed_case()
+    s = story(case, facts, BATCH)
+    line = s.amount_line()
+    assert "-1" not in line
+    assert line == "Amount: 300.00 documented over 2 invoices and their payment (1 Feb–10 Feb 2025)."
+    assert "It happened twice between 1 Feb 2025 and 10 Feb 2025." in s.why()  # two invoices, paid together
+
+
+def test_claims_next_to_payments_are_named_in_the_amount():
+    case, facts, _ = ta.routed_case()
+    rows = [BATCH[2], {"entry_number": "EC-5", "posting_date": "2025-02-12", "source": "Expense Claims",
+                       "document_number": "EC-5", "memo": "Expense claim EC-5 employee 700001", "amount": "40"}]
+    assert "1 expense claim" in story(case, facts, rows).amount_line()
+
+
+# ------------------------------------------------------------------ server 4: a withdrawn finding never buries others
+
+
+def test_an_active_finding_outranks_a_withdrawn_one_on_the_same_hypothesis():
+    assert adapter._max_state(["WITHDRAWN", "READY_FOR_REVIEW"]) == "READY_FOR_REVIEW"
+    assert adapter._max_state(["APPROVED_FOR_SUBMISSION", "WITHDRAWN"]) == "APPROVED_FOR_SUBMISSION"
+    assert adapter._max_state(["WITHDRAWN", "SUSPICION"]) == "WITHDRAWN"
+    json.dumps(adapter.STATE_RANK)
