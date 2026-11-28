@@ -105,7 +105,8 @@
         "requester_accepted_no_stores",
         "payee_account_held_by_other",
         "manual_approval_band",
-        "unregistered_payee"
+        "unregistered_payee",
+        "self_accepted_tied_supplier"
       ],
       "coverage": "partial",
       "coverage_note": "a supplier with no registry entry or no real address is not checked",
@@ -441,10 +442,12 @@
         "https://www.procuredesk.com/procurement-fraud"
       ],
       "covered_by": [
-        "fast_payment"
+        "fast_payment",
+        "price_drift",
+        "invoice_price_above_standard"
       ],
       "coverage": "partial",
-      "coverage_note": "the kickback is off the books; only unusually fast payment is checked, not rising prices",
+      "coverage_note": "the kickback itself is off the books; invoice unit prices against the item master and the supplier's earlier price, per requester; the ledger finder needs item and quantity in the memos",
       "cluster_id": "price_drift",
       "in_scope": true,
       "scope_note": "",
@@ -1512,9 +1515,11 @@
         "https://www.appzen.com/learn/expense-fraud-detection-nine-red-flags-and-likely-explanations",
         "https://www.docklands.ai/blog/employee-expense-fraud-detection-a-modern-workflow-to-stop-altered-and-duplicate-receipts"
       ],
-      "covered_by": [],
-      "coverage": "none",
-      "coverage_note": "",
+      "covered_by": [
+        "receipt_claimed_twice"
+      ],
+      "coverage": "partial",
+      "coverage_note": "only a receipt held twice (same document, or same number, merchant, date and total) is checked",
       "cluster_id": "duplicate_expense",
       "in_scope": true,
       "scope_note": "",
@@ -1844,7 +1849,8 @@
         "https://joeyfriedmancpa.com/asset-misappropriation-a-cpas-field-guide-for-detection-and-investigation"
       ],
       "covered_by": [
-        "requester_accepted_no_stores"
+        "requester_accepted_no_stores",
+        "self_accepted_tied_supplier"
       ],
       "coverage": "partial",
       "coverage_note": "goods never received are flagged only when the requester also accepted them",
@@ -2113,9 +2119,11 @@
         "https://www.journalofaccountancy.com/issues/2001/jun/ghostgoodshowtospotphantominventory",
         "https://www.bonadio.com/article/understanding-preventing-inventory-fraud"
       ],
-      "covered_by": [],
-      "coverage": "none",
-      "coverage_note": "",
+      "covered_by": [
+        "count_not_supported"
+      ],
+      "coverage": "partial",
+      "coverage_note": "count gains above book that the held movements do not support; shortfalls are the write-off checks",
       "cluster_id": "stock_count",
       "in_scope": true,
       "scope_note": "",
@@ -2147,9 +2155,11 @@
       "sources": [
         "https://www.bonadio.com/article/understanding-preventing-inventory-fraud"
       ],
-      "covered_by": [],
-      "coverage": "none",
-      "coverage_note": "",
+      "covered_by": [
+        "count_not_supported"
+      ],
+      "coverage": "partial",
+      "coverage_note": "count gains above book that the held movements do not support; shortfalls are the write-off checks",
       "cluster_id": "stock_count",
       "in_scope": true,
       "scope_note": "",
@@ -2847,7 +2857,8 @@
         "https://www.linkedin.com/pulse/can-ai-detect-all-types-fraud-accounts-payable-serrala-qctff"
       ],
       "covered_by": [
-        "split_under_limit"
+        "split_under_limit",
+        "split_orders_under_limit"
       ],
       "coverage": "full",
       "coverage_note": "",
@@ -2894,9 +2905,12 @@
         "https://www.fraudconference.com/uploadedfiles/fraud_conference/content/course-materials/presentations/22nd/ppt/5a_paul_zikmund.pdf",
         "https://www.procuredesk.com/procurement-fraud"
       ],
-      "covered_by": [],
-      "coverage": "none",
-      "coverage_note": "",
+      "covered_by": [
+        "price_drift",
+        "invoice_price_above_standard"
+      ],
+      "coverage": "partial",
+      "coverage_note": "invoice unit prices against the item master and the supplier's earlier price, per requester; the ledger finder needs item and quantity in the memos",
       "cluster_id": "price_drift",
       "in_scope": true,
       "scope_note": "",
@@ -2937,9 +2951,12 @@
         "https://rmsiusa.com/situational-awareness/procurement-fraud",
         "https://www.procuredesk.com/procurement-fraud"
       ],
-      "covered_by": [],
-      "coverage": "none",
-      "coverage_note": "",
+      "covered_by": [
+        "price_drift",
+        "invoice_price_above_standard"
+      ],
+      "coverage": "partial",
+      "coverage_note": "invoice unit prices against the item master and the supplier's earlier price, per requester; the ledger finder needs item and quantity in the memos",
       "cluster_id": "price_drift",
       "in_scope": true,
       "scope_note": "",

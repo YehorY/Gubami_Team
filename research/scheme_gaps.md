@@ -28,11 +28,11 @@ In scope, detectable with the ledger, free records or requestable documents, and
 
 | # | Cluster | Build | Organiser | Covered now | Sources | What to build |
 |---|---------|-------|-----------|-------------|---------|---------------|
-| 1 | Same expense claimed twice | ledger finder + cross-check | yes | none | 7 domains | Same amount, date and merchant across one employee's claims and claim lines; the same receipt number claimed twice. |
+| 1 | Same expense claimed twice | ledger finder + cross-check | yes | partial | 7 domains | Same amount, date and merchant across one employee's claims and claim lines; the same receipt number claimed twice. |
 | 2 | Prices drifting up for one supplier under one approver (kickbacks) | ledger finder + cross-check | yes | partial | 16 domains | Per supplier and item, unit prices rising over time on orders approved by the same person; compare with the item master price. |
 | 3 | Sales booked in the wrong period | ledger finder | yes | partial | 17 domains | Revenue in the last days before period end credited or reversed in the first weeks after, by customer and sales rep; invoices before dispatch (bill-and-hold). |
 | 4 | Stock or assets written off with thin paperwork | ledger finder + cross-check | yes | partial | 6 domains | Write-off, scrap and disposal entries by preparer and approver, without a count sheet or disposal paperwork. |
-| 5 | Count not supported by movements | cross-check | yes | none | 3 domains | Stock count sheet quantities against the stock movements for the same items, and who counted. |
+| 5 | Count not supported by movements | cross-check | yes | partial | 3 domains | Stock count sheet quantities against the stock movements for the same items, and who counted. |
 | 6 | Costs recorded as assets | ledger finder | yes | partial | 4 domains | Postings to asset or project accounts from expense-type suppliers or with expense memos, manual, near period end. |
 | 7 | Customer funded by the company | ledger finder + cross-check | yes | partial | 5 domains | A customer's receipts coming from an account the company paid out to shortly before (supplier, loan, advance). |
 | 8 | Pay to someone who isn't there | ledger finder + cross-check | yes | partial | 9 domains | Payroll payees with no manager, no timesheet rows or no HR actions; shared accounts, leaver pay and payroll outliers (not in the staff directory, pay above peers) are already checked. |
@@ -62,7 +62,7 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Needs: ledger, expense_claims_list, claim_form, expense_receipt
 - Ledger signals: The same transaction appearing twice through different routes such as a corporate card feed and an out-of-pocket claim; Identical or near-match amounts, dates, and merchants appearing across different reporting cycles or multiple claims; Repeated identical expense amounts suggesting reuse of the same receipt values
 - Documents (suggested by the model): expense_receipt, claim_form, bank_statement, expense_claims_list
-- Existing detectors that partly help: none
+- Existing detectors that partly help: receipt_claimed_twice (only a receipt held twice (same document, or same number, merchant, date and total) is checked)
 - Source domains: appzen.com, bonadio.com, docklands.ai, eisneramper.com, emburse.com, navan.com, sage.com
 
 #### 2. Prices drifting up for one supplier under one approver (kickbacks)
@@ -71,7 +71,7 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Needs: ledger, purchase_order, supplier_invoice, free records: item master, free records: authority matrix
 - Ledger signals: Vendors with a single client; Vendor setups approved by the same employee who manages or approves invoice payments; Unusual vendor payment volumes or uncompetitive pricing patterns; Inflated pricing or invoices without detailed itemization; Unusual concentration of business with specific vendors; Unexplained spikes in transaction volume or purchase amounts with select suppliers; Unusually high prices compared to market benchmarks; Vendors consistently receiving payments faster than standard terms; Invoices clustered near month-end or fiscal year-end; Repeated contract awards to the same supplier without competitive bidding; … 16 more in catalog.json
 - Documents (suggested by the model): vendor_master, payee_setup, supplier_contract_file, purchase_order, bank_statement, supplier_invoice, payment_instruction, payment_confirmation, entry_correspondence, vendor_change_history
-- Existing detectors that partly help: fast_payment, registry_owner_is_employee, registry_owner_household_or_address, possible_relative_or_alias (the kickback is off the books; only unusually fast payment is checked, not rising prices; the ownership link is checked; above-market prices paid to the related supplier are the price-drift gap)
+- Existing detectors that partly help: fast_payment, price_drift, invoice_price_above_standard, registry_owner_is_employee, registry_owner_household_or_address, possible_relative_or_alias (the kickback itself is off the books; invoice unit prices against the item master and the supplier's earlier price, per requester; the ledger finder needs item and quantity in the memos; invoice unit prices against the item master and the supplier's earlier price, per requester; the ledger finder needs item and quantity in the memos; the ownership link is checked; above-market prices paid to the related supplier are the price-drift gap)
 - Source domains: aaptcorp.com, blog.approvalmax.com, forensicrestitution.com, forensicstrategic.com, fraudconference.com, hyperbots.com, kpmg.com, lodhs.com, msnforenzix.com, peakflo.co, procuredesk.com, quailcreek.bank, rmsiusa.com, rsisinternational.org, transparentglobal.com, web.nacva.com
 
 #### 3. Sales booked in the wrong period
@@ -98,7 +98,7 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Needs: ledger, stock_count_sheet, stock_movements
 - Ledger signals: Inventory rising faster than total assets; Falling cost of sales as a percentage of sales; Cost of goods sold on the books not agreeing with tax returns; Significant adjusting entries that have increased the inventory balance; Ratio of cost of sales to total sales decreased over time; Inventory turnover slowed over time; Falling shipping costs compared with total inventory; Unsupported journal entries increasing inventory; Suspicious entries in the inventory system; Sudden increase in cost of goods sold percentage while sales remain the same; … 4 more in catalog.json
 - Documents (suggested by the model): stock_count_sheet, delivery_note, goods_receipt, purchase_order, supplier_invoice, journal_voucher, dispatch_record, stock_movements, sales_order
-- Existing detectors that partly help: none
+- Existing detectors that partly help: count_not_supported (count gains above book that the held movements do not support; shortfalls are the write-off checks)
 - Source domains: bonadio.com, journalofaccountancy.com, linkedin.com
 
 #### 6. Costs recorded as assets
@@ -143,7 +143,7 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Needs: ledger, vendor_master, registry_extract, goods_receipt, payee_setup, free records: supplier list, free records: staff directory
 - Ledger signals: Consecutively numbered or mis-numbered invoices; Invoices lacking detail or physical addresses, or listing PO box addresses only; Vendor addresses matching or closely matching employee addresses; Invoices with round-number amounts or missing purchase order references; Abnormal levels of purchases from a particular supplier; Vendors with only a single client or unapproved vendors not on the approved vendor list; consistent presence of unknown or new vendors; Frequent changes in vendor names or billing addresses; vendors that have only a post office box address; vendor addresses that match employee addresses; … 34 more in catalog.json
 - Documents (suggested by the model): supplier_invoice, vendor_master, payee_setup, purchase_order, bank_statement, registry_extract, personnel_file, vendor_change_history, payment_instruction, payment_confirmation
-- Existing detectors that partly help: fast_payment, registry_owner_is_employee, registry_owner_household_or_address, possible_relative_or_alias, requester_accepted_no_stores, payee_account_held_by_other, manual_approval_band, unregistered_payee (a supplier with no registry entry or no real address is not checked; the mark-up over the real supplier's price is not checked; a contractor with no registry entry or no real address is not checked)
+- Existing detectors that partly help: fast_payment, registry_owner_is_employee, registry_owner_household_or_address, possible_relative_or_alias, requester_accepted_no_stores, payee_account_held_by_other, manual_approval_band, unregistered_payee, self_accepted_tied_supplier (a supplier with no registry entry or no real address is not checked; the mark-up over the real supplier's price is not checked; a contractor with no registry entry or no real address is not checked)
 - Source domains: acarp-edu.org, ashconversions.com, bdo.com, blog.approvalmax.com, corpay.com, cpabr.com, dfinsolutions.com, eisneramper.com, gma-cpa.com, greeneforensicas.com, iacrc.org, linkedin.com, netsuite.com, peakflo.co, procuredesk.com, redflagreporting.com, rmsiusa.com, rsisinternational.org, sumsub.com, wd.cpa, weaver.com, wizedu.com
 
 #### 11. Invoice paid twice or overpaid, refund diverted
@@ -161,7 +161,7 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Needs: ledger, purchase_order, supplier_invoice, goods_receipt, delivery_note
 - Ledger signals: Changes in billed amounts or rates; Padded quantities or unit rates exceeding standard terms *(inferred)*; Round-number invoice amounts or missing purchase order references; Payments recorded for goods or services that were not received or at inflated prices; Duplicate invoices; Inflated billings; Fabricated charges; Invoices tied to incomplete work; Invoices that do not match purchase orders; Repeated billing for the same service; … 6 more in catalog.json
 - Documents (suggested by the model): supplier_invoice, purchase_order, delivery_note, goods_receipt, vendor_master, bank_statement, timesheet, ap_voucher
-- Existing detectors that partly help: requester_accepted_no_stores, duplicate_payment (goods never received are flagged only when the requester also accepted them; only the duplicate-invoice part is checked)
+- Existing detectors that partly help: requester_accepted_no_stores, self_accepted_tied_supplier, duplicate_payment (goods never received are flagged only when the requester also accepted them; only the duplicate-invoice part is checked)
 - Source domains: blog.approvalmax.com, corpay.com, dfinsolutions.com, forensicstrategic.com, getyooz.com, highradius.com, joeyfriedmancpa.com, msnforenzix.com, quailcreek.bank
 
 #### 13. Altered or forged payments
@@ -287,7 +287,7 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Claim higher than the receipt: claim_above_receipt (remaining gap: a receipt altered to match the claim cannot be seen in the documents; nothing to build)
 - Expense claims just below a threshold: expense_claims (round allowances under the line are told apart from receipted claims (a confirmed look-alike))
 - Undisclosed interest in a supplier: registry_owner_is_employee, registry_owner_household_or_address, possible_relative_or_alias, fast_payment
-- Purchases split to stay under a limit: split_under_limit
+- Purchases split to stay under a limit: split_under_limit, split_orders_under_limit
 
 ## Not detectable with available data
 

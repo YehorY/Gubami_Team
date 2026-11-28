@@ -1044,7 +1044,10 @@ _CONTROL = "a control weakness (segregation of duties), not a scheme"
 
 _SHELL_DETECTORS = ("fast_payment", "registry_owner_is_employee", "registry_owner_household_or_address",
                     "possible_relative_or_alias", "requester_accepted_no_stores", "payee_account_held_by_other",
-                    "manual_approval_band", "unregistered_payee")
+                    "manual_approval_band", "unregistered_payee", "self_accepted_tied_supplier")
+_PRICE_DETECTORS = ("price_drift", "invoice_price_above_standard")
+_PRICE_NOTE = ("invoice unit prices against the item master and the supplier's earlier price, per requester; the ledger "
+               "finder needs item and quantity in the memos")
 _OWNER_DETECTORS = ("registry_owner_is_employee", "registry_owner_household_or_address", "possible_relative_or_alias")
 _REDIRECT_DETECTORS = ("payee_account_vs_master", "bank_change_before_payment", "payment_account_vs_bank")
 
@@ -1083,15 +1086,16 @@ REVIEW: dict[str, ReviewEntry] = {
     "overbilling-and-false-billing": ReviewEntry("inflated_invoice"),
     "fake-invoice-scheme": ReviewEntry("inflated_invoice"),
     "billing-schemes": ReviewEntry(
-        "inflated_invoice", "", "partial", ("requester_accepted_no_stores",),
+        "inflated_invoice", "", "partial", ("requester_accepted_no_stores", "self_accepted_tied_supplier"),
         "goods never received are flagged only when the requester also accepted them"),
     "invoice-fraud": ReviewEntry(
         "inflated_invoice", "", "partial", ("duplicate_payment",), "only the duplicate-invoice part is checked"),
     "vendor-kickbacks-and-procurement-collusion": ReviewEntry(
-        "price_drift", "price_drift", "partial", ("fast_payment",),
-        "the kickback is off the books; only unusually fast payment is checked, not rising prices"),
-    "contract-price-inflation": ReviewEntry("price_drift", "price_drift"),
-    "approving-inflated-invoices": ReviewEntry("price_drift", "price_drift"),
+        "price_drift", "price_drift", "partial", ("fast_payment", *_PRICE_DETECTORS),
+        "the kickback itself is off the books; " + _PRICE_NOTE),
+    "contract-price-inflation": ReviewEntry("price_drift", "price_drift", "partial", _PRICE_DETECTORS, _PRICE_NOTE),
+    "approving-inflated-invoices": ReviewEntry("price_drift", "price_drift", "partial", _PRICE_DETECTORS,
+                                               _PRICE_NOTE),
     "personal-purchase-scheme": ReviewEntry("personal_spend"),
     "mischaracterized-personal-expenses": ReviewEntry("personal_spend"),
     "card-expense-misclassification-and-falsification": ReviewEntry("personal_spend"),
@@ -1103,14 +1107,16 @@ REVIEW: dict[str, ReviewEntry] = {
     "receipt-alteration-and-manipulation": ReviewEntry(
         "expense_overclaim", "expense_overclaim", "full", ("claim_above_receipt",),
         "remaining gap: a receipt altered to match the claim cannot be seen in the documents; nothing to build"),
-    "duplicate-expense-reimbursements": ReviewEntry("duplicate_expense", "expense_overclaim"),
+    "duplicate-expense-reimbursements": ReviewEntry(
+        "duplicate_expense", "expense_overclaim", "partial", ("receipt_claimed_twice",),
+        "only a receipt held twice (same document, or same number, merchant, date and total) is checked"),
     "fictitious-expense-documentation": ReviewEntry("fictitious_expense"),
     "colluding-with-vendors": ReviewEntry("fictitious_expense"),
     "below-threshold-expense-manipulation": ReviewEntry(
         "below_threshold_expense", "", "full", ("expense_claims",),
         "round allowances under the line are told apart from receipted claims (a confirmed look-alike)"),
     "split-purchasing-and-invoice-splitting": ReviewEntry(
-        "split_purchases", "split_under_limit", "full", ("split_under_limit",)),
+        "split_purchases", "split_under_limit", "full", ("split_under_limit", "split_orders_under_limit")),
     "vendor-impersonation-and-bank-details-redirection": ReviewEntry(
         "vendor_bank_redirection", "", "full", _REDIRECT_DETECTORS),
     "vendor-phishing-scheme": ReviewEntry("vendor_bank_redirection", "", "full", _REDIRECT_DETECTORS),
@@ -1166,8 +1172,12 @@ REVIEW: dict[str, ReviewEntry] = {
     "outright-theft": ReviewEntry(
         "inventory_writeoff", "stock_assets_disappear", "partial", _WRITEOFF_DETECTORS, _WRITEOFF_NOTE),
     "falsified-shipments": ReviewEntry("falsified_shipments"),
-    "phantom-inventory": ReviewEntry("stock_count", "count_not_supported"),
-    "fake-inventory-counts": ReviewEntry("stock_count", "count_not_supported"),
+    "phantom-inventory": ReviewEntry(
+        "stock_count", "count_not_supported", "partial", ("count_not_supported",),
+        "count gains above book that the held movements do not support; shortfalls are the write-off checks"),
+    "fake-inventory-counts": ReviewEntry(
+        "stock_count", "count_not_supported", "partial", ("count_not_supported",),
+        "count gains above book that the held movements do not support; shortfalls are the write-off checks"),
     "fictitious-sales-or-phantom-dispatch-entries": ReviewEntry("stock_count", "count_not_supported"),
     "underreporting-inventory": ReviewEntry("stock_count"),
     "improper-expense-capitalization": ReviewEntry(
