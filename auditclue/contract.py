@@ -4,10 +4,16 @@ Source of truth: `docs/frontend_contract_v0.md` (enums §1, snapshot §2, run lo
 are frozen and copied from it exactly. This module stands alone: it imports nothing else from
 `auditclue`, so the frontend-facing shape cannot drift because an internal model changed.
 
-Strictness: every model forbids unknown keys, so a renamed or extra field fails validation.
-Keys the contract shows only on some objects (`ref.note`, `reason` on an unavailable document,
-`practice_result.message`, `step` / `evidence_points_*` on `state_change`) are modelled as
-optional and are left out of the JSON when unset (`dump_snapshot` uses `exclude_unset`).
+Strictness: every model forbids unknown keys, so a renamed or extra field fails validation, and
+validates in strict mode (no "39" -> 39, no 1 -> True; an int is still accepted for a float).
+Dates are `YYYY-MM-DD` strings, timestamps ISO 8601 strings with a zone (`...Z`). `state_change`
+accepts only the key `from` (never `from_`).
+
+Optional keys: keys the contract shows only on some objects (`ref.note`, document `sha256` /
+`view_url` / `reason`, `practice_result.message`, `step` / `evidence_points_*` on
+`state_change`) default to None and are always left out of the JSON when None, however the
+object was built. Absent and null mean the same for them. Required keys that may be null
+(`document_id`, `practice_result`, ...) are always written, as `null` when empty.
 
 Shapes proposed by backend, not in contract examples:
 - `RateLimitedEvent` (`rate_limited`): step, entry_ids, http_status, retry_after_s, units.
@@ -18,19 +24,32 @@ Shapes proposed by backend, not in contract examples:
   `not_sent` and has no enum for it.
 - `disclosure_refs` / `delegation_refs` hold `evidence_id`s of the same hypothesis that cite a
   disclosure or delegation record (the contract shows only empty lists).
+- `evidence_id`s are unique across the whole snapshot (`check_references` enforces it).
+- `topsis_score` / `rank` are nullable in the model; the golden data never uses null.
 """
 
 from __future__ import annotations
 
+import fcntl
 import json
 import os
+import re
 import tempfile
 import threading
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
-from typing import Annotated, Any, Literal, Union
+from typing import Annotated, Any, ClassVar, Literal, Union
 
-from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, model_validator
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    ConfigDict,
+    Field,
+    SerializerFunctionWrapHandler,
+    TypeAdapter,
+    model_serializer,
+    model_validator,
+)
 
 CONTRACT_VERSION = "0.2"
 DEFAULT_OUT_DIR = Path(__file__).resolve().parent.parent / "out"
@@ -61,9 +80,48 @@ Profile = Literal["practice", "final"]
 TwofaMode = Literal["vonage", "offline"]
 AccusationStatus = Literal["not_sent", "sent", "failed", "withdrawn"]  # proposed, see docstring
 
+_DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
+_TS_RE = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})")
+
+
+def _check_date(value: str) -> str:
+    if not _DATE_RE.fullmatch(value):
+        raise ValueError(f"date must be YYYY-MM-DD, got {value!r}")
+    date.fromisoformat(value)
+    return value
+
+
+def _check_timestamp(value: str) -> str:
+    if not _TS_RE.fullmatch(value):
+        raise ValueError(f"timestamp must be ISO 8601 with a zone, got {value!r}")
+    datetime.fromisoformat(value)
+    return value
+
+
+IsoDate = Annotated[str, AfterValidator(_check_date)]
+Timestamp = Annotated[str, AfterValidator(_check_timestamp)]
+
 
 class _Model(BaseModel):
-    model_config = ConfigDict(extra="forbid", populate_by_name=True)
+    model_config = ConfigDict(extra="forbid", strict=True)
+    _optional_keys: ClassVar[tuple[str, ...]] = ()
+
+    @classmethod
+    def __pydantic_init_subclass__(cls, **kwargs: Any) -> None:
+        super().__pydantic_init_subclass__(**kwargs)
+        cls._optional_keys = tuple(
+            f.alias or name for name, f in cls.model_fields.items()
+            if not f.is_required() and f.default is None
+        )
+
+    @model_serializer(mode="wrap")
+    def _omit_optional_nulls(self, handler: SerializerFunctionWrapHandler) -> Any:
+        data = handler(self)
+        if isinstance(data, dict):
+            for key in self._optional_keys:
+                if key in data and data[key] is None:
+                    del data[key]
+        return data
 
 
 # --- refs -------------------------------------------------------------------------------------
@@ -200,7 +258,7 @@ class Line(_Model):
 
 class Entry(_Model):
     entry_id: str
-    date: str
+    date: IsoDate
     source: str
     subject_id: str | None
     invoice_no: str | None
@@ -270,8 +328,11 @@ class Document(_Model):
         if self.status == "unavailable":
             if self.document_id is not None:
                 raise ValueError("an unavailable document has document_id null")
-        elif self.document_id is None or self.filename is None or self.view_url is None:
+            return self
+        if self.document_id is None or self.filename is None or self.view_url is None:
             raise ValueError(f"a {self.status} document needs document_id, filename and view_url")
+        if self.status == "served" and (self.sha256 is None or self.content_type is None):
+            raise ValueError("a served document needs sha256 and content_type")
         return self
 
 
@@ -286,7 +347,7 @@ class AccusationPreview(_Model):
 class Review(_Model):
     decision: ReviewDecision | None
     reason: str | None
-    at: str | None
+    at: Timestamp | None
 
 
 class Finding(_Model):
@@ -332,7 +393,7 @@ class Accusation(_Model):
     accusation_id: str | None
     finding_id: str
     status: AccusationStatus
-    sent_at: str | None
+    sent_at: Timestamp | None
     twofa_mode: TwofaMode
     practice_result: PracticeResult | None
 
@@ -340,7 +401,7 @@ class Accusation(_Model):
 class Snapshot(_Model):
     contract_version: Literal["0.2"]
     run_id: str
-    generated_at: str
+    generated_at: Timestamp
     profile: Profile
     dataset: str
     step: int
@@ -359,8 +420,8 @@ class Snapshot(_Model):
 
 
 def dump_snapshot(snapshot: Snapshot) -> dict[str, Any]:
-    """The snapshot as contract JSON (optional keys that were never set are left out)."""
-    return snapshot.model_dump(mode="json", by_alias=True, exclude_unset=True)
+    """The snapshot as contract JSON (optional keys are left out when None)."""
+    return snapshot.model_dump(mode="json", by_alias=True)
 
 
 # --- §3 run log -------------------------------------------------------------------------------
@@ -368,7 +429,7 @@ def dump_snapshot(snapshot: Snapshot) -> dict[str, Any]:
 
 class _Event(_Model):
     seq: int
-    ts: str
+    ts: Timestamp
     run_id: str
 
 
@@ -433,7 +494,7 @@ class ServedDocument(_Model):
 
 class UnavailableDocument(_Model):
     entry_id: str
-    status: DocumentStatus
+    status: Literal["partial", "unavailable", "poor_quality"]  # never "served"
     reason: str | None
 
 
@@ -570,11 +631,8 @@ EVENT_TYPES = (
 
 
 def dump_event(event: BaseModel) -> dict[str, Any]:
-    """One run-log event as contract JSON (`type` is always kept, even when defaulted)."""
-    data = event.model_dump(mode="json", by_alias=True, exclude_unset=True)
-    if "type" in type(event).model_fields:
-        data["type"] = getattr(event, "type")
-    return data
+    """One run-log event as contract JSON (optional keys are left out when None)."""
+    return event.model_dump(mode="json", by_alias=True)
 
 
 # --- writers ----------------------------------------------------------------------------------
@@ -599,6 +657,7 @@ def write_snapshot(snapshot: Snapshot, out_dir: Path = DEFAULT_OUT_DIR) -> Path:
             f.write(_json_text(dump_snapshot(snapshot)))
             f.flush()
             os.fsync(f.fileno())
+        os.chmod(tmp, 0o644)
         os.replace(tmp, target)
     except BaseException:
         Path(tmp).unlink(missing_ok=True)
@@ -607,47 +666,71 @@ def write_snapshot(snapshot: Snapshot, out_dir: Path = DEFAULT_OUT_DIR) -> Path:
 
 
 class RunLog:
-    """Append-only `run.jsonl`. `append` assigns the next `seq` and a `ts`, validates the event
-    against the contract and writes one flushed JSON line; `read(after_seq)` returns lines with
-    `seq > after_seq`. A new `RunLog` on an existing file continues its sequence."""
+    """Append-only `run.jsonl`.
+
+    `append` assigns the next `seq` and a `ts`, validates the event against the contract and
+    writes one flushed, fsynced JSON line; `read(after_seq)` returns lines with `seq > after_seq`.
+
+    One writer process is the supported setup. As a guard, `append` holds an exclusive
+    `fcntl.flock` on the file and re-reads the last `seq` under it, so a second writer (another
+    process or another `RunLog` on the same file) can never assign a `seq` twice. A torn last line
+    (a crash mid-write) is skipped by `read` and terminated with a newline before the next append.
+    """
 
     def __init__(self, out_dir: Path = DEFAULT_OUT_DIR, run_id: str | None = None) -> None:
         self.out_dir = Path(out_dir)
         self.path = self.out_dir / "run.jsonl"
         self.run_id = run_id
         self._lock = threading.Lock()
-        existing = self.read()
-        self._seq = existing[-1]["seq"] if existing else 0
+
+    @staticmethod
+    def _parse(text: str) -> list[dict[str, Any]]:
+        out = []
+        for raw in text.split("\n"):
+            if not raw.strip():
+                continue
+            try:
+                line = json.loads(raw)
+            except json.JSONDecodeError:
+                continue  # torn line from an interrupted write
+            if isinstance(line, dict) and isinstance(line.get("seq"), int):
+                out.append(line)
+        return out
 
     def append(self, event: BaseModel | dict[str, Any], ts: str | None = None) -> int:
         data = dump_event(event) if isinstance(event, BaseModel) else dict(event)
-        with self._lock:
-            seq = self._seq + 1
-            data["seq"] = seq
-            data["ts"] = ts or _utc_now()
-            if self.run_id is not None:
-                data.setdefault("run_id", self.run_id)
-            line = dump_event(EVENT_ADAPTER.validate_python(data))
-            ordered = {k: line[k] for k in ("seq", "ts", "run_id", "type")}
-            ordered.update(line)
-            self.out_dir.mkdir(parents=True, exist_ok=True)
-            with self.path.open("a", encoding="utf-8") as f:
-                f.write(json.dumps(ordered, ensure_ascii=False, separators=(",", ":")) + "\n")
+        data["ts"] = ts or _utc_now()
+        if self.run_id is not None:
+            data.setdefault("run_id", self.run_id)
+        data["seq"] = 0
+        EVENT_ADAPTER.validate_python(data)  # fail before taking the lock or touching the file
+        self.out_dir.mkdir(parents=True, exist_ok=True)
+        with self._lock, open(self.path, "a+b") as f:
+            fcntl.flock(f.fileno(), fcntl.LOCK_EX)
+            try:
+                f.seek(0)
+                content = f.read().decode("utf-8", errors="replace")
+                lines = self._parse(content)
+                seq = (max(line["seq"] for line in lines) if lines else 0) + 1
+                data["seq"] = seq
+                out = dump_event(EVENT_ADAPTER.validate_python(data))
+                ordered = {k: out[k] for k in ("seq", "ts", "run_id", "type")}
+                ordered.update(out)
+                text = json.dumps(ordered, ensure_ascii=False, separators=(",", ":")) + "\n"
+                if content and not content.endswith("\n"):
+                    text = "\n" + text  # terminate a torn last line
+                f.write(text.encode("utf-8"))
                 f.flush()
                 os.fsync(f.fileno())
-            self._seq = seq
+            finally:
+                fcntl.flock(f.fileno(), fcntl.LOCK_UN)
         return seq
 
     def read(self, after_seq: int = 0) -> list[dict[str, Any]]:
         if not self.path.exists():
             return []
-        out = []
-        for raw in self.path.read_text(encoding="utf-8").splitlines():
-            if raw.strip():
-                line = json.loads(raw)
-                if line["seq"] > after_seq:
-                    out.append(line)
-        return out
+        text = self.path.read_text(encoding="utf-8", errors="replace")
+        return [line for line in self._parse(text) if line["seq"] > after_seq]
 
 
 # --- reference checker ------------------------------------------------------------------------

@@ -15,6 +15,7 @@ from auditclue.contract import (
     RunLog,
     Snapshot,
     check_references,
+    dump_event,
     dump_snapshot,
     write_snapshot,
 )
@@ -310,7 +311,7 @@ def test_contract_example_events_validate_and_round_trip(contract_events):
     for line in contract_events:
         event = EVENT_ADAPTER.validate_python(line)
         assert event.type == line["type"]
-        assert EVENT_ADAPTER.dump_python(event, mode="json", by_alias=True, exclude_unset=True) == line
+        assert dump_event(event) == line
 
 
 def test_contract_example_has_dangling_references(contract_snapshot):
@@ -330,7 +331,7 @@ def test_every_event_type_is_modelled():
 @pytest.mark.parametrize("line", PROPOSED_EVENTS, ids=lambda e: e["type"])
 def test_proposed_event_shapes_validate(line):
     event = EVENT_ADAPTER.validate_python(line)
-    assert EVENT_ADAPTER.dump_python(event, mode="json", by_alias=True, exclude_unset=True) == line
+    assert dump_event(event) == line
 
 
 def test_unknown_event_type_rejected():
@@ -430,7 +431,7 @@ def test_golden_run_log_validates(golden_events, golden_snapshot):
     assert seqs == sorted(seqs) and len(set(seqs)) == len(seqs)
     for line in golden_events:
         event = EVENT_ADAPTER.validate_python(line)
-        assert EVENT_ADAPTER.dump_python(event, mode="json", by_alias=True, exclude_unset=True) == line
+        assert dump_event(event) == line
         assert line["run_id"] == golden_snapshot["run_id"]
     assert golden_events[0]["type"] == "run_start"
     assert golden_events[-1]["type"] == "run_end"
@@ -507,7 +508,8 @@ def test_golden_documents_exist_and_match(golden_snapshot):
         assert hashlib.sha256(path.read_bytes()).hexdigest() == d["sha256"]
         assert d["view_url"] == f"/documents/{d['document_id']}"
         exts.add(path.suffix)
-    assert exts == {".html", ".csv"}
+    assert exts == {".html", ".csv", ".pdf"}
+    assert any(d["content_type"] == "application/pdf" and d["parsed_by"] == "pdf_text" for d in served)
 
 
 def test_build_golden_is_reproducible(tmp_path):
@@ -556,12 +558,12 @@ def test_runlog_accepts_model_and_default_run_id(tmp_path):
 
     log = RunLog(tmp_path, run_id="run-1")
     seq = log.append({"type": "rule_result", "rule_id": "x", "flags": 1, "hypotheses": 0})
-    ev = RuleResultEvent(seq=0, ts="t", run_id="run-1", rule_id="y", flags=2, hypotheses=1)
+    ev = RuleResultEvent(seq=0, ts="2000-01-01T00:00:00Z", run_id="run-1", rule_id="y", flags=2, hypotheses=1)
     seq2 = log.append(ev)
     out = log.read()
     assert (seq, seq2) == (1, 2)
     assert out[0]["run_id"] == "run-1"
-    assert out[1]["rule_id"] == "y" and out[1]["seq"] == 2 and out[1]["ts"] != "t"
+    assert out[1]["rule_id"] == "y" and out[1]["seq"] == 2 and out[1]["ts"] != "2000-01-01T00:00:00Z"
 
 
 def test_runlog_rejects_invalid_event_without_writing(tmp_path):
@@ -578,3 +580,213 @@ def test_state_change_from_field_serialises_as_from(tmp_path):
                 "from": "SUSPICION", "to": "READY_FOR_REVIEW"})
     line = json.loads((tmp_path / "run.jsonl").read_text(encoding="utf-8"))
     assert line["from"] == "SUSPICION" and "from_" not in line
+
+
+# --- fix round 1: golden coverage and story consistency --------------------------------------
+
+
+def test_golden_ranks_are_integers_over_all_hypotheses(golden_snapshot, golden_events):
+    hyps = golden_snapshot["hypotheses"]
+    assert all(isinstance(h["rank"], int) and isinstance(h["topsis_score"], float) for h in hyps)
+    by_score = sorted(hyps, key=lambda h: -h["topsis_score"])
+    assert [h["rank"] for h in by_score] == list(range(1, len(hyps) + 1))
+    # the last ranking event is a top-N cut of the snapshot's ranking
+    last = [e for e in golden_events if e["type"] == "ranking"][-1]
+    snap = {h["hypothesis_id"]: (h["topsis_score"], h["rank"]) for h in hyps}
+    for t in last["top"]:
+        assert snap[t["hypothesis_id"]] == (t["topsis_score"], t["rank"])
+    assert [t["rank"] for t in last["top"]] == list(range(1, len(last["top"]) + 1))
+
+
+def test_golden_covers_review_and_state_variety(golden_snapshot):
+    snap = Snapshot.model_validate(golden_snapshot)
+    assert any(f.verification_status == "failed" and f.failed_checks for f in snap.findings)
+    assert any(f.review.decision == "rejected" and f.review.reason for f in snap.findings)
+    for state in ("APPROVED_FOR_SUBMISSION", "EVIDENCE_REQUESTED"):
+        assert any(h.state == state for h in snap.hypotheses), state
+        assert any(n.state == state for n in snap.nodes), state
+        assert any(e.state == state for e in snap.edges), state
+    control = [r for r in snap.requests if r.is_control]
+    assert control and snap.budget.control_spent == sum(r.units for r in control) == 1
+    assert any(r.cache_hit and not r.charged and r.units == 0 for r in snap.requests)
+    assert snap.budget.spent == sum(r.units for r in snap.requests)
+
+
+def test_golden_state_changes_chain_to_snapshot_state(golden_snapshot, golden_events):
+    current: dict[str, str] = {}
+    for e in golden_events:
+        if e["type"] != "state_change":
+            continue
+        h = e["hypothesis_id"]
+        if h in current:
+            assert e["from"] == current[h], (e["seq"], h, e["from"], current[h])
+        else:
+            assert e["from"] in ("SUSPICION", "UNFLAGGED"), e
+        current[h] = e["to"]
+    for hyp in golden_snapshot["hypotheses"]:
+        assert current.get(hyp["hypothesis_id"], "SUSPICION") == hyp["state"], hyp["hypothesis_id"]
+    # nothing leaves EVIDENCE_REQUESTED without having entered it (checked by the chain above)
+    assert any(e["type"] == "state_change" and e["to"] == "EVIDENCE_REQUESTED" for e in golden_events)
+
+
+def test_golden_scores_do_not_move_across_a_rejected_request(golden_events):
+    rankings_and_events = [e for e in golden_events if e["type"] in ("ranking", "request", "pbc_rejected",
+                                                                      "comparison", "state_change")]
+    for i, e in enumerate(rankings_and_events):
+        if e["type"] != "pbc_rejected":
+            continue
+        before = next(x for x in reversed(rankings_and_events[:i]) if x["type"] == "ranking")
+        after = next(x for x in rankings_and_events[i:] if x["type"] == "ranking")
+        between = rankings_and_events[rankings_and_events.index(before) + 1:rankings_and_events.index(after)]
+        if all(x["type"] == "pbc_rejected" for x in between):
+            assert before["top"] == after["top"]
+
+
+def test_golden_budget_matches_run_log(golden_snapshot, golden_events):
+    spent = [e["budget_spent"] for e in golden_events if e["type"] == "request"]
+    assert spent[-1] == golden_snapshot["budget"]["spent"]
+    assert golden_events[-1]["budget_spent"] == golden_snapshot["budget"]["spent"]
+
+
+def test_golden_row_refs_use_records_layout(golden_snapshot):
+    files = set()
+    for h in golden_snapshot["hypotheses"]:
+        for ev in h["supporting_evidence"] + h["counter_evidence"]:
+            if ev["ref"]["type"] in ("row", "passage"):
+                files.add(ev["ref"]["file"])
+    assert "disclosures/all.csv" in files
+    assert all(re.fullmatch(r"(company|disclosures)/[a-z-]+\.(csv|pdf)", f) or f == "disclosures/all.csv"
+               for f in files), files
+
+
+def test_golden_pdf_documents_are_readable(golden_snapshot):
+    from pypdf import PdfReader
+
+    for d in golden_snapshot["documents"]:
+        if d["content_type"] == "application/pdf":
+            text = PdfReader(GOLDEN / "documents" / d["filename"]).pages[0].extract_text()
+            assert "Mock document" in text
+
+
+# --- fix round 1: strictness ------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("path,value", [
+    (("nodes", 0, "risk_points"), "39"),
+    (("labels", "person_level"), 1),
+    (("budget", "cap"), 300.0),
+    (("nodes", 2, "in_registry"), "false"),
+    (("entries", 0, "date"), "12/06/2025"),
+    (("entries", 0, "date"), "2025-13-40"),
+    (("generated_at",), "yesterday"),
+    (("findings", 0, "review", "at"), "2026-11-29"),
+])
+def test_strict_types_reject_coercion(contract_snapshot, path, value):
+    target = contract_snapshot
+    for key in path[:-1]:
+        target = target[key]
+    target[path[-1]] = value
+    with pytest.raises(ValidationError):
+        Snapshot.model_validate(contract_snapshot)
+
+
+def test_strict_event_timestamp(contract_events):
+    with pytest.raises(ValidationError):
+        EVENT_ADAPTER.validate_python(dict(contract_events[0], ts="10:02"))
+    with pytest.raises(ValidationError):
+        EVENT_ADAPTER.validate_python(dict(contract_events[0], seq="1"))
+
+
+def test_state_change_accepts_only_from(contract_events):
+    line = dict(contract_events[7])
+    line["from_"] = line.pop("from")
+    with pytest.raises(ValidationError):
+        EVENT_ADAPTER.validate_python(line)
+
+
+def test_unavailable_event_item_cannot_be_served(contract_events):
+    line = copy.deepcopy(contract_events[5])
+    line["unavailable"][0]["status"] = "served"
+    with pytest.raises(ValidationError):
+        EVENT_ADAPTER.validate_python(line)
+
+
+@pytest.mark.parametrize("key", ["sha256", "content_type"])
+def test_served_document_needs_sha256_and_content_type(contract_snapshot, key):
+    contract_snapshot["documents"][0][key] = None
+    with pytest.raises(ValidationError):
+        Snapshot.model_validate(contract_snapshot)
+
+
+def test_optional_keys_with_none_are_omitted():
+    from auditclue.contract import Document, PracticeResult, RowRef, StateChangeEvent
+
+    doc = Document(document_id="d", request_id="R", entry_id="E", filename="f.csv", content_type="text/csv",
+                   status="served", parsed_by="csv", sha256="ab", view_url="/documents/d", reason=None)
+    assert "reason" not in doc.model_dump(mode="json")
+    ref = RowRef(type="row", file="company/supplier-list.csv", row=None, note=None)
+    assert ref.model_dump(mode="json") == {"type": "row", "file": "company/supplier-list.csv", "row": None}
+    pr = PracticeResult(correct=True, found=1, culprits=6, wrong=0, entries_matched=3, entries_cited=3, message=None)
+    assert "message" not in pr.model_dump(mode="json")
+    ev = StateChangeEvent.model_validate({"seq": 1, "ts": "2026-11-29T10:00:00Z", "run_id": "r",
+                                          "type": "state_change", "step": None, "hypothesis_id": "H",
+                                          "from": "SUSPICION", "to": "READY_FOR_REVIEW",
+                                          "evidence_points_before": None})
+    out = dump_event(ev)
+    assert out == {"seq": 1, "ts": "2026-11-29T10:00:00Z", "run_id": "r", "type": "state_change",
+                   "hypothesis_id": "H", "from": "SUSPICION", "to": "READY_FOR_REVIEW"}
+
+
+def test_required_nullable_keys_are_kept(contract_snapshot):
+    out = dump_snapshot(Snapshot.model_validate(contract_snapshot))
+    assert out["documents"][1]["document_id"] is None
+    assert out["accusations"][0]["practice_result"] is None
+    assert out["policies"][2]["ref"] is None
+
+
+# --- fix round 1: writers ---------------------------------------------------------------------
+
+
+def test_snapshot_file_is_world_readable(tmp_path, contract_snapshot):
+    path = write_snapshot(Snapshot.model_validate(contract_snapshot), tmp_path)
+    assert path.stat().st_mode & 0o777 == 0o644
+
+
+def _end(n: int) -> dict:
+    return {"run_id": "r", "type": "run_end", "budget_spent": n, "stop_reason": "x"}
+
+
+def test_runlog_survives_torn_last_line(tmp_path):
+    good = '{"seq":1,"ts":"2026-11-29T10:00:00Z","run_id":"r","type":"run_end","budget_spent":0,"stop_reason":"x"}\n'
+    (tmp_path / "run.jsonl").write_text(good + '{"seq":2,"ts":"2026-11-', encoding="utf-8")
+    log = RunLog(tmp_path)
+    assert [e["seq"] for e in log.read()] == [1]
+    assert log.append(_end(1)) == 2
+    assert [e["seq"] for e in log.read()] == [1, 2]
+    raw = (tmp_path / "run.jsonl").read_text(encoding="utf-8")
+    assert raw.endswith("\n") and raw.splitlines()[-1].startswith('{"seq":2,')
+
+
+def test_runlog_two_writers_rereads_last_seq(tmp_path):
+    a, b = RunLog(tmp_path), RunLog(tmp_path)
+    assert a.append(_end(0)) == 1
+    assert b.append(_end(0)) == 2
+    assert a.append(_end(0)) == 3
+
+
+def test_runlog_two_processes_never_share_a_seq(tmp_path):
+    import subprocess
+    import sys
+
+    script = (
+        "import sys\n"
+        "from pathlib import Path\n"
+        "from auditclue.contract import RunLog\n"
+        "log = RunLog(Path(sys.argv[1]))\n"
+        "for i in range(60):\n"
+        "    log.append({'run_id': 'r', 'type': 'run_end', 'budget_spent': i, 'stop_reason': sys.argv[2]})\n"
+    )
+    procs = [subprocess.Popen([sys.executable, "-c", script, str(tmp_path), name]) for name in ("a", "b")]
+    assert [p.wait(timeout=60) for p in procs] == [0, 0]
+    seqs = [e["seq"] for e in RunLog(tmp_path).read()]
+    assert seqs == list(range(1, 121))

@@ -1,10 +1,10 @@
 {
   "contract_version": "0.2",
   "run_id": "2026-11-28T09-00-00Z",
-  "generated_at": "2026-11-28T09:21:30Z",
+  "generated_at": "2026-11-28T09:24:10Z",
   "profile": "practice",
   "dataset": "practice",
-  "step": 8,
+  "step": 11,
   "labels": {
     "company": "Mockridge Fabrication, Inc.",
     "person_label": "Employee",
@@ -15,10 +15,10 @@
   "budget": {
     "unit": "entries",
     "cap": 300,
-    "spent": 3,
+    "spent": 5,
     "floor": 6,
     "control_reserved": 30,
-    "control_spent": 0
+    "control_spent": 1
   },
   "stage0": {
     "ledger_lines": 107930,
@@ -36,6 +36,7 @@
       "split_purchases",
       "duplicate_payments",
       "ghost_payroll",
+      "expense_claims",
       "period_end_sales"
     ],
     "disabled_rules": [
@@ -140,8 +141,8 @@
       "person_id": "p-99905",
       "employee_no": "900005",
       "title": "Controller",
-      "risk_points": 0,
-      "state": "UNFLAGGED"
+      "risk_points": 22,
+      "state": "SUSPICION"
     },
     {
       "node_id": "p-99906",
@@ -151,7 +152,17 @@
       "employee_no": "900006",
       "title": "Key account manager",
       "risk_points": 9,
-      "state": "SUSPICION"
+      "state": "EVIDENCE_REQUESTED"
+    },
+    {
+      "node_id": "p-99907",
+      "kind": "person",
+      "label": "Jesse K. Mockwell",
+      "person_id": "p-99907",
+      "employee_no": "900007",
+      "title": "Field sales representative",
+      "risk_points": 33,
+      "state": "APPROVED_FOR_SUBMISSION"
     },
     {
       "node_id": "S:Mockvale Supply Co",
@@ -191,7 +202,7 @@
       "subject_id": "S:Fauxton Retail Group",
       "in_registry": true,
       "risk_points": 9,
-      "state": "SUSPICION"
+      "state": "EVIDENCE_REQUESTED"
     },
     {
       "node_id": "S:Stubbard Properties Ltd",
@@ -200,8 +211,18 @@
       "label": "Stubbard Properties Ltd",
       "subject_id": "S:Stubbard Properties Ltd",
       "in_registry": true,
-      "risk_points": 0,
-      "state": "UNFLAGGED"
+      "risk_points": 22,
+      "state": "SUSPICION"
+    },
+    {
+      "node_id": "S:Jesse K. Mockwell",
+      "kind": "subject",
+      "subject_kind": "employee",
+      "label": "Jesse K. Mockwell",
+      "subject_id": "S:Jesse K. Mockwell",
+      "in_registry": true,
+      "risk_points": 33,
+      "state": "APPROVED_FOR_SUBMISSION"
     }
   ],
   "edges": [
@@ -322,7 +343,7 @@
       },
       "entry_count": 2,
       "total_amount": 58200.0,
-      "state": "SUSPICION",
+      "state": "EVIDENCE_REQUESTED",
       "hidden_links": []
     },
     {
@@ -345,13 +366,13 @@
       "person_id": "p-99902",
       "subject_id": "S:Stubbard Properties Ltd",
       "roles": {
-        "preparer": 12,
+        "preparer": 13,
         "approver": 0,
         "beneficiary": 0,
         "interested_party": false
       },
-      "entry_count": 12,
-      "total_amount": 144000.0,
+      "entry_count": 13,
+      "total_amount": 156000.0,
       "state": "UNFLAGGED",
       "hidden_links": []
     },
@@ -361,12 +382,42 @@
       "subject_id": "S:Stubbard Properties Ltd",
       "roles": {
         "preparer": 0,
-        "approver": 12,
+        "approver": 13,
         "beneficiary": 0,
         "interested_party": false
       },
-      "entry_count": 12,
-      "total_amount": 144000.0,
+      "entry_count": 13,
+      "total_amount": 156000.0,
+      "state": "SUSPICION",
+      "hidden_links": []
+    },
+    {
+      "edge_id": "p-99907|S:Jesse K. Mockwell",
+      "person_id": "p-99907",
+      "subject_id": "S:Jesse K. Mockwell",
+      "roles": {
+        "preparer": 2,
+        "approver": 0,
+        "beneficiary": 2,
+        "interested_party": true
+      },
+      "entry_count": 2,
+      "total_amount": 2800.0,
+      "state": "APPROVED_FOR_SUBMISSION",
+      "hidden_links": []
+    },
+    {
+      "edge_id": "p-99906|S:Jesse K. Mockwell",
+      "person_id": "p-99906",
+      "subject_id": "S:Jesse K. Mockwell",
+      "roles": {
+        "preparer": 0,
+        "approver": 2,
+        "beneficiary": 0,
+        "interested_party": false
+      },
+      "entry_count": 2,
+      "total_amount": 2800.0,
       "state": "UNFLAGGED",
       "hidden_links": []
     }
@@ -694,6 +745,122 @@
           "credit": 3650.0
         }
       ]
+    },
+    {
+      "entry_id": "GJ-2025-0099505",
+      "date": "2025-03-03",
+      "source": "Accounts Payable",
+      "subject_id": "S:Stubbard Properties Ltd",
+      "invoice_no": "SP-0325",
+      "amount": 12000.0,
+      "preparer_id": "p-99902",
+      "approver_id": "p-99905",
+      "rule_ids": [
+        "duplicate_payments"
+      ],
+      "requested": true,
+      "request_id": "R-008",
+      "lines": [
+        {
+          "line_id": "JEL-00990050",
+          "account": "RENT 001 Rent expense",
+          "debit": 12000.0,
+          "credit": null
+        },
+        {
+          "line_id": "JEL-00990051",
+          "account": "AP 001 Accounts payable",
+          "debit": null,
+          "credit": 12000.0
+        }
+      ]
+    },
+    {
+      "entry_id": "GJ-2025-0099506",
+      "date": "2025-03-17",
+      "source": "Accounts Payable",
+      "subject_id": "S:Stubbard Properties Ltd",
+      "invoice_no": "SP-325",
+      "amount": 12000.0,
+      "preparer_id": "p-99902",
+      "approver_id": "p-99905",
+      "rule_ids": [
+        "duplicate_payments"
+      ],
+      "requested": false,
+      "request_id": null,
+      "lines": [
+        {
+          "line_id": "JEL-00990052",
+          "account": "RENT 001 Rent expense",
+          "debit": 12000.0,
+          "credit": null
+        },
+        {
+          "line_id": "JEL-00990053",
+          "account": "AP 001 Accounts payable",
+          "debit": null,
+          "credit": 12000.0
+        }
+      ]
+    },
+    {
+      "entry_id": "GJ-2025-0099601",
+      "date": "2025-10-14",
+      "source": "Expense Claims",
+      "subject_id": "S:Jesse K. Mockwell",
+      "invoice_no": "EC-99071",
+      "amount": 1412.0,
+      "preparer_id": "p-99907",
+      "approver_id": "p-99906",
+      "rule_ids": [
+        "expense_claims"
+      ],
+      "requested": true,
+      "request_id": "R-009",
+      "lines": [
+        {
+          "line_id": "JEL-00990060",
+          "account": "TRAVEL 001 Travel and entertainment",
+          "debit": 1412.0,
+          "credit": null
+        },
+        {
+          "line_id": "JEL-00990061",
+          "account": "AP 002 Employee claims payable",
+          "debit": null,
+          "credit": 1412.0
+        }
+      ]
+    },
+    {
+      "entry_id": "GJ-2025-0099602",
+      "date": "2025-10-28",
+      "source": "Expense Claims",
+      "subject_id": "S:Jesse K. Mockwell",
+      "invoice_no": "EC-99083",
+      "amount": 1388.0,
+      "preparer_id": "p-99907",
+      "approver_id": "p-99906",
+      "rule_ids": [
+        "expense_claims"
+      ],
+      "requested": false,
+      "request_id": null,
+      "lines": [
+        {
+          "line_id": "JEL-00990062",
+          "account": "TRAVEL 001 Travel and entertainment",
+          "debit": 1388.0,
+          "credit": null
+        },
+        {
+          "line_id": "JEL-00990063",
+          "account": "AP 002 Employee claims payable",
+          "debit": null,
+          "credit": 1388.0
+        }
+      ]
     }
   ],
   "hypotheses": [
@@ -709,7 +876,7 @@
       ],
       "state": "READY_FOR_REVIEW",
       "topsis_score": 0.81,
-      "rank": null,
+      "rank": 1,
       "evidence_points": 39,
       "severity": {
         "suspected_exposure": 39150.0,
@@ -778,7 +945,8 @@
       ],
       "counter_evidence": [],
       "gaps": [
-        "GJ-2025-0099102: invoice unavailable"
+        "GJ-2025-0099102: invoice unavailable",
+        "GJ-2025-0099103: document request rejected (no_evidence)"
       ],
       "policy_refs": [
         "payment_terms_days"
@@ -798,7 +966,7 @@
       ],
       "state": "SUSPICION",
       "topsis_score": 0.77,
-      "rank": 1,
+      "rank": 2,
       "evidence_points": 18,
       "severity": {
         "suspected_exposure": 39150.0,
@@ -851,7 +1019,9 @@
         }
       ],
       "counter_evidence": [],
-      "gaps": [],
+      "gaps": [
+        "No document shows the four invoices belong to one purchase"
+      ],
       "policy_refs": [
         "approval_limit:purchasing_manager"
       ],
@@ -869,7 +1039,7 @@
       ],
       "state": "ACCUSED",
       "topsis_score": 0.74,
-      "rank": null,
+      "rank": 3,
       "evidence_points": 41,
       "severity": {
         "suspected_exposure": 12600.0,
@@ -930,6 +1100,203 @@
       "delegation_refs": []
     },
     {
+      "hypothesis_id": "H-070",
+      "subject_id": "S:Jesse K. Mockwell",
+      "scheme": "expense_claims",
+      "entry_ids": [
+        "GJ-2025-0099601",
+        "GJ-2025-0099602"
+      ],
+      "state": "APPROVED_FOR_SUBMISSION",
+      "topsis_score": 0.69,
+      "rank": 4,
+      "evidence_points": 33,
+      "severity": {
+        "suspected_exposure": 2800.0,
+        "verified_loss": 1000.0,
+        "duration_days": 14,
+        "flagged_entry_count": 2
+      },
+      "persons": [
+        {
+          "person_id": "p-99907",
+          "roles": [
+            "preparer",
+            "beneficiary"
+          ]
+        },
+        {
+          "person_id": "p-99906",
+          "roles": [
+            "approver"
+          ]
+        }
+      ],
+      "supporting_evidence": [
+        {
+          "evidence_id": "EV-070",
+          "kind": "supporting",
+          "source": "document",
+          "level": 4,
+          "summary": "Hotel receipt totals 412.00; the claim paid 1,412.00",
+          "ref": {
+            "type": "field",
+            "document_id": "doc-99990000000000000b01",
+            "page": 1,
+            "field": "total",
+            "document_value": "412.00",
+            "registry_value": "1412.00"
+          }
+        },
+        {
+          "evidence_id": "EV-071",
+          "kind": "supporting",
+          "source": "history",
+          "level": 2,
+          "summary": "Two claims in two weeks, each over three times the claimant's 2025 monthly average",
+          "ref": {
+            "type": "entries",
+            "entry_ids": [
+              "GJ-2025-0099601",
+              "GJ-2025-0099602"
+            ]
+          }
+        }
+      ],
+      "counter_evidence": [],
+      "gaps": [
+        "GJ-2025-0099602: receipt not requested"
+      ],
+      "policy_refs": [],
+      "disclosure_refs": [],
+      "delegation_refs": []
+    },
+    {
+      "hypothesis_id": "H-060",
+      "subject_id": "S:Stubbard Properties Ltd",
+      "scheme": "duplicate_payments",
+      "entry_ids": [
+        "GJ-2025-0099505",
+        "GJ-2025-0099506"
+      ],
+      "state": "SUSPICION",
+      "topsis_score": 0.58,
+      "rank": 5,
+      "evidence_points": 22,
+      "severity": {
+        "suspected_exposure": 12000.0,
+        "verified_loss": 12000.0,
+        "duration_days": 14,
+        "flagged_entry_count": 2
+      },
+      "persons": [
+        {
+          "person_id": "p-99905",
+          "roles": [
+            "approver"
+          ]
+        },
+        {
+          "person_id": "p-99902",
+          "roles": [
+            "preparer"
+          ]
+        }
+      ],
+      "supporting_evidence": [
+        {
+          "evidence_id": "EV-060",
+          "kind": "supporting",
+          "source": "document",
+          "level": 3,
+          "summary": "Rent invoice SP-0325 was paid on 3 and 17 March 2025; the second payment was keyed as SP-325",
+          "ref": {
+            "type": "field",
+            "document_id": "doc-99990000000000000b02",
+            "page": 1,
+            "field": "invoice_no",
+            "document_value": "SP-0325",
+            "registry_value": "SP-325"
+          }
+        },
+        {
+          "evidence_id": "EV-061",
+          "kind": "supporting",
+          "source": "history",
+          "level": 2,
+          "summary": "Same landlord, same amount, 14 days apart; every other month has one rent payment",
+          "ref": {
+            "type": "entries",
+            "entry_ids": [
+              "GJ-2025-0099505",
+              "GJ-2025-0099506"
+            ]
+          }
+        }
+      ],
+      "counter_evidence": [],
+      "gaps": [],
+      "policy_refs": [],
+      "disclosure_refs": [],
+      "delegation_refs": []
+    },
+    {
+      "hypothesis_id": "H-040",
+      "subject_id": "S:Fauxton Retail Group",
+      "scheme": "period_end_sales",
+      "entry_ids": [
+        "GJ-2025-0099301",
+        "GJ-2025-0099302"
+      ],
+      "state": "EVIDENCE_REQUESTED",
+      "topsis_score": 0.52,
+      "rank": 6,
+      "evidence_points": 9,
+      "severity": {
+        "suspected_exposure": 58200.0,
+        "verified_loss": null,
+        "duration_days": 1,
+        "flagged_entry_count": 2
+      },
+      "persons": [
+        {
+          "person_id": "p-99906",
+          "roles": [
+            "preparer"
+          ]
+        },
+        {
+          "person_id": "p-99905",
+          "roles": [
+            "approver"
+          ]
+        }
+      ],
+      "supporting_evidence": [
+        {
+          "evidence_id": "EV-050",
+          "kind": "supporting",
+          "source": "history",
+          "level": 1,
+          "summary": "Two sales on 30 and 31 December make up 41% of the year's revenue from Fauxton Retail Group",
+          "ref": {
+            "type": "entries",
+            "entry_ids": [
+              "GJ-2025-0099301",
+              "GJ-2025-0099302"
+            ]
+          }
+        }
+      ],
+      "counter_evidence": [],
+      "gaps": [
+        "GJ-2025-0099301, GJ-2025-0099302: request rate-limited, retry pending"
+      ],
+      "policy_refs": [],
+      "disclosure_refs": [],
+      "delegation_refs": []
+    },
+    {
       "hypothesis_id": "H-031",
       "subject_id": "S:Brightmock Cleaning LLC",
       "scheme": "fast_payment",
@@ -939,7 +1306,7 @@
       ],
       "state": "CLEARED_FOR_HYPOTHESIS",
       "topsis_score": 0.44,
-      "rank": null,
+      "rank": 7,
       "evidence_points": 4,
       "severity": {
         "suspected_exposure": 7300.0,
@@ -987,7 +1354,7 @@
           "summary": "Avery N. Testwell declared in 2024 that a relative owns Brightmock Cleaning LLC; the controller approved the declaration",
           "ref": {
             "type": "row",
-            "file": "disclosures/declarations-of-interest.csv",
+            "file": "disclosures/all.csv",
             "row": 7
           }
         },
@@ -1012,62 +1379,6 @@
         "EV-041"
       ],
       "delegation_refs": []
-    },
-    {
-      "hypothesis_id": "H-040",
-      "subject_id": "S:Fauxton Retail Group",
-      "scheme": "period_end_sales",
-      "entry_ids": [
-        "GJ-2025-0099301",
-        "GJ-2025-0099302"
-      ],
-      "state": "SUSPICION",
-      "topsis_score": 0.49,
-      "rank": 2,
-      "evidence_points": 9,
-      "severity": {
-        "suspected_exposure": 58200.0,
-        "verified_loss": null,
-        "duration_days": 1,
-        "flagged_entry_count": 2
-      },
-      "persons": [
-        {
-          "person_id": "p-99906",
-          "roles": [
-            "preparer"
-          ]
-        },
-        {
-          "person_id": "p-99905",
-          "roles": [
-            "approver"
-          ]
-        }
-      ],
-      "supporting_evidence": [
-        {
-          "evidence_id": "EV-050",
-          "kind": "supporting",
-          "source": "history",
-          "level": 1,
-          "summary": "Two sales on 30 and 31 December make up 41% of the year's revenue from Fauxton Retail Group",
-          "ref": {
-            "type": "entries",
-            "entry_ids": [
-              "GJ-2025-0099301",
-              "GJ-2025-0099302"
-            ]
-          }
-        }
-      ],
-      "counter_evidence": [],
-      "gaps": [
-        "GJ-2025-0099301: document request rejected (no_evidence)"
-      ],
-      "policy_refs": [],
-      "disclosure_refs": [],
-      "delegation_refs": []
     }
   ],
   "documents": [
@@ -1079,7 +1390,7 @@
       "content_type": "text/csv",
       "status": "served",
       "parsed_by": "csv",
-      "sha256": "a1a4011a22eae2635920345cbefa9dcc91980a4f5b73c3bdb415460587eddb40",
+      "sha256": "202a912df15e91e1d332cf337d00a60c10b88688987e06efa235702871e2cf5c",
       "view_url": "/documents/doc-99990000000000000c01"
     },
     {
@@ -1102,6 +1413,28 @@
       "status": "unavailable",
       "parsed_by": "none",
       "reason": "Invoice not on file"
+    },
+    {
+      "document_id": "doc-99990000000000000b02",
+      "request_id": "R-008",
+      "entry_id": "GJ-2025-0099505",
+      "filename": "doc-99990000000000000b02__rent_invoice-99505.pdf",
+      "content_type": "application/pdf",
+      "status": "served",
+      "parsed_by": "pdf_text",
+      "sha256": "f9f69644725ab8f37fae7d7f68b54816f0ad5fbbf98a7b4369c15a37e57d4ff3",
+      "view_url": "/documents/doc-99990000000000000b02"
+    },
+    {
+      "document_id": "doc-99990000000000000b01",
+      "request_id": "R-009",
+      "entry_id": "GJ-2025-0099601",
+      "filename": "doc-99990000000000000b01__expense_receipt-99601.pdf",
+      "content_type": "application/pdf",
+      "status": "served",
+      "parsed_by": "pdf_text",
+      "sha256": "90eda629117e18edc33139a859137e020993027bc79a814feb0ed2c4a8f958c9",
+      "view_url": "/documents/doc-99990000000000000b01"
     }
   ],
   "findings": [
@@ -1175,6 +1508,110 @@
       },
       "external_status": "not_accused",
       "accusation_id": null
+    },
+    {
+      "finding_id": "F-005",
+      "hypothesis_id": "H-022",
+      "person_id": "p-99901",
+      "responsibility_basis": [
+        "approver"
+      ],
+      "verification_status": "failed",
+      "failed_checks": [
+        "no_cited_document_supports_scheme",
+        "verified_loss_missing"
+      ],
+      "suspected_exposure": 39150.0,
+      "verified_loss": null,
+      "policy_refs": [
+        "approval_limit:purchasing_manager"
+      ],
+      "accusation": {
+        "name": "Dana Q. Mockford",
+        "employee_id": "p-99901",
+        "transaction_ids": [
+          "GJ-2025-0099101",
+          "GJ-2025-0099102",
+          "GJ-2025-0099103",
+          "GJ-2025-0099104"
+        ],
+        "document_ids": [
+          "doc-99990000000000000a01"
+        ],
+        "reasoning": "Dana Q. Mockford (p-99901), purchasing manager, approved four Mockvale Supply Co invoices of 9,650.00 to 9,900.00 USD within six weeks, each just under her 10,000.00 USD approval limit."
+      },
+      "review": {
+        "decision": null,
+        "reason": null,
+        "at": null
+      },
+      "external_status": "not_accused",
+      "accusation_id": null
+    },
+    {
+      "finding_id": "F-006",
+      "hypothesis_id": "H-060",
+      "person_id": "p-99905",
+      "responsibility_basis": [
+        "approver"
+      ],
+      "verification_status": "passed",
+      "failed_checks": [],
+      "suspected_exposure": 12000.0,
+      "verified_loss": 12000.0,
+      "policy_refs": [],
+      "accusation": {
+        "name": "Riley B. Examplestein",
+        "employee_id": "p-99905",
+        "transaction_ids": [
+          "GJ-2025-0099505",
+          "GJ-2025-0099506"
+        ],
+        "document_ids": [
+          "doc-99990000000000000b02"
+        ],
+        "reasoning": "Riley B. Examplestein (p-99905), controller, approved two payments of 12,000.00 USD to Stubbard Properties Ltd for the same March 2025 rent invoice SP-0325 (rent invoice doc-99990000000000000b02); the second was keyed as SP-325."
+      },
+      "review": {
+        "decision": "rejected",
+        "reason": "The landlord refunded the second payment on 2 April 2025 (bank statement); a recovered duplicate is an error, not fraud.",
+        "at": "2026-11-28T09:20:05Z"
+      },
+      "external_status": "not_accused",
+      "accusation_id": null
+    },
+    {
+      "finding_id": "F-007",
+      "hypothesis_id": "H-070",
+      "person_id": "p-99907",
+      "responsibility_basis": [
+        "beneficiary",
+        "preparer"
+      ],
+      "verification_status": "passed",
+      "failed_checks": [],
+      "suspected_exposure": 2800.0,
+      "verified_loss": 1000.0,
+      "policy_refs": [],
+      "accusation": {
+        "name": "Jesse K. Mockwell",
+        "employee_id": "p-99907",
+        "transaction_ids": [
+          "GJ-2025-0099601",
+          "GJ-2025-0099602"
+        ],
+        "document_ids": [
+          "doc-99990000000000000b01"
+        ],
+        "reasoning": "Jesse K. Mockwell (p-99907), field sales representative, claimed 1,412.00 USD for a hotel stay on claim EC-99071; the attached receipt doc-99990000000000000b01 totals 412.00 USD. A second claim of 1,388.00 USD followed two weeks later."
+      },
+      "review": {
+        "decision": "approved",
+        "reason": null,
+        "at": "2026-11-28T09:21:12Z"
+      },
+      "external_status": "not_accused",
+      "accusation_id": null
     }
   ],
   "requests": [
@@ -1188,7 +1625,7 @@
       "hypothesis_ids": [
         "H-009"
       ],
-      "selection_reason": "Top hypothesis H-009 (TOPSIS 0.74); one payroll entry is enough to see the pay account",
+      "selection_reason": "Top hypothesis H-009 (TOPSIS 0.66); one payroll entry is enough to see the pay account",
       "units": 1,
       "charged": true,
       "cache_hit": false,
@@ -1206,10 +1643,56 @@
         "H-021",
         "H-022"
       ],
-      "selection_reason": "Top hypothesis H-021 (TOPSIS 0.81); entries serve 2 open hypotheses on the same supplier",
+      "selection_reason": "Top open hypothesis H-021 (TOPSIS 0.64; H-009 is already citable); entries serve 2 open hypotheses on the same supplier",
       "units": 2,
       "charged": true,
       "cache_hit": false,
+      "is_control": false
+    },
+    {
+      "request_id": "R-008",
+      "api_request_id": "pbc_9999A008",
+      "step": 8,
+      "entry_ids": [
+        "GJ-2025-0099505"
+      ],
+      "hypothesis_ids": [],
+      "selection_reason": "Control sample: random unflagged entry (1 of 30 reserved units)",
+      "units": 1,
+      "charged": true,
+      "cache_hit": false,
+      "is_control": true
+    },
+    {
+      "request_id": "R-009",
+      "api_request_id": "pbc_9999A009",
+      "step": 9,
+      "entry_ids": [
+        "GJ-2025-0099601"
+      ],
+      "hypothesis_ids": [
+        "H-070"
+      ],
+      "selection_reason": "H-070 (TOPSIS 0.55): highest open hypothesis with no document yet; H-021, H-022 and H-009 are covered",
+      "units": 1,
+      "charged": true,
+      "cache_hit": false,
+      "is_control": false
+    },
+    {
+      "request_id": "R-010",
+      "api_request_id": null,
+      "step": 10,
+      "entry_ids": [
+        "GJ-2025-0099505"
+      ],
+      "hypothesis_ids": [
+        "H-060"
+      ],
+      "selection_reason": "H-060 (TOPSIS 0.58): rent invoice already cached from control pick R-008, no unit charged",
+      "units": 0,
+      "charged": false,
+      "cache_hit": true,
       "is_control": false
     }
   ],
@@ -1233,6 +1716,14 @@
     {
       "accusation_id": null,
       "finding_id": "F-004",
+      "status": "not_sent",
+      "sent_at": null,
+      "twofa_mode": "vonage",
+      "practice_result": null
+    },
+    {
+      "accusation_id": null,
+      "finding_id": "F-007",
       "status": "not_sent",
       "sent_at": null,
       "twofa_mode": "vonage",

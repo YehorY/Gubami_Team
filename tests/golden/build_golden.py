@@ -2,19 +2,23 @@
 
     uv run python tests/golden/build_golden.py          # rewrites tests/golden/
 
-Writes `snapshot.json`, `run.jsonl` and two sample documents (`documents/*.html`, `*.csv`).
-Everything is invented: people `p-999xx`, company "Mockridge Fabrication, Inc.", suppliers
-"Mockvale Supply Co" etc. Nothing comes from data/practice/. Output is deterministic (fixed
-timestamps), and every file is validated by `auditclue.contract` before it is written.
+Writes `snapshot.json`, `run.jsonl` and four sample documents (`documents/*.html`, `*.csv`,
+two small generated `*.pdf`). Everything is invented: people `p-999xx`, company "Mockridge
+Fabrication, Inc.", suppliers "Mockvale Supply Co" etc. Nothing comes from data/practice/.
+Output is deterministic (fixed timestamps), and every file is validated by `auditclue.contract`
+before it is written.
 
-The mock case:
+The mock case (profile `practice`, snapshot after step 11, ranks 1..7 by TOPSIS score):
 - H-021 phantom_supplier, Mockvale Supply Co: READY_FOR_REVIEW, finding F-004 passed, review
   pending. Dana Q. Mockford approved; Robin X. Sampleton (AP clerk) keyed every entry but has
   no interest and stays grey ("the clerk next to the culprit").
-- H-022 split_purchases, same supplier: SUSPICION.
-- H-009 ghost_payroll, payee Morgan E. Phantomly: ACCUSED on practice, practice_result filled.
+- H-022 split_purchases, same supplier: SUSPICION; finding F-005 failed verification.
+- H-009 ghost_payroll, payee Morgan E. Phantomly: ACCUSED, practice_result filled.
+- H-070 expense_claims, Jesse K. Mockwell: APPROVED_FOR_SUBMISSION (approved, not yet sent).
+- H-060 duplicate_payments, Stubbard Properties Ltd: found by the control sample (R-008, then a
+  cache-hit request R-010); finding F-006 passed but the auditor rejected it; back to SUSPICION.
+- H-040 period_end_sales, Fauxton Retail Group: EVIDENCE_REQUESTED, its request was rate-limited.
 - H-031 fast_payment, Brightmock Cleaning LLC: CLEARED_FOR_HYPOTHESIS by a declared interest.
-- H-040 period_end_sales, Fauxton Retail Group: SUSPICION, its document request was rejected.
 """
 
 from __future__ import annotations
@@ -31,14 +35,19 @@ from auditclue.contract import RunLog, Snapshot, check_references, write_snapsho
 RUN_ID = "2026-11-28T09-00-00Z"
 DOC_HTML_ID = "doc-99990000000000000a01"
 DOC_CSV_ID = "doc-99990000000000000c01"
+DOC_RECEIPT_ID = "doc-99990000000000000b01"
+DOC_RENT_ID = "doc-99990000000000000b02"
 DOC_HTML = f"{DOC_HTML_ID}__payee_setup-ACCT-999900004471.html"
 DOC_CSV = f"{DOC_CSV_ID}__payroll_register-2025-07.csv"
+DOC_RECEIPT = f"{DOC_RECEIPT_ID}__expense_receipt-99601.pdf"
+DOC_RENT = f"{DOC_RENT_ID}__rent_invoice-99505.pdf"
 
 MOCKVALE = "S:Mockvale Supply Co"
 PHANTOM = "S:Morgan E. Phantomly"
 BRIGHT = "S:Brightmock Cleaning LLC"
 FAUXTON = "S:Fauxton Retail Group"
 STUBBARD = "S:Stubbard Properties Ltd"
+CLAIMANT = "S:Jesse K. Mockwell"
 
 HTML_TEXT = """<!doctype html>
 <html lang="en">
@@ -88,8 +97,59 @@ Employee no,Name,Department,Pay date,Gross pay,Net pay,Pay account
 900004,Avery N. Testwell,Facilities,2025-07-31,6200.00,4650.00,ACCT-999900003315
 900005,Riley B. Examplestein,Finance,2025-07-31,9800.00,7010.00,ACCT-999900005562
 900006,Quinn D. Dummyworth,Sales,2025-07-31,6900.00,5120.00,ACCT-999900006640
+900007,Jesse K. Mockwell,Sales,2025-07-31,4800.00,3700.00,ACCT-999900008826
 900017,Morgan E. Phantomly,Operations,2025-07-31,5450.00,4200.00,ACCT-999900007719
 """
+
+
+RECEIPT_LINES = [
+    "Harbourmock Hotel - Receipt H-77120",
+    "Guest: Jesse K. Mockwell",
+    "Stay: 2025-10-09 to 2025-10-10",
+    "Room, 1 night            389.00",
+    "Breakfast                 23.00",
+    "Total                    412.00 USD",
+    "Paid by card ending 0042",
+    "Attached to claim EC-99071",
+]
+RENT_LINES = [
+    "Stubbard Properties Ltd - Rent invoice",
+    "Invoice no: SP-0325",
+    "To: Mockridge Fabrication, Inc.",
+    "Premises: Unit 9, Mockvale Trading Estate",
+    "Period: March 2025",
+    "Rent                   12,000.00 USD",
+    "Due date: 2025-03-05",
+]
+
+
+def _pdf(lines: list[str]) -> bytes:
+    """A minimal one-page PDF with a text layer (no dependency, deterministic bytes)."""
+
+    def esc(text: str) -> str:
+        return text.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+
+    body = lines + ["", "Mock document for frontend development. All names and numbers are invented."]
+    ops = " ".join(f"({esc(line)}) Tj T*" for line in body)
+    content = f"BT /F1 11 Tf 40 380 Td 16 TL {ops} ET"
+    objects = [
+        "<< /Type /Catalog /Pages 2 0 R >>",
+        "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 420] "
+        "/Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
+        "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+        f"<< /Length {len(content)} >>\nstream\n{content}\nendstream",
+    ]
+    out = b"%PDF-1.4\n"
+    offsets = []
+    for i, obj in enumerate(objects, 1):
+        offsets.append(len(out))
+        out += f"{i} 0 obj\n{obj}\nendobj\n".encode("latin-1")
+    xref = len(out)
+    out += f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n".encode()
+    out += b"".join(f"{o:010d} 00000 n \n".encode() for o in offsets)
+    out += f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode()
+    return out
 
 
 def _sha(data: bytes) -> str:
@@ -117,6 +177,7 @@ def _entries() -> list[dict]:
     office, ap, cash = "OFFICE 001 Office and supplies", "AP 001 Accounts payable", "CASH 001 Operating bank"
     wages, fac = "PAYROLL 001 Salaries and wages", "FAC 001 Cleaning and facilities"
     ar, rev = "AR 001 Accounts receivable", "REV 001 Product sales"
+    rent, travel, claims = "RENT 001 Rent expense", "TRAVEL 001 Travel and entertainment", "AP 002 Employee claims payable"
     mv = ["phantom_supplier", "split_purchases"]
     return [
         _entry("GJ-2025-0099101", "2025-06-12", "Accounts Payable", MOCKVALE, "MV-0417", 9850.0, "p-99902", "p-99901", mv, "R-007", 10, office, ap),
@@ -130,6 +191,10 @@ def _entries() -> list[dict]:
         _entry("GJ-2025-0099302", "2025-12-31", "Sales", FAUXTON, "INV-S-7782", 26800.0, "p-99906", "p-99905", ["period_end_sales"], None, 32, ar, rev),
         _entry("GJ-2025-0099401", "2025-03-04", "Accounts Payable", BRIGHT, "BC-1102", 3650.0, "p-99902", "p-99904", ["fast_payment"], None, 40, fac, ap),
         _entry("GJ-2025-0099402", "2025-03-31", "Accounts Payable", BRIGHT, "BC-1131", 3650.0, "p-99902", "p-99904", ["fast_payment"], None, 42, fac, ap),
+        _entry("GJ-2025-0099505", "2025-03-03", "Accounts Payable", STUBBARD, "SP-0325", 12000.0, "p-99902", "p-99905", ["duplicate_payments"], "R-008", 50, rent, ap),
+        _entry("GJ-2025-0099506", "2025-03-17", "Accounts Payable", STUBBARD, "SP-325", 12000.0, "p-99902", "p-99905", ["duplicate_payments"], None, 52, rent, ap),
+        _entry("GJ-2025-0099601", "2025-10-14", "Expense Claims", CLAIMANT, "EC-99071", 1412.0, "p-99907", "p-99906", ["expense_claims"], "R-009", 60, travel, claims),
+        _entry("GJ-2025-0099602", "2025-10-28", "Expense Claims", CLAIMANT, "EC-99083", 1388.0, "p-99907", "p-99906", ["expense_claims"], None, 62, travel, claims),
     ]
 
 
@@ -162,8 +227,16 @@ def _ev(evidence_id, kind, source, level, summary, ref) -> dict:
             "summary": summary, "ref": ref}
 
 
+def _entries_ref(*ids: str) -> dict:
+    return {"type": "entries", "entry_ids": list(ids)}
+
+
 MV_ENTRIES = ["GJ-2025-0099101", "GJ-2025-0099102", "GJ-2025-0099103", "GJ-2025-0099104"]
 PAY_ENTRIES = ["GJ-2025-0099201", "GJ-2025-0099202", "GJ-2025-0099203"]
+RENT_ENTRIES = ["GJ-2025-0099505", "GJ-2025-0099506"]
+CLAIM_ENTRIES = ["GJ-2025-0099601", "GJ-2025-0099602"]
+SALES_ENTRIES = ["GJ-2025-0099301", "GJ-2025-0099302"]
+
 F002_REASONING = (
     "Casey L. Placeholder (p-99903), payroll administrator, keyed three monthly payroll payments "
     "(July to September 2025, 12,600.00 USD) to Morgan E. Phantomly, employee no 900017, who is "
@@ -176,6 +249,20 @@ F004_REASONING = (
     f"setup record {DOC_HTML_ID} shows the supplier's bank account ACCT-999900004471, the account "
     "on which Dana Q. Mockford is paid. She requested the payee setup herself."
 )
+F005_REASONING = (
+    "Dana Q. Mockford (p-99901), purchasing manager, approved four Mockvale Supply Co invoices of "
+    "9,650.00 to 9,900.00 USD within six weeks, each just under her 10,000.00 USD approval limit."
+)
+F006_REASONING = (
+    "Riley B. Examplestein (p-99905), controller, approved two payments of 12,000.00 USD to "
+    f"Stubbard Properties Ltd for the same March 2025 rent invoice SP-0325 (rent invoice {DOC_RENT_ID}); "
+    "the second was keyed as SP-325."
+)
+F007_REASONING = (
+    "Jesse K. Mockwell (p-99907), field sales representative, claimed 1,412.00 USD for a hotel stay "
+    f"on claim EC-99071; the attached receipt {DOC_RECEIPT_ID} totals 412.00 USD. A second claim of "
+    "1,388.00 USD followed two weeks later."
+)
 
 
 def _hypotheses() -> list[dict]:
@@ -183,7 +270,7 @@ def _hypotheses() -> list[dict]:
     return [
         {
             "hypothesis_id": "H-021", "subject_id": MOCKVALE, "scheme": "phantom_supplier",
-            "entry_ids": MV_ENTRIES, "state": "READY_FOR_REVIEW", "topsis_score": 0.81, "rank": None,
+            "entry_ids": MV_ENTRIES, "state": "READY_FOR_REVIEW", "topsis_score": 0.81, "rank": 1,
             "evidence_points": 39,
             "severity": {"suspected_exposure": 39150.0, "verified_loss": 39150.0, "duration_days": 40,
                          "flagged_entry_count": 4},
@@ -193,19 +280,20 @@ def _hypotheses() -> list[dict]:
                 _ev("EV-002", "supporting", "registry", 3,
                     "Supplier paid 4 times in 2025 but absent from the supplier list", no_supplier),
                 _ev("EV-005", "supporting", "history", 2, "Paid 3 days after invoice against 30-day terms",
-                    {"type": "entries", "entry_ids": ["GJ-2025-0099101", "GJ-2025-0099103"]}),
+                    _entries_ref("GJ-2025-0099101", "GJ-2025-0099103")),
                 _ev("EV-014", "supporting", "document", 4,
                     "Supplier bank account equals the payroll account of p-99901",
                     {"type": "field", "document_id": DOC_HTML_ID, "page": 1, "field": "bank_account",
                      "document_value": "…4471", "registry_value": "…4471"}),
             ],
             "counter_evidence": [],
-            "gaps": ["GJ-2025-0099102: invoice unavailable"],
+            "gaps": ["GJ-2025-0099102: invoice unavailable",
+                     "GJ-2025-0099103: document request rejected (no_evidence)"],
             "policy_refs": ["payment_terms_days"], "disclosure_refs": [], "delegation_refs": [],
         },
         {
             "hypothesis_id": "H-022", "subject_id": MOCKVALE, "scheme": "split_purchases",
-            "entry_ids": MV_ENTRIES, "state": "SUSPICION", "topsis_score": 0.77, "rank": 1,
+            "entry_ids": MV_ENTRIES, "state": "SUSPICION", "topsis_score": 0.77, "rank": 2,
             "evidence_points": 18,
             "severity": {"suspected_exposure": 39150.0, "verified_loss": None, "duration_days": 40,
                          "flagged_entry_count": 4},
@@ -214,17 +302,17 @@ def _hypotheses() -> list[dict]:
             "supporting_evidence": [
                 _ev("EV-006", "supporting", "history", 2,
                     "Four invoices of 9,650 to 9,900 in six weeks, each just under the 10,000 approval limit",
-                    {"type": "entries", "entry_ids": MV_ENTRIES}),
+                    _entries_ref(*MV_ENTRIES)),
                 _ev("EV-007", "supporting", "registry", 3, "Purchasing manager approval limit is 10,000 USD",
                     {"type": "row", "file": "company/authority-matrix.csv", "row": 6}),
             ],
             "counter_evidence": [],
-            "gaps": [],
+            "gaps": ["No document shows the four invoices belong to one purchase"],
             "policy_refs": ["approval_limit:purchasing_manager"], "disclosure_refs": [], "delegation_refs": [],
         },
         {
             "hypothesis_id": "H-009", "subject_id": PHANTOM, "scheme": "ghost_payroll",
-            "entry_ids": PAY_ENTRIES, "state": "ACCUSED", "topsis_score": 0.74, "rank": None,
+            "entry_ids": PAY_ENTRIES, "state": "ACCUSED", "topsis_score": 0.74, "rank": 3,
             "evidence_points": 41,
             "severity": {"suspected_exposure": 12600.0, "verified_loss": 12600.0, "duration_days": 61,
                          "flagged_entry_count": 3},
@@ -245,34 +333,50 @@ def _hypotheses() -> list[dict]:
             "policy_refs": [], "disclosure_refs": [], "delegation_refs": [],
         },
         {
-            "hypothesis_id": "H-031", "subject_id": BRIGHT, "scheme": "fast_payment",
-            "entry_ids": ["GJ-2025-0099401", "GJ-2025-0099402"], "state": "CLEARED_FOR_HYPOTHESIS",
-            "topsis_score": 0.44, "rank": None, "evidence_points": 4,
-            "severity": {"suspected_exposure": 7300.0, "verified_loss": None, "duration_days": 27,
+            "hypothesis_id": "H-070", "subject_id": CLAIMANT, "scheme": "expense_claims",
+            "entry_ids": CLAIM_ENTRIES, "state": "APPROVED_FOR_SUBMISSION", "topsis_score": 0.69, "rank": 4,
+            "evidence_points": 33,
+            "severity": {"suspected_exposure": 2800.0, "verified_loss": 1000.0, "duration_days": 14,
                          "flagged_entry_count": 2},
-            "persons": [{"person_id": "p-99904", "roles": ["approver", "interested_party"]},
+            "persons": [{"person_id": "p-99907", "roles": ["preparer", "beneficiary"]},
+                        {"person_id": "p-99906", "roles": ["approver"]}],
+            "supporting_evidence": [
+                _ev("EV-070", "supporting", "document", 4, "Hotel receipt totals 412.00; the claim paid 1,412.00",
+                    {"type": "field", "document_id": DOC_RECEIPT_ID, "page": 1, "field": "total",
+                     "document_value": "412.00", "registry_value": "1412.00"}),
+                _ev("EV-071", "supporting", "history", 2,
+                    "Two claims in two weeks, each over three times the claimant's 2025 monthly average",
+                    _entries_ref(*CLAIM_ENTRIES)),
+            ],
+            "counter_evidence": [],
+            "gaps": ["GJ-2025-0099602: receipt not requested"],
+            "policy_refs": [], "disclosure_refs": [], "delegation_refs": [],
+        },
+        {
+            "hypothesis_id": "H-060", "subject_id": STUBBARD, "scheme": "duplicate_payments",
+            "entry_ids": RENT_ENTRIES, "state": "SUSPICION", "topsis_score": 0.58, "rank": 5,
+            "evidence_points": 22,
+            "severity": {"suspected_exposure": 12000.0, "verified_loss": 12000.0, "duration_days": 14,
+                         "flagged_entry_count": 2},
+            "persons": [{"person_id": "p-99905", "roles": ["approver"]},
                         {"person_id": "p-99902", "roles": ["preparer"]}],
             "supporting_evidence": [
-                _ev("EV-040", "supporting", "history", 2,
-                    "Paid 2 and 3 days after invoice against 30-day terms; approver is related to the owner",
-                    {"type": "entries", "entry_ids": ["GJ-2025-0099401", "GJ-2025-0099402"]}),
+                _ev("EV-060", "supporting", "document", 3,
+                    "Rent invoice SP-0325 was paid on 3 and 17 March 2025; the second payment was keyed as SP-325",
+                    {"type": "field", "document_id": DOC_RENT_ID, "page": 1, "field": "invoice_no",
+                     "document_value": "SP-0325", "registry_value": "SP-325"}),
+                _ev("EV-061", "supporting", "history", 2,
+                    "Same landlord, same amount, 14 days apart; every other month has one rent payment",
+                    _entries_ref(*RENT_ENTRIES)),
             ],
-            "counter_evidence": [
-                _ev("EV-041", "counter", "registry", 3,
-                    "Avery N. Testwell declared in 2024 that a relative owns Brightmock Cleaning LLC; "
-                    "the controller approved the declaration",
-                    {"type": "row", "file": "disclosures/declarations-of-interest.csv", "row": 7}),
-                _ev("EV-042", "counter", "registry", 3,
-                    "Supplier list sets 7-day terms for Brightmock Cleaning LLC, so the payments were on time",
-                    {"type": "row", "file": "company/supplier-list.csv", "row": 41}),
-            ],
+            "counter_evidence": [],
             "gaps": [],
-            "policy_refs": ["payment_terms_days"], "disclosure_refs": ["EV-041"], "delegation_refs": [],
+            "policy_refs": [], "disclosure_refs": [], "delegation_refs": [],
         },
         {
             "hypothesis_id": "H-040", "subject_id": FAUXTON, "scheme": "period_end_sales",
-            "entry_ids": ["GJ-2025-0099301", "GJ-2025-0099302"], "state": "SUSPICION",
-            "topsis_score": 0.49, "rank": 2, "evidence_points": 9,
+            "entry_ids": SALES_ENTRIES, "state": "EVIDENCE_REQUESTED",
+            "topsis_score": 0.52, "rank": 6, "evidence_points": 9,
             "severity": {"suspected_exposure": 58200.0, "verified_loss": None, "duration_days": 1,
                          "flagged_entry_count": 2},
             "persons": [{"person_id": "p-99906", "roles": ["preparer"]},
@@ -280,37 +384,108 @@ def _hypotheses() -> list[dict]:
             "supporting_evidence": [
                 _ev("EV-050", "supporting", "history", 1,
                     "Two sales on 30 and 31 December make up 41% of the year's revenue from Fauxton Retail Group",
-                    {"type": "entries", "entry_ids": ["GJ-2025-0099301", "GJ-2025-0099302"]}),
+                    _entries_ref(*SALES_ENTRIES)),
             ],
             "counter_evidence": [],
-            "gaps": ["GJ-2025-0099301: document request rejected (no_evidence)"],
+            "gaps": ["GJ-2025-0099301, GJ-2025-0099302: request rate-limited, retry pending"],
             "policy_refs": [], "disclosure_refs": [], "delegation_refs": [],
+        },
+        {
+            "hypothesis_id": "H-031", "subject_id": BRIGHT, "scheme": "fast_payment",
+            "entry_ids": ["GJ-2025-0099401", "GJ-2025-0099402"], "state": "CLEARED_FOR_HYPOTHESIS",
+            "topsis_score": 0.44, "rank": 7, "evidence_points": 4,
+            "severity": {"suspected_exposure": 7300.0, "verified_loss": None, "duration_days": 27,
+                         "flagged_entry_count": 2},
+            "persons": [{"person_id": "p-99904", "roles": ["approver", "interested_party"]},
+                        {"person_id": "p-99902", "roles": ["preparer"]}],
+            "supporting_evidence": [
+                _ev("EV-040", "supporting", "history", 2,
+                    "Paid 2 and 3 days after invoice against 30-day terms; approver is related to the owner",
+                    _entries_ref("GJ-2025-0099401", "GJ-2025-0099402")),
+            ],
+            "counter_evidence": [
+                _ev("EV-041", "counter", "registry", 3,
+                    "Avery N. Testwell declared in 2024 that a relative owns Brightmock Cleaning LLC; "
+                    "the controller approved the declaration",
+                    {"type": "row", "file": "disclosures/all.csv", "row": 7}),
+                _ev("EV-042", "counter", "registry", 3,
+                    "Supplier list sets 7-day terms for Brightmock Cleaning LLC, so the payments were on time",
+                    {"type": "row", "file": "company/supplier-list.csv", "row": 41}),
+            ],
+            "gaps": [],
+            "policy_refs": ["payment_terms_days"], "disclosure_refs": ["EV-041"], "delegation_refs": [],
         },
     ]
 
 
-def build_snapshot(html_sha: str, csv_sha: str) -> dict:
+def _finding(fid, hid, pid, name, basis, status, failed, exposure, verified, policies, entries, docs,
+             reasoning, review, external, accusation_id) -> dict:
+    return {
+        "finding_id": fid, "hypothesis_id": hid, "person_id": pid, "responsibility_basis": basis,
+        "verification_status": status, "failed_checks": failed,
+        "suspected_exposure": exposure, "verified_loss": verified, "policy_refs": policies,
+        "accusation": {"name": name, "employee_id": pid, "transaction_ids": entries, "document_ids": docs,
+                       "reasoning": reasoning},
+        "review": review, "external_status": external, "accusation_id": accusation_id,
+    }
+
+
+NO_REVIEW = {"decision": None, "reason": None, "at": None}
+F006_REJECTION = ("The landlord refunded the second payment on 2 April 2025 (bank statement); "
+                  "a recovered duplicate is an error, not fraud.")
+PRACTICE_RESULT = {"correct": True, "found": 1, "culprits": 6, "wrong": 0, "entries_matched": 3,
+                   "entries_cited": 3, "message": "Correct: 1 of 6 culprits found, 3 of 3 cited entries match."}
+ACTIVE_RULES = ["phantom_supplier", "fast_payment", "split_purchases", "duplicate_payments",
+                "ghost_payroll", "expense_claims", "period_end_sales"]
+DISABLED_RULES = [{"rule_id": "price_drift", "missing": ["unit_price"]},
+                  {"rule_id": "costs_as_assets", "missing": ["asset_register"]}]
+PARSE_RATES = {"Accounts Payable": 0.998, "Cash Disbursements": 1.0, "Payroll": 1.0,
+               "Expense Claims": 1.0, "Sales": 0.995}
+SELECT = {
+    "R-005": "Top hypothesis H-009 (TOPSIS 0.66); one payroll entry is enough to see the pay account",
+    "R-007": "Top open hypothesis H-021 (TOPSIS 0.64; H-009 is already citable); entries serve 2 open hypotheses on the same supplier",
+    "R-008": "Control sample: random unflagged entry (1 of 30 reserved units)",
+    "R-009": "H-070 (TOPSIS 0.55): highest open hypothesis with no document yet; H-021, H-022 and H-009 are covered",
+    "R-010": "H-060 (TOPSIS 0.58): rent invoice already cached from control pick R-008, no unit charged",
+}
+
+
+def _request(rid, api, step, entries, hyps, units, charged=True, cache_hit=False, control=False) -> dict:
+    return {"request_id": rid, "api_request_id": api, "step": step, "entry_ids": entries,
+            "hypothesis_ids": hyps, "selection_reason": SELECT[rid], "units": units, "charged": charged,
+            "cache_hit": cache_hit, "is_control": control}
+
+
+REQUESTS = [
+    _request("R-005", "pbc_9999A005", 5, ["GJ-2025-0099201"], ["H-009"], 1),
+    _request("R-007", "pbc_9999A007", 7, ["GJ-2025-0099101", "GJ-2025-0099102"], ["H-021", "H-022"], 2),
+    _request("R-008", "pbc_9999A008", 8, ["GJ-2025-0099505"], [], 1, control=True),
+    _request("R-009", "pbc_9999A009", 9, ["GJ-2025-0099601"], ["H-070"], 1),
+    _request("R-010", None, 10, ["GJ-2025-0099505"], ["H-060"], 0, charged=False, cache_hit=True),
+]
+
+
+def _served(doc_id, request_id, entry_id, filename, content_type, parsed_by, sha) -> dict:
+    return {"document_id": doc_id, "request_id": request_id, "entry_id": entry_id, "filename": filename,
+            "content_type": content_type, "status": "served", "parsed_by": parsed_by, "sha256": sha,
+            "view_url": f"/documents/{doc_id}"}
+
+
+def build_snapshot(sha: dict[str, str]) -> dict:
     entries = _entries()
     return {
         "contract_version": "0.2",
         "run_id": RUN_ID,
-        "generated_at": "2026-11-28T09:21:30Z",
+        "generated_at": "2026-11-28T09:24:10Z",
         "profile": "practice",
         "dataset": "practice",
-        "step": 8,
+        "step": 11,
         "labels": {"company": "Mockridge Fabrication, Inc.", "person_label": "Employee",
                    "subject_label": "Counterparty", "currency": "USD", "person_level": True},
-        "budget": {"unit": "entries", "cap": 300, "spent": 3, "floor": 6, "control_reserved": 30,
-                   "control_spent": 0},
-        "stage0": {
-            "ledger_lines": 107930, "entries": 45165,
-            "parse_rate_by_source": {"Accounts Payable": 0.998, "Cash Disbursements": 1.0, "Payroll": 1.0,
-                                     "Expense Claims": 1.0, "Sales": 0.995},
-            "active_rules": ["phantom_supplier", "fast_payment", "split_purchases", "duplicate_payments",
-                             "ghost_payroll", "period_end_sales"],
-            "disabled_rules": [{"rule_id": "price_drift", "missing": ["unit_price"]},
-                               {"rule_id": "costs_as_assets", "missing": ["asset_register"]}],
-        },
+        "budget": {"unit": "entries", "cap": 300, "spent": 5, "floor": 6, "control_reserved": 30,
+                   "control_spent": 1},
+        "stage0": {"ledger_lines": 107930, "entries": 45165, "parse_rate_by_source": PARSE_RATES,
+                   "active_rules": ACTIVE_RULES, "disabled_rules": DISABLED_RULES},
         "policies": [
             {"policy_id": "approval_limit:controller", "value": 250000.0, "source": "registry",
              "ref": {"type": "row", "file": "company/authority-matrix.csv", "row": 4}},
@@ -326,13 +501,15 @@ def build_snapshot(html_sha: str, csv_sha: str) -> dict:
             _person("p-99902", "Robin X. Sampleton", "900002", "Accounts payable specialist", 0, "UNFLAGGED"),
             _person("p-99903", "Casey L. Placeholder", "900003", "Payroll administrator", 41, "ACCUSED"),
             _person("p-99904", "Avery N. Testwell", "900004", "Facilities manager", 4, "CLEARED_FOR_HYPOTHESIS"),
-            _person("p-99905", "Riley B. Examplestein", "900005", "Controller", 0, "UNFLAGGED"),
-            _person("p-99906", "Quinn D. Dummyworth", "900006", "Key account manager", 9, "SUSPICION"),
+            _person("p-99905", "Riley B. Examplestein", "900005", "Controller", 22, "SUSPICION"),
+            _person("p-99906", "Quinn D. Dummyworth", "900006", "Key account manager", 9, "EVIDENCE_REQUESTED"),
+            _person("p-99907", "Jesse K. Mockwell", "900007", "Field sales representative", 33, "APPROVED_FOR_SUBMISSION"),
             _subject(MOCKVALE, "supplier", False, 39, "READY_FOR_REVIEW"),
             _subject(PHANTOM, "employee", False, 41, "ACCUSED"),
             _subject(BRIGHT, "supplier", True, 4, "CLEARED_FOR_HYPOTHESIS"),
-            _subject(FAUXTON, "customer", True, 9, "SUSPICION"),
-            _subject(STUBBARD, "landlord", True, 0, "UNFLAGGED"),
+            _subject(FAUXTON, "customer", True, 9, "EVIDENCE_REQUESTED"),
+            _subject(STUBBARD, "landlord", True, 22, "SUSPICION"),
+            _subject(CLAIMANT, "employee", True, 33, "APPROVED_FOR_SUBMISSION"),
         ],
         "edges": [
             _edge("p-99901", MOCKVALE, entries, "READY_FOR_REVIEW", approver=4, interested=True,
@@ -344,179 +521,217 @@ def build_snapshot(html_sha: str, csv_sha: str) -> dict:
             _edge("p-99904", BRIGHT, entries, "CLEARED_FOR_HYPOTHESIS", approver=2, interested=True,
                   hidden=[("declared_interest", "EV-041")]),
             _edge("p-99902", BRIGHT, entries, "UNFLAGGED", preparer=2),
-            _edge("p-99906", FAUXTON, entries, "SUSPICION", preparer=2),
+            _edge("p-99906", FAUXTON, entries, "EVIDENCE_REQUESTED", preparer=2),
             _edge("p-99905", FAUXTON, entries, "UNFLAGGED", approver=2),
-            _edge("p-99902", STUBBARD, entries, "UNFLAGGED", preparer=12, count=12, total=144000.0),
-            _edge("p-99905", STUBBARD, entries, "UNFLAGGED", approver=12, count=12, total=144000.0),
+            _edge("p-99902", STUBBARD, entries, "UNFLAGGED", preparer=13, count=13, total=156000.0),
+            _edge("p-99905", STUBBARD, entries, "SUSPICION", approver=13, count=13, total=156000.0),
+            _edge("p-99907", CLAIMANT, entries, "APPROVED_FOR_SUBMISSION", preparer=2, beneficiary=2,
+                  interested=True),
+            _edge("p-99906", CLAIMANT, entries, "UNFLAGGED", approver=2),
         ],
         "entries": entries,
         "hypotheses": _hypotheses(),
         "documents": [
-            {"document_id": DOC_CSV_ID, "request_id": "R-005", "entry_id": "GJ-2025-0099201",
-             "filename": DOC_CSV, "content_type": "text/csv", "status": "served", "parsed_by": "csv",
-             "sha256": csv_sha, "view_url": f"/documents/{DOC_CSV_ID}"},
-            {"document_id": DOC_HTML_ID, "request_id": "R-007", "entry_id": "GJ-2025-0099101",
-             "filename": DOC_HTML, "content_type": "text/html", "status": "served", "parsed_by": "html",
-             "sha256": html_sha, "view_url": f"/documents/{DOC_HTML_ID}"},
+            _served(DOC_CSV_ID, "R-005", "GJ-2025-0099201", DOC_CSV, "text/csv", "csv", sha[DOC_CSV]),
+            _served(DOC_HTML_ID, "R-007", "GJ-2025-0099101", DOC_HTML, "text/html", "html", sha[DOC_HTML]),
             {"document_id": None, "request_id": "R-007", "entry_id": "GJ-2025-0099102", "filename": None,
              "content_type": None, "status": "unavailable", "parsed_by": "none",
              "reason": "Invoice not on file"},
+            _served(DOC_RENT_ID, "R-008", "GJ-2025-0099505", DOC_RENT, "application/pdf", "pdf_text", sha[DOC_RENT]),
+            _served(DOC_RECEIPT_ID, "R-009", "GJ-2025-0099601", DOC_RECEIPT, "application/pdf", "pdf_text",
+                    sha[DOC_RECEIPT]),
         ],
         "findings": [
-            {
-                "finding_id": "F-002", "hypothesis_id": "H-009", "person_id": "p-99903",
-                "responsibility_basis": ["interested_party", "preparer"],
-                "verification_status": "passed", "failed_checks": [],
-                "suspected_exposure": 12600.0, "verified_loss": 12600.0, "policy_refs": [],
-                "accusation": {"name": "Casey L. Placeholder", "employee_id": "p-99903",
-                               "transaction_ids": PAY_ENTRIES, "document_ids": [DOC_CSV_ID],
-                               "reasoning": F002_REASONING},
-                "review": {"decision": "approved", "reason": None, "at": "2026-11-28T09:18:40Z"},
-                "external_status": "accused", "accusation_id": "acc_9999a002",
-            },
-            {
-                "finding_id": "F-004", "hypothesis_id": "H-021", "person_id": "p-99901",
-                "responsibility_basis": ["interested_party", "approver"],
-                "verification_status": "passed", "failed_checks": [],
-                "suspected_exposure": 39150.0, "verified_loss": 39150.0, "policy_refs": ["payment_terms_days"],
-                "accusation": {"name": "Dana Q. Mockford", "employee_id": "p-99901",
-                               "transaction_ids": MV_ENTRIES, "document_ids": [DOC_HTML_ID],
-                               "reasoning": F004_REASONING},
-                "review": {"decision": None, "reason": None, "at": None},
-                "external_status": "not_accused", "accusation_id": None,
-            },
+            _finding("F-002", "H-009", "p-99903", "Casey L. Placeholder", ["interested_party", "preparer"],
+                     "passed", [], 12600.0, 12600.0, [], PAY_ENTRIES, [DOC_CSV_ID], F002_REASONING,
+                     {"decision": "approved", "reason": None, "at": "2026-11-28T09:18:40Z"},
+                     "accused", "acc_9999a002"),
+            _finding("F-004", "H-021", "p-99901", "Dana Q. Mockford", ["interested_party", "approver"],
+                     "passed", [], 39150.0, 39150.0, ["payment_terms_days"], MV_ENTRIES, [DOC_HTML_ID],
+                     F004_REASONING, NO_REVIEW, "not_accused", None),
+            _finding("F-005", "H-022", "p-99901", "Dana Q. Mockford", ["approver"],
+                     "failed", ["no_cited_document_supports_scheme", "verified_loss_missing"],
+                     39150.0, None, ["approval_limit:purchasing_manager"], MV_ENTRIES, [DOC_HTML_ID],
+                     F005_REASONING, NO_REVIEW, "not_accused", None),
+            _finding("F-006", "H-060", "p-99905", "Riley B. Examplestein", ["approver"],
+                     "passed", [], 12000.0, 12000.0, [], RENT_ENTRIES, [DOC_RENT_ID], F006_REASONING,
+                     {"decision": "rejected", "reason": F006_REJECTION, "at": "2026-11-28T09:20:05Z"},
+                     "not_accused", None),
+            _finding("F-007", "H-070", "p-99907", "Jesse K. Mockwell", ["beneficiary", "preparer"],
+                     "passed", [], 2800.0, 1000.0, [], CLAIM_ENTRIES, [DOC_RECEIPT_ID], F007_REASONING,
+                     {"decision": "approved", "reason": None, "at": "2026-11-28T09:21:12Z"},
+                     "not_accused", None),
         ],
-        "requests": [
-            {"request_id": "R-005", "api_request_id": "pbc_9999A005", "step": 5,
-             "entry_ids": ["GJ-2025-0099201"], "hypothesis_ids": ["H-009"],
-             "selection_reason": "Top hypothesis H-009 (TOPSIS 0.74); one payroll entry is enough to see the pay account",
-             "units": 1, "charged": True, "cache_hit": False, "is_control": False},
-            {"request_id": "R-007", "api_request_id": "pbc_9999A007", "step": 7,
-             "entry_ids": ["GJ-2025-0099101", "GJ-2025-0099102"], "hypothesis_ids": ["H-021", "H-022"],
-             "selection_reason": "Top hypothesis H-021 (TOPSIS 0.81); entries serve 2 open hypotheses on the same supplier",
-             "units": 2, "charged": True, "cache_hit": False, "is_control": False},
-        ],
+        "requests": REQUESTS,
         "accusations": [
             {"accusation_id": "acc_9999a002", "finding_id": "F-002", "status": "sent",
-             "sent_at": "2026-11-28T09:18:44Z", "twofa_mode": "vonage",
-             "practice_result": {"correct": True, "found": 1, "culprits": 6, "wrong": 0,
-                                 "entries_matched": 3, "entries_cited": 3,
-                                 "message": "Correct: 1 of 6 culprits found, 3 of 3 cited entries match."}},
+             "sent_at": "2026-11-28T09:18:44Z", "twofa_mode": "vonage", "practice_result": PRACTICE_RESULT},
             {"accusation_id": None, "finding_id": "F-004", "status": "not_sent", "sent_at": None,
+             "twofa_mode": "vonage", "practice_result": None},
+            {"accusation_id": None, "finding_id": "F-007", "status": "not_sent", "sent_at": None,
              "twofa_mode": "vonage", "practice_result": None},
         ],
     }
 
 
+def _top(*items: tuple[str, float]) -> list[dict]:
+    return [{"hypothesis_id": h, "topsis_score": s, "rank": i} for i, (h, s) in enumerate(items, 1)]
+
+
+RANK_5 = _top(("H-009", 0.66), ("H-021", 0.64), ("H-022", 0.62), ("H-070", 0.55), ("H-040", 0.52))
+RANK_6 = _top(("H-009", 0.74), ("H-021", 0.64), ("H-022", 0.62), ("H-070", 0.55), ("H-040", 0.52))
+RANK_8 = _top(("H-021", 0.81), ("H-022", 0.77), ("H-009", 0.74), ("H-070", 0.55), ("H-040", 0.52))
+RANK_9 = _top(("H-021", 0.81), ("H-022", 0.77), ("H-009", 0.74), ("H-060", 0.58), ("H-070", 0.55))
+RANK_10 = _top(("H-021", 0.81), ("H-022", 0.77), ("H-009", 0.74), ("H-070", 0.69), ("H-060", 0.58))
+
+
+def _sc(hid: str, frm: str, to: str, step: int | None = None, before: int | None = None,
+        after: int | None = None) -> dict:
+    ev = {"type": "state_change", "hypothesis_id": hid, "from": frm, "to": to}
+    if step is not None:
+        ev["step"] = step
+    if before is not None:
+        ev["evidence_points_before"], ev["evidence_points_after"] = before, after
+    return ev
+
+
+def _req_event(req: dict, budget_spent: int) -> dict:
+    ev = {"type": "request", **{k: v for k, v in req.items() if k != "api_request_id"}}
+    ev["budget_spent"] = budget_spent
+    return ev
+
+
 def build_events() -> list[tuple[str, dict]]:
     """(ts, event without seq/ts/run_id) in run order."""
-    mv_top = [{"hypothesis_id": "H-021", "topsis_score": 0.81, "rank": 1},
-              {"hypothesis_id": "H-022", "topsis_score": 0.77, "rank": 2},
-              {"hypothesis_id": "H-040", "topsis_score": 0.49, "rank": 3}]
+    r = {req["request_id"]: req for req in REQUESTS}
+
+    def served(doc_id, entry_id, ctype, parsed_by):
+        return {"document_id": doc_id, "entry_id": entry_id, "content_type": ctype, "parsed_by": parsed_by}
+
+    def field(name, doc_value, reg_value, match, meaning):
+        return {"field": name, "document_value": doc_value, "registry_value": reg_value, "match": match,
+                "meaning": meaning}
+
     return [
         ("2026-11-28T09:00:00Z", {"type": "run_start", "profile": "practice", "dataset": "practice",
                                   "config_hash": "9999c0ffee01", "unit_cap": 300, "dry_run": False}),
-        ("2026-11-28T09:00:04Z", {"type": "stage0", "entries": 45165,
-                                  "parse_rate_by_source": {"Accounts Payable": 0.998, "Cash Disbursements": 1.0,
-                                                           "Payroll": 1.0, "Expense Claims": 1.0, "Sales": 0.995},
-                                  "active_rules": ["phantom_supplier", "fast_payment", "split_purchases",
-                                                   "duplicate_payments", "ghost_payroll", "period_end_sales"],
-                                  "disabled_rules": [{"rule_id": "price_drift", "missing": ["unit_price"]},
-                                                     {"rule_id": "costs_as_assets", "missing": ["asset_register"]}],
+        ("2026-11-28T09:00:04Z", {"type": "stage0", "entries": 45165, "parse_rate_by_source": PARSE_RATES,
+                                  "active_rules": ACTIVE_RULES, "disabled_rules": DISABLED_RULES,
                                   "person_level": True}),
         ("2026-11-28T09:00:06Z", {"type": "rule_result", "rule_id": "phantom_supplier", "flags": 4, "hypotheses": 1}),
         ("2026-11-28T09:00:06Z", {"type": "rule_result", "rule_id": "split_purchases", "flags": 4, "hypotheses": 1}),
         ("2026-11-28T09:00:07Z", {"type": "rule_result", "rule_id": "ghost_payroll", "flags": 3, "hypotheses": 1}),
         ("2026-11-28T09:00:07Z", {"type": "rule_result", "rule_id": "fast_payment", "flags": 2, "hypotheses": 1}),
         ("2026-11-28T09:00:08Z", {"type": "rule_result", "rule_id": "duplicate_payments", "flags": 0, "hypotheses": 0}),
-        ("2026-11-28T09:00:08Z", {"type": "rule_result", "rule_id": "period_end_sales", "flags": 2, "hypotheses": 1}),
-        ("2026-11-28T09:01:10Z", {"type": "state_change", "step": 4, "hypothesis_id": "H-031", "from": "SUSPICION",
-                                  "to": "CLEARED_FOR_HYPOTHESIS", "evidence_points_before": 12,
-                                  "evidence_points_after": 4}),
+        ("2026-11-28T09:00:08Z", {"type": "rule_result", "rule_id": "expense_claims", "flags": 2, "hypotheses": 1}),
+        ("2026-11-28T09:00:09Z", {"type": "rule_result", "rule_id": "period_end_sales", "flags": 2, "hypotheses": 1}),
+        ("2026-11-28T09:01:10Z", _sc("H-031", "SUSPICION", "CLEARED_FOR_HYPOTHESIS", 4, 12, 4)),
         # step 5: before/after card for R-005
-        ("2026-11-28T09:02:00Z", {"type": "ranking", "step": 5,
-                                  "top": [{"hypothesis_id": "H-009", "topsis_score": 0.74, "rank": 1},
-                                          {"hypothesis_id": "H-021", "topsis_score": 0.71, "rank": 2},
-                                          {"hypothesis_id": "H-022", "topsis_score": 0.66, "rank": 3},
-                                          {"hypothesis_id": "H-040", "topsis_score": 0.52, "rank": 4}],
-                                  "dropped_criteria": ["cosine_similarity"]}),
-        ("2026-11-28T09:02:01Z", {"type": "request", "step": 5, "request_id": "R-005",
-                                  "entry_ids": ["GJ-2025-0099201"], "hypothesis_ids": ["H-009"],
-                                  "selection_reason": "Top hypothesis H-009 (TOPSIS 0.74); one payroll entry is enough to see the pay account",
-                                  "units": 1, "charged": True, "cache_hit": False, "is_control": False,
-                                  "budget_spent": 1}),
+        ("2026-11-28T09:02:00Z", {"type": "ranking", "step": 5, "top": RANK_5, "dropped_criteria": ["cosine_similarity"]}),
+        ("2026-11-28T09:02:01Z", _req_event(r["R-005"], 1)),
+        ("2026-11-28T09:02:01Z", _sc("H-009", "SUSPICION", "EVIDENCE_REQUESTED", 5)),
         ("2026-11-28T09:02:05Z", {"type": "documents", "step": 5, "request_id": "R-005",
-                                  "served": [{"document_id": DOC_CSV_ID, "entry_id": "GJ-2025-0099201",
-                                              "content_type": "text/csv", "parsed_by": "csv"}],
+                                  "served": [served(DOC_CSV_ID, "GJ-2025-0099201", "text/csv", "csv")],
                                   "unavailable": []}),
         ("2026-11-28T09:02:06Z", {"type": "comparison", "step": 5, "entry_id": "GJ-2025-0099201",
                                   "document_id": DOC_CSV_ID,
-                                  "fields": [{"field": "Pay account", "document_value": "…7719",
-                                              "registry_value": "…7719", "match": True,
-                                              "meaning": "ghost employee paid into the payroll administrator's account"}],
+                                  "fields": [field("Pay account", "…7719", "…7719", True,
+                                                   "ghost employee paid into the payroll administrator's account")],
                                   "evidence_ids": ["EV-031"],
                                   "roles_added": [{"person_id": "p-99903", "role": "interested_party"}]}),
-        ("2026-11-28T09:02:06Z", {"type": "state_change", "step": 5, "hypothesis_id": "H-009",
-                                  "from": "EVIDENCE_REQUESTED", "to": "SUSPICION",
-                                  "evidence_points_before": 14, "evidence_points_after": 41}),
-        # step 6: after R-005 = before the rejected request
-        ("2026-11-28T09:02:07Z", {"type": "ranking", "step": 6,
-                                  "top": [{"hypothesis_id": "H-021", "topsis_score": 0.71, "rank": 1},
-                                          {"hypothesis_id": "H-022", "topsis_score": 0.66, "rank": 2},
-                                          {"hypothesis_id": "H-040", "topsis_score": 0.52, "rank": 3}],
-                                  "dropped_criteria": []}),
-        ("2026-11-28T09:03:12Z", {"type": "pbc_rejected", "step": 6, "entry_ids": ["GJ-2025-0099301"],
+        ("2026-11-28T09:02:06Z", _sc("H-009", "EVIDENCE_REQUESTED", "SUSPICION", 5, 14, 41)),
+        # step 6: a rejected request changes no score
+        ("2026-11-28T09:02:07Z", {"type": "ranking", "step": 6, "top": RANK_6, "dropped_criteria": []}),
+        ("2026-11-28T09:03:12Z", {"type": "pbc_rejected", "step": 6, "entry_ids": ["GJ-2025-0099103"],
                                   "http_status": 422, "code": "CLARIFICATION_REQUIRED", "reason": "no_evidence",
                                   "units": 0}),
         # step 7: before/after card for R-007
-        ("2026-11-28T09:03:13Z", {"type": "ranking", "step": 7, "top": mv_top, "dropped_criteria": []}),
-        ("2026-11-28T09:03:14Z", {"type": "request", "step": 7, "request_id": "R-007",
-                                  "entry_ids": ["GJ-2025-0099101", "GJ-2025-0099102"],
-                                  "hypothesis_ids": ["H-021", "H-022"],
-                                  "selection_reason": "Top hypothesis H-021 (TOPSIS 0.81); entries serve 2 open hypotheses on the same supplier",
-                                  "units": 2, "charged": True, "cache_hit": False, "is_control": False,
-                                  "budget_spent": 3}),
+        ("2026-11-28T09:03:13Z", {"type": "ranking", "step": 7, "top": RANK_6, "dropped_criteria": []}),
+        ("2026-11-28T09:03:14Z", _req_event(r["R-007"], 3)),
+        ("2026-11-28T09:03:14Z", _sc("H-021", "SUSPICION", "EVIDENCE_REQUESTED", 7)),
+        ("2026-11-28T09:03:14Z", _sc("H-022", "SUSPICION", "EVIDENCE_REQUESTED", 7)),
         ("2026-11-28T09:03:19Z", {"type": "documents", "step": 7, "request_id": "R-007",
-                                  "served": [{"document_id": DOC_HTML_ID, "entry_id": "GJ-2025-0099101",
-                                              "content_type": "text/html", "parsed_by": "html"}],
+                                  "served": [served(DOC_HTML_ID, "GJ-2025-0099101", "text/html", "html")],
                                   "unavailable": [{"entry_id": "GJ-2025-0099102", "status": "unavailable",
                                                    "reason": "Invoice not on file"}]}),
         ("2026-11-28T09:03:21Z", {"type": "comparison", "step": 7, "entry_id": "GJ-2025-0099101",
                                   "document_id": DOC_HTML_ID,
-                                  "fields": [{"field": "bank_account", "document_value": "…4471",
-                                              "registry_value": "…4471", "match": True,
-                                              "meaning": "supplier bank = employee payroll bank"}],
+                                  "fields": [field("bank_account", "…4471", "…4471", True,
+                                                   "supplier bank = employee payroll bank")],
                                   "evidence_ids": ["EV-014"],
                                   "roles_added": [{"person_id": "p-99901", "role": "interested_party"}]}),
-        ("2026-11-28T09:03:21Z", {"type": "state_change", "step": 7, "hypothesis_id": "H-021",
-                                  "from": "EVIDENCE_REQUESTED", "to": "SUSPICION",
-                                  "evidence_points_before": 12, "evidence_points_after": 39}),
-        ("2026-11-28T09:03:22Z", {"type": "ranking", "step": 8,
-                                  "top": [{"hypothesis_id": "H-022", "topsis_score": 0.77, "rank": 1},
-                                          {"hypothesis_id": "H-040", "topsis_score": 0.49, "rank": 2}],
-                                  "dropped_criteria": []}),
-        ("2026-11-28T09:04:00Z", {"type": "verify", "hypothesis_id": "H-009", "finding_ids": ["F-002"],
+        ("2026-11-28T09:03:21Z", _sc("H-021", "EVIDENCE_REQUESTED", "SUSPICION", 7, 12, 39)),
+        ("2026-11-28T09:03:21Z", _sc("H-022", "EVIDENCE_REQUESTED", "SUSPICION", 7, 18, 18)),
+        # step 8: control sample R-008 finds a duplicate the rule missed
+        ("2026-11-28T09:03:22Z", {"type": "ranking", "step": 8, "top": RANK_8, "dropped_criteria": []}),
+        ("2026-11-28T09:03:40Z", _req_event(r["R-008"], 4)),
+        ("2026-11-28T09:03:45Z", {"type": "documents", "step": 8, "request_id": "R-008",
+                                  "served": [served(DOC_RENT_ID, "GJ-2025-0099505", "application/pdf", "pdf_text")],
+                                  "unavailable": []}),
+        ("2026-11-28T09:03:47Z", {"type": "comparison", "step": 8, "entry_id": "GJ-2025-0099505",
+                                  "document_id": DOC_RENT_ID,
+                                  "fields": [field("invoice_no", "SP-0325", "SP-325", True,
+                                                   "same rent invoice paid again on GJ-2025-0099506")],
+                                  "evidence_ids": ["EV-060"], "roles_added": []}),
+        ("2026-11-28T09:03:47Z", _sc("H-060", "UNFLAGGED", "SUSPICION", 8, 0, 22)),
+        # step 9: before/after card for R-009
+        ("2026-11-28T09:03:48Z", {"type": "ranking", "step": 9, "top": RANK_9, "dropped_criteria": []}),
+        ("2026-11-28T09:04:02Z", _req_event(r["R-009"], 5)),
+        ("2026-11-28T09:04:02Z", _sc("H-070", "SUSPICION", "EVIDENCE_REQUESTED", 9)),
+        ("2026-11-28T09:04:07Z", {"type": "documents", "step": 9, "request_id": "R-009",
+                                  "served": [served(DOC_RECEIPT_ID, "GJ-2025-0099601", "application/pdf", "pdf_text")],
+                                  "unavailable": []}),
+        ("2026-11-28T09:04:09Z", {"type": "comparison", "step": 9, "entry_id": "GJ-2025-0099601",
+                                  "document_id": DOC_RECEIPT_ID,
+                                  "fields": [field("total", "412.00", "1412.00", False,
+                                                   "receipt total is 1,000.00 lower than the amount claimed")],
+                                  "evidence_ids": ["EV-070"],
+                                  "roles_added": [{"person_id": "p-99907", "role": "beneficiary"}]}),
+        ("2026-11-28T09:04:09Z", _sc("H-070", "EVIDENCE_REQUESTED", "SUSPICION", 9, 12, 33)),
+        # step 10: cache hit, no unit charged
+        ("2026-11-28T09:04:10Z", {"type": "ranking", "step": 10, "top": RANK_10, "dropped_criteria": []}),
+        ("2026-11-28T09:04:10Z", _req_event(r["R-010"], 5)),
+        ("2026-11-28T09:04:10Z", _sc("H-060", "SUSPICION", "EVIDENCE_REQUESTED", 10)),
+        ("2026-11-28T09:04:11Z", {"type": "documents", "step": 10, "request_id": "R-010",
+                                  "served": [served(DOC_RENT_ID, "GJ-2025-0099505", "application/pdf", "pdf_text")],
+                                  "unavailable": []}),
+        ("2026-11-28T09:04:11Z", _sc("H-060", "EVIDENCE_REQUESTED", "SUSPICION", 10, 22, 22)),
+        ("2026-11-28T09:04:12Z", {"type": "ranking", "step": 11, "top": RANK_10, "dropped_criteria": []}),
+        # verification
+        ("2026-11-28T09:05:00Z", {"type": "verify", "hypothesis_id": "H-009", "finding_ids": ["F-002"],
                                   "verification_status": "passed", "failed_checks": []}),
-        ("2026-11-28T09:04:00Z", {"type": "state_change", "hypothesis_id": "H-009", "from": "SUSPICION",
-                                  "to": "READY_FOR_REVIEW"}),
-        ("2026-11-28T09:04:01Z", {"type": "verify", "hypothesis_id": "H-021", "finding_ids": ["F-004"],
+        ("2026-11-28T09:05:00Z", _sc("H-009", "SUSPICION", "READY_FOR_REVIEW")),
+        ("2026-11-28T09:05:01Z", {"type": "verify", "hypothesis_id": "H-021", "finding_ids": ["F-004"],
                                   "verification_status": "passed", "failed_checks": []}),
-        ("2026-11-28T09:04:01Z", {"type": "state_change", "hypothesis_id": "H-021", "from": "SUSPICION",
-                                  "to": "READY_FOR_REVIEW"}),
-        # auditor review of the first verified finding (approved means sent on practice)
+        ("2026-11-28T09:05:01Z", _sc("H-021", "SUSPICION", "READY_FOR_REVIEW")),
+        ("2026-11-28T09:05:02Z", {"type": "verify", "hypothesis_id": "H-022", "finding_ids": ["F-005"],
+                                  "verification_status": "failed",
+                                  "failed_checks": ["no_cited_document_supports_scheme", "verified_loss_missing"]}),
+        ("2026-11-28T09:05:03Z", {"type": "verify", "hypothesis_id": "H-060", "finding_ids": ["F-006"],
+                                  "verification_status": "passed", "failed_checks": []}),
+        ("2026-11-28T09:05:03Z", _sc("H-060", "SUSPICION", "READY_FOR_REVIEW")),
+        ("2026-11-28T09:05:04Z", {"type": "verify", "hypothesis_id": "H-070", "finding_ids": ["F-007"],
+                                  "verification_status": "passed", "failed_checks": []}),
+        ("2026-11-28T09:05:04Z", _sc("H-070", "SUSPICION", "READY_FOR_REVIEW")),
+        # auditor review
         ("2026-11-28T09:18:40Z", {"type": "review_decision", "finding_id": "F-002", "decision": "approved",
                                   "reason": None}),
-        ("2026-11-28T09:18:40Z", {"type": "state_change", "hypothesis_id": "H-009", "from": "READY_FOR_REVIEW",
-                                  "to": "APPROVED_FOR_SUBMISSION"}),
+        ("2026-11-28T09:18:40Z", _sc("H-009", "READY_FOR_REVIEW", "APPROVED_FOR_SUBMISSION")),
         ("2026-11-28T09:18:44Z", {"type": "accusation", "finding_id": "F-002", "accusation_id": "acc_9999a002",
                                   "twofa_mode": "vonage", "twofa_verified": True, "http_status": 200,
-                                  "practice_result": {"correct": True, "found": 1, "culprits": 6, "wrong": 0,
-                                                      "entries_matched": 3, "entries_cited": 3,
-                                                      "message": "Correct: 1 of 6 culprits found, 3 of 3 cited entries match."}}),
-        ("2026-11-28T09:18:44Z", {"type": "state_change", "hypothesis_id": "H-009",
-                                  "from": "APPROVED_FOR_SUBMISSION", "to": "ACCUSED"}),
-        ("2026-11-28T09:21:30Z", {"type": "run_end", "budget_spent": 3,
-                                  "stop_reason": "all_candidates_citable_no_open_level2"}),
+                                  "practice_result": PRACTICE_RESULT}),
+        ("2026-11-28T09:18:44Z", _sc("H-009", "APPROVED_FOR_SUBMISSION", "ACCUSED")),
+        ("2026-11-28T09:20:05Z", {"type": "review_decision", "finding_id": "F-006", "decision": "rejected",
+                                  "reason": F006_REJECTION}),
+        ("2026-11-28T09:20:05Z", _sc("H-060", "READY_FOR_REVIEW", "SUSPICION")),
+        ("2026-11-28T09:21:12Z", {"type": "review_decision", "finding_id": "F-007", "decision": "approved",
+                                  "reason": None}),
+        ("2026-11-28T09:21:12Z", _sc("H-070", "READY_FOR_REVIEW", "APPROVED_FOR_SUBMISSION")),
+        # step 11: next request is rate-limited, run stops
+        ("2026-11-28T09:22:30Z", _sc("H-040", "SUSPICION", "EVIDENCE_REQUESTED", 11)),
+        ("2026-11-28T09:22:31Z", {"type": "rate_limited", "step": 11, "entry_ids": SALES_ENTRIES,
+                                  "http_status": 429, "retry_after_s": 30.0, "units": 0}),
+        ("2026-11-28T09:24:10Z", {"type": "run_end", "budget_spent": 5, "stop_reason": "rate_limited_retry_pending"}),
     ]
 
 
@@ -524,11 +739,16 @@ def build(out_dir: Path = HERE) -> None:
     out_dir = Path(out_dir)
     docs = out_dir / "documents"
     docs.mkdir(parents=True, exist_ok=True)
-    html_bytes, csv_bytes = HTML_TEXT.encode("utf-8"), CSV_TEXT.encode("utf-8")
-    (docs / DOC_HTML).write_bytes(html_bytes)
-    (docs / DOC_CSV).write_bytes(csv_bytes)
+    files = {
+        DOC_HTML: HTML_TEXT.encode("utf-8"),
+        DOC_CSV: CSV_TEXT.encode("utf-8"),
+        DOC_RECEIPT: _pdf(RECEIPT_LINES),
+        DOC_RENT: _pdf(RENT_LINES),
+    }
+    for name, data in files.items():
+        (docs / name).write_bytes(data)
 
-    snapshot = Snapshot.model_validate(build_snapshot(_sha(html_bytes), _sha(csv_bytes)))
+    snapshot = Snapshot.model_validate(build_snapshot({name: _sha(data) for name, data in files.items()}))
     problems = check_references(snapshot)
     if problems:
         raise SystemExit("golden snapshot has dangling references:\n" + "\n".join(problems))
