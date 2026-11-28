@@ -9,7 +9,7 @@ import pytest
 
 from auditclue.case_config import load_case_config
 from auditclue.ingest import open_db
-from auditclue.pipeline import run_pipeline
+from auditclue.pipeline import run_loop, run_pipeline
 from auditclue.sql import rows
 
 S2 = Path(__file__).parent / "fixtures" / "s2"
@@ -93,6 +93,7 @@ def test_hypotheses_points_are_capped_per_level(run):
         "person:p-003": (6, ["approval_over_limit", "self_approval"]),
         "person:p-004": (9, ["payroll_after_final_pay"]),
         "person:p-005": (6, ["expense_below_second_approval", "staff_paid_outside_payroll"]),
+        "person:p-007": (4, ["payroll_fixed_above_norm", "payroll_new_hire"]),  # new hire, fixed pay 2.5x the norm
         "counterparty:shadow agency": (3, ["unregistered_payee"]),
         "counterparty:declared agency": (3, ["unregistered_payee"]),
         "counterparty:quick supplier co": (2, ["fast_payment", "off_cycle_payment"]),  # two level-1 rules, capped at 2
@@ -118,17 +119,14 @@ def test_candidates_mark_keyed_only_people(run):
 
 def test_ranking_and_plan(run):
     ranking = query("SELECT hypothesis_id, rank, score FROM ranking ORDER BY rank")
-    assert [r["rank"] for r in ranking] == list(range(1, 11))
+    assert [r["rank"] for r in ranking] == list(range(1, 12))
     assert all(0.0 <= r["score"] <= 1.0 for r in ranking)
     declared_rank = next(r["rank"] for r in ranking if r["hypothesis_id"] == "counterparty:declared agency")
     shadow_rank = next(r["rank"] for r in ranking if r["hypothesis_id"] == "counterparty:shadow agency")
     assert shadow_rank < declared_rank  # same rule and points, but the declared interest lowers priority
 
     plan = query("SELECT step, entry_number, units, cached, hypotheses_served FROM request_plan ORDER BY step")
-    assert plan[:2] == [
-        {"step": 1, "entry_number": "E09", "units": 0, "cached": 1, "hypotheses_served": ["counterparty:known supplier co"]},
-        {"step": 2, "entry_number": "E22", "units": 0, "cached": 1, "hypotheses_served": ["person:p-005"]},
-    ]
+    assert [(p["entry_number"], p["cached"]) for p in plan[:4]] == [("E09", 1), ("E21", 1), ("E22", 1), ("E35", 1)]
     paid = [p for p in plan if p["units"] == 1]
     assert len(paid) == 3
     assert len({p["entry_number"] for p in plan}) == len(plan)
@@ -140,8 +138,8 @@ def test_ranking_and_plan(run):
 def test_s4_summary_and_exports(run):
     s4 = json.loads((run.path / "S4.summary.json").read_text())
     assert s4["metrics"]["plan_units"] == 3
-    assert s4["metrics"]["plan_cached_entries"] == 2
-    assert s4["exported"] == ["S4.ranking.parquet", "S4.request_plan.parquet"]
+    assert s4["metrics"]["plan_cached_entries"] == 4
+    assert s4["exported"] == ["S4.ranking.parquet", "S4.request_plan.parquet", "S4.actor_groups.parquet"]
     for stage, tables in (("S2", ["flags"]), ("S3", ["hypotheses", "hypothesis_entries", "candidates"])):
         assert json.loads((run.path / f"{stage}.summary.json").read_text())["exported"] == [f"{stage}.{t}.parquet" for t in tables]
 
@@ -155,7 +153,7 @@ def test_s5_cache_only_lists_held_documents_and_gaps(run):
         ("doc-a1", "personnel_file", 1), ("doc-a2", "payee_setup", 1), ("doc-a3", "registry_extract", 1),
         ("doc-a4", "entry_correspondence", 1), ("doc-a5", "vendor_master", 1), ("doc-a6", "payslip", 1),
         ("doc-b1", "purchase_order", 1), ("doc-b2", "supplier_invoice", 1), ("doc-b3", "payment_instruction", 1),
-        ("doc-b4", "vendor_master", 1),
+        ("doc-b4", "vendor_master", 1), ("doc-c1", "entry_change_history", 1), ("doc-c2", "entry_change_history", 1),
     ]
     assert query("SELECT entry_number, status FROM unavailable") == [{"entry_number": "E22", "status": "poor_quality"}]
     outcomes = {o["entry_number"]: o["outcome"] for o in s5["metrics"]["plan_outcomes"]}
@@ -165,7 +163,7 @@ def test_s5_cache_only_lists_held_documents_and_gaps(run):
 
 def test_s6_reads_documents_roles_and_messages(run):
     s6 = json.loads((run.path / "S6.summary.json").read_text())
-    assert s6["metrics"]["read_status"] == {"parsed": 9, "needs_reader": 1}
+    assert s6["metrics"]["read_status"] == {"parsed": 11, "needs_reader": 1}
     roles = {(r["person_id"], r["role"]) for r in query("SELECT person_id, role FROM doc_roles")}
     assert ("p-003", "Account entered on that payment by") in roles
     assert ("p-002", "Manager") in roles
@@ -193,7 +191,7 @@ def test_topsis_method_still_available(run):
     rerun = run_pipeline("practice", ("S4",), cfg=topsis_cfg)
     s4 = json.loads((rerun.path / "S4.summary.json").read_text())
     assert s4["metrics"]["method"] == "topsis"
-    assert [r["rank"] for r in query("SELECT rank FROM ranking ORDER BY rank")] == list(range(1, 11))
+    assert [r["rank"] for r in query("SELECT rank FROM ranking ORDER BY rank")] == list(range(1, 12))
 
 
 def findings():
@@ -204,7 +202,8 @@ def findings():
 def test_s7_ready_findings_need_a_document_link_and_independent_sources(run):
     f = findings()
     ready = sorted(k for k, v in f.items() if v["state"] == "READY_FOR_REVIEW")
-    assert ready == ["counterparty:known supplier co|p-002", "counterparty:quick supplier co|p-005", "counterparty:shadow agency|p-005"]
+    assert ready == ["counterparty:known supplier co|p-002", "counterparty:quick supplier co|p-005", "counterparty:shadow agency|p-005",
+                     "person:p-004|p-003", "person:p-007|p-003"]
     shadow = f["counterparty:shadow agency|p-005"]
     assert shadow["basis"] == ["interested_party"]
     assert shadow["sources"] == ["document", "registry"]
@@ -229,7 +228,7 @@ def test_s7_gate_and_checks_explain_failures(run):
 
 def test_s7_payload_is_one_accusation_per_person(run):
     s7 = json.loads((run.path / "S7.summary.json").read_text())
-    assert s7["metrics"]["ready_persons"] == ["p-002", "p-005"]
+    assert s7["metrics"]["ready_persons"] == ["p-002", "p-003", "p-005"]
     payload = next(p for p in s7["metrics"]["payloads"] if p["employee_id"] == "p-005")
     assert payload["name"] == "Dana Payee" and payload["employee_id"] == "p-005"
     assert payload["transaction_ids"] == ["E14", "E06"]
@@ -253,6 +252,7 @@ def test_s7_blocks_people_already_shown_wrong_and_scores_feedback(run):
         s7 = json.loads((rerun.path / "S7.summary.json").read_text())["metrics"]
         assert s7["feedback"]["answered_people"] == 2 and s7["feedback"]["correct_people"] == 1
         assert s7["feedback"]["wrong_people_we_would_still_send"] == ["p-005"]
+        # p-003 is answered correct in this feedback: ALREADY_FOUND, so no new draft for them
         assert [p["transaction_ids"] for p in s7["payloads"]] == [["E09", "E10", "E08"], ["E06"]]
     finally:
         (state / "team_accusations.json").unlink()
@@ -275,3 +275,102 @@ def test_s7_document_facts_and_requester_basis(run):
     # the clerk who keyed the same entries is ruled out, and the reasoning says so
     assert f["counterparty:known supplier co|p-001"]["failed_checks"] == ["responsibility: keyed the entries only"]
     assert "Others considered and not accused: Ann Clerk (p-001, preparer)" in requester["reasoning"]
+
+
+
+def test_tiers_keep_obvious_cases_and_look_alikes_out_of_the_ranking(run):
+    tiers = {r["hypothesis_id"]: r["tier"] for r in query("SELECT hypothesis_id, tier FROM ranking")}
+    assert tiers["person:p-004"] == "obvious"               # level-3 intent pattern: no ranking needed
+    assert tiers["counterparty:declared agency"] == "excluded"  # declared interest
+    assert tiers["counterparty:repair co"] == "noise"        # level-1 only
+    assert tiers["counterparty:split supplier co"] == "grey"   # level-2 rules only
+    # S4 was rerun after S7 (topsis test): the level-3 document fact moved this one from grey to obvious
+    assert tiers["counterparty:known supplier co"] == "obvious"
+    ranks = {r["hypothesis_id"]: r["rank"] for r in query("SELECT hypothesis_id, rank FROM ranking")}
+    obvious = [ranks[h] for h, t in tiers.items() if t == "obvious"]
+    grey = [ranks[h] for h, t in tiers.items() if t == "grey"]
+    assert max(obvious) < min(grey)  # obvious cases come first, whatever their score
+    assert ranks["counterparty:declared agency"] == max(ranks.values())
+    plan_tiers = {r["entry_number"]: r["tier"] for r in query("SELECT entry_number, tier FROM request_plan")}
+    assert "noise" not in plan_tiers.values() and "excluded" not in plan_tiers.values()
+
+
+def test_self_approval_inside_a_delegation_window_is_not_flagged(run):
+    s2 = json.loads((run.path / "S2.summary.json").read_text())
+    assert flagged("self_approval") == [("p-003", "E14")]  # 02-10 is outside p-003's 01-29..01-31 window
+    assert s2["metrics"]["self_approval_covered_by_delegation"] == 0
+
+
+def test_common_actor_across_cases_of_one_scheme(run):
+    groups = query("SELECT group_id, n_hypotheses, roles FROM actor_groups WHERE person_id = 'p-003'")
+    assert {"group_id": "ghost_payroll|p-003", "n_hypotheses": 2, "roles": ["doc:Changed by"]} in groups
+    f = findings()
+    for h in ("person:p-004|p-003", "person:p-007|p-003"):
+        assert f[h]["basis"] == ["common_actor"] and f[h]["state"] == "READY_FOR_REVIEW"
+    # the ghost employees themselves are not accused: no document evidence against them
+    assert f["person:p-007|p-007"]["state"] == "SUSPICION"
+    payload = next(p for p in json.loads((run.path / "S7.summary.json").read_text())["metrics"]["payloads"] if p["employee_id"] == "p-003")
+    assert payload["transaction_ids"] == ["E21", "E35", "E36"] and payload["document_ids"] == ["doc-c1", "doc-c2"]
+
+
+@pytest.mark.parametrize("method", ["hybrid_topsis_wpm", "fixed_topsis", "wpm", "vikor", "wsm", "simple"])
+def test_s4_supports_all_mcda_methods_with_reliability(run, method):
+    cfg = load_case_config("practice", S2 / "case.toml")
+    m_cfg = cfg.model_copy(update={"prioritize": {**cfg.prioritize, "method": method}})
+    rerun = run_pipeline("practice", ("S4",), cfg=m_cfg)
+    s4 = json.loads((rerun.path / "S4.summary.json").read_text())
+    assert s4["metrics"]["method"] == method
+    rows_r = query("SELECT rank, score, reliability FROM ranking ORDER BY rank")
+    assert [r["rank"] for r in rows_r] == list(range(1, 12))
+    assert all(0.0 <= r["score"] <= 1.0 for r in rows_r)
+    assert all(r["reliability"] > 0.0 for r in rows_r)
+
+
+def test_step2_loop_runs_and_writes_loop_summary(run):
+    cfg = load_case_config("practice", S2 / "case.toml")
+    loop_run, history = run_loop("practice", rounds=2, batch_size=2, cfg=cfg, live=False, skip_free=True)
+    assert loop_run.manifest["status"] == "ok"
+    assert len(history) == 1  # cache-only mode stops cleanly after round 1
+    assert (loop_run.path / "loop.summary.json").is_file()
+
+
+def test_delegated_approval_does_not_grant_control_breach_basis(tmp_path, monkeypatch):
+    """Approvals inside a person's own delegation window must not trigger approver_with_control_breach
+    even when a document names them in 'Account entered on that payment by' (practice: Clara N. Merwell)."""
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    monkeypatch.delenv("AUDIT_CLUE_ENV_FILE", raising=False)
+    case = tmp_path / "practice"
+    (case / "raw").mkdir(parents=True)
+    # Minimal ledger: p-003 self-approves a wire to Shadow Agency INSIDE their 2025-01-29..2025-01-31 delegation window
+    ledger = (
+        "Entry number,Line,Line ID,Parent line ID,Posting date,Source,Document number,Memo,Account,Debit,Credit,"
+        "Preparer,Approver,Status,Company,Company code,Preparer ID,Approver ID\n"
+        "E90,1,L-901,L-901,01/30/2025,General,E90,Wire payment - Shadow Agency per agreement,OFFICE 001,5000.00,,"
+        "Gil Ledger,Gil Ledger,posted,Example Co,EX1,p-003,p-003\n"
+        "E90,2,L-902,L-902,01/30/2025,General,E90,Wire payment - Shadow Agency per agreement,CASH 001,,5000.00,"
+        "Gil Ledger,Gil Ledger,posted,Example Co,EX1,p-003,p-003\n"
+    )
+    with gzip.open(case / "raw" / "ledger.csv.gz", "wb") as dst:
+        dst.write(ledger.encode("utf-8"))
+    shutil.copytree(S2 / "records", case / "records")
+    (case / "state").mkdir()
+    (case / "documents").mkdir()
+    (case / "state" / "pbc.jsonl").write_text(
+        json.dumps({"entry_ids": ["E90"], "units": 1, "documents": [
+            {"document_id": "doc-del1", "filename": "payee_setup-ACCT-9.html", "content_type": "text/html"}
+        ], "unavailable": []}) + "\n",
+        encoding="utf-8",
+    )
+    (case / "documents" / "doc-del1__payee_setup-ACCT-9.html").write_text(
+        "<html><body><div class='fx'>"
+        "<div class='cell'><div class='lb'>Payee name as keyed</div><div class='vl'>Shadow Agency</div></div>"
+        "<div class='cell'><div class='lb'>Account</div><div class='vl'>ACCT-9</div></div>"
+        "<div class='cell'><div class='lb'>Account entered on that payment by</div><div class='vl'>Gil Ledger (p-003)</div></div>"
+        "</div></body></html>",
+        encoding="utf-8",
+    )
+    cfg = load_case_config("practice", S2 / "case.toml")
+    run_pipeline("practice", cfg=cfg)
+    got = {f["finding_id"]: f for f in query("SELECT finding_id, basis, state FROM findings")}
+    assert got["counterparty:shadow agency|p-003"]["basis"] == []
+    assert got["counterparty:shadow agency|p-003"]["state"] == "SUSPICION"

@@ -49,6 +49,20 @@ def test_pdf_is_left_for_a_reader_not_guessed():
     assert read_html("<html></html>").fields == []
 
 
+def test_html_receipt_two_td_tables_are_parsed():
+    html = (
+        "<html><body><div class='pfoot'><table class='pfrow'><tr><td class='pf'>Synthetic</td><td></td></tr></table></div>"
+        "<table><tr><td>Receipt No.</td><td class='a'>R8034601</td></tr>"
+        "<tr><td>Date</td><td class='a'>April 5, 2025</td></tr></table>"
+        "<table><tr class='tot'><td>Tax</td><td class='a'>4.03</td></tr>"
+        "<tr class='tot grand'><td>Total</td><td class='a'>USD 71.36</td></tr></table></body></html>"
+    )
+    got = fields(read_html(html))
+    assert got[("", 0, "Receipt No.")] == "R8034601"
+    assert got[("", 0, "Total")] == "USD 71.36"
+    assert not any("Synthetic" in v for v in got.values())
+
+
 MESSAGES = [
     {"row": 0, "from": "Dana Payee (p-005)", "to": "Ann Clerk (p-001)", "date": "2025-01-19", "subject": "Claim",
      "body": "I signed the receipts myself, please pay it today."},

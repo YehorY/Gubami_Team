@@ -255,6 +255,7 @@ payment_patterns = ["ap_payment"]
 [rules.duplicate_amount]
 invoice_patterns = ["ap_invoice"]
 void_patterns = ["ap_void_duplicate"]
+refund_patterns = ["receipt_refund"]
 window_days = 30
 [rules.payroll_after_final_pay]
 payroll_patterns = ["payroll"]
@@ -273,10 +274,18 @@ credit_patterns = ["sales_credit_note"]
 year_end = "2025-12-31"   # the ledger covers FY 2025 (entries run to 2026-01-30)
 days_before = 15
 days_after = 45
+[rules.payroll_fixed_above_norm]
+payroll_patterns = ["payroll"]
+min_months = 3
+min_peers = 3
+ratio = 1.5            # at least 1.5x the median of established same-title colleagues
 [rules.expense_below_second_approval]
 claim_patterns = ["expense_claim"]
 band_share = 0.9        # claims in [0.9 x limit, limit)
 min_claims = 3          # per employee
+[rules.expense_repeated_amounts]
+claim_patterns = ["expense_claim"]
+min_repeats = 5         # repeated identical claim amounts per employee
 [rules.sales_without_shipment]
 sales_patterns = ["sales_invoice", "sales_invoice_no_rep"]
 shipment_patterns = ["inventory_cogs"]
@@ -291,15 +300,23 @@ invoice_patterns = ["ap_invoice"]
 
 # --- Prioritization (S4) -------------------------------------------------------------------------------
 [prioritize]
-method = "simple"      # "simple" (default) or "topsis"
-link_bonus = 0.25      # simple: x (1 + 0.25 x linked hypotheses)
-declared_factor = 0.5  # simple: x 0.5 when an employee declared an interest
-plan_size = 15          # entries in the dry-run request plan
-horizon = 45            # top-ranked hypotheses the plan tries to cover
-[prioritize.weights]    # equal by default; renormalized after dropping zero-variance criteria
-points = 1.0
+method = "hybrid_topsis_wpm"  # "hybrid_topsis_wpm" (default: 0% rank reversal + spike protection), "fixed_topsis", "wpm", "vikor", "wsm", "simple", "topsis"
+link_bonus = 0.25             # simple: x (1 + 0.25 x linked hypotheses)
+declared_factor = 0.5         # simple: x 0.5 when an employee declared an interest
+plan_size = 15                # entries in the dry-run request plan
+horizon = 45                  # top-ranked hypotheses the plan tries to cover
+stop_floor = 0.0              # grey-zone EV score below which hypotheses are not planned (e.g. 0.15 in live loops)
+dynamic_reliability = true    # Step 2: adjust scheme/lead reliability multiplier from held document evidence
+reliability_prior = 2.0       # Beta smoothing pseudo-count (neutral 1.0 before documents are read)
+min_reliability = 0.35
+max_reliability = 1.35
+dry_lead_factor = 0.5         # dampen leads whose held documents produced zero supporting doc facts
+partial_confirm_boost = 1.25  # boost leads with a level-2 doc fact needing confirmation
+[prioritize.weights]          # orthogonal grey-zone criteria (legacy topsis also reads sources/rules/declared)
+points = 1.5
 exposure = 1.0
-linked = 1.0
+linked = 0.8
+density = 0.9
 sources = 1.0
 rules = 1.0
 declared = 1.0
@@ -369,7 +386,29 @@ role_basis = [
   {role = "Accepted by", basis = "acceptor", schemes = ["phantom_supplier", "duplicate_payments", "fast_payment", "split_purchases", "unsupported_payment"]},
   {role = "Supplier onboarded by", basis = "onboarded_supplier", schemes = ["phantom_supplier"]},
 ]
+# Common actor: a person holding one of these roles on >= [actors] min_hypotheses cases of the scheme is responsible
+# for the scheme (practice: the HR partner behind several ghost employees was a correct accusation).
+actor_basis = [
+  {scheme = "ghost_payroll", roles = ["doc:Changed by", "doc:HR actions on the employee record:Approved by"]},
+  {scheme = "duplicate_payments", roles = ["doc:Requested by", "doc:Account entered on that payment by", "doc:Duplicate check overridden by"]},
+  {scheme = "phantom_supplier", roles = ["doc:Supplier onboarded by", "doc:Account entered on that payment by", "doc:Requested by"]},
+]
 price_tolerance = 0.2                       # PO unit price more than 20% above the item master's standard cost
 master_account_kinds = ["vendor_master"]    # supplier accounts on record (change notices are added too)
 paid_account_kinds = ["payment_instruction", "payment_confirmation", "wire_instruction"]
 max_documents = 20
+
+# --- Actor layer (S4 planning, S7 basis) ----------------------------------------------------------------
+# One scheme run by one person appears as many hypotheses; group them by the person who acted across them.
+# Never by 'preparer' (the clerk trap: practice answers show grouping by keyed entries finds the wrong people).
+[actors]
+ledger_roles = ["approver"]
+doc_roles = [
+  "Requested by", "Accepted by", "Supplier onboarded by", "Account entered on that payment by",
+  "Duplicate check overridden by", "Beneficiary account keyed manually by",
+  "Changed by", "HR actions on the employee record:Approved by", "Manager",
+]
+min_hypotheses = 2
+min_coverage = 0.6
+dominance = 1.5
+min_lift = 2.0

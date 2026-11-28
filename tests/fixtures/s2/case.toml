@@ -103,10 +103,18 @@ credit_patterns = ["sales_credit_note"]
 year_end = "2025-12-31"
 days_before = 15
 days_after = 45
+[rules.payroll_fixed_above_norm]
+payroll_patterns = ["payroll"]
+min_months = 2
+min_peers = 1
+ratio = 1.5
 [rules.expense_below_second_approval]
 claim_patterns = ["expense_claim"]
 band_share = 0.9
 min_claims = 3
+[rules.expense_repeated_amounts]
+claim_patterns = ["expense_claim"]
+min_repeats = 2
 [rules.sales_without_shipment]
 sales_patterns = ["sales_invoice"]
 shipment_patterns = ["inventory_cogs"]
@@ -166,7 +174,26 @@ role_basis = [
   {role = "Accepted by", basis = "acceptor", schemes = ["phantom_supplier", "duplicate_payments", "fast_payment", "split_purchases", "unsupported_payment"]},
   {role = "Supplier onboarded by", basis = "onboarded_supplier", schemes = ["phantom_supplier"]},
 ]
+# Common actor: a person holding one of these roles on >= [actors] min_hypotheses cases of the scheme is responsible
+# for the scheme (practice: the HR partner behind several ghost employees was a correct accusation).
+actor_basis = [
+  {scheme = "ghost_payroll", roles = ["doc:Changed by", "doc:HR actions on the employee record:Approved by"]},
+  {scheme = "duplicate_payments", roles = ["doc:Requested by", "doc:Account entered on that payment by", "doc:Duplicate check overridden by"]},
+  {scheme = "phantom_supplier", roles = ["doc:Supplier onboarded by", "doc:Account entered on that payment by", "doc:Requested by"]},
+]
 price_tolerance = 0.2                       # PO unit price more than 20% above the item master's standard cost
 master_account_kinds = ["vendor_master"]    # supplier accounts on record (change notices are added too)
 paid_account_kinds = ["payment_instruction", "payment_confirmation", "wire_instruction"]
 max_documents = 20
+
+# --- Actor layer (S4 planning, S7 basis) ----------------------------------------------------------------
+# One scheme run by one person appears as many hypotheses; group them by the person who acted across them.
+# Never by 'preparer' (the clerk trap: practice answers show grouping by keyed entries finds the wrong people).
+[actors]
+ledger_roles = ["approver"]
+doc_roles = [
+  "Requested by", "Accepted by", "Supplier onboarded by", "Account entered on that payment by",
+  "Duplicate check overridden by", "Beneficiary account keyed manually by",
+  "Changed by", "HR actions on the employee record:Approved by", "Manager",
+]
+min_hypotheses = 2

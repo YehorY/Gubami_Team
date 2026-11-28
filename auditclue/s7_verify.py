@@ -30,6 +30,7 @@ from collections import defaultdict
 from chdb import session as chs
 
 from auditclue.case_config import CaseConfig
+from auditclue.actors import build_actor_groups
 from auditclue.checks import CheckList
 from auditclue.feedback import by_person, load as load_feedback
 from auditclue.sql import quote, rows, table_exists
@@ -74,8 +75,17 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
         person_entries[r["person_id"]].add(r["entry_number"])
     staff_by_key = {" ".join(p["name"].lower().split()): pid for pid, p in persons.items()}
     feedback = by_person(load_feedback(dataset), persons)  # practice answers: person -> accusations
-    amounts = {r["entry_number"]: r["a"] for r in rows(
-        db, "SELECT entry_number, toFloat64(amount) AS a FROM entries WHERE entry_number IN (SELECT entry_number FROM hypothesis_entries)")}
+    amounts = {}
+    entry_dates = {}
+    for r in rows(db, "SELECT entry_number, toFloat64(amount) AS a, toString(posting_date) AS d FROM entries "
+                      "WHERE entry_number IN (SELECT entry_number FROM hypothesis_entries)"):
+        amounts[r["entry_number"]] = r["a"]
+        entry_dates[r["entry_number"]] = r["d"]
+    approved_entries = defaultdict(set)  # (hypothesis, person) -> entries the person approved on that hypothesis
+    for r in rows(db, "SELECT he.hypothesis_id AS h, pr.person_id AS p, he.entry_number AS e "
+                      "FROM hypothesis_entries AS he INNER JOIN person_roles AS pr ON pr.entry_number = he.entry_number "
+                      "WHERE pr.role = 'approver'"):
+        approved_entries[(r["h"], r["p"])].add(r["e"])
     docs_by_entry = defaultdict(list)
     doc_kind = {}
     for d in rows(db, "SELECT document_id, entry_number, kind FROM documents ORDER BY document_id"):
@@ -172,6 +182,23 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
             add(h, p, "supporting", "document", 2, f"{persons.get(p, {}).get('name', p)} ({p}) requested the order and accepted "
                 "the goods themselves (no segregation of duties)", field="self-acceptance")
 
+    # 2d. Common actor: the same person in a configured role across several hypotheses of one scheme
+    actor_basis = {ab["scheme"]: set(ab["roles"]) for ab in params.get("actor_basis", [])}
+    # Only a distinctive role (the person dominates it across the scheme, actors.py), and only on cases where
+    # they hold that role themselves: a rota of HR staff each touching half the cases is not a common actor.
+    for g in build_actor_groups(db, cfg):
+        allowed = actor_basis.get(g["scheme"], set()) & set(g["distinctive_roles"])
+        if not allowed:
+            continue
+        who = persons.get(g["person_id"], {}).get("name", g["person_id"])
+        doc = any(r.startswith("doc:") for r in allowed)
+        for h in g["hypotheses"]:
+            if not allowed & roles.get((h, g["person_id"]), set()):
+                continue
+            roles[(h, g["person_id"])].add(f"common_actor:{g['scheme']}")
+            add(h, g["person_id"], "supporting", "document" if doc else "history", 2,
+                f"{who} ({g['person_id']}) is the common actor of {g['scheme']}: {g['why']} (actor pattern)", field="common_actor")
+
     # 3. Gemini message signals: context only
     for m in rows(db, "SELECT document_id, entry_number, row, label, quote, persons FROM message_signals"):
         for h in entry_hyps.get(m["entry_number"], ()):
@@ -210,8 +237,18 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
         is_subject = hyp["subject_type"] == "person" and hyp["subject_id"] == p
         ruled_breach = is_subject and bool(rules_on_h & control_rules)
         documented_breach = any(r.startswith("doc:") and r[4:] in control_roles for r in rs)
-        if ("approver" in rs or is_subject) and (ruled_breach or documented_breach):
+        # Approvals inside a person's own written delegation window are authorised and never trigger a control-breach basis
+        # (practice: Clara N. Merwell self-approved a Havford Surveyors entry on 2025-11-25 inside her 25-28.11 close window).
+        p_windows = windows.get(p, [])
+        p_approved = approved_entries.get((h, p), set())
+        approved_outside_delegation = any(
+            not any(a <= entry_dates.get(e, "") <= b for a, b, _ in p_windows)
+            for e in p_approved
+        )
+        if (approved_outside_delegation or is_subject) and (ruled_breach or documented_breach):
             basis.append("approver_with_control_breach")
+        if any(r.startswith("common_actor:") and r.split(":", 1)[1] in hyp["schemes"] for r in rs):
+            basis.append("common_actor")
         for r in sorted(rs):
             rb = role_basis.get(r[4:]) if r.startswith("doc:") else None
             if rb and set(hyp["schemes"]) & set(rb["schemes"]) and rb["basis"] not in basis:
@@ -221,7 +258,7 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
         counter = [e for e in ev if e["kind"] == "counter" and e["person_id"] == p]
         sources = sorted({e["source"] for e in support if e["level"] > 0})
         points = _points({f"{e['source']}:{e['summary']}": e["level"] for e in support if e["level"] > 0})
-        whole = is_subject or "interested_party" in rs
+        whole = is_subject or "interested_party" in rs or "common_actor" in basis
         own_entries = [e for e in entries if whole or e in person_entries[p] or e in doc_entries[(h, p)]]
         tx = sorted(own_entries, key=lambda e: (e not in docs_by_entry, -amounts.get(e, 0.0), e))[:max_tx]
         person = persons[p]
@@ -419,6 +456,53 @@ def _document_facts(db: chs.Session, params: dict, entry_hyps: dict, hyps: dict)
         if missing:
             fact(t["entry_number"], "", 2, f"paid for {', '.join(missing[:6])} with no time record on the held timesheet",
                  t["document_id"], "no_time_record")
+
+    # claim_above_receipt & claim_repaid: compare claim_form total against held expense_receipt totals on the same entry
+    repaid_entries = set()
+    for r in rows(db, "SELECT document_id, entry_number, value FROM doc_fields WHERE kind = 'claim_adjustment_note' "
+                      "AND field = 'Reason'"):
+        if "repaid" in (r["value"] or "").lower() or "error" in (r["value"] or "").lower():
+            repaid_entries.add(r["entry_number"])
+            for h in entry_hyps.get(r["entry_number"], ()):
+                facts.append({"h": h, "person": hyps[h]["subject_id"] if hyps.get(h, {}).get("subject_type") == "person" else "",
+                              "kind": "counter", "source": "document", "level": 0,
+                              "summary": f"claim adjustment note records repayment ({r['value']})",
+                              "entry": r["entry_number"], "document": r["document_id"], "field": "claim_repaid"})
+
+    claim_totals = {}  # entry -> (doc_id, claimed_total, claimant_pid, n_lines)
+    for r in rows(db, "SELECT t.entry_number AS entry_number, t.document_id AS document_id, t.value AS total, "
+                      "any(p.value) AS pid, countIf(ln.field = 'Claimed') AS n_lines "
+                      "FROM doc_fields AS t "
+                      "LEFT JOIN doc_fields AS p ON p.document_id = t.document_id AND p.section = '' AND p.field = 'Person ID' "
+                      "LEFT JOIN doc_fields AS ln ON ln.document_id = t.document_id AND ln.field = 'Claimed' "
+                      "WHERE t.kind = 'claim_form' AND t.field = 'Total claimed' "
+                      "GROUP BY t.entry_number, t.document_id, t.value"):
+        val = _money(r["total"])
+        if val is not None:
+            claim_totals[r["entry_number"]] = (r["document_id"], val, r["pid"] or "", int(r["n_lines"]))
+    receipts_by_entry = defaultdict(list)  # entry -> [(doc_id, total)]
+    for r in rows(db, "SELECT entry_number, document_id, value FROM doc_fields WHERE kind = 'expense_receipt' AND field = 'Total'"):
+        val = _money(r["value"])
+        if val is not None:
+            receipts_by_entry[r["entry_number"]].append((r["document_id"], val))
+    for entry, (claim_doc, claimed, pid, n_lines) in claim_totals.items():
+        if entry in repaid_entries:
+            continue
+        recs = receipts_by_entry.get(entry, [])
+        if recs and len(recs) >= max(1, n_lines):
+            rec_sum = sum(v for _, v in recs)
+            if claimed > rec_sum + 0.01:
+                targets = set(entry_hyps.get(entry, ()))
+                if pid and f"person:{pid}" in hyps:
+                    targets.add(f"person:{pid}")
+                summary = (
+                    f"expense claim total {claimed:.2f} exceeds held receipts total {rec_sum:.2f} "
+                    f"(overclaimed by {claimed - rec_sum:.2f} across {len(recs)} receipt(s))"
+                )
+                for h in sorted(targets):
+                    facts.append({"h": h, "person": pid, "kind": "supporting", "source": "document", "level": 3,
+                                  "summary": summary, "entry": entry, "document": claim_doc, "field": "claim_above_receipt"})
+
     return [{"h": f["h"], "person": f["person"], "kind": f["kind"], "source": f["source"], "level": f["level"],
              "summary": f["summary"], "entry": f["entry"], "document": f["document"], "field": f["field"]} for f in facts]
 
@@ -468,7 +552,8 @@ def _reasoning(person: dict, pid: str, hyp: dict, basis: list[str], support: lis
     role_text = {"beneficiary": "received the payments", "interested_party": "is linked to the payee by documents",
                  "approver_with_control_breach": "approved the entries in breach of a control",
                  "requester": "requested the purchases", "acceptor": "accepted the goods",
-                 "onboarded_supplier": "brought the supplier in"}
+                 "onboarded_supplier": "brought the supplier in",
+                 "common_actor": "acted across several cases of the same scheme"}
     lines = [f"{person['name']} ({pid}), {person['title']}, {' and '.join(role_text.get(b, b) for b in basis) or 'role unclear'}"
              f" in relation to {hyp['subject_name'] or hyp['subject_id']}."]
     ledger = [e for e in support if e["source"] in ("history", "registry") and e["level"] > 0]

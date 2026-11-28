@@ -141,7 +141,12 @@ class _Html(HTMLParser):
         cells = t["row"]
         if t["kind"] == "skip" or not cells:
             return
-        if t["kind"] == "kv" or (len(cells) == 2 and cells[0][0] == "th" and cells[1][0] == "td" and not t["header"]):
+        if t["kind"] == "kv" or (
+            len(cells) == 2
+            and not t["header"]
+            and ((cells[0][0] == "th" and cells[1][0] == "td") or (cells[0][0] == "td" and cells[1][0] == "td"))
+            and cells[0][1]
+        ):
             self._add("", 0, cells[0][1], cells[1][1])
         elif t["in_head"] or (not t["header"] and all(kind == "th" for kind, _ in cells)):
             t["header"] = [text for _, text in cells]

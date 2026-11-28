@@ -134,6 +134,29 @@ def cmd_feedback(args: argparse.Namespace) -> None:
         print(" ", "correct" if a.get("correct") else "wrong  ", a.get("name"), a.get("employee_id"), f"{len(a.get('transaction_ids', []))} entries")
 
 
+def cmd_loop(args: argparse.Namespace) -> None:
+    from auditclue.checks import InvariantError
+    from auditclue.pipeline import run_loop
+
+    try:
+        run, history = run_loop(
+            args.dataset,
+            rounds=args.rounds,
+            batch_size=args.batch_size,
+            live=args.live,
+            skip_free=args.skip_free,
+        )
+    except InvariantError as exc:
+        print("FAILED", exc)
+        raise SystemExit(1) from None
+    print("loop run", run.run_id, run.manifest["status"], run.path)
+    for r in history:
+        print(
+            f"  round {r['round']}: planned={r['planned_units']} spent={r['units_spent']} "
+            f"held={r['entries_held']} ready={r['ready_for_review']} ({', '.join(r['ready_persons']) or 'none'})"
+        )
+
+
 def cmd_serve(args: argparse.Namespace) -> None:
     import uvicorn
 
@@ -179,6 +202,13 @@ def main(argv: list[str] | None = None) -> None:
     feedback_parser = commands.add_parser("feedback", help="fetch the team's accusations and answers (read-only) for S7")
     feedback_parser.add_argument("dataset", choices=DATASETS)
     feedback_parser.set_defaults(func=cmd_feedback)
+    loop_parser = commands.add_parser("loop", help="iterative Step-2 cycle: S0-S3 once, then repeat S4->S5->S6->S7 by batch")
+    loop_parser.add_argument("dataset", choices=DATASETS)
+    loop_parser.add_argument("--rounds", type=int, default=3, help="max buy->read->rerank rounds (default: 3)")
+    loop_parser.add_argument("--batch-size", type=int, default=5, help="entries per round (default: 5)")
+    loop_parser.add_argument("--live", action="store_true", help="S5 buys planned entries (metered; capped by [acquire] unit_cap)")
+    loop_parser.add_argument("--skip-free", action="store_true", help="reuse existing S0-S3 tables in chDB")
+    loop_parser.set_defaults(func=cmd_loop)
     serve_parser = commands.add_parser("serve", help="serve the read-only API")
     serve_parser.add_argument("--host", default="127.0.0.1")
     serve_parser.add_argument("--port", type=int, default=8000)

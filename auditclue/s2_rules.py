@@ -54,10 +54,44 @@ class Rule:
     needs_params: tuple[str, ...] = ()
 
 
+def _self_approved() -> str:
+    return ("SELECT entry_number AS en, preparer_id AS approver, posting_date AS d FROM entries "
+            "WHERE preparer_id != '' AND preparer_id = approver_id")
+
+
 def _self_approval(cfg, db):
+    """Preparer approved their own entry. Entries inside a written delegation to that person are not flagged
+    (practice feedback: self-approval under the period-end / standing journal delegation was a look-alike);
+    set `exclude_delegated = false` in [rules.self_approval] to flag them anyway."""
+    if not cfg.rule("self_approval").get("exclude_delegated", True):
+        return f"SELECT en AS entry_number, approver AS subject_id, 'preparer approved their own entry' AS detail FROM ({_self_approved()})"
     return (
-        "SELECT entry_number, preparer_id AS subject_id, 'preparer approved their own entry' AS detail "
-        "FROM entries WHERE preparer_id != '' AND preparer_id = approver_id"
+        "SELECT s.en AS entry_number, s.approver AS subject_id, "
+        "'preparer approved their own entry, outside any delegation window' AS detail "
+        f"FROM ({_self_approved()}) AS s WHERE s.en NOT IN ("
+        f"SELECT s2.en FROM ({_self_approved()}) AS s2 INNER JOIN ({_delegations(db)}) AS dl ON dl.to_id = s2.approver "
+        "WHERE s2.d BETWEEN dl.d1 AND dl.d2)"
+    )
+
+
+def _payroll_fixed_above_norm(cfg, db):
+    """New hires paid the same amount every month, well above established colleagues with the same title
+    (practice: exactly the two ghost employees behind a correct accusation). Norm = median monthly pay of
+    colleagues paid since the ledger's first payroll month."""
+    p = cfg.rule("payroll_fixed_above_norm")
+    return (
+        f"WITH pr AS ({_parties('payroll_patterns', cfg, 'payroll_fixed_above_norm')}), "
+        "first AS (SELECT min(ref) AS m FROM pr), "
+        "emp AS (SELECT n, min(ref) AS start, uniqExact(a) AS amounts, count() AS months, avg(toFloat64(a)) AS pay FROM pr GROUP BY n), "
+        "norm AS (SELECT ps.title AS title, median(emp.pay) AS med, count() AS peers FROM emp "
+        "  INNER JOIN persons AS ps ON ps.employee_no = emp.n WHERE emp.start = (SELECT m FROM first) GROUP BY ps.title) "
+        f"SELECT pr.en AS entry_number, {_person_of_employee_no('pr.n')} AS subject_id, "
+        "concat('fixed pay ', toString(round(emp.pay, 2)), ' every month since ', emp.start, ', ', "
+        "toString(round(emp.pay / norm.med, 2)), 'x the median of ', toString(norm.peers), ' ', norm.title, ' colleagues') AS detail "
+        "FROM pr INNER JOIN emp ON emp.n = pr.n INNER JOIN persons AS ps ON ps.employee_no = pr.n "
+        "INNER JOIN norm ON norm.title = ps.title "
+        f"WHERE emp.start > (SELECT m FROM first) AND emp.amounts = 1 AND emp.months >= {int(p['min_months'])} "
+        f"AND norm.peers >= {int(p['min_peers'])} AND emp.pay >= norm.med * {float(p['ratio'])}"
     )
 
 
@@ -130,9 +164,9 @@ def _payment_without_invoice(cfg, db):
 
 def _duplicate_amount(cfg, db):
     p = cfg.rule("duplicate_amount")
-    void = p.get("void_patterns", [])
-    voided = (
-        f"SELECT subject_key, invoice FROM entry_parties WHERE pattern_id IN {_in(void)}" if void
+    excluded_patterns = list(p.get("void_patterns", [])) + list(p.get("refund_patterns", []))
+    excluded = (
+        f"SELECT subject_key, invoice FROM entry_parties WHERE pattern_id IN {_in(excluded_patterns)}" if excluded_patterns
         else "SELECT '' AS subject_key, '' AS invoice WHERE 0"
     )
     return (
@@ -142,7 +176,7 @@ def _duplicate_amount(cfg, db):
         "toString(abs(dateDiff('day', x.d, y.d)))) AS detail "
         "FROM ap AS x INNER JOIN ap AS y ON x.k = y.k AND x.a = y.a "
         f"WHERE x.en != y.en AND abs(dateDiff('day', x.d, y.d)) <= {int(p['window_days'])} "
-        f"AND (x.k, x.i) NOT IN ({voided}) AND (y.k, y.i) NOT IN ({voided})"
+        f"AND (x.k, x.i) NOT IN ({excluded}) AND (y.k, y.i) NOT IN ({excluded})"
     )
 
 
@@ -184,6 +218,24 @@ def _expense_below_second_approval(cfg, db):
         f"SELECT c.en AS entry_number, {_person_of_employee_no('c.n')} AS subject_id, "
         f"format('claim {{}} just below the second-approval limit {limit}', toString(c.a)) AS detail "
         f"FROM c INNER JOIN b ON c.n = b.n LEFT ANY JOIN persons AS ps ON ps.employee_no = c.n WHERE {band}"
+    )
+
+
+def _expense_repeated_amounts(cfg, db):
+    """Employees submitting repeated identical expense claim amounts (review finding: Leslie K. Dunman
+    had 46 repeated amounts across 103 claims). Flags the repeated-amount claims once repeats >= min_repeats."""
+    p = cfg.rule("expense_repeated_amounts")
+    least = int(p["min_repeats"])
+    return (
+        f"WITH c AS ({_parties('claim_patterns', cfg, 'expense_repeated_amounts')}), "
+        "emp AS (SELECT n, count() - uniqExact(a) AS repeats, count() AS total FROM c GROUP BY n HAVING repeats >= "
+        f"{least}), "
+        "dup_amt AS (SELECT n, a, count() AS k FROM c GROUP BY n, a HAVING k >= 2) "
+        f"SELECT c.en AS entry_number, {_person_of_employee_no('c.n')} AS subject_id, "
+        "concat('repeated claim amount ', toString(c.a), ' (', toString(dup_amt.k), 'x; ', "
+        "toString(emp.repeats), ' repeated claims of ', toString(emp.total), ' total)') AS detail "
+        "FROM c INNER JOIN emp ON emp.n = c.n INNER JOIN dup_amt ON dup_amt.n = c.n AND dup_amt.a = c.a "
+        "LEFT ANY JOIN persons AS ps ON ps.employee_no = c.n"
     )
 
 
@@ -229,9 +281,9 @@ def _off_cycle_payment(cfg, db):
 
 
 def _split_purchases(cfg, db):
-    """Invoices from one supplier, approved by one person within a window, each below that approver's limit
-    but together at or above it (portal: "several orders just below an approval threshold, same supplier,
-    same week"). Windows are fixed calendar buckets of `window_days`, so a cluster split by a boundary is missed."""
+    """Invoices from one supplier, approved by one person within a rolling `window_days` window, each below
+    that approver's limit (and >= `min_share` x limit) but together at or above it (portal: "several orders
+    just below an approval threshold, same supplier, same week")."""
     p = cfg.rule("split_purchases")
     days, least = int(p["window_days"]), int(p.get("min_invoices", 2))
     share = float(p.get("min_share", 0.0))  # each invoice at least this share of the limit ("just below" it)
@@ -241,10 +293,14 @@ def _split_purchases(cfg, db):
         f"  FROM ({ap}) AS x INNER JOIN entries AS e ON e.entry_number = x.en WHERE e.approver_id != ''), "
         "lim AS (SELECT person_id, toFloat64OrNull(approval_limit) AS l FROM persons "
         "  WHERE isNotNull(toFloat64OrNull(approval_limit)) AND toFloat64OrNull(approval_limit) > 0), "
-        f"g AS (SELECT ap.k AS k, ap.appr AS appr, toStartOfInterval(ap.d, INTERVAL {days} DAY) AS w, any(lim.l) AS l, "
-        "  count() AS n, sum(ap.amt) AS total, max(ap.amt) AS biggest, min(ap.amt) AS smallest, groupArray(ap.en) AS ens "
-        f"  FROM ap INNER JOIN lim ON lim.person_id = ap.appr GROUP BY k, appr, w "
-        f"  HAVING n >= {least} AND biggest < l AND total >= l AND smallest >= l * {share}) "
+        f"base AS (SELECT ap.en AS en, ap.k AS k, ap.appr AS appr, ap.d AS d, ap.amt AS amt, lim.l AS l "
+        f"  FROM ap INNER JOIN lim ON lim.person_id = ap.appr WHERE ap.amt < lim.l AND ap.amt >= lim.l * {share}), "
+        "anchors AS (SELECT DISTINCT k, appr, d, l FROM base), "
+        f"g AS (SELECT a.k AS k, a.appr AS appr, a.d AS w, any(a.l) AS l, "
+        "  uniqExact(b.en) AS n, sum(b.amt) AS total, groupUniqArray(b.en) AS ens "
+        f"  FROM anchors AS a INNER JOIN base AS b ON b.k = a.k AND b.appr = a.appr "
+        f"  AND b.d >= a.d AND b.d <= a.d + {days} GROUP BY a.k, a.appr, a.d "
+        f"  HAVING n >= {least} AND total >= l) "
         "SELECT arrayJoin(g.ens) AS entry_number, g.k AS subject_id, "
         f"concat(toString(g.n), ' invoices within {days} days total ', toString(round(g.total, 2)), "
         "', each below approver ', g.appr, ' limit ', toString(g.l)) AS detail FROM g"
@@ -288,8 +344,12 @@ RULES = (
          needs_params=("payroll_patterns", "final_markers")),
     Rule("payroll_new_hire", "ghost_payroll", 1, "history", "person", _payroll_new_hire,
          needs_params=("payroll_patterns", "final_markers")),
+    Rule("payroll_fixed_above_norm", "ghost_payroll", 2, "history", "person", _payroll_fixed_above_norm, ("persons",),
+         needs_params=("payroll_patterns", "min_months", "min_peers", "ratio")),
     Rule("expense_below_second_approval", "expense_claims", 2, "history", "person", _expense_below_second_approval,
          needs_policies=("expense_second_approval_from",), needs_params=("claim_patterns", "band_share", "min_claims")),
+    Rule("expense_repeated_amounts", "expense_claims", 2, "history", "person", _expense_repeated_amounts,
+         needs_params=("claim_patterns", "min_repeats")),
     Rule("sales_without_shipment", "revenue_without_shipment", 1, "history", "counterparty", _sales_without_shipment,
          needs_policies=("goods_revenue_on_shipment",), needs_params=("sales_patterns", "shipment_patterns", "goods_account_like")),
     Rule("staff_paid_outside_payroll", "staff_payment", 2, "registry", "person", _staff_paid_outside_payroll, ("subjects",)),
@@ -350,6 +410,11 @@ def run_rules(db: chs.Session, cfg: CaseConfig) -> dict:
             "ON dl.to_id = o2.approver WHERE o2.d BETWEEN dl.d1 AND dl.d2",
         )[0]["n"]
         summary["metrics"]["over_limit_covered_by_delegation"] = covered
+        summary["metrics"]["self_approval_covered_by_delegation"] = rows(
+            db,
+            f"SELECT count() AS n FROM ({_self_approved()}) AS s2 INNER JOIN ({_delegations(db)}) AS dl ON dl.to_id = s2.approver "
+            "WHERE s2.d BETWEEN dl.d1 AND dl.d2",
+        )[0]["n"]
 
     total = rows(db, "SELECT count() AS flags, uniqExact(flag_key) AS keys FROM flags")[0]
     dangling = rows(db, "SELECT count() AS n FROM flags LEFT ANTI JOIN entries ON flags.entry_number = entries.entry_number")[0]["n"]

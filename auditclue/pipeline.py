@@ -15,6 +15,9 @@ the run at that stage with the summary recorded.
 
 from collections.abc import Callable
 
+import json
+
+import numpy as np
 from chdb import session as chs
 
 from auditclue.case_config import CaseConfig, load_case_config
@@ -79,3 +82,101 @@ def run_pipeline(dataset: str, stages: tuple[str, ...] = STAGES, cfg: CaseConfig
         raise
     run.finish("ok")
     return run
+
+
+def run_loop(
+    dataset: str,
+    *,
+    rounds: int = 3,
+    batch_size: int = 5,
+    cfg: CaseConfig | None = None,
+    live: bool = False,
+    skip_free: bool = False,
+) -> tuple[Run, list[dict]]:
+    """Iterative Step-2 loop: run free stages (S0-S3), then repeat (S4 plan -> S5 buy batch -> S6 read -> S7 verify).
+
+    Reference bounds fitted on round 1 are frozen and reused across all later rounds so fixed-reference MCDA
+    scores remain strictly comparable (0% rank reversal, valid stop_floor) as dynamic reliability updates.
+    Stops early when a round buys zero new entries (cache-only mode runs 1 round), unit cap is reached,
+    or no planned units remain.
+    """
+    if rounds < 1:
+        raise ValueError("rounds must be >= 1")
+    cfg = cfg if cfg is not None else load_case_config(dataset)
+    free_stages = () if skip_free else ("S0", "S1", "S2", "S3")
+    run = Run(dataset, cfg.config_hash, [*free_stages, "S4", "S5", "S6", "S7"])
+    history: list[dict] = []
+    frozen_bounds: tuple[np.ndarray, np.ndarray] | None = None
+    current = None
+    try:
+        for stage in free_stages:
+            current = stage
+            if stage == "S0":
+                loaded = ingest(dataset)
+                db = open_db(dataset)
+                try:
+                    run.write_summary("S0", check_ingest(db, dataset, loaded))
+                finally:
+                    db.close()
+                continue
+            function, tables = DB_STAGES[stage]
+            db = open_db(dataset)
+            try:
+                summary = function(db, cfg, dataset, live)
+                summary["exported"] = [run.export_table(db, stage, table) for table in tables]
+                run.write_summary(stage, summary)
+            finally:
+                db.close()
+
+        for rd in range(1, rounds + 1):
+            db = open_db(dataset)
+            try:
+                current = f"R{rd}:S4"
+                s4 = s4_prioritize.prioritize(db, cfg, dataset, plan_size_override=batch_size, reference_bounds=frozen_bounds)
+                if frozen_bounds is None and s4["metrics"].get("reference_bounds") is not None:
+                    lo, hi = s4["metrics"]["reference_bounds"]
+                    frozen_bounds = (np.array(lo, dtype=float), np.array(hi, dtype=float))
+                s4["exported"] = [run.export_table(db, "S4", t) for t in s4_prioritize.OUTPUT_TABLES]
+                run.write_summary("S4", s4)
+
+                current = f"R{rd}:S5"
+                s5 = s5_acquire.acquire(db, cfg, dataset, live)
+                s5["exported"] = [run.export_table(db, "S5", t) for t in s5_acquire.OUTPUT_TABLES]
+                run.write_summary("S5", s5)
+
+                current = f"R{rd}:S6"
+                s6 = s6_read.read_documents(db, cfg, dataset)
+                s6["exported"] = [run.export_table(db, "S6", t) for t in s6_read.OUTPUT_TABLES]
+                run.write_summary("S6", s6)
+
+                current = f"R{rd}:S7"
+                s7 = s7_verify.verify(db, cfg, dataset)
+                s7["exported"] = [run.export_table(db, "S7", t) for t in s7_verify.OUTPUT_TABLES]
+                run.write_summary("S7", s7)
+            finally:
+                db.close()
+
+            spent = int(s5["metrics"]["units_spent_this_run"])
+            planned = int(s4["metrics"]["plan_units"])
+            rec = {
+                "round": rd,
+                "planned_units": planned,
+                "units_spent": spent,
+                "entries_held": int(s5["metrics"]["entries_held"]),
+                "ready_for_review": int(s7["metrics"]["ready_for_review"]),
+                "ready_persons": s7["metrics"]["ready_persons"],
+                "reliability_by_scheme": s4["metrics"]["reliability_by_scheme"],
+            }
+            history.append(rec)
+            if not live or planned == 0 or spent == 0:
+                break
+        (run.path / "loop.summary.json").write_text(json.dumps({"rounds": history}, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    except InvariantError as exc:
+        run.write_summary(exc.stage, exc.summary)
+        run.finish("failed", str(exc))
+        raise
+    except Exception as exc:
+        run.finish("failed", f"{current}: {type(exc).__name__}: {exc}")
+        raise
+    run.finish("ok")
+    return run, history

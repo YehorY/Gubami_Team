@@ -1,32 +1,58 @@
-"""S4 prioritize: rank hypotheses, then plan which entries to request (dry run).
+"""S4 prioritize: sort hypotheses into tiers, rank the grey zone, apply dynamic reliability, and plan entries.
 
-Two ranking methods, chosen by `[prioritize] method`: "simple" (default; points x log exposure with a
-link bonus and a declared-interest discount) or "topsis" (guarded TOPSIS over all six criteria).
+Multi-criteria ranking belongs to the grey zone only; obvious cases and known look-alikes are decided by rule:
 
-Ranking criteria (all from S3): points, log exposure, linked hypotheses (entries shared with other
-hypotheses), independent sources, distinct rules, and declared interest (a cost: likely a look-alike).
+    obvious   an intent pattern (level-3 rule) or a level-3 document fact, and no counter-evidence:
+              buy first, one entry each, no ranking needed
+    actor     groups of hypotheses of one scheme around one person who acted across them (actors.py):
+              one entry per group instead of one per hypothesis
+    grey      control violations (level 2) without intent or documents: ranked strictly inside the grey
+              zone by `[prioritize] method` ("hybrid_topsis_wpm" by default, or "fixed_topsis", "wpm",
+              "vikor", "wsm", "simple", "topsis"), multiplied by dynamic reliability (`EV = reliability x U_MCDA`)
+    noise     level-1 oddities only: not planned
+    excluded  declared interest, counter-evidence (delegation, household) or only clerks involved: not planned
 
-The request plan is coverage-first. Every accusation must cite a document of ours, and a PBC response
-also carries the records of the people and companies involved, so one entry can serve several hypotheses.
-Walking the ranking, each not-yet-covered hypothesis gets the entry that serves the most uncovered
-hypotheses within the planning horizon (ties: more flags, then larger amount). Entries the team already
-holds (the PBC log) cover hypotheses for free. Nothing is sent: S5 executes the plan.
+Grey-zone orthogonal criteria (tier leakage and collinear duplicates removed):
+    points    capped rule evidence strength
+    exposure  log1p(exposure) materiality
+    linked    log1p(linked) multi-hypothesis leverage
+    density   log1p(flags) repeat / volume signal
+
+Dynamic reliability (Step 2): updated from held document evidence across rounds (scheme yield via Beta
+smoothing + per-hypothesis dampening for dry leads / boost for level-2 partial document confirmations).
+Multiplied outside MCDA so high exposure or links can never compensate for low reliability.
+
+The plan is coverage-first over units (obvious hypotheses, actor groups, grey hypotheses above stop_floor):
+free entries already in the PBC log first, then for each unit in tier order the entry that serves the most
+uncovered units. Nothing is sent: S5 executes the plan.
 """
 
 import math
+from collections import defaultdict
 
 import numpy as np
 from chdb import session as chs
 
+from auditclue.actors import build_actor_groups
 from auditclue.case_config import CaseConfig
 from auditclue.checks import CheckList
 from auditclue.config import Settings
+from auditclue.feedback import by_person, load as load_feedback
 from auditclue.pbc import PbcGateway
-from auditclue.sql import quote, rows
-from auditclue.topsis import TopsisResult, topsis
+from auditclue.sql import quote, rows, table_exists
+from auditclue.topsis import MCDA_METHODS, TopsisResult, fit_reference_bounds
 
-OUTPUT_TABLES = ("ranking", "request_plan")
-CRITERIA = {  # name -> benefit (True) or cost (False)
+OUTPUT_TABLES = ("ranking", "request_plan", "actor_groups")
+TIER_ORDER = {"obvious": 0, "actor": 1, "grey": 2, "noise": 3, "excluded": 4}
+# Orthogonal grey-zone criteria (benefit = True for all; declared is a tier filter, sources/rules duplicate points)
+GREY_CRITERIA = {
+    "points": True,
+    "exposure": True,
+    "linked": True,
+    "density": True,
+}
+# Legacy 6-criterion set kept for `method = "topsis"` / `method = "simple"` backwards compatibility
+CRITERIA = {
     "points": True,
     "exposure": True,
     "linked": True,
@@ -57,84 +83,280 @@ def _held_entries(dataset: str) -> set[str]:
     return {entry_id for line in gateway.log() for entry_id in line["entry_ids"]}
 
 
-def prioritize(db: chs.Session, cfg: CaseConfig, dataset: str) -> dict:
+def _tiers(db: chs.Session, hyps: list[dict]) -> dict[str, str]:
+    """Tier per hypothesis from S3 (and from S7 evidence when an earlier round left it)."""
+    keyed = {r["hypothesis_id"] for r in rows(db, "SELECT hypothesis_id FROM candidates GROUP BY hypothesis_id HAVING min(keyed_only) = 1")}
+    counter, doc3 = set(), set()
+    if table_exists(db, "evidence"):
+        counter = {r["hypothesis_id"] for r in rows(db, "SELECT DISTINCT hypothesis_id FROM evidence WHERE kind = 'counter'")}
+        doc3 = {r["hypothesis_id"] for r in rows(db, "SELECT DISTINCT hypothesis_id FROM evidence WHERE kind = 'supporting' "
+                                                      "AND source = 'document' AND level >= 3")}
+    tiers = {}
+    for h in hyps:
+        hid = h["hypothesis_id"]
+        if h["declared"] or hid in keyed or hid in counter:
+            tiers[hid] = "excluded"
+        elif h["l3_rules"] > 0 or hid in doc3:
+            tiers[hid] = "obvious"
+        elif h["l2_rules"] > 0:
+            tiers[hid] = "grey"
+        else:
+            tiers[hid] = "noise"
+    return tiers
+
+
+def _dynamic_reliability(
+    db: chs.Session,
+    hyps: list[dict],
+    held: set[str],
+    params: dict,
+) -> tuple[dict[str, float], dict[str, dict]]:
+    """Compute per-hypothesis dynamic reliability multiplier from held documents & S7 evidence (Step 2).
+
+    - Before any documents are read (or when `dynamic_reliability = false`), every hypothesis gets 1.0.
+    - For each scheme with inspected hypotheses (at least one held entry):
+      Beta-smoothed yield = (prior + confirmed) / (2 * prior + inspected), mapped relative to prior 0.5
+      so a scheme yielding document confirmations rises (up to `max_reliability`) and a scheme yielding
+      dry/cleared leads drops (down to `min_reliability`).
+    - Per-hypothesis adjustment:
+      * already has held document(s) with level-2 supporting doc fact -> boost (`partial_boost`, e.g. 1.25)
+      * already has held document(s) with zero supporting doc facts and no gap -> dampen (`dry_factor`, e.g. 0.5)
+    """
+    if not params.get("dynamic_reliability", True) or not held or not table_exists(db, "evidence"):
+        return {h["hypothesis_id"]: 1.0 for h in hyps}, {}
+
+    prior = float(params.get("reliability_prior", 2.0))
+    r_min = float(params.get("min_reliability", 0.35))
+    r_max = float(params.get("max_reliability", 1.35))
+    dry_factor = float(params.get("dry_lead_factor", 0.5))
+    partial_boost = float(params.get("partial_confirm_boost", 1.25))
+
+    # Which hypotheses have at least one held entry
+    held_list = "(" + (", ".join(quote(e) for e in sorted(held)) or "''") + ")"
+    inspected_hyps = {r["hypothesis_id"] for r in rows(
+        db, f"SELECT DISTINCT hypothesis_id FROM hypothesis_entries WHERE entry_number IN {held_list}")}
+    if not inspected_hyps:
+        return {h["hypothesis_id"]: 1.0 for h in hyps}, {}
+
+    doc_max_level: dict[str, int] = defaultdict(int)
+    has_counter: set[str] = set()
+    has_gap: set[str] = set()
+    for r in rows(db, "SELECT hypothesis_id, kind, source, max(level) AS lvl FROM evidence GROUP BY hypothesis_id, kind, source"):
+        hid = r["hypothesis_id"]
+        if r["kind"] == "counter":
+            has_counter.add(hid)
+        elif r["kind"] == "gap":
+            has_gap.add(hid)
+        elif r["kind"] == "supporting" and r["source"] == "document":
+            doc_max_level[hid] = max(doc_max_level[hid], int(r["lvl"]))
+
+    # Scheme-level empirical reliability from inspected hypotheses
+    scheme_inspected: dict[str, int] = defaultdict(int)
+    scheme_confirmed: dict[str, int] = defaultdict(int)
+    for h in hyps:
+        hid = h["hypothesis_id"]
+        if hid not in inspected_hyps:
+            continue
+        confirmed = doc_max_level[hid] >= 2 and hid not in has_counter
+        for sch in h["schemes"]:
+            scheme_inspected[sch] += 1
+            if confirmed:
+                scheme_confirmed[sch] += 1
+
+    scheme_rel: dict[str, float] = {}
+    scheme_stats: dict[str, dict] = {}
+    for sch, n in scheme_inspected.items():
+        k = scheme_confirmed[sch]
+        # Empirical rate in (0, 1); prior 0.5 maps to multiplier 1.0
+        rate = (prior + k) / (2.0 * prior + n)
+        mult = max(r_min, min(r_max, 2.0 * rate))
+        scheme_rel[sch] = round(mult, 4)
+        scheme_stats[sch] = {"inspected": n, "confirmed": k, "multiplier": scheme_rel[sch]}
+
+    rel: dict[str, float] = {}
+    for h in hyps:
+        hid = h["hypothesis_id"]
+        mults = [scheme_rel[s] for s in h["schemes"] if s in scheme_rel]
+        base = sum(mults) / len(mults) if mults else 1.0
+        if hid in inspected_hyps:
+            if doc_max_level[hid] >= 2 and hid not in has_counter:
+                base *= partial_boost
+            elif doc_max_level[hid] == 0 and hid not in has_gap:
+                base *= dry_factor
+        rel[hid] = round(max(r_min, min(r_max, base)), 4)
+    return rel, scheme_stats
+
+
+def _score_hypotheses(
+    hyps: list[dict],
+    tiers: dict[str, str],
+    reliability: dict[str, float],
+    params: dict,
+    bounds: tuple[np.ndarray, np.ndarray] | None = None,
+) -> tuple[dict[str, float], TopsisResult, tuple[np.ndarray, np.ndarray] | None]:
+    """Score hypotheses. Fixed-reference MCDA runs strictly on the grey zone; simple/legacy topsis keep full compatibility."""
+    method = str(params.get("method", "hybrid_topsis_wpm"))
+    cfg_weights = params.get("weights", {})
+    r_max = max(1.0, float(params.get("max_reliability", 1.35)))
+
+    if method in ("simple", "topsis"):
+        weights = {name: float(cfg_weights.get(name, 1.0)) for name in CRITERIA}
+        matrix = np.array(
+            [[h["points"], math.log1p(max(h["exposure"], 0.0)), h["linked"], h["sources"], h["rules"], h["declared"]] for h in hyps],
+            dtype=float,
+        )
+        fallback = matrix[:, 0] * matrix[:, 1]
+        if method == "simple":
+            result = simple_score(matrix, float(params.get("link_bonus", 0.25)), float(params.get("declared_factor", 0.5)))
+        else:
+            result = MCDA_METHODS["topsis"](matrix, list(CRITERIA), weights, CRITERIA, fallback)
+        scores = {h["hypothesis_id"]: float(min(1.0, max(0.0, result.scores[i] * (reliability[h["hypothesis_id"]] / r_max))))
+                  for i, h in enumerate(hyps)}
+        return scores, result, None
+
+    if method not in MCDA_METHODS:
+        raise ValueError(f"unknown prioritize.method {method!r}; expected one of {['simple', *MCDA_METHODS]}")
+
+    # Strictly isolate MCDA to grey-zone hypotheses over orthogonal features
+    default_w = {"points": 1.5, "exposure": 1.0, "linked": 0.8, "density": 0.9}
+    weights = {name: float(cfg_weights.get(name, default_w[name])) for name in GREY_CRITERIA}
+    grey_hyps = [h for h in hyps if tiers[h["hypothesis_id"]] == "grey"]
+    names = list(GREY_CRITERIA)
+
+    if not grey_hyps:
+        # No grey hypotheses: deterministic tie-break score for non-grey tiers
+        scores = {h["hypothesis_id"]: 1.0 if tiers[h["hypothesis_id"]] == "obvious" else 0.0 for h in hyps}
+        return scores, TopsisResult(np.zeros(0), names, [], method), bounds
+
+    g_matrix = np.array(
+        [[h["points"], math.log1p(max(h["exposure"], 0.0)), math.log1p(h["linked"]), math.log1p(h["flags"])] for h in grey_hyps],
+        dtype=float,
+    )
+    if bounds is None:
+        # Domain bounds on discrete L2 points (3..6 in grey zone) avoid collapsing when all grey cases share 3 pts
+        domain = {"points": (3.0, max(6.0, float(g_matrix[:, 0].max())))} if np.ptp(g_matrix[:, 0]) > 0 else None
+        bounds = fit_reference_bounds(g_matrix, names, domain_bounds=domain)
+    fallback = g_matrix[:, 0] * g_matrix[:, 1]
+    result = MCDA_METHODS[method](g_matrix, names, weights, GREY_CRITERIA, fallback, bounds=bounds)
+
+    # Apply dynamic reliability outside MCDA core (EV = (reliability / r_max) * U_MCDA), preserving [0, 1] without saturation
+    scores: dict[str, float] = {}
+    for i, h in enumerate(grey_hyps):
+        hid = h["hypothesis_id"]
+        scores[hid] = float(min(1.0, max(0.0, result.scores[i] * (reliability[hid] / r_max))))
+    # Non-grey tiers are ordered by TIER_ORDER first; give clean deterministic scores in [0, 1]
+    max_exp = max((math.log1p(max(h["exposure"], 0.0)) for h in hyps), default=1.0) or 1.0
+    for h in hyps:
+        hid = h["hypothesis_id"]
+        if hid in scores:
+            continue
+        t = tiers[hid]
+        if t == "obvious":
+            scores[hid] = round(min(1.0, 0.8 + 0.2 * math.log1p(max(h["exposure"], 0.0)) / max_exp), 6)
+        elif t == "noise":
+            scores[hid] = round(0.2 * math.log1p(max(h["exposure"], 0.0)) / max_exp, 6)
+        else:  # excluded
+            scores[hid] = 0.0
+    return scores, result, bounds
+
+
+def prioritize(
+    db: chs.Session,
+    cfg: CaseConfig,
+    dataset: str,
+    *,
+    plan_size_override: int | None = None,
+    reference_bounds: tuple[np.ndarray, np.ndarray] | None = None,
+) -> dict:
     checks = CheckList("S4")
     summary: dict = {"status": "running", "tables": {}, "metrics": {}}
     params = cfg.prioritize
-    weights = {name: float(params.get("weights", {}).get(name, 1.0)) for name in CRITERIA}
-    plan_size = int(params.get("plan_size", 15))
+    plan_size = int(plan_size_override if plan_size_override is not None else params.get("plan_size", 15))
     horizon = int(params.get("horizon", 3 * plan_size))
+    stop_floor = float(params.get("stop_floor", 0.0))
 
     hyps = rows(
         db,
         "SELECT hypothesis_id, subject_name, points, toFloat64(exposure) AS exposure, linked, length(sources) AS sources, "
-        "length(rules) AS rules, toUInt8(length(declared_by) > 0) AS declared FROM hypotheses ORDER BY hypothesis_id",
+        "length(rules) AS rules, flags, toUInt8(length(declared_by) > 0) AS declared, l2_rules, l3_rules, schemes "
+        "FROM hypotheses ORDER BY hypothesis_id",
     )
-    for table in OUTPUT_TABLES:
+    for table in ("ranking", "request_plan"):
         db.query(f"DROP TABLE IF EXISTS {table}")
     db.query(
-        "CREATE TABLE ranking (hypothesis_id String, rank UInt32, score Float64, method LowCardinality(String)) "
-        "ENGINE = MergeTree ORDER BY rank"
+        "CREATE TABLE ranking (hypothesis_id String, rank UInt32, score Float64, reliability Float64, "
+        "method LowCardinality(String), tier LowCardinality(String)) ENGINE = MergeTree ORDER BY rank"
     )
     db.query(
-        "CREATE TABLE request_plan (step UInt32, entry_number String, units UInt8, cached UInt8, "
-        "top_hypothesis String, hypotheses_served Array(String), reason String) ENGINE = MergeTree ORDER BY step"
+        "CREATE TABLE request_plan (step UInt32, entry_number String, units UInt8, cached UInt8, unit String, "
+        "tier LowCardinality(String), hypotheses_served Array(String), groups_served Array(String), reason String) "
+        "ENGINE = MergeTree ORDER BY step"
     )
+    groups = build_actor_groups(db, cfg)
     if not hyps:
         checks.warn("hypotheses_present", False, "no hypotheses to rank")
         summary.update(checks=checks.as_json(), status="ok", tables={t: 0 for t in OUTPUT_TABLES})
         return summary
 
-    matrix = np.array(
-        [[h["points"], math.log1p(max(h["exposure"], 0.0)), h["linked"], h["sources"], h["rules"], h["declared"]] for h in hyps],
-        dtype=float,
-    )
-    fallback = matrix[:, 0] * matrix[:, 1]  # points x log exposure
-    method = str(params.get("method", "simple"))
-    if method == "simple":
-        result = simple_score(matrix, float(params.get("link_bonus", 0.25)), float(params.get("declared_factor", 0.5)))
-    elif method == "topsis":
-        result = topsis(matrix, list(CRITERIA), weights, CRITERIA, fallback)
-    else:
-        raise ValueError(f"unknown prioritize.method {method!r}; expected 'simple' or 'topsis'")
-    # Deterministic order: score, then points, then exposure, then id.
-    order = sorted(range(len(hyps)), key=lambda i: (-result.scores[i], -hyps[i]["points"], -hyps[i]["exposure"], hyps[i]["hypothesis_id"]))
-    ranked = [(rank + 1, hyps[i]["hypothesis_id"], float(result.scores[i])) for rank, i in enumerate(order)]
-    db.query(
-        "INSERT INTO ranking VALUES "
-        + ", ".join(f"({quote(h)}, {rank}, {score!r}, {quote(result.method)})" for rank, h, score in ranked)
-    )
+    held = _held_entries(dataset)
+    tiers = _tiers(db, hyps)
+    reliability, scheme_stats = _dynamic_reliability(db, hyps, held, params)
+    score, result, used_bounds = _score_hypotheses(hyps, tiers, reliability, params, bounds=reference_bounds)
+    info = {h["hypothesis_id"]: h for h in hyps}
+    # Tier first, then EV score; deterministic tie-breaks.
+    order = sorted(info, key=lambda h: (TIER_ORDER[tiers[h]], -score[h], -info[h]["points"], -info[h]["exposure"], h))
+    db.query("INSERT INTO ranking VALUES " + ", ".join(
+        f"({quote(h)}, {rank + 1}, {score[h]!r}, {reliability[h]!r}, {quote(result.method)}, {quote(tiers[h])})"
+        for rank, h in enumerate(order)))
 
-    plan = _plan(db, [h for _, h, _ in ranked[:horizon]], _held_entries(dataset), plan_size)
+    # Actor groups worth buying for: not already answered by practice feedback, not made only of excluded/noise cases.
+    persons = {p["person_id"]: p for p in rows(db, "SELECT person_id, name, employee_no FROM persons")}
+    answered = set(by_person(load_feedback(dataset), persons)) if params.get("skip_answered_actors", True) else set()
+    live_groups = [g for g in groups if g["person_id"] not in answered
+                   and any(tiers.get(h) in ("obvious", "grey") for h in g["hypotheses"])]
+    live_groups.sort(key=lambda g: (-g["n_hypotheses"], -sum(score.get(h, 0.0) for h in g["hypotheses"]), g["group_id"]))
+    obvious = [h for h in order if tiers[h] == "obvious"]
+    grey = [h for h in order if tiers[h] == "grey" and score[h] >= stop_floor][:horizon]
+    units = [("obvious", h, [h]) for h in obvious] + [("actor", g["group_id"], g["hypotheses"]) for g in live_groups] + \
+        [("grey", h, [h]) for h in grey]
+    plan = _plan(db, units, held, plan_size)
     if plan:
-        db.query(
-            "INSERT INTO request_plan VALUES "
-            + ", ".join(
-                f"({p['step']}, {quote(p['entry_number'])}, {p['units']}, {p['cached']}, {quote(p['top_hypothesis'])}, "
-                f"[{', '.join(quote(x) for x in p['served'])}], {quote(p['reason'])})"
-                for p in plan
-            )
-        )
+        db.query("INSERT INTO request_plan VALUES " + ", ".join(
+            f"({p['step']}, {quote(p['entry_number'])}, {p['units']}, {p['cached']}, {quote(p['unit'])}, {quote(p['tier'])}, "
+            f"[{', '.join(quote(x) for x in p['hypotheses'])}], [{', '.join(quote(x) for x in p['groups'])}], {quote(p['reason'])})"
+            for p in plan))
 
-    units = sum(p["units"] for p in plan)
+    spent = sum(p["units"] for p in plan)
     entries = [p["entry_number"] for p in plan]
     checks.error("plan_entries_unique", len(entries) == len(set(entries)), "an entry is planned twice")
-    checks.error("plan_within_size", units <= plan_size, f"{units} units planned, size {plan_size}")
-    covered = {h for p in plan for h in p["served"]}
-    top = [h for _, h, _ in ranked[:horizon]]
-    summary["tables"] = {"ranking": len(ranked), "request_plan": len(plan)}
+    checks.error("plan_within_size", spent <= plan_size, f"{spent} units planned, size {plan_size}")
+    covered_units = {u for p in plan for u in p["covered_units"]}
+    tier_counts: dict[str, int] = {}
+    for t in tiers.values():
+        tier_counts[t] = tier_counts.get(t, 0) + 1
+    summary["tables"] = {"ranking": len(order), "request_plan": len(plan), "actor_groups": len(groups)}
     summary["metrics"] = {
         "method": result.method,
         "criteria_used": result.used,
         "criteria_dropped": result.dropped,
-        "weights": weights,
-        "plan_units": units,
+        "stop_floor": stop_floor,
+        "reference_bounds": ([round(float(x), 4) for x in used_bounds[0]], [round(float(x), 4) for x in used_bounds[1]])
+        if used_bounds is not None else None,
+        "reliability_by_scheme": scheme_stats,
+        "tiers": tier_counts,
+        "actor_groups": len(groups),
+        "actor_groups_planned_for": len(live_groups),
+        "top_actor_groups": [{k: g[k] for k in ("group_id", "n_hypotheses", "roles", "points")} for g in live_groups[:10]],
+        "plan_units": spent,
         "plan_cached_entries": sum(p["cached"] for p in plan),
+        "plan_by_tier": {t: sum(1 for p in plan if p["tier"] == t and p["units"]) for t in ("obvious", "actor", "grey")},
+        "units_total": len(units),
+        "units_covered": len(covered_units),
         "horizon": horizon,
-        "horizon_hypotheses_covered": len(covered & set(top)),
         "top_ranked": rows(
             db,
-            "SELECT r.rank AS rank, r.score AS score, h.hypothesis_id AS hypothesis_id, h.subject_name AS subject_name, "
+            "SELECT r.rank AS rank, r.tier AS tier, r.score AS score, r.reliability AS reliability, "
+            "h.hypothesis_id AS hypothesis_id, h.subject_name AS subject_name, "
             "h.points AS points, h.rules AS rules, toFloat64(h.exposure) AS exposure, h.linked AS linked, h.declared_by AS declared_by "
             "FROM ranking AS r INNER JOIN hypotheses AS h ON h.hypothesis_id = r.hypothesis_id ORDER BY r.rank LIMIT 20",
         ),
@@ -145,53 +367,65 @@ def prioritize(db: chs.Session, cfg: CaseConfig, dataset: str) -> dict:
     return summary
 
 
-def _plan(db: chs.Session, top: list[str], held: set[str], plan_size: int) -> list[dict]:
-    if not top:
+def _plan(db: chs.Session, units: list[tuple[str, str, list[str]]], held: set[str], plan_size: int) -> list[dict]:
+    """units: (tier, unit_id, hypotheses) in priority order. Returns plan steps covering units."""
+    if not units:
         return []
-    ids = "(" + ", ".join(quote(h) for h in top) + ")"
+    all_hyps = sorted({h for _, _, hs in units for h in hs})
+    ids = "(" + ", ".join(quote(h) for h in all_hyps) + ")"
     membership = rows(
         db,
         "SELECT he.entry_number AS entry_number, groupArray(he.hypothesis_id) AS hyps, any(f.n) AS flags, toFloat64(any(e.amount)) AS amount "
-        f"FROM hypothesis_entries AS he INNER JOIN entries AS e ON e.entry_number = he.entry_number "
+        "FROM hypothesis_entries AS he INNER JOIN entries AS e ON e.entry_number = he.entry_number "
         "LEFT ANY JOIN (SELECT entry_number, count() AS n FROM flags GROUP BY entry_number) AS f ON f.entry_number = he.entry_number "
         f"WHERE he.hypothesis_id IN {ids} GROUP BY he.entry_number",
     )
-    by_hyp: dict[str, list[dict]] = {}
+    unit_of_hyp: dict[str, set[str]] = {}
+    for _, uid, hs in units:
+        for h in hs:
+            unit_of_hyp.setdefault(h, set()).add(uid)
+    by_unit: dict[str, list[dict]] = {}
     for m in membership:
         m["hyps"] = set(m["hyps"])
-        for h in m["hyps"]:
-            by_hyp.setdefault(h, []).append(m)
+        m["units"] = set().union(*(unit_of_hyp.get(h, set()) for h in m["hyps"]))
+        for u in m["units"]:
+            by_unit.setdefault(u, []).append(m)
+    tier_of = {uid: tier for tier, uid, _ in units}
 
     covered: set[str] = set()
     plan: list[dict] = []
     for m in sorted(membership, key=lambda m: m["entry_number"]):  # free coverage first
-        if m["entry_number"] in held and not m["hyps"] <= covered:
-            plan.append(_step(len(plan) + 1, m, sorted(m["hyps"] - covered), 0, "already held (PBC log): free"))
-            covered |= m["hyps"]
-    units = 0
-    for h in top:
-        if h in covered or units >= plan_size:
+        if m["entry_number"] in held and not m["units"] <= covered:
+            plan.append(_step(len(plan) + 1, m, m["units"] - covered, 0, "", "held", "already held (PBC log): free"))
+            covered |= m["units"]
+    spent = 0
+    for tier, uid, _ in units:
+        if uid in covered or spent >= plan_size:
             continue
-        options = [m for m in by_hyp.get(h, []) if m["entry_number"] not in held]
+        options = [m for m in by_unit.get(uid, []) if m["entry_number"] not in held and m["entry_number"] not in {p["entry_number"] for p in plan}]
         if not options:
             continue
-        best = max(options, key=lambda m: (len(m["hyps"] - covered), m["flags"] or 0, m["amount"], m["entry_number"]))
-        served = sorted(best["hyps"] - covered)
-        plan.append(_step(len(plan) + 1, best, served, 1,
-                          f"top uncovered hypothesis {h}; serves {len(served)} open hypotheses; {best['flags']} flags; amount {best['amount']:.2f}"))
-        plan[-1]["top_hypothesis"] = h
-        covered |= best["hyps"]
-        units += 1
+        best = max(options, key=lambda m: (len(m["units"] - covered), m["flags"] or 0, m["amount"], m["entry_number"]))
+        new = best["units"] - covered
+        plan.append(_step(len(plan) + 1, best, new, 1, uid, tier,
+                          f"{tier} unit {uid}; serves {len(new)} open units; {best['flags']} flags; amount {best['amount']:.2f}"))
+        covered |= best["units"]
+        spent += 1
+    for p in plan:
+        p["groups"] = sorted(u for u in p["covered_units"] if tier_of.get(u) == "actor")
     return plan
 
 
-def _step(step: int, m: dict, served: list[str], units: int, reason: str) -> dict:
+def _step(step: int, m: dict, new_units: set[str], units: int, unit: str, tier: str, reason: str) -> dict:
     return {
         "step": step,
         "entry_number": m["entry_number"],
         "units": units,
         "cached": int(units == 0),
-        "top_hypothesis": served[0] if served else "",
-        "served": served,
+        "unit": unit,
+        "tier": tier,
+        "hypotheses": sorted(m["hyps"]),
+        "covered_units": sorted(new_units),
+        "groups": [],
         "reason": reason,
     }

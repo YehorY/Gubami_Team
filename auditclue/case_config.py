@@ -91,6 +91,7 @@ class CaseConfig(BaseModel):
     acquire: dict = {}
     read: dict = {}
     verify: dict = {}
+    actors: dict = {}
 
     def policy(self, name: str):
         """The policy's value, or None when the company's records do not state it (rules that need it stay off)."""
@@ -147,4 +148,5 @@ def load_case_config(dataset: str, path: Path | None = None) -> CaseConfig:
         acquire=data.get("acquire", {}),
         read=data.get("read", {}),
         verify=data.get("verify", {}),
+        actors=data.get("actors", {}),
     )
