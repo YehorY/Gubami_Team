@@ -202,6 +202,7 @@ def counters(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:
                 question=f"{case.person_name or pid} {arr.how} for {arr.record}, a member of their own household: the pay "
                          f"is the payee's own (payee-is-holder household); a conflict of interest for the auditor, not a "
                          f"benefit"))
+    out += _tied_counters(case, ctx, accounts)
     # review 2 I7: a link by exact name only to an owner or holder needs an ID or a second attribute
     for c in case.components:
         if c.name != "own_benefit":
@@ -264,6 +265,73 @@ def _repayments(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:
             source="document" if r.fact_ids else "history",
             ref={"type": "entries", "entry_ids": r.entry_ids},
             because=r.summary, question=r.summary if r.certain else f"{r.summary}: was it repaid?"))
+    return out
+
+
+def _tied_links(case: "CaseFile", ctx: HypContext, accounts: set[str]) -> set[tuple[str, str]]:
+    """(record, account) of non-employee payees paid into an account tied to the person (L1/L2), through an own act
+    of theirs or passively (an account of theirs on this hypothesis' payments)."""
+    pid, idx = case.person_id, ctx.index
+    links = {(a.record, a.account) for a in idx.arrangements(pid) if not idx.is_staff(a.record)}
+    for account in accounts:
+        for p in idx.payments.get(account, []):
+            if idx.is_payment_fact(p):
+                records = idx.payee_of(p)
+                if records and normalise(pid) not in idx.payment_records(p):
+                    links.add((idx.record_of(records), account))
+    return {(r, a) for r, a in links if r and idx.tied(pid, a, r)}
+
+
+def _tied_counters(case: "CaseFile", ctx: HypContext, accounts: set[str]) -> list[CounterFact]:
+    """Task 17 counter-facts for an account tied to the person: a disclosure of the interest in that payee filed
+    before its first payment clears (filed later or undated: holds); a document issued by the payee itself naming
+    the account (factoring notice, bank letter) explains it when its issuer is established, else holds."""
+    pid, idx, people = case.person_id, ctx.index, ctx.people
+    out: list[CounterFact] = []
+    first = first_payment(case, ctx)
+    for record, account in sorted(_tied_links(case, ctx, accounts)):
+        names = idx.party_names(record)
+        # the payee's own first payment (its held payment documents); the hypothesis' entries may include the
+        # person's own pay into the account
+        days = [d for p in idx.payments.get(account, []) if idx.is_payment_fact(p) and idx.payment_records(p) & names
+                and (d := idx.payment_day(p.document_id))]
+        if case.scheme_entry_ids and first:  # the earliest scheme entry in the ledger counts too (stricter)
+            days.append(first)
+        first_day = min(days) if days else None
+        rows = [row for row in (people.disclosures_of(pid) if people else [])
+                if normalise(row.get("supplier_id") or "") in names or normalise(row.get("supplier") or "") in names]
+        facts = [f for f in idx.by_person.get(pid, []) if f.kind == "declared_interest"
+                 and (normalise(f.counterparty or "") in names or normalise(f.value or "") in names)]
+        for filed, ref, fact_ids, where in ([(_day(r.get("filed_on")), {"type": "row", "file": "disclosures",
+                                              "row": people.disclosures.index(r) + 1, "filed_on": r.get("filed_on")}, [],
+                                              "the disclosures register") for r in rows]
+                                            + [(_day(f.date), {"type": "document", "document_id": f.document_id,
+                                                               "locator": f.locator}, [f.fact_id],
+                                                f"{f.doc_kind} {f.document_id}") for f in facts]):
+            timely = filed is not None and (first_day is None or filed <= first_day)
+            out.append(CounterFact(
+                counter_id=_cid("tied-declared", pid, record, where, filed), kind="declared_interest", clears=timely,
+                source="registry" if ref["type"] == "row" else "document", level=3, ref=ref, fact_ids=fact_ids,
+                because=f"declared an interest in {record} ({where}, filed {filed}) before its first payment; the "
+                        f"account {account} tied to them is the declared look-alike",
+                question=f"{pid} declared an interest in {record} ({where}, filed {filed or 'undated'})"
+                         + ("" if timely else f": after the first payment ({first_day}) or undated")))
+        payee_docs = {f.document_id for f in idx.issuer_facts if normalise(f.subject_name or "") in names}
+        for doc in sorted(payee_docs):
+            if any(idx.is_payment_fact(x) for x in idx.by_doc.get(doc, [])):
+                continue  # a payment document or bank statement is not the payee's own letter
+            if not any(idx.account(x.value) == account for x in idx.by_doc.get(doc, []) if x.kind in
+                       ("bank_account", "payee_account", "field")):
+                continue
+            issuer = next(f for f in idx.issuer_facts if f.document_id == doc and normalise(f.subject_name or "") in names)
+            firm = not issuer.needs_review and not issuer.unverified_quote
+            out.append(CounterFact(
+                counter_id=_cid("tied-own-doc", pid, record, doc), kind="explained", clears=firm, fact_ids=[issuer.fact_id],
+                ref={"type": "document", "document_id": doc, "locator": issuer.locator},
+                because=f"the payee {issuer.subject_name} itself names account {account} in its own document "
+                        f"({issuer.doc_kind} {doc})",
+                question=f"{issuer.doc_kind} {doc}, issued by {issuer.subject_name}, names account {account}"
+                         + ("" if firm else " (the issuer reading is not established)")))
     return out
 
 

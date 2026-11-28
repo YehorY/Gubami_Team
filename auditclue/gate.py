@@ -70,6 +70,7 @@ RECORD_WORDS = ("record", "object", "datensatz", "entity", "objekt")
 ACTION_WORDS = ("action", "operation", "aktion", "change type", "event")
 META_WORDS = ("changed", "user", "geaendert", "geändert", "field", "feld", "attribute", "at", "time", "date", "request")
 TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{4,}[A-Za-z0-9]")
+BANK_DETAILS = re.compile(r"\b(bank|remittance|new account|account details|account number)\b", re.IGNORECASE)
 
 
 class MismatchRef(BaseModel):
@@ -90,6 +91,7 @@ class MismatchRef(BaseModel):
     severity_hint: float = 0.0
     severity_components: dict = Field(default_factory=dict)
     person_components: dict[str, dict] = Field(default_factory=dict)
+    document_requests: list[dict] = Field(default_factory=list)  # task 17: what would decide it, per person
 
     @classmethod
     def of(cls, m) -> "MismatchRef":
@@ -104,7 +106,8 @@ class MismatchRef(BaseModel):
                    description=get("description", ""), innocent_checks=list(get("innocent_checks", [])),
                    severity_hint=float(get("severity_hint", 0.0)),
                    severity_components=dict(get("severity_components", {})),
-                   person_components=dict(get("person_components", {})))
+                   person_components=dict(get("person_components", {})),
+                   document_requests=[dict(r) for r in get("document_requests", [])])
 
     @property
     def explained(self) -> bool:
@@ -185,6 +188,25 @@ def _street(text: str | None) -> str:
     return " ".join(ADDRESS_WORDS.get(w, w) for w in words)
 
 
+UNIT_MARK = re.compile(r"\b(?:apt|apartment|unit|flat|suite|ste|no|#)(?:\.\s*|\s+)([0-9]+[a-z]?|[a-z])\b", re.IGNORECASE)
+REGISTRY_TOKEN = re.compile(r"\b[A-Za-z]{2,}-\d{4,}\b")
+
+
+def address_key(text: str | None) -> tuple[str, tuple[str, ...]] | None:
+    """A home or holder address for a BENEFIT link (task 17): the full normalised address (street AND town, the same
+    abbreviations as `_street`) plus its unit/apartment numbers, so two parties in one building with different units
+    are different addresses. Stricter than `_street` (which drops units): equal keys always have equal `_street`.
+    Registry numbers written after an address are dropped. None when the text has no separate town part."""
+    text = REGISTRY_TOKEN.sub(" ", text or "")
+    units = tuple(sorted(m.group(1).casefold() for m in UNIT_MARK.finditer(text)))
+    rest = UNIT_MARK.sub(" ", text)
+    parts = [p for p in re.split(r"[;,\n]", rest) if re.search(r"[0-9a-zäöüßéè]", p.casefold())]
+    words = re.findall(r"[0-9a-zäöüßéè]+", rest.casefold())
+    if len(parts) < 2 or len(words) < 3:
+        return None  # a street alone (or a single word) never identifies a home
+    return " ".join(ADDRESS_WORDS.get(w, w) for w in words), units
+
+
 def _shape(token: str) -> str:
     """Character-exact shape: 'p-00019' -> 'a-99999', 'ACCT-12..' -> 'AAAA-99..' (learned, never hardcoded)."""
     return re.sub(r"[a-z]", "a", re.sub(r"[A-Z]", "A", re.sub(r"\d", "9", token.strip())))
@@ -249,6 +271,12 @@ class Arrangement:
     how: str
     confirmed: bool | None = True  # False: only a clerk's note names this person (at most strong_candidate)
     acts: list = field(default_factory=list)  # the person's own established acts confirming a requested change
+    # task 17: "change" (change row / record creation / keyed payee, as before) or an own act that gets money owed to a
+    # non-employee payee into an account tied to the person: "self_approved", "own_goods", "instruction"
+    kind: str = "change"
+    knowing: bool = True  # the act itself shows knowledge (self-dealing); "own_goods" does not
+    entries: set = field(default_factory=set)  # own acts: only payments served for these entries are scheme entries
+
 
 
 class AccountIndex:
@@ -256,6 +284,7 @@ class AccountIndex:
 
     def __init__(self, facts: list[Fact], people: PeopleGraph | None = None):
         self.people = people
+        self.issuer_facts = [f for f in facts if f.kind == "issuer" and f.subject_name]  # established or not (task 17)
         facts = [f for f in facts if established(f)]
         self.staff_shapes = {_shape(p.person_id) for p in people.persons()} if people else set()
         self.staff_shapes |= {_shape(f.person_id) for f in facts if resolved(f)}
@@ -313,6 +342,254 @@ class AccountIndex:
                     self.payments.setdefault(account, []).append(f)
                     if f.kind == "payee_account" and resolved(f):
                         self._own(f.person_id, account, f)  # their own pay or claim landed there
+        self._index_ties(facts)
+
+    # ------------------------------------------------------------ task 17: accounts tied to an employee
+
+    def _index_ties(self, facts: list[Fact]) -> None:
+        """Home addresses (own personnel file), holder addresses, registered addresses of parties, and which documents
+        name which party, for the L1/L2 links."""
+        self.home_keys: dict[str, set] = {}
+        self.reg_addresses: dict[str, list[Fact]] = {}
+        self.entry_docs: dict[str, set[str]] = {}
+        self.party_docs: dict[str, set[str]] = {}  # normalised party name or id -> documents naming it as a party
+        self.keyed_payees: dict[str, list[Fact]] = {}  # account -> payee name as keyed on a payee setup record
+        reg_of: dict[str, str] = {}
+        entity_of: dict[str, str] = {}  # registry document -> normalised entity name it is about
+        for f in facts:
+            for e in f.entry_ids:
+                self.entry_docs.setdefault(e, set()).add(f.document_id)
+            cp = normalise(f.counterparty or "")
+            if f.kind == "field" and "regist" in (f.label or "").casefold() and f.value and cp \
+                    and cp != normalise(f.value) and not self.is_staff(cp):
+                reg_of.setdefault(normalise(f.value), cp)
+            if f.kind == "address" and resolved(f) and not f.details and normalise(f.person_id) == cp \
+                    and address_key(f.value) is not None:
+                self.home_keys.setdefault(cp, set()).add(address_key(f.value))
+            if f.kind == "payee_name" and self.account(f.counterparty) and f.subject_name \
+                    and not any(x.kind == "amount" for x in self.by_doc.get(f.document_id, [])):
+                self.keyed_payees.setdefault(self.account(f.counterparty), []).append(f)
+            if f.kind in ("owner_of", "director") and f.counterparty:
+                entity_of.setdefault(f.document_id, normalise(f.counterparty))
+            if f.kind == "party" and (f.label or "").strip().casefold() == "entity" and f.subject_name:
+                entity_of.setdefault(f.document_id, normalise(f.subject_name))
+            if f.kind in ("party", "beneficiary", "payee_name", "bank_counterparty") and not f.details.get("signatory_for"):
+                for name in (f.value, f.subject_name):
+                    if name and not self.is_staff(name):
+                        self.party_docs.setdefault(normalise(name), set()).add(f.document_id)
+        for f in facts:
+            if f.kind == "address" and "regist" in (f.label or "").casefold() and f.counterparty and f.value:
+                cp = normalise(f.counterparty)
+                self.reg_addresses.setdefault(reg_of.get(cp, cp), []).append(f)
+                entity = entity_of.get(f.document_id)
+                if entity and reg_of.get(cp, cp) != entity:  # a registry extract about the payee, by entity name
+                    self.reg_addresses.setdefault(entity, []).append(f)
+
+    def registered(self, record: str) -> list[Fact]:
+        """Registered addresses of a payee: its master record or a registry extract (by registry number or entity)."""
+        found = {f.fact_id: f for n in self.party_names(record) for f in self.reg_addresses.get(n, [])}
+        return list(found.values())
+
+    def is_payment_fact(self, f: Fact) -> bool:
+        """A payment document's payee account (the document states an amount) or a bank-statement row: never a
+        payee setup, holder letter or master record."""
+        if f.kind in ("bank_account", "bank_counterparty") and f.details:
+            return True
+        return f.kind == "payee_account" and any(x.kind == "amount" for x in self.by_doc.get(f.document_id, []))
+
+    def record_of(self, names: set[str]) -> str:
+        """The record key for a party named by id or name: its id when a master record gives one, else the name."""
+        names = frozenset(n for n in names if n)
+        cache = self.__dict__.setdefault("_record_of", {})
+        if names not in cache:
+            if "_records_by_name" not in self.__dict__:
+                by_name: dict[str, set[str]] = {}
+                for r, known in self.record_names.items():
+                    if not self.is_staff(r):
+                        for n in known | {r}:
+                            by_name.setdefault(n, set()).add(r)
+                self._records_by_name = by_name
+            ids = sorted({r for n in names for r in self._records_by_name.get(n, ())})
+            cache[names] = ids[0] if ids else (sorted(names)[0] if names else "")
+        return cache[names]
+
+    def party_names(self, record: str) -> set[str]:
+        return self.record_names.get(record, set()) | {record}
+
+    def payee_records(self) -> dict[str, set[str]]:
+        """Account -> the non-employee payees its payment documents name (computed once)."""
+        if not hasattr(self, "_payee_records"):
+            self._payee_records = {}
+            for acc, pays in self.payments.items():
+                records = {r for p in pays if self.is_payment_fact(p) for r in self.payee_of(p)}
+                if records:
+                    self._payee_records[acc] = records
+        return self._payee_records
+
+    def paid_accounts(self, record: str) -> set[str]:
+        names = self.party_names(record)
+        return {acc for acc, records in self.payee_records().items() if records & names}
+
+    def own_pay_entries(self, pid: str, account: str) -> set[str]:
+        """Entries of the person's own pay or claims into the account: never scheme entries."""
+        return {e for p in self.payments.get(account, []) if normalise(pid) in self.payment_records(p)
+                for e in self.entries_of(p)}
+
+    def payment_day(self, doc: str):
+        from datetime import date as _date
+
+        days = set()
+        for f in self.by_doc.get(doc, []):
+            if f.kind == "date" and not f.details and re.search(r"value|payment|pay date|paid|posting", f.label or "", re.I):
+                try:
+                    days.add(_date.fromisoformat(str(f.value or f.date)[:10]))
+                except (TypeError, ValueError):
+                    continue
+        return days.pop() if len(days) == 1 else None
+
+    def not_another_party(self, pid: str, record: str) -> str:
+        """Why the party is not someone else's (empty when it is): it carries the person's own name, a registry fact
+        names the person its owner or director, or it carries the name of a household contact of the person."""
+        names = self.party_names(record)
+        person = self.people.by_id(pid) if self.people else None
+        if person and normalise(person.name) in names:
+            return "the payee carries their own name (their own business: the ownership and disclosure check decides)"
+        for f in self.by_person.get(pid, []):
+            if f.kind in ("owner_of", "director") and normalise(f.counterparty or "") in names:
+                return f"the registry names them {f.kind.replace('_of', '')} of the payee (ownership check, not routing)"
+        contacts, _, _ = self.household(pid)
+        if contacts & names:
+            return "the payee carries the name of their household contact (a household business, not routing)"
+        return ""
+
+    def _holder_addresses(self, account: str) -> list[tuple[Fact, Fact]]:
+        """(holder or payee-as-keyed fact, the address given with it on the same record) for the account."""
+        out = []
+        for h in self.holders.get(account, []) + self.keyed_payees.get(account, []):
+            for a in self.by_doc.get(h.document_id, []):
+                if a.kind == "address" and a.value and self.account(a.counterparty) == account \
+                        and "regist" not in (a.label or "").casefold():
+                    out.append((h, a))
+        return out
+
+    def tied(self, pid: str, account: str, record: str) -> tuple[list[Fact], str] | None:
+        """(facts, how) when the account paid for a non-employee payee is tied to the person (task 17):
+        L1 the person's own current or former account (their own record lists it, a bank-change row shows it as their
+        old account, their own pay or claims went there, or the holder is the person); L2 the holder is someone else (the
+        payee itself), but at the person's own home address (their personnel file; full address with unit numbers), while
+        the payee's registered address is held and differs. Never for the person's own or household business."""
+        if self.not_another_party(pid, record):
+            return None
+        own = self.own.get(pid, {}).get(account, [])
+        if own:
+            kinds = sorted({f"{f.doc_kind} {f.document_id}" for f in own})
+            return own[:3], f"established as their own account ({', '.join(kinds[:3])})"
+        person = self.people.by_id(pid) if self.people else None
+        pname = normalise(person.name) if person else ""
+        homes = self.home_keys.get(normalise(pid), set())
+        regs = self.registered(record)
+        reg_keys = [address_key(f.value) for f in regs]
+        if not regs or None in reg_keys:
+            return None
+        for h, a in self._holder_addresses(account):
+            if resolved(h) or normalise(h.subject_name or "") == pname:
+                continue
+            key = address_key(a.value)
+            if key is None or key not in homes or key in reg_keys:
+                continue
+            home = next((x for x in self.by_person.get(pid, []) if x.kind == "address" and address_key(x.value) == key), a)
+            return [h, a, home, regs[0]], (f"held in the name of {h.subject_name} at their own home address ({a.value}), "
+                                           f"while the payee is registered at {regs[0].value}")
+        return None
+
+    def tied_requests(self, pid: str, account: str, record: str) -> list[dict]:
+        """The one document that would decide an L2 link: the acting person's personnel file (home address), or the
+        payee's registry extract / master record (registered address)."""
+        if self.not_another_party(pid, record) or self.own.get(pid, {}).get(account):
+            return []
+        out = []
+        holders = [(h, a) for h, a in self._holder_addresses(account) if not resolved(h)]
+        if not holders:
+            return out
+        homes = self.home_keys.get(normalise(pid), set())
+        if not homes:
+            out.append({"kind": "personnel_file", "subject_person": pid,
+                        "reason": f"the holder address of {account} ({holders[0][1].value}) may be the home of {pid}, who "
+                                  f"acted for the payee; their personnel file (home address) decides"})
+        elif any(address_key(a.value) in homes for _, a in holders) and not self.registered(record):
+            out.append({"kind": "registry_extract", "subject_person": "", "subject_party": record,
+                        "reason": f"the holder address of {account} is the home of {pid}; the payee's registered address "
+                                  f"(registry extract or master record) decides whether it is a business at that home"})
+        return out
+
+    def _recorded_in_others_name(self, pid: str, docs: set[str]) -> list[Fact]:
+        """'Approval recorded by' the person on the payment's voucher AND their own change row setting the approval
+        ('pending' -> 'approved as ...'): they approved it themselves in another approver's name."""
+        recorded = [f for d in docs for f in self.by_doc.get(d, []) if f.kind == "approval_recorded_by" and resolved(f)
+                    and f.person_id == pid]
+        rows = [f for d in docs for f in self.by_doc.get(d, []) if f.kind == "changed_by" and resolved(f)
+                and f.person_id == pid and re.search(r"\bapprov", " ".join([f.value or "", *f.details.values()]), re.I)]
+        return recorded[:1] + rows[:1] if recorded and rows else []
+
+    def own_acts(self, pid: str) -> list["Arrangement"]:
+        """The person's own acts getting money owed to a non-employee payee into an account (task 17): prepared AND
+        approved the payment themselves with no valid delegation on its date; onboarded the supplier and requested and
+        accepted its goods themselves with no stores entry; or their own message naming the account (or the payee
+        together with its bank details). Whether the account is tied to them is decided in `tied`."""
+        out: list[Arrangement] = []
+        mine = self.by_person.get(pid, [])
+        prepared_docs = {d for f in mine if f.kind == "prepared_by" for e in f.entry_ids for d in self.entry_docs.get(e, ())}
+        candidates = {id(f) for d in prepared_docs for f in self.by_doc.get(d, [])}
+        for account, pays in self.payments.items():
+            for p in pays:
+                if id(p) not in candidates:
+                    continue  # only payments on the entries of documents the person prepared
+                records = self.payee_of(p)
+                if not records or normalise(pid) in self.payment_records(p) or not self.is_payment_fact(p):
+                    continue
+                docs = {p.document_id} | {d for e in self.entries_of(p) or p.entry_ids for d in self.entry_docs.get(e, ())}
+                own = {k: [f for d in docs for f in self.by_doc.get(d, []) if f.kind == k and not f.details
+                           and resolved(f) and f.person_id == pid] for k in ("prepared_by", "approved_by")}
+                if not own["approved_by"]:  # the approval recorded by the preparer in another approver's name
+                    own["approved_by"] = self._recorded_in_others_name(pid, docs)
+                if not own["prepared_by"] or not own["approved_by"]:
+                    continue
+                day = self.payment_day(p.document_id)
+                if day is None or (self.people is not None and self.people.delegations_to(pid, day)):
+                    continue  # self-approval under a valid delegation is the confirmed innocent pattern
+                out.append(Arrangement(account, self.record_of(records), own["approved_by"][0],
+                                       f"prepared and approved the payment themselves ({p.doc_kind} {p.document_id}, "
+                                       f"{day.isoformat()}, no valid delegation)", True,
+                                       acts=[own["prepared_by"][0], own["approved_by"][0]], kind="self_approved",
+                                       entries=set(p.entry_ids)))
+        onboarded = [f for f in mine if f.kind == "onboarded_by"]
+        for f in [x for x in mine if x.kind == "received_by" and not x.details]:
+            doc = self.by_doc.get(f.document_id, [])
+            if any(x.kind == "logged_by" for x in doc):
+                continue  # stores logged the delivery
+            names = {normalise(n) for x in doc if x.kind == "party" and not x.details.get("signatory_for")
+                     for n in (x.value, x.subject_name) if n}
+            asked = [r for r in mine if r.kind == "requested_by" and normalise(r.counterparty or "") == normalise(f.counterparty or "")]
+            party_entries = {e for n in names for d in self.party_docs.get(n, ()) for x in self.by_doc.get(d, [])
+                             for e in x.entry_ids}
+            brought = [o for o in onboarded if set(o.entry_ids) & party_entries]
+            if not names or not asked or not brought:
+                continue
+            record = self.record_of(names)
+            for account in self.paid_accounts(record):
+                out.append(Arrangement(account, record, f, "onboarded the supplier and requested and accepted its goods "
+                                       "themselves, with no stores entry", True, acts=[brought[0], asked[0], f],
+                                       kind="own_goods", knowing=False, entries=set(f.entry_ids)))
+        for f in [x for x in mine if x.kind in ("sent_message", "statement")]:
+            text = " ".join([f.value or "", f.quote, *f.details.values()])
+            squashed = normalise(text).replace(" ", "")
+            for account, records in self.payee_records().items():
+                record = self.record_of(records)
+                named = any(n and n in normalise(text) for n in self.party_names(record))
+                if account in squashed or (named and BANK_DETAILS.search(text)):
+                    out.append(Arrangement(account, record, f, f"instructed the use of the account by their own message "
+                                           f"({f.doc_kind} {f.document_id})", True, acts=[f], kind="instruction"))
+        return out
 
     def entries_of(self, f: Fact) -> list[str]:
         """The entries a payment fact establishes. A bank-statement row belongs to the journal entry the row
@@ -343,7 +620,12 @@ class AccountIndex:
         self.own.setdefault(pid, {}).setdefault(account, []).append(f)
 
     def is_staff(self, text: str | None) -> bool:
-        return bool(text) and _shape(text) in self.staff_shapes
+        if not text:
+            return False
+        cache = self.__dict__.setdefault("_is_staff", {})
+        if text not in cache:
+            cache[text] = _shape(text) in self.staff_shapes
+        return cache[text]
 
     def account(self, text: str | None) -> str:
         """The first account-like token: letters and digits, not a staff ID or entry ID shape."""
@@ -368,6 +650,16 @@ class AccountIndex:
                 out |= {normalise(v) for v in (x.value, x.subject_name, x.person_id if resolved(x) else None) if v}
         return out
 
+    def payee_of(self, f: Fact) -> set[str]:
+        """Who a payment pays (task 17): its beneficiary / payee name / statement counterparty when the document names
+        one (a wire's 'To' party is the bank), else its party."""
+        siblings = self.by_doc.get(f.document_id, [])
+        if f.details:
+            siblings = [x for x in siblings if x.details == f.details]
+        named = {normalise(v) for x in siblings if x.kind in ("beneficiary", "payee_name", "bank_counterparty")
+                 for v in (x.value, x.subject_name) if v}
+        return {r for r in (named or self.payment_records(f)) if not self.is_staff(r)}
+
     def payments_for(self, account: str, record: str) -> list[Fact]:
         names = self.record_names.get(record, set()) | {record}
         return [f for f in self.payments.get(account, []) if self.payment_records(f) & names]
@@ -387,10 +679,19 @@ class AccountIndex:
                 contact = next(c for c in contacts if normalise(c.subject_name or c.details.get("Contact", "")) ==
                                normalise(h.subject_name or ""))
                 return [h, contact], f"held by {h.subject_name}, their household contact"
-            if self.holder_streets.get(account, set()) & streets:
+            if self.holder_streets.get(account, set()) & streets and self._same_units(pid, account, contacts):
                 home = [x for x in self.by_person.get(pid, []) if x.kind == "address"] or contacts
                 return [h, *home[:1]], f"held by {h.subject_name} at their own home address"
         return None
+
+    def _same_units(self, pid: str, account: str, contacts: list[Fact]) -> bool:
+        """A benefit link by address needs the same unit/apartment numbers too (task 17: two parties in one building are
+        not one home); the household side (`is_household`) keeps comparing streets only."""
+        own = [x.value for x in self.by_person.get(pid, []) if x.kind == "address" and not x.details]
+        own += [c.details.get("Address", "") for c in contacts]
+        held = [a.value for _, a in self._holder_addresses(account)]
+        units = lambda t: tuple(sorted(m.group(1).casefold() for m in UNIT_MARK.finditer(t or "")))
+        return any(_street(x) == _street(y) and units(x) == units(y) for x in held for y in own if x and y)
 
     def unresolved_holders(self, pid: str, account: str) -> list[Fact]:
         names, _, contacts = self.household(pid)
@@ -429,7 +730,14 @@ class AccountIndex:
         return out
 
     def arrangements(self, pid: str) -> list[Arrangement]:
-        """Accounts this person put on someone's record or payment (R1; R10 for keyed payees)."""
+        """Accounts this person put on someone's record or payment (R1; R10 for keyed payees). Computed once per
+        person (the index is shared by every case)."""
+        cache = self.__dict__.setdefault("_arrangement_cache", {})
+        if pid not in cache:
+            cache[pid] = self._arrangements(pid)
+        return list(cache[pid])
+
+    def _arrangements(self, pid: str) -> list[Arrangement]:
         out: list[Arrangement] = []
         for f, row, requester in self.changes():
             if f.person_id == pid and not requester:
@@ -455,6 +763,7 @@ class AccountIndex:
                     if set(p.entry_ids) & set(f.entry_ids):
                         for record in self.payment_records(p):
                             out.append(Arrangement(account, record, f, "keyed the account on the payment", True))
+        out += self.own_acts(pid)
         for arr in out:
             if arr.confirmed is None:
                 entries = {e for p in self.payments_for(arr.account, arr.record) for e in self.entries_of(p)}
@@ -656,8 +965,10 @@ def components(case: "CaseFile", ctx: HypContext) -> tuple[list[Component], dict
     for arr in idx.arrangements(pid):
         if arr.record == normalise(pid):
             continue  # directing one's own pay or reimbursement anywhere is ordinary
-        payments = [p for p in idx.payments_for(arr.account, arr.record) if normalise(pid) not in idx.payment_records(p)]
-        paid = {e for p in payments for e in idx.entries_of(p)}
+        own_act = arr.kind != "change"  # task 17: an own act on a non-employee payee's payment, not a record change
+        payments = [p for p in idx.payments_for(arr.account, arr.record) if normalise(pid) not in idx.payment_records(p)
+                    and (not own_act or idx.is_payment_fact(p)) and (not arr.entries or set(p.entry_ids) & arr.entries)]
+        paid = {e for p in payments for e in idx.entries_of(p)} - idx.own_pay_entries(pid, arr.account)
         scheme = sorted(paid if subject and subject == arr.record else paid & hyp_entries)
         if not scheme:
             continue
@@ -668,10 +979,19 @@ def components(case: "CaseFile", ctx: HypContext) -> tuple[list[Component], dict
                         f"else's money")
             continue
         names = idx.record_names.get(arr.record, set()) | {arr.record}
-        if any((resolved(h) and normalise(h.person_id) == arr.record) or normalise(h.subject_name or "") in names
-               for h in idx.holders.get(arr.account, [])):
+        holder_is_payee = any((resolved(h) and normalise(h.person_id) == arr.record) or normalise(h.subject_name or "")
+                              in names for h in idx.holders.get(arr.account, []))
+        tied = idx.tied(pid, arr.account, arr.record) if not idx.is_staff(arr.record) else None
+        if holder_is_payee and tied is None:
+            if own_act:
+                case.document_requests += [r for r in idx.tied_requests(pid, arr.account, arr.record)
+                                           if r not in case.document_requests]
             continue  # the account belongs to the party being paid: their own money, not routed (C1)
-        mine = idx.own_or_household(pid, arr.account)
+        if own_act and tied is None:  # an own act alone, without the account tied to the person, is nothing (task 17)
+            case.document_requests += [r for r in idx.tied_requests(pid, arr.account, arr.record)
+                                       if r not in case.document_requests]
+            continue
+        mine = tied or idx.own_or_household(pid, arr.account)
         if mine is None:
             for h in idx.unresolved_holders(pid, arr.account):
                 gaps.append(f"holder name unresolved: {h.doc_kind} {h.document_id} names '{h.subject_name}' as holder of "
@@ -708,8 +1028,9 @@ def components(case: "CaseFile", ctx: HypContext) -> tuple[list[Component], dict
             continue
         out.append(_comp("own_benefit", "arranged_routing", f"{who} {arr.how} ({arr.fact.doc_kind} {arr.fact.document_id}); "
                          f"the account is {how}", [arr.fact, *arr.acts, *own_facts, *pay[:1]], scheme))
-        out.append(_comp("knowledge", "self_dealing", f"{who} personally routed {arr.record}'s money to an account "
-                         f"{how}; that cannot be done unknowingly", [arr.fact, *arr.acts], scheme))
+        if arr.knowing:  # an own act that keeps goods flowing is not knowing by itself (task 17)
+            out.append(_comp("knowledge", "self_dealing", f"{who} personally routed {arr.record}'s money to an account "
+                             f"{how}; that cannot be done unknowingly", [arr.fact, *arr.acts], scheme))
     # R7: contradictions and knowledge the cross-checks assign to this person
     for m in ctx.mismatches:
         reading = read_mismatch(m, pid, ctx.facts, idx, any_kind=hyp.no_cash)
@@ -744,6 +1065,12 @@ def components(case: "CaseFile", ctx: HypContext) -> tuple[list[Component], dict
             if said:
                 out.append(_comp("knowledge", "told_or_asserted", f"the cross-check shows {who} was told or asserted "
                                  f"something the documents contradict: \"{said[0].quote}\"", told[:1] + said[:1], tie))
+    for m in ctx.mismatches:  # task 17: the document the cross-check says would decide the link for this person
+        for r in m.document_requests:
+            if r.get("for_person") == pid:
+                req = {k: v for k, v in r.items() if k != "for_person"}
+                if req not in case.document_requests:
+                    case.document_requests.append(req)
     # R1: ownership of the counterparty without a dated disclosure before the first payment
     owner = next((r for r in case.roles if r.role == "owner_or_director"), None)
     if owner:

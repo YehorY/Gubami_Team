@@ -1631,3 +1631,417 @@ def test_route_b_effect_below_the_materiality_floor_against_the_metric_is_not_a_
                       mismatches=list(hyp.mismatches), motives=motives, motive_links=links)
 
     assert "motive" not in {c.name for c in of(out, MANAGER).components if c.route == "target_motive"}
+
+
+# ---------------------------------------------------------------- task 17: payee accounts tied to an employee
+# L1: a supplier or wire payee is paid into an employee's own current or former payroll account; L2: the account's
+# holder is the payee, but at an employee's home address, while the payee's registered address is elsewhere. The link
+# makes the employee the beneficiary only with an own act (set up or changed the payee, prepared AND approved the
+# payment outside a valid delegation, onboarded the supplier and requested and accepted its goods, an own
+# instruction). All names, accounts and addresses are invented.
+
+GLACCT, DEPMGR, TECH, ASKER, APSUP, AP17, APPR17 = (f"p-9007{n}" for n in range(7))
+STAFF17 = {GLACCT: ("Corin V. Ashdale", "General ledger accountant"), DEPMGR: ("Delia M. Fenwright", "Department manager"),
+           TECH: ("Hollis R. Brenning", "Production technician"), ASKER: ("Silvan T. Orrick", "Buyer"),
+           APSUP: ("Wendell A. Pratt", "AP supervisor"), AP17: ("Mira O. Keddle", "AP specialist"),
+           APPR17: ("Bram C. Ottley", "Finance manager")}
+WIRE_PAYEE = "Brackwell Advisory"
+TOL = ("Tolvane Fixtures Inc", "supplier-90170")
+PEL = ("Pellard Optics LLC", "supplier-90171")
+L1_ACCT, NEW_ACCT, L2_ACCT, Z_ACCT = "ACCT-917000000001", "ACCT-917000000002", "ACCT-917000000003", "ACCT-917000000004"
+W1, SLIP1, T_INV, T_PAY, Z_INV, Z_PAY = "GJ-9-1701", "GJ-9-1702", "GJ-9-1710", "GJ-9-1711", "GJ-9-1720", "GJ-9-1721"
+HOME_F, REG_T = "17 Rookery Lane; Ashmoor", "88 Kiln Road; Harrowmere"
+
+
+def name17(pid):
+    return STAFF17[pid][0]
+
+
+def staff17(disclosures=(), delegations=()):
+    persons = [Person(person_id=pid, name=n, title=t) for pid, (n, t) in STAFF17.items()]
+    return PeopleGraph(persons, list(disclosures), list(delegations), [])
+
+
+def lf(doc, doc_kind, kind, label, *, person=None, name=None, entries=(W1,), cp=None, value=None, date=None,
+       details=None, quote=None, resolution="id"):
+    """A fact with its label, as the reader writes it (person facts carry the staff ID)."""
+    if person and not name:
+        name = name17(person)
+    return Fact(document_id=doc, doc_kind=doc_kind, entry_ids=list(entries), kind=kind, label=label,
+                subject_name=name, person_id=person, resolution=resolution if person else None, counterparty=cp,
+                value=value, date=date, quote=quote or f"{label}: {name or value or ''}",
+                locator=f"{label} {name or value or ''} {cp or ''}", details=details or {})
+
+
+def personnel(pid, *, home=HOME_F, account=NEW_ACCT, entry=SLIP1, contact=None):
+    doc = f"d17-pf-{pid}"
+    out = [lf(doc, "personnel_file", "employee", "Employee", person=pid, entries=(entry,), cp=pid),
+           lf(doc, "personnel_file", "bank_account", "Payroll account", person=pid, entries=(entry,), cp=pid, value=account)]
+    if home:
+        out.append(lf(doc, "personnel_file", "address", "Home address", person=pid, entries=(entry,), cp=pid, value=home))
+    if contact:
+        out.append(lf(doc, "personnel_file", "household_contact", "Contact", name=contact[0], entries=(entry,), cp=pid,
+                      value=contact[1], details={"Contact": contact[0], "Relationship": contact[1], "Address": home or ""}))
+    return out
+
+
+def former_account(pid, old=L1_ACCT, new=NEW_ACCT, day="2025-03-01", entry=SLIP1):
+    doc = f"d17-bch-{pid}"
+    row = {"Changed on": day, "Old account": old, "New account": new, "Request": "BCR-91700"}
+    return [lf(doc, "bank_change_history", "employee", "Name", person=pid, entries=(entry,), cp=pid),
+            lf(doc, "bank_change_history", "bank_account", "Old account", person=pid, entries=(entry,), cp=pid, value=old,
+               details=row),
+            lf(doc, "bank_change_history", "payee_account", "New account", person=pid, entries=(entry,), cp=pid, value=new,
+               details=row)]
+
+
+def own_payslip(pid, account=L1_ACCT, entry=SLIP1, day="2025-01-27"):
+    doc = f"d17-slip-{entry}"
+    return [lf(doc, "payslip", "employee", "Employee", person=pid, entries=(entry,), cp=f"PAYSLIP-{entry}"),
+            lf(doc, "payslip", "date", "Pay date", person=pid, entries=(entry,), cp=f"PAYSLIP-{entry}", value=day, date=day),
+            lf(doc, "payslip", "payee_account", "Paid to account", person=pid, entries=(entry,), cp=f"PAYSLIP-{entry}",
+               value=account),
+            lf(doc, "payslip", "amount", "Net pay", person=pid, entries=(entry,), cp=f"PAYSLIP-{entry}", value="4100.00")]
+
+
+def wire17(*, preparer=GLACCT, approver=GLACCT, account=L1_ACCT, entry=W1, day="2025-04-02", payee=WIRE_PAYEE):
+    doc = f"d17-wire-{entry}"
+    return [lf(doc, "wire_instruction", "field", "Journal entry", entries=(entry,), cp="WIRE-917", value=entry),
+            lf(doc, "wire_instruction", "date", "Value date", entries=(entry,), cp="WIRE-917", value=day, date=day),
+            lf(doc, "wire_instruction", "amount", "Amount", entries=(entry,), cp="WIRE-917", value="850.00"),
+            lf(doc, "wire_instruction", "party", "To", name="Harnley Clearing Bank", entries=(entry,), cp="WIRE-917"),
+            lf(doc, "wire_instruction", "beneficiary", "Beneficiary name", name=payee, entries=(entry,), cp="WIRE-917"),
+            lf(doc, "wire_instruction", "payee_account", "Beneficiary account", entries=(entry,), cp="WIRE-917", value=account),
+            lf(doc, "wire_instruction", "field", "Purpose", entries=(entry,), cp="WIRE-917", value="monthly retainer"),
+            lf(doc, "wire_instruction", "prepared_by", "Prepared by", person=preparer, entries=(entry,), cp="WIRE-917"),
+            lf(doc, "wire_instruction", "approved_by", "Approved by", person=approver, entries=(entry,), cp="WIRE-917")]
+
+
+def payee_setup17(account=L1_ACCT, payee=WIRE_PAYEE, entered=None, entries=(W1, SLIP1), holder=True):
+    doc, hdoc = f"d17-ps-{account}", f"d17-ah-{account}"
+    out = [lf(doc, "payee_setup", "bank_account", "Account", entries=entries, cp=account, value=account),
+           lf(doc, "payee_setup", "payee_name", "Payee name as keyed", name=payee, entries=entries, cp=account),
+           lf(doc, "payee_setup", "field", "Set up from", entries=entries, cp=account, value="payee setup form")]
+    if entered:
+        out.append(lf(doc, "payee_setup", "entered_by", "Entered by", person=entered, entries=entries, cp=account))
+    if holder:
+        out += [lf(hdoc, "account_holder", "bank_account", "Account", entries=entries, cp=account, value=account),
+                lf(hdoc, "account_holder", "account_holder", "Account holder", name=payee, entries=entries, cp=account)]
+    return out
+
+
+def bank_statement17(entry=W1, account=L1_ACCT, payee=WIRE_PAYEE, bank="Harnley Clearing Bank"):
+    """The paying bank's statement row: issued by the bank, never the payee's own letter."""
+    doc = f"d17-bs-{entry}"
+    row = {"Date": "2025-04-02", "Journal entry": entry, "Paid out": "850.00", "Counterparty": payee, "Account": account}
+    return [lf(doc, "bank_statement", "issuer", "Source", name=bank, entries=(entry,), cp="ACCT-917999999999"),
+            lf(doc, "bank_statement", "bank_counterparty", "Counterparty", name=payee, entries=(entry,),
+               cp="ACCT-917999999999", details=row),
+            lf(doc, "bank_statement", "bank_account", "Account", entries=(entry,), cp="ACCT-917999999999", value=account,
+               details=row)]
+
+
+def l1_facts(**wire):
+    return personnel(GLACCT, home="5 Canal Row; Portwick") + former_account(GLACCT) + own_payslip(GLACCT) + wire17(**wire) \
+        + payee_setup17() + bank_statement17()
+
+
+def run17(facts, people=None, leads=(), **kw):
+    people = people or staff17()
+    mismatches = run_crosschecks(facts, None, people)
+    return build_cases(list(leads), facts, people, mismatches=mismatches, received=received(facts), **kw)
+
+
+def statuses(cases, pid):
+    return {c.status for c in cases if c.person_id == pid}
+
+
+def test_l1_wire_payee_paid_into_own_former_account_self_prepared_and_approved_is_ready():
+    cases = run17(l1_facts())
+    ready = [c for c in cases if c.person_id == GLACCT and c.status == "ready"]
+
+    assert ready, [(c.status, c.reasons) for c in cases if c.person_id == GLACCT]
+    case = ready[0]
+    assert routes(case, "contradiction") >= {"routed_account"}
+    assert routes(case, "own_benefit") == {"arranged_routing"}
+    assert "self_dealing" in routes(case, "knowledge")
+    assert case.scheme_entry_ids == [W1]  # her own payslip into the account is never a scheme entry
+    assert statuses(cases, GLACCT) <= {"ready", "open", "cleared"}
+
+
+def test_l1_former_account_shown_only_by_her_own_payslips_is_ready():
+    facts = personnel(GLACCT, home="5 Canal Row; Portwick") + own_payslip(GLACCT) + wire17() + payee_setup17()
+    assert "ready" in statuses(run17(facts), GLACCT)
+
+
+def test_l1_employee_who_set_up_the_payee_is_ready():
+    facts = (personnel(GLACCT, home="5 Canal Row; Portwick") + former_account(GLACCT) + own_payslip(GLACCT)
+             + wire17(preparer=AP17, approver=APPR17) + payee_setup17(entered=GLACCT))
+    cases = run17(facts)
+
+    assert "ready" in statuses(cases, GLACCT), [c.reasons for c in cases if c.person_id == GLACCT]
+    assert not statuses(cases, AP17) & {"ready", "strong_candidate"}
+    assert not statuses(cases, APPR17) & {"ready", "strong_candidate"}
+
+
+def test_l1_passive_holder_with_no_act_of_her_own_is_never_a_beneficiary():
+    cases = run17(l1_facts(preparer=AP17, approver=APPR17))
+
+    for c in cases:
+        assert c.status not in ("ready", "strong_candidate", "held"), (c.person_id, c.reasons)
+    assert all("own_benefit" not in c.component_names() for c in cases if c.person_id == GLACCT)
+
+
+def test_l1_self_approval_under_a_valid_delegation_is_not_an_own_act():
+    delegation = {"from": f"{name17(APPR17)} ({APPR17})", "to": f"{name17(GLACCT)} ({GLACCT})",
+                  "valid_from": "2025-03-25", "valid_to": "2025-04-10", "scope": "payments"}
+    cases = run17(l1_facts(), people=staff17(delegations=[delegation]))
+
+    assert not statuses(cases, GLACCT) & {"ready", "strong_candidate", "held"}
+
+
+def test_l1_real_third_party_whose_own_letter_names_the_account_is_not_ready():
+    letter = "d17-letter"
+    facts = l1_facts() + [
+        lf(letter, "supplier_letter", "issuer", "Issuer", name=WIRE_PAYEE, entries=(W1,), cp="LTR-917"),
+        lf(letter, "supplier_letter", "bank_account", "Please pay to", entries=(W1,), cp="LTR-917", value=L1_ACCT)]
+    delegation = {"from": f"{name17(APPR17)} ({APPR17})", "to": f"{name17(GLACCT)} ({GLACCT})",
+                  "valid_from": "2025-03-25", "valid_to": "2025-04-10", "scope": "payments"}
+
+    assert "ready" not in statuses(run17(facts), GLACCT)
+    assert not statuses(run17(facts, people=staff17(delegations=[delegation])), GLACCT) & {"ready", "strong_candidate"}
+
+
+# --- L2: the holder address is an employee's home
+
+
+def supplier17(party=TOL, account=L2_ACCT, *, registered=REG_T, holder_address=HOME_F, holder_name=None, entries=(T_INV,)):
+    vm, ah = f"d17-vm-{party[1]}", f"d17-ah-{account}"
+    row = {"Supplier ID": party[1], "Name": party[0], "Remittance account": account, "Registered address": registered or ""}
+    out = [lf(vm, "vendor_master", "field", "Supplier ID", entries=entries, cp=party[1], value=party[1]),
+           lf(vm, "vendor_master", "field", "Name", entries=entries, cp=party[1], value=party[0]),
+           lf(vm, "vendor_master", "bank_account", "Remittance account", entries=entries, cp=party[1], value=account,
+              details=row)]
+    if registered:
+        out.append(lf(vm, "vendor_master", "address", "Registered address", entries=entries, cp=party[1], value=registered,
+                      details=row))
+    out += [lf(ah, "account_holder", "bank_account", "Account", entries=entries, cp=account, value=account),
+            lf(ah, "account_holder", "account_holder", "Account holder", name=holder_name or party[0], entries=entries,
+               cp=account)]
+    if holder_address:
+        out.append(lf(ah, "account_holder", "address", "Holder address", entries=entries, cp=account, value=holder_address))
+    return out
+
+
+def supplier_payment17(party=TOL, account=L2_ACCT, entry=T_INV, pay=T_PAY, day="2025-04-08"):
+    doc = f"d17-pi-{pay}"
+    return [lf(doc, "payment_instruction", "field", "Journal entry", entries=(entry,), cp="PAYREF-917", value=pay),
+            lf(doc, "payment_instruction", "date", "Payment date", entries=(entry,), cp="PAYREF-917", value=day, date=day),
+            lf(doc, "payment_instruction", "party", "Supplier", name=party[0], entries=(entry,), cp="PAYREF-917",
+               value=party[1]),
+            lf(doc, "payment_instruction", "payee_account", "Beneficiary account", entries=(entry,), cp="PAYREF-917",
+               value=account),
+            lf(doc, "payment_instruction", "amount", "Amount", entries=(entry,), cp="PAYREF-917", value="149.96")]
+
+
+def own_order17(pid=DEPMGR, party=TOL, entry=T_INV, *, onboarded=True, said=True, stores=False):
+    po, gr, ech, cor = f"d17-po-{entry}", f"d17-gr-{entry}", f"d17-ech-{entry}", f"d17-cor-{entry}"
+    out = [lf(po, "purchase_order", "party", "Supplier", name=party[0], entries=(entry,), cp="PO-917"),
+           lf(po, "purchase_order", "requested_by", "Requested by", person=pid, entries=(entry,), cp="PO-917"),
+           lf(gr, "goods_receipt", "party", "Supplier", name=party[0], entries=(entry,), cp="PO-917"),
+           lf(gr, "goods_receipt", "received_by", "Accepted by", person=pid, entries=(entry,), cp="PO-917")]
+    if stores:
+        out.append(lf(gr, "goods_receipt", "logged_by", "Logged by", person=AP17, entries=(entry,), cp="PO-917"))
+    if onboarded:
+        out.append(lf(ech, "entry_change_history", "onboarded_by", "Supplier onboarded by", person=pid, entries=(entry,),
+                      cp=entry))
+    if said:
+        out.append(lf(cor, "entry_correspondence", "statement", None, person=pid, entries=(entry,), cp=f"{name17(AP17)} ({AP17})",
+                      value="States that she signed the receipts herself.", date="2025-04-27",
+                      quote="I signed the receipts myself."))
+    return out
+
+
+def l2_facts(**kw):
+    return personnel(DEPMGR) + supplier17(**kw) + supplier_payment17() + own_order17()
+
+
+def test_l2_holder_at_her_home_with_onboarding_own_acceptance_and_asserted_receipt_is_ready():
+    cases = run17(l2_facts())
+    ready = [c for c in cases if c.person_id == DEPMGR and c.status == "ready"]
+
+    assert ready, [(c.status, c.reasons, c.gaps) for c in cases if c.person_id == DEPMGR]
+    case = ready[0]
+    assert "routed_account" in routes(case, "contradiction")
+    assert routes(case, "own_benefit") == {"arranged_routing"}
+    assert "told_or_asserted" in routes(case, "knowledge") and "self_dealing" not in routes(case, "knowledge")
+    assert T_INV in case.scheme_entry_ids
+
+
+def test_l2_onboarding_and_own_acceptance_without_knowledge_is_only_a_strong_candidate():
+    facts = personnel(DEPMGR) + supplier17() + supplier_payment17() + own_order17(said=False)
+    assert "ready" not in statuses(run17(facts), DEPMGR)
+
+
+def test_l2_passive_holder_address_without_an_own_act_is_never_a_beneficiary():
+    facts = personnel(DEPMGR) + supplier17() + supplier_payment17() + own_order17(pid=AP17, said=False)
+    cases = run17(facts)
+
+    assert not statuses(cases, DEPMGR) & {"ready", "strong_candidate", "held"}
+    assert all("own_benefit" not in c.component_names() for c in cases if c.person_id == DEPMGR)
+
+
+def test_l2_home_based_sole_trader_registered_at_that_address_is_not_ready():
+    assert not statuses(run17(l2_facts(registered=HOME_F)), DEPMGR) & {"ready", "strong_candidate"}
+
+
+def test_l2_declared_relative_registered_at_the_shared_home_is_not_ready():
+    disclosure = {"filed_on": "2024-01-10", "employee": f"{name17(DEPMGR)} ({DEPMGR})", "supplier": TOL[0],
+                  "supplier_id": TOL[1], "nature": "family interest in supplier"}
+    facts = personnel(DEPMGR, contact=("Nadine R. Fenwright", "adult child")) + supplier17(registered=HOME_F) \
+        + supplier_payment17() + own_order17()
+    assert not statuses(run17(facts, people=staff17([disclosure])), DEPMGR) & {"ready", "strong_candidate"}
+
+
+def test_l2_shared_office_building_with_another_unit_is_not_her_home():
+    facts = personnel(DEPMGR, home="Unit 4, 9 Mill Court; Ashmoor") + supplier17(holder_address="Unit 7, 9 Mill Court; Ashmoor") \
+        + supplier_payment17() + own_order17()
+    assert not statuses(run17(facts), DEPMGR) & {"ready", "strong_candidate"}
+
+
+def test_l2_address_equal_only_by_street_is_not_her_home():
+    facts = personnel(DEPMGR) + supplier17(holder_address="17 Rookery Lane; Dunmere") + supplier_payment17() + own_order17()
+    assert not statuses(run17(facts), DEPMGR) & {"ready", "strong_candidate"}
+
+
+def test_l2_supplier_registered_address_not_held_is_one_document_short():
+    cases = run17(l2_facts(registered=None))
+
+    assert not statuses(cases, DEPMGR) & {"ready"}
+    requests = [r for c in cases if c.person_id == DEPMGR for r in c.document_requests]
+    assert any(r["kind"] == "registry_extract" for r in requests), requests
+
+
+def test_l2_personnel_file_of_the_acting_employee_not_held_is_requested():
+    facts = supplier17() + supplier_payment17() + own_order17()
+    cases = run17(facts)
+
+    assert not statuses(cases, DEPMGR) & {"ready"}
+    requests = [r for c in cases if c.person_id == DEPMGR for r in c.document_requests]
+    assert any(r["kind"] == "personnel_file" and r["subject_person"] == DEPMGR for r in requests), requests
+
+
+def test_employee_legitimately_a_supplier_in_her_own_name_with_registry_and_disclosure_is_not_ready():
+    own = (name17(DEPMGR), "supplier-90172")
+    disclosure = {"filed_on": "2024-01-10", "employee": f"{name17(DEPMGR)} ({DEPMGR})", "supplier": own[0],
+                  "supplier_id": own[1], "nature": "sole trader"}
+    reg = "d17-reg-own"
+    facts = (personnel(DEPMGR, account=L2_ACCT) + supplier17(party=own, registered=HOME_F)
+             + supplier_payment17(party=own) + own_order17(party=own)
+             + [lf(reg, "registry_extract", "owner_of", "NAME", person=DEPMGR, entries=(T_INV,), cp=own[0],
+                   value="100 percent", resolution="name")])
+    cases = run17(facts, people=staff17([disclosure]))
+    assert not statuses(cases, DEPMGR) & {"ready", "strong_candidate"}
+    cases = run17(facts)  # even undeclared, her own firm is the ownership check, never routing of someone else's money
+    assert "arranged_routing" not in {c.route for x in cases if x.person_id == DEPMGR for c in x.components}
+
+
+# --- the declared-interest look-alike (an account held by an employee who declared her interest in time)
+
+
+def z_facts(*, own_act=False):
+    created = {"Changed by": f"{name17(APSUP)} ({APSUP})", "Record": PEL[1], "Field": "record", "Old value": "",
+               "New value": f"created at request of {ASKER}"}
+    facts = (personnel(TECH, home="7 Cedar Walk; Portwick", account=NEW_ACCT, entry="GJ-9-1729")
+             + former_account(TECH, old=Z_ACCT, new=NEW_ACCT, day="2025-01-31", entry="GJ-9-1729")
+             + supplier17(party=PEL, account=Z_ACCT, registered="40 Weaver Lane; Marlow", holder_address="7 Cedar Walk; Portwick",
+                          holder_name=name17(TECH), entries=(Z_INV,))
+             + supplier_payment17(party=PEL, account=Z_ACCT, entry=Z_INV, pay=Z_PAY, day="2025-02-20")
+             + [lf("d17-ech-z", "entry_change_history", "changed_by", "Changed by", person=APSUP, entries=(Z_INV,),
+                   cp=PEL[1], value="record", date="2025-02-03", details=created)])
+    facts = [f.model_copy(update={"person_id": TECH, "resolution": "name"}) if f.kind == "account_holder" else f
+             for f in facts]
+    if own_act:
+        facts += own_order17(pid=TECH, party=PEL, entry=Z_INV)
+    return facts
+
+
+Z_DISCLOSURE = {"filed_on": "2025-01-29", "employee": f"{name17(TECH)} ({TECH})", "supplier": PEL[0], "supplier_id": PEL[1],
+                "nature": "ownership, family or signing interest in supplier"}
+
+
+@pytest.mark.parametrize("own_act", [False, True])
+def test_holder_with_a_timely_disclosure_is_not_ready_and_the_named_requester_stays_context(own_act):
+    cases = run17(z_facts(own_act=own_act), people=staff17([Z_DISCLOSURE]))
+
+    assert not statuses(cases, TECH) & {"ready", "strong_candidate"}
+    assert not statuses(cases, ASKER) & {"ready", "strong_candidate", "held"}
+    assert not statuses(cases, APSUP) & {"ready", "strong_candidate", "held"}
+
+
+def test_holder_with_an_own_act_and_no_disclosure_is_not_cleared_by_the_requester_rule():
+    cases = run17(z_facts(own_act=True))
+    assert statuses(cases, TECH) & {"ready", "strong_candidate", "held"}
+    assert not statuses(cases, ASKER) & {"ready", "strong_candidate", "held"}
+
+
+# --- L2 by the payee address as keyed on its setup record; an approval recorded in the manager's name
+
+JOR = "Jessop Draughting"
+W_ACCT, W_ENTRIES = "ACCT-917000000005", ("GJ-9-1731", "GJ-9-1732")
+HOME_W = "52 Orchard Mews; Fennick"
+
+
+def w_facts(*, keyed_address=HOME_W, recorder=GLACCT, preparer=GLACCT, entered=GLACCT, registered="9 Quay Street; Harrowmere"):
+    ps, reg = "d17-ps-w", "d17-reg-w"
+    out = [lf(ps, "payee_setup", "bank_account", "Account", entries=W_ENTRIES, cp=W_ACCT, value=W_ACCT),
+           lf(ps, "payee_setup", "payee_name", "Payee name as keyed", name=JOR, entries=W_ENTRIES, cp=W_ACCT),
+           lf(ps, "payee_setup", "address", "Address as keyed", entries=W_ENTRIES, cp=W_ACCT, value=keyed_address),
+           lf(ps, "payee_setup", "field", "Set up from", entries=W_ENTRIES, cp=W_ACCT, value="payee setup form")]
+    if entered:
+        out.append(lf(ps, "payee_setup", "entered_by", "Account entered on that payment by", person=entered,
+                      entries=W_ENTRIES, cp=W_ACCT))
+    out += [lf(reg, "registry_extract", "party", "Entity", name=JOR, entries=W_ENTRIES, cp="REG-91731"),
+            lf(reg, "registry_extract", "address", "Registered address", entries=W_ENTRIES, cp="REG-91731", value=registered),
+            lf(reg, "registry_extract", "owner_of", "Name", name="Ottilie F. Marsh", entries=W_ENTRIES, cp=JOR,
+               value="100 percent")]
+    for i, entry in enumerate(W_ENTRIES):
+        day = f"2025-01-{14 + i:02d}"
+        out += wire17(preparer=preparer, approver=APPR17, account=W_ACCT, entry=entry, day=day, payee=JOR)
+        jv, ech = f"d17-jv-{entry}", f"d17-ech-{entry}"
+        row = {"Changed by": f"{name17(recorder)} ({recorder})", "Record": entry, "Field": "approval",
+               "Old value": "pending", "New value": f"approved as {APPR17}"}
+        out += [lf(jv, "journal_voucher", "prepared_by", "Prepared by", person=preparer, entries=(entry,), cp=f"JV-{i}"),
+                lf(jv, "journal_voucher", "approved_by", "Approved by", person=APPR17, entries=(entry,), cp=f"JV-{i}"),
+                lf(jv, "journal_voucher", "field", "Approval route", entries=(entry,), cp=f"JV-{i}", value="override"),
+                lf(jv, "journal_voucher", "approval_recorded_by", "Approval recorded by", person=recorder, entries=(entry,),
+                   cp=f"JV-{i}"),
+                lf(ech, "entry_change_history", "changed_by", "Changed by", person=recorder, entries=(entry,), cp=entry,
+                   value="approval", date=day, details=row)]
+    return personnel(GLACCT, home=HOME_W) + out
+
+
+def test_payee_keyed_at_the_preparers_home_with_approval_recorded_in_the_managers_name_is_ready():
+    cases = run17(w_facts(entered=None))
+    ready = [c for c in cases if c.person_id == GLACCT and c.status == "ready"]
+
+    assert ready, [(c.status, c.reasons) for c in cases if c.person_id == GLACCT]
+    assert set(ready[0].scheme_entry_ids) == set(W_ENTRIES)
+    assert "self_dealing" in routes(ready[0], "knowledge")
+    assert not statuses(cases, APPR17) & {"ready", "strong_candidate", "held"}
+
+
+def test_payee_keyed_at_the_home_of_the_employee_who_entered_the_account_is_ready():
+    cases = run17(w_facts(recorder=AP17, preparer=AP17))
+    assert "ready" in statuses(cases, GLACCT), [(c.status, c.reasons) for c in cases if c.person_id == GLACCT]
+
+
+def test_assistant_recording_the_approval_under_a_delegation_with_the_payee_at_its_registered_address_is_not_ready():
+    delegation = {"from": f"{name17(APPR17)} ({APPR17})", "to": f"{name17(GLACCT)} ({GLACCT})",
+                  "valid_from": "2025-01-01", "valid_to": "2025-12-31", "scope": "standing instruction: record approvals"}
+    facts = w_facts(entered=None, keyed_address="9 Quay Street; Harrowmere")
+    for people in (staff17(), staff17(delegations=[delegation])):
+        assert not statuses(run17(facts, people=people), GLACCT) & {"ready", "strong_candidate"}
+    # the payee keyed at her home, but the recorded approval is covered by the delegation: no own act
+    assert not statuses(run17(w_facts(entered=None), people=staff17(delegations=[delegation])), GLACCT) \
+        & {"ready", "strong_candidate"}

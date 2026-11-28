@@ -2341,3 +2341,213 @@ def test_contract_termination_counts_as_leaving():
              + p_payslip("ACCT-555555A", day="2025-04-25", net="900.00", doc="psa", entry="XJ-2031-0000051")
              + p_payslip("ACCT-555555A", day="2025-05-25", net="900.00", doc="psb", entry="XJ-2031-0000052"))
     assert p_run(facts, LEAVER)
+
+
+# --- task 17: a supplier or wire payee whose account is tied to an employee ---------------------------
+# L1: the account is the employee's own current or former payroll account; L2: the holder is the payee, but at the
+# employee's home address while the payee's registered address is elsewhere. Invented names throughout.
+
+T17 = [Person(person_id="p-71", name="Rhea N. Coltham", title="General ledger accountant", department="Finance"),
+       Person(person_id="p-72", name="Tobin E. Varley", title="Department manager", department="Quality")]
+TIED = "payee_account_tied_to_employee"
+
+
+def p17(disclosures=None, delegations=None):
+    return people(disclosures, delegations, extra=T17)
+
+
+def rhea_l1(*, preparer=("Rhea N. Coltham", "p-71"), approver=("Rhea N. Coltham", "p-71")):
+    acct = "ACCT-710000000001"
+    row = {"Changed on": "2025-03-01", "Old account": acct, "New account": "ACCT-710000000002"}
+    return [
+        F("d71-pf", "personnel_file", "address", "Home address", entries=("E71",), name="Rhea N. Coltham", pid="p-71",
+          cp="p-71", value="3 Tern Quay; Lowfield"),
+        F("d71-bch", "bank_change_history", "bank_account", "Old account", entries=("E71",), name="Rhea N. Coltham",
+          pid="p-71", cp="p-71", value=acct, details=row),
+        F("d71-bch", "bank_change_history", "payee_account", "New account", entries=("E71",), name="Rhea N. Coltham",
+          pid="p-71", cp="p-71", value="ACCT-710000000002", details=row),
+        *payslip(acct, pid="p-71", name="Rhea N. Coltham", entry="E71", date="2025-01-27", doc="d71-ps"),
+        F("d71-w", "wire_instruction", "date", "Value date", entries=("E72",), cp="WIRE-71", value="2025-04-02",
+          date="2025-04-02"),
+        F("d71-w", "wire_instruction", "amount", "Amount", entries=("E72",), cp="WIRE-71", value="640.00"),
+        F("d71-w", "wire_instruction", "beneficiary", "Beneficiary name", entries=("E72",), name="Quillon Partners",
+          cp="WIRE-71"),
+        F("d71-w", "wire_instruction", "payee_account", "Beneficiary account", entries=("E72",), cp="WIRE-71", value=acct),
+        F("d71-w", "wire_instruction", "prepared_by", "Prepared by", entries=("E72",), name=preparer[0], pid=preparer[1],
+          cp="WIRE-71"),
+        F("d71-w", "wire_instruction", "approved_by", "Approved by", entries=("E72",), name=approver[0], pid=approver[1],
+          cp="WIRE-71"),
+    ]
+
+
+def test_l1_wire_into_own_former_account_self_prepared_and_approved_gives_benefit_and_knowledge():
+    m = one(rhea_l1(), TIED, graph=p17())
+
+    assert m.persons == ["p-71"]
+    assert m.person_components["p-71"]["benefit"] is True and m.person_components["p-71"]["knowledge"] is True
+    assert m.entry_ids == ["E72"] and "E71" not in m.entry_ids  # her own pay is context, never the scheme
+    assert "former" in m.description and "Quillon Partners" in m.description
+
+
+def test_l1_passive_holder_is_context_only():
+    m = one(rhea_l1(preparer=("Gus V. Clerk", "p-7"), approver=("Hal W. Approver", "p-8")), TIED, graph=p17())
+
+    assert "p-71" not in m.persons and "p-71" in m.context_persons
+    assert not any(v["benefit"] for v in m.person_components.values())
+
+
+def test_l1_self_approval_under_a_valid_delegation_is_not_an_own_act():
+    delegation = {"from": "Hal W. Approver (p-8)", "to": "Rhea N. Coltham (p-71)", "valid_from": "2025-03-30",
+                  "valid_to": "2025-04-05", "scope": "payments"}
+    m = one(rhea_l1(), TIED, graph=p17(delegations=[delegation]))
+
+    assert "p-71" not in m.persons and "delegation" in m.description
+
+
+def test_l1_third_party_letter_naming_the_account_explains_it():
+    facts = rhea_l1() + [F("d71-l", "supplier_letter", "issuer", "Issuer", entries=("E72",), name="Quillon Partners",
+                           cp="LTR-71"),
+                         F("d71-l", "supplier_letter", "bank_account", "Please pay to", entries=("E72",), cp="LTR-71",
+                           value="ACCT-710000000001")]
+    m = one(facts, TIED, graph=p17())
+
+    assert m.severity_components["explained"] is True
+    assert not any(v["benefit"] for v in m.person_components.values())
+
+
+def tobin_l2(*, registered="61 Flint Row; Carrow", holder_address="22 Larch Close; Lowfield", home="22 Larch Close; Lowfield",
+             stores=False, onboarded=True):
+    acct = "ACCT-720000000001"
+    facts = [
+        F("d72-pf", "personnel_file", "address", "Home address", entries=("E79",), name="Tobin E. Varley", pid="p-72",
+          cp="p-72", value=home),
+        F("d72-vm", "vendor_master", "field", "Supplier ID", entries=("E73",), cp="supplier-72", value="supplier-72"),
+        F("d72-vm", "vendor_master", "field", "Name", entries=("E73",), cp="supplier-72", value="Harnby Gauges Ltd"),
+        F("d72-vm", "vendor_master", "bank_account", "Remittance account", entries=("E73",), cp="supplier-72", value=acct),
+        F("d72-ah", "account_holder", "bank_account", "Account", entries=("E73",), cp=acct, value=acct),
+        F("d72-ah", "account_holder", "account_holder", "Account holder", entries=("E73",), name="Harnby Gauges Ltd", cp=acct),
+        F("d72-ah", "account_holder", "address", "Holder address", entries=("E73",), cp=acct, value=holder_address),
+        F("d72-pi", "payment_instruction", "party", "Supplier", entries=("E73",), name="Harnby Gauges Ltd", cp="PAY-72",
+          value="supplier-72"),
+        F("d72-pi", "payment_instruction", "date", "Payment date", entries=("E73",), cp="PAY-72", value="2025-04-08",
+          date="2025-04-08"),
+        F("d72-pi", "payment_instruction", "payee_account", "Beneficiary account", entries=("E73",), cp="PAY-72", value=acct),
+        F("d72-pi", "payment_instruction", "amount", "Amount", entries=("E73",), cp="PAY-72", value="310.00"),
+        F("d72-po", "purchase_order", "party", "Supplier", entries=("E73",), name="Harnby Gauges Ltd", cp="PO-72"),
+        F("d72-po", "purchase_order", "requested_by", "Requested by", entries=("E73",), name="Tobin E. Varley", pid="p-72",
+          cp="PO-72"),
+        F("d72-gr", "goods_receipt", "party", "Supplier", entries=("E73",), name="Harnby Gauges Ltd", cp="PO-72"),
+        F("d72-gr", "goods_receipt", "received_by", "Accepted by", entries=("E73",), name="Tobin E. Varley", pid="p-72",
+          cp="PO-72"),
+    ]
+    if registered:
+        facts.append(F("d72-vm", "vendor_master", "address", "Registered address", entries=("E73",), cp="supplier-72",
+                       value=registered))
+    if onboarded:
+        facts.append(F("d72-ech", "entry_change_history", "onboarded_by", "Supplier onboarded by", entries=("E73",),
+                       name="Tobin E. Varley", pid="p-72", cp="E73"))
+    if stores:
+        facts.append(F("d72-gr", "goods_receipt", "logged_by", "Logged by", entries=("E73",), name="Eli U. Stores", pid="p-5",
+                       cp="PO-72"))
+    return facts
+
+
+def test_l2_holder_at_the_employees_home_with_onboarding_and_own_acceptance_gives_benefit():
+    m = one(tobin_l2(), TIED, graph=p17())
+
+    assert m.persons == ["p-72"]
+    assert m.person_components["p-72"]["benefit"] is True
+    assert m.person_components["p-72"]["knowledge"] is False  # not inherent: needs told-and-maintained or asserted
+    assert "home address" in m.description and m.entry_ids == ["E73"]
+
+
+@pytest.mark.parametrize("variant", [
+    {"registered": "22 Larch Close; Lowfield"},  # a home-based business registered there
+    {"holder_address": "Unit 7, 9 Mill Court; Lowfield", "home": "Unit 4, 9 Mill Court; Lowfield"},  # shared building
+    {"holder_address": "22 Larch Close; Carrow"},  # same street, other town
+])
+def test_l2_look_alikes_give_no_link(variant):
+    found = [m for m in run_crosschecks(tobin_l2(**variant), None, p17()) if m.check == TIED]
+    assert not any(v["benefit"] for m in found for v in m.person_components.values()), [m.description for m in found]
+    assert not any("p-72" in m.context_persons for m in found if "home address" in m.description)
+
+
+def test_l2_without_the_registered_address_is_one_document_short():
+    found = [m for m in run_crosschecks(tobin_l2(registered=None), None, p17()) if m.check == TIED]
+
+    assert not any(v["benefit"] for m in found for v in m.person_components.values())
+    assert any(r["kind"] == "registry_extract" for m in found for r in m.document_requests)
+
+
+def test_l2_acting_employee_whose_personnel_file_is_not_held_is_requested():
+    facts = [f for f in tobin_l2() if f.document_id != "d72-pf"]
+    found = [m for m in run_crosschecks(facts, None, p17()) if m.check == TIED]
+
+    assert any(r["kind"] == "personnel_file" and r["subject_person"] == "p-72" for m in found for r in m.document_requests)
+    assert not any(v["benefit"] for m in found for v in m.person_components.values())
+
+
+def test_l2_onboarding_with_a_stores_entry_is_not_an_own_act():
+    found = [m for m in run_crosschecks(tobin_l2(stores=True), None, p17()) if m.check == TIED]
+    assert not any(v["benefit"] for m in found for v in m.person_components.values())
+
+
+def test_tied_account_with_a_timely_disclosure_is_explained():
+    disclosure = {"filed_on": "2025-01-10", "employee": "Tobin E. Varley (p-72)", "supplier": "Harnby Gauges Ltd",
+                  "supplier_id": "supplier-72", "nature": "family interest"}
+    m = one(tobin_l2(), TIED, graph=p17(disclosures=[disclosure]))
+
+    assert m.person_components["p-72"]["explained"] is True and m.person_components["p-72"]["benefit"] is False
+
+
+def test_supplier_in_the_employees_own_name_is_not_routing():
+    facts = [f.model_copy(update={"subject_name": "Tobin E. Varley", "value": "Tobin E. Varley" if f.label == "Name" else f.value})
+             if f.subject_name == "Harnby Gauges Ltd" or (f.label == "Name" and f.document_id == "d72-vm") else f
+             for f in tobin_l2(registered="22 Larch Close; Lowfield")]
+    found = [m for m in run_crosschecks(facts, None, p17()) if m.check == TIED]
+    assert not any(v["benefit"] for m in found for v in m.person_components.values())
+
+
+def rhea_keyed_payee(*, keyed="3 Tern Quay; Lowfield", delegated=False):
+    acct = "ACCT-710000000009"
+    facts = [
+        F("d71-pf", "personnel_file", "address", "Home address", entries=("E79",), name="Rhea N. Coltham", pid="p-71",
+          cp="p-71", value="3 Tern Quay; Lowfield"),
+        F("d71-ps", "payee_setup", "bank_account", "Account", entries=("E75",), cp=acct, value=acct),
+        F("d71-ps", "payee_setup", "payee_name", "Payee name as keyed", entries=("E75",), name="Ormond Survey", cp=acct),
+        F("d71-ps", "payee_setup", "address", "Address as keyed", entries=("E75",), cp=acct, value=keyed),
+        F("d71-reg", "registry_extract", "party", "Entity", entries=("E75",), name="Ormond Survey", cp="REG-7101"),
+        F("d71-reg", "registry_extract", "address", "Registered address", entries=("E75",), cp="REG-7101",
+          value="40 Dock Road; Carrow"),
+        F("d71-w2", "wire_instruction", "date", "Value date", entries=("E75",), cp="WIRE-75", value="2025-01-14",
+          date="2025-01-14"),
+        F("d71-w2", "wire_instruction", "amount", "Amount", entries=("E75",), cp="WIRE-75", value="900.00"),
+        F("d71-w2", "wire_instruction", "beneficiary", "Beneficiary name", entries=("E75",), name="Ormond Survey", cp="WIRE-75"),
+        F("d71-w2", "wire_instruction", "payee_account", "Beneficiary account", entries=("E75",), cp="WIRE-75", value=acct),
+        F("d71-w2", "wire_instruction", "prepared_by", "Prepared by", entries=("E75",), name="Rhea N. Coltham", pid="p-71",
+          cp="WIRE-75"),
+        F("d71-w2", "wire_instruction", "approved_by", "Approved by", entries=("E75",), name="Hal W. Approver", pid="p-8",
+          cp="WIRE-75"),
+        F("d71-jv", "journal_voucher", "approval_recorded_by", "Approval recorded by", entries=("E75",),
+          name="Rhea N. Coltham", pid="p-71", cp="JV-75"),
+        F("d71-ech", "entry_change_history", "changed_by", "Changed by", entries=("E75",), name="Rhea N. Coltham",
+          pid="p-71", cp="E75", value="approval", date="2025-01-14",
+          details={"Changed by": "Rhea N. Coltham (p-71)", "Record": "E75", "Field": "approval", "Old value": "pending",
+                   "New value": "approved as p-8"}),
+    ]
+    return facts
+
+
+def test_payee_keyed_at_the_preparers_home_with_approval_recorded_in_anothers_name_gives_benefit():
+    m = one(rhea_keyed_payee(), TIED, graph=p17())
+    assert m.persons == ["p-71"] and m.person_components["p-71"]["benefit"] is True
+    assert "another approver's name" in m.description
+
+
+def test_recorded_approval_under_a_delegation_or_payee_at_its_registered_address_gives_no_benefit():
+    delegation = {"from": "Hal W. Approver (p-8)", "to": "Rhea N. Coltham (p-71)", "valid_from": "2025-01-01",
+                  "valid_to": "2025-12-31", "scope": "standing instruction"}
+    for facts, graph in ((rhea_keyed_payee(), p17(delegations=[delegation])),
+                         (rhea_keyed_payee(keyed="40 Dock Road; Carrow"), p17())):
+        found = [m for m in run_crosschecks(facts, None, graph) if m.check == TIED]
+        assert not any(v["benefit"] for m in found for v in m.person_components.values())

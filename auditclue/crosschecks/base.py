@@ -203,6 +203,9 @@ class Mismatch(BaseModel):
     severity_components: dict = Field(default_factory=dict)  # see Severity: contradiction, benefit, knowledge, ...
     # per candidate: which components rest on THIS person (benefit and knowledge are personal)
     person_components: dict[str, dict] = Field(default_factory=dict)
+    # what would decide it (task 17): {kind, subject_person, reason, for_person, ...}; the gate copies a request to the
+    # case of `for_person`
+    document_requests: list[dict] = Field(default_factory=list)
 
 
 @dataclass

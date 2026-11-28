@@ -13,6 +13,8 @@ from auditclue.crosschecks.base import (
     BANK_TOPIC,
     fact_date,
     CHANGE_REQUEST,
+    DECLARED,
+    DELEGATION,
     HOUSEHOLD,
     MISSING,
     NOT_ARRANGED,
@@ -32,6 +34,7 @@ from auditclue.crosschecks.base import (
     to_date,
 )
 from auditclue.crosschecks.context import Context
+from auditclue.gate import address_key
 from auditclue.people import normalise
 
 GENERIC_FIELD_WORDS = {"ref", "id", "no", "number", "bank", "account", "details"}
@@ -799,3 +802,345 @@ def bank_change_before_payment(ctx: Context) -> list[Mismatch]:
                                   counterparties=[change.new, change.record or ""], entries=[payment.entry],
                                   person_components=personal))
     return found
+
+
+# --- payee account tied to an employee (task 17) -----------------------------------------------------
+# L1: a supplier or wire payee is paid into an employee's own current or former account (their own record lists it,
+# a bank-change row shows it as their old account, their own pay went there, or the holder is that employee by
+# established identity). L2: the holder (or the payee as keyed on its setup record) is not the employee, but its
+# address is the employee's home address (full address with unit numbers), while the payee's registered address is
+# held and differs. The link makes the employee the beneficiary only together with an act of their own getting the
+# money there: they set up or changed the payee's bank details, prepared AND approved the payment themselves with no
+# valid delegation, onboarded the supplier and requested and accepted its goods with no stores entry, or instructed
+# the use of the account. A linked employee with no own act is context only.
+
+TIED = "payee_account_tied_to_employee"
+THIRD_PARTY_DOC = ("payee's own document: check whether the payee itself (factoring notice, bank letter) names this "
+                   "account")
+SELF_APPROVAL = re.compile(r"\bapprov\w*\b", re.I)
+
+
+def _home_facts(ctx: Context) -> dict[str, list]:
+    out: dict[str, list] = defaultdict(list)
+    for f in ctx.by_kind.get("address", []):
+        pid = ctx.resolve(f)
+        if pid and not f.details and f.counterparty == pid and address_key(f.value) is not None:
+            out[pid].append(f)
+    return out
+
+
+def _registered(ctx: Context, key: str, names: set[str]) -> list:
+    """Registered addresses of the payee: 'registered' address facts on its own records (by id), or on a registry
+    extract whose registration number one of its records quotes."""
+    by_cp = ctx._cached("tied_docs_by_cp", lambda: _docs_by_counterparty(ctx))
+    keys = {k for k in [key, *(ctx.party_names().get(n) for n in names)] if k and not k.startswith("name:")}
+    own_docs = {d for k in keys for d in by_cp.get(k, ())}
+    numbers = {f.value for d in own_docs for f in ctx.doc_facts(d) if f.kind == "field" and f.value
+               and "regist" in (f.label or "").casefold()}
+    about = {f.document_id for f in ctx.by_kind.get("owner_of", []) + ctx.by_kind.get("director", [])
+             if normalise(f.counterparty or "") in names}
+    about |= {f.document_id for f in ctx.by_kind.get("party", [])
+              if (f.label or "").strip().casefold() == "entity" and normalise(f.subject_name or "") in names}
+    found = []
+    for f in ctx.by_kind.get("address", []):
+        if "regist" in (f.label or "").casefold() and f.value and (
+                f.counterparty in keys or f.counterparty in numbers or f.document_id in about):
+            found.append(f)
+    return found
+
+
+def _docs_by_counterparty(ctx: Context) -> dict[str, set[str]]:
+    out: dict[str, set[str]] = defaultdict(set)
+    for f in ctx.facts:
+        if f.counterparty:
+            out[f.counterparty].add(f.document_id)
+    return out
+
+
+def _party_words(ctx: Context, key: str, name: str) -> set[str]:
+    words_ = {normalise(name)} if name else set()
+    if key and not key.startswith("name:"):
+        words_.add(normalise(key))
+        words_ |= {n for n, k in ctx.party_names().items() if k == key}
+    return words_ - {""}
+
+
+def _not_another(ctx: Context, pid: str, key: str, names: set[str]) -> str:
+    person = normalise(ctx.person_name(pid) or "")
+    if person and person in names:
+        return "the payee carries their own name (their own business: see the ownership and disclosure check)"
+    owned = _owns_party(ctx, pid, key, {key: next(iter(names), "")})
+    if owned is not None or any(ctx.resolve(f) == pid and normalise(f.counterparty or "") in names
+                                for f in ctx.by_kind.get("owner_of", []) + ctx.by_kind.get("director", [])):
+        return "the registry names them owner or director of the payee (see the ownership and disclosure check)"
+    contacts = {normalise(f.subject_name) for f in ctx.by_kind.get("household_contact", [])
+                if f.subject_name and (f.counterparty == pid or pid in ctx.doc_subjects(f.document_id))}
+    if contacts & names:
+        return "the payee carries the name of their household contact (a household business, not routing)"
+    return ""
+
+
+def _l1(ctx: Context, account: str, homes: dict) -> dict[str, tuple[list, str]]:
+    found: dict[str, tuple[list, list[str]]] = {}
+
+    def add(pid, facts, text):
+        cited, texts = found.setdefault(pid, ([], []))
+        cited += [f for f in facts if f is not None]
+        texts.append(text)
+
+    for m in ctx.master_accounts():
+        if m.account == account and ctx.person_name(m.key):
+            add(m.key, [m.fact], f"it is on {ctx.person_name(m.key)}'s own record")
+    for c in ctx.changes():
+        if c.old == account and c.day and ctx.person_name(c.record):
+            add(c.record, c.facts, f"it was {ctx.person_name(c.record)}'s payroll account until {c.day.isoformat()} "
+                                   f"(their former account)")
+    for p in ctx.payments():
+        if p.account == account and p.payee_pid and p.source != "account_record" and p.day:
+            add(p.payee_pid, [p.account_fact], f"{ctx.person_name(p.payee_pid)}'s own pay went there on {p.day.isoformat()}")
+    for h in ctx.holders():
+        if h.account != account or not h.pid:
+            continue
+        home = next((a for a in homes.get(h.pid, []) if h.address_fact is not None
+                     and address_key(a.value) == address_key(h.address_fact.value)), None)
+        if ctx.by_name_only(h.fact) and home is None and h.pid not in found:
+            continue  # a name alone is not an established identity
+        add(h.pid, [h.fact, h.address_fact, home], f"the bank details name {ctx.person_name(h.pid)} as its holder")
+    return {pid: (facts, "; ".join(dict.fromkeys(texts))) for pid, (facts, texts) in found.items()}
+
+
+def _l2(ctx: Context, account: str, key: str, names: set[str], homes: dict, requests: list) -> dict:
+    found = {}
+    regs = _registered(ctx, key, names)
+    reg_keys = [address_key(f.value) for f in regs]
+    for h in ctx.holders():
+        if h.account != account or h.address_fact is None or h.pid:
+            continue
+        held_at = address_key(h.address_fact.value)
+        if held_at is None:
+            continue
+        for pid, facts in homes.items():
+            home = next((a for a in facts if address_key(a.value) == held_at), None)
+            if home is None or normalise(h.name) == normalise(ctx.person_name(pid) or ""):
+                continue
+            if not regs:
+                requests.append({"kind": "registry_extract", "subject_person": "", "subject_party": key, "for_person": pid,
+                                 "reason": f"the address given for {account} ({h.address_fact.value}) is the home of "
+                                           f"{ctx.person_name(pid)}; the payee's registered address decides whether it "
+                                           f"is a business at that home"})
+                continue
+            if None in reg_keys or held_at in reg_keys:
+                continue  # a business registered at that address (home-based), or an address we cannot compare
+            found[pid] = ([h.fact, h.address_fact, home, regs[0]],
+                          f"the address given for it ({h.address_fact.value}, {h.fact.doc_kind} {h.fact.document_id}) is "
+                          f"{ctx.person_name(pid)}'s home address, while the payee is registered at {regs[0].value}")
+    return found
+
+
+def _recorded_in_others_name(ctx: Context, pid: str, docs: set[str]) -> list:
+    """The approval recorded by the person in another approver's name: 'Approval recorded by' them on the voucher and
+    their own change row setting the approval ('approved as ...')."""
+    recorded = [f for d in docs for f in ctx.doc_facts(d) if f.kind == "approval_recorded_by" and ctx.resolve(f) == pid]
+    rows = [f for d in docs for f in ctx.doc_facts(d) if f.kind == "changed_by" and ctx.resolve(f) == pid
+            and SELF_APPROVAL.search(f"{f.value or ''} {_old_new_text(f.details)[1]}")]
+    return recorded[:1] + rows[:1] if recorded and rows else []
+
+
+def _tie_acts(ctx: Context, pid: str, account: str, key: str, names: set[str], pays: list) -> tuple[list, list[str]]:
+    """(acts as (facts, text, knowing), notes) of the person's own acts getting the payee's money into the account."""
+    cache = ctx._cached("tied_acts", dict)
+    if (pid, account, key) not in cache:
+        cache[(pid, account, key)] = _tie_acts_uncached(ctx, pid, account, key, names, pays)
+    return cache[(pid, account, key)]
+
+
+def _tie_acts_uncached(ctx: Context, pid: str, account: str, key: str, names: set[str], pays: list):
+    acts, notes = [], []
+    acted, _ = arrangers(ctx, key, account, sorted(names))
+    for f, text, who, inferred, _ in acted:
+        if who == pid and not inferred:
+            acts.append(([f], text, True))
+    for p in pays:
+        if p.source != "document":
+            continue
+        docs = {p.document_id} | (_entry_docs(ctx).get(p.entry, set()) if p.entry else set())
+        prepared = [f for d in docs for f in ctx.actors(d) if f.kind == "prepared_by" and ctx.resolve(f) == pid]
+        approved = [f for d in docs for f in ctx.actors(d) if f.kind == "approved_by" and ctx.resolve(f) == pid]
+        recorded = [] if approved else _recorded_in_others_name(ctx, pid, docs)
+        if not prepared or not (approved or recorded):
+            continue
+        if p.day is None:
+            notes.append(f"{ctx.person_name(pid)} prepared and approved {p.entry or p.document_id}, but its date is not "
+                         f"shown, so a delegation cannot be ruled out")
+            continue
+        if ctx.people is not None and ctx.people.delegations_to(pid, p.day):
+            notes.append(f"{ctx.person_name(pid)} prepared and approved {p.entry or p.document_id} under a delegation valid "
+                         f"on {p.day.isoformat()} (not an own act)")
+            continue
+        how = "approved it" if approved else "recorded the approval in another approver's name"
+        acts.append((prepared[:1] + (approved or recorded)[:2], f"{ctx.person_name(pid)} prepared the payment "
+                     f"{p.entry or p.document_id} and {how} themselves, with no valid delegation on {p.day.isoformat()}",
+                     True))
+    onboarded = [f for f in ctx.by_kind.get("onboarded_by", []) if ctx.resolve(f) == pid]
+    for f in ctx.by_kind.get("received_by", []):
+        if ctx.resolve(f) != pid or ctx.doc_has(f.document_id, "logged_by"):
+            continue
+        party = {normalise(g.subject_name or "") for g in ctx.doc_facts(f.document_id) if g.kind == "party"} | {
+            normalise(g.value or "") for g in ctx.doc_facts(f.document_id) if g.kind == "party"}
+        if not party & names:
+            continue
+        asked = [r for r in ctx.by_kind.get("requested_by", []) if ctx.resolve(r) == pid and r.counterparty == f.counterparty]
+        party_entries = {e for d in _party_docs(ctx, names) for e in ctx.doc_entries(d)}
+        brought = [o for o in onboarded if set(o.entry_ids) & party_entries]
+        if asked and brought:
+            acts.append(([brought[0], asked[0], f], f"{ctx.person_name(pid)} onboarded the supplier and requested and "
+                         f"accepted order {f.counterparty} themselves, with no stores entry", False))
+    for f in ctx.by_kind.get("sent_message", []) + ctx.by_kind.get("statement", []):
+        text = f"{f.value or ''} {f.quote or ''}"
+        if ctx.resolve(f) == pid and (account in text or (any(n in text.casefold() for n in names)
+                                                         and BANK_STRICT.search(text))):
+            acts.append(([f], f"{ctx.person_name(pid)} wrote on {f.date}: {quoted(f)}", True))
+    return acts, notes
+
+
+def _third_party_docs(ctx: Context, account: str, names: set[str]) -> list:
+    """Documents issued by the payee itself that name the account (factoring notice, bank letter)."""
+    out = []
+    for f in ctx.by_kind.get("issuer", []):
+        if ctx.is_payment_doc(f.document_id) or ctx.doc_has(f.document_id, "bank_counterparty"):
+            continue  # a payment document or bank statement is not the payee's own letter
+        if normalise(f.subject_name or "") in names and any(
+                g.value == account for g in ctx.doc_facts(f.document_id) if g.kind in ("bank_account", "payee_account", "field")):
+            out.append(f)
+    return out
+
+
+@crosscheck(TIED, needs=(("payee_account", "bank_counterparty"),),
+            summary="A supplier or wire payee is paid into an account tied to an employee (own/former account or home).")
+def payee_account_tied_to_employee(ctx: Context) -> list[Mismatch]:
+    """A non-employee payee paid into an employee's own or former account, or into an account given at an employee's
+    home address while the payee is registered elsewhere; benefit only with the employee's own act."""
+    homes = _home_facts(ctx)
+    groups: dict[tuple[str, str], list[Payment]] = defaultdict(list)
+    for p in ctx.payments():
+        if p.source != "account_record" and p.payee_key and not p.payee_pid and not ctx.person_name(p.payee_key):
+            groups[(p.account, p.payee_key)].append(p)
+    found = []
+    for (account, key), pays in groups.items():
+        name = next((p.payee_name for p in pays if p.payee_name), None) or key.removeprefix("name:")
+        names = _party_words(ctx, key, name)
+        requests: list[dict] = []
+        links = _l1(ctx, account, homes)
+        for pid, link in _l2(ctx, account, key, names, homes, requests).items():
+            links.setdefault(pid, link)
+        for pid, (link_facts, link_text) in links.items():
+            found.append(_tied_mismatch(ctx, account, key, name, names, pays, pid, link_facts, link_text,
+                                        [r for r in requests if r["for_person"] == pid]))
+        for pid in sorted({r["for_person"] for r in requests} - set(links)):  # one registry extract short
+            asked = [r for r in requests if r["for_person"] == pid]
+            given = next(h for h in ctx.holders() if h.account == account and h.address_fact is not None and not h.pid)
+            found.append(ctx.mismatch(
+                TIED, [given.fact, given.address_fact] + [p.account_fact for p in pays],
+                f"Payments to {name} go to {account}, given at {given.address_fact.value}, the home address of "
+                f"{ctx.describe(pid)}; the payee's registered address is not held, so whether it is a business at that "
+                f"home is not shown.", Severity(conduct=0.2), [MISSING, DECLARED], context=[(pid, "account_tied")],
+                auto_persons=False, doc_context=False, counterparties=[name if key.startswith("name:") else key, account],
+                scheme_entries=[p.entry for p in pays if p.entry]))
+            found[-1].document_requests += asked
+        # an employee acting for the payee whose home is not held, while the address given for the account is not
+        # the payee's registered address: one personnel file short
+        given = [h for h in ctx.holders() if h.account == account and h.address_fact is not None and not h.pid]
+        regs = {address_key(f.value) for f in _registered(ctx, key, names)}
+        if given and not any(address_key(h.address_fact.value) in regs for h in given):
+            actors = {who for who in _actors_for(ctx, account, key, names, pays) if who not in links and who not in homes}
+            for pid in sorted(actors):
+                req = {"kind": "personnel_file", "subject_person": pid, "for_person": pid,
+                       "reason": f"the address given for {account} ({given[0].address_fact.value}) is not the payee's "
+                                 f"registered address; {ctx.person_name(pid)} acted for the payee and their home address "
+                                 f"is not held"}
+                found.append(ctx.mismatch(
+                    TIED, [given[0].fact, given[0].address_fact] + [p.account_fact for p in pays], (
+                        f"Payments to {name} go to {account}, given at {given[0].address_fact.value}, which is not the "
+                        f"payee's registered address; {ctx.describe(pid)} acted for the payee and their personnel file "
+                        f"(home address) is not held, so whether it is their home is not shown."),
+                    Severity(conduct=0.2), [MISSING], context=[(pid, "acted_for_payee")], auto_persons=False,
+                    doc_context=False, counterparties=[name if key.startswith("name:") else key, account],
+                    scheme_entries=[p.entry for p in pays if p.entry]))
+                found[-1].document_requests.append(req)
+    return found
+
+
+def _entry_docs(ctx: Context) -> dict[str, set[str]]:
+    def build():
+        out: dict[str, set[str]] = defaultdict(set)
+        for f in ctx.facts:
+            for e in f.entry_ids:
+                out[e].add(f.document_id)
+        return out
+    return ctx._cached("tied_entry_docs", build)
+
+
+def _party_docs(ctx: Context, names: set[str]) -> set[str]:
+    index = ctx._cached("tied_party_docs", lambda: _index_party_docs(ctx))
+    return {d for n in names for d in index.get(n, ())}
+
+
+def _index_party_docs(ctx: Context) -> dict[str, set[str]]:
+    out: dict[str, set[str]] = defaultdict(set)
+    for f in ctx.by_kind.get("party", []):
+        for n in (f.subject_name, f.value):
+            if n:
+                out[normalise(n)].add(f.document_id)
+    return out
+
+
+def _actors_for(ctx: Context, account: str, key: str, names: set[str], pays: list) -> set[str]:
+    """Employees with an act of their own for this payee (any of the own-act kinds), ignoring whether it is tied:
+    looked for among the people acting on the documents of its payments and of its orders."""
+    docs = set(_party_docs(ctx, names)) | set(ctx.account_docs().get(account, []))
+    for p in pays:
+        docs.add(p.document_id)
+        if p.entry:
+            docs |= _entry_docs(ctx).get(p.entry, set())
+    pids = {ctx.resolve(f) for d in docs for f in ctx.doc_facts(d)
+            if f.kind in ("onboarded_by", "received_by", "prepared_by", "entered_by", "changed_by") and ctx.resolve(f)}
+    return {pid for pid in pids if _tie_acts(ctx, pid, account, key, names, pays)[0]}
+
+
+def _tied_mismatch(ctx: Context, account: str, key: str, name: str, names: set[str], pays: list, pid: str,
+                   link_facts: list, link_text: str, requests: list[dict]) -> Mismatch:
+    acts, notes = _tie_acts(ctx, pid, account, key, names, pays)
+    why_not = _not_another(ctx, pid, key, names)
+    first = min((p.day for p in pays if p.day), default=None)
+    from auditclue.crosschecks.parties import _disclosures, _timely
+
+    disclosures = _disclosures(ctx, pid, name, {key})
+    timely = _timely(disclosures, first, None)
+    third = _third_party_docs(ctx, account, names)
+    scheme = [p.entry for p in pays if p.entry]
+    who = ctx.describe(pid)
+    text = f"Payments to {name} went to account {account}, which is tied to {who}: {link_text}"
+    innocent = [DECLARED, DELEGATION, THIRD_PARTY_DOC, MISSING]
+    if why_not:
+        text += f"; but {why_not}"
+    if acts:
+        text += "; own act: " + "; ".join(t for _, t, _ in acts)
+    else:
+        text += f"; no document shows {ctx.person_name(pid)} acting to get the money there (a passive holder: context only)"
+    text += "".join(f"; {n}" for n in notes)
+    if disclosures:
+        text += "; " + ", ".join(t for t, _, _ in disclosures) + (" before the first payment" if timely else " (late)")
+    if third:
+        text += f"; the payee's own document {third[0].doc_kind} {third[0].document_id} names the account"
+    severity = Severity(contradiction=0.6, explained=bool(timely or third))
+    candidate = bool(acts) and not why_not
+    personal = {pid: {"benefit": not severity.explained, "knowledge": any(k for _, _, k in acts) and not severity.explained,
+                      "explained": severity.explained}} if candidate else {}
+    m = ctx.mismatch(TIED, [p.account_fact for p in pays] + [p.party_fact for p in pays] + link_facts
+                     + [f for fs, _, _ in acts for f in fs] + third, text + ".", severity, innocent,
+                     persons=[(pid, "account_tied")] if candidate else [],
+                     context=[] if candidate else [(pid, "account_tied")], auto_persons=False,
+                     counterparties=[name if key.startswith("name:") else key, account],
+                     person_components=personal, scheme_entries=scheme)
+    m.document_requests += requests
+    return m
