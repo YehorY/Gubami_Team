@@ -1,8 +1,9 @@
 """Who did what on one hypothesis: fine-grained roles derived from facts, ledger and records.
 
 A role never judges anyone by itself; it says what a document, ledger line or register row shows
-about one person and one hypothesis, with the IDs that establish it. How strong a role is follows
-the team playbook (docs/cortea_detection_playbook_EN.md §4):
+about one person and one hypothesis, with the IDs that establish it. Since revision 1 the gate
+(`auditclue/gate.py`) no longer reads role strength: roles are the `acted` narrative, the contract
+roles and evidence display. Strength still follows the team playbook (§4) for display:
 
 - very strong: owner_or_director of the counterparty; account_holder / payee of an account paid by
   the entries when the person is shown not to be the rightful payee (the entries pay a known
@@ -35,7 +36,7 @@ RANK = {VERY_STRONG: 4, STRONG: 3, MEDIUM: 2, WEAK: 1, NONE: 0}
 ROLE_NAMES = (
     "requester", "receiver", "approver", "preparer", "onboarder", "changed_master_data",
     "owner_or_director", "account_holder", "payee", "pressed_for_payment", "undeclared_interest",
-    "declared_interest", "instructed",
+    "declared_interest", "instructed", "overrode",
 )
 # Roles that are a documented tie to the purchase (used to qualify pressed_for_payment).
 TIES = {"requester", "receiver", "onboarder", "changed_master_data", "owner_or_director",
@@ -50,6 +51,7 @@ KIND_ROLE = {
     "onboarded_by": "onboarder",
     "changed_by": "changed_master_data",
     "entered_by": "changed_master_data",
+    "overridden_by": "overrode",
 }
 PAYEE_KINDS = {"payee_name", "beneficiary", "claimed_by"}
 MESSAGE_KINDS = {"statement", "sent_message"}
@@ -98,14 +100,23 @@ def related_facts(entry_ids: list[str], subject_id: str, subject_name: str, fact
     return [f for f in facts if f.document_id in docs or matches_subject(f.counterparty, subject_id, subject_name)]
 
 
+def established(fact: Fact) -> bool:
+    """The reader is sure of the fact: not flagged for review, and its quote was checked."""
+    return not getattr(fact, "needs_review", False) and not getattr(fact, "unverified_quote", False)
+
+
 def resolved(fact: Fact) -> bool:
-    """The fact names a staff member by a confirmed ID or an exact staff name. Newer readers keep an
-    ID the staff list does not confirm (`id_unknown`, `id_name_mismatch`); that never counts."""
-    return bool(fact.person_id) and fact.resolution in ("id", "name")
+    """An established fact naming a staff member by a confirmed ID or an exact staff name. Newer readers
+    keep an ID the staff list does not confirm (`id_unknown`, `id_name_mismatch`); that never counts."""
+    return established(fact) and bool(fact.person_id) and fact.resolution in ("id", "name")
 
 
-def _acct(text: str | None) -> str:
+def acct(text: str | None) -> str:
+    """An account number normalised for comparison."""
     return normalise(text or "").replace(" ", "")
+
+
+_acct = acct
 
 
 def _mentions(fact: Fact, ref: str) -> bool:
@@ -125,6 +136,8 @@ def derive_roles(entry_ids: list[str], subject_id: str, subject_kind: str, subje
                  related: list[Fact], people: PeopleGraph,
                  entry_people: dict[str, EntryPeople] | None = None) -> RoleResult:
     entries = set(entry_ids)
+    pending = sum(1 for f in related if not established(f))
+    related = [f for f in related if established(f)]
     by_id = {f.fact_id: f for f in related}
     found: dict[tuple[str, str], Role] = {}
     gaps: list[str] = []
@@ -251,6 +264,8 @@ def derive_roles(entry_ids: list[str], subject_id: str, subject_kind: str, subje
         roles.setdefault(pid, []).append(role)
     for items in roles.values():
         items.sort(key=lambda r: (-RANK[r.strength], ROLE_NAMES.index(r.role)))
+    if pending:
+        gaps.append(f"{pending} related fact(s) are not established (needs review or unverified quote) and were not used")
     return RoleResult(roles, by_id, list(dict.fromkeys(gaps)))
 
 
