@@ -1,0 +1,126 @@
+"""LLM path of the reader: documents the code cannot read, and free-text message bodies.
+
+Every fact the LLM returns must quote the document; a quote that is not found in the document text
+(or in the message body) is dropped. The prompts ask for statements only, never for judgement.
+"""
+
+from typing import Any
+
+from pydantic import BaseModel
+
+from auditclue.facts import ACTOR_KINDS, FACT_KINDS
+from auditclue.models import Document
+from auditclue.reader_common import clean, normalise_date, normalise_value
+from auditclue.reader_facts import PERSON_REF, _Builder
+
+
+class LlmFact(BaseModel):
+    kind: str
+    subject_name: str | None = None
+    label: str | None = None
+    value: str | None = None
+    counterparty: str | None = None
+    date: str | None = None
+    quote: str
+    message_index: int | None = None
+
+
+class LlmExtraction(BaseModel):
+    facts: list[LlmFact]
+
+
+DOCUMENT_TASK = """Document kind: {kind}. File name: {filename}.
+List the facts this document states. Allowed kinds:
+- requested_by, received_by (accepted or signed for goods), approved_by, prepared_by, released_by,
+  counted_by, changed_by, onboarded_by, entered_by (keyed a bank account), claimed_by, employee:
+  subject_name = the person exactly as written.
+- owner_of (shareholder, member, partner; value = holding), director (value = role), account_holder,
+  payee_name, beneficiary, payer, party (any company or person in a role; label = the role).
+- bank_account, payee_account, address, payment_terms, amount, date: value as written, label as written.
+- statement: something a person says in free text (value = one neutral sentence).
+- field: any other labelled value (label = the label as written).
+quote = the exact passage the fact comes from."""
+
+MESSAGES_TASK = """These messages come from a company mail archive. For each message, extract the
+statements its sender makes about actions or requests: who ordered, signed for, received, approved,
+changed or paid something, requests to pay quickly or change bank details, confirmations, admissions
+of errors. Use kind "statement". subject_name = the sender exactly as written. counterparty = the
+person or company the statement is about, if named. value = one neutral sentence saying what is
+stated. quote = the exact words from the message body. message_index = the message number.
+Skip messages that state nothing about who did what."""
+
+
+def _squash(text: str) -> str:
+    return " ".join(text.split()).casefold()
+
+
+def _format(doc: Document) -> str:
+    content_type = (doc.content_type or "").split(";")[0].strip().lower()
+    suffix = doc.path.suffix.lower()
+    if content_type == "text/html" or suffix in (".html", ".htm"):
+        return "html"
+    if content_type == "text/csv" or suffix == ".csv":
+        return "csv"
+    if content_type == "application/pdf" or suffix == ".pdf":
+        return "pdf"
+    if content_type.startswith("image/") or suffix in (".jpg", ".jpeg", ".png"):
+        return "image"
+    return "other"
+
+
+def _mime(doc: Document) -> str:
+    known = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".pdf": "application/pdf"}
+    return known.get(doc.path.suffix.lower()) or (doc.content_type or "application/octet-stream")
+
+
+def llm_document(doc, parsed, builder, llm) -> None:
+    fmt = _format(doc)
+    data = doc.path.read_bytes()
+    if fmt in ("pdf", "image"):
+        content: Any = (data, _mime(doc))
+    else:
+        content = data.decode("utf-8", errors="replace")
+    task = DOCUMENT_TASK.format(kind=builder.kind, filename=doc.filename)
+    result = llm.extract([task, content], LlmExtraction)
+    haystack = _squash(parsed.text) if parsed is not None and len(clean(parsed.text)) >= 20 else None
+    for item in result.facts:
+        if haystack is not None and _squash(item.quote) not in haystack:
+            continue  # not found in the document: never keep an unquoted claim
+        _add_llm_fact(builder, item, f"llm {item.label or item.kind}")
+
+
+def llm_messages(parsed, builder, llm) -> None:
+    lines = [MESSAGES_TASK]
+    for m in parsed.messages:
+        lines.append(f"\nMessage {m.index}\nFrom: {m.sender}\nTo: {m.to}\nDate: {m.at}\nSubject: {m.subject}\n"
+                     f"Body: {m.body}")
+    result = llm.extract(["\n".join(lines)], LlmExtraction)
+    by_index = {m.index: m for m in parsed.messages}
+    for item in result.facts:
+        message = by_index.get(item.message_index or 0)
+        bodies = [message] if message else parsed.messages
+        message = next((m for m in bodies if _squash(item.quote) in _squash(m.body)), None)
+        if message is None or not item.quote.strip():
+            continue
+        item.kind = item.kind if item.kind in FACT_KINDS else "statement"
+        sender_name = PERSON_REF.match(message.sender)
+        if not item.subject_name or (sender_name and _squash(item.subject_name) == _squash(sender_name.group(
+                "name"))) or _squash(item.subject_name) == _squash(message.sender):
+            item.subject_name = message.sender
+        item.counterparty = item.counterparty or message.to
+        item.date = item.date or message.at
+        _add_llm_fact(builder, item, f"msg {message.index} body")
+
+
+def _add_llm_fact(builder: _Builder, item: LlmFact, locator: str) -> None:
+    kind = item.kind if item.kind in FACT_KINDS else "field"
+    date = normalise_date(item.date or "")
+    value = item.value
+    if kind not in ACTOR_KINDS and value is not None:
+        value = normalise_value(kind, value) if kind != "field" else normalise_value("field", value)
+    if kind in ACTOR_KINDS:
+        builder.add(kind, item.label, item.subject_name or "", locator, item.quote, counterparty=item.counterparty,
+                    value=value, date=date[:10] if date else None, source="llm")
+    else:
+        builder.add(kind, item.label, value or "", locator, item.quote, counterparty=item.counterparty,
+                    value=value, date=date[:10] if date else None, source="llm")

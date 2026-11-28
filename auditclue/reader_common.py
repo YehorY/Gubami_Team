@@ -1,0 +1,232 @@
+"""Shared pieces of the document reader: the intermediate representation every format parser
+produces, value normalisation, and the one declarative table that maps labels to fact kinds.
+
+Format parsers (reader_html, reader_csv, reader_pdf) only find labelled values, tables and
+messages. They never decide what a label means; `label_kind` / `column_kind` below do, for all
+formats alike.
+"""
+
+import re
+from dataclasses import dataclass, field
+from datetime import datetime
+from decimal import Decimal, InvalidOperation
+
+EMPTY_VALUES = {"", "-", "none recorded", "n/a"}
+
+
+@dataclass
+class Pair:
+    """One labelled value. `lines` are the value's lines as written (an address = several)."""
+
+    label: str
+    lines: list[str]
+    locator: str
+    section: str | None = None
+
+    @property
+    def raw(self) -> str:
+        return "; ".join(line for line in self.lines if line)
+
+
+@dataclass
+class Table:
+    headers: list[str]
+    rows: list[list[str]]
+    locator: str  # base locator, e.g. 'lines "Shareholders"'
+    title: str | None = None
+
+
+@dataclass
+class Message:
+    index: int
+    sender: str
+    at: str
+    to: str
+    subject: str
+    body: str
+
+
+@dataclass
+class Parsed:
+    title: str | None = None
+    pairs: list[Pair] = field(default_factory=list)
+    tables: list[Table] = field(default_factory=list)
+    messages: list[Message] = field(default_factory=list)
+    text: str = ""
+
+
+# --- normalisation ---------------------------------------------------------------------------
+
+_DATE_FORMATS = ("%Y-%m-%d", "%B %d, %Y", "%b %d, %Y", "%d %B %Y", "%d %b %Y", "%m/%d/%Y")
+_TIMESTAMP_FORMATS = ("%Y-%m-%d %H:%M", "%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M", "%Y-%m-%dT%H:%M:%S")
+_AMOUNT = re.compile(r"^(?P<cur>[A-Z]{3}\s+)?(?P<num>-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)$")
+ID_LIKE = re.compile(r"^[A-Za-z]+-[\w.-]*\d[\w.-]*$")
+
+
+def clean(text: str) -> str:
+    return " ".join((text or "").replace("\xa0", " ").split())
+
+
+def is_empty(text: str | None) -> bool:
+    return clean(text or "").casefold() in EMPTY_VALUES
+
+
+def normalise_date(text: str) -> str | None:
+    """ISO date (`YYYY-MM-DD`) or timestamp (`YYYY-MM-DDTHH:MM`), or None if `text` is not one."""
+    value = clean(text)
+    for fmt in _TIMESTAMP_FORMATS:
+        try:
+            return datetime.strptime(value, fmt).strftime("%Y-%m-%dT%H:%M")
+        except ValueError:
+            pass
+    for fmt in _DATE_FORMATS:
+        try:
+            return datetime.strptime(value, fmt).date().isoformat()
+        except ValueError:
+            pass
+    return None
+
+
+def normalise_amount(text: str) -> str | None:
+    """`USD 3,229.20` -> `3229.20`; None unless `text` is only a number (optionally with currency).
+    A bare integer (`30`, `2025`) counts only with a currency written before it."""
+    match = _AMOUNT.match(clean(text))
+    if not match:
+        return None
+    currency, number = match.group("cur"), match.group("num")
+    if not currency and "." not in number and "," not in number:
+        return None
+    try:
+        return str(Decimal(number.replace(",", "")))
+    except InvalidOperation:
+        return None
+
+
+def norm_label(label: str) -> str:
+    return clean(label).rstrip(":").strip().casefold()
+
+
+# --- the declarative label table -------------------------------------------------------------
+# label (casefolded, as written) -> fact kind. Any label not listed becomes `amount` (amount-like
+# label and value), `date` (date value) or `field`. Columns of multi-row tables use the same table.
+
+LABEL_KINDS: dict[str, str] = {
+    # people acting
+    "requested by": "requested_by", "ordered by": "requested_by", "requisitioned by": "requested_by",
+    "accepted by": "received_by", "received by": "received_by", "signed for by": "received_by",
+    "approved by": "approved_by", "authorised by": "approved_by", "authorized by": "approved_by",
+    "approval recorded by": "approval_recorded_by",
+    "prepared by": "prepared_by", "raised by": "prepared_by", "submitted by": "prepared_by",
+    "released by": "released_by", "dispatched by": "released_by",
+    "counted by": "counted_by", "logged by": "logged_by",
+    "duplicate check overridden by": "overridden_by", "billing release overridden by": "overridden_by",
+    "overridden by": "overridden_by",
+    "beneficiary account keyed manually by": "entered_by", "account entered on that payment by": "entered_by",
+    "keyed by": "entered_by", "entered by": "entered_by",
+    "changed by": "changed_by", "modified by": "changed_by",
+    "supplier onboarded by": "onboarded_by", "customer onboarded by": "onboarded_by", "onboarded by": "onboarded_by",
+    "claimant": "claimed_by",
+    "sales representative": "sales_rep", "account rep": "sales_rep", "account manager": "sales_rep",
+    "manager": "manager", "line manager": "manager",
+    "employee": "employee",
+    "declared interest": "declared_interest", "interest declared": "declared_interest",
+    "shareholder": "owner_of", "member": "owner_of", "partner": "owner_of", "owner": "owner_of",
+    "beneficial owner": "owner_of",
+    "director": "director", "officer": "director",
+    # parties
+    "supplier": "party", "customer": "party", "seller": "party", "buyer": "party", "vendor": "party",
+    "grantor": "party", "grantee": "party", "landlord": "party", "tenant": "party", "lender": "party",
+    "bill to": "party", "ship to": "party", "deliver to": "party", "to": "party", "from": "party",
+    "entity": "party", "party": "party",
+    "issuer": "issuer", "source": "issuer",
+    "payer": "payer",
+    "beneficiary name": "beneficiary", "beneficiary": "beneficiary",
+    "payee name as keyed": "payee_name", "payee name": "payee_name", "payee": "payee_name",
+    "account holder": "account_holder",
+    "counterparty": "bank_counterparty",
+    # accounts
+    "remittance account": "bank_account", "bank account": "bank_account", "payroll account": "bank_account",
+    "expense reimbursement account": "bank_account", "debited account": "bank_account",
+    "credited account": "bank_account", "debit account": "bank_account", "payer account": "bank_account",
+    "old account": "bank_account", "account": "bank_account",
+    "beneficiary account": "payee_account", "paid to account": "payee_account",
+    "reimbursed to account": "payee_account", "new remittance account": "payee_account",
+    "new account": "payee_account",
+    # addresses
+    "address": "address", "home address": "address", "holder address": "address",
+    "registered address": "address", "address as keyed": "address", "invoicing address": "address",
+    "billing address": "address",
+    # terms
+    "payment terms": "payment_terms", "terms (days)": "payment_terms", "terms": "payment_terms",
+}
+
+# Labels with no specific kind that the PDF path must still recognise in running text.
+KNOWN_FIELD_LABELS = {
+    "no.", "date", "reference", "value date", "journal entry", "voucher", "purpose", "beneficiary bank",
+    "wire reference", "registration number", "legal form", "jurisdiction", "incorporated on", "status",
+    "customer id", "supplier id", "sales order", "customer order reference", "delivery terms",
+    "employee number", "person id", "title", "department", "pay period", "pay type", "pay date",
+    "net pay", "gross pay", "total deductions", "total due", "total", "net", "sales tax", "amount",
+    "party id", "lease", "premises", "rent period", "order date", "invoice date", "purchase order",
+    "supplier invoice", "customer invoice", "invoice amount", "payment date", "payment reference",
+    "category", "site", "bank", "first paid on", "first payment", "set up from", "posting date",
+    "journal type", "reason", "approval route", "reverses entry", "facility", "facility type",
+    "transaction", "period", "due on", "counted on", "adjustment journal", "accepted on",
+    "submitted on", "reimbursed on", "hire date", "leave date", "approval limit", "role",
+    "monthly gross pay", "price", "agreement date", "settlement date", "recorded on", "parcel",
+    "contract value", "signed on", "term start", "term end", "shipped on", "carrier",
+}
+
+# Multi-row table columns whose meaning depends on the section heading above the table.
+# (words in the section title, column label, kind, column whose cell becomes the fact's value)
+SECTION_COLUMNS: list[tuple[tuple[str, ...], str, str, str | None]] = [
+    (("shareholder", "member", "partner", "owner"), "name", "owner_of", "holding"),
+    (("director", "officer", "manager"), "name", "director", "role"),
+    (("household", "contact"), "contact", "household_contact", "relationship"),
+]
+
+# For row facts of these kinds, the value comes from this column.
+ROW_VALUE_COLUMN = {"changed_by": "field", "owner_of": "holding", "director": "role"}
+
+AMOUNT_HINTS = ("amount", "total", "price", "pay", "value", "paid", "claimed", "cost", "balance", "limit",
+                "payout", "target", "booked", "debit", "credit", "tax", "variance", "withheld", "due", "net",
+                "gross", "clawback")
+
+# Labels that, in a document about one employee, name that employee.
+PRIMARY_NAME_LABELS = {"employee", "claimant", "name"}
+PRIMARY_ID_LABEL = "person id"
+
+
+def label_kind(label: str, value: str) -> str:
+    """The fact kind for a labelled value (key/value pairs, single-row tables, PDF text)."""
+    key = norm_label(label)
+    if key in LABEL_KINDS:
+        return LABEL_KINDS[key]
+    if normalise_amount(value) is not None and (
+        any(hint in key for hint in AMOUNT_HINTS) or clean(value)[:1].isalpha() or re.search(r"\.\d{2}$", value)
+    ):
+        return "amount"
+    if normalise_date(value) is not None:
+        return "date"
+    return "field"
+
+
+def column_kind(section: str | None, column: str) -> tuple[str | None, str | None]:
+    """(kind, value column) for a column of a multi-row table, or (None, None) if it is not a fact."""
+    title = (section or "").casefold()
+    key = norm_label(column)
+    for words, label, kind, value_column in SECTION_COLUMNS:
+        if key == label and any(word in title for word in words):
+            return kind, value_column
+    kind = LABEL_KINDS.get(key)
+    if kind is None or kind == "party" and key in ("to", "from", "entity", "party"):
+        return None, None
+    return kind, ROW_VALUE_COLUMN.get(kind)
+
+
+def normalise_value(kind: str, value: str) -> str:
+    """The stored value: ISO date or plain decimal amount where the text is one, else the text."""
+    text = clean(value)
+    if kind in ("amount", "field", "date"):
+        return normalise_date(text) or normalise_amount(text) or text
+    return text

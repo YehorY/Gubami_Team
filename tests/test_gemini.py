@@ -1,0 +1,103 @@
+"""Gemini client: structured output, key fallback on quota errors, no network in tests."""
+
+import pytest
+from pydantic import BaseModel
+
+from auditclue.config import Settings
+from auditclue.gemini import DEFAULT_MODEL, SYSTEM_PROMPT, GeminiClient
+
+
+class Answer(BaseModel):
+    text: str
+
+
+class QuotaError(Exception):
+    code = 429
+
+
+class FakeResponse:
+    def __init__(self, text):
+        self.text = text
+        self.parsed = None
+
+
+class FakeModels:
+    def __init__(self, key, log, fail_keys):
+        self.key, self.log, self.fail_keys = key, log, fail_keys
+
+    def generate_content(self, *, model, contents, config):
+        self.log.append((self.key, model, contents, config))
+        if self.key in self.fail_keys:
+            raise QuotaError("RESOURCE_EXHAUSTED")
+        return FakeResponse('{"text": "ok"}')
+
+
+def factory(log, fail_keys=()):
+    def make(api_key):
+        client = type("FakeClient", (), {})()
+        client.models = FakeModels(api_key, log, set(fail_keys))
+        return client
+
+    return make
+
+
+SETTINGS = Settings(token="t", gemini_keys=["key-one", "key-two"])
+
+
+def test_extract_returns_schema_instance_with_structured_config():
+    log = []
+    client = GeminiClient(SETTINGS, client_factory=factory(log))
+    assert client.extract(["hello"], Answer) == Answer(text="ok")
+    key, model, contents, config = log[0]
+    assert (key, model) == ("key-one", DEFAULT_MODEL) and DEFAULT_MODEL == "gemini-pro-latest"
+    assert config.response_mime_type == "application/json"
+    assert config.response_schema is Answer
+    assert "hello" in contents
+
+
+def test_falls_back_to_next_key_on_quota_error():
+    log = []
+    client = GeminiClient(SETTINGS, client_factory=factory(log, fail_keys={"key-one"}))
+    assert client.extract(["x"], Answer).text == "ok"
+    assert [entry[0] for entry in log] == ["key-one", "key-two"]
+    assert client.extract(["y"], Answer).text == "ok"
+    assert log[-1][0] == "key-two"  # stays on the working key
+
+
+def test_all_keys_exhausted_raises_without_leaking_keys():
+    client = GeminiClient(SETTINGS, client_factory=factory([], fail_keys={"key-one", "key-two"}))
+    with pytest.raises(RuntimeError) as error:
+        client.extract(["x"], Answer)
+    assert "key-one" not in str(error.value) and "key-two" not in str(error.value)
+    assert "key-one" not in repr(client)
+
+
+def test_other_errors_are_not_retried_on_the_next_key():
+    log = []
+
+    def make(api_key):
+        client = type("FakeClient", (), {})()
+
+        class Models:
+            def generate_content(self, **kwargs):
+                log.append(api_key)
+                raise ValueError("bad request")
+
+        client.models = Models()
+        return client
+
+    with pytest.raises(ValueError):
+        GeminiClient(SETTINGS, client_factory=make).extract(["x"], Answer)
+    assert log == ["key-one"]
+
+
+def test_requires_a_key():
+    with pytest.raises(ValueError):
+        GeminiClient(Settings(token="t", gemini_keys=[]), client_factory=factory([]))
+
+
+def test_prompt_forbids_judgement():
+    text = SYSTEM_PROMPT.lower()
+    assert "only what the document states" in text
+    assert "quote" in text
+    assert "never assess wrongdoing" in text and "guilt" in text

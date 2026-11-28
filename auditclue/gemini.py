@@ -1,0 +1,105 @@
+"""Gemini client for structured extraction. It reads documents; it never judges anyone.
+
+Keys come from `Settings.gemini_keys` (first key first); on a 429 / quota error the client moves to
+the next key and stays there. Keys are never printed, logged or put in exception messages.
+"""
+
+from collections.abc import Callable
+from typing import Any
+
+from pydantic import BaseModel
+
+from auditclue.config import Settings
+
+DEFAULT_MODEL = "gemini-pro-latest"
+
+SYSTEM_PROMPT = """You read company documents for an audit and extract facts as structured data.
+Rules:
+- Extract only what the document states. Do not infer, guess or add anything that is not written.
+- For every fact, quote the passage it comes from verbatim (copy the exact words, at most two sentences).
+- Name people and companies exactly as written, including any ID in brackets such as (p-00123).
+- Never assess wrongdoing, guilt, intent, fraud or suspicion; do not characterise anyone's conduct.
+  Report statements neutrally, e.g. "says she signed for the delivery", "asks for payment today".
+- If the document states nothing relevant, return an empty list."""
+
+
+class LlmUnavailable(RuntimeError):
+    """The LLM cannot be used right now (every key over quota, or a run's call budget spent)."""
+
+
+def _is_quota_error(error: Exception) -> bool:
+    if getattr(error, "code", None) == 429 or getattr(error, "status_code", None) == 429:
+        return True
+    text = str(error)
+    return "RESOURCE_EXHAUSTED" in text or "429" in text.split(" ", 1)[0]
+
+
+def _default_factory(api_key: str) -> Any:
+    from google import genai
+
+    # `gemini-pro-latest` and structured output are served on v1beta (this SDK defaults to v1)
+    return genai.Client(api_key=api_key, http_options={"api_version": "v1beta"})
+
+
+class GeminiClient:
+    """`extract(parts, schema)` returns an instance of `schema` (a pydantic model).
+
+    `parts` items are strings, `(bytes, mime_type)` tuples, or ready `google.genai.types.Part`s.
+    `client_factory(api_key)` builds the SDK client; tests inject a fake.
+    """
+
+    def __init__(
+        self,
+        settings: Settings,
+        *,
+        model: str = DEFAULT_MODEL,
+        client_factory: Callable[[str], Any] | None = None,
+    ):
+        if not settings.gemini_keys:
+            raise ValueError("no Gemini API key configured (GEMINI_API_KEY)")
+        self.model = model
+        self._keys = list(settings.gemini_keys)
+        self._factory = client_factory or _default_factory
+        self._clients: dict[int, Any] = {}
+        self._current = 0
+
+    def __repr__(self) -> str:
+        return f"GeminiClient(model={self.model!r}, keys={len(self._keys)})"
+
+    def _client(self, index: int) -> Any:
+        if index not in self._clients:
+            self._clients[index] = self._factory(self._keys[index])
+        return self._clients[index]
+
+    def extract(self, parts: list, schema: type[BaseModel]) -> BaseModel:
+        from google.genai import types
+
+        contents = [self._part(part, types) for part in parts]
+        config = types.GenerateContentConfig(
+            system_instruction=SYSTEM_PROMPT,
+            response_mime_type="application/json",
+            response_schema=schema,
+            temperature=0.0,
+        )
+        for index in range(self._current, len(self._keys)):
+            try:
+                response = self._client(index).models.generate_content(
+                    model=self.model, contents=contents, config=config
+                )
+            except Exception as error:  # noqa: BLE001 - the SDK raises several error types
+                if _is_quota_error(error):
+                    continue
+                raise
+            self._current = index
+            parsed = getattr(response, "parsed", None)
+            if isinstance(parsed, schema):
+                return parsed
+            return schema.model_validate_json(response.text or "{}")
+        raise LlmUnavailable(f"all {len(self._keys)} Gemini key(s) hit their quota (HTTP 429)")
+
+    @staticmethod
+    def _part(part: Any, types: Any) -> Any:
+        if isinstance(part, tuple):
+            data, mime_type = part
+            return types.Part.from_bytes(data=data, mime_type=mime_type)
+        return part

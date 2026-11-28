@@ -1,0 +1,117 @@
+"""Facts extracted from PBC documents: who did what, with the source of each statement.
+
+A Fact never judges anyone; it records what one document states, with a verbatim `quote` and a
+`locator` inside that document so a reviewer can check it.
+
+Field conventions:
+- `label` is the label exactly as written in the document (`Requested by`, `Holding`, ...).
+- `subject_name` / `person_id` name the actor of the fact (the requester, the owner, the sender).
+  For non-person kinds (`amount`, `bank_account`, `field`, ...) in a document that is about one
+  employee (it carries a `Person ID` row), the subject is that employee; otherwise it is empty.
+- `resolution` says how `person_id` was found: `id` (written next to the name, or the document's
+  own `Person ID` row), `name` (exact match on the staff list after case/whitespace
+  normalisation), or None (unresolved: the name stays in `subject_name`).
+- `counterparty` is what the fact is about: the registered entity for `owner_of`/`director`, the
+  other party of a message, the record changed for `changed_by`, the first cell of a table row for
+  row facts, otherwise the document's own reference (`PO-60186`, `ACCT-...`).
+- `value` is normalised: dates ISO `YYYY-MM-DD` (timestamps `YYYY-MM-DDTHH:MM`), amounts as a
+  decimal string without separators or currency. The original text is kept in `quote`.
+- `kind == "field"` is the catch-all for a labelled value with no specific kind: `label` holds the
+  label, `value` the (normalised) value. No labelled value is dropped; only empty values
+  (`None recorded`, `-`) produce no fact.
+- `details` holds the whole table row (header -> normalised cell) for facts taken from a table,
+  or extra context (message subject, address lines).
+"""
+
+import hashlib
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+FactKind = Literal[
+    # people acting on a transaction
+    "requested_by",
+    "received_by",  # "Accepted by" on goods receipts
+    "approved_by",
+    "approval_recorded_by",
+    "prepared_by",
+    "released_by",
+    "counted_by",
+    "logged_by",
+    "overridden_by",
+    "entered_by",  # who keyed a bank account by hand
+    "changed_by",  # value = changed field, details = old/new values, date = timestamp
+    "onboarded_by",
+    "claimed_by",
+    "sales_rep",
+    "manager",
+    "employee",
+    "household_contact",
+    # ownership and control
+    "owner_of",
+    "director",
+    "declared_interest",
+    # parties and accounts
+    "party",  # a company or person in a role (Supplier, Bill to, Seller, Grantee, ...)
+    "issuer",
+    "payer",
+    "beneficiary",
+    "payee_name",
+    "account_holder",
+    "bank_counterparty",
+    "bank_account",
+    "payee_account",
+    "address",
+    # terms and values
+    "payment_terms",
+    "amount",
+    "date",
+    # correspondence
+    "sent_message",
+    "received_message",
+    "statement",  # a statement in free text, extracted by the LLM
+    # catch-alls
+    "line",  # a table row with no more specific fact
+    "person_mention",  # a `Name (p-xxxxx)` seen outside any recognised field
+    "field",
+]
+
+FACT_KINDS: tuple[str, ...] = FactKind.__args__  # type: ignore[attr-defined]
+
+# Kinds whose subject is a person or organisation named in the value.
+ACTOR_KINDS = frozenset(
+    {
+        "requested_by", "received_by", "approved_by", "approval_recorded_by", "prepared_by",
+        "released_by", "counted_by", "logged_by", "overridden_by", "entered_by", "changed_by",
+        "onboarded_by", "claimed_by", "sales_rep", "manager", "employee", "household_contact",
+        "owner_of", "director", "declared_interest", "party", "issuer", "payer", "beneficiary",
+        "payee_name", "account_holder", "bank_counterparty", "sent_message", "received_message",
+        "statement", "person_mention",
+    }
+)
+
+
+class Fact(BaseModel):
+    fact_id: str = ""
+    document_id: str
+    doc_kind: str
+    entry_ids: list[str] = Field(default_factory=list)
+    kind: FactKind
+    label: str | None = None
+    subject_name: str | None = None
+    person_id: str | None = None
+    resolution: Literal["id", "name"] | None = None
+    counterparty: str | None = None
+    value: str | None = None
+    date: str | None = None
+    quote: str
+    locator: str
+    details: dict[str, str] = Field(default_factory=dict)
+    source: Literal["parser", "llm"] = "parser"
+
+    def model_post_init(self, __context) -> None:
+        if not self.fact_id:
+            key = "|".join(
+                str(part or "") for part in (self.document_id, self.kind, self.locator, self.subject_name, self.value)
+            )
+            self.fact_id = "fact-" + hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]
