@@ -92,7 +92,8 @@ def _investigation(args: argparse.Namespace, *, spend: bool = False):
     return Investigation(args.dataset, settings, unit_cap=unit_cap, strategy=getattr(args, "strategy", "utility"),
                          llm=llm, dry_run=dry_run, allow_final=getattr(args, "allow_final", False),
                          seed=getattr(args, "seed", 0), batch=getattr(args, "batch", 1),
-                         export_dir=_export_dir(args) if spend else None)
+                         export_dir=_export_dir(args) if spend else None,
+                         dry_batches=getattr(args, "dry_batches", 3))
 
 
 def _export_dir(args: argparse.Namespace) -> Path | None:
@@ -476,6 +477,9 @@ def _investigation_parsers(commands) -> None:
         sub.add_argument("--no-export", action="store_true", help="do not write the run directory")
         if name == "run":
             sub.add_argument("--max-steps", type=int, default=None)
+            sub.add_argument("--dry-batches", type=int, default=3,
+                             help="stop after this many consecutive batches with no case status change, no new "
+                                  "mismatch and no new established person fact (0 = never; run again to continue)")
         sub.set_defaults(func=func)
     export_parser = commands.add_parser("export", help="write snapshot.json, run.jsonl, documents and records for "
                                                        "the API server (free, offline)")

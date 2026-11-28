@@ -5,7 +5,9 @@ graph, ledger leads, facts from documents already held, cross-checks and case fi
 selector for one entry, requests it through the PBC gateway (the only metered call), reads the new
 documents, re-runs the cross-checks, rebuilds the case files and logs what changed to
 `data/<dataset>/state/steps.jsonl`. `run()` repeats until the selector stops, the unit cap is reached or
-`max_steps` is done. Nothing here ever calls the accuse endpoint.
+`max_steps` is done, or after `dry_batches` consecutive batches without progress (no case changed status, no
+new mismatch, no new established fact naming a staff member): that stop is logged in steps.jsonl with the
+counts, and a later `run()` may continue (a human decision). Nothing here ever calls the accuse endpoint.
 
 Paid work is never lost: listed documents missing on disk are downloaded (free) before every step and in
 `prepare()`, and an entry counts as held only when its documents are on disk; an intent line goes to
@@ -34,11 +36,13 @@ from auditclue.cases import CaseFile, build_cases, group_leads, load_entry_peopl
 from auditclue.config import Settings, case_dir
 from auditclue.models import Lead
 from auditclue.people import PeopleGraph
+from auditclue.roles import resolved
 from auditclue.selector import Choice, Strategy, next_request, ranking, subject_key, why_stopped
 
 STEPS_LOG = "steps.jsonl"
 REFUSED_LOG = "refused.jsonl"
 RANKING_TOP = 10
+DRY_BATCHES = 3  # consecutive batches without progress before run() stops (0 disables)
 
 
 class StepResult(BaseModel):
@@ -58,6 +62,7 @@ class StepResult(BaseModel):
     status_changes: list[dict] = Field(default_factory=list)
     units_used: int = 0
     timing: dict[str, float] = Field(default_factory=dict)
+    progress: dict[str, int] = Field(default_factory=dict)  # status_changes, mismatches_added, person_facts_added
     dry_run: bool = False
     at: str = ""
 
@@ -77,13 +82,14 @@ class Investigation:
     def __init__(self, dataset: str, settings: Settings, *, unit_cap: int, strategy: Strategy = "utility",
                  llm=None, dry_run: bool = False, allow_final: bool = False, seed: int = 0, db=None,
                  transport=None, extra_leads: list[Lead] | None = None, batch: int = 1,
-                 export_dir: Path | None = None):
+                 export_dir: Path | None = None, dry_batches: int = DRY_BATCHES):
         from auditclue.pbc import PbcGateway
 
         if dataset == "final" and not allow_final and not dry_run:
             raise PermissionError("dataset final needs allow_final (a dry run may prepare it without)")
         self.dataset, self.settings, self.strategy, self.seed = dataset, settings, strategy, seed
         self.llm, self.dry_run, self.batch = llm, dry_run, max(1, batch)
+        self.dry_batches = max(0, int(dry_batches))
         self.gateway = PbcGateway(dataset, settings, unit_cap=unit_cap, dry_run=dry_run, allow_final=allow_final,
                                   transport=transport)
         self.db = db
@@ -563,20 +569,26 @@ class Investigation:
         added = [{"check": m.check, "description": m.description, "entry_ids": list(m.entry_ids),
                   "persons": list(getattr(m, "persons", []))}
                  for m in self.mismatches if (m.check, m.description) not in known_mismatches]
+        progress = {"status_changes": len(changes), "mismatches_added": len(added),
+                    "person_facts_added": sum(1 for f in self.facts if f.fact_id not in known_facts and resolved(f))}
         result = StepResult(step=number, choice=choice_rows[0], choices=choice_rows, requested=requested,
                             problems=problems, download_errors=download_errors, documents=docs,
                             new_facts=len({f.fact_id for f in self.facts} - known_facts), mismatches_added=added,
                             ranking_before=before_rank, ranking_after=after_rank, status_changes=changes,
                             units_before=units_before, units_used=self.gateway.units_used(), timing=timing, at=_now(),
-                            meta=self._meta())
+                            meta=self._meta(), progress=progress)
         self._log_step(result)
         with self._timed(result.timing, "export"):
             self.export()
         return result
 
     def run(self, max_steps: int | None = None, on_step=None) -> list[StepResult]:
-        """Steps until the selector stops, the unit cap is reached or `max_steps` are done."""
+        """Steps until the selector stops, the unit cap is reached, `max_steps` are done or `dry_batches`
+        consecutive batches made no progress (logged as a `stop` line; calling run() again continues)."""
         results = []
+        dry: list[dict] = []
+        if self.stop_reason.startswith("no progress"):
+            self.stop_reason = ""
         while max_steps is None or len(results) < max_steps:
             result = self.step(self.batch)
             if result is None:
@@ -585,6 +597,17 @@ class Investigation:
             if on_step is not None:
                 on_step(result)
             if self.stop_reason.startswith("unit cap"):
+                break
+            if result.dry_run or not self.dry_batches:
+                continue
+            dry = [] if any(result.progress.values()) else dry + [{"step": result.step, **result.progress}]
+            if len(dry) >= self.dry_batches:
+                self.stop_reason = (f"no progress: {len(dry)} consecutive batches without a case status change, a "
+                                    f"new mismatch or a new established fact naming a staff member")
+                self._append_line({"type": "stop", "at": _now(), **self._meta(), "reason": "no progress",
+                                   "dry_batches": self.dry_batches, "batches": dry,
+                                   "units_used": self.gateway.units_used(),
+                                   "note": "a later run continues from here (an explicit human decision)"})
                 break
         if max_steps is not None and len(results) >= max_steps and not self.stop_reason:
             self.stop_reason = f"max steps ({max_steps}) done"

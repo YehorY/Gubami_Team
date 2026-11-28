@@ -535,3 +535,89 @@ def test_a_plain_403_on_one_entry_is_refused_and_skipped(mini):
     results = inv.run()
     assert results and "refused" in results[0].problems[CLAIM_ENTRY] and len(results) > 1
     assert CLAIM_ENTRY in inv.refused
+
+
+# ---------------------------------------------------------------- stop after dry batches
+
+
+def _fake_steps(inv, progress_by_step, monkeypatch):
+    """Replace step() with results carrying the given progress counts (a dict per batch, None = no more)."""
+    from auditclue.loop import StepResult
+
+    calls = iter(progress_by_step)
+
+    def step(batch=None):
+        counts = next(calls, None)
+        if counts is None:
+            return None
+        number = inv._next_step_number()
+        inv._append_line({"type": "step", "step": number})
+        return StepResult(step=number, choice={"entry_id": f"E-{number}"}, progress=counts)
+
+    monkeypatch.setattr(inv, "step", step)
+
+
+DRY = {"status_changes": 0, "mismatches_added": 0, "person_facts_added": 0}
+
+
+def test_run_stops_after_three_dry_batches_and_logs_it(mini, monkeypatch):
+    db, root = mini
+    inv = investigation(db, FakePbc())
+    _fake_steps(inv, [{**DRY, "status_changes": 2}, DRY, {**DRY, "person_facts_added": 1}, DRY, DRY, DRY, DRY],
+                monkeypatch)
+    results = inv.run()
+    assert len(results) == 6 and inv.stop_reason.startswith("no progress")
+    rows = [json.loads(line) for line in (root / "practice" / "state" / "steps.jsonl").read_text().splitlines()]
+    (stop,) = [r for r in rows if r.get("type") == "stop"]
+    assert stop["reason"] == "no progress" and stop["dry_batches"] == 3
+    assert [c["step"] for c in stop["batches"]] == [4, 5, 6]
+    assert all(c == {"step": c["step"], **DRY} for c in stop["batches"])
+    # the next run call may continue (an explicit human decision); its count starts afresh
+    _fake_steps(inv, [DRY, {**DRY, "mismatches_added": 1}], monkeypatch)
+    more = inv.run()
+    assert len(more) == 2 and not inv.stop_reason.startswith("no progress")
+
+
+def test_dry_batches_zero_disables_the_stop(mini, monkeypatch):
+    db, _ = mini
+    inv = investigation(db, FakePbc(), dry_batches=0)
+    _fake_steps(inv, [DRY] * 6, monkeypatch)
+    assert len(inv.run()) == 6 and not inv.stop_reason.startswith("no progress")
+
+
+def test_a_real_step_reports_its_progress_counts(mini):
+    db, _ = mini
+    inv = investigation(db, FakePbc(), batch=1)
+    first = inv.step()
+    assert set(first.progress) == set(DRY)
+    assert first.progress["status_changes"] == len(first.status_changes) > 0  # the claim case becomes ready
+    assert first.progress["mismatches_added"] == len(first.mismatches_added)
+    assert first.progress["person_facts_added"] > 0  # the claim form names the claimant by Person ID
+
+
+def test_cli_passes_dry_batches(offline_cli, monkeypatch):
+    seen = {}
+
+    class Inv:
+        def __init__(self, *args, **kwargs):
+            seen.update(kwargs)
+
+        def prepare(self):
+            return {}
+
+        def run(self, **kwargs):
+            return []
+
+        def state(self):
+            return {"units_used": 0, "unit_cap": 1, "leads": 0, "facts": 0, "mismatches": 0, "cases": 0,
+                    "statuses": {}, "ready": [], "documents_missing": {}, "refused": {}, "stop_reason": ""}
+
+        def close(self):
+            pass
+
+    import auditclue.loop as loop_module
+    monkeypatch.setattr(loop_module, "Investigation", Inv)
+    cli.main(["run", "practice", "--unit-cap", "1", "--no-export", "--dry-batches", "5"])
+    assert seen["dry_batches"] == 5
+    cli.main(["run", "practice", "--unit-cap", "1", "--no-export"])
+    assert seen["dry_batches"] == 3
