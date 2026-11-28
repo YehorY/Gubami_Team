@@ -123,6 +123,47 @@ Vonage is one of the four partner technologies the event requires, so it has to 
 - Keep `offline` as the fallback if the SMS does not arrive; the UI then shows
   "2FA bypassed: offline".
 
+## Task 8 — Let the viewer mark the cited place inside the file
+
+The viewer now opens the file itself and marks what a reference points to. It works on the mock
+today; on real data it needs three small optional keys. All are additions; nothing is renamed.
+
+**How the frontend marks things**
+
+| File type | What it does | What it needs |
+|---|---|---|
+| CSV (documents and records) | Renders a table, marks the row and the cell | `ref.row_key` or `ref.row`, and `ref.field` named as the column header |
+| HTML | Shows the page in a frame that cannot run scripts, marks the cited text | the cited text exactly as it stands in the file |
+| PDF, image | Opens the file on `ref.page`; no mark inside the file | `ref.page` |
+
+**Wanted**
+
+1. **`ref.quote`** on `field` and `passage` refs: the text exactly as it appears in the file.
+   `document_value` is often normalised or masked (`"•••• 4471"`, `"9800.00"`), so it cannot be
+   found word for word. Example: `"quote": "0098 2231 4471"`.
+2. **`ref.header_line`** on `row` refs into a CSV that has a preamble block: the 0-based line of the
+   header row. Without it the table treats line 0 as the header. If every records CSV has the same
+   preamble shape, tell us the rule instead and the key is not needed.
+3. **`documents[].fields`**: what the reader extracted, as `[{"field", "value", "page"}]`. The
+   viewer lists it next to the file under "What was read from this document" and marks the cited
+   field. For a PDF or an image this is the only way to show which value was used.
+4. **`ref.field` equals the CSV column header** when the ref points into a CSV (any case, spaces,
+   `_` and `-` are treated alike).
+
+**Serving the files**
+
+- `GET /documents/{id}` and `GET /records/{path}` must send the real `Content-Type`
+  (`text/csv`, `text/html`, `application/pdf`, `image/...`). The viewer picks its mode from it.
+- CSV and HTML as UTF-8 text.
+
+**Later, only if there is time**
+
+- `ref.bbox` (`[x0, y0, x1, y1]` as fractions of the page) for PDFs and images, to draw the mark
+  on the page itself.
+
+**Done when** the golden snapshot has one `field` ref with `quote` into an HTML document, one
+`row` ref with `row_key` into a records CSV, and one document with `fields`.
+
 ## Nice to have
 
 - **`budget.metered_units`** from the organisers' `GET /usage`: the number the team is scored on,

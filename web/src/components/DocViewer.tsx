@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Backend } from "@/data/backend";
-import type { Snapshot } from "@/domain/contract";
+import type { Ref, Snapshot } from "@/domain/contract";
+import { locateCsv, parseCsv } from "@/domain/highlight";
 import { formatRef, humanize, money } from "@/domain/view";
 import { Caps, docStatus, smallButton, type ViewerTarget } from "./ui";
 
@@ -33,27 +34,34 @@ export function DocViewer({ snapshot, backend, target, onClose }: Props) {
   const unavailable = doc?.status === "unavailable";
   // A requested document, or (contract 0.3) a file from the company records by its path.
   const viewUrl = doc && !unavailable ? doc.view_url : ref?.view_url;
-  const url = viewUrl ? backend.documentUrl(viewUrl) : null;
-  // With an access token the file is fetched with the header and shown from memory.
-  const [loaded, setLoaded] = useState<{ viewUrl: string; url: string } | null>(null);
+  // The file itself: fetched once, then shown with the referenced place marked.
+  const [file, setFile] = useState<LoadedFile | null>(null);
   useEffect(() => {
-    if (!viewUrl || !backend.loadDocument) return;
+    if (!viewUrl) return;
     let alive = true;
-    let made: string | null = null;
-    backend.loadDocument(viewUrl).then(
-      (objectUrl) => {
-        made = objectUrl;
-        if (alive) setLoaded({ viewUrl, url: objectUrl });
-        else URL.revokeObjectURL(objectUrl);
+    let objectUrl: string | null = null;
+    backend.fetchDocument(viewUrl).then(
+      async (blob) => {
+        const type = blob.type || doc?.content_type || "";
+        let next: LoadedFile;
+        if (/csv/.test(type) || /\.csv$/i.test(viewUrl)) next = { viewUrl, kind: "csv", text: await blob.text() };
+        else if (/html/.test(type)) next = { viewUrl, kind: "html", text: await blob.text() };
+        else {
+          objectUrl = URL.createObjectURL(blob);
+          next = { viewUrl, kind: "other", url: objectUrl };
+        }
+        if (alive) setFile(next);
+        else if (objectUrl) URL.revokeObjectURL(objectUrl);
       },
-      () => {},
+      (e: unknown) => alive && setFile({ viewUrl, kind: "error", text: e instanceof Error ? e.message : String(e) }),
     );
     return () => {
       alive = false;
-      if (made) URL.revokeObjectURL(made);
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [viewUrl, backend]);
-  const src = backend.loadDocument ? (loaded && loaded.viewUrl === viewUrl ? loaded.url : null) : url;
+  }, [viewUrl, backend, doc?.content_type]);
+  const current = file && file.viewUrl === viewUrl ? file : null;
+  const loading = !!viewUrl && !current;
   const id = doc?.document_id ?? ref?.document_id ?? ref?.file ?? target.entryId ?? "reference";
   const entries = ref?.type === "entries" ? (ref.entry_ids ?? []) : [];
   const currency = snapshot.labels.currency;
@@ -95,12 +103,16 @@ export function DocViewer({ snapshot, backend, target, onClose }: Props) {
         </div>
         <div className="grid min-h-0 flex-1 grid-cols-[1fr_360px]">
           <div className="flex items-start justify-center overflow-auto bg-bg p-6">
-            {url && !src ? (
-              <p className="self-center text-sm text-ink3">Loading the document…</p>
-            ) : src ? (
+            {loading ? (
+              <p className="self-center text-sm text-ink3">Loading the file…</p>
+            ) : current?.kind === "csv" ? (
+              <CsvTable text={current.text ?? ""} reference={ref} />
+            ) : current?.kind === "html" ? (
+              <HtmlPage title={id} html={current.text ?? ""} quote={ref?.quote ?? ref?.passage ?? ref?.document_value} />
+            ) : current?.kind === "other" ? (
               <iframe
                 title={id}
-                src={ref?.page != null ? `${src}#page=${ref.page}` : src}
+                src={ref?.page != null ? `${current.url}#page=${ref.page}` : current.url}
                 className="h-full w-full border border-line2 bg-white"
               />
             ) : unavailable ? (
@@ -154,9 +166,9 @@ export function DocViewer({ snapshot, backend, target, onClose }: Props) {
                   </div>
                 )}
                 <div className="mt-auto text-xs text-ink3">
-                  {backend.kind === "live"
-                    ? "This source has no cached file to open. The highlight shows what the reference points to."
-                    : "No backend is connected, so the cached file cannot be opened here. The highlight shows what the reference points to."}
+                  {current?.kind === "error"
+                    ? `The file could not be opened: ${current.text} The highlight shows what the reference points to.`
+                    : "This source has no file to open. The highlight shows what the reference points to."}
                 </div>
               </div>
             )}
@@ -192,6 +204,22 @@ export function DocViewer({ snapshot, backend, target, onClose }: Props) {
               </div>
             )}
             {target.summary && <div className="text-sm font-semibold text-pretty">{target.summary}</div>}
+            {doc?.fields && doc.fields.length > 0 && (
+              <div className="flex flex-col gap-1.5">
+                <Caps>What was read from this document</Caps>
+                <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 rounded border border-line2 px-3 py-2 text-sm">
+                  {doc.fields.map((f) => {
+                    const cited = ref?.field === f.field;
+                    return (
+                      <div key={f.field} className="contents">
+                        <dt className={cited ? "font-semibold" : "text-ink3"}>{humanize(f.field)}</dt>
+                        <dd className={`font-mono ${cited ? "bg-mark px-1 font-semibold" : ""}`}>{f.value}</dd>
+                      </div>
+                    );
+                  })}
+                </dl>
+              </div>
+            )}
             {target.level != null && (
               <div className="text-sm text-pretty text-ink3">
                 {target.source === "document"
@@ -205,6 +233,108 @@ export function DocViewer({ snapshot, backend, target, onClose }: Props) {
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+interface LoadedFile {
+  viewUrl: string;
+  kind: "csv" | "html" | "other" | "error";
+  text?: string;
+  url?: string;
+}
+
+/** A CSV as a table, with the referenced row and cell marked and scrolled into view. */
+function CsvTable({ text, reference }: { text: string; reference: Ref | null }) {
+  const rows = parseCsv(text);
+  const hit = locateCsv(rows, reference);
+  const marked = useRef<HTMLTableRowElement>(null);
+  useEffect(() => {
+    marked.current?.scrollIntoView({ block: "center" });
+  }, [text, hit.row]);
+
+  return (
+    <div className="flex w-full flex-col gap-2">
+      {hit.row == null && (
+        <div className="rounded border border-dashed border-line2 bg-surface px-3 py-2 text-sm">
+          {reference?.note
+            ? `Searched this file: ${reference.note}.`
+            : "The referenced row could not be found in this file."}
+        </div>
+      )}
+      <table className="w-full border-collapse bg-paper font-mono text-xs shadow-sheet">
+        <tbody>
+          {rows.map((cells, r) => {
+            const isHeader = r === hit.header;
+            const isHit = r === hit.row;
+            return (
+              <tr
+                key={r}
+                ref={isHit ? marked : undefined}
+                className={`border-b border-line ${isHeader ? "bg-paper2 font-semibold" : ""} ${
+                  r < hit.header ? "text-ink3" : ""
+                } ${isHit ? "bg-mark outline-2 -outline-offset-2 outline-ink" : ""}`}
+              >
+                <td className="w-10 px-2 py-1.5 text-right text-ink3">
+                  {r > hit.header ? r - hit.header : ""}
+                </td>
+                {cells.map((cell, c) => (
+                  <td
+                    key={c}
+                    className={`px-2 py-1.5 ${isHit && c === hit.column ? "font-semibold underline decoration-2" : ""}`}
+                  >
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** Wraps the first occurrence of `quote` in the page's text in a mark. Scripts are dropped. */
+function markHtml(html: string, quote: string | null | undefined): { html: string; found: boolean } {
+  const parsed = new DOMParser().parseFromString(html, "text/html");
+  parsed.querySelectorAll("script").forEach((node) => node.remove());
+  let found = false;
+  if (quote) {
+    const walker = parsed.createTreeWalker(parsed.body, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node && !found; node = walker.nextNode()) {
+      const at = (node.nodeValue ?? "").indexOf(quote);
+      if (at < 0) continue;
+      const range = parsed.createRange();
+      range.setStart(node, at);
+      range.setEnd(node, at + quote.length);
+      const mark = parsed.createElement("mark");
+      mark.id = "cited";
+      mark.setAttribute("style", "background:#ffe9a3;outline:2px solid #15181c;padding:0 2px");
+      range.surroundContents(mark);
+      found = true;
+    }
+  }
+  return { html: `<!doctype html>${parsed.documentElement.outerHTML}`, found };
+}
+
+/** An HTML document in a frame that cannot run scripts, with the cited text marked. */
+function HtmlPage({ title, html, quote }: { title: string; html: string; quote: string | null | undefined }) {
+  const marked = markHtml(html, quote);
+  return (
+    <div className="flex h-full w-full flex-col gap-2">
+      {quote && !marked.found && (
+        <div className="rounded border border-dashed border-line2 bg-surface px-3 py-2 text-sm">
+          The cited text “{quote}” was not found word for word in this file.
+        </div>
+      )}
+      <iframe
+        title={title}
+        sandbox="allow-same-origin"
+        srcDoc={marked.html}
+        onLoad={(e) => e.currentTarget.contentDocument?.getElementById("cited")?.scrollIntoView({ block: "center" })}
+        className="min-h-0 w-full flex-1 border border-line2 bg-white"
+      />
     </div>
   );
 }

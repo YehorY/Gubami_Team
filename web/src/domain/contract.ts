@@ -32,6 +32,10 @@ export interface Ref {
   /** 0.3: first cell of the referenced row, to check the right row is highlighted. `row` is the
    *  1-based data row after the header, not counting the preamble block at the top of the CSV. */
   row_key?: string;
+  /** Proposed: the exact text as it stands in the file, when `document_value` is normalised or masked. */
+  quote?: string;
+  /** Proposed: 0-based line of the CSV header, when a preamble block sits above it. */
+  header_line?: number;
 }
 
 export interface Policy {
@@ -141,6 +145,8 @@ export interface DocumentRecord {
   parsed_by?: string;
   view_url?: string;
   reason?: string;
+  /** Proposed: what the reader extracted from this document, field by field. */
+  fields?: { field: string; value: string; page?: number | null }[];
 }
 
 export interface Finding {

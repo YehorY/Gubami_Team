@@ -1,5 +1,5 @@
 import type { Accusation, Finding, Profile, RunEvent, Snapshot, State, TwofaMode } from "@/domain/contract";
-import { createMockRunlog, createMockSnapshot } from "./mock";
+import { createMockRunlog, createMockSnapshot, MOCK_FILES } from "./mock";
 
 /** Everything the UI needs from the investigation backend (contract §5). */
 export interface Backend {
@@ -14,10 +14,10 @@ export interface Backend {
   /** Where the browser can open a cached document, or null if it cannot. */
   documentUrl(viewUrl: string | undefined): string | null;
   /**
-   * Set when documents need the access token: fetches the file with the header and returns an
-   * in-memory URL, so the token never appears in a link. The caller revokes the URL.
+   * The file behind a `view_url`: a requested document or a company-records file. Fetched with the
+   * access token when there is one, so the token never appears in a link.
    */
-  loadDocument?(viewUrl: string): Promise<string>;
+  fetchDocument(viewUrl: string): Promise<Blob>;
 }
 
 /** Where the start screen keeps the access token: this browser tab only. */
@@ -113,13 +113,7 @@ export function createHttpBackend(base: string, token: string | null = null): Ba
       await request(`${root}/accusations/${encodeURIComponent(accusationId)}`, { method: "DELETE" });
     },
     documentUrl: (viewUrl) => (viewUrl ? root + viewUrl : null),
-    ...(token
-      ? {
-          async loadDocument(viewUrl: string) {
-            return URL.createObjectURL(await (await request(root + viewUrl)).blob());
-          },
-        }
-      : {}),
+    fetchDocument: async (viewUrl) => (await request(root + viewUrl)).blob(),
   };
 }
 
@@ -145,6 +139,10 @@ export function createSnapshotBackend(
     accuse: readOnly,
     withdraw: readOnly,
     documentUrl: (viewUrl) => (documentsBase && viewUrl ? documentsBase + viewUrl : null),
+    async fetchDocument(viewUrl) {
+      if (!documentsBase) throw new Error("This snapshot comes without its files.");
+      return (await send(documentsBase + viewUrl)).blob();
+    },
   };
 }
 
@@ -234,5 +232,10 @@ export function createMockBackend(
       setState(f, "WITHDRAWN");
     },
     documentUrl: () => null,
+    async fetchDocument(viewUrl) {
+      const file = MOCK_FILES[viewUrl];
+      if (!file) throw new Error("This file is not part of the sample data.");
+      return new Blob([file.body], { type: file.type });
+    },
   };
 }

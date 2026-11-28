@@ -187,9 +187,9 @@ export function createMockSnapshot(): Snapshot {
         "H-021", MOCKVALE, "phantom_supplier", "READY_FOR_REVIEW", 1, [29400, 29400, 41, 3],
         [[DANA, ["approver", "interested_party"]], [ROBIN, ["preparer"], "Keyed the invoices as part of the job: accounts payable enters what purchasing approves. No link to the supplier found."]],
         [
-          ev("EV-002", "supporting", "registry", 3, "Supplier paid 11 times in 2025 but absent from the supplier list", { type: "row", file: "company/supplier-list.csv", row: null, note: "no matching row" }),
+          ev("EV-002", "supporting", "registry", 3, "Supplier paid 11 times in 2025 but absent from the supplier list", { type: "row", file: "company/supplier-list.csv", row: null, note: "no matching row", view_url: "/records/company/supplier-list.csv" }),
           ev("EV-005", "supporting", "history", 2, "Paid 3 days after invoice against 30-day terms", ledger(H021_ENTRIES)),
-          ev("EV-014", "supporting", "document", 4, "Supplier bank account equals the payroll account of p-99901", { type: "field", document_id: "DOC-88213", page: 1, field: "bank_account", document_value: "•••• 4471", registry_value: "•••• 4471" }),
+          ev("EV-014", "supporting", "document", 4, "Supplier bank account equals the payroll account of p-99901", { type: "field", document_id: "DOC-88213", page: 1, field: "bank_account", document_value: "•••• 4471", registry_value: "•••• 4471", quote: "0098 2231 4471" }),
           ev("EV-016", "counter", "history", 1, "A goods receipt was posted for 1 of the 3 entries", ledger(["GJ-2025-0021840"])),
         ],
         ["GJ-2025-0021902: invoice unavailable"],
@@ -209,7 +209,7 @@ export function createMockSnapshot(): Snapshot {
         "H-008", GHOST, "ghost_payroll", "SUSPICION", 3, [84000, null, 210, 14],
         [[MORGAN, ["preparer", "approver"]]],
         [
-          ev("EV-031", "supporting", "registry", 3, "p-99917 has no badge, benefits or tax record", { type: "row", file: "company/employee-registry.csv", row: 1204 }),
+          ev("EV-031", "supporting", "registry", 3, "p-99917 has no badge, benefits or tax record", { type: "row", file: "company/employee-registry.csv", row: 4, row_key: "p-99917", field: "badge_issued", view_url: "/records/company/employee-registry.csv" }),
           ev("EV-032", "supporting", "history", 2, "Salary paid for 7 months to an account shared with p-99655", ledger(Array.from({ length: 14 }, (_, i) => `GJ-2025-00033${10 + i}`))),
         ],
         ["Request rejected by the organisers: payroll entries are outside the document pool"],
@@ -247,7 +247,15 @@ export function createMockSnapshot(): Snapshot {
       ),
     ],
     documents: [
-      { document_id: "DOC-88213", request_id: "R-007", entry_id: "GJ-2025-0021877", filename: "invoice-INV-1207.pdf", content_type: "application/pdf", status: "served", parsed_by: "pdf_text", view_url: "/documents/DOC-88213" },
+      { document_id: "DOC-88213", request_id: "R-007", entry_id: "GJ-2025-0021877", filename: "invoice-INV-1207.html", content_type: "text/html", status: "served", parsed_by: "html", view_url: "/documents/DOC-88213",
+        fields: [
+          { field: "supplier", value: "Mockvale Supply Co", page: 1 },
+          { field: "invoice_no", value: "INV-1207", page: 1 },
+          { field: "invoice_date", value: "2025-03-25", page: 1 },
+          { field: "amount", value: "9800.00", page: 1 },
+          { field: "terms", value: "Net 30", page: 1 },
+          { field: "bank_account", value: "0098 2231 4471", page: 1 },
+        ] },
       { document_id: null, request_id: "R-007", entry_id: "GJ-2025-0021902", filename: null, content_type: null, status: "unavailable", parsed_by: "none", reason: "Invoice not on file" },
       { document_id: "DOC-87657", request_id: "R-004", entry_id: "GJ-2025-0015544", filename: "invoice-INV-7730-copy.jpg", content_type: "image/jpeg", status: "poor_quality", parsed_by: "none" },
       { document_id: "DOC-88102", request_id: "R-006", entry_id: "GJ-2025-0018207", filename: "lease-northgate.pdf", content_type: "application/pdf", status: "partial", parsed_by: "pdf_text" },
@@ -387,3 +395,45 @@ export function createMockRunlog(): RunEvent[] {
   });
   return events;
 }
+
+// Sample files behind the mock's `view_url`s, so the viewer can be shown without a backend.
+const INVOICE_HTML = `<!doctype html><html><head><meta charset="utf-8"><title>Invoice INV-1207</title>
+<style>body{font:14px/1.5 Georgia,serif;color:#15181c;margin:40px auto;max-width:620px}
+h1{font-size:22px;margin:0}table{border-collapse:collapse;width:100%;margin-top:18px}
+td{padding:7px 4px;border-top:1px solid #e2e4df;vertical-align:top}td:first-child{color:#69707a;width:170px}
+.top{display:flex;justify-content:space-between}.muted{color:#69707a}</style></head><body>
+<div class="top"><div><h1>Mockvale Supply Co</h1><div class="muted">Invoice</div></div>
+<div style="text-align:right;font-family:monospace">INV-1207<br>2025-03-25</div></div>
+<table>
+<tr><td>Bill to</td><td>Anron Manufacturing, Inc.</td></tr>
+<tr><td>Description</td><td>Consulting services, March</td></tr>
+<tr><td>Amount due</td><td>$9,800.00</td></tr>
+<tr><td>Terms</td><td>Net 30</td></tr>
+<tr><td>Bank account</td><td>First Harbor Bank · 0098 2231 4471</td></tr>
+<tr><td>Contact</td><td>accounts@mockvale.example</td></tr>
+</table>
+<p class="muted" style="margin-top:28px">Sample document. Invented data.</p></body></html>`;
+
+const SUPPLIER_LIST_CSV = [
+  "supplier_id,supplier_name,tax_id,payment_terms_days,bank_account",
+  "supplier-00211,Mitford Packaging,47-1180223,30,…9012",
+  "supplier-00212,Moberly Chemical,47-2291044,30,…3378",
+  "supplier-00213,Mondrian Logistics,47-0917730,45,…6641",
+  "supplier-00214,Morrow Electric,47-3320915,30,…1207",
+  "supplier-00215,Mosswood Tooling,47-5540012,30,…7720",
+].join("\n");
+
+const EMPLOYEE_REGISTRY_CSV = [
+  "employee_id,name,department,manager_id,badge_issued,tax_record",
+  "p-99412,Robin X. Sampleton,Finance,p-99230,yes,yes",
+  "p-99655,Morgan A. Testwell,Payroll,p-99230,yes,yes",
+  "p-99901,Dana Q. Mockford,Purchasing,p-99230,yes,yes",
+  "p-99917,Jamie L. Nowhere,Operations,,no,no",
+  "p-99108,Casey R. Placeholder,Plant,p-99230,yes,yes",
+].join("\n");
+
+export const MOCK_FILES: Record<string, { type: string; body: string }> = {
+  "/documents/DOC-88213": { type: "text/html", body: INVOICE_HTML },
+  "/records/company/supplier-list.csv": { type: "text/csv", body: SUPPLIER_LIST_CSV },
+  "/records/company/employee-registry.csv": { type: "text/csv", body: EMPLOYEE_REGISTRY_CSV },
+};
