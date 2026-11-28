@@ -1047,6 +1047,14 @@ _SHELL_DETECTORS = ("fast_payment", "registry_owner_is_employee", "registry_owne
 _OWNER_DETECTORS = ("registry_owner_is_employee", "registry_owner_household_or_address", "possible_relative_or_alias")
 _REDIRECT_DETECTORS = ("payee_account_vs_master", "bank_change_before_payment", "payment_account_vs_bank")
 
+# Statement schemes (books made to look better, task 16).
+_TIMING_DETECTORS = ("period_shift", "revenue_before_delivery", "credit_after_period_no_return")
+_TIMING_NOTE = "sales taken back just after a period end and end-of-period bunching per sales owner, against chance"
+_WRITEOFF_DETECTORS = ("writeoffs", "writeoff_without_count")
+_WRITEOFF_NOTE = "write-offs followed by a sale or receipt, and concentration by item, site, customer or person"
+_CAPITAL_DETECTORS = ("costs_as_assets", "costs_booked_as_asset")
+_TIMING_ENTRY = ReviewEntry("revenue_timing", "sales_wrong_period", "partial", _TIMING_DETECTORS, _TIMING_NOTE)
+
 # Hand-reviewed, one entry per catalog scheme. A scheme missing here is unreviewed and counts as uncovered.
 REVIEW: dict[str, ReviewEntry] = {
     "shell-company-and-fictitious-vendor-scheme": ReviewEntry(
@@ -1122,14 +1130,14 @@ REVIEW: dict[str, ReviewEntry] = {
         "payroll_inflation", "", "partial", ("payroll_outliers",),
         "pay above peers with the same title is flagged; rate changes against the personnel file are not checked"),
     "unauthorized-benefit-claims": ReviewEntry("unauthorized_benefits"),
-    "premature-revenue-recognition": ReviewEntry("revenue_timing", "sales_wrong_period"),
-    "revenue-cut-off-manipulation-via-subsequent-credit-notes": ReviewEntry("revenue_timing", "sales_wrong_period"),
-    "sales-posted-with-anticipated-subsequent-returns": ReviewEntry("revenue_timing", "sales_wrong_period"),
-    "sales-recorded-with-unfulfilled-conditions-or-unpassed-risk-": ReviewEntry("revenue_timing", "sales_wrong_period"),
-    "bill-and-hold-revenue-recognition-scheme": ReviewEntry("revenue_timing", "sales_wrong_period"),
-    "channel-stuffing": ReviewEntry("revenue_timing", "sales_wrong_period"),
-    "shifting-revenue-timing": ReviewEntry("revenue_timing", "sales_wrong_period"),
-    "sandbagging-results-across-periods": ReviewEntry("revenue_timing", "sales_wrong_period"),
+    "premature-revenue-recognition": _TIMING_ENTRY,
+    "revenue-cut-off-manipulation-via-subsequent-credit-notes": _TIMING_ENTRY,
+    "sales-posted-with-anticipated-subsequent-returns": _TIMING_ENTRY,
+    "sales-recorded-with-unfulfilled-conditions-or-unpassed-risk-": _TIMING_ENTRY,
+    "bill-and-hold-revenue-recognition-scheme": _TIMING_ENTRY,
+    "channel-stuffing": _TIMING_ENTRY,
+    "shifting-revenue-timing": _TIMING_ENTRY,
+    "sandbagging-results-across-periods": _TIMING_ENTRY,
     "inflating-sales-numbers": ReviewEntry("revenue_timing"),
     "fictitious-revenue-and-sales": ReviewEntry("fictitious_revenue"),
     "phantom-revenue-posting": ReviewEntry("fictitious_revenue"),
@@ -1137,7 +1145,9 @@ REVIEW: dict[str, ReviewEntry] = {
     "fictitious-sales-to-related-parties": ReviewEntry("fictitious_revenue"),
     "fictitious-receivables-with-fixed-asset-offsetting": ReviewEntry("fictitious_revenue"),
     "commission-scheme": ReviewEntry("payroll_inflation"),
-    "round-tripping": ReviewEntry("round_tripping", "customer_funded_by_company"),
+    "round-tripping": ReviewEntry(
+        "round_tripping", "customer_funded_by_company", "partial", ("self_funded_customer",),
+        "linked by identity, name or shared identifying columns; bank documents settle it"),
     "understated-sales": ReviewEntry("receipts_diverted"),
     "lapping-of-accounts-receivable": ReviewEntry("receipts_diverted"),
     "credit-note-diversion-concealment": ReviewEntry("receipts_diverted"),
@@ -1149,14 +1159,18 @@ REVIEW: dict[str, ReviewEntry] = {
         "check_tampering", "", "partial", ("amount_vs_bank_or_ledger", "payment_account_vs_bank",
                                            "payee_account_vs_master"),
         "forged signatures and endorsements are not checked"),
-    "inventory-misappropriation-via-false-write-offs": ReviewEntry("inventory_writeoff", "stock_assets_disappear"),
-    "outright-theft": ReviewEntry("inventory_writeoff", "stock_assets_disappear"),
+    "inventory-misappropriation-via-false-write-offs": ReviewEntry(
+        "inventory_writeoff", "stock_assets_disappear", "partial", _WRITEOFF_DETECTORS, _WRITEOFF_NOTE),
+    "outright-theft": ReviewEntry(
+        "inventory_writeoff", "stock_assets_disappear", "partial", _WRITEOFF_DETECTORS, _WRITEOFF_NOTE),
     "falsified-shipments": ReviewEntry("falsified_shipments"),
     "phantom-inventory": ReviewEntry("stock_count", "count_not_supported"),
     "fake-inventory-counts": ReviewEntry("stock_count", "count_not_supported"),
     "fictitious-sales-or-phantom-dispatch-entries": ReviewEntry("stock_count", "count_not_supported"),
     "underreporting-inventory": ReviewEntry("stock_count"),
-    "improper-expense-capitalization": ReviewEntry("capitalisation", "costs_as_assets"),
+    "improper-expense-capitalization": ReviewEntry(
+        "capitalisation", "costs_as_assets", "partial", _CAPITAL_DETECTORS,
+        "asset postings out of the supplier's own history and expense-to-asset reclassifications at period end"),
     "cookie-jar-accounting": ReviewEntry("reserves"),
     "failure-to-account-for-uncollectible-customer-accounts": ReviewEntry("reserves"),
     "liability-and-expense-omission": ReviewEntry("concealed_liabilities"),
@@ -1172,7 +1186,9 @@ REVIEW: dict[str, ReviewEntry] = {
         "the ownership link is checked; above-market prices paid to the related supplier are the price-drift gap"),
     "undisclosed-or-uncommercial-related-party-loans-and-advances": ReviewEntry("related_party_loans"),
     "fraudulent-vendor-debit-memos": ReviewEntry("vendor_debit_memos"),
-    "management-override-via-manual-journal-entries": ReviewEntry("management_override"),
+    "management-override-via-manual-journal-entries": ReviewEntry(
+        "management_override", "", "partial", ("manual_topside",),
+        "period-end manual journals raising profit outside the preparer's own pattern"),
     "bid-rigging": ReviewEntry("bid_rigging"),
     "product-substitution": ReviewEntry("product_substitution"),
     # out of scope

@@ -31,6 +31,7 @@ from auditclue.models import Lead
 from auditclue.people import PeopleGraph
 
 from auditclue.crosschecks import accounts, amounts, leavers, parties  # noqa: E402,F401  (registers the checks)
+from auditclue.crosschecks import periods  # noqa: E402,F401  (statement-scheme checks, task 16)
 
 __all__ = ["REGISTRY", "CrosscheckRun", "Mismatch", "crosscheck", "mismatches_to_leads", "run_crosschecks",
            "run_crosschecks_report"]

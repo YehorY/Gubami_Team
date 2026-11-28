@@ -30,13 +30,13 @@ In scope, detectable with the ledger, free records or requestable documents, and
 |---|---------|-------|-----------|-------------|---------|---------------|
 | 1 | Same expense claimed twice | ledger finder + cross-check | yes | none | 7 domains | Same amount, date and merchant across one employee's claims and claim lines; the same receipt number claimed twice. |
 | 2 | Prices drifting up for one supplier under one approver (kickbacks) | ledger finder + cross-check | yes | partial | 16 domains | Per supplier and item, unit prices rising over time on orders approved by the same person; compare with the item master price. |
-| 3 | Sales booked in the wrong period | ledger finder | yes | none | 17 domains | Revenue in the last days before period end credited or reversed in the first weeks after, by customer and sales rep; invoices before dispatch (bill-and-hold). |
-| 4 | Stock or assets written off with thin paperwork | ledger finder + cross-check | yes | none | 6 domains | Write-off, scrap and disposal entries by preparer and approver, without a count sheet or disposal paperwork. |
+| 3 | Sales booked in the wrong period | ledger finder | yes | partial | 17 domains | Revenue in the last days before period end credited or reversed in the first weeks after, by customer and sales rep; invoices before dispatch (bill-and-hold). |
+| 4 | Stock or assets written off with thin paperwork | ledger finder + cross-check | yes | partial | 6 domains | Write-off, scrap and disposal entries by preparer and approver, without a count sheet or disposal paperwork. |
 | 5 | Count not supported by movements | cross-check | yes | none | 3 domains | Stock count sheet quantities against the stock movements for the same items, and who counted. |
-| 6 | Costs recorded as assets | ledger finder | yes | none | 4 domains | Postings to asset or project accounts from expense-type suppliers or with expense memos, manual, near period end. |
-| 7 | Customer funded by the company | ledger finder + cross-check | yes | none | 5 domains | A customer's receipts coming from an account the company paid out to shortly before (supplier, loan, advance). |
+| 6 | Costs recorded as assets | ledger finder | yes | partial | 4 domains | Postings to asset or project accounts from expense-type suppliers or with expense memos, manual, near period end. |
+| 7 | Customer funded by the company | ledger finder + cross-check | yes | partial | 5 domains | A customer's receipts coming from an account the company paid out to shortly before (supplier, loan, advance). |
 | 8 | Pay to someone who isn't there | ledger finder + cross-check | yes | partial | 9 domains | Payroll payees with no manager, no timesheet rows or no HR actions; shared accounts, leaver pay and payroll outliers (not in the staff directory, pay above peers) are already checked. |
-| 9 | Manual journal entries near period end | ledger finder |  | none | 5 domains | Manual entries by senior staff near period end: round amounts, unusual account pairs, approval recorded by SYSTEM or by nobody. |
+| 9 | Manual journal entries near period end | ledger finder |  | partial | 5 domains | Manual entries by senior staff near period end: round amounts, unusual account pairs, approval recorded by SYSTEM or by nobody. |
 | 10 | Shell or fictitious supplier | cross-check | yes | partial | 22 domains | Supplier with no registry entry, a registered address that is no business address, or never a stores receipt; owner or address matching staff is already checked. |
 | 11 | Invoice paid twice or overpaid, refund diverted | ledger finder | yes | partial | 5 domains | Payments above the invoice amount, and supplier refunds received into an account that is not the company's; exact and re-keyed duplicates are already found. |
 | 12 | Inflated or false supplier invoices | cross-check |  | partial | 9 domains | Invoice total, quantities or unit prices above the purchase order and the goods receipt. |
@@ -80,7 +80,7 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Needs: ledger, customer_invoice, credit_note, dispatch_record, sales_order, incentive_statement
 - Ledger signals: Revenue recorded without corresponding actual shipments; Discrepancies between recognized sales volume and inventory reductions; Billing for goods physically held by the company; Premature increase in sales revenue in current period; Increase to accounts receivable without corresponding physical shipment; Subsequent cancellations or concessions affecting sales in later periods; Sales posted prematurely or early recording of sales; Inflated sales near period-end *(inferred)*; Complex or last-minute transactions lacking economic substance *(inferred)*; Orders reversed as returns or credit notes six to ten weeks into the new period; … 16 more in catalog.json
 - Documents (suggested by the model): customer_invoice, dispatch_record, delivery_note, sales_order, stock_count_sheet, stock_movements, entry_correspondence, contract_file, credit_note, bonus_plan_statement
-- Existing detectors that partly help: none
+- Existing detectors that partly help: period_shift, revenue_before_delivery, credit_after_period_no_return (sales taken back just after a period end and end-of-period bunching per sales owner, against chance)
 - Source domains: bonadio.com, compliancepodcastnetwork.net, dodig.mil, dummies.com, experts.com, facebook.com, forensicrisk.com, help.fiskl.com, isolvedhcm.com, legal500.com, linkedin.com, mgocpa.com, northropindia.com, quizlet.com, researchgate.net, sec.gov, sidley.com
 
 #### 4. Stock or assets written off with thin paperwork
@@ -89,7 +89,7 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Needs: ledger, journal_voucher, stock_count_sheet, stock_movements, entry_change_history
 - Ledger signals: Frequent inventory write-offs; Significant transfers to scrap accounts or inventory write-off accounts; Posting false obsolete-stock write-offs that flow through perpetual records and the ledger; Lack of approval requirements for journal entries or write-offs; Significant gains or losses on disposal that lack supporting documentation; Scrap sale proceeds that cannot be reconciled; Disposal accounting entries removing asset costs and accumulated depreciation without corresponding authorization; Unconcealed shrinkage; Inventory shrinkage exceeding industry norms; Inventory variances between physical counts and perpetual records; … 3 more in catalog.json
 - Documents (suggested by the model): journal_voucher, stock_count_sheet, stock_movements, customer_invoice, scrap receipts, destruction certificates, auction records, dispatch_record, check-in check-out logs, physical verification records
-- Existing detectors that partly help: none
+- Existing detectors that partly help: writeoffs, writeoff_without_count (write-offs followed by a sale or receipt, and concentration by item, site, customer or person)
 - Source domains: chegg.com, dodig.mil, joeyfriedmancpa.com, redbeam.com, tagmyassets.com, trustedinstitute.com
 
 #### 5. Count not supported by movements
@@ -107,7 +107,7 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Needs: ledger, journal_voucher, supplier_invoice, free records: chart of accounts
 - Ledger signals: recorded money spent on expenses as though it had been spent on acquiring assets which would have held their value into following reporting periods.; classified them as capital expenditures, treating them as assets on their balance sheet; Management then capitalized expenses related to these fictitious assets, spreading the costs over several years instead of expensing them immediately.; Expenses recorded as capital expenditures or asset additions rather than operating expenses
 - Documents (suggested by the model): journal_voucher, supplier_invoice, supplier_contract_file, purchase_order
-- Existing detectors that partly help: none
+- Existing detectors that partly help: costs_as_assets, costs_booked_as_asset (asset postings out of the supplier's own history and expense-to-asset reclassifications at period end)
 - Source domains: experts.com, onlinelibrary.wiley.com, today.usc.edu, transparently.ai
 
 #### 7. Customer funded by the company
@@ -116,7 +116,7 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Needs: ledger, receipt_advice, bank_statement, payment_instruction, registry_extract
 - Ledger signals: Increase in sales without a commensurate uptick in amounts receivable, i.e. amounts owed by customers.; attempt to conceal the transaction substance by netting the receivables balances against the corresponding liability, i.e. amount owed to the supplier.; If one or both companies within a round-tripping scheme record the outflow of funds as the purchase of an asset (for example, a fixed asset), this creates a mismatch in the accounting effects of the corresponding transactions.; Inventory maintained at artificially high levels to support fictitious sales volumes used to create an artificial impression of demand.; selling an unused asset to another company, while at the same time agreeing to buy back the same or similar assets at about the same price.
 - Documents (suggested by the model): bank_statement, customer_invoice, supplier_invoice, sales_order, purchase_order, credit_note, contract_file, delivery_note, goods_receipt, dispatch_record
-- Existing detectors that partly help: none
+- Existing detectors that partly help: self_funded_customer (linked by identity, name or shared identifying columns; bank documents settle it)
 - Source domains: carajput.com, en.wikipedia.org, forensicrisk.com, linkedin.com, seduloforensic.co.uk
 
 #### 8. Pay to someone who isn't there
@@ -134,7 +134,7 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Needs: ledger, journal_voucher, entry_change_history, free records: authority matrix
 - Ledger signals: Entries posted outside normal business hours; Transactions bypassing standard approval workflows; Large or unusual adjustments near period close or end of an accounting period; Exceptions approved but never reviewed; Capitalizing expenses that should be recorded as costs; Shifting amounts from income statement to balance sheet to hide losses; Entries posted by users outside the finance function or senior management who do not typically post entries; Entries with missing or vague descriptions such as 'adjustment' or 'reclassification'; Entries materially affecting revenue, cost of goods sold, or operating expenses; Accruing fake revenue or booking next-period revenue in the current period (e.g., January revenue in December)
 - Documents (suggested by the model): journal_voucher, entry_change_history, entry_correspondence, customer_invoice, sales_order, dispatch_record
-- Existing detectors that partly help: none
+- Existing detectors that partly help: manual_topside (period-end manual journals raising profit outside the preparer's own pattern)
 - Source domains: cpahalltalk.com, journalofaccountancy.com, pasai.squarespace.com, rillet.com, zengrc.com
 
 #### 10. Shell or fictitious supplier

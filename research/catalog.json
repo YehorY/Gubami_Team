@@ -1969,9 +1969,12 @@
         "https://www.dodig.mil/resources/fraud-detection-resources/fraud-red-flags",
         "https://tagmyassets.com/fixed-asset-disposal-review"
       ],
-      "covered_by": [],
-      "coverage": "none",
-      "coverage_note": "",
+      "covered_by": [
+        "writeoffs",
+        "writeoff_without_count"
+      ],
+      "coverage": "partial",
+      "coverage_note": "write-offs followed by a sale or receipt, and concentration by item, site, customer or person",
       "cluster_id": "inventory_writeoff",
       "in_scope": true,
       "scope_note": "",
@@ -2055,9 +2058,12 @@
         "https://redbeam.com/blog/misappropriation-of-assets",
         "https://tagmyassets.com/fixed-asset-disposal-review"
       ],
-      "covered_by": [],
-      "coverage": "none",
-      "coverage_note": "",
+      "covered_by": [
+        "writeoffs",
+        "writeoff_without_count"
+      ],
+      "coverage": "partial",
+      "coverage_note": "write-offs followed by a sale or receipt, and concentration by item, site, customer or person",
       "cluster_id": "inventory_writeoff",
       "in_scope": true,
       "scope_note": "",
@@ -2220,9 +2226,13 @@
         "https://www.forensicrisk.com/news-and-insights/a-revenue-recognition-classic---bill-and-hold-arrangements",
         "https://www.sidley.com/-/media/files/publications/2008/10/charting-a-course-revenue-recognition-practices-__/files/view-article/fileattachment/chartingacourse.pdf"
       ],
-      "covered_by": [],
-      "coverage": "none",
-      "coverage_note": "",
+      "covered_by": [
+        "period_shift",
+        "revenue_before_delivery",
+        "credit_after_period_no_return"
+      ],
+      "coverage": "partial",
+      "coverage_note": "sales taken back just after a period end and end-of-period bunching per sales owner, against chance",
       "cluster_id": "revenue_timing",
       "in_scope": true,
       "scope_note": "",
@@ -3054,9 +3064,13 @@
         "https://www.dodig.mil/Portals/48/Documents/Components/PO/APO/Fraud-Resources/GenFraudScenarios/FraudScenario-ImproperRevenueRecognition.pdf",
         "https://www.legal500.com/intelligence/united-states/criminal-law/recognizing-financial-statement-fraud-red-flags"
       ],
-      "covered_by": [],
-      "coverage": "none",
-      "coverage_note": "",
+      "covered_by": [
+        "period_shift",
+        "revenue_before_delivery",
+        "credit_after_period_no_return"
+      ],
+      "coverage": "partial",
+      "coverage_note": "sales taken back just after a period end and end-of-period bunching per sales owner, against chance",
       "cluster_id": "revenue_timing",
       "in_scope": true,
       "scope_note": "",
@@ -3180,9 +3194,13 @@
         "https://northropindia.com/insights/articles/the-revenue-recognition-judgment-trap-how-legitimate-revenue-accounting-can-become-a-vehicle-for-financial-manipulation",
         "https://www.facebook.com/manimarank/posts/post-supply-discount-after-the-sale-gst-credit-note-rule-changed-can-you-reduce/10246678678919950"
       ],
-      "covered_by": [],
-      "coverage": "none",
-      "coverage_note": "",
+      "covered_by": [
+        "period_shift",
+        "revenue_before_delivery",
+        "credit_after_period_no_return"
+      ],
+      "coverage": "partial",
+      "coverage_note": "sales taken back just after a period end and end-of-period bunching per sales owner, against chance",
       "cluster_id": "revenue_timing",
       "in_scope": true,
       "scope_note": "",
@@ -3230,9 +3248,13 @@
         "https://quizlet.com/study-guides/revenue-recognition-fraud-bill-and-hold-sham-transactions-se-76ce4353-d125-44a7-b831-22da82e8a313",
         "https://www.sec.gov/enforcement-litigation/administrative-proceedings/33-7976"
       ],
-      "covered_by": [],
-      "coverage": "none",
-      "coverage_note": "",
+      "covered_by": [
+        "period_shift",
+        "revenue_before_delivery",
+        "credit_after_period_no_return"
+      ],
+      "coverage": "partial",
+      "coverage_note": "sales taken back just after a period end and end-of-period bunching per sales owner, against chance",
       "cluster_id": "revenue_timing",
       "in_scope": true,
       "scope_note": "",
@@ -3289,9 +3311,11 @@
         "https://www.forensicrisk.com/news-and-insights/revenue-recognition-frauds-for-lawyers-round-tripping",
         "https://en.wikipedia.org/wiki/Round-tripping_(finance)"
       ],
-      "covered_by": [],
-      "coverage": "none",
-      "coverage_note": "",
+      "covered_by": [
+        "self_funded_customer"
+      ],
+      "coverage": "partial",
+      "coverage_note": "linked by identity, name or shared identifying columns; bank documents settle it",
       "cluster_id": "round_tripping",
       "in_scope": true,
       "scope_note": "",
@@ -3334,9 +3358,12 @@
         "https://onlinelibrary.wiley.com/doi/10.1002/9781118527436.ch6",
         "https://www.experts.com/content/articles/james_provenzano_1_financial_statement_fraud_schemes.pdf"
       ],
-      "covered_by": [],
-      "coverage": "none",
-      "coverage_note": "",
+      "covered_by": [
+        "costs_as_assets",
+        "costs_booked_as_asset"
+      ],
+      "coverage": "partial",
+      "coverage_note": "asset postings out of the supplier's own history and expense-to-asset reclassifications at period end",
       "cluster_id": "capitalisation",
       "in_scope": true,
       "scope_note": "",
@@ -3464,9 +3491,13 @@
       "sources": [
         "https://www.dummies.com/article/business-careers-money/business/accounting/calculation-analysis/how-financial-report-readers-can-detect-problems-in-overstated-assets-157447"
       ],
-      "covered_by": [],
-      "coverage": "none",
-      "coverage_note": "",
+      "covered_by": [
+        "period_shift",
+        "revenue_before_delivery",
+        "credit_after_period_no_return"
+      ],
+      "coverage": "partial",
+      "coverage_note": "sales taken back just after a period end and end-of-period bunching per sales owner, against chance",
       "cluster_id": "revenue_timing",
       "in_scope": true,
       "scope_note": "",
@@ -3542,9 +3573,13 @@
       "sources": [
         "https://www.experts.com/content/articles/james_provenzano_1_financial_statement_fraud_schemes.pdf"
       ],
-      "covered_by": [],
-      "coverage": "none",
-      "coverage_note": "",
+      "covered_by": [
+        "period_shift",
+        "revenue_before_delivery",
+        "credit_after_period_no_return"
+      ],
+      "coverage": "partial",
+      "coverage_note": "sales taken back just after a period end and end-of-period bunching per sales owner, against chance",
       "cluster_id": "revenue_timing",
       "in_scope": true,
       "scope_note": "",
@@ -4072,9 +4107,13 @@
         "https://compliancepodcastnetwork.net/compliance-lessons-from-sales-incentive-pitfalls",
         "https://www.isolvedhcm.com/blog/employee-bonus-fraud"
       ],
-      "covered_by": [],
-      "coverage": "none",
-      "coverage_note": "",
+      "covered_by": [
+        "period_shift",
+        "revenue_before_delivery",
+        "credit_after_period_no_return"
+      ],
+      "coverage": "partial",
+      "coverage_note": "sales taken back just after a period end and end-of-period bunching per sales owner, against chance",
       "cluster_id": "revenue_timing",
       "in_scope": true,
       "scope_note": "",
@@ -4230,9 +4269,13 @@
       "sources": [
         "https://www.isolvedhcm.com/blog/employee-bonus-fraud"
       ],
-      "covered_by": [],
-      "coverage": "none",
-      "coverage_note": "",
+      "covered_by": [
+        "period_shift",
+        "revenue_before_delivery",
+        "credit_after_period_no_return"
+      ],
+      "coverage": "partial",
+      "coverage_note": "sales taken back just after a period end and end-of-period bunching per sales owner, against chance",
       "cluster_id": "revenue_timing",
       "in_scope": true,
       "scope_note": "",
@@ -4358,9 +4401,11 @@
         "https://www.rillet.com/blog/journal-entry-testing",
         "https://www.journalofaccountancy.com/issues/2007/jul/ariskbasedapproachtojournalentrytesting"
       ],
-      "covered_by": [],
-      "coverage": "none",
-      "coverage_note": "",
+      "covered_by": [
+        "manual_topside"
+      ],
+      "coverage": "partial",
+      "coverage_note": "period-end manual journals raising profit outside the preparer's own pattern",
       "cluster_id": "management_override",
       "in_scope": true,
       "scope_note": "",

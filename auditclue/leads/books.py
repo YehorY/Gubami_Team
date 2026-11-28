@@ -360,8 +360,10 @@ def entry_rows(db: chs.Session) -> list[dict]:
     types = account_types(db)
     columns = table_columns(db)
     rev, exp = types.of("revenue"), types.of("expense")
+    line_cols = columns.get("ledger_lines", set())
+    source_expr = "any(toString(source))" if "source" in line_cols else "''"
     lines = query_rows(db, f"""
-SELECT entry_number, min(posting_date) AS d, any(toString(source)) AS source,
+SELECT entry_number, min(posting_date) AS d, {source_expr} AS source,
        toFloat64(sumIf(credit, account IN {_in(rev)}) - sumIf(debit, account IN {_in(rev)})) AS revenue_net,
        toFloat64(sumIf(debit, account IN {_in(exp)}) - sumIf(credit, account IN {_in(exp)})) AS expense_net,
        toFloat64(sum(debit)) AS amount,
@@ -370,7 +372,7 @@ SELECT entry_number, min(posting_date) AS d, any(toString(source)) AS source,
        arraySort(groupArray((toString(account), toFloat64(debit), toFloat64(credit)))) AS legs
 FROM ledger_lines GROUP BY entry_number""")
     ent_cols = columns.get("entries", set())
-    pick = [c for c in ("memo", "document_number", "preparer_id", "approver_id") if c in ent_cols]
+    pick = [c for c in ("memo", "document_number", "preparer_id", "approver_id", "source") if c in ent_cols]
     meta = {}
     if "entries" in columns and pick:
         for r in query_rows(db, f"SELECT entry_number, {', '.join(pick)} FROM entries"):
@@ -381,7 +383,8 @@ FROM ledger_lines GROUP BY entry_number""")
         m = meta.get(r["entry_number"], {})
         memo = m.get("memo", "") or ""
         row = {
-            "entry_number": r["entry_number"], "date": date.fromisoformat(r["d"]), "source": r["source"],
+            "entry_number": r["entry_number"], "date": date.fromisoformat(r["d"]),
+            "source": r["source"] or m.get("source", ""),
             "memo": memo, "document_number": (m.get("document_number") or "").strip(),
             "preparer_id": (m.get("preparer_id") or "").strip(), "approver_id": (m.get("approver_id") or "").strip(),
             "revenue_net": round(r["revenue_net"], 2), "expense_net": round(r["expense_net"], 2),
