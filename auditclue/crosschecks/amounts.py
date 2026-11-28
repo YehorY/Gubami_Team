@@ -36,9 +36,12 @@ def _gap(stated: Decimal, reference: Decimal) -> float:
 
 def _benefit(ctx: Context, actors: list, payment) -> bool:
     """An actor on the payment document is its payee, or holds the account it went to."""
-    pids = {ctx.resolve(a) for a in actors}
+    return any(v["benefit"] for v in _personal_benefit(ctx, actors, payment).values())
+
+
+def _personal_benefit(ctx: Context, actors: list, payment) -> dict:
     holders = {h.pid for h in ctx.holders() if h.account == payment.account and h.pid}
-    return bool(pids & ({payment.payee_pid} | holders))
+    return {pid: {"benefit": pid in ({payment.payee_pid} | holders)} for a in actors if (pid := ctx.resolve(a))}
 
 
 def _kind_text(ctx: Context, doc: str) -> str:
@@ -121,7 +124,8 @@ def amount_vs_bank_or_ledger(ctx: Context) -> list[Mismatch]:
             severity.adjust -= 0.15
         innocent = [TYPO, REVERSED, MISSING] if twice else [SPLIT, REVERSED, MISSING]
         found.append(ctx.mismatch("amount_vs_bank_or_ledger", facts + actors, text + ".", severity, innocent,
-                                  counterparties=[p.entry, p.account]))
+                                  counterparties=[p.entry, p.account],
+                                  person_components=_personal_benefit(ctx, actors, p)))
     return found
 
 
@@ -139,10 +143,11 @@ def payment_account_vs_bank(ctx: Context) -> list[Mismatch]:
         actors = ctx.actors(p.document_id)
         text = (f"{_kind_text(ctx, p.document_id)} for {p.entry} names beneficiary account {p.account}, but the bank "
                 f"statement row for that entry shows account {', '.join(accounts)}")
-        severity = Severity(contradiction=0.8, benefit=bool({ctx.resolve(a) for a in actors}
-                                                              & {h.pid for h in ctx.holders() if h.account in accounts}))
+        holders = {h.pid for h in ctx.holders() if h.account in accounts}
+        personal = {pid: {"benefit": pid in holders} for a in actors if (pid := ctx.resolve(a))}
+        severity = Severity(contradiction=0.8)
         found.append(ctx.mismatch("payment_account_vs_bank", [p.account_fact] + [r.account_fact for r in rows] + actors,
-                                  text + ".", severity, [TYPO, REVERSED, MISSING],
+                                  text + ".", severity, [TYPO, REVERSED, MISSING], person_components=personal,
                                   counterparties=[p.entry, p.account, *accounts]))
     return found
 
@@ -256,20 +261,26 @@ def claim_above_receipt(ctx: Context) -> list[Mismatch]:
             text = (f"Claim {reference} line {number} ({merchant}) claims {money(claimed)}, but this receipt shows a "
                     f"total of {money(total)}: {money(excess)} more than this receipt shows")
             claimant_pid = ctx.resolve(claimant)
-            tells, replies = ctx.told_about_claim(claimant_pid, doc, reference) if claimant_pid else ([], [])
-            told = sorted(tells + replies, key=lambda f: (f.date or "", f.locator))
-            severity = Severity(contradiction=0.5 + 0.5 * float(min(Decimal(1), excess / (total or Decimal(1)))),
-                                benefit=bool(claimant_pid), knowledge=bool(tells))
+            # materiality: below max(1.00, 2% of the claimed line) the difference is rounding, not an overclaim
+            material = excess >= max(Decimal("1.00"), claimed * Decimal("0.02"))
+            pairs = ctx.told_about_claim(claimant_pid, doc, reference, claimed, total) if (claimant_pid and material) \
+                else []
+            told = sorted({f.fact_id: f for pair in pairs for f in pair}.values(), key=lambda f: (f.date or "", f.locator))
+            contradiction = (0.5 + 0.5 * float(min(Decimal(1), excess / (total or Decimal(1))))) if material else 0.1
+            severity = Severity(contradiction=contradiction)
             facts = [line, total_fact, *actors, *told]
+            if not material:
+                text += (f"; the difference is below max(1.00, 2% of the claimed line), so it is treated as rounding, "
+                         f"not an overclaim")
             if told:
                 said = "; ".join(f"on {f.date} {f.subject_name} wrote: {quoted(f)}" for f in told)
-                text += f"; the correspondence shows: {said}"
+                text += f"; the correspondence shows the claimant was told of the difference and maintained the claim: {said}"
             repaid = [f for f in _repayments(ctx, doc, reference) if (a := to_amount(f.value)) is not None and a >= excess]
             if repaid:
                 text += f"; a later document naming {reference} records {money(to_amount(repaid[0].value))}"
                 severity.explained = True
                 facts += repaid
-            personal = {claimant_pid: {"benefit": True, "knowledge": bool(tells)}} if claimant_pid else {}
+            personal = {claimant_pid: {"benefit": bool(material), "knowledge": bool(pairs)}} if claimant_pid else {}
             found.append(ctx.mismatch("claim_above_receipt", facts, text + ".", severity,
                                       [REVERSED, MISSING, "second receipt: check whether another receipt covers the rest"],
                                       counterparties=[reference or "", merchant], person_components=personal))

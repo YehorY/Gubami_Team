@@ -61,12 +61,21 @@ REHIRE_ACTIONS = {"rehire", "rehired", "reinstatement", "reinstated", "reengagem
 SETTLEMENT_ACTIONS = {"severance", "settlement", "final"}
 NEGATED_ACTIONS = {"withdrawn", "withdraw", "cancelled", "canceled", "rescinded", "reversed", "revoked", "void"}
 NEGATIONS = NEGATED_ACTIONS | {"no", "not", "non"}
+LEAVING_MODIFIERS = {"voluntary", "involuntary", "compulsory", "employment", "mutual", "agreed", "summary", "immediate"}
 STATUS_FIELDS = {"payroll", "employment", "employee"}
+PAY_SOURCE_WORDS = {"payroll", "pay", "salary", "salaries", "wages"}  # ledger sources that record an employee's pay
 PAYMENT_SOURCE_WORDS = {"payable", "payables", "disbursement", "disbursements", "payment", "payments", "cash"}  # the status field that says whether someone is employed
-# Claim knowledge: a discrepancy phrase AND an amount/receipt/claim word, matched on the verbatim quote and summary.
+# Claim knowledge (verbatim quote only): a message to the claimant that states a difference between the receipt and
+# the claim: a discrepancy phrase AND the word receipt AND an amount/claim word, not negated; or both figures.
 DISCREPANCY = re.compile(r"\b(differs?|difference|discrepanc\w*|mismatch\w*|does not match|do not match|"
-                         r"doesn't match|not match|exceeds?|higher than|more than|over the receipt)\b", re.I)
-CLAIM_OBJECT = re.compile(r"\b(amounts?|totals?|receipts?|claim|claims|claimed)\b", re.I)
+                         r"doesn't match|not match|exceeds?|higher than|more than|lower than|less than|lower total|"
+                         r"shows less|over the receipt)\b", re.I)
+RECEIPT_WORD = re.compile(r"\breceipts?\b", re.I)
+CLAIM_OBJECT = re.compile(r"\b(amounts?|totals?|claim|claims|claimed)\b", re.I)
+NEGATED_DISCREPANCY = re.compile(r"\b(no|not any|without)\s+(difference|discrepanc\w*|mismatch\w*)\b|\bdo(es)? not differ\b|"
+                                 r"\bagrees?\b|(?<!not )(?<!n't )\bmatch(es)?\b", re.I)
+CONCESSION = re.compile(r"\b(repay|refund|pay back|correct(ed|ion)?|mistake|error|you are right|apologi[sz]e|sorry)\b",
+                        re.I)
 # Holder knowledge: what a message by the arranger must be about besides naming the party.
 BANK_TOPIC = re.compile(r"\b(bank|account|remittance|re-?issued|re-?numbered|new number)\b", re.I)
 
@@ -75,13 +84,16 @@ def leaving_action(action: str | None) -> bool:
     """An HR action type that as a whole means leaving: its last word is a leaving word and nothing negates it
     ('termination', 'resignation'; not 'retirement_plan_enrolment', 'end_of_probation_no_termination')."""
     tokens = re.findall(r"[a-z]+", (action or "").casefold())
-    return bool(tokens) and tokens[-1] in LEAVING_ACTIONS and not set(tokens) & NEGATIONS
+    if not tokens or tokens[-1] not in LEAVING_ACTIONS or set(tokens) & NEGATIONS:
+        return False
+    # a leaving word modifying another noun ends something else ('secondment_termination', 'phased_retirement')
+    return set(tokens[:-1]) <= LEAVING_MODIFIERS
 
 
 def quoted(fact) -> str:
     """What a document says, verbatim and in quotation marks; a summary is never put in quotation marks."""
     text = (fact.quote or "").strip()
-    if text and text.casefold() not in ("q",):
+    if text:
         return f'"{text}"'
     return f"(summary) {fact.value}" if fact.value else "(no text)"
 # A label defines leaving only when it is a leave/termination date, not a leave of absence ("Parental leave from").
@@ -164,7 +176,8 @@ class Mismatch(BaseModel):
     """Two or more documents (or a document and the ledger) that disagree. Never an accusation."""
 
     check: str
-    entry_ids: list[str]
+    entry_ids: list[str]  # the scheme: entries whose money the disagreement is about
+    context_entry_ids: list[str] = Field(default_factory=list)  # entries of documents cited only for context
     document_ids: list[str]
     document_kinds: list[str] = Field(default_factory=list)  # distinct kinds of those documents
     fact_ids: list[str]  # the disagreeing facts and the facts the description cites
@@ -207,7 +220,7 @@ def crosscheck(name: str, *, needs: tuple[tuple[str, ...], ...], summary: str = 
 
 
 def to_amount(text: str | None) -> Decimal | None:
-    """A plain decimal as the reader normalises amounts ('3412.37'); anything else is None."""
+    """A plain decimal as the reader normalises amounts ('1234.56'); anything else is None."""
     if text is None or not PLAIN_DECIMAL.match(str(text).strip()):
         return None
     try:

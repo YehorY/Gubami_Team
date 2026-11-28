@@ -16,7 +16,10 @@ from auditclue.crosschecks.base import (
     ACCOUNT_LIKE,
     ACTING_KINDS,
     CLAIM_OBJECT,
+    CONCESSION,
     DISCREPANCY,
+    NEGATED_DISCREPANCY,
+    RECEIPT_WORD,
     NOT_TOTAL_WORDS,
     PAYMENT_DATE_WORDS,
     ROLE_KINDS,
@@ -56,7 +59,7 @@ class Context:
             if established(f):
                 self.by_kind[f.kind].append(f)
         self.kinds = set(self.by_kind)
-        # The shape of the ledger's entry IDs (digits masked), learnt from the facts: GJ-2025-0000006 -> GJ-0000-0000000
+        # The shape of the ledger's entry IDs (digits masked), learnt from the facts: AB-2031-0000123 -> AB-0000-0000000
         self.entry_shapes = {re.sub(r"\d", "0", e) for f in facts for e in f.entry_ids}
         self.notes: dict[str, list[str]] = defaultdict(list)
         self._cache: dict[str, object] = {}
@@ -215,48 +218,60 @@ class Context:
                 return self.resolve(f)
         return None
 
-    def message_gap(self) -> float:
-        """The typical days between consecutive messages in a correspondence document (data-derived)."""
+    def reply_window(self) -> float:
+        """Typical days between a message and the answer to it (B writes to A after A wrote to B, same document),
+        over all correspondence held; with fewer than five such pairs, two weeks."""
         def build():
             gaps = []
             for doc in self.by_doc:
-                days = sorted({d for f in self.doc_facts(doc) if f.kind == "statement" and (d := fact_date(f))})
-                gaps += [(b - a).days for a, b in zip(days, days[1:])]
-            return float(sorted(gaps)[len(gaps) // 2]) if gaps else 31.0
-        return self._cached("message_gap", build)
+                rows = sorted(((d, self.resolve(f), self._addressee(f)) for f in self.doc_facts(doc)
+                               if f.kind == "statement" and (d := fact_date(f))), key=lambda r: r[0])
+                for (d1, a1, b1), (d2, a2, b2) in zip(rows, rows[1:]):
+                    if a1 and b1 and a2 == b1 and b2 == a1:
+                        gaps.append((d2 - d1).days)
+            return float(sorted(gaps)[len(gaps) // 2]) if len(gaps) >= 5 else 14.0
+        return self._cached("reply_window", build)
 
-    def told_about_claim(self, pid: str, claim_doc: str, ref: str | None) -> tuple[list[Fact], list[Fact]]:
-        """(tells, replies): statements by someone else, addressed to the claimant, that name a discrepancy AND an
-        amount/receipt/claim (verbatim quote or summary), tied to this claim (same entries, or naming it) and not
-        naming another claim; and per tell the claimant's next statement to that sender in the same document,
-        before the sender writes again and within the typical gap between messages."""
+    def told_about_claim(self, pid: str, claim_doc: str, ref: str | None, claimed=None, total=None
+                         ) -> list[tuple[Fact, Fact]]:
+        """(tell, reply) pairs showing the claimant knew: a message TO the claimant that states, in its verbatim
+        text, a difference between the receipt and the claim for this claim (a discrepancy phrase with the words
+        receipt and amount/claim, not negated; or both figures), followed by the claimant maintaining the claim:
+        the claimant's next message to that sender in the same document, before the sender writes again, within
+        the typical reply time, about the claim, and not a concession. When in doubt, no pair."""
         entries = set(self.doc_entries(claim_doc))
         shape = re.sub(r"\d", "0", ref) if ref else None
+        figures = {f"{a:.2f}" for a in (claimed, total) if a is not None}
         statements = self.by_kind.get("statement", [])
-        tells, replies = [], []
+        pairs = []
         for f in statements:
-            teller, day = self.resolve(f), fact_date(f)
-            if not teller or teller == pid or self._addressee(f) != pid:
+            teller, day, text = self.resolve(f), fact_date(f), (f.quote or "")
+            if not teller or teller == pid or self._addressee(f) != pid or day is None:
                 continue
-            text = f"{f.quote} {f.value}"
-            if not (DISCREPANCY.search(text) and CLAIM_OBJECT.search(text)):
+            stated = (DISCREPANCY.search(text) and RECEIPT_WORD.search(text) and CLAIM_OBJECT.search(text)
+                      and not NEGATED_DISCREPANCY.search(text))
+            both = len(figures) == 2 and all(re.search(rf"(?<![\d.]){re.escape(x)}(?![\d])", text) for x in figures)
+            if not (stated or both):
                 continue
             refs = {t for t in re.findall(r"\b[A-Z]{1,5}-\d+\b", text) if shape and re.sub(r"\d", "0", t) == shape}
             if (refs and ref not in refs) or not (set(f.entry_ids) & entries or (ref and ref in text)):
-                continue
-            tells.append(f)
-            if day is None:
                 continue
             again = [d for g in statements if g.document_id == f.document_id and self.resolve(g) == teller
                      and self._addressee(g) == pid and (d := fact_date(g)) and d > day]
             cutoff = min(again, default=None)
             answers = sorted((g for g in statements if g.document_id == f.document_id and self.resolve(g) == pid
                               and self._addressee(g) == teller and (d := fact_date(g)) and d >= day
-                              and (cutoff is None or d < cutoff) and (d - day).days <= self.message_gap()),
-                             key=lambda g: (fact_date(g), g.locator))
-            if answers and answers[0] not in replies:
-                replies.append(answers[0])
-        return tells, replies
+                              and (cutoff is None or d < cutoff)), key=lambda g: (fact_date(g), g.locator))
+            if not answers:
+                continue
+            reply = answers[0]
+            reply_text = reply.quote or ""
+            on_topic = CLAIM_OBJECT.search(reply_text) or RECEIPT_WORD.search(reply_text) or any(
+                x in reply_text for x in figures)
+            if ((fact_date(reply) - day).days <= self.reply_window() and on_topic
+                    and not CONCESSION.search(reply_text)):
+                pairs.append((f, reply))
+        return pairs
 
     def said(self, pid: str, topic, docs: set[str] = frozenset(), refs: set[str] = frozenset()) -> list[Fact]:
         """Statements by this person about the topic, in correspondence tied to the given documents (sharing an
@@ -274,7 +289,8 @@ class Context:
                  innocent: list[str], *, persons: list[tuple[str, str]] = (), context: list[tuple[str, str]] = (),
                  names: list[str] = (), counterparties: list[str] = (), entries: list[str] = (),
                  doc_context: bool = True, auto_persons: bool = True, context_facts: list[Fact] = (),
-                 person_components: dict[str, dict] | None = None) -> Mismatch:
+                 person_components: dict[str, dict] | None = None, scheme_entries: list[str] | None = None
+                 ) -> Mismatch:
         """Candidates: people the cited facts show acting (ACTING_KINDS) plus `persons`. Everyone else named
         on the cited facts, or in the header of the documents, is context."""
         facts = [f for f in facts if f is not None]
@@ -287,6 +303,11 @@ class Context:
         for doc in docs:
             entry_ids.update(dict.fromkeys(self.doc_entries(doc)))
         entry_ids.update(dict.fromkeys(e for e in entries if e))
+        context_entries: list[str] = []
+        if scheme_entries is not None:  # only the scheme's entries; the rest is context
+            scheme = list(dict.fromkeys(e for e in scheme_entries if e))
+            context_entries = [e for e in entry_ids if e not in scheme]
+            entry_ids = dict.fromkeys(scheme)
         roles: dict[str, list[str]] = {}
         context_roles: dict[str, list[str]] = {}
 
@@ -314,13 +335,19 @@ class Context:
                     if f.kind in ROLE_KINDS and not f.details and (pid := self.resolve(f)):
                         add(context_roles, pid, f.kind)
         context_roles = {pid: r for pid, r in context_roles.items() if pid not in roles}
-        components = {pid: {"contradiction": round(severity.contradiction, 3), "benefit": False, "knowledge": False}
-                      for pid in roles}
+        components = {pid: {"contradiction": round(severity.contradiction, 3), "benefit": False, "knowledge": False,
+                            "explained": severity.explained} for pid in roles}
         for pid, values in (person_components or {}).items():
             if pid in components:
                 components[pid].update(values)
+        for values in components.values():
+            if severity.explained:  # explained (repaid, approved, timely): no one benefits or knew, per person
+                values.update(benefit=False, knowledge=False, explained=True)
+        # the mismatch-level components agree with the people: benefit or knowledge only when someone has it
+        severity.benefit = any(v["benefit"] for v in components.values())
+        severity.knowledge = any(v["knowledge"] for v in components.values())
         return Mismatch(
-            check=check, entry_ids=list(entry_ids), document_ids=docs,
+            check=check, entry_ids=list(entry_ids), context_entry_ids=context_entries, document_ids=docs,
             document_kinds=list(dict.fromkeys(self.doc_kind(d) for d in docs)), fact_ids=fact_ids,
             persons=list(roles), person_roles=roles, context_persons=list(context_roles), context_roles=context_roles,
             names=list(dict.fromkeys(n for n in names if n)),
@@ -470,7 +497,7 @@ class Context:
                     if f.counterparty in self.known_accounts() and not self.is_payment_doc(f.document_id):
                         address = next((g for g in self.doc_facts(f.document_id)
                                         if g.kind == "address" and g.counterparty == f.counterparty and g.value), None)
-                        # placeholder text such as "name as keyed on the payment" is kept, flagged as not a name
+                        # placeholder text (no capital letter, e.g. "see payment file") is kept, flagged as not a name
                         placeholder = not re.search(r"[A-Z]", f.subject_name)
                         found.append(Holder(f.counterparty, f.subject_name, None if placeholder else self.resolve(f),
                                             f, address, placeholder))

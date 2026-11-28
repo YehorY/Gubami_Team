@@ -17,6 +17,7 @@ from auditclue.crosschecks.base import (
     LEAVING_STATUS,
     MISSING,
     NEGATIONS,
+    PAY_SOURCE_WORDS,
     STATUS_FIELDS,
     REHIRE,
     REHIRE_ACTIONS,
@@ -169,7 +170,9 @@ def leaver_paid_or_reactivated(ctx: Context) -> list[Mismatch]:
         # status set back from a leaving status to active, on or after the leave date
         reactivations = []
         for f in ctx.by_kind.get("changed_by", []):
-            if f.counterparty != pid or "status" not in words(f.value) or not words(f.value) & STATUS_FIELDS:
+            field = words(f.value)
+            if f.counterparty != pid or "status" not in field or not (field - {"status"}) or not (
+                    field - {"status"} <= STATUS_FIELDS):  # payroll_status / employment_status, not parking_status
                 continue
             old, new = _old_new_text(f.details)
             day = fact_date(f)
@@ -203,8 +206,9 @@ def leaver_paid_or_reactivated(ctx: Context) -> list[Mismatch]:
             seen_entries = {p.entry for p in payments.values()}
             # only entries in the ledger source of the employee's own pay count as pay after leaving
             pay_sources = {r["source"] for e in seen_entries if e and (r := ctx.ledger.entry(e)) and r.get("source")}
-            if not pay_sources:
-                pay_sources = set(ctx.ledger.sources_naming(person.employee_no, leave_day)[:1])
+            if not pay_sources:  # the pay entries are not in the ledger: only a source named as pay can stand in
+                pay_sources = {src for src in ctx.ledger.sources_naming(person.employee_no, leave_day)
+                               if words(src) & PAY_SOURCE_WORDS}
             later = [r for r in ctx.ledger.entries_mentioning(person.employee_no, since)
                      if r["entry_number"] not in seen_entries]
             pay_later = [r for r in later if r.get("source") in pay_sources]
@@ -221,8 +225,10 @@ def leaver_paid_or_reactivated(ctx: Context) -> list[Mismatch]:
                 ledger_text = (f"the ledger shows no later {', '.join(sorted(pay_sources))} entry naming employee "
                                f"number {person.employee_no} after {since.isoformat()}")
             else:
-                ledger_text = ("the ledger holds no earlier entry naming the employee number, so whether its later "
-                               "entries are pay cannot be told")
+                ledger_text = (f"the ledger names employee number {person.employee_no} in later entries "
+                               f"({listed(later)}), but the employee's pay entries are not in the ledger, so whether "
+                               f"these are pay cannot be told")
+                other_later = []
             if other_later:
                 ledger_text += (f"{'; ' if ledger_text else ''}the ledger also names employee number "
                                 f"{person.employee_no} later outside its pay entries (not pay after leaving): "
@@ -237,7 +243,7 @@ def leaver_paid_or_reactivated(ctx: Context) -> list[Mismatch]:
         severity.explained = explained
         candidates = [(ctx.resolve(f), "changed_by") for f in reactivations if ctx.resolve(f)]
         holders = {h.pid for (_, _), p in unexplained_pay for h in ctx.holders() if h.account == p.account and h.pid}
-        severity.benefit = bool({c for c, _ in candidates} & holders)
+        personal = {c: {"benefit": c in holders} for c, _ in candidates}
         text = (f"{ctx.describe(pid)} left on {leave_day.isoformat()} ({'; '.join(dict.fromkeys(leave_words))}), but "
                 + "; ".join(problems))
         if explained_parts:
@@ -260,5 +266,5 @@ def leaver_paid_or_reactivated(ctx: Context) -> list[Mismatch]:
         context += [(ctx.resolve(f), "approved_by") for f in settlements]
         found.append(ctx.mismatch("leaver_paid_or_reactivated", facts, text + ".", severity, innocent,
                                   persons=candidates, context=context, counterparties=[pid], doc_context=False,
-                                  auto_persons=False))
+                                  auto_persons=False, person_components=personal))
     return found
