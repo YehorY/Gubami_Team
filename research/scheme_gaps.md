@@ -134,7 +134,7 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Needs: ledger, journal_voucher, entry_change_history, free records: authority matrix
 - Ledger signals: Entries posted outside normal business hours; Transactions bypassing standard approval workflows; Large or unusual adjustments near period close or end of an accounting period; Exceptions approved but never reviewed; Capitalizing expenses that should be recorded as costs; Shifting amounts from income statement to balance sheet to hide losses; Entries posted by users outside the finance function or senior management who do not typically post entries; Entries with missing or vague descriptions such as 'adjustment' or 'reclassification'; Entries materially affecting revenue, cost of goods sold, or operating expenses; Accruing fake revenue or booking next-period revenue in the current period (e.g., January revenue in December)
 - Documents (suggested by the model): journal_voucher, entry_change_history, entry_correspondence, customer_invoice, sales_order, dispatch_record
-- Existing detectors that partly help: manual_topside (period-end manual journals raising profit outside the preparer's own pattern)
+- Existing detectors that partly help: manual_topside, self_approval, approval_over_limit (period-end manual journals raising profit outside the preparer's own pattern)
 - Source domains: cpahalltalk.com, journalofaccountancy.com, pasai.squarespace.com, rillet.com, zengrc.com
 
 #### 10. Shell or fictitious supplier
@@ -143,7 +143,7 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Needs: ledger, vendor_master, registry_extract, goods_receipt, payee_setup, free records: supplier list, free records: staff directory
 - Ledger signals: Consecutively numbered or mis-numbered invoices; Invoices lacking detail or physical addresses, or listing PO box addresses only; Vendor addresses matching or closely matching employee addresses; Invoices with round-number amounts or missing purchase order references; Abnormal levels of purchases from a particular supplier; Vendors with only a single client or unapproved vendors not on the approved vendor list; consistent presence of unknown or new vendors; Frequent changes in vendor names or billing addresses; vendors that have only a post office box address; vendor addresses that match employee addresses; … 34 more in catalog.json
 - Documents (suggested by the model): supplier_invoice, vendor_master, payee_setup, purchase_order, bank_statement, registry_extract, personnel_file, vendor_change_history, payment_instruction, payment_confirmation
-- Existing detectors that partly help: fast_payment, registry_owner_is_employee, registry_owner_household_or_address, possible_relative_or_alias, requester_accepted_no_stores, payee_account_held_by_other (a supplier with no registry entry or no real address is not checked; the mark-up over the real supplier's price is not checked; a contractor with no registry entry or no real address is not checked)
+- Existing detectors that partly help: fast_payment, registry_owner_is_employee, registry_owner_household_or_address, possible_relative_or_alias, requester_accepted_no_stores, payee_account_held_by_other, manual_approval_band (a supplier with no registry entry or no real address is not checked; the mark-up over the real supplier's price is not checked; a contractor with no registry entry or no real address is not checked)
 - Source domains: acarp-edu.org, ashconversions.com, bdo.com, blog.approvalmax.com, corpay.com, cpabr.com, dfinsolutions.com, eisneramper.com, gma-cpa.com, greeneforensicas.com, iacrc.org, linkedin.com, netsuite.com, peakflo.co, procuredesk.com, redflagreporting.com, rmsiusa.com, rsisinternational.org, sumsub.com, wd.cpa, weaver.com, wizedu.com
 
 #### 11. Invoice paid twice or overpaid, refund diverted
@@ -170,7 +170,7 @@ In scope, detectable with the ledger, free records or requestable documents, and
 - Needs: wire_instruction, payment_instruction, payment_confirmation, bank_statement, free records: authority matrix
 - Ledger signals: Discrepancies between check disbursement register entries and bank clearance records *(inferred)*; Checks issued with altered payee names or unauthorized amounts; Missing check numbers in disbursement sequences; Discrepancies where payments are recorded as settled in company ledgers while suppliers report late or non-payment; Inconsistent signatures or unapproved payees on issued instruments *(inferred)*; Inflated payment amount; Uncharacteristic payee; First-time payee account activity; Customer complaints about missing or misdirected payments; First-time deposits to a new account; … 2 more in catalog.json
 - Documents (suggested by the model): bank_statement, payment_confirmation, payment_instruction, ap_voucher, payee_setup, vendor_master
-- Existing detectors that partly help: amount_vs_bank_or_ledger, payment_account_vs_bank, payee_account_vs_master (forged signatures and endorsements are not checked)
+- Existing detectors that partly help: amount_vs_bank_or_ledger, payment_account_vs_bank, payee_account_vs_master, self_approval (forged signatures and endorsements are not checked)
 - Source domains: caseiq.com, corpay.com, netsuite.com, occ.gov, parkebank.com, verafin.com
 
 #### 14. Hours or pay rate inflated

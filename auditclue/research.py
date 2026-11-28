@@ -1159,7 +1159,7 @@ REVIEW: dict[str, ReviewEntry] = {
     "unrecorded-cash-skimming": ReviewEntry("skimming_unrecorded"),
     "check-tampering-and-forgery": ReviewEntry(
         "check_tampering", "", "partial", ("amount_vs_bank_or_ledger", "payment_account_vs_bank",
-                                           "payee_account_vs_master"),
+                                           "payee_account_vs_master", "self_approval"),
         "forged signatures and endorsements are not checked"),
     "inventory-misappropriation-via-false-write-offs": ReviewEntry(
         "inventory_writeoff", "stock_assets_disappear", "partial", _WRITEOFF_DETECTORS, _WRITEOFF_NOTE),
@@ -1189,7 +1189,7 @@ REVIEW: dict[str, ReviewEntry] = {
     "undisclosed-or-uncommercial-related-party-loans-and-advances": ReviewEntry("related_party_loans"),
     "fraudulent-vendor-debit-memos": ReviewEntry("vendor_debit_memos"),
     "management-override-via-manual-journal-entries": ReviewEntry(
-        "management_override", "", "partial", ("manual_topside",),
+        "management_override", "", "partial", ("manual_topside", "self_approval", "approval_over_limit"),
         "period-end manual journals raising profit outside the preparer's own pattern"),
     "bid-rigging": ReviewEntry("bid_rigging"),
     "product-substitution": ReviewEntry("product_substitution"),

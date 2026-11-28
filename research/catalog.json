@@ -103,7 +103,8 @@
         "registry_owner_household_or_address",
         "possible_relative_or_alias",
         "requester_accepted_no_stores",
-        "payee_account_held_by_other"
+        "payee_account_held_by_other",
+        "manual_approval_band"
       ],
       "coverage": "partial",
       "coverage_note": "a supplier with no registry entry or no real address is not checked",
@@ -686,7 +687,8 @@
       "covered_by": [
         "amount_vs_bank_or_ledger",
         "payment_account_vs_bank",
-        "payee_account_vs_master"
+        "payee_account_vs_master",
+        "self_approval"
       ],
       "coverage": "partial",
       "coverage_note": "forged signatures and endorsements are not checked",
@@ -1264,7 +1266,8 @@
       "covered_by": [
         "registry_owner_is_employee",
         "payee_account_held_by_other",
-        "requester_accepted_no_stores"
+        "requester_accepted_no_stores",
+        "manual_approval_band"
       ],
       "coverage": "partial",
       "coverage_note": "a contractor with no registry entry or no real address is not checked",
@@ -4402,7 +4405,9 @@
         "https://www.journalofaccountancy.com/issues/2007/jul/ariskbasedapproachtojournalentrytesting"
       ],
       "covered_by": [
-        "manual_topside"
+        "manual_topside",
+        "self_approval",
+        "approval_over_limit"
       ],
       "coverage": "partial",
       "coverage_note": "period-end manual journals raising profit outside the preparer's own pattern",
