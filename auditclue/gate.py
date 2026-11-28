@@ -17,6 +17,15 @@ claim or record; a change-history row, a personnel file or a document merely ser
   cross-check's per-person knowledge, backed by an established message of the person),
   `repetition` (the same material contradiction by the person's own act on REPEAT_MIN scheme entries).
 
+Route B (schemes without a monetary benefit: period shifts, costs as assets, write-offs, self-funded customers,
+manual top-side entries) replaces own benefit by a documented target and is stricter: `ready` needs
+B1 contradiction (as above, explained or reversed items clear), B2 `target_motive` (a documented target the
+contradicted entries were needed to reach, with the person certifying, measured by or paid on it; a narrow pass
+alone is not a motive), B3 the person's own `decision` (a verbatim instruction, their own manual journal per the
+change history, or their approval/override of the entry; never the Preparer field) AND knowledge
+(`told_or_asserted`, `repetition` or `held_true_document`: they signed the document showing the true state).
+B1 + B3 without B2 is `strong_candidate`. Route B never weakens route A: a complete route A is ready as always.
+
 Counter-facts live in `auditclue.gate_counters`, evidence and not-to-blame in `auditclue.gate_evidence`.
 """
 
@@ -24,7 +33,7 @@ import hashlib
 import re
 from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING, Literal, Protocol
 
 from pydantic import BaseModel, Field
 
@@ -126,7 +135,23 @@ class HypContext:
     index: "AccountIndex"
     repetition: dict[tuple[str, str], set[str]] = field(default_factory=dict)  # (person, check) -> scheme entries
     motive_ids: set[str] = field(default_factory=set)
+    motives: list = field(default_factory=list)  # route B targets (auditclue.motives.Motive or any MotiveLike)
     ledger_rows: list[dict] = field(default_factory=list)
+
+
+class MotiveLike(Protocol):
+    """What route B reads from a target (Task 16's `auditclue.motives.Motive`; read defensively, dicts accepted):
+    motive_id, metric, threshold, period, persons (who certify it, are measured by it or paid on it), lead_ids
+    and/or entry_ids (the leads/entries whose effect it was computed for), would_miss (without those entries the
+    threshold would have been missed), ref (records file + row or passage), summary."""
+
+    motive_id: str
+    persons: list[str]
+    would_miss: bool
+
+
+def _get(obj, name: str, default=None):
+    return obj.get(name, default) if isinstance(obj, dict) else getattr(obj, name, default)
 
 
 def _cid(*parts) -> str:
@@ -294,6 +319,13 @@ class AccountIndex:
             out += [f for f in self.by_person.get(a, []) + self.by_person.get(b, []) if f.kind == "address"][:2]
         return out
 
+    def has_personnel_record(self, pid: str) -> bool:
+        """A held personnel record of this person: an established home address, household-contact row or the
+        bank account on their own record (what can show or rule out a household link)."""
+        key = normalise(pid)
+        return key in self.homes or key in self.contacts or any(
+            f.kind == "bank_account" and normalise(f.counterparty or "") == key for f in self.by_person.get(pid, []))
+
     def _own(self, pid: str, account: str, f: Fact) -> None:
         self.own.setdefault(pid, {}).setdefault(account, []).append(f)
 
@@ -436,12 +468,12 @@ class Reading:
 
 
 def scheme_entries(facts: list[Fact], entries: list[str], index: AccountIndex, pid: str = "",
-                   own_claim: bool = False) -> list[str]:
+                   own_claim: bool = False, any_kind: bool = False) -> list[str]:
     """R5: entries an established payment/claim/receipt fact ties to the mismatch. A change-log row is not a
     payment, and the person's own pay is never a scheme entry (their own claim is, when it is the contradicted one)."""
     out, own = [], set()
     for f in facts:
-        if f.kind not in PAYMENT_KINDS or f.document_id in index.record_docs or is_change_row(f):
+        if (not any_kind and f.kind not in PAYMENT_KINDS) or f.document_id in index.record_docs or is_change_row(f):
             continue
         if pid and not own_claim and normalise(pid) in index.payment_records(f) | (
                 {normalise(f.person_id)} if resolved(f) and f.kind == "claimed_by" else set()):
@@ -451,7 +483,8 @@ def scheme_entries(facts: list[Fact], entries: list[str], index: AccountIndex, p
     return [e for e in dict.fromkeys(out) if e not in own]
 
 
-def read_mismatch(m: MismatchRef, pid: str, facts: dict[str, Fact], index: AccountIndex) -> Reading | None:
+def read_mismatch(m: MismatchRef, pid: str, facts: dict[str, Fact], index: AccountIndex,
+                  any_kind: bool = False) -> Reading | None:
     """The person's material, unexplained contradiction in this mismatch, or None (with a note)."""
     pc = m.components_for(pid)
     if not pc or m.explained or pc.get("explained") or float(pc.get("contradiction") or 0) <= 0:
@@ -461,7 +494,8 @@ def read_mismatch(m: MismatchRef, pid: str, facts: dict[str, Fact], index: Accou
     if not est:
         return None
     claims = [f for f in cited if f.kind == "claimed_by"]
-    reading = Reading(facts=est, scheme=scheme_entries(est, m.entry_ids, index, pid, own_claim=bool(claims)))
+    reading = Reading(facts=est, scheme=scheme_entries(est, m.entry_ids, index, pid, own_claim=bool(claims),
+                                                       any_kind=any_kind))
     if claims:  # R3: claim versus receipt must be material
         claim_docs = {f.document_id for f in claims}
         claimed = [_amount(f.value) for f in est if f.kind == "amount" and f.document_id in claim_docs]
@@ -598,6 +632,7 @@ def components(case: "CaseFile", ctx: HypContext) -> tuple[list[Component], dict
     out: list[Component] = []
     reasons: dict[str, str] = {}
     gaps: list[str] = []
+    case.document_requests = []
     # R1 / R4a: third-party money routed by the person's own arrangement to their own or household account
     subject = normalise(hyp.subject_id or "")
     for arr in idx.arrangements(pid):
@@ -631,6 +666,19 @@ def components(case: "CaseFile", ctx: HypContext) -> tuple[list[Component], dict
         pay = [p for p in payments if set(idx.entries_of(p)) & set(scheme)]
         out.append(_comp("contradiction", "routed_account", f"payments owed to {arr.record} went to account {arr.account}, "
                          f"{how} ({who})", pay[:3] + own_facts, scheme))
+        record_pid = next((k for k in idx.by_person if normalise(k) == arr.record), arr.record)
+        if idx.is_staff(arr.record) and not (idx.has_personnel_record(pid) or idx.has_personnel_record(record_pid)):
+            # an employee payee: without a held personnel file a household link cannot be ruled out (ruling 964454b)
+            for subject in (pid, record_pid):
+                case.document_requests.append({"kind": "personnel_file", "subject_person": subject,
+                                               "reason": f"rule out a household link between {pid} and {record_pid} "
+                                                         f"before {arr.account} counts as routed"})
+            gaps.append(f"missing document: a personnel file of {pid} or {record_pid} to rule out a household link; "
+                        f"until one is held the routing to {arr.account} is not self-dealing")
+            out.append(_comp("own_benefit", "arranged_routing", f"{who} {arr.how} ({arr.fact.doc_kind} "
+                             f"{arr.fact.document_id}); the account is {how} (household link not yet ruled out)",
+                             [arr.fact, *own_facts, *pay[:1]], scheme))
+            continue
         if not arr.confirmed:  # only the clerk's note names this person: at most a strong candidate (I5)
             out.append(_comp("own_benefit", "requested_routing", f"a change log by {arr.fact.subject_name} says {who} "
                              f"requested it ({arr.fact.doc_kind} {arr.fact.document_id}); the account is {how}; no "
@@ -645,7 +693,7 @@ def components(case: "CaseFile", ctx: HypContext) -> tuple[list[Component], dict
                          f"{how}; that cannot be done unknowingly", [arr.fact, *arr.acts], scheme))
     # R7: contradictions and knowledge the cross-checks assign to this person
     for m in ctx.mismatches:
-        reading = read_mismatch(m, pid, ctx.facts, idx)
+        reading = read_mismatch(m, pid, ctx.facts, idx, any_kind=hyp.no_cash)
         pc = m.components_for(pid) or {}
         if reading and reading.note:
             gaps.append(reading.note)
@@ -688,16 +736,8 @@ def components(case: "CaseFile", ctx: HypContext) -> tuple[list[Component], dict
             if facts:
                 out.append(_comp("own_benefit", "ownership", f"{who} owns or directs {hyp.subject_name or hyp.subject_id} "
                                  f"with no dated disclosure filed before the first payment", facts, tie))
-    # no cash benefit: motive + decision (never more than strong_candidate)
     if hyp.no_cash:
-        motives = [f for f in case.motive_facts if established(f)]
-        decisions = [ctx.facts[i] for r in case.roles if r.role in ("requester", "instructed") for i in r.fact_ids
-                     if i in ctx.facts and resolved(ctx.facts[i]) and set(ctx.facts[i].entry_ids) & set(hyp.entry_ids)]
-        if motives:
-            out.append(_comp("motive", "motive", f"motive: \"{motives[0].quote}\"", motives, []))
-        if decisions:
-            out.append(_comp("decision", "decision", f"decided or instructed the booking: \"{decisions[0].quote}\"",
-                             decisions, decisions[0].entry_ids))
+        out += route_b(case, ctx, out, reasons)
     unique, seen_keys = [], set()
     for c in out:
         key = (c.name, c.route, tuple(c.scheme_entry_ids), tuple(c.document_ids))
@@ -705,6 +745,69 @@ def components(case: "CaseFile", ctx: HypContext) -> tuple[list[Component], dict
             seen_keys.add(key)
             unique.append(c)
     return unique, reasons, list(dict.fromkeys(gaps))
+
+
+# ---------------------------------------------------------------- route B (no monetary benefit)
+
+ACT_EVIDENCE = {"sent_message", "statement", "requested_by", "approved_by", "overridden_by", "released_by", "changed_by"}
+SIGNED_KINDS = {"approved_by", "received_by", "released_by", "counted_by", "requested_by", "sales_rep"}
+
+
+def route_b(case: "CaseFile", ctx: HypContext, found: list[Component], reasons: dict[str, str]) -> list[Component]:
+    """B2 target motive, B3 own decision and `held_true_document` knowledge (B1 and the other knowledge routes come
+    from the cross-checks in `components`)."""
+    from auditclue.roles import INSTRUCTING
+
+    hyp, pid, idx = case.hypothesis, case.person_id, ctx.index
+    who = case.person_name or pid
+    out: list[Component] = []
+    contra = [c for c in found if c.name == "contradiction"]
+    tie = sorted({e for c in contra for e in c.scheme_entry_ids})
+    entries = set(tie) | set(hyp.entry_ids)
+    contra_docs = {d for c in contra for d in c.document_ids}
+    # B2: a documented target the contradicted entries were needed to reach, tied to this person
+    for t in ctx.motives:
+        lead_ids, t_entries = set(_get(t, "lead_ids", []) or []), set(_get(t, "entry_ids", []) or [])
+        if not (lead_ids & set(hyp.lead_ids) or t_entries & entries):
+            continue
+        if pid not in set(_get(t, "persons", []) or []):
+            continue
+        summary = _get(t, "summary", "") or f"{_get(t, 'metric', 'target')} {_get(t, 'threshold', '')} in {_get(t, 'period', '')}"
+        if not _get(t, "would_miss", False):
+            reasons.setdefault("_motive_note", f"target {summary}: a pass without these entries too, or a narrow pass; "
+                                               f"not a motive finding")
+            continue
+        comp = Component(name="motive", route="target_motive", scheme_entry_ids=tie,
+                         summary=f"{who} certifies, is measured by or paid on {summary}; without the contradicted "
+                                 f"entries the threshold would have been missed ({_get(t, 'ref', {})})")
+        out.append(comp)
+    for f in case.motive_facts:  # a caller-flagged statement is shown, but it is not a target finding
+        if established(f):
+            out.append(_comp("motive", "motive_fact", f"stated motive: \"{f.quote}\"", [f], []))
+    # B3: the person's own act on the booking (never the Preparer field)
+    acts = []
+    for f in idx.by_person.get(pid, []):
+        if f.kind not in ACT_EVIDENCE or not set(f.entry_ids) & entries:
+            continue
+        if f.document_id in contra_docs and f.kind not in ("sent_message", "statement"):
+            continue  # a signature on the document showing the true state is knowledge, not the booking act
+        if f.kind in ("sent_message", "statement") and not INSTRUCTING.search(f.quote):
+            continue
+        acts.append(f)
+    if acts and tie:
+        kinds = {"sent_message": "a verbatim instruction", "statement": "a verbatim instruction",
+                 "changed_by": "their own manual journal per the change history", "requested_by": "their own request",
+                 "approved_by": "their approval of the entry", "overridden_by": "their override of the entry",
+                 "released_by": "their release of the entry"}
+        out.append(_comp("decision", "own_act", f"{who} made or instructed the booking: {kinds[acts[0].kind]} "
+                         f"({acts[0].doc_kind} {acts[0].document_id}: \"{acts[0].quote}\")", acts[:3], tie))
+    # B3 knowledge: the document they held at the time shows the true state (they signed it)
+    message_docs = {f.document_id for f in idx.by_person.get(pid, []) if f.kind in ("sent_message", "statement")}
+    signed = [f for f in idx.by_person.get(pid, []) if f.kind in SIGNED_KINDS and f.document_id in contra_docs - message_docs]
+    if signed and tie:
+        out.append(_comp("knowledge", "held_true_document", f"{who} signed the document that shows the true state "
+                         f"({signed[0].doc_kind} {signed[0].document_id}: \"{signed[0].quote}\")", signed[:1], tie))
+    return out
 
 
 # ---------------------------------------------------------------- the gate and status
@@ -720,9 +823,20 @@ def _held(c: Component, received: set[str]) -> bool:
 
 
 def present(case: "CaseFile") -> set[str]:
-    """Component names backed by a document in our PBC log and tied to scheme entries."""
+    """Component names backed by a document in our PBC log and tied to scheme entries. A route-B target motive
+    comes from the free records, not from a PBC document; a caller-flagged motive statement never counts."""
     received = set(case.received)
-    return {c.name for c in case.components if _held(c, received) and (c.scheme_entry_ids or c.name == "motive")}
+    out = {c.name for c in case.components if c.name != "motive" and _held(c, received) and c.scheme_entry_ids}
+    if any(c.name == "motive" and c.route == "target_motive" and c.scheme_entry_ids for c in case.components):
+        out.add("motive")
+    return out
+
+
+def route_a_complete(have: set[str]) -> bool:
+    return set(CORE) <= have
+
+
+ROUTE_B = ("contradiction", "motive", "decision", "knowledge")
 
 
 def unanswered(case: "CaseFile") -> list:
@@ -735,13 +849,25 @@ def gate(case: "CaseFile") -> tuple[bool, list[str]]:
     have = present(case)
     reasons: list[str] = []
     names = case.role_names()
-    if hyp.no_cash:
-        reasons.append("no cash benefit in this scheme: a motive and a decision document make it a strong candidate "
-                       "at most, never ready, until a real case validates the rule")
-        for name, text in (("motive", "no motive fact (board papers, loan covenants, incentive statements)"),
-                           ("decision", "no document shows the person decided or instructed the booking")):
+    if hyp.no_cash and not route_a_complete(have):
+        texts = {"contradiction": "no established document contradicts the booking in substance on a scheme entry "
+                                  "(explained or reversed items are not contradictions)",
+                 "motive": "no documented target (covenant, bonus or incentive plan, budget) that these entries were "
+                           "needed to reach, which this person certifies, is measured by or is paid on (a narrow pass "
+                           "alone is not a motive)",
+                 "decision": "no document shows this person made or instructed the booking (a verbatim instruction, "
+                             "their own manual journal, their approval or override of the entry; the Preparer field "
+                             "never counts)",
+                 "knowledge": "no cross-check showing they were told and maintained it, no repetition on "
+                              f"{REPEAT_MIN} scheme entries, and no document they signed showing the true state"}
+        for name in ROUTE_B:
             if name not in have:
-                reasons.append(f"missing {name}: {text}")
+                reasons.append(f"missing {name}: {texts[name]}")
+        if not [r for r in reasons if r.startswith("missing")]:
+            docs = {d for c in case.components if c.name in ROUTE_B and c.name != "motive" for d in c.document_ids
+                    if d in case.received}
+            if len(docs) < 2:
+                reasons.append("the components rest on a single document; at least two are needed")
     else:
         if "contradiction" not in have:
             reasons.append("missing contradiction: no established document contradicts the booking about money, account "
@@ -776,7 +902,7 @@ def refresh(case: "CaseFile") -> "CaseFile":
     have = present(case)
     open_counters = unanswered(case)
     structural = [r for r in reasons if not r.startswith(("clearing counter-fact", "unanswered counter-fact"))]
-    case.gaps = [g for g in case.gaps if not g.startswith("knowledge:")]
+    case.gaps = [g for g in case.gaps if not g.startswith(("knowledge:", "motive:"))]
     case.scheme_entry_ids = sorted({e for c in case.components if c.name in CORE for e in c.scheme_entry_ids})
     hyp_entries = list(dict.fromkeys(case.hypothesis.entry_ids + [e for m in case.hypothesis.mismatches
                                                                  for e in m.entry_ids + m.context_entry_ids]))
@@ -786,12 +912,15 @@ def refresh(case: "CaseFile") -> "CaseFile":
         case.status = "ready"
     elif any(c.clears and c.kind in EXPLAINS_CONTRADICTION for c in open_counters):
         case.status = "cleared"  # R2: a repaid, reversed or explained item contributes nothing
-    elif set(CORE) <= have and not structural and not case.hypothesis.no_cash or any(c.kind == "llm_explanation" for c in open_counters):
+    elif ((route_a_complete(have) or (case.hypothesis.no_cash and set(ROUTE_B) <= have)) and not structural) \
+            or any(c.kind == "llm_explanation" for c in open_counters):
         case.status = "held"
     elif any(c.clears and "contradiction" not in have for c in open_counters):
         case.status = "cleared"  # an explanation of ownership or authority never clears a documented contradiction
-    elif case.hypothesis.no_cash:
-        case.status = "strong_candidate" if {"motive", "decision"} <= have else "open"
+    elif case.hypothesis.no_cash and {"contradiction", "decision", "knowledge"} <= have:
+        case.status = "strong_candidate"  # route B without a documented target: shown, never auto-ready
+        case.gaps.append("motive: a documented target (covenant, bonus or incentive plan, budget) that these entries "
+                         "were needed to reach, tied to this person")
     elif {"contradiction", "own_benefit"} <= have:
         case.status = "strong_candidate"
         entries = ", ".join(case.scheme_entry_ids[:3])

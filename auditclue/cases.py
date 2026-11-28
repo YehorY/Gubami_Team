@@ -54,7 +54,8 @@ SCHEME_OF_PATTERN = {"fast_payment": "fast_payment", "duplicate_payment": "dupli
 SCHEME_SUBJECT = {"fast_payment": "supplier", "duplicate_payments": "supplier", "split_purchases": "supplier",
                   "phantom_supplier": "supplier", "price_drift": "supplier", "ghost_payroll": "employee",
                   "expense_claims": "employee", "period_end_sales": "customer"}
-NO_CASH = re.compile(r"period_end|cut_?off|costs_as_assets|capitali[sz]|manual_journal", re.IGNORECASE)
+NO_CASH = re.compile(r"period_end|period_shift|cut_?off|costs_as_assets|capitali[sz]|manual_journal|manual_topside|"
+                     r"topside|write_?offs?|self_funded", re.IGNORECASE)
 CONTROL = re.compile(r"split|over_limit|self_approv|self_or_over", re.IGNORECASE)
 
 
@@ -101,6 +102,7 @@ class CaseFile(BaseModel):
     related_entry_ids: list[str] = Field(default_factory=list)  # same hypothesis (ledger pattern), not document-tied
     counter: list[CounterFact] = Field(default_factory=list)
     open_checks: list[str] = Field(default_factory=list)  # innocent checks for the reviewer (questions, not facts)
+    document_requests: list[dict] = Field(default_factory=list)  # {kind, subject_person, reason}: what would decide it
     gaps: list[str] = Field(default_factory=list)
     status: Literal["open", "strong_candidate", "ready", "cleared", "held"] = "open"
     reasons: list[str] = Field(default_factory=list)
@@ -288,7 +290,8 @@ def load_ledger_rows(db) -> list[dict]:
 def build_cases(leads: list[Lead], facts: list[Fact], people: PeopleGraph, *,
                 mismatches: list | None = None, received: set[str] | None = None,
                 entry_people: dict[str, EntryPeople] | None = None, unavailable: dict[str, str] | None = None,
-                motive_fact_ids: set[str] | None = None, ledger_rows: list[dict] | None = None) -> list[CaseFile]:
+                motive_fact_ids: set[str] | None = None, ledger_rows: list[dict] | None = None,
+                motives: list | None = None) -> list[CaseFile]:
     """One case per (person, hypothesis), already assessed.
 
     `mismatches`: `auditclue.crosschecks.Mismatch` objects (or MismatchRef), see `run_crosschecks`.
@@ -296,6 +299,8 @@ def build_cases(leads: list[Lead], facts: list[Fact], people: PeopleGraph, *,
     `entry_people`: entry id -> who keyed and approved it (ledger), see `load_entry_people`.
     `unavailable`: entry id -> reason a document was not served (recorded as a gap only).
     `motive_fact_ids`: facts the caller flags as motive (board papers, covenants, incentives).
+    `motives`: route-B targets (Task 16's `auditclue.motives.Motive`, or any object/dict with motive_id, persons,
+    lead_ids/entry_ids, would_miss, metric, threshold, period, ref); see `auditclue.gate.MotiveLike`.
     `ledger_rows`: ledger entries ({entry_number, memo, amount, posting_date}) to find repayments, refunds,
     voids and reversals of a contradicted amount (see `load_ledger_rows`).
     """
@@ -316,7 +321,8 @@ def build_cases(leads: list[Lead], facts: list[Fact], people: PeopleGraph, *,
                               people, entry_people)
         ctx = HypContext(related=list(result.facts.values()), facts=by_id, mismatches=hyp.mismatches,
                          all_mismatches=refs, people=people, entry_people=entry_people or {},
-                         repetition=repetition, motive_ids=motive_ids, index=index, ledger_rows=list(ledger_rows or []))
+                         repetition=repetition, motive_ids=motive_ids, index=index, ledger_rows=list(ledger_rows or []),
+                         motives=list(motives or []))
         gaps = list(result.gaps) + [f"{e}: {reason} (a missing document is a gap, not evidence)"
                                     for e, reason in (unavailable or {}).items() if e in hyp.entry_ids]
         motives = [f for f in facts if f.fact_id in motive_ids]  # the caller vouches for their relevance

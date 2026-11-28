@@ -610,6 +610,8 @@ def test_culprit_c_single_ghost_single_payslip_is_ready():
 def test_culprit_c_own_former_account_must_be_an_established_link():
     facts, entries = ghost_facts(ghosts=(GHOST2,), n_pay=2)
     facts = [f for f in facts if f.kind not in ("household_contact",)]
+    facts.append(fact("d-pf3", "personnel_file", "address", HRAPP, "Talia S. Ferro", ("GJ-9-0490",), HRAPP,
+                      value="4 Mill Lane; Townley", quote="Home address: 4 Mill Lane; Townley", locator="home"))
     ok = of(ghost_cases(facts, entries), HRAPP)
     bad_facts = [f.model_copy(update={"resolution": "id_name_mismatch"}) if f.document_id == "d-own-slip" else f
                  for f in facts]
@@ -892,13 +894,14 @@ def test_approver_only_with_violation_stays_open():
     assert case.status == "open" and case.not_to_blame is None
 
 
-def test_no_cash_scheme_reaches_strong_candidate_at_most():
+def test_no_cash_motive_fact_and_instruction_without_a_contradiction_stay_open():
+    # route B: a flagged motive fact plus an instruction is neither B1 nor B2; nothing is shown as a candidate
     period = lead(pattern="period_end_sales", candidates=(MANAGER,), checks=())
     instruction = fact("d-jv", "journal_voucher", "requested_by", MANAGER, "Wren P. Halvard", quote="Requested by: W")
     motive = fact("d-board", "board_papers", "statement", None, None, quote="Bonus depends on the year-end target.")
     case = field_guide(facts=[instruction, motive], leads=[period], motive_fact_ids={motive.fact_id})[MANAGER]
 
-    assert case.status == "strong_candidate" and not gate(case)[0]
+    assert case.status == "open" and missing(case, "contradiction") and not gate(case)[0]
 
 
 class FakeLlm:
@@ -1278,3 +1281,164 @@ def test_a_signatory_on_a_payment_document_is_not_the_payee():
     idx = AccountIndex(facts, staff())
     payment_fact = next(f for f in facts if f.document_id == f"d-pay-{E_COPY}" and f.kind == "payee_account")
     assert "p-90020" not in idx.payment_records(payment_fact)
+
+
+# ---------------------------------------------------------------- route B: schemes without a monetary benefit
+
+B_PATTERNS = {
+    # pattern: (contradiction check, contradicting document kind and quote, instruction wording)
+    "period_shift": ("delivery_after_period", "delivery_note", "Delivered on: 2026-01-08",
+                     "Please book the Halvex order in December."),
+    "costs_as_assets": ("repair_capitalised", "supplier_invoice", "Description: pump repair and consumables",
+                        "Please capitalise the pump repairs as plant."),
+    "writeoffs": ("writeoff_without_count", "sales_invoice", "Sold: lot 7 to Marlow Scrap Ltd",
+                  "Please book the write-off of lot 7 this month."),
+    "self_funded_customer": ("customer_receipt_funded", "payment_instruction", "Paid to: Quorry Trading (customer)",
+                             "Please book the Quorry receipt against invoice 9."),
+    "manual_topside": ("topside_without_support", "board_minutes", "No accrual was approved for the quarter",
+                       "Please accrue 50,000 of revenue before the close."),
+}
+B_ENTRIES = [f"GJ-9-17{k:02d}" for k in range(3)]
+
+
+class Target:
+    """What route B reads from a motive (auditclue.motives.Motive in Task 16), as a plain object."""
+
+    def __init__(self, persons, would_miss=True, lead_ids=(), metric="EBITDA covenant"):
+        self.motive_id, self.metric, self.threshold, self.period = "M-1", metric, "3.0x", "FY2025"
+        self.persons, self.would_miss, self.lead_ids, self.entry_ids = list(persons), would_miss, list(lead_ids), []
+        self.ref = {"type": "row", "file": "records/covenant_certificate.csv", "row": 2}
+        self.summary = f"{metric} {self.threshold} in {self.period}"
+
+
+def b_scheme(pattern, wording, *, motive=True, would_miss=True, explained=False, actor=MANAGER, actor_name="Wren P. Halvard",
+             clerk_books=False):
+    check, doc_kind, quote, instruction = B_PATTERNS[pattern]
+    booking = fact("d-jv", "journal_voucher", "prepared_by", CLERK, "Odo T. Marrick", tuple(B_ENTRIES), "JV-1",
+                   quote="Prepared by: Odo T. Marrick (p-90002)")
+    contra = fact("d-contra", doc_kind, "field", None, None, (B_ENTRIES[0],), "DOC-1", quote=quote, value=quote,
+                  locator="contradicting line")
+    facts = [booking, contra]
+    knowledge = False
+    if wording == "instruction":  # a verbatim instruction, maintained after being told (cross-check knowledge)
+        facts.append(fact("d-mail-b", "entry_correspondence", "sent_message", actor, actor_name, (B_ENTRIES[0],),
+                          "Odo T. Marrick (p-90002)", quote=instruction, date="2025-12-30", locator="msg 1"))
+        knowledge = True
+    else:  # the person's own manual journal per the change history, and they signed the contradicting document
+        facts.append(fact("d-chj", "entry_change_history", "changed_by", actor, actor_name, (B_ENTRIES[0],), B_ENTRIES[0],
+                          value="journal", quote=f"{actor_name} ({actor}) | {B_ENTRIES[0]} | journal | posted",
+                          details={"Changed by": f"{actor_name} ({actor})", "Record": B_ENTRIES[0], "Field": "journal",
+                                   "Old value": "", "New value": "posted"}))
+        facts.append(fact("d-contra", doc_kind, "approved_by", actor, actor_name, (B_ENTRIES[0],), "DOC-1",
+                          quote=f"Signed: {actor_name}", locator="signature"))
+    if clerk_books:
+        facts.append(fact("d-chj2", "entry_change_history", "changed_by", CLERK, "Odo T. Marrick", (B_ENTRIES[0],),
+                          B_ENTRIES[0], value="journal", quote="Odo T. Marrick | journal | posted on instruction",
+                          details={"Changed by": "Odo T. Marrick (p-90002)", "Record": B_ENTRIES[0], "Field": "journal",
+                                   "Old value": "", "New value": "posted"}))
+    cited = [contra, booking] + [f for f in facts if f.person_id == actor and f.kind in ("sent_message",)]
+    m = mismatch(check, cited, [actor, CLERK], {actor: {"knowledge": knowledge}, CLERK: {}}, explained=explained,
+                 entries=[B_ENTRIES[0]])
+    ld = Lead(lead_id=f"{pattern}-1", pattern=pattern, entry_ids=B_ENTRIES, counterparties=[], candidate_person_ids=[actor, CLERK],
+              proving_document_kinds=[], strength=0.7, innocent_checks=[], summary=pattern)
+    targets = [Target([actor], would_miss=would_miss, lead_ids=[ld.lead_id])] if motive else []
+    return run(facts, [m], leads=[ld], motives=targets)
+
+
+@needs_pc
+@pytest.mark.parametrize("pattern", sorted(B_PATTERNS))
+@pytest.mark.parametrize("wording", ["instruction", "own_journal"])
+def test_route_b_culprit_is_ready_only_with_b1_b2_b3(pattern, wording):
+    case = of(b_scheme(pattern, wording), MANAGER)
+
+    assert case.status == "ready", case.reasons
+    assert routes(case, "motive") == {"target_motive"}
+    assert "decision" in case.component_names()
+    assert routes(case, "knowledge") == ({"told_or_asserted"} if wording == "instruction" else {"held_true_document"})
+    assert case.scheme_entry_ids == [B_ENTRIES[0]]
+
+
+@needs_pc
+@pytest.mark.parametrize("pattern", sorted(B_PATTERNS))
+def test_route_b_without_a_motive_is_a_strong_candidate(pattern):
+    assert of(b_scheme(pattern, "instruction", motive=False), MANAGER).status == "strong_candidate"
+
+
+@needs_pc
+def test_route_b_narrow_target_pass_is_not_a_motive():
+    case = of(b_scheme("period_shift", "instruction", would_miss=False), MANAGER)
+
+    assert case.status == "strong_candidate" and missing(case, "motive")
+
+
+@needs_pc
+@pytest.mark.parametrize("pattern", ["period_shift", "costs_as_assets", "writeoffs"])
+def test_route_b_explained_look_alikes_are_not_ready(pattern):
+    # genuine return / real capital project with board approval / routine count adjustment: the cross-check explains it
+    case = of(b_scheme(pattern, "instruction", explained=True), MANAGER)
+
+    assert case.status in ("cleared", "open")
+
+
+def test_route_b_narrow_target_pass_without_a_contradiction_stays_open():
+    entries = B_ENTRIES
+    facts = [fact("d-ci", "customer_invoice", "sales_rep", MANAGER, "Wren P. Halvard", tuple(entries), "INV-1",
+                  quote="Account rep: Wren P. Halvard (p-90001)")]
+    ld = Lead(lead_id="period_shift-1", pattern="period_shift", entry_ids=entries, counterparties=[],
+              candidate_person_ids=[MANAGER], proving_document_kinds=[], strength=0.6, innocent_checks=[], summary="x")
+    case = of(run(facts, leads=[ld], motives=[Target([MANAGER], lead_ids=[ld.lead_id])]), MANAGER)
+
+    assert case.status == "open" and missing(case, "contradiction")
+
+
+@needs_pc
+def test_route_b_clerk_booking_on_instruction_is_not_ready():
+    cases = b_scheme("manual_topside", "instruction", clerk_books=True)
+
+    assert of(cases, CLERK).status not in ("ready", "held")
+    assert of(cases, MANAGER).status == "ready"
+
+
+def test_route_b_never_weakens_route_a():
+    facts = bank_change()
+    leads = [Lead(lead_id="manual_topside-x", pattern="manual_topside", entry_ids=[E_COPY], counterparties=[f"{SUP_A[0]} ({SUP_A[1]})"],
+                  candidate_person_ids=[CULPRIT2], proving_document_kinds=[], strength=0.5, innocent_checks=[], summary="x")]
+    case = of(run(facts, leads=leads), CULPRIT2)
+
+    assert case.status == "ready" and routes(case, "knowledge") == {"self_dealing"}
+
+
+# ---------------------------------------------------------------- employee payee: a held personnel file must rule out a household
+
+
+def joint_without_personnel_files(with_file=None):
+    """P (payroll) puts his own account on colleague Y's record; Y's pay goes there. No household link is known."""
+    acct = "ACCT-444000444000"
+    facts = [change_row(PAYADMIN, "Jory M. Calder", Y, acct, YE[0], "d-ch-y", field_name="payroll_bank_ref")]
+    facts += [fact(f"d-slip-{e}", "payslip", "payee_account", Y, YN, (e,), f"PAYSLIP-{e}", value=acct,
+                   quote=f"Paid to account: {acct}") for e in YE]
+    facts += [fact("d-slip-own", "payslip", "payee_account", PAYADMIN, "Jory M. Calder", ("GJ-9-1300",), "SLIP-P",
+                   value=acct, quote=f"Paid to account: {acct}")]
+    if with_file == "arranger":
+        facts.append(fact("d-pf-p", "personnel_file", "address", PAYADMIN, "Jory M. Calder", ("GJ-9-1300",), PAYADMIN,
+                          value="4 Oak Lane; Townley", quote="Home address: 4 Oak Lane; Townley", locator="home"))
+    if with_file == "payee":
+        facts.append(fact("d-pf-y", "personnel_file", "address", Y, YN, (YE[0],), Y, value="9 Weaver Road; Wexcombe",
+                          quote="Home address: 9 Weaver Road; Wexcombe", locator="home"))
+    return facts
+
+
+def test_employee_payee_without_any_personnel_file_is_not_ready_and_requests_one():
+    case = of(run(joint_without_personnel_files(), leads=payroll_lead(YE, [PAYADMIN])), PAYADMIN)
+
+    assert case.status != "ready" and "self_dealing" not in routes(case, "knowledge")
+    asked = {(r["kind"], r["subject_person"]) for r in case.document_requests}
+    assert asked >= {("personnel_file", PAYADMIN), ("personnel_file", Y)}
+
+
+@pytest.mark.parametrize("with_file", ["arranger", "payee"])
+def test_employee_payee_with_a_held_personnel_file_and_no_household_link_is_ready(with_file):
+    case = of(run(joint_without_personnel_files(with_file), leads=payroll_lead(YE, [PAYADMIN])), PAYADMIN)
+
+    assert case.status == "ready", case.reasons
+    assert not case.document_requests
