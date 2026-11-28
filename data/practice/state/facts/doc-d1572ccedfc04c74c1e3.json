@@ -3,9 +3,11 @@
  "document_id": "doc-d1572ccedfc04c74c1e3",
  "filename": "entry_correspondence-2681.html",
  "sha256": "ed7127e2a6530191fb4ff14a9fc2f390b1d13d05f4ee6beed9eca2c871d66d28",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
  "parse_warnings": [],
  "facts": [
   {
@@ -179,6 +181,50 @@
     "To": "Omar S. Stockwick (p-00012)"
    },
    "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c46949ff9a8546c2",
+   "document_id": "doc-d1572ccedfc04c74c1e3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Ternport Composites Co",
+   "value": "States that no delivery from Ternport Composites Co has been booked through stores this month.",
+   "date": "2025-05-01",
+   "quote": "No delivery from Ternport Composites Co has been booked through stores this month.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-669c1d9956750342",
+   "document_id": "doc-d1572ccedfc04c74c1e3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Nora S. Keston",
+   "person_id": "p-00105",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "States that the delivery was made direct to site and the receipt is signed and attached to the order.",
+   "date": "2025-05-01",
+   "quote": "Delivered direct to site. The receipt is signed and attached to the order.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
    "unverified_quote": false,
    "needs_review": false
   }

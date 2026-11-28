@@ -1,0 +1,222 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-274e93216eb97623c081",
+ "filename": "supplier_invoice-33396.html",
+ "sha256": "42a032fab7c97e1600fbe64dd6a42c0e9f80de0ccad37758d0ffd10d82325ccc",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-0090c29e6039c0ac",
+   "document_id": "doc-274e93216eb97623c081",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Torwick Power Systems Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-818115",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Torwick Power Systems Inc",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-28f687a2544d0693",
+   "document_id": "doc-274e93216eb97623c081",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-818115",
+   "value": "INV-818115",
+   "date": null,
+   "quote": "No.: INV-818115",
+   "locator": "inline \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3efe003a46986ab5",
+   "document_id": "doc-274e93216eb97623c081",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-818115",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cbff0f4e78f856c5",
+   "document_id": "doc-274e93216eb97623c081",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-818115",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7a01669575475ed8",
+   "document_id": "doc-274e93216eb97623c081",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-818115",
+   "value": "PO-65626",
+   "date": null,
+   "quote": "Purchase order: PO-65626",
+   "locator": "table.kv row \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0bda98858a4f8e08",
+   "document_id": "doc-274e93216eb97623c081",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-818115",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-53e4c3de9178017f",
+   "document_id": "doc-274e93216eb97623c081",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-818115",
+   "value": "674.41",
+   "date": null,
+   "quote": "Total due: USD 674.41",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-46538300f58a030c",
+   "document_id": "doc-274e93216eb97623c081",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-818115",
+   "value": "S00055-01",
+   "date": null,
+   "quote": "S00055-01 | Battery cell pack Standard | 14 each | 46.09 | 645.26",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00055-01",
+    "Description": "Battery cell pack Standard",
+    "Quantity": "14 each",
+    "Unit price": "46.09",
+    "Amount": "645.26"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5d02ffc6ac1d5679",
+   "document_id": "doc-274e93216eb97623c081",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-818115",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 29.15 | 29.15",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "29.15",
+    "Amount": "29.15"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

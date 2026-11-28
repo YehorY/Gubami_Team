@@ -1,0 +1,144 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-4b640fbe6eec24d9b942",
+ "filename": "payee_setup-ACCT-663057388408.html",
+ "sha256": "1ae081368dbf2d6967d7a128d2f1d3a0c205de4725b447141e86e5a76686173a",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-76392857b787e86f",
+   "document_id": "doc-4b640fbe6eec24d9b942",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-663057388408",
+   "value": "ACCT-663057388408",
+   "date": null,
+   "quote": "Account: ACCT-663057388408",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-82ff321d3b6c9d7e",
+   "document_id": "doc-4b640fbe6eec24d9b942",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Northfield Radiation Electronics Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-663057388408",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Northfield Radiation Electronics Inc",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ea4f415feece54e2",
+   "document_id": "doc-4b640fbe6eec24d9b942",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-663057388408",
+   "value": "1375 Meadow Avenue; Port Sorrel",
+   "date": null,
+   "quote": "Address as keyed: 1375 Meadow Avenue; Port Sorrel",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9bdc9ce25243d277",
+   "document_id": "doc-4b640fbe6eec24d9b942",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-663057388408",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5b1cff454ea5a3e0",
+   "document_id": "doc-4b640fbe6eec24d9b942",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-663057388408",
+   "value": "2025-02-11",
+   "date": "2025-02-11",
+   "quote": "First paid on: 2025-02-11",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-60eb30621114a8b8",
+   "document_id": "doc-4b640fbe6eec24d9b942",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-663057388408",
+   "value": "GJ-2025-0004082",
+   "date": null,
+   "quote": "First payment: GJ-2025-0004082",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

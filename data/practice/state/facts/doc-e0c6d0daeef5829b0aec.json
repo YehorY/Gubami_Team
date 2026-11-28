@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-e0c6d0daeef5829b0aec",
+ "filename": "vendor_change_history-supplier-00035.csv",
+ "sha256": "c0bda31139683cd720f467967e71ac6283d31d68c6a49a5ff3838d2bc1da8c53",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-a4983064008e9591",
+   "document_id": "doc-e0c6d0daeef5829b0aec",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00035",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-49420fa94c0948f9",
+   "document_id": "doc-e0c6d0daeef5829b0aec",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00035",
+   "value": "supplier-00035",
+   "date": null,
+   "quote": "Supplier ID: supplier-00035",
+   "locator": "header \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a6d89bc628695ac8",
+   "document_id": "doc-e0c6d0daeef5829b0aec",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Varbrook Test Rigs LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00035",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Varbrook Test Rigs LLC",
+   "locator": "header \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-514499e12cf9ca30",
+   "document_id": "doc-e0c6d0daeef5829b0aec",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "date",
+   "label": "Onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00035",
+   "value": "2018-06-12",
+   "date": "2018-06-12",
+   "quote": "Onboarded on: 2018-06-12",
+   "locator": "header \"Onboarded on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

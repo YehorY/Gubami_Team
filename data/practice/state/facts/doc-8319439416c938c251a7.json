@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-8319439416c938c251a7",
+ "filename": "vendor_change_history-supplier-00140.csv",
+ "sha256": "4c9bec9e0137f33526ecded6206ff7430e12c27a3d92c879cff2711594ece445",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-777c2b0badee21b3",
+   "document_id": "doc-8319439416c938c251a7",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00140",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9c5bd26c4ee451e0",
+   "document_id": "doc-8319439416c938c251a7",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00140",
+   "value": "supplier-00140",
+   "date": null,
+   "quote": "Supplier ID: supplier-00140",
+   "locator": "header \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-456d9129ad255c8f",
+   "document_id": "doc-8319439416c938c251a7",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Northfield Radiation Electronics Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00140",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Northfield Radiation Electronics Inc",
+   "locator": "header \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f74b2953bd1d1aae",
+   "document_id": "doc-8319439416c938c251a7",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "date",
+   "label": "Onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00140",
+   "value": "2021-09-28",
+   "date": "2021-09-28",
+   "quote": "Onboarded on: 2021-09-28",
+   "locator": "header \"Onboarded on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

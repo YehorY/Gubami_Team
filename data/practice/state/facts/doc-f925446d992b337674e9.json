@@ -1,0 +1,330 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-f925446d992b337674e9",
+ "filename": "goods_receipt-19102.html",
+ "sha256": "ead973fdaaa5224dea3533c434ab095bd14ace29b1e8d0a95847a5a2748c3ac1",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-a4a6cba22430f6e9",
+   "document_id": "doc-f925446d992b337674e9",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63302",
+   "value": "PO-63302",
+   "date": null,
+   "quote": "Purchase order: PO-63302",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7deb2cd7e5692300",
+   "document_id": "doc-f925446d992b337674e9",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63302",
+   "value": "2025-06-18",
+   "date": "2025-06-18",
+   "quote": "Accepted on: 2025-06-18",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dcd041fdef148287",
+   "document_id": "doc-f925446d992b337674e9",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Holwood Fasteners Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63302",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Holwood Fasteners Inc",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6eb54905cea474a7",
+   "document_id": "doc-f925446d992b337674e9",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63302",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d7cbe2661a49753f",
+   "document_id": "doc-f925446d992b337674e9",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Bruno L. Caldworth",
+   "person_id": "p-00294",
+   "resolution": "id",
+   "counterparty": "PO-63302",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Bruno L. Caldworth (p-00294)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fef22e4ef94fd911",
+   "document_id": "doc-f925446d992b337674e9",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "date",
+   "label": "Stores log entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63302",
+   "value": "2025-06-18",
+   "date": "2025-06-18",
+   "quote": "Stores log entry: 2025-06-18",
+   "locator": "lines 1 row 1 col \"Stores log entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b2c482840325f8eb",
+   "document_id": "doc-f925446d992b337674e9",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "logged_by",
+   "label": "Logged by",
+   "subject_name": "Fatima W. Winwick",
+   "person_id": "p-00265",
+   "resolution": "id",
+   "counterparty": "PO-63302",
+   "value": null,
+   "date": "2025-06-18",
+   "quote": "2025-06-18 | Fatima W. Winwick (p-00265) | BAY-01 | Rail | Spares depot",
+   "locator": "lines 1 row 1 col \"Logged by\"",
+   "details": {
+    "Stores log entry": "2025-06-18",
+    "Logged by": "Fatima W. Winwick (p-00265)",
+    "Bay": "BAY-01",
+    "Carrier": "Rail",
+    "Site": "Spares depot"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a49b28bcc35e3a32",
+   "document_id": "doc-f925446d992b337674e9",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "field",
+   "label": "Bay",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63302",
+   "value": "BAY-01",
+   "date": null,
+   "quote": "Bay: BAY-01",
+   "locator": "lines 1 row 1 col \"Bay\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d03c258b9e281dba",
+   "document_id": "doc-f925446d992b337674e9",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "field",
+   "label": "Carrier",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63302",
+   "value": "Rail",
+   "date": null,
+   "quote": "Carrier: Rail",
+   "locator": "lines 1 row 1 col \"Carrier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1baade45679081eb",
+   "document_id": "doc-f925446d992b337674e9",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63302",
+   "value": "Spares depot",
+   "date": null,
+   "quote": "Site: Spares depot",
+   "locator": "lines 1 row 1 col \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-132fa1e75e569a82",
+   "document_id": "doc-f925446d992b337674e9",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "field",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63302",
+   "value": "S00216-03",
+   "date": null,
+   "quote": "Item: S00216-03",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Item\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d4228328f7d7f08c",
+   "document_id": "doc-f925446d992b337674e9",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "field",
+   "label": "Description",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63302",
+   "value": "Hex bolt M10",
+   "date": null,
+   "quote": "Description: Hex bolt M10",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Description\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1c915314fbfc9f08",
+   "document_id": "doc-f925446d992b337674e9",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "field",
+   "label": "Quantity",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63302",
+   "value": "60 box",
+   "date": null,
+   "quote": "Quantity: 60 box",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Quantity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9b6bbe528d74c097",
+   "document_id": "doc-f925446d992b337674e9",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63302",
+   "value": "S00216-03",
+   "date": null,
+   "quote": "S00216-03 | Hex bolt M10 | 60 box",
+   "locator": "lines \"Items logged by stores\" row 1",
+   "details": {
+    "Item": "S00216-03",
+    "Description": "Hex bolt M10",
+    "Quantity": "60 box"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

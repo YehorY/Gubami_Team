@@ -1,0 +1,244 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-d066d4dfc0356e6da44b",
+ "filename": "supplier_invoice-26068.html",
+ "sha256": "137574c9532baab4f8e50e3fb537e613398d94940442de0db4fd5a7f28d2c2b3",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-349b9b2e47138b68",
+   "document_id": "doc-d066d4dfc0356e6da44b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0026068"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Vexford Security LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN363730",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Vexford Security LLC",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1bd6df1bdad5aaff",
+   "document_id": "doc-d066d4dfc0356e6da44b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0026068"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN363730",
+   "value": "PO-64412",
+   "date": null,
+   "quote": "Purchase order: PO-64412",
+   "locator": "cell \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5b24f40cabf55561",
+   "document_id": "doc-d066d4dfc0356e6da44b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0026068"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN363730",
+   "value": "15 days",
+   "date": null,
+   "quote": "Payment terms: 15 days",
+   "locator": "cell \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8b7f6bce2f04c53c",
+   "document_id": "doc-d066d4dfc0356e6da44b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0026068"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN363730",
+   "value": "IN363730",
+   "date": null,
+   "quote": "No.: IN363730",
+   "locator": "inline \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-732e47afb7e84bb1",
+   "document_id": "doc-d066d4dfc0356e6da44b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0026068"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN363730",
+   "value": "2025-08-24",
+   "date": "2025-08-24",
+   "quote": "Date: August 24, 2025",
+   "locator": "inline \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aaacceea51747dba",
+   "document_id": "doc-d066d4dfc0356e6da44b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0026068"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN363730",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-31776c4ac49437cc",
+   "document_id": "doc-d066d4dfc0356e6da44b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0026068"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN363730",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-667e0272d243696c",
+   "document_id": "doc-d066d4dfc0356e6da44b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0026068"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN363730",
+   "value": "1695.40",
+   "date": null,
+   "quote": "Total due: USD 1,695.40",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fb96c69485800fa3",
+   "document_id": "doc-d066d4dfc0356e6da44b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0026068"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN363730",
+   "value": "S00023-02",
+   "date": null,
+   "quote": "S00023-02 | Guarding hours | 13 hour | 130.41 | 1,695.33",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00023-02",
+    "Description": "Guarding hours",
+    "Quantity": "13 hour",
+    "Unit price": "130.41",
+    "Amount": "1695.33"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7b18cf9e6d7420dc",
+   "document_id": "doc-d066d4dfc0356e6da44b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0026068"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN363730",
+   "value": "EXP",
+   "date": null,
+   "quote": "EXP | Expenses recharged | 1 lot | 0.07 | 0.07",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "EXP",
+    "Description": "Expenses recharged",
+    "Quantity": "1 lot",
+    "Unit price": "0.07",
+    "Amount": "0.07"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

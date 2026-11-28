@@ -1,0 +1,310 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-044f84f10e94a098d007",
+ "filename": "registry_extract-REG-81659597.html",
+ "sha256": "e157d3235275fae2507c3fb1222089e5fb6e8a024dfcd24a6fcf8e2232f3f39f",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-666e066607ee78dc",
+   "document_id": "doc-044f84f10e94a098d007",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Brannock",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-81659597",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Brannock",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a5332a20821e4744",
+   "document_id": "doc-044f84f10e94a098d007",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-81659597",
+   "value": "REG-81659597",
+   "date": null,
+   "quote": "Registration number: REG-81659597",
+   "locator": "div \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-99aac4b653c7d51c",
+   "document_id": "doc-044f84f10e94a098d007",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Yarview Consulting Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-81659597",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Yarview Consulting Ltd",
+   "locator": "cell \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b93c13c2099f1e67",
+   "document_id": "doc-044f84f10e94a098d007",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-81659597",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "cell \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9a6372f927414ed5",
+   "document_id": "doc-044f84f10e94a098d007",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-81659597",
+   "value": "State of Brannock",
+   "date": null,
+   "quote": "Jurisdiction: State of Brannock",
+   "locator": "cell \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a4eea6bd5bc64752",
+   "document_id": "doc-044f84f10e94a098d007",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-81659597",
+   "value": "2010-02-22",
+   "date": "2010-02-22",
+   "quote": "Incorporated on: 22 Feb 2010",
+   "locator": "cell \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-20486f89558cab10",
+   "document_id": "doc-044f84f10e94a098d007",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-81659597",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "cell \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-480272a06fd64549",
+   "document_id": "doc-044f84f10e94a098d007",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-81659597",
+   "value": "1665 Larch Lane; Kettering Falls",
+   "date": null,
+   "quote": "Registered address: 1665 Larch Lane; Kettering Falls",
+   "locator": "cell \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-347e76ccf17a4d81",
+   "document_id": "doc-044f84f10e94a098d007",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Casey T. Drayson",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Yarview Consulting Ltd",
+   "value": "50 percent",
+   "date": "2010-02-22",
+   "quote": "Casey T. Drayson | 50 percent | 22 Feb 2010",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Casey T. Drayson",
+    "Holding": "50 percent",
+    "Since": "2010-02-22"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ba0ea636c13661f7",
+   "document_id": "doc-044f84f10e94a098d007",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Ines H. Bexford",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Yarview Consulting Ltd",
+   "value": "50 percent",
+   "date": "2010-02-22",
+   "quote": "Ines H. Bexford | 50 percent | 22 Feb 2010",
+   "locator": "lines \"Shareholders\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Ines H. Bexford",
+    "Holding": "50 percent",
+    "Since": "2010-02-22"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7ff0dce4bb87e3ac",
+   "document_id": "doc-044f84f10e94a098d007",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Casey T. Drayson",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Yarview Consulting Ltd",
+   "value": "director",
+   "date": "2010-02-22",
+   "quote": "Casey T. Drayson | director | 22 Feb 2010",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Casey T. Drayson",
+    "Role": "director",
+    "Appointed on": "2010-02-22"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-27dfe1bf828780e9",
+   "document_id": "doc-044f84f10e94a098d007",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-81659597",
+   "value": "director",
+   "date": null,
+   "quote": "Role: director",
+   "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8607fee17ef23315",
+   "document_id": "doc-044f84f10e94a098d007",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-81659597",
+   "value": "2010-02-22",
+   "date": "2010-02-22",
+   "quote": "Appointed on: 22 Feb 2010",
+   "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

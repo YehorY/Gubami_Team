@@ -3,10 +3,16 @@
  "document_id": "doc-823f5bfa016a74857bdc",
  "filename": "customer_invoice-41419.pdf",
  "sha256": "edebd8107360d64650833239fab67269e792df6e06692dd2f93535ce2e73d844",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
- "parse_warnings": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "parse_warnings": [
+  "review: the parser read party 'Monstone Deep Space Mining Corp' at page 1 line 12-13; Gemini did not confirm it",
+  "review: Gemini read party 'Anron Manufacturing, Inc.'; the parser did not",
+  "review: Gemini read 5 other fact(s) the parser did not"
+ ],
  "facts": [
   {
    "fact_id": "fact-52cb19235dc3cf1a",
@@ -327,6 +333,138 @@
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
+  },
+  {
+   "fact_id": "fact-e89b1f0bf31583b6",
+   "document_id": "doc-823f5bfa016a74857bdc",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "party",
+   "label": null,
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40595",
+   "value": null,
+   "date": null,
+   "quote": "Anron Manufacturing, Inc.",
+   "locator": "llm party",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-2e321afc0c924642",
+   "document_id": "doc-823f5bfa016a74857bdc",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40595",
+   "value": "7751 Birch Road",
+   "date": null,
+   "quote": "7751 Birch Road",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-d343fc95ba9322ad",
+   "document_id": "doc-823f5bfa016a74857bdc",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40595",
+   "value": "Wexcombe",
+   "date": null,
+   "quote": "Wexcombe",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-f19ec5b560b8fdae",
+   "document_id": "doc-823f5bfa016a74857bdc",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "party",
+   "label": "BILL TO",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40595",
+   "value": "Monstone Deep Space Mining Corp",
+   "date": null,
+   "quote": "Monstone Deep Space Mining Corp",
+   "locator": "llm BILL TO",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-ec148fac2692190e",
+   "document_id": "doc-823f5bfa016a74857bdc",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40595",
+   "value": "8985 Quarry Road",
+   "date": null,
+   "quote": "8985 Quarry Road",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-fa1de3548f120e60",
+   "document_id": "doc-823f5bfa016a74857bdc",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0041419"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-40595",
+   "value": "Brightwater",
+   "date": null,
+   "quote": "Brightwater",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
   }
  ]
 }

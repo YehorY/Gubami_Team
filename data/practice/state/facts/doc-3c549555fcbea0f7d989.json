@@ -1,0 +1,330 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-3c549555fcbea0f7d989",
+ "filename": "goods_receipt-4828.html",
+ "sha256": "10f327f053ed3c90283d047ab4450e8b460d9b0ca7b1f29cdf17d60d1d46965f",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-954cec4753b62df5",
+   "document_id": "doc-3c549555fcbea0f7d989",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0004828"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60696",
+   "value": "PO-60696",
+   "date": null,
+   "quote": "Purchase order: PO-60696",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-00840e32aa4c98e3",
+   "document_id": "doc-3c549555fcbea0f7d989",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0004828"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60696",
+   "value": "2025-02-04",
+   "date": "2025-02-04",
+   "quote": "Accepted on: 2025-02-04",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-79bcdb9335dc77d3",
+   "document_id": "doc-3c549555fcbea0f7d989",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0004828"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Iskvard Actuators Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60696",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Iskvard Actuators Co",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-94c88e645c6e395b",
+   "document_id": "doc-3c549555fcbea0f7d989",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0004828"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60696",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-344ea45d0ca6ef6a",
+   "document_id": "doc-3c549555fcbea0f7d989",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0004828"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "PO-60696",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Tara C. Hartwood (p-00155)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4163beec7eaf7e38",
+   "document_id": "doc-3c549555fcbea0f7d989",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0004828"
+   ],
+   "kind": "date",
+   "label": "Stores log entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60696",
+   "value": "2025-02-04",
+   "date": "2025-02-04",
+   "quote": "Stores log entry: 2025-02-04",
+   "locator": "lines 1 row 1 col \"Stores log entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f7eb4d5f1affc022",
+   "document_id": "doc-3c549555fcbea0f7d989",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0004828"
+   ],
+   "kind": "logged_by",
+   "label": "Logged by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "PO-60696",
+   "value": null,
+   "date": "2025-02-04",
+   "quote": "2025-02-04 | Tara C. Hartwood (p-00155) | BAY-19 | Collect | Fabrication plant",
+   "locator": "lines 1 row 1 col \"Logged by\"",
+   "details": {
+    "Stores log entry": "2025-02-04",
+    "Logged by": "Tara C. Hartwood (p-00155)",
+    "Bay": "BAY-19",
+    "Carrier": "Collect",
+    "Site": "Fabrication plant"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a681478acddd1a4b",
+   "document_id": "doc-3c549555fcbea0f7d989",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0004828"
+   ],
+   "kind": "field",
+   "label": "Bay",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60696",
+   "value": "BAY-19",
+   "date": null,
+   "quote": "Bay: BAY-19",
+   "locator": "lines 1 row 1 col \"Bay\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d03d9738e7858d7a",
+   "document_id": "doc-3c549555fcbea0f7d989",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0004828"
+   ],
+   "kind": "field",
+   "label": "Carrier",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60696",
+   "value": "Collect",
+   "date": null,
+   "quote": "Carrier: Collect",
+   "locator": "lines 1 row 1 col \"Carrier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1d4c822c3f662f90",
+   "document_id": "doc-3c549555fcbea0f7d989",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0004828"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60696",
+   "value": "Fabrication plant",
+   "date": null,
+   "quote": "Site: Fabrication plant",
+   "locator": "lines 1 row 1 col \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-23084cb6aa55d966",
+   "document_id": "doc-3c549555fcbea0f7d989",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0004828"
+   ],
+   "kind": "field",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60696",
+   "value": "S00072-04",
+   "date": null,
+   "quote": "Item: S00072-04",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Item\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4266e62a39ca2d5f",
+   "document_id": "doc-3c549555fcbea0f7d989",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0004828"
+   ],
+   "kind": "field",
+   "label": "Description",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60696",
+   "value": "Rotary actuator Standard",
+   "date": null,
+   "quote": "Description: Rotary actuator Standard",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Description\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ba53cf18e7833f72",
+   "document_id": "doc-3c549555fcbea0f7d989",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0004828"
+   ],
+   "kind": "field",
+   "label": "Quantity",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60696",
+   "value": "348 each",
+   "date": null,
+   "quote": "Quantity: 348 each",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Quantity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d4ebe6d9d68deb0b",
+   "document_id": "doc-3c549555fcbea0f7d989",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0004828"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-60696",
+   "value": "S00072-04",
+   "date": null,
+   "quote": "S00072-04 | Rotary actuator Standard | 348 each",
+   "locator": "lines \"Items logged by stores\" row 1",
+   "details": {
+    "Item": "S00072-04",
+    "Description": "Rotary actuator Standard",
+    "Quantity": "348 each"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

@@ -3,10 +3,16 @@
  "document_id": "doc-424b36acfe3d99ba8cb3",
  "filename": "supplier_contract_file-supplier-00216.pdf",
  "sha256": "aae95ba24abc4f33f64ad723d223530c3fa6b66b90dc07df6e83233785fb0b35",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
- "parse_warnings": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "parse_warnings": [
+  "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 8 party 1; Gemini did not confirm it",
+  "review: the parser read party 'Holwood Fasteners Inc' at page 1 line 8 party 2; Gemini did not confirm it",
+  "review: Gemini read 8 other fact(s) the parser did not"
+ ],
  "facts": [
   {
    "fact_id": "fact-b927c9c4db8f13b4",
@@ -93,6 +99,182 @@
    "locator": "page 1 line 8 party 2",
    "details": {},
    "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-68b0a1f1dcc7f4fb",
+   "document_id": "doc-424b36acfe3d99ba8cb3",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00216",
+   "value": "7751 Birch Road Wexcombe",
+   "date": null,
+   "quote": "7751 Birch Road\nWexcombe",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-7e3c935ee76075dc",
+   "document_id": "doc-424b36acfe3d99ba8cb3",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "field",
+   "label": "REG",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00216",
+   "value": "13394393",
+   "date": null,
+   "quote": "REG-13394393",
+   "locator": "llm REG",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-4d9a8603524a32d1",
+   "document_id": "doc-424b36acfe3d99ba8cb3",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "field",
+   "label": "REFERENCE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00216",
+   "value": "None recorded",
+   "date": null,
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nNone recorded - - - - -",
+   "locator": "llm REFERENCE",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-42d966e1e665a42d",
+   "document_id": "doc-424b36acfe3d99ba8cb3",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "field",
+   "label": "CONTRACT TYPE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00216",
+   "value": "",
+   "date": null,
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nNone recorded - - - - -",
+   "locator": "llm CONTRACT TYPE",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-699568ffe3fbf948",
+   "document_id": "doc-424b36acfe3d99ba8cb3",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "field",
+   "label": "SIGNED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00216",
+   "value": "",
+   "date": null,
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nNone recorded - - - - -",
+   "locator": "llm SIGNED ON",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-1dec67574b27c2fc",
+   "document_id": "doc-424b36acfe3d99ba8cb3",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "field",
+   "label": "TERM START",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00216",
+   "value": "",
+   "date": null,
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nNone recorded - - - - -",
+   "locator": "llm TERM START",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-fdc21ede33516955",
+   "document_id": "doc-424b36acfe3d99ba8cb3",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "field",
+   "label": "TERM END",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00216",
+   "value": "",
+   "date": null,
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nNone recorded - - - - -",
+   "locator": "llm TERM END",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-b6640c9853001b8a",
+   "document_id": "doc-424b36acfe3d99ba8cb3",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0020494"
+   ],
+   "kind": "field",
+   "label": "CONTRACT VALUE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00216",
+   "value": "",
+   "date": null,
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nNone recorded - - - - -",
+   "locator": "llm CONTRACT VALUE",
+   "details": {},
+   "source": "llm",
    "unverified_quote": false,
    "needs_review": true
   }

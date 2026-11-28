@@ -1,0 +1,144 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-60e622653c6309ae9b3b",
+ "filename": "payee_setup-ACCT-895209812698.html",
+ "sha256": "44898fad3c56505f29c0fec0f97273c4d2e20cd4cef3bc5899fa1da55a1707ee",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-f14101163d1fe09d",
+   "document_id": "doc-60e622653c6309ae9b3b",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-895209812698",
+   "value": "ACCT-895209812698",
+   "date": null,
+   "quote": "Account: ACCT-895209812698",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b4c8319511e51245",
+   "document_id": "doc-60e622653c6309ae9b3b",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Quorview Staffing Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-895209812698",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Quorview Staffing Co",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fda5db16b352a5f8",
+   "document_id": "doc-60e622653c6309ae9b3b",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-895209812698",
+   "value": "4032 Linden Lane; Brightwater",
+   "date": null,
+   "quote": "Address as keyed: 4032 Linden Lane; Brightwater",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a60459b4b0174760",
+   "document_id": "doc-60e622653c6309ae9b3b",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-895209812698",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1df9bb4e898258db",
+   "document_id": "doc-60e622653c6309ae9b3b",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-895209812698",
+   "value": "2025-01-09",
+   "date": "2025-01-09",
+   "quote": "First paid on: 2025-01-09",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e82f28447268b995",
+   "document_id": "doc-60e622653c6309ae9b3b",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-895209812698",
+   "value": "GJ-2025-0000614",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000614",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

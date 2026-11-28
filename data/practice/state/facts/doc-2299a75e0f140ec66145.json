@@ -1,0 +1,122 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-2299a75e0f140ec66145",
+ "filename": "goods_receipt-28564.html",
+ "sha256": "9abfc4161e5dc3aa4650c4f4571364a7935a06b4f7406b9f3ebfc75b53268fc9",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-452e88a5178b99b6",
+   "document_id": "doc-2299a75e0f140ec66145",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64412",
+   "value": "PO-64412",
+   "date": null,
+   "quote": "Purchase order: PO-64412",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ed3a3faea474a8cc",
+   "document_id": "doc-2299a75e0f140ec66145",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64412",
+   "value": "2025-08-26",
+   "date": "2025-08-26",
+   "quote": "Accepted on: 2025-08-26",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-22dd208f3749f4d4",
+   "document_id": "doc-2299a75e0f140ec66145",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Vexford Security LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64412",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Vexford Security LLC",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dee4b63acb1b9491",
+   "document_id": "doc-2299a75e0f140ec66145",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64412",
+   "value": "services",
+   "date": null,
+   "quote": "Category: services",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c75a07011c3f2197",
+   "document_id": "doc-2299a75e0f140ec66145",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "PO-64412",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Callum E. Northwood (p-00019)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

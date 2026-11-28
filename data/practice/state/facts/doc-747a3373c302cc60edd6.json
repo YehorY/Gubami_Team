@@ -3,10 +3,15 @@
  "document_id": "doc-747a3373c302cc60edd6",
  "filename": "customer_invoice-2.pdf",
  "sha256": "495b8953724c142e09185c239269e6389b922e7d15094f05658dafcb09476e93",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
- "parse_warnings": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "parse_warnings": [
+  "review: Gemini read party 'Anron Manufacturing, Inc.'; the parser did not",
+  "review: Gemini read 2 other fact(s) the parser did not"
+ ],
  "facts": [
   {
    "fact_id": "fact-75257bcb904b84e7",
@@ -116,7 +121,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-c0d68f14cb9c3942",
@@ -355,6 +360,72 @@
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
+  },
+  {
+   "fact_id": "fact-af65258b624dc398",
+   "document_id": "doc-747a3373c302cc60edd6",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "party",
+   "label": "issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-33783",
+   "value": null,
+   "date": null,
+   "quote": "Anron Manufacturing, Inc.",
+   "locator": "llm issuer",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-e89954986ef4653b",
+   "document_id": "doc-747a3373c302cc60edd6",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "address",
+   "label": "address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-33783",
+   "value": "7751 Birch Road",
+   "date": null,
+   "quote": "7751 Birch Road",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-65eacc6c86269938",
+   "document_id": "doc-747a3373c302cc60edd6",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "address",
+   "label": "BILL TO",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-33783",
+   "value": "1487 Bridge Avenue",
+   "date": null,
+   "quote": "1487 Bridge Avenue",
+   "locator": "llm BILL TO",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
   }
  ]
 }

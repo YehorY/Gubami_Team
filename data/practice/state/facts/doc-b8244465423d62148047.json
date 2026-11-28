@@ -3,10 +3,14 @@
  "document_id": "doc-b8244465423d62148047",
  "filename": "payment_confirmation-31348.pdf",
  "sha256": "79f9764b5926e49a908b34a78248f0f831b7caacc083c19666c8edafdc41eb24",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
- "parse_warnings": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "parse_warnings": [
+  "review: Gemini read 3 other fact(s) the parser did not"
+ ],
  "facts": [
   {
    "fact_id": "fact-b49a76e48e4a89f3",
@@ -94,7 +98,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-ccf270cadafb0f9d",
@@ -138,7 +142,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-9899d8d255ed7f0f",
@@ -183,6 +187,72 @@
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
+  },
+  {
+   "fact_id": "fact-0678591876ee5198",
+   "document_id": "doc-b8244465423d62148047",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "amount",
+   "label": "Amount debited",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0396-00052",
+   "value": "12426.79",
+   "date": null,
+   "quote": "USD 12,426.79\nAmount debited",
+   "locator": "llm Amount debited",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-0a0558aab2e37767",
+   "document_id": "doc-b8244465423d62148047",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "address",
+   "label": "Account holder",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0396-00052",
+   "value": "7751 Birch Road Wexcombe",
+   "date": null,
+   "quote": "Account holder Anron Manufacturing, Inc.\n7751 Birch Road\nWexcombe",
+   "locator": "llm Account holder",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-65b8547907e68ed7",
+   "document_id": "doc-b8244465423d62148047",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0028949"
+   ],
+   "kind": "party",
+   "label": "Beneficiary bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0396-00052",
+   "value": "Dunmore Credit Bank",
+   "date": null,
+   "quote": "Beneficiary bank Dunmore Credit Bank",
+   "locator": "llm Beneficiary bank",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
   }
  ]
 }

@@ -1,0 +1,316 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-d39aaf17df6fc9cc362e",
+ "filename": "goods_receipt-15666.html",
+ "sha256": "9049baa9320eec8cc61a71442582fab674f039beb4903b84d69a4a6a01ef78e9",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-935229be43fda0ad",
+   "document_id": "doc-d39aaf17df6fc9cc362e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62762",
+   "value": "PO-62762",
+   "date": null,
+   "quote": "Purchase order: PO-62762",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9034f34604cf97aa",
+   "document_id": "doc-d39aaf17df6fc9cc362e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62762",
+   "value": "2025-05-19",
+   "date": "2025-05-19",
+   "quote": "Accepted on: 2025-05-19",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-09996be25346a963",
+   "document_id": "doc-d39aaf17df6fc9cc362e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Northfield Radiation Electronics Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62762",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Northfield Radiation Electronics Inc",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-13389b76c34bf0fd",
+   "document_id": "doc-d39aaf17df6fc9cc362e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62762",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0505203fe93c26ef",
+   "document_id": "doc-d39aaf17df6fc9cc362e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Dana H. Radton",
+   "person_id": "p-00192",
+   "resolution": "id",
+   "counterparty": "PO-62762",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Dana H. Radton (p-00192)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c9350bbea0cee6cc",
+   "document_id": "doc-d39aaf17df6fc9cc362e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "date",
+   "label": "Stores log entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62762",
+   "value": "2025-05-19",
+   "date": "2025-05-19",
+   "quote": "Stores log entry: 2025-05-19",
+   "locator": "lines 1 row 1 col \"Stores log entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0a4d207db461257c",
+   "document_id": "doc-d39aaf17df6fc9cc362e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "logged_by",
+   "label": "Logged by",
+   "subject_name": "Dana H. Radton",
+   "person_id": "p-00192",
+   "resolution": "id",
+   "counterparty": "PO-62762",
+   "value": null,
+   "date": "2025-05-19",
+   "quote": "2025-05-19 | Dana H. Radton (p-00192) | BAY-24 | Rail | Spares depot",
+   "locator": "lines 1 row 1 col \"Logged by\"",
+   "details": {
+    "Stores log entry": "2025-05-19",
+    "Logged by": "Dana H. Radton (p-00192)",
+    "Bay": "BAY-24",
+    "Carrier": "Rail",
+    "Site": "Spares depot"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4837013addd32bea",
+   "document_id": "doc-d39aaf17df6fc9cc362e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "field",
+   "label": "Bay",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62762",
+   "value": "BAY-24",
+   "date": null,
+   "quote": "Bay: BAY-24",
+   "locator": "lines 1 row 1 col \"Bay\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1987f8cb716c8cf3",
+   "document_id": "doc-d39aaf17df6fc9cc362e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "field",
+   "label": "Carrier",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62762",
+   "value": "Rail",
+   "date": null,
+   "quote": "Carrier: Rail",
+   "locator": "lines 1 row 1 col \"Carrier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bf98512a5142a307",
+   "document_id": "doc-d39aaf17df6fc9cc362e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62762",
+   "value": "Spares depot",
+   "date": null,
+   "quote": "Site: Spares depot",
+   "locator": "lines 1 row 1 col \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-daa3a77b5931d963",
+   "document_id": "doc-d39aaf17df6fc9cc362e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62762",
+   "value": "S00140-04",
+   "date": null,
+   "quote": "S00140-04 | Radiation-tolerant controller Grade 1 | 82 kg",
+   "locator": "lines \"Items logged by stores\" row 1",
+   "details": {
+    "Item": "S00140-04",
+    "Description": "Radiation-tolerant controller Grade 1",
+    "Quantity": "82 kg"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d706b8068938844f",
+   "document_id": "doc-d39aaf17df6fc9cc362e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62762",
+   "value": "S00140-01",
+   "date": null,
+   "quote": "S00140-01 | Wiring harness Series 2 | 31 each",
+   "locator": "lines \"Items logged by stores\" row 2",
+   "details": {
+    "Item": "S00140-01",
+    "Description": "Wiring harness Series 2",
+    "Quantity": "31 each"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7c70a7a9b899a5ee",
+   "document_id": "doc-d39aaf17df6fc9cc362e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-62762",
+   "value": "S00140-03",
+   "date": null,
+   "quote": "S00140-03 | Power converter module Series 4 | 43 each",
+   "locator": "lines \"Items logged by stores\" row 3",
+   "details": {
+    "Item": "S00140-03",
+    "Description": "Power converter module Series 4",
+    "Quantity": "43 each"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

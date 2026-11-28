@@ -1,0 +1,196 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-471741f950397eeca405",
+ "filename": "vendor_change_history-supplier-00021.csv",
+ "sha256": "d88d1548ddf5b8c0a78398c7f96c0fafac987ad1a24887d35f49cabf59d1e28b",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-6715356eedf6557c",
+   "document_id": "doc-471741f950397eeca405",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00021",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8c9bafc06051afdb",
+   "document_id": "doc-471741f950397eeca405",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00021",
+   "value": "supplier-00021",
+   "date": null,
+   "quote": "Supplier ID: supplier-00021",
+   "locator": "header \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a3ca19c0642e053c",
+   "document_id": "doc-471741f950397eeca405",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Yarview Consulting Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00021",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Yarview Consulting Ltd",
+   "locator": "header \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-af5f5bde7265aebe",
+   "document_id": "doc-471741f950397eeca405",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "date",
+   "label": "Onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00021",
+   "value": "2024-03-05",
+   "date": "2024-03-05",
+   "quote": "Onboarded on: 2024-03-05",
+   "locator": "header \"Onboarded on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fb36c36ab79979cf",
+   "document_id": "doc-471741f950397eeca405",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "date",
+   "label": "Effective on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00021",
+   "value": "2025-02-04",
+   "date": "2025-02-04",
+   "quote": "Effective on: 2025-02-04",
+   "locator": "table 1 row 1 col \"Effective on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f0167879c5e4d647",
+   "document_id": "doc-471741f950397eeca405",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "payee_account",
+   "label": "New remittance account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00021",
+   "value": "ACCT-785719231206",
+   "date": null,
+   "quote": "2025-02-04 | ACCT-785719231206 | supplier notified new bank details",
+   "locator": "table 1 row 1 col \"New remittance account\"",
+   "details": {
+    "Effective on": "2025-02-04",
+    "New remittance account": "ACCT-785719231206",
+    "Reason given": "supplier notified new bank details"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6ceea8dd61731a54",
+   "document_id": "doc-471741f950397eeca405",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "field",
+   "label": "Reason given",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00021",
+   "value": "supplier notified new bank details",
+   "date": null,
+   "quote": "Reason given: supplier notified new bank details",
+   "locator": "table 1 row 1 col \"Reason given\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2ee62b8158e02195",
+   "document_id": "doc-471741f950397eeca405",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "line",
+   "label": "Effective on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00021",
+   "value": "2025-02-04",
+   "date": "2025-02-04",
+   "quote": "2025-02-04 | ACCT-785719231206 | supplier notified new bank details",
+   "locator": "table 1 row 1",
+   "details": {
+    "Effective on": "2025-02-04",
+    "New remittance account": "ACCT-785719231206",
+    "Reason given": "supplier notified new bank details"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

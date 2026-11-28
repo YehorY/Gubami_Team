@@ -1,0 +1,144 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-ce5d76cd65faf989f333",
+ "filename": "payee_setup-ACCT-685544530008.html",
+ "sha256": "ffdd0b59504a83be0a7bc6accaaa2856608bc2144d3202de72b6f6c81cee946b",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-e961232c981771f6",
+   "document_id": "doc-ce5d76cd65faf989f333",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-685544530008",
+   "value": "ACCT-685544530008",
+   "date": null,
+   "quote": "Account: ACCT-685544530008",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-54a9dd56e9d2ccf6",
+   "document_id": "doc-ce5d76cd65faf989f333",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "name",
+   "counterparty": "ACCT-685544530008",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Callum E. Northwood",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-311c00cfd4add409",
+   "document_id": "doc-ce5d76cd65faf989f333",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-685544530008",
+   "value": "7454 Quarry Lane; Eastmere",
+   "date": null,
+   "quote": "Address as keyed: 7454 Quarry Lane; Eastmere",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f3d6d89c5af36b83",
+   "document_id": "doc-ce5d76cd65faf989f333",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-685544530008",
+   "value": "payroll bank form",
+   "date": null,
+   "quote": "Set up from: payroll bank form",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4e0adb91bf34b6a1",
+   "document_id": "doc-ce5d76cd65faf989f333",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-685544530008",
+   "value": "2025-01-06",
+   "date": "2025-01-06",
+   "quote": "First paid on: 2025-01-06",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9281491823d78739",
+   "document_id": "doc-ce5d76cd65faf989f333",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-685544530008",
+   "value": "GJ-2025-0000167",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000167",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

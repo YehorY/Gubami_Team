@@ -3,9 +3,11 @@
  "document_id": "doc-beed6c887bd78070395c",
  "filename": "entry_correspondence-14650.html",
  "sha256": "34463a96bd1a6b07c143127e7492d83b146df00a2d3d1b54d0ee758cbffe473e",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
  "parse_warnings": [],
  "facts": [
   {
@@ -179,6 +181,50 @@
     "To": "Mei P. Hartson (p-00169)"
    },
    "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-be528465ba267d22",
+   "document_id": "doc-beed6c887bd78070395c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Requests confirmation that the goods or services for 697613 were received.",
+   "date": "2025-05-14",
+   "quote": "Please confirm the goods or services for 697613 were received so the invoice can be released.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a6f12cda32ef9afb",
+   "document_id": "doc-beed6c887bd78070395c",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Requests confirmation that the goods or services for 893201 were received.",
+   "date": "2025-08-20",
+   "quote": "Please confirm the goods or services for 893201 were received so the invoice can be released.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
    "unverified_quote": false,
    "needs_review": false
   }

@@ -1,0 +1,127 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-6251fea94c646f71c0b2",
+ "filename": "supplier_contract_file-supplier-00023.html",
+ "sha256": "ad2ba5cd1d7e592e72193aadb4ddb6aad0c2e153aa864e8482dd59c529adfc92",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-d355be0e5e0d7c41",
+   "document_id": "doc-6251fea94c646f71c0b2",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0028564",
+    "GJ-2025-0026068"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00023",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ebeee0ef66cea460",
+   "document_id": "doc-6251fea94c646f71c0b2",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0028564",
+    "GJ-2025-0026068"
+   ],
+   "kind": "field",
+   "label": "Party ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00023",
+   "value": "supplier-00023",
+   "date": null,
+   "quote": "Party ID: supplier-00023",
+   "locator": "inline \"Party ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c4d505e800c125bc",
+   "document_id": "doc-6251fea94c646f71c0b2",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0028564",
+    "GJ-2025-0026068"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00023",
+   "value": null,
+   "date": null,
+   "quote": "Party: Anron Manufacturing, Inc.",
+   "locator": "addr \"Anron Manufacturing, Inc.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8d13501c892c10eb",
+   "document_id": "doc-6251fea94c646f71c0b2",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0028564",
+    "GJ-2025-0026068"
+   ],
+   "kind": "address",
+   "label": "Party address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00023",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Party address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "addr \"Anron Manufacturing, Inc.\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3af818795d7040e1",
+   "document_id": "doc-6251fea94c646f71c0b2",
+   "doc_kind": "supplier_contract_file",
+   "entry_ids": [
+    "GJ-2025-0028564",
+    "GJ-2025-0026068"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Vexford Security LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00023",
+   "value": null,
+   "date": null,
+   "quote": "Party: Vexford Security LLC",
+   "locator": "addr \"Vexford Security LLC\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

@@ -3,9 +3,11 @@
  "document_id": "doc-b74ad0b7ab7b3ac2b759",
  "filename": "entry_correspondence-37654.html",
  "sha256": "5edfc1061ec99cacea7b917e8280cf834d2129b5aded0f4080f90304c99d450b",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
  "parse_warnings": [],
  "facts": [
   {
@@ -395,6 +397,138 @@
     "To": "Leslie K. Dunman (p-00115)"
    },
    "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-43619ca41fc65745",
+   "document_id": "doc-b74ad0b7ab7b3ac2b759",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Leslie K. Dunman (p-00115)",
+   "value": "States that claim EC-5331 is approved and will be reimbursed.",
+   "date": "2025-02-03",
+   "quote": "Claim EC-5331 is approved and will be reimbursed in the next run.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f4613f3c6e3beffb",
+   "document_id": "doc-b74ad0b7ab7b3ac2b759",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Leslie K. Dunman (p-00115)",
+   "value": "States that claim EC-5532 is approved and will be reimbursed.",
+   "date": "2025-03-19",
+   "quote": "Claim EC-5532 is approved and will be reimbursed in the next run.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0f754c2a1a7cf4e9",
+   "document_id": "doc-b74ad0b7ab7b3ac2b759",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Leslie K. Dunman (p-00115)",
+   "value": "States that claim EC-6382 is approved and will be reimbursed.",
+   "date": "2025-08-19",
+   "quote": "Claim EC-6382 is approved and will be reimbursed in the next run.",
+   "locator": "msg 3 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7a3fe2fe8b02ca4c",
+   "document_id": "doc-b74ad0b7ab7b3ac2b759",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Leslie K. Dunman (p-00115)",
+   "value": "States that claim EC-6780 is approved and will be reimbursed.",
+   "date": "2025-10-24",
+   "quote": "Claim EC-6780 is approved and will be reimbursed in the next run.",
+   "locator": "msg 4 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f2c8c274df42db4b",
+   "document_id": "doc-b74ad0b7ab7b3ac2b759",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Leslie K. Dunman (p-00115)",
+   "value": "States that claim EC-6806 is approved and will be reimbursed.",
+   "date": "2025-10-29",
+   "quote": "Claim EC-6806 is approved and will be reimbursed in the next run.",
+   "locator": "msg 5 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4c50d74f941ddf43",
+   "document_id": "doc-b74ad0b7ab7b3ac2b759",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0037654"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Leslie K. Dunman (p-00115)",
+   "value": "States that claim EC-7028 is approved and will be reimbursed.",
+   "date": "2025-12-05",
+   "quote": "Claim EC-7028 is approved and will be reimbursed in the next run.",
+   "locator": "msg 6 body",
+   "details": {},
+   "source": "llm",
    "unverified_quote": false,
    "needs_review": false
   }

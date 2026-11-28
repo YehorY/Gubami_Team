@@ -3,10 +3,14 @@
  "document_id": "doc-8f818be65b94edd1e6c8",
  "filename": "payslip-12322.pdf",
  "sha256": "fd66e67a291097718b8abfa8def806e480a6939947c631e8874f7c10f97b897c",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
- "parse_warnings": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "parse_warnings": [
+  "review: Gemini read 2 other fact(s) the parser did not"
+ ],
  "facts": [
   {
    "fact_id": "fact-f7ef58e5aef573d4",
@@ -116,7 +120,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-0bdcc8ba11212a14",
@@ -359,6 +363,50 @@
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
+  },
+  {
+   "fact_id": "fact-a552694c2bff20f1",
+   "document_id": "doc-8f818be65b94edd1e6c8",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "party",
+   "label": "Company",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYSLIP-2025-04-481815",
+   "value": "Anron Manufacturing, Inc.",
+   "date": null,
+   "quote": "Anron Manufacturing, Inc.",
+   "locator": "llm Company",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-e6b070dda6c0f608",
+   "document_id": "doc-8f818be65b94edd1e6c8",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "address",
+   "label": "address",
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-04-481815",
+   "value": "7751 Birch Road",
+   "date": null,
+   "quote": "7751 Birch Road",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
   }
  ]
 }

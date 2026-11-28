@@ -1,0 +1,222 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-242db0e42fc267c1fb0b",
+ "filename": "supplier_invoice-19102.html",
+ "sha256": "d65612b2664b421f4f05e93879a0f9f04996420db8c96760933dcd7cb0adbbd2",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-0df99b34c0f0d817",
+   "document_id": "doc-242db0e42fc267c1fb0b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Holwood Fasteners Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN668569",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Holwood Fasteners Inc",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ad912f5ef10de2c3",
+   "document_id": "doc-242db0e42fc267c1fb0b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN668569",
+   "value": "IN668569",
+   "date": null,
+   "quote": "No.: IN668569",
+   "locator": "inline \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-343801052689c6e8",
+   "document_id": "doc-242db0e42fc267c1fb0b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN668569",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-54142a1638c7b00b",
+   "document_id": "doc-242db0e42fc267c1fb0b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN668569",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e58dc953a39baae3",
+   "document_id": "doc-242db0e42fc267c1fb0b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN668569",
+   "value": "PO-63302",
+   "date": null,
+   "quote": "Purchase order: PO-63302",
+   "locator": "table.kv row \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6392c2ce1212fec9",
+   "document_id": "doc-242db0e42fc267c1fb0b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN668569",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b73f67f7d1f9a86b",
+   "document_id": "doc-242db0e42fc267c1fb0b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN668569",
+   "value": "1315.06",
+   "date": null,
+   "quote": "Total due: USD 1,315.06",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d61a2124050cf2e6",
+   "document_id": "doc-242db0e42fc267c1fb0b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN668569",
+   "value": "S00216-03",
+   "date": null,
+   "quote": "S00216-03 | Hex bolt M10 | 60 box | 21.69 | 1,301.40",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00216-03",
+    "Description": "Hex bolt M10",
+    "Quantity": "60 box",
+    "Unit price": "21.69",
+    "Amount": "1301.40"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-07801c94065470ea",
+   "document_id": "doc-242db0e42fc267c1fb0b",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "IN668569",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 13.66 | 13.66",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "13.66",
+    "Amount": "13.66"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

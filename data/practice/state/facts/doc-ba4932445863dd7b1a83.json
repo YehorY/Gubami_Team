@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-ba4932445863dd7b1a83",
+ "filename": "account_holder-ACCT-419110512976.html",
+ "sha256": "feb3023fc743ad8943685e02afa73466c8bdfa6d0687fae3d1f7565280288ac0",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-fbee6b6b62e4a8c4",
+   "document_id": "doc-ba4932445863dd7b1a83",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-419110512976",
+   "value": "ACCT-419110512976",
+   "date": null,
+   "quote": "Account: ACCT-419110512976",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dcf6492b23f793aa",
+   "document_id": "doc-ba4932445863dd7b1a83",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Estmont Castings Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-419110512976",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Estmont Castings Co",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0da3b8326fc52d1d",
+   "document_id": "doc-ba4932445863dd7b1a83",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-419110512976",
+   "value": "5951 Orchard Lane; Tolland",
+   "date": null,
+   "quote": "Holder address: 5951 Orchard Lane; Tolland",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ef6b12bc466f42b5",
+   "document_id": "doc-ba4932445863dd7b1a83",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-419110512976",
+   "value": "Vexington Bank",
+   "date": null,
+   "quote": "Bank: Vexington Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

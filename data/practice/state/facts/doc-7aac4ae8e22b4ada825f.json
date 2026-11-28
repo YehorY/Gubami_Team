@@ -1,0 +1,216 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-7aac4ae8e22b4ada825f",
+ "filename": "entry_change_history-19345.csv",
+ "sha256": "76e5c03375ca2182b3401ff2c806229658d88b703ce7734e0ac250df7d32ab67",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-acda2a13c4467c1a",
+   "document_id": "doc-7aac4ae8e22b4ada825f",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0019345",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9d85fc99020150b0",
+   "document_id": "doc-7aac4ae8e22b4ada825f",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0019345",
+   "value": "GJ-2025-0019345",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0019345",
+   "locator": "header \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4fdf6ea985b53517",
+   "document_id": "doc-7aac4ae8e22b4ada825f",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "field",
+   "label": "Records",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0019345",
+   "value": "GJ-2025-0019345, p-00178",
+   "date": null,
+   "quote": "Records: GJ-2025-0019345, p-00178",
+   "locator": "header \"Records\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b00e6e0f414867a1",
+   "document_id": "doc-7aac4ae8e22b4ada825f",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "field",
+   "label": "Further changes",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0019345",
+   "value": "no",
+   "date": null,
+   "quote": "Further changes: no",
+   "locator": "header \"Further changes\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ef82de9a46809aa7",
+   "document_id": "doc-7aac4ae8e22b4ada825f",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "field",
+   "label": "HR action",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0019345",
+   "value": "relocation_allowance",
+   "date": null,
+   "quote": "HR action: relocation_allowance",
+   "locator": "table \"HR actions on the employee record\" row 1 col \"HR action\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-984d12770cedaa87",
+   "document_id": "doc-7aac4ae8e22b4ada825f",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "date",
+   "label": "Effective on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0019345",
+   "value": "2025-06-06",
+   "date": "2025-06-06",
+   "quote": "Effective on: 2025-06-06",
+   "locator": "table \"HR actions on the employee record\" row 1 col \"Effective on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bad152b5fe1f0fbc",
+   "document_id": "doc-7aac4ae8e22b4ada825f",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "amount",
+   "label": "Amount",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0019345",
+   "value": "27352.47",
+   "date": null,
+   "quote": "Amount: 27352.47",
+   "locator": "table \"HR actions on the employee record\" row 1 col \"Amount\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e0bfe4ae83045bb9",
+   "document_id": "doc-7aac4ae8e22b4ada825f",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Lucas F. Marlworth",
+   "person_id": "p-00081",
+   "resolution": "id",
+   "counterparty": "GJ-2025-0019345",
+   "value": null,
+   "date": "2025-06-06",
+   "quote": "relocation_allowance | 2025-06-06 | 27352.47 | Lucas F. Marlworth (p-00081) | HR-29793",
+   "locator": "table \"HR actions on the employee record\" row 1 col \"Approved by\"",
+   "details": {
+    "HR action": "relocation_allowance",
+    "Effective on": "2025-06-06",
+    "Amount": "27352.47",
+    "Approved by": "Lucas F. Marlworth (p-00081)",
+    "Reference": "HR-29793"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-62922d8442570923",
+   "document_id": "doc-7aac4ae8e22b4ada825f",
+   "doc_kind": "entry_change_history",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "field",
+   "label": "Reference",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0019345",
+   "value": "HR-29793",
+   "date": null,
+   "quote": "Reference: HR-29793",
+   "locator": "table \"HR actions on the employee record\" row 1 col \"Reference\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

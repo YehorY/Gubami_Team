@@ -1,0 +1,150 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-99c897e1575745000469",
+ "filename": "payee_setup-ACCT-785719231206.html",
+ "sha256": "2564cf0a132234dbce5ccca52c2e01d262941faaf9b83c568bc8b0b4be12326c",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-0321d247a7a6d8d8",
+   "document_id": "doc-99c897e1575745000469",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0028954",
+    "GJ-2025-0028564"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-785719231206",
+   "value": "ACCT-785719231206",
+   "date": null,
+   "quote": "Account: ACCT-785719231206",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d1e264f2db2a4d19",
+   "document_id": "doc-99c897e1575745000469",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0028954",
+    "GJ-2025-0028564"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Maria A. Weswell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-785719231206",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Maria A. Weswell",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d352e569fc3c82d4",
+   "document_id": "doc-99c897e1575745000469",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0028954",
+    "GJ-2025-0028564"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-785719231206",
+   "value": "7454 Quarry Lane; Eastmere",
+   "date": null,
+   "quote": "Address as keyed: 7454 Quarry Lane; Eastmere",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-36fd394e8fea27ad",
+   "document_id": "doc-99c897e1575745000469",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0028954",
+    "GJ-2025-0028564"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-785719231206",
+   "value": "payee setup form",
+   "date": null,
+   "quote": "Set up from: payee setup form",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0951732bee42ad2d",
+   "document_id": "doc-99c897e1575745000469",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0028954",
+    "GJ-2025-0028564"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-785719231206",
+   "value": "2025-02-25",
+   "date": "2025-02-25",
+   "quote": "First paid on: 2025-02-25",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f81070639ae2f2c2",
+   "document_id": "doc-99c897e1575745000469",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0028954",
+    "GJ-2025-0028564"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-785719231206",
+   "value": "GJ-2025-0005679",
+   "date": null,
+   "quote": "First payment: GJ-2025-0005679",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

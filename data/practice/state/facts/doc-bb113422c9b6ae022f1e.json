@@ -1,0 +1,186 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-bb113422c9b6ae022f1e",
+ "filename": "entry_correspondence-33396.html",
+ "sha256": "12fc15b27912f5dbc6d3656651c767930205a3f0b9ad8a7b2d7afb93500f7e55",
+ "llm_pending": true,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-219fa5d5126f3f91",
+   "document_id": "doc-bb113422c9b6ae022f1e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0033396",
+   "value": "GJ-2025-0033396, GJ-2025-0038444, INV-818115, PO-65626, supplier-00055",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0033396, GJ-2025-0038444, INV-818115, PO-65626, supplier-00055",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a5de3c5fefd01b4b",
+   "document_id": "doc-bb113422c9b6ae022f1e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0033396",
+   "value": "2",
+   "date": null,
+   "quote": "Messages found: 2",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b733f7646d7d5955",
+   "document_id": "doc-bb113422c9b6ae022f1e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0033396",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0c84278e570652dd",
+   "document_id": "doc-bb113422c9b6ae022f1e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Lena T. Winley (p-00349)",
+   "value": "Please prioritise PO-61344",
+   "date": "2025-03-11",
+   "quote": "Please prioritise PO-61344 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Please prioritise PO-61344",
+    "At": "2025-03-11T13:19",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Lena T. Winley (p-00349)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-55a19ec5019ed738",
+   "document_id": "doc-bb113422c9b6ae022f1e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Please prioritise PO-61344",
+   "date": "2025-03-11",
+   "quote": "Please prioritise PO-61344 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Please prioritise PO-61344",
+    "At": "2025-03-11T13:19",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Lena T. Winley (p-00349)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dce9936add8ee0e8",
+   "document_id": "doc-bb113422c9b6ae022f1e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Lena T. Winley",
+   "person_id": "p-00349",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Payment status INV-370451",
+   "date": "2025-09-03",
+   "quote": "The supplier is asking when INV-370451 will be paid. Which run is it in?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Payment status INV-370451",
+    "At": "2025-09-03T15:41",
+    "From": "Lena T. Winley (p-00349)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9c2398da766c6a3d",
+   "document_id": "doc-bb113422c9b6ae022f1e",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Lena T. Winley (p-00349)",
+   "value": "Payment status INV-370451",
+   "date": "2025-09-03",
+   "quote": "The supplier is asking when INV-370451 will be paid. Which run is it in?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Payment status INV-370451",
+    "At": "2025-09-03T15:41",
+    "From": "Lena T. Winley (p-00349)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

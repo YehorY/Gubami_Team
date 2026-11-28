@@ -3,10 +3,16 @@
  "document_id": "doc-55f5322560a7ecf1d0dc",
  "filename": "supplier_invoice-35892.pdf",
  "sha256": "90634702d8ca6e5825866fcda4689e7589da5808c7b330ffd2ff39cfa9b263b2",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
- "parse_warnings": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "parse_warnings": [
+  "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 15-16; Gemini did not confirm it",
+  "review: Gemini read party 'Torwick Power Systems Inc'; the parser did not",
+  "review: Gemini read 1 other fact(s) the parser did not"
+ ],
  "facts": [
   {
    "fact_id": "fact-a184c45dd5f057c1",
@@ -195,6 +201,50 @@
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
+  },
+  {
+   "fact_id": "fact-a0acc58a98c7f58c",
+   "document_id": "doc-55f5322560a7ecf1d0dc",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "party",
+   "label": "supplier",
+   "subject_name": "Torwick Power Systems Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65626",
+   "value": null,
+   "date": null,
+   "quote": "Torwick Power Systems Inc",
+   "locator": "llm supplier",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-151f0c023f6a0327",
+   "document_id": "doc-55f5322560a7ecf1d0dc",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0035892"
+   ],
+   "kind": "address",
+   "label": "BILL TO",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65626",
+   "value": "7751 Birch Road Wexcombe REG-13394393",
+   "date": null,
+   "quote": "7751 Birch Road\nWexcombe\nREG-13394393",
+   "locator": "llm BILL TO",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
   }
  ]
 }

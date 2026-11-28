@@ -3,9 +3,191 @@
  "document_id": "doc-c4be350a00a0afe7a4dc",
  "filename": "expense_receipt-5760.1.pdf",
  "sha256": "1158da3a793b978af8e83141b56929560b5112222aa939a53090f06289e107b5",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
- "parse_warnings": [],
- "facts": []
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "parse_warnings": [
+  "review: Gemini read payee_name 'GRANARY KITCHEN'; the parser did not",
+  "review: Gemini read 7 other fact(s) the parser did not"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-b80455ee3304069c",
+   "document_id": "doc-c4be350a00a0afe7a4dc",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "payee_name",
+   "label": null,
+   "subject_name": "GRANARY KITCHEN",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "5760.1",
+   "value": null,
+   "date": null,
+   "quote": "GRANARY KITCHEN",
+   "locator": "llm payee_name",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-d63d29bdb23d075d",
+   "document_id": "doc-c4be350a00a0afe7a4dc",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "5760.1",
+   "value": "102 Foundry Street Tolland",
+   "date": null,
+   "quote": "102 Foundry Street Tolland",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-5155036bacb59804",
+   "document_id": "doc-c4be350a00a0afe7a4dc",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "field",
+   "label": "Receipt No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "5760.1",
+   "value": "R7456106",
+   "date": null,
+   "quote": "Receipt No. R7456106",
+   "locator": "llm Receipt No.",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-81250b8b9321bc20",
+   "document_id": "doc-c4be350a00a0afe7a4dc",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "5760.1",
+   "value": "2025-02-01",
+   "date": "2025-02-01",
+   "quote": "Date February 1, 2025",
+   "locator": "llm Date",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-802a6ff1c476a6e8",
+   "document_id": "doc-c4be350a00a0afe7a4dc",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "field",
+   "label": "Paid by",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "5760.1",
+   "value": "personal card",
+   "date": null,
+   "quote": "Paid by personal card",
+   "locator": "llm Paid by",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-e93bbab3d894e9e1",
+   "document_id": "doc-c4be350a00a0afe7a4dc",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "field",
+   "label": "Meals and entertainment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "5760.1",
+   "value": "49.21",
+   "date": null,
+   "quote": "Meals and entertainment 49.21",
+   "locator": "llm Meals and entertainment",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-529a8cbea7114ec0",
+   "document_id": "doc-c4be350a00a0afe7a4dc",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "field",
+   "label": "Tax",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "5760.1",
+   "value": "2.95",
+   "date": null,
+   "quote": "Tax 2.95",
+   "locator": "llm Tax",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-582073ed10b27504",
+   "document_id": "doc-c4be350a00a0afe7a4dc",
+   "doc_kind": "expense_receipt",
+   "entry_ids": [
+    "GJ-2025-0005760"
+   ],
+   "kind": "amount",
+   "label": "Total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "5760.1",
+   "value": "52.16",
+   "date": null,
+   "quote": "Total USD 52.16",
+   "locator": "llm Total",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": true,
+   "needs_review": true
+  }
+ ]
 }

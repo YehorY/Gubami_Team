@@ -1,0 +1,328 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-9ce0e691094745764fee",
+ "filename": "registry_extract-REG-41148653.html",
+ "sha256": "822e09a0d79092009885e7cc403f63140b62da4219f4f52c3a834f2326866757",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-af4964ce51619b58",
+   "document_id": "doc-9ce0e691094745764fee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Ardoch",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-41148653",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Ardoch",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ae3b9551db4b066c",
+   "document_id": "doc-9ce0e691094745764fee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-41148653",
+   "value": "REG-41148653",
+   "date": null,
+   "quote": "Registration number: REG-41148653",
+   "locator": "inline \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e225d2bf8be1858a",
+   "document_id": "doc-9ce0e691094745764fee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Northfield Radiation Electronics Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-41148653",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Northfield Radiation Electronics Inc",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fef99b9b6b53004b",
+   "document_id": "doc-9ce0e691094745764fee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-41148653",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2b8d0d5fda34c540",
+   "document_id": "doc-9ce0e691094745764fee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-41148653",
+   "value": "State of Ardoch",
+   "date": null,
+   "quote": "Jurisdiction: State of Ardoch",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-97111ee23935a183",
+   "document_id": "doc-9ce0e691094745764fee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-41148653",
+   "value": "1997-04-19",
+   "date": "1997-04-19",
+   "quote": "Incorporated on: April 19, 1997",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ee5290849820e42b",
+   "document_id": "doc-9ce0e691094745764fee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-41148653",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-815d2837d972d2ed",
+   "document_id": "doc-9ce0e691094745764fee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-41148653",
+   "value": "1375 Meadow Avenue; Port Sorrel",
+   "date": null,
+   "quote": "Registered address: 1375 Meadow Avenue; Port Sorrel",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ae80f53a543ac5b0",
+   "document_id": "doc-9ce0e691094745764fee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Quinn A. Garridge",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Northfield Radiation Electronics Inc",
+   "value": "100 percent",
+   "date": "1997-04-19",
+   "quote": "Quinn A. Garridge | 100 percent | April 19, 1997",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Quinn A. Garridge",
+    "Holding": "100 percent",
+    "Since": "1997-04-19"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-84830190f4890074",
+   "document_id": "doc-9ce0e691094745764fee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-41148653",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Shareholders\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f7fe9f6dbdebd3f1",
+   "document_id": "doc-9ce0e691094745764fee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-41148653",
+   "value": "1997-04-19",
+   "date": "1997-04-19",
+   "quote": "Since: April 19, 1997",
+   "locator": "lines \"Shareholders\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-079eb80c8340c7d8",
+   "document_id": "doc-9ce0e691094745764fee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Quinn A. Garridge",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Northfield Radiation Electronics Inc",
+   "value": "director",
+   "date": "1997-04-19",
+   "quote": "Quinn A. Garridge | director | April 19, 1997",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Quinn A. Garridge",
+    "Role": "director",
+    "Appointed on": "1997-04-19"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5c32d0e9771f5c66",
+   "document_id": "doc-9ce0e691094745764fee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-41148653",
+   "value": "director",
+   "date": null,
+   "quote": "Role: director",
+   "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5380c5e8124f0bc1",
+   "document_id": "doc-9ce0e691094745764fee",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-41148653",
+   "value": "1997-04-19",
+   "date": "1997-04-19",
+   "quote": "Appointed on: April 19, 1997",
+   "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

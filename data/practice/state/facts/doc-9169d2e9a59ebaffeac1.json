@@ -3,11 +3,15 @@
  "document_id": "doc-9169d2e9a59ebaffeac1",
  "filename": "wire_instruction-24.pdf",
  "sha256": "a4cf70af68dafe87de39a0d77601c404f2f6183323fedf2ea51f87923efb18b7",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
  "parse_warnings": [
-  "page 1 line 36: joined a wrapped value of 'Purpose'"
+  "page 1 line 36: joined a wrapped value of 'Purpose'",
+  "review: the parser read party 'Dunmore Credit Bank' at page 1 line 23-24; Gemini did not confirm it",
+  "review: Gemini read party 'Marlow National Bank'; the parser did not"
  ],
  "facts": [
   {
@@ -206,7 +210,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-d9160a38f3474539",
@@ -272,7 +276,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-75a04398c01ae691",
@@ -294,7 +298,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-25b06175efcc7aec",
@@ -315,6 +319,28 @@
    "locator": "page 1 line 40",
    "details": {},
    "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d7822cd54b34462d",
+   "document_id": "doc-9169d2e9a59ebaffeac1",
+   "doc_kind": "wire_instruction",
+   "entry_ids": [
+    "GJ-2025-0000024"
+   ],
+   "kind": "party",
+   "label": "Beneficiary bank",
+   "subject_name": "Marlow National Bank",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "WIRE-3591",
+   "value": null,
+   "date": null,
+   "quote": "Beneficiary bank Marlow National Bank",
+   "locator": "llm Beneficiary bank",
+   "details": {},
+   "source": "llm",
    "unverified_quote": false,
    "needs_review": true
   }

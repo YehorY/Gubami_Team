@@ -1,0 +1,144 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-0daf3422a5529b9d8c8d",
+ "filename": "payee_setup-ACCT-810539657485.html",
+ "sha256": "d5c586d913e35e91804ec5473fc1cfe91d245f3a1ca5bbd9caeb7899e9cbda87",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-73e0553525f0a67c",
+   "document_id": "doc-0daf3422a5529b9d8c8d",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-810539657485",
+   "value": "ACCT-810539657485",
+   "date": null,
+   "quote": "Account: ACCT-810539657485",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4047d5718211ff79",
+   "document_id": "doc-0daf3422a5529b9d8c8d",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Varbrook Test Rigs LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-810539657485",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Varbrook Test Rigs LLC",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f29f591a66eea881",
+   "document_id": "doc-0daf3422a5529b9d8c8d",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-810539657485",
+   "value": "4243 Harbor Lane; Dunmore",
+   "date": null,
+   "quote": "Address as keyed: 4243 Harbor Lane; Dunmore",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dccf8851b926697c",
+   "document_id": "doc-0daf3422a5529b9d8c8d",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-810539657485",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e9c0069c7241e707",
+   "document_id": "doc-0daf3422a5529b9d8c8d",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-810539657485",
+   "value": "2025-02-11",
+   "date": "2025-02-11",
+   "quote": "First paid on: 2025-02-11",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d2ceaf1b2001464e",
+   "document_id": "doc-0daf3422a5529b9d8c8d",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-810539657485",
+   "value": "GJ-2025-0004024",
+   "date": null,
+   "quote": "First payment: GJ-2025-0004024",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

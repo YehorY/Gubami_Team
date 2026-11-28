@@ -1,0 +1,266 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-29aac2d1893e920f2533",
+ "filename": "registry_extract-REG-65937907.html",
+ "sha256": "dde659708cbdf4adf4a1822b11266ca83b742241818c3916045c14e172cae498",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-74704124a74e7a7b",
+   "document_id": "doc-29aac2d1893e920f2533",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Ardoch",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-65937907",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Ardoch",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-679693f6c7be37fd",
+   "document_id": "doc-29aac2d1893e920f2533",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-65937907",
+   "value": "REG-65937907",
+   "date": null,
+   "quote": "Registration number: REG-65937907",
+   "locator": "inline \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d375ed902297741a",
+   "document_id": "doc-29aac2d1893e920f2533",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Quorview Staffing Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-65937907",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Quorview Staffing Co",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e566320bf4636465",
+   "document_id": "doc-29aac2d1893e920f2533",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-65937907",
+   "value": "General partnership",
+   "date": null,
+   "quote": "Legal form: General partnership",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2cf63ce33556e560",
+   "document_id": "doc-29aac2d1893e920f2533",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-65937907",
+   "value": "State of Ardoch",
+   "date": null,
+   "quote": "Jurisdiction: State of Ardoch",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e39aa27add1fdd0d",
+   "document_id": "doc-29aac2d1893e920f2533",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-65937907",
+   "value": "2013-11-19",
+   "date": "2013-11-19",
+   "quote": "Incorporated on: November 19, 2013",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ce32530b239f33d2",
+   "document_id": "doc-29aac2d1893e920f2533",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-65937907",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2ba982e8b762c009",
+   "document_id": "doc-29aac2d1893e920f2533",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-65937907",
+   "value": "4032 Linden Lane; Brightwater",
+   "date": null,
+   "quote": "Registered address: 4032 Linden Lane; Brightwater",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1aa21724241a18c3",
+   "document_id": "doc-29aac2d1893e920f2533",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Lena D. Garby",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Quorview Staffing Co",
+   "value": "34 percent",
+   "date": "2013-11-19",
+   "quote": "Lena D. Garby | 34 percent | November 19, 2013",
+   "locator": "lines \"Partners\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Lena D. Garby",
+    "Holding": "34 percent",
+    "Since": "2013-11-19"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0f46a403c167870c",
+   "document_id": "doc-29aac2d1893e920f2533",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Rahul S. Aldby",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Quorview Staffing Co",
+   "value": "33 percent",
+   "date": "2013-11-19",
+   "quote": "Rahul S. Aldby | 33 percent | November 19, 2013",
+   "locator": "lines \"Partners\" row 2 col \"Name\"",
+   "details": {
+    "Name": "Rahul S. Aldby",
+    "Holding": "33 percent",
+    "Since": "2013-11-19"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5c77f21209730be8",
+   "document_id": "doc-29aac2d1893e920f2533",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Riley N. Langford",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Quorview Staffing Co",
+   "value": "33 percent",
+   "date": "2013-11-19",
+   "quote": "Riley N. Langford | 33 percent | November 19, 2013",
+   "locator": "lines \"Partners\" row 3 col \"Name\"",
+   "details": {
+    "Name": "Riley N. Langford",
+    "Holding": "33 percent",
+    "Since": "2013-11-19"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

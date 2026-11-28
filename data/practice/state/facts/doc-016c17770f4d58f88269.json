@@ -1,0 +1,359 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-016c17770f4d58f88269",
+ "filename": "supplier_invoice-28564.pdf",
+ "sha256": "378dad548d066a3121893f3cb9d95eb991029a3371a56119916f2ae87aaf47cc",
+ "llm_pending": true,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-2e59501f8cc80166",
+   "document_id": "doc-016c17770f4d58f88269",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Vexford Security LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R-IN363730",
+   "value": "REG-59153479",
+   "date": null,
+   "quote": "Issuer: Vexford Security LLC (REG-59153479)",
+   "locator": "page 1 line 2 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-51e933f8e5db6846",
+   "document_id": "doc-016c17770f4d58f88269",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R-IN363730",
+   "value": "R-IN363730",
+   "date": null,
+   "quote": "No.: R-IN363730",
+   "locator": "page 1 line 2",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-242309af5684672b",
+   "document_id": "doc-016c17770f4d58f88269",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R-IN363730",
+   "value": "2025-08-24",
+   "date": "2025-08-24",
+   "quote": "Date: August 24, 2025",
+   "locator": "page 1 line 2",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1df2310e7c001ebc",
+   "document_id": "doc-016c17770f4d58f88269",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "party",
+   "label": "BILL TO",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R-IN363730",
+   "value": null,
+   "date": null,
+   "quote": "BILL TO: Anron Manufacturing, Inc.",
+   "locator": "page 1 line 5-6",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-3cc1e5ff960a6d15",
+   "document_id": "doc-016c17770f4d58f88269",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "field",
+   "label": "EXP",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R-IN363730",
+   "value": "Expenses recharged",
+   "date": null,
+   "quote": "EXP: Expenses recharged",
+   "locator": "page 1 line 17",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6c3b4406feaf01b3",
+   "document_id": "doc-016c17770f4d58f88269",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R-IN363730",
+   "value": "1695.40",
+   "date": null,
+   "quote": "Total due: USD 1,695.40",
+   "locator": "page 1 line 20",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-77622dc1a2c553ad",
+   "document_id": "doc-016c17770f4d58f88269",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "field",
+   "label": "PURCHASE ORDER",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R-IN363730",
+   "value": "PO-64412",
+   "date": null,
+   "quote": "PURCHASE ORDER: PO-64412",
+   "locator": "page 1 table 10 row 1 col \"PURCHASE ORDER\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bf92fca12249c50b",
+   "document_id": "doc-016c17770f4d58f88269",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "line",
+   "label": "PURCHASE ORDER",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R-IN363730",
+   "value": "PO-64412",
+   "date": null,
+   "quote": "PO-64412 | ",
+   "locator": "page 1 table 10 row 1",
+   "details": {
+    "PURCHASE ORDER": "PO-64412",
+    "REG-13394393": ""
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-86df8ab9f5c2eec2",
+   "document_id": "doc-016c17770f4d58f88269",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "payment_terms",
+   "label": "PAYMENT TERMS",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R-IN363730",
+   "value": "15 days",
+   "date": null,
+   "quote": "15 days | S00023-02 | Guarding hours | 13 hour | 130.41 | 1,695.33",
+   "locator": "page 1 table 13 row 1 col \"PAYMENT TERMS\"",
+   "details": {
+    "PAYMENT TERMS": "15 days",
+    "ITEM": "S00023-02",
+    "DESCRIPTION": "Guarding hours",
+    "QUANTITY": "13 hour",
+    "UNIT PRICE": "130.41",
+    "AMOUNT": "1695.33"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7569ce0de4733d13",
+   "document_id": "doc-016c17770f4d58f88269",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "field",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R-IN363730",
+   "value": "S00023-02",
+   "date": null,
+   "quote": "ITEM: S00023-02",
+   "locator": "page 1 table 13 row 1 col \"ITEM\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-104f33692f26b549",
+   "document_id": "doc-016c17770f4d58f88269",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "field",
+   "label": "DESCRIPTION",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R-IN363730",
+   "value": "Guarding hours",
+   "date": null,
+   "quote": "DESCRIPTION: Guarding hours",
+   "locator": "page 1 table 13 row 1 col \"DESCRIPTION\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eca976f686086760",
+   "document_id": "doc-016c17770f4d58f88269",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "field",
+   "label": "QUANTITY",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R-IN363730",
+   "value": "13 hour",
+   "date": null,
+   "quote": "QUANTITY: 13 hour",
+   "locator": "page 1 table 13 row 1 col \"QUANTITY\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b4ea139e8c04e298",
+   "document_id": "doc-016c17770f4d58f88269",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "amount",
+   "label": "UNIT PRICE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R-IN363730",
+   "value": "130.41",
+   "date": null,
+   "quote": "UNIT PRICE: 130.41",
+   "locator": "page 1 table 13 row 1 col \"UNIT PRICE\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-be06ea6535dc5b86",
+   "document_id": "doc-016c17770f4d58f88269",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "amount",
+   "label": "AMOUNT",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R-IN363730",
+   "value": "1695.33",
+   "date": null,
+   "quote": "AMOUNT: 1,695.33",
+   "locator": "page 1 table 13 row 1 col \"AMOUNT\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4948c65066df032f",
+   "document_id": "doc-016c17770f4d58f88269",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "line",
+   "label": "PAYMENT TERMS",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "R-IN363730",
+   "value": "15 days",
+   "date": null,
+   "quote": "15 days | S00023-02 | Guarding hours | 13 hour | 130.41 | 1,695.33",
+   "locator": "page 1 table 13 row 1",
+   "details": {
+    "PAYMENT TERMS": "15 days",
+    "ITEM": "S00023-02",
+    "DESCRIPTION": "Guarding hours",
+    "QUANTITY": "13 hour",
+    "UNIT PRICE": "130.41",
+    "AMOUNT": "1695.33"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

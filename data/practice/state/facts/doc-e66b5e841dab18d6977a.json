@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-e66b5e841dab18d6977a",
+ "filename": "account_holder-ACCT-685544530008.html",
+ "sha256": "bf1d64308e1b4c6c2bad2bb2242d779741a60dc19911c5b2fdecba7171d4c531",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-e21df62fe6b3dd25",
+   "document_id": "doc-e66b5e841dab18d6977a",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-685544530008",
+   "value": "ACCT-685544530008",
+   "date": null,
+   "quote": "Account: ACCT-685544530008",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2f820cb46549a1c5",
+   "document_id": "doc-e66b5e841dab18d6977a",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "name",
+   "counterparty": "ACCT-685544530008",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Callum E. Northwood",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fcba293d4f9e26d7",
+   "document_id": "doc-e66b5e841dab18d6977a",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-685544530008",
+   "value": "7454 Quarry Lane; Eastmere",
+   "date": null,
+   "quote": "Holder address: 7454 Quarry Lane; Eastmere",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-489da00204c65025",
+   "document_id": "doc-e66b5e841dab18d6977a",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-685544530008",
+   "value": "Vexington Bank",
+   "date": null,
+   "quote": "Bank: Vexington Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

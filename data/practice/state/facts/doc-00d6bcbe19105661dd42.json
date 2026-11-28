@@ -1,0 +1,372 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-00d6bcbe19105661dd42",
+ "filename": "personnel_file-p-00019.html",
+ "sha256": "4662996d9715418dd6deed27341ac8552687ad2ddd34ac70778f43344ccd9eef",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-51a0dafdd3d18abd",
+   "document_id": "doc-00d6bcbe19105661dd42",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "p-00019",
+   "value": "685615",
+   "date": null,
+   "quote": "Employee number: 685615",
+   "locator": "inline \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-af1dea05b1acd0d2",
+   "document_id": "doc-00d6bcbe19105661dd42",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "employee",
+   "label": "Employee",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "p-00019",
+   "value": null,
+   "date": null,
+   "quote": "Employee: Callum E. Northwood",
+   "locator": "table.kv row \"Employee\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c414a646b24fdf7c",
+   "document_id": "doc-00d6bcbe19105661dd42",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "p-00019",
+   "value": "p-00019",
+   "date": null,
+   "quote": "Person ID: p-00019",
+   "locator": "table.kv row \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f4b4d0e0dcb31ccd",
+   "document_id": "doc-00d6bcbe19105661dd42",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "field",
+   "label": "Title",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "p-00019",
+   "value": "Department manager",
+   "date": null,
+   "quote": "Title: Department manager",
+   "locator": "table.kv row \"Title\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6038cb742b9b4299",
+   "document_id": "doc-00d6bcbe19105661dd42",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "field",
+   "label": "Department",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "p-00019",
+   "value": "Production",
+   "date": null,
+   "quote": "Department: Production",
+   "locator": "table.kv row \"Department\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1cfbfce718c51232",
+   "document_id": "doc-00d6bcbe19105661dd42",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "p-00019",
+   "value": "dept_mgr",
+   "date": null,
+   "quote": "Role: dept_mgr",
+   "locator": "table.kv row \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eac80c2bcd0eb7a4",
+   "document_id": "doc-00d6bcbe19105661dd42",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "p-00019",
+   "value": "Final assembly plant",
+   "date": null,
+   "quote": "Site: Final assembly plant",
+   "locator": "table.kv row \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3548a05f942360e9",
+   "document_id": "doc-00d6bcbe19105661dd42",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "manager",
+   "label": "Manager",
+   "subject_name": "Peter L. Pemmore",
+   "person_id": "p-00005",
+   "resolution": "id",
+   "counterparty": "p-00019",
+   "value": null,
+   "date": null,
+   "quote": "Manager: Peter L. Pemmore (p-00005)",
+   "locator": "table.kv row \"Manager\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2b3895e12d89e4e4",
+   "document_id": "doc-00d6bcbe19105661dd42",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "date",
+   "label": "Hire date",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "p-00019",
+   "value": "2015-05-12",
+   "date": "2015-05-12",
+   "quote": "Hire date: 2015-05-12",
+   "locator": "table.kv row \"Hire date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2240df9727a47891",
+   "document_id": "doc-00d6bcbe19105661dd42",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "amount",
+   "label": "Approval limit",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "p-00019",
+   "value": "10000.00",
+   "date": null,
+   "quote": "Approval limit: 10,000.00",
+   "locator": "table.kv row \"Approval limit\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-46829e54e38a5ea3",
+   "document_id": "doc-00d6bcbe19105661dd42",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "address",
+   "label": "Home address",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "p-00019",
+   "value": "7454 Quarry Lane; Eastmere",
+   "date": null,
+   "quote": "Home address: 7454 Quarry Lane; Eastmere",
+   "locator": "table.kv row \"Home address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-46449b513d509cab",
+   "document_id": "doc-00d6bcbe19105661dd42",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "bank_account",
+   "label": "Payroll account",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "p-00019",
+   "value": "ACCT-685544530008",
+   "date": null,
+   "quote": "Payroll account: ACCT-685544530008",
+   "locator": "table.kv row \"Payroll account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-731b01fad9ec060e",
+   "document_id": "doc-00d6bcbe19105661dd42",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "amount",
+   "label": "Monthly gross pay",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "p-00019",
+   "value": "9815.83",
+   "date": null,
+   "quote": "Monthly gross pay: 9,815.83",
+   "locator": "table.kv row \"Monthly gross pay\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-21f5a226ca97a6ca",
+   "document_id": "doc-00d6bcbe19105661dd42",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "household_contact",
+   "label": "Contact",
+   "subject_name": "Maria A. Weswell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00019",
+   "value": "partner",
+   "date": null,
+   "quote": "Maria A. Weswell | partner | 7454 Quarry Lane; Eastmere",
+   "locator": "lines \"Emergency contacts and household\" row 1 col \"Contact\"",
+   "details": {
+    "Contact": "Maria A. Weswell",
+    "Relationship": "partner",
+    "Address": "7454 Quarry Lane; Eastmere"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-65879d881901c8ba",
+   "document_id": "doc-00d6bcbe19105661dd42",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "field",
+   "label": "Relationship",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00019",
+   "value": "partner",
+   "date": null,
+   "quote": "Relationship: partner",
+   "locator": "lines \"Emergency contacts and household\" row 1 col \"Relationship\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fd44e3e813858378",
+   "document_id": "doc-00d6bcbe19105661dd42",
+   "doc_kind": "personnel_file",
+   "entry_ids": [
+    "GJ-2025-0000167"
+   ],
+   "kind": "address",
+   "label": "Address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00019",
+   "value": "7454 Quarry Lane; Eastmere",
+   "date": null,
+   "quote": "Maria A. Weswell | partner | 7454 Quarry Lane; Eastmere",
+   "locator": "lines \"Emergency contacts and household\" row 1 col \"Address\"",
+   "details": {
+    "Contact": "Maria A. Weswell",
+    "Relationship": "partner",
+    "Address": "7454 Quarry Lane; Eastmere"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

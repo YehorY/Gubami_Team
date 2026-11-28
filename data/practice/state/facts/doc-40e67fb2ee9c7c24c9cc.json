@@ -1,0 +1,104 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-40e67fb2ee9c7c24c9cc",
+ "filename": "account_holder-ACCT-785719231206.html",
+ "sha256": "88aead2c0d1c0bcdc2b745078d18a3bd2b0205ff2268df41c9553042bd11eab4",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-5d370f1a261fe116",
+   "document_id": "doc-40e67fb2ee9c7c24c9cc",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0028954",
+    "GJ-2025-0028564"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-785719231206",
+   "value": "ACCT-785719231206",
+   "date": null,
+   "quote": "Account: ACCT-785719231206",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-91b7d6da7c5c4f0e",
+   "document_id": "doc-40e67fb2ee9c7c24c9cc",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0028954",
+    "GJ-2025-0028564"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Maria A. Weswell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-785719231206",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Maria A. Weswell",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9fe767850a6e0495",
+   "document_id": "doc-40e67fb2ee9c7c24c9cc",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0028954",
+    "GJ-2025-0028564"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-785719231206",
+   "value": "7454 Quarry Lane; Eastmere",
+   "date": null,
+   "quote": "Holder address: 7454 Quarry Lane; Eastmere",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-76aceec1e08d72ed",
+   "document_id": "doc-40e67fb2ee9c7c24c9cc",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0028954",
+    "GJ-2025-0028564"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-785719231206",
+   "value": "Dunmore Credit Bank",
+   "date": null,
+   "quote": "Bank: Dunmore Credit Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

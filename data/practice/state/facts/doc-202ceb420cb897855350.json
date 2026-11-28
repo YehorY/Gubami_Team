@@ -1,0 +1,153 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-202ceb420cb897855350",
+ "filename": "approval_record-25393.html",
+ "sha256": "8ccd249ef52ed9fe4deddc8ca376427e5b78ba12a2aa92c252d8cbaba878912f",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-c1776c7035034617",
+   "document_id": "doc-202ceb420cb897855350",
+   "doc_kind": "approval_record",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0025393",
+   "value": "GJ-2025-0025393",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0025393",
+   "locator": "ref \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a02a172a5c715135",
+   "document_id": "doc-202ceb420cb897855350",
+   "doc_kind": "approval_record",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "date",
+   "label": "Decided on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0025393",
+   "value": "2025-08-18",
+   "date": "2025-08-18",
+   "quote": "Decided on: 2025-08-18",
+   "locator": "cell \"Decided on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9bef44139789f545",
+   "document_id": "doc-202ceb420cb897855350",
+   "doc_kind": "approval_record",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "approved_by",
+   "label": "Approved by",
+   "subject_name": "Morgan T. Fairbrook",
+   "person_id": "p-00156",
+   "resolution": "id",
+   "counterparty": "GJ-2025-0025393",
+   "value": null,
+   "date": null,
+   "quote": "Approved by: Morgan T. Fairbrook (p-00156)",
+   "locator": "div \"Approved by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4993a6167a79a5a1",
+   "document_id": "doc-202ceb420cb897855350",
+   "doc_kind": "approval_record",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0025393",
+   "value": "1",
+   "date": null,
+   "quote": "1 | supplier invoice CR-2025-184339",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "1",
+    "Shown to the approver": "supplier invoice CR-2025-184339"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f084d950c4db7924",
+   "document_id": "doc-202ceb420cb897855350",
+   "doc_kind": "approval_record",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0025393",
+   "value": "2",
+   "date": null,
+   "quote": "2 | purchase order PO-63923",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "2",
+    "Shown to the approver": "purchase order PO-63923"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f8f2ef3427f4ca92",
+   "document_id": "doc-202ceb420cb897855350",
+   "doc_kind": "approval_record",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0025393",
+   "value": "3",
+   "date": null,
+   "quote": "3 | receipt confirmation signed by p-00265",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "3",
+    "Shown to the approver": "receipt confirmation signed by p-00265"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

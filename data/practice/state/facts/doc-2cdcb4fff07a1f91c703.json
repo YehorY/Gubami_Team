@@ -3,9 +3,11 @@
  "document_id": "doc-2cdcb4fff07a1f91c703",
  "filename": "entry_correspondence-511.html",
  "sha256": "a44a460b04ce200dfface1269df17fd75f891932a88391fe63b706c5cdc051ca",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
  "parse_warnings": [],
  "facts": [
   {
@@ -233,6 +235,72 @@
     "To": "Quinn K. Pemworth (p-00073)"
    },
    "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a2087f15924cd347",
+   "document_id": "doc-2cdcb4fff07a1f91c703",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Quinn K. Pemworth (p-00073)",
+   "value": "Asks to confirm if the goods or services for PO-63191 were received.",
+   "date": "2025-06-17",
+   "quote": "Please confirm the goods or services for PO-63191 were received so the invoice can be released.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d7ff6c6dc5cfa720",
+   "document_id": "doc-2cdcb4fff07a1f91c703",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "the supplier",
+   "value": "Asks to prioritise PO-64269 in the next run because the supplier is holding the delivery.",
+   "date": "2025-08-15",
+   "quote": "Please prioritise PO-64269 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-95cb7a076d739072",
+   "document_id": "doc-2cdcb4fff07a1f91c703",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0000511"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "the supplier",
+   "value": "Asks to prioritise PO-64929 in the next run because the supplier is holding the delivery.",
+   "date": "2025-09-22",
+   "quote": "Please prioritise PO-64929 in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 3 body",
+   "details": {},
+   "source": "llm",
    "unverified_quote": false,
    "needs_review": false
   }

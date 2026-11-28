@@ -1,0 +1,278 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-d490f1fefb7cbf2966c2",
+ "filename": "supplier_invoice-15666.html",
+ "sha256": "cc2fad5c187871d7650a5d78db9a278bfd0eda2bacc71e2342e09145321478f9",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-2a8f04056b0c2ecb",
+   "document_id": "doc-d490f1fefb7cbf2966c2",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Northfield Radiation Electronics Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A233490/2",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Northfield Radiation Electronics Inc",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fe3170a728b775f5",
+   "document_id": "doc-d490f1fefb7cbf2966c2",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A233490/2",
+   "value": "A233490/2",
+   "date": null,
+   "quote": "No.: A233490/2",
+   "locator": "inline \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4ab3c0a4d5857a82",
+   "document_id": "doc-d490f1fefb7cbf2966c2",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A233490/2",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f61811fafb198607",
+   "document_id": "doc-d490f1fefb7cbf2966c2",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A233490/2",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9ec0caa91c4b5703",
+   "document_id": "doc-d490f1fefb7cbf2966c2",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A233490/2",
+   "value": "PO-62762",
+   "date": null,
+   "quote": "Purchase order: PO-62762",
+   "locator": "table.kv row \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-29227fec1a22c91e",
+   "document_id": "doc-d490f1fefb7cbf2966c2",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A233490/2",
+   "value": "45 days",
+   "date": null,
+   "quote": "Payment terms: 45 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a6db0833b213ae6e",
+   "document_id": "doc-d490f1fefb7cbf2966c2",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A233490/2",
+   "value": "9246.00",
+   "date": null,
+   "quote": "Total due: USD 9,246.00",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c0435d65f25e649e",
+   "document_id": "doc-d490f1fefb7cbf2966c2",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A233490/2",
+   "value": "S00140-04",
+   "date": null,
+   "quote": "S00140-04 | Radiation-tolerant controller Grade 1 | 82 kg | 71.84 | 5,890.88",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00140-04",
+    "Description": "Radiation-tolerant controller Grade 1",
+    "Quantity": "82 kg",
+    "Unit price": "71.84",
+    "Amount": "5890.88"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-531dd8a34ec492d5",
+   "document_id": "doc-d490f1fefb7cbf2966c2",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A233490/2",
+   "value": "S00140-01",
+   "date": null,
+   "quote": "S00140-01 | Wiring harness Series 2 | 31 each | 64.93 | 2,012.83",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00140-01",
+    "Description": "Wiring harness Series 2",
+    "Quantity": "31 each",
+    "Unit price": "64.93",
+    "Amount": "2012.83"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5c3f5a69a112eefd",
+   "document_id": "doc-d490f1fefb7cbf2966c2",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A233490/2",
+   "value": "S00140-03",
+   "date": null,
+   "quote": "S00140-03 | Power converter module Series 4 | 43 each | 30.58 | 1,314.94",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "S00140-03",
+    "Description": "Power converter module Series 4",
+    "Quantity": "43 each",
+    "Unit price": "30.58",
+    "Amount": "1314.94"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1622c45c37689bfb",
+   "document_id": "doc-d490f1fefb7cbf2966c2",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0015666"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A233490/2",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 27.35 | 27.35",
+   "locator": "lines 1 row 4",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "27.35",
+    "Amount": "27.35"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

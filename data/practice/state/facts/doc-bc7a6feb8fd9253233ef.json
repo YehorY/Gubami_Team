@@ -3,10 +3,14 @@
  "document_id": "doc-bc7a6feb8fd9253233ef",
  "filename": "payment_confirmation-4263.pdf",
  "sha256": "58e4e2278fd74407da5a0fac1871ad0909cba3b975cbba39eff03502e629ca6c",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
- "parse_warnings": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "parse_warnings": [
+  "review: Gemini read 3 other fact(s) the parser did not"
+ ],
  "facts": [
   {
    "fact_id": "fact-1e7da97574f573be",
@@ -94,7 +98,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-0c826c0664357a38",
@@ -138,7 +142,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-b947b36e578ceaf7",
@@ -183,6 +187,72 @@
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
+  },
+  {
+   "fact_id": "fact-7eb383e6155f881d",
+   "document_id": "doc-bc7a6feb8fd9253233ef",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "amount",
+   "label": "Amount debited",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0329-00026",
+   "value": "2487.86",
+   "date": null,
+   "quote": "USD 2,487.86\nAmount debited",
+   "locator": "llm Amount debited",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-5816fecd4b02bfc6",
+   "document_id": "doc-bc7a6feb8fd9253233ef",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0329-00026",
+   "value": "7751 Birch Road Wexcombe",
+   "date": null,
+   "quote": "7751 Birch Road\nWexcombe",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-1ae79446a61e828c",
+   "document_id": "doc-bc7a6feb8fd9253233ef",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0002681"
+   ],
+   "kind": "party",
+   "label": "Beneficiary bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0329-00026",
+   "value": "Brightwater Mutual",
+   "date": null,
+   "quote": "Beneficiary bank Brightwater Mutual",
+   "locator": "llm Beneficiary bank",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
   }
  ]
 }

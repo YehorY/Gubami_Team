@@ -1,0 +1,328 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-220b2147d3dfdb31dfbb",
+ "filename": "registry_extract-REG-56862301.html",
+ "sha256": "2e5fd2ca5be5589cd20c7542a5050bf498a5c1df1bef78a001500b27c7240292",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-32bfc0b693d18cd7",
+   "document_id": "doc-220b2147d3dfdb31dfbb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Tessaly",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-56862301",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Tessaly",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-96d587f4c82ccc79",
+   "document_id": "doc-220b2147d3dfdb31dfbb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-56862301",
+   "value": "REG-56862301",
+   "date": null,
+   "quote": "Registration number: REG-56862301",
+   "locator": "table.kv row \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cca6d08a966750e6",
+   "document_id": "doc-220b2147d3dfdb31dfbb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Varbrook Test Rigs LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-56862301",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Varbrook Test Rigs LLC",
+   "locator": "table.kv row \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5860f188400e30a9",
+   "document_id": "doc-220b2147d3dfdb31dfbb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-56862301",
+   "value": "Limited liability company",
+   "date": null,
+   "quote": "Legal form: Limited liability company",
+   "locator": "table.kv row \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c1d990b491953f43",
+   "document_id": "doc-220b2147d3dfdb31dfbb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-56862301",
+   "value": "State of Tessaly",
+   "date": null,
+   "quote": "Jurisdiction: State of Tessaly",
+   "locator": "table.kv row \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a05db11ca08782e7",
+   "document_id": "doc-220b2147d3dfdb31dfbb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-56862301",
+   "value": "2017-11-28",
+   "date": "2017-11-28",
+   "quote": "Incorporated on: 28 Nov 2017",
+   "locator": "table.kv row \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0ef910df56304026",
+   "document_id": "doc-220b2147d3dfdb31dfbb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-56862301",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "table.kv row \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ca188569d082eb72",
+   "document_id": "doc-220b2147d3dfdb31dfbb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-56862301",
+   "value": "4243 Harbor Lane; Dunmore",
+   "date": null,
+   "quote": "Registered address: 4243 Harbor Lane; Dunmore",
+   "locator": "table.kv row \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7a89144066936506",
+   "document_id": "doc-220b2147d3dfdb31dfbb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Quinn J. Hartman",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Varbrook Test Rigs LLC",
+   "value": "100 percent",
+   "date": "2017-11-28",
+   "quote": "Quinn J. Hartman | 100 percent | 28 Nov 2017",
+   "locator": "lines \"Members\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Quinn J. Hartman",
+    "Holding": "100 percent",
+    "Since": "2017-11-28"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1c7ae8206429f269",
+   "document_id": "doc-220b2147d3dfdb31dfbb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-56862301",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Members\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cddb71c49545e5ad",
+   "document_id": "doc-220b2147d3dfdb31dfbb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-56862301",
+   "value": "2017-11-28",
+   "date": "2017-11-28",
+   "quote": "Since: 28 Nov 2017",
+   "locator": "lines \"Members\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0ca4ef344a60e603",
+   "document_id": "doc-220b2147d3dfdb31dfbb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Quinn J. Hartman",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Varbrook Test Rigs LLC",
+   "value": "manager",
+   "date": "2017-11-28",
+   "quote": "Quinn J. Hartman | manager | 28 Nov 2017",
+   "locator": "lines \"Managers and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Quinn J. Hartman",
+    "Role": "manager",
+    "Appointed on": "2017-11-28"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4e56f1084afe322c",
+   "document_id": "doc-220b2147d3dfdb31dfbb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-56862301",
+   "value": "manager",
+   "date": null,
+   "quote": "Role: manager",
+   "locator": "lines \"Managers and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a81cb610ce38d060",
+   "document_id": "doc-220b2147d3dfdb31dfbb",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-56862301",
+   "value": "2017-11-28",
+   "date": "2017-11-28",
+   "quote": "Appointed on: 28 Nov 2017",
+   "locator": "lines \"Managers and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

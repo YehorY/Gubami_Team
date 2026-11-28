@@ -1,0 +1,464 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-e6428951430d2ecb5e71",
+ "filename": "timesheet-p-00178.csv",
+ "sha256": "e42b0d8655ea732ae7682725cae7f189c7d45c8f4560f8288a3f780fb8498d30",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-f5921e729e294a2f",
+   "document_id": "doc-e6428951430d2ecb5e71",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00178",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-955aa7b386ceafba",
+   "document_id": "doc-e6428951430d2ecb5e71",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Quinn D. Halworth",
+   "person_id": "p-00178",
+   "resolution": "id",
+   "counterparty": "p-00178",
+   "value": "184731",
+   "date": null,
+   "quote": "Employee number: 184731",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ff56b472d61bef65",
+   "document_id": "doc-e6428951430d2ecb5e71",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Quinn D. Halworth",
+   "person_id": "p-00178",
+   "resolution": "id",
+   "counterparty": "p-00178",
+   "value": null,
+   "date": null,
+   "quote": "Name: Quinn D. Halworth",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3130c120ac5988c8",
+   "document_id": "doc-e6428951430d2ecb5e71",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Quinn D. Halworth",
+   "person_id": "p-00178",
+   "resolution": "id",
+   "counterparty": "p-00178",
+   "value": "p-00178",
+   "date": null,
+   "quote": "Person ID: p-00178",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b075bb9d53721cf8",
+   "document_id": "doc-e6428951430d2ecb5e71",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Quinn D. Halworth",
+   "person_id": "p-00178",
+   "resolution": "id",
+   "counterparty": "p-00178",
+   "value": "2025-01",
+   "date": null,
+   "quote": "2025-01 | 160 | 2 | 0 | GJ-2025-0002066",
+   "locator": "table 1 row 1",
+   "details": {
+    "Period": "2025-01",
+    "Regular hours": "160",
+    "Overtime hours": "2",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0002066"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5e260cd9ecc8fe72",
+   "document_id": "doc-e6428951430d2ecb5e71",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Quinn D. Halworth",
+   "person_id": "p-00178",
+   "resolution": "id",
+   "counterparty": "p-00178",
+   "value": "2025-02",
+   "date": null,
+   "quote": "2025-02 | 160 | 11 | 0 | GJ-2025-0005316",
+   "locator": "table 1 row 2",
+   "details": {
+    "Period": "2025-02",
+    "Regular hours": "160",
+    "Overtime hours": "11",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0005316"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1d431b42e34a161c",
+   "document_id": "doc-e6428951430d2ecb5e71",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Quinn D. Halworth",
+   "person_id": "p-00178",
+   "resolution": "id",
+   "counterparty": "p-00178",
+   "value": "2025-03",
+   "date": null,
+   "quote": "2025-03 | 160 | 6 | 1 | GJ-2025-0008492",
+   "locator": "table 1 row 3",
+   "details": {
+    "Period": "2025-03",
+    "Regular hours": "160",
+    "Overtime hours": "6",
+    "Days absent": "1",
+    "Payslip journal": "GJ-2025-0008492"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5e446561e5d19015",
+   "document_id": "doc-e6428951430d2ecb5e71",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Quinn D. Halworth",
+   "person_id": "p-00178",
+   "resolution": "id",
+   "counterparty": "p-00178",
+   "value": "2025-04",
+   "date": null,
+   "quote": "2025-04 | 160 | 1 | 0 | GJ-2025-0012217",
+   "locator": "table 1 row 4",
+   "details": {
+    "Period": "2025-04",
+    "Regular hours": "160",
+    "Overtime hours": "1",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0012217"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e19c8359d1617e79",
+   "document_id": "doc-e6428951430d2ecb5e71",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Quinn D. Halworth",
+   "person_id": "p-00178",
+   "resolution": "id",
+   "counterparty": "p-00178",
+   "value": "2025-05",
+   "date": null,
+   "quote": "2025-05 | 160 | 17 | 0 | GJ-2025-0015722",
+   "locator": "table 1 row 5",
+   "details": {
+    "Period": "2025-05",
+    "Regular hours": "160",
+    "Overtime hours": "17",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0015722"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8e0ec172727ddc1c",
+   "document_id": "doc-e6428951430d2ecb5e71",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Quinn D. Halworth",
+   "person_id": "p-00178",
+   "resolution": "id",
+   "counterparty": "p-00178",
+   "value": "2025-06",
+   "date": null,
+   "quote": "2025-06 | 160 | 1 | 0 | GJ-2025-0019345",
+   "locator": "table 1 row 6",
+   "details": {
+    "Period": "2025-06",
+    "Regular hours": "160",
+    "Overtime hours": "1",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0019345"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a0ba1b36d61f4001",
+   "document_id": "doc-e6428951430d2ecb5e71",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Quinn D. Halworth",
+   "person_id": "p-00178",
+   "resolution": "id",
+   "counterparty": "p-00178",
+   "value": "2025-07",
+   "date": null,
+   "quote": "2025-07 | 160 | 2 | 1 | GJ-2025-0022755",
+   "locator": "table 1 row 7",
+   "details": {
+    "Period": "2025-07",
+    "Regular hours": "160",
+    "Overtime hours": "2",
+    "Days absent": "1",
+    "Payslip journal": "GJ-2025-0022755"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-be153698ec54a421",
+   "document_id": "doc-e6428951430d2ecb5e71",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Quinn D. Halworth",
+   "person_id": "p-00178",
+   "resolution": "id",
+   "counterparty": "p-00178",
+   "value": "2025-08",
+   "date": null,
+   "quote": "2025-08 | 160 | 12 | 2 | GJ-2025-0026111",
+   "locator": "table 1 row 8",
+   "details": {
+    "Period": "2025-08",
+    "Regular hours": "160",
+    "Overtime hours": "12",
+    "Days absent": "2",
+    "Payslip journal": "GJ-2025-0026111"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a22c7bc9ec3987ba",
+   "document_id": "doc-e6428951430d2ecb5e71",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Quinn D. Halworth",
+   "person_id": "p-00178",
+   "resolution": "id",
+   "counterparty": "p-00178",
+   "value": "2025-09",
+   "date": null,
+   "quote": "2025-09 | 160 | 2 | 0 | GJ-2025-0029731",
+   "locator": "table 1 row 9",
+   "details": {
+    "Period": "2025-09",
+    "Regular hours": "160",
+    "Overtime hours": "2",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0029731"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f7d8f837d27317f9",
+   "document_id": "doc-e6428951430d2ecb5e71",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Quinn D. Halworth",
+   "person_id": "p-00178",
+   "resolution": "id",
+   "counterparty": "p-00178",
+   "value": "2025-10",
+   "date": null,
+   "quote": "2025-10 | 160 | 3 | 0 | GJ-2025-0033547",
+   "locator": "table 1 row 10",
+   "details": {
+    "Period": "2025-10",
+    "Regular hours": "160",
+    "Overtime hours": "3",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0033547"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-33c549fada2d57a5",
+   "document_id": "doc-e6428951430d2ecb5e71",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Quinn D. Halworth",
+   "person_id": "p-00178",
+   "resolution": "id",
+   "counterparty": "p-00178",
+   "value": "2025-11",
+   "date": null,
+   "quote": "2025-11 | 160 | 5 | 1 | GJ-2025-0037352",
+   "locator": "table 1 row 11",
+   "details": {
+    "Period": "2025-11",
+    "Regular hours": "160",
+    "Overtime hours": "5",
+    "Days absent": "1",
+    "Payslip journal": "GJ-2025-0037352"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ef116c89ecd4d092",
+   "document_id": "doc-e6428951430d2ecb5e71",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Quinn D. Halworth",
+   "person_id": "p-00178",
+   "resolution": "id",
+   "counterparty": "p-00178",
+   "value": "2025-12",
+   "date": null,
+   "quote": "2025-12 | 160 | 9 | 0 | GJ-2025-0040961",
+   "locator": "table 1 row 12",
+   "details": {
+    "Period": "2025-12",
+    "Regular hours": "160",
+    "Overtime hours": "9",
+    "Days absent": "0",
+    "Payslip journal": "GJ-2025-0040961"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c5079f5812b82e4e",
+   "document_id": "doc-e6428951430d2ecb5e71",
+   "doc_kind": "timesheet",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "line",
+   "label": "Period",
+   "subject_name": "Quinn D. Halworth",
+   "person_id": "p-00178",
+   "resolution": "id",
+   "counterparty": "p-00178",
+   "value": "2026-01",
+   "date": null,
+   "quote": "2026-01 | 160 | 17 | 1 | GJ-2026-0044210",
+   "locator": "table 1 row 13",
+   "details": {
+    "Period": "2026-01",
+    "Regular hours": "160",
+    "Overtime hours": "17",
+    "Days absent": "1",
+    "Payslip journal": "GJ-2026-0044210"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

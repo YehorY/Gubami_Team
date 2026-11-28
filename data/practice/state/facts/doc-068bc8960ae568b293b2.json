@@ -1,0 +1,186 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-068bc8960ae568b293b2",
+ "filename": "entry_correspondence-26068.html",
+ "sha256": "ec7140a153236389aec3d85a36387e4df33a67573e381677fe8aa978a7892915",
+ "llm_pending": true,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-e07fe2c1e11b921a",
+   "document_id": "doc-068bc8960ae568b293b2",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0026068"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0026068",
+   "value": "GJ-2025-0026068, GJ-2025-0028006, IN363730, PO-64412, supplier-00023",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0026068, GJ-2025-0028006, IN363730, PO-64412, supplier-00023",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-61f57d33f8c633a8",
+   "document_id": "doc-068bc8960ae568b293b2",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0026068"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0026068",
+   "value": "2",
+   "date": null,
+   "quote": "Messages found: 2",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-7bd5a3a576a046db",
+   "document_id": "doc-068bc8960ae568b293b2",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0026068"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0026068",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-54599065b24520a2",
+   "document_id": "doc-068bc8960ae568b293b2",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0026068"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Bank details Vexford Security LLC",
+   "date": "2025-02-09",
+   "quote": "The supplier has changed bank. The notice is on the supplier record; please use it for the reissued invoices.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Bank details Vexford Security LLC",
+    "At": "2025-02-09T15:51",
+    "From": "Callum E. Northwood (p-00019)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ae1c0ac94ec727c9",
+   "document_id": "doc-068bc8960ae568b293b2",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0026068"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Callum E. Northwood (p-00019)",
+   "value": "Bank details Vexford Security LLC",
+   "date": "2025-02-09",
+   "quote": "The supplier has changed bank. The notice is on the supplier record; please use it for the reissued invoices.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Bank details Vexford Security LLC",
+    "At": "2025-02-09T15:51",
+    "From": "Callum E. Northwood (p-00019)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-14da3cde2c8fd5a1",
+   "document_id": "doc-068bc8960ae568b293b2",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0026068"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Reissued invoice Vexford Security LLC",
+   "date": "2025-10-30",
+   "quote": "The supplier has reissued an invoice under a new number for the second part of the order. Please process it against the same order.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Reissued invoice Vexford Security LLC",
+    "At": "2025-10-30T17:01",
+    "From": "Callum E. Northwood (p-00019)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6cb0e6cfe4eda90b",
+   "document_id": "doc-068bc8960ae568b293b2",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0026068"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Callum E. Northwood (p-00019)",
+   "value": "Reissued invoice Vexford Security LLC",
+   "date": "2025-10-30",
+   "quote": "The supplier has reissued an invoice under a new number for the second part of the order. Please process it against the same order.",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Reissued invoice Vexford Security LLC",
+    "At": "2025-10-30T17:01",
+    "From": "Callum E. Northwood (p-00019)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

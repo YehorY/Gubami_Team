@@ -1,0 +1,330 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-db0da81f2de774779246",
+ "filename": "goods_receipt-39284.html",
+ "sha256": "2eaaafd30a04d9f1341f95f8440fca29444ae13dbbc7ecbc85cadfdbaf969ea0",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-9469920982f9b161",
+   "document_id": "doc-db0da81f2de774779246",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66501",
+   "value": "PO-66501",
+   "date": null,
+   "quote": "Purchase order: PO-66501",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3724a68e5d3258d9",
+   "document_id": "doc-db0da81f2de774779246",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66501",
+   "value": "2025-12-07",
+   "date": "2025-12-07",
+   "quote": "Accepted on: 2025-12-07",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bfa9519ed5f2998b",
+   "document_id": "doc-db0da81f2de774779246",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Varbrook Test Rigs LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66501",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Varbrook Test Rigs LLC",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-09d558907bdfc059",
+   "document_id": "doc-db0da81f2de774779246",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66501",
+   "value": "equipment",
+   "date": null,
+   "quote": "Category: equipment",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-86e3847acc443a35",
+   "document_id": "doc-db0da81f2de774779246",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Fatima W. Winwick",
+   "person_id": "p-00265",
+   "resolution": "id",
+   "counterparty": "PO-66501",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Fatima W. Winwick (p-00265)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8cca61e82a0fe149",
+   "document_id": "doc-db0da81f2de774779246",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "date",
+   "label": "Stores log entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66501",
+   "value": "2025-12-07",
+   "date": "2025-12-07",
+   "quote": "Stores log entry: 2025-12-07",
+   "locator": "lines 1 row 1 col \"Stores log entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-870bb1890122ad33",
+   "document_id": "doc-db0da81f2de774779246",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "logged_by",
+   "label": "Logged by",
+   "subject_name": "Tara C. Hartwood",
+   "person_id": "p-00155",
+   "resolution": "id",
+   "counterparty": "PO-66501",
+   "value": null,
+   "date": "2025-12-07",
+   "quote": "2025-12-07 | Tara C. Hartwood (p-00155) | BAY-06 | Road | Fabrication plant",
+   "locator": "lines 1 row 1 col \"Logged by\"",
+   "details": {
+    "Stores log entry": "2025-12-07",
+    "Logged by": "Tara C. Hartwood (p-00155)",
+    "Bay": "BAY-06",
+    "Carrier": "Road",
+    "Site": "Fabrication plant"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-50b6172c33736a3a",
+   "document_id": "doc-db0da81f2de774779246",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Bay",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66501",
+   "value": "BAY-06",
+   "date": null,
+   "quote": "Bay: BAY-06",
+   "locator": "lines 1 row 1 col \"Bay\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-28ee23750162a492",
+   "document_id": "doc-db0da81f2de774779246",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Carrier",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66501",
+   "value": "Road",
+   "date": null,
+   "quote": "Carrier: Road",
+   "locator": "lines 1 row 1 col \"Carrier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8dbe8f07209455f9",
+   "document_id": "doc-db0da81f2de774779246",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66501",
+   "value": "Fabrication plant",
+   "date": null,
+   "quote": "Site: Fabrication plant",
+   "locator": "lines 1 row 1 col \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-160811de86558637",
+   "document_id": "doc-db0da81f2de774779246",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66501",
+   "value": "S00035-01",
+   "date": null,
+   "quote": "Item: S00035-01",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Item\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-af256874c976c092",
+   "document_id": "doc-db0da81f2de774779246",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Description",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66501",
+   "value": "Vibration table Type A",
+   "date": null,
+   "quote": "Description: Vibration table Type A",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Description\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5355a8a2bf2e27aa",
+   "document_id": "doc-db0da81f2de774779246",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Quantity",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66501",
+   "value": "2 each",
+   "date": null,
+   "quote": "Quantity: 2 each",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Quantity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e03e8c6515d4314f",
+   "document_id": "doc-db0da81f2de774779246",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66501",
+   "value": "S00035-01",
+   "date": null,
+   "quote": "S00035-01 | Vibration table Type A | 2 each",
+   "locator": "lines \"Items logged by stores\" row 1",
+   "details": {
+    "Item": "S00035-01",
+    "Description": "Vibration table Type A",
+    "Quantity": "2 each"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

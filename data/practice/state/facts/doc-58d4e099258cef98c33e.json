@@ -1,0 +1,222 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-58d4e099258cef98c33e",
+ "filename": "supplier_invoice-5271.html",
+ "sha256": "9ca2b6b05a29539c002ee2d286dcf1a4fc9e1cdac944cbe8a3aa90f348c560a6",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-0488c769f7ffc093",
+   "document_id": "doc-58d4e099258cef98c33e",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Quorview Staffing Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A-2025-680250",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Quorview Staffing Co",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1b1d93440713ac08",
+   "document_id": "doc-58d4e099258cef98c33e",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A-2025-680250",
+   "value": "A-2025-680250",
+   "date": null,
+   "quote": "No.: A-2025-680250",
+   "locator": "inline \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8903f59f7d9cdcfb",
+   "document_id": "doc-58d4e099258cef98c33e",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A-2025-680250",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3f4b8e02adc178f8",
+   "document_id": "doc-58d4e099258cef98c33e",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A-2025-680250",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ae49e00222b08713",
+   "document_id": "doc-58d4e099258cef98c33e",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A-2025-680250",
+   "value": "PO-60733",
+   "date": null,
+   "quote": "Purchase order: PO-60733",
+   "locator": "table.kv row \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-07ff41cfad6f0552",
+   "document_id": "doc-58d4e099258cef98c33e",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A-2025-680250",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a861d21d479f2436",
+   "document_id": "doc-58d4e099258cef98c33e",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A-2025-680250",
+   "value": "18029.45",
+   "date": null,
+   "quote": "Total due: USD 18,029.45",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1f352a73de9201f8",
+   "document_id": "doc-58d4e099258cef98c33e",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A-2025-680250",
+   "value": "S00028-03",
+   "date": null,
+   "quote": "S00028-03 | Temporary technician hours | 377 hour | 47.75 | 18,001.75",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00028-03",
+    "Description": "Temporary technician hours",
+    "Quantity": "377 hour",
+    "Unit price": "47.75",
+    "Amount": "18001.75"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f6b4469523d093cf",
+   "document_id": "doc-58d4e099258cef98c33e",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A-2025-680250",
+   "value": "EXP",
+   "date": null,
+   "quote": "EXP | Expenses recharged | 1 lot | 27.70 | 27.70",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "EXP",
+    "Description": "Expenses recharged",
+    "Quantity": "1 lot",
+    "Unit price": "27.70",
+    "Amount": "27.70"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

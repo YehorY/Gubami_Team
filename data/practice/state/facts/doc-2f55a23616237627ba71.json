@@ -1,0 +1,240 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-2f55a23616237627ba71",
+ "filename": "entry_correspondence-28954.html",
+ "sha256": "954e15e111e52a17c501a9ad07d82f6f178b0ee0ad4ab762a6006390f086b865",
+ "llm_pending": true,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-8ed502d78dd1a857",
+   "document_id": "doc-2f55a23616237627ba71",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0028954",
+   "value": "GJ-2025-0028954, GJ-2025-0034918, A-A791369, PO-64509, supplier-00021",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0028954, GJ-2025-0034918, A-A791369, PO-64509, supplier-00021",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c02efd8186a3c879",
+   "document_id": "doc-2f55a23616237627ba71",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0028954",
+   "value": "3",
+   "date": null,
+   "quote": "Messages found: 3",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ae41eb091d2c8092",
+   "document_id": "doc-2f55a23616237627ba71",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0028954",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1c65db09a63979b3",
+   "document_id": "doc-2f55a23616237627ba71",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Callum E. Northwood (p-00019)",
+   "value": "Receipt confirmation PO-61171",
+   "date": "2025-02-28",
+   "quote": "Please confirm the goods or services for PO-61171 were received so the invoice can be released.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Receipt confirmation PO-61171",
+    "At": "2025-02-28T13:09",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Callum E. Northwood (p-00019)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c879789dd6aaa494",
+   "document_id": "doc-2f55a23616237627ba71",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Receipt confirmation PO-61171",
+   "date": "2025-02-28",
+   "quote": "Please confirm the goods or services for PO-61171 were received so the invoice can be released.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Receipt confirmation PO-61171",
+    "At": "2025-02-28T13:09",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Callum E. Northwood (p-00019)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-74e6266689b2b3b2",
+   "document_id": "doc-2f55a23616237627ba71",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Callum E. Northwood (p-00019)",
+   "value": "Payment status PO-61836",
+   "date": "2025-04-03",
+   "quote": "The supplier is asking when PO-61836 will be paid. Which run is it in?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Payment status PO-61836",
+    "At": "2025-04-03T08:58",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Callum E. Northwood (p-00019)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2b463cabcce8476e",
+   "document_id": "doc-2f55a23616237627ba71",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Payment status PO-61836",
+   "date": "2025-04-03",
+   "quote": "The supplier is asking when PO-61836 will be paid. Which run is it in?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Payment status PO-61836",
+    "At": "2025-04-03T08:58",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Callum E. Northwood (p-00019)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f22e45d9719168e8",
+   "document_id": "doc-2f55a23616237627ba71",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Payment status A697259",
+   "date": "2025-09-26",
+   "quote": "The supplier is asking when A697259 will be paid. Which run is it in?",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Payment status A697259",
+    "At": "2025-09-26T14:08",
+    "From": "Callum E. Northwood (p-00019)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-403fe278130e83da",
+   "document_id": "doc-2f55a23616237627ba71",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Callum E. Northwood (p-00019)",
+   "value": "Payment status A697259",
+   "date": "2025-09-26",
+   "quote": "The supplier is asking when A697259 will be paid. Which run is it in?",
+   "locator": "msg 3",
+   "details": {
+    "Subject": "Payment status A697259",
+    "At": "2025-09-26T14:08",
+    "From": "Callum E. Northwood (p-00019)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

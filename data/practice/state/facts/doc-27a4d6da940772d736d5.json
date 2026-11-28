@@ -3,10 +3,17 @@
  "document_id": "doc-27a4d6da940772d736d5",
  "filename": "contract_file-customer-000389.pdf",
  "sha256": "b7de284435c20a0e4dbd437c5c737063ba29ccbd44903bede767930f20d8ad33",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
- "parse_warnings": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "parse_warnings": [
+  "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 8 party 1; Gemini did not confirm it",
+  "review: Gemini read party 'Mateo Y. Thornley'; the parser did not",
+  "review: Gemini read party 'Nico R. Bradman'; the parser did not",
+  "review: Gemini read 12 other fact(s) the parser did not"
+ ],
  "facts": [
   {
    "fact_id": "fact-b14530113f9c471b",
@@ -98,7 +105,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-1c3fda24d3b2a6fb",
@@ -339,6 +346,328 @@
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
+  },
+  {
+   "fact_id": "fact-b11854684e14c049",
+   "document_id": "doc-27a4d6da940772d736d5",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "party",
+   "label": "Signed for Anron Manufacturing, Inc.",
+   "subject_name": "Mateo Y. Thornley",
+   "person_id": "p-00262",
+   "resolution": "name",
+   "counterparty": "customer-000389",
+   "value": null,
+   "date": null,
+   "quote": "Signed for Anron Manufacturing, Inc. Mateo Y. Thornley",
+   "locator": "llm Signed for Anron Manufacturing, Inc.",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-d77d8e13228bc460",
+   "document_id": "doc-27a4d6da940772d736d5",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "party",
+   "label": "Signed for Monstone Deep Space Mining Corp",
+   "subject_name": "Nico R. Bradman",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000389",
+   "value": null,
+   "date": null,
+   "quote": "Signed for Monstone Deep Space Mining Corp Nico R. Bradman",
+   "locator": "llm Signed for Monstone Deep Space Mining Corp",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-405cc05263fe03b7",
+   "document_id": "doc-27a4d6da940772d736d5",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000389",
+   "value": "7751 Birch Road Wexcombe",
+   "date": null,
+   "quote": "7751 Birch Road\nWexcombe",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-f8416ff827b39f60",
+   "document_id": "doc-27a4d6da940772d736d5",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "field",
+   "label": "REG",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000389",
+   "value": "13394393",
+   "date": null,
+   "quote": "REG-13394393",
+   "locator": "llm REG",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-57c1244e4c8bad08",
+   "document_id": "doc-27a4d6da940772d736d5",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "field",
+   "label": "REFERENCE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000389",
+   "value": "CT-2828",
+   "date": null,
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nCT-2828 advance_billing 2024-09-17 2024-09-17 2025-09-17 189,700.00",
+   "locator": "llm REFERENCE",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-d596b72f1c22ef41",
+   "document_id": "doc-27a4d6da940772d736d5",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "field",
+   "label": "CONTRACT TYPE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000389",
+   "value": "advance_billing",
+   "date": null,
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nCT-2828 advance_billing 2024-09-17 2024-09-17 2025-09-17 189,700.00",
+   "locator": "llm CONTRACT TYPE",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-361b97d844d68d21",
+   "document_id": "doc-27a4d6da940772d736d5",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "date",
+   "label": "SIGNED ON",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000389",
+   "value": "2024-09-17",
+   "date": "2024-09-17",
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nCT-2828 advance_billing 2024-09-17 2024-09-17 2025-09-17 189,700.00",
+   "locator": "llm SIGNED ON",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-3deebc1f336f375e",
+   "document_id": "doc-27a4d6da940772d736d5",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "date",
+   "label": "TERM START",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000389",
+   "value": "2024-09-17",
+   "date": "2024-09-17",
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nCT-2828 advance_billing 2024-09-17 2024-09-17 2025-09-17 189,700.00",
+   "locator": "llm TERM START",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-3f8c8ca09f5692af",
+   "document_id": "doc-27a4d6da940772d736d5",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "date",
+   "label": "TERM END",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000389",
+   "value": "2025-09-17",
+   "date": "2025-09-17",
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nCT-2828 advance_billing 2024-09-17 2024-09-17 2025-09-17 189,700.00",
+   "locator": "llm TERM END",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-7b79cc8a4076970c",
+   "document_id": "doc-27a4d6da940772d736d5",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "amount",
+   "label": "CONTRACT VALUE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000389",
+   "value": "189700.00",
+   "date": null,
+   "quote": "REFERENCE CONTRACT TYPE SIGNED ON TERM START TERM END CONTRACT VALUE\nCT-2828 advance_billing 2024-09-17 2024-09-17 2025-09-17 189,700.00",
+   "locator": "llm CONTRACT VALUE",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-f6ae2b71861f2ca0",
+   "document_id": "doc-27a4d6da940772d736d5",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "field",
+   "label": "Billing",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000389",
+   "value": "in advance of delivery",
+   "date": null,
+   "quote": "Billing in advance of delivery",
+   "locator": "llm Billing",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-72b22cf549e48b83",
+   "document_id": "doc-27a4d6da940772d736d5",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "field",
+   "label": "Delivery",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000389",
+   "value": "within 30 days of invoice",
+   "date": null,
+   "quote": "Delivery within 30 days of invoice",
+   "locator": "llm Delivery",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-719e9f35c0c269a2",
+   "document_id": "doc-27a4d6da940772d736d5",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "field",
+   "label": "Title",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000389",
+   "value": "passes on delivery",
+   "date": null,
+   "quote": "Title passes on delivery",
+   "locator": "llm Title",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-ad034daa6a9241e5",
+   "document_id": "doc-27a4d6da940772d736d5",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0041419",
+    "GJ-2025-0037940"
+   ],
+   "kind": "field",
+   "label": "Cancellation",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000389",
+   "value": "before dispatch with full credit",
+   "date": null,
+   "quote": "Cancellation before dispatch with full credit",
+   "locator": "llm Cancellation",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
   }
  ]
 }

@@ -1,0 +1,244 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-4748ad1e44eaadf34b62",
+ "filename": "supplier_invoice-39284.html",
+ "sha256": "0cf769df3e929a3cea5a33cc0cae10599c39ade15617d9098b9596605b9385d8",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-307d9dfd6c4beafe",
+   "document_id": "doc-4748ad1e44eaadf34b62",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Varbrook Test Rigs LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A524738",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Varbrook Test Rigs LLC",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d0314be9e329d41d",
+   "document_id": "doc-4748ad1e44eaadf34b62",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A524738",
+   "value": "PO-66501",
+   "date": null,
+   "quote": "Purchase order: PO-66501",
+   "locator": "cell \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a81cdbe34c87ef12",
+   "document_id": "doc-4748ad1e44eaadf34b62",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A524738",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "cell \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c31e3c2bfd667526",
+   "document_id": "doc-4748ad1e44eaadf34b62",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A524738",
+   "value": "A524738",
+   "date": null,
+   "quote": "No.: A524738",
+   "locator": "inline \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c18d14e4f4660aa6",
+   "document_id": "doc-4748ad1e44eaadf34b62",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A524738",
+   "value": "2025-12-05",
+   "date": "2025-12-05",
+   "quote": "Date: 2025-12-05",
+   "locator": "inline \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eb0c02b4210dccea",
+   "document_id": "doc-4748ad1e44eaadf34b62",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A524738",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-831e441c32f94244",
+   "document_id": "doc-4748ad1e44eaadf34b62",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A524738",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-484d6a4ece22fa5e",
+   "document_id": "doc-4748ad1e44eaadf34b62",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A524738",
+   "value": "41319.81",
+   "date": null,
+   "quote": "Total due: USD 41,319.81",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-772158ec9de8ca7d",
+   "document_id": "doc-4748ad1e44eaadf34b62",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A524738",
+   "value": "S00035-01",
+   "date": null,
+   "quote": "S00035-01 | Vibration table Type A | 2 each | 20,659.90 | 41,319.80",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00035-01",
+    "Description": "Vibration table Type A",
+    "Quantity": "2 each",
+    "Unit price": "20659.90",
+    "Amount": "41319.80"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9f7f917530cf5e06",
+   "document_id": "doc-4748ad1e44eaadf34b62",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A524738",
+   "value": "DEL",
+   "date": null,
+   "quote": "DEL | Delivery and installation | 1 lot | 0.01 | 0.01",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "DEL",
+    "Description": "Delivery and installation",
+    "Quantity": "1 lot",
+    "Unit price": "0.01",
+    "Amount": "0.01"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

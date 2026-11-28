@@ -1,0 +1,328 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-43075640d6032c8b18b6",
+ "filename": "registry_extract-REG-20263466.html",
+ "sha256": "7bf317c60919c2eb6351f1ca26e9d8c15091eb7c3346d2fc3d438551e34086b0",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-becb8c91ee9642b9",
+   "document_id": "doc-43075640d6032c8b18b6",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Registrar of Companies, State of Brannock",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-20263466",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Registrar of Companies, State of Brannock",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2729534443911c00",
+   "document_id": "doc-43075640d6032c8b18b6",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "field",
+   "label": "Registration number",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-20263466",
+   "value": "REG-20263466",
+   "date": null,
+   "quote": "Registration number: REG-20263466",
+   "locator": "div \"Registration number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d74e371936150434",
+   "document_id": "doc-43075640d6032c8b18b6",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "party",
+   "label": "Entity",
+   "subject_name": "Estmont Castings Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-20263466",
+   "value": null,
+   "date": null,
+   "quote": "Entity: Estmont Castings Co",
+   "locator": "cell \"Entity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a487403132182715",
+   "document_id": "doc-43075640d6032c8b18b6",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "field",
+   "label": "Legal form",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-20263466",
+   "value": "Corporation",
+   "date": null,
+   "quote": "Legal form: Corporation",
+   "locator": "cell \"Legal form\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d670744f02d0a509",
+   "document_id": "doc-43075640d6032c8b18b6",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "field",
+   "label": "Jurisdiction",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-20263466",
+   "value": "State of Brannock",
+   "date": null,
+   "quote": "Jurisdiction: State of Brannock",
+   "locator": "cell \"Jurisdiction\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-23793aeacd5e6caf",
+   "document_id": "doc-43075640d6032c8b18b6",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "date",
+   "label": "Incorporated on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-20263466",
+   "value": "2021-08-02",
+   "date": "2021-08-02",
+   "quote": "Incorporated on: 02 Aug 2021",
+   "locator": "cell \"Incorporated on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f26b50fe52545a75",
+   "document_id": "doc-43075640d6032c8b18b6",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "field",
+   "label": "Status",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-20263466",
+   "value": "active",
+   "date": null,
+   "quote": "Status: active",
+   "locator": "cell \"Status\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-32ceafbc384e3b72",
+   "document_id": "doc-43075640d6032c8b18b6",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "address",
+   "label": "Registered address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-20263466",
+   "value": "5951 Orchard Lane; Tolland",
+   "date": null,
+   "quote": "Registered address: 5951 Orchard Lane; Tolland",
+   "locator": "cell \"Registered address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9dc9ed85499d2818",
+   "document_id": "doc-43075640d6032c8b18b6",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "owner_of",
+   "label": "Name",
+   "subject_name": "Ivan H. Cromwell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Estmont Castings Co",
+   "value": "100 percent",
+   "date": "2021-08-02",
+   "quote": "Ivan H. Cromwell | 100 percent | 02 Aug 2021",
+   "locator": "lines \"Shareholders\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Ivan H. Cromwell",
+    "Holding": "100 percent",
+    "Since": "2021-08-02"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-280c06d2fd997d28",
+   "document_id": "doc-43075640d6032c8b18b6",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "field",
+   "label": "Holding",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-20263466",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Holding: 100 percent",
+   "locator": "lines \"Shareholders\" row 1 col \"Holding\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-eab57390f877abef",
+   "document_id": "doc-43075640d6032c8b18b6",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "date",
+   "label": "Since",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-20263466",
+   "value": "2021-08-02",
+   "date": "2021-08-02",
+   "quote": "Since: 02 Aug 2021",
+   "locator": "lines \"Shareholders\" row 1 col \"Since\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6f472c422816fb0c",
+   "document_id": "doc-43075640d6032c8b18b6",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "director",
+   "label": "Name",
+   "subject_name": "Ivan H. Cromwell",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "Estmont Castings Co",
+   "value": "director",
+   "date": "2021-08-02",
+   "quote": "Ivan H. Cromwell | director | 02 Aug 2021",
+   "locator": "lines \"Directors and officers\" row 1 col \"Name\"",
+   "details": {
+    "Name": "Ivan H. Cromwell",
+    "Role": "director",
+    "Appointed on": "2021-08-02"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b55b7e68677e3dff",
+   "document_id": "doc-43075640d6032c8b18b6",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "field",
+   "label": "Role",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-20263466",
+   "value": "director",
+   "date": null,
+   "quote": "Role: director",
+   "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-195ce8cb947c7f4c",
+   "document_id": "doc-43075640d6032c8b18b6",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "date",
+   "label": "Appointed on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-20263466",
+   "value": "2021-08-02",
+   "date": "2021-08-02",
+   "quote": "Appointed on: 02 Aug 2021",
+   "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

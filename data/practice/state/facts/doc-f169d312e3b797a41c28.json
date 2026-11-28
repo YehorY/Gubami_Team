@@ -3,9 +3,11 @@
  "document_id": "doc-f169d312e3b797a41c28",
  "filename": "entry_correspondence-13887.html",
  "sha256": "f7bec085ff9f537454244a99552a20f01b7a4d108519e1713bad0bb8a95f3692",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
  "parse_warnings": [],
  "facts": [
   {
@@ -287,6 +289,94 @@
     "To": "Omar S. Stockwick (p-00012)"
    },
    "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e81d4c44b1fdc07f",
+   "document_id": "doc-f169d312e3b797a41c28",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "Pellwell Fasteners Ltd",
+   "value": "Requests to prioritise Pellwell Fasteners Ltd in the next run.",
+   "date": "2025-02-04",
+   "quote": "Please prioritise Pellwell Fasteners Ltd in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-07ed1e796fc24ac2",
+   "document_id": "doc-f169d312e3b797a41c28",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "Pellwell Fasteners Ltd",
+   "value": "Requests to prioritise Pellwell Fasteners Ltd in the next run.",
+   "date": "2025-02-07",
+   "quote": "Please prioritise Pellwell Fasteners Ltd in the next run; the supplier is holding the following delivery.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-980c015bdb1281f1",
+   "document_id": "doc-f169d312e3b797a41c28",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Pellwell Fasteners Ltd",
+   "value": "States that no delivery from Pellwell Fasteners Ltd has been booked through stores this month.",
+   "date": "2025-04-18",
+   "quote": "No delivery from Pellwell Fasteners Ltd has been booked through stores this month.",
+   "locator": "msg 3 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d2b760b2c1760596",
+   "document_id": "doc-f169d312e3b797a41c28",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0013887"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "States that the delivery went direct to the line and he signed the receipts himself.",
+   "date": "2025-04-19",
+   "quote": "Delivered direct to the line. I signed the receipts myself.",
+   "locator": "msg 4 body",
+   "details": {},
+   "source": "llm",
    "unverified_quote": false,
    "needs_review": false
   }

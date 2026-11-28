@@ -3,10 +3,14 @@
  "document_id": "doc-0a5488a95c0b82b8c321",
  "filename": "payment_confirmation-6549.pdf",
  "sha256": "9bddc1e3324a4565823327eab5bb1fe7d5e81619aeec63b06d059e955df48a6a",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
- "parse_warnings": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "parse_warnings": [
+  "review: Gemini read 2 other fact(s) the parser did not"
+ ],
  "facts": [
   {
    "fact_id": "fact-59eabb3e93d6b684",
@@ -94,7 +98,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-6558e9b0a17cd1a9",
@@ -138,7 +142,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-bfb5e845f4b41bc2",
@@ -183,6 +187,50 @@
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
+  },
+  {
+   "fact_id": "fact-dd4eb8c7807be215",
+   "document_id": "doc-0a5488a95c0b82b8c321",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "amount",
+   "label": "Amount debited",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0334-00081",
+   "value": "23240.60",
+   "date": null,
+   "quote": "USD 23,240.60 Amount debited",
+   "locator": "llm Amount debited",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-17626ce17250f67b",
+   "document_id": "doc-0a5488a95c0b82b8c321",
+   "doc_kind": "payment_confirmation",
+   "entry_ids": [
+    "GJ-2025-0002936"
+   ],
+   "kind": "address",
+   "label": null,
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYREF-0334-00081",
+   "value": "7751 Birch Road Wexcombe",
+   "date": null,
+   "quote": "7751 Birch Road Wexcombe",
+   "locator": "llm address",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
   }
  ]
 }

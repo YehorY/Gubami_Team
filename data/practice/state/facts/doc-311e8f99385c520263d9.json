@@ -3,9 +3,11 @@
  "document_id": "doc-311e8f99385c520263d9",
  "filename": "registry_extract-REG-66079590.pdf",
  "sha256": "f31806b98c53c01e747eb5f6e505f27ac69ccc3c94a08517de7494a5c2527408",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
  "parse_warnings": [],
  "facts": [
   {
@@ -72,7 +74,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-538df4319efcaaa8",
@@ -230,7 +232,7 @@
    },
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-e8bc53cfe8544c0a",
@@ -300,7 +302,7 @@
    },
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-ea52b842c5f49690",

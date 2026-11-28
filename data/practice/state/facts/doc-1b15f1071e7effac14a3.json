@@ -3,9 +3,11 @@
  "document_id": "doc-1b15f1071e7effac14a3",
  "filename": "entry_correspondence-25081.html",
  "sha256": "8fb05685855cce0c0f98a9c952d8b5ad0088b5694995113e63883e48fab010da",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
  "parse_warnings": [],
  "facts": [
   {
@@ -179,6 +181,50 @@
     "To": "Callum E. Northwood (p-00019)"
    },
    "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b40984dc4764a5a7",
+   "document_id": "doc-1b15f1071e7effac14a3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "The supplier",
+   "value": "States that the supplier is asking when PO-62729 will be paid.",
+   "date": "2025-05-22",
+   "quote": "The supplier is asking when PO-62729 will be paid.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-922f765ee23a7ceb",
+   "document_id": "doc-1b15f1071e7effac14a3",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0025081"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "Callum E. Northwood (p-00019)",
+   "value": "Requests confirmation that the goods or services for PO-64106 were received.",
+   "date": "2025-08-06",
+   "quote": "Please confirm the goods or services for PO-64106 were received so the invoice can be released.",
+   "locator": "msg 2 body",
+   "details": {},
+   "source": "llm",
    "unverified_quote": false,
    "needs_review": false
   }

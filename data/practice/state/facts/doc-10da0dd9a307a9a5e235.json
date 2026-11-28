@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-10da0dd9a307a9a5e235",
+ "filename": "bank_change_history-p-00178.csv",
+ "sha256": "4b8e39beefdb1f8c99bdaa919f8917deb8c0cd919840c9e550ecbd7c050052ee",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-70836b69cfe410e8",
+   "document_id": "doc-10da0dd9a307a9a5e235",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "p-00178",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1c614ed7e10df824",
+   "document_id": "doc-10da0dd9a307a9a5e235",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "field",
+   "label": "Employee number",
+   "subject_name": "Quinn D. Halworth",
+   "person_id": "p-00178",
+   "resolution": "id",
+   "counterparty": "p-00178",
+   "value": "184731",
+   "date": null,
+   "quote": "Employee number: 184731",
+   "locator": "header \"Employee number\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3f9403240ab7e4bc",
+   "document_id": "doc-10da0dd9a307a9a5e235",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "employee",
+   "label": "Name",
+   "subject_name": "Quinn D. Halworth",
+   "person_id": "p-00178",
+   "resolution": "id",
+   "counterparty": "p-00178",
+   "value": null,
+   "date": null,
+   "quote": "Name: Quinn D. Halworth",
+   "locator": "header \"Name\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5a21e2fe099efa57",
+   "document_id": "doc-10da0dd9a307a9a5e235",
+   "doc_kind": "bank_change_history",
+   "entry_ids": [
+    "GJ-2025-0019345"
+   ],
+   "kind": "field",
+   "label": "Person ID",
+   "subject_name": "Quinn D. Halworth",
+   "person_id": "p-00178",
+   "resolution": "id",
+   "counterparty": "p-00178",
+   "value": "p-00178",
+   "date": null,
+   "quote": "Person ID: p-00178",
+   "locator": "header \"Person ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

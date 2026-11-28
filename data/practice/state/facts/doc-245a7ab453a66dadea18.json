@@ -3,11 +3,14 @@
  "document_id": "doc-245a7ab453a66dadea18",
  "filename": "rent_invoice-17.pdf",
  "sha256": "fcb9d8a647c6b7fc4fbed2b1994b5390fbb40af9ac38c8c6007d2428fbca4f77",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
  "parse_warnings": [
-  "page 1 line 17: joined a wrapped value of 'Premises'"
+  "page 1 line 17: joined a wrapped value of 'Premises'",
+  "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 15-16; Gemini did not confirm it"
  ],
  "facts": [
   {

@@ -1,0 +1,166 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-235e1f1a19077700912e",
+ "filename": "ap_voucher-19102.html",
+ "sha256": "5ecaaf7d95a96e99adc135016f5a597435dba52abed0c5afcd447f749e112175",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-5cbe4a6ceeb4a3e4",
+   "document_id": "doc-235e1f1a19077700912e",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0019102",
+   "value": "GJ-2025-0019102",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0019102",
+   "locator": "ref \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-61180737b48076c8",
+   "document_id": "doc-235e1f1a19077700912e",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "date",
+   "label": "Invoice date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0019102",
+   "value": "2025-06-16",
+   "date": "2025-06-16",
+   "quote": "Invoice date: 2025-06-16",
+   "locator": "cell \"Invoice date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d5c0a7d83cecd891",
+   "document_id": "doc-235e1f1a19077700912e",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Holwood Fasteners Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0019102",
+   "value": "supplier-00216",
+   "date": null,
+   "quote": "Supplier: Holwood Fasteners Inc (supplier-00216)",
+   "locator": "cell \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2bc3f58a062aedd0",
+   "document_id": "doc-235e1f1a19077700912e",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "field",
+   "label": "Supplier invoice",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0019102",
+   "value": "IN668569",
+   "date": null,
+   "quote": "Supplier invoice: IN668569",
+   "locator": "cell \"Supplier invoice\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-676982b3701bd406",
+   "document_id": "doc-235e1f1a19077700912e",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0019102",
+   "value": "PO-63302",
+   "date": null,
+   "quote": "Purchase order: PO-63302",
+   "locator": "cell \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-22e6f7bebaed37d6",
+   "document_id": "doc-235e1f1a19077700912e",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "amount",
+   "label": "Invoice amount",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0019102",
+   "value": "1315.06",
+   "date": null,
+   "quote": "Invoice amount: 1,315.06",
+   "locator": "cell \"Invoice amount\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e61b65b2c1fbaf6b",
+   "document_id": "doc-235e1f1a19077700912e",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0019102"
+   ],
+   "kind": "field",
+   "label": "Duplicate check result",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0019102",
+   "value": "clear",
+   "date": null,
+   "quote": "Duplicate check result: clear",
+   "locator": "cell \"Duplicate check result\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

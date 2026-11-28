@@ -1,0 +1,332 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-71a0ce850ea5d4097a77",
+ "filename": "purchase_order-28564.html",
+ "sha256": "c1ed898e2b927edc1abce5e8aac6269e2b6fd3a370c67c08555c6a521a71c4e8",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-fdf460c93349481e",
+   "document_id": "doc-71a0ce850ea5d4097a77",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64412",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc.",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b5b13013f00d4715",
+   "document_id": "doc-71a0ce850ea5d4097a77",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64412",
+   "value": "PO-64412",
+   "date": null,
+   "quote": "No.: PO-64412",
+   "locator": "table.kv row \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f3b8d4770b534e6c",
+   "document_id": "doc-71a0ce850ea5d4097a77",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "date",
+   "label": "Order date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64412",
+   "value": "2025-08-05",
+   "date": "2025-08-05",
+   "quote": "Order date: 2025-08-05",
+   "locator": "table.kv row \"Order date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e66e63475b68f916",
+   "document_id": "doc-71a0ce850ea5d4097a77",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Vexford Security LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64412",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Vexford Security LLC",
+   "locator": "party \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d33bcf977a6e15a2",
+   "document_id": "doc-71a0ce850ea5d4097a77",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "address",
+   "label": "Supplier address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64412",
+   "value": "8780 Linden Lane; Tolland; REG-59153479",
+   "date": null,
+   "quote": "Supplier address: 8780 Linden Lane; Tolland; REG-59153479",
+   "locator": "party \"Supplier\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-df15f4b2dd298804",
+   "document_id": "doc-71a0ce850ea5d4097a77",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "party",
+   "label": "Ship to",
+   "subject_name": "Final assembly plant",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64412",
+   "value": null,
+   "date": null,
+   "quote": "Ship to: Final assembly plant",
+   "locator": "party \"Ship to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3317e46750301331",
+   "document_id": "doc-71a0ce850ea5d4097a77",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "address",
+   "label": "Ship to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64412",
+   "value": "8876 Cooper Street; Kettering Falls",
+   "date": null,
+   "quote": "Ship to address: 8876 Cooper Street; Kettering Falls",
+   "locator": "party \"Ship to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8a0a3ff0c013aa2b",
+   "document_id": "doc-71a0ce850ea5d4097a77",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64412",
+   "value": "supplier-00023",
+   "date": null,
+   "quote": "Supplier ID: supplier-00023",
+   "locator": "table.kv row \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-23d9bc8c843e8ca2",
+   "document_id": "doc-71a0ce850ea5d4097a77",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64412",
+   "value": "services",
+   "date": null,
+   "quote": "Category: services",
+   "locator": "table.kv row \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-43502e48f2d4a709",
+   "document_id": "doc-71a0ce850ea5d4097a77",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "requested_by",
+   "label": "Requested by",
+   "subject_name": "Callum E. Northwood",
+   "person_id": "p-00019",
+   "resolution": "id",
+   "counterparty": "PO-64412",
+   "value": null,
+   "date": null,
+   "quote": "Requested by: Callum E. Northwood (p-00019)",
+   "locator": "table.kv row \"Requested by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1f20a904dd821315",
+   "document_id": "doc-71a0ce850ea5d4097a77",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64412",
+   "value": "15 days",
+   "date": null,
+   "quote": "Payment terms: 15 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-639a95d32d6b47f9",
+   "document_id": "doc-71a0ce850ea5d4097a77",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "amount",
+   "label": "Order total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64412",
+   "value": "1695.40",
+   "date": null,
+   "quote": "Order total: USD 1,695.40",
+   "locator": "table.totals row \"Order total\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-87cf7d49389e0ce4",
+   "document_id": "doc-71a0ce850ea5d4097a77",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64412",
+   "value": "S00023-02",
+   "date": null,
+   "quote": "S00023-02 | Guarding hours | 13 hour | 130.41 | 1,695.33",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00023-02",
+    "Description": "Guarding hours",
+    "Quantity": "13 hour",
+    "Unit price": "130.41",
+    "Amount": "1695.33"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bb01dcb97f654ed9",
+   "document_id": "doc-71a0ce850ea5d4097a77",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0028564"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-64412",
+   "value": "EXP",
+   "date": null,
+   "quote": "EXP | Expenses recharged | 1 lot | 0.07 | 0.07",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "EXP",
+    "Description": "Expenses recharged",
+    "Quantity": "1 lot",
+    "Unit price": "0.07",
+    "Amount": "0.07"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

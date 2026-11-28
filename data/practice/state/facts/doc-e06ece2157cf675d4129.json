@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-e06ece2157cf675d4129",
+ "filename": "account_holder-ACCT-895209812698.html",
+ "sha256": "3ae10f3b16f59f411564fa020dfc4fb85e2d5bcff4e1fbac219be41b193c5b84",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-8c2cc316d00d79ee",
+   "document_id": "doc-e06ece2157cf675d4129",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-895209812698",
+   "value": "ACCT-895209812698",
+   "date": null,
+   "quote": "Account: ACCT-895209812698",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b0be0286f3a93458",
+   "document_id": "doc-e06ece2157cf675d4129",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Quorview Staffing Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-895209812698",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Quorview Staffing Co",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d8696350fdf82e66",
+   "document_id": "doc-e06ece2157cf675d4129",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-895209812698",
+   "value": "4032 Linden Lane; Brightwater",
+   "date": null,
+   "quote": "Holder address: 4032 Linden Lane; Brightwater",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-59d031b3278caf16",
+   "document_id": "doc-e06ece2157cf675d4129",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-895209812698",
+   "value": "Eastmere Savings Bank",
+   "date": null,
+   "quote": "Bank: Eastmere Savings Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

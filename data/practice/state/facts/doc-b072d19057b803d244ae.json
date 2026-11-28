@@ -3,11 +3,15 @@
  "document_id": "doc-b072d19057b803d244ae",
  "filename": "supplier_invoice-14650.pdf",
  "sha256": "b1eb6b6b6237167b70520b9a7c6576eded85f7415ad66e20d5720a17baf4514b",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
  "parse_warnings": [
-  "page 1 line 17: joined a wrapped cell into the row above in table None"
+  "page 1 line 17: joined a wrapped cell into the row above in table None",
+  "review: the parser read party 'Anron Manufacturing, Inc.' at page 1 line 4-5; Gemini did not confirm it",
+  "review: Gemini read 4 other fact(s) the parser did not"
  ],
  "facts": [
   {
@@ -322,6 +326,94 @@
     "AMOUNT": "31321.95"
    },
    "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-b9394f94f00ca880",
+   "document_id": "doc-b072d19057b803d244ae",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "14650",
+   "value": "697613",
+   "date": null,
+   "quote": "No. 697613",
+   "locator": "llm No.",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-69aa36d129d15e57",
+   "document_id": "doc-b072d19057b803d244ae",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "field",
+   "label": "REG",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "14650",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "REG-13394393",
+   "locator": "llm REG",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-8e3c5490c1fbcdc8",
+   "document_id": "doc-b072d19057b803d244ae",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "field",
+   "label": "REG",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "14650",
+   "value": "REG-31070918",
+   "date": null,
+   "quote": "REG-31070918",
+   "locator": "llm REG",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-2ad2d53f09a81128",
+   "document_id": "doc-b072d19057b803d244ae",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0014650"
+   ],
+   "kind": "field",
+   "label": "PURCHASE ORDER",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "14650",
+   "value": "PO-62595",
+   "date": null,
+   "quote": "PURCHASE ORDER PO-62595",
+   "locator": "llm PURCHASE ORDER",
+   "details": {},
+   "source": "llm",
    "unverified_quote": false,
    "needs_review": true
   }

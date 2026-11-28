@@ -1,0 +1,290 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-073c503c34dc7722c9b3",
+ "filename": "goods_receipt-25393.html",
+ "sha256": "aa94fba480a3a157a76111a65d179b54fc6445d06d8b6cd48dee1cd9a92aba95",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-65c6864845ca4f17",
+   "document_id": "doc-073c503c34dc7722c9b3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63923",
+   "value": "PO-63923",
+   "date": null,
+   "quote": "Purchase order: PO-63923",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-818cec16201d22df",
+   "document_id": "doc-073c503c34dc7722c9b3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63923",
+   "value": "2025-06-03",
+   "date": "2025-06-03",
+   "quote": "Accepted on: 2025-06-03",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9a9f695a40b6e59f",
+   "document_id": "doc-073c503c34dc7722c9b3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Estmont Castings Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63923",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Estmont Castings Co",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a676c0ad04b5d6ae",
+   "document_id": "doc-073c503c34dc7722c9b3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63923",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-926a16402404f1df",
+   "document_id": "doc-073c503c34dc7722c9b3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Fatima W. Winwick",
+   "person_id": "p-00265",
+   "resolution": "id",
+   "counterparty": "PO-63923",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Fatima W. Winwick (p-00265)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e69bdab78d23c43d",
+   "document_id": "doc-073c503c34dc7722c9b3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "date",
+   "label": "Stores log entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63923",
+   "value": "2025-06-03",
+   "date": "2025-06-03",
+   "quote": "Stores log entry: 2025-06-03",
+   "locator": "lines 1 row 1 col \"Stores log entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-949de37241577be1",
+   "document_id": "doc-073c503c34dc7722c9b3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "logged_by",
+   "label": "Logged by",
+   "subject_name": "Fatima W. Winwick",
+   "person_id": "p-00265",
+   "resolution": "id",
+   "counterparty": "PO-63923",
+   "value": null,
+   "date": "2025-06-03",
+   "quote": "2025-06-03 | Fatima W. Winwick (p-00265) | BAY-12 | Road | Spares depot",
+   "locator": "lines 1 row 1 col \"Logged by\"",
+   "details": {
+    "Stores log entry": "2025-06-03",
+    "Logged by": "Fatima W. Winwick (p-00265)",
+    "Bay": "BAY-12",
+    "Carrier": "Road",
+    "Site": "Spares depot"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-97daf690d1cd7cc4",
+   "document_id": "doc-073c503c34dc7722c9b3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "field",
+   "label": "Bay",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63923",
+   "value": "BAY-12",
+   "date": null,
+   "quote": "Bay: BAY-12",
+   "locator": "lines 1 row 1 col \"Bay\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bc5fe95056382425",
+   "document_id": "doc-073c503c34dc7722c9b3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "field",
+   "label": "Carrier",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63923",
+   "value": "Road",
+   "date": null,
+   "quote": "Carrier: Road",
+   "locator": "lines 1 row 1 col \"Carrier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1f4eaa793ae5e8ae",
+   "document_id": "doc-073c503c34dc7722c9b3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63923",
+   "value": "Spares depot",
+   "date": null,
+   "quote": "Site: Spares depot",
+   "locator": "lines 1 row 1 col \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c3cd6f0b0929ffab",
+   "document_id": "doc-073c503c34dc7722c9b3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63923",
+   "value": "S00108-02",
+   "date": null,
+   "quote": "S00108-02 | Machined housing blank Series 4 | 5 each",
+   "locator": "lines \"Items logged by stores\" row 1",
+   "details": {
+    "Item": "S00108-02",
+    "Description": "Machined housing blank Series 4",
+    "Quantity": "5 each"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d73b76dce2b8b301",
+   "document_id": "doc-073c503c34dc7722c9b3",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63923",
+   "value": "S00108-01",
+   "date": null,
+   "quote": "S00108-01 | Drill head casting Type B | 68 each",
+   "locator": "lines \"Items logged by stores\" row 2",
+   "details": {
+    "Item": "S00108-01",
+    "Description": "Drill head casting Type B",
+    "Quantity": "68 each"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-5c4f1222070960adf077",
+ "filename": "account_holder-ACCT-810539657485.html",
+ "sha256": "5ef608495943fdcf70be0a896a1912d04a94d5d79bdf4029e1c38641b9f73b41",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-df6239352a1dc47f",
+   "document_id": "doc-5c4f1222070960adf077",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-810539657485",
+   "value": "ACCT-810539657485",
+   "date": null,
+   "quote": "Account: ACCT-810539657485",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6fecfa4b6ef87d03",
+   "document_id": "doc-5c4f1222070960adf077",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Varbrook Test Rigs LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-810539657485",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Varbrook Test Rigs LLC",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-41c6ff459d9990cf",
+   "document_id": "doc-5c4f1222070960adf077",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-810539657485",
+   "value": "4243 Harbor Lane; Dunmore",
+   "date": null,
+   "quote": "Holder address: 4243 Harbor Lane; Dunmore",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e4248892e722f1de",
+   "document_id": "doc-5c4f1222070960adf077",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-810539657485",
+   "value": "Kettering Union Bank",
+   "date": null,
+   "quote": "Bank: Kettering Union Bank",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

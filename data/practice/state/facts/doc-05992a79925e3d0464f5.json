@@ -1,0 +1,194 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-05992a79925e3d0464f5",
+ "filename": "asset_record-39284.html",
+ "sha256": "ebe401120db5244da8cd4f51097464d3ec53fe608c55f211d0f2b493ce67ecd7",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-fea5945247e6389d",
+   "document_id": "doc-05992a79925e3d0464f5",
+   "doc_kind": "asset_record",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66501",
+   "value": "PO-66501",
+   "date": null,
+   "quote": "Purchase order: PO-66501",
+   "locator": "ref \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-56924fd177af0236",
+   "document_id": "doc-05992a79925e3d0464f5",
+   "doc_kind": "asset_record",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Supplier invoice",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66501",
+   "value": "A524738",
+   "date": null,
+   "quote": "Supplier invoice: A524738",
+   "locator": "cell \"Supplier invoice\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5e8f1dd3b5f3462c",
+   "document_id": "doc-05992a79925e3d0464f5",
+   "doc_kind": "asset_record",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Asset",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66501",
+   "value": "FA-0039284",
+   "date": null,
+   "quote": "Asset: FA-0039284",
+   "locator": "lines 1 row 1 col \"Asset\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dfbd0acc50eeb7e7",
+   "document_id": "doc-05992a79925e3d0464f5",
+   "doc_kind": "asset_record",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Serial",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66501",
+   "value": "SN-25485262",
+   "date": null,
+   "quote": "Serial: SN-25485262",
+   "locator": "lines 1 row 1 col \"Serial\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0246b39466eedb77",
+   "document_id": "doc-05992a79925e3d0464f5",
+   "doc_kind": "asset_record",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "date",
+   "label": "In service",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66501",
+   "value": "2025-12-09",
+   "date": "2025-12-09",
+   "quote": "In service: 2025-12-09",
+   "locator": "lines 1 row 1 col \"In service\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2c9c57e36fe2125b",
+   "document_id": "doc-05992a79925e3d0464f5",
+   "doc_kind": "asset_record",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "amount",
+   "label": "Cost",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66501",
+   "value": "41319.81",
+   "date": null,
+   "quote": "Cost: 41,319.81",
+   "locator": "lines 1 row 1 col \"Cost\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3db1e4cecd28776d",
+   "document_id": "doc-05992a79925e3d0464f5",
+   "doc_kind": "asset_record",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "field",
+   "label": "Life (months)",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66501",
+   "value": "120",
+   "date": null,
+   "quote": "Life (months): 120",
+   "locator": "lines 1 row 1 col \"Life (months)\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-710ee7c781b554c6",
+   "document_id": "doc-05992a79925e3d0464f5",
+   "doc_kind": "asset_record",
+   "entry_ids": [
+    "GJ-2025-0039284"
+   ],
+   "kind": "line",
+   "label": "Asset",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-66501",
+   "value": "FA-0039284",
+   "date": "2025-12-09",
+   "quote": "FA-0039284 | SN-25485262 | 2025-12-09 | 41,319.81 | 120",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Asset": "FA-0039284",
+    "Serial": "SN-25485262",
+    "In service": "2025-12-09",
+    "Cost": "41319.81",
+    "Life (months)": "120"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

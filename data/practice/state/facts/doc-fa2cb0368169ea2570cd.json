@@ -1,0 +1,340 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-fa2cb0368169ea2570cd",
+ "filename": "purchase_order-25393.pdf",
+ "sha256": "450b0ebe0207d589043aaa90a0dba6d1ce77d126aa457168c721358fc63b0026",
+ "llm_pending": true,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [
+  "page 1 line 12: no value found for 'SUPPLIER'"
+ ],
+ "facts": [
+  {
+   "fact_id": "fact-bfa93c20c9501026",
+   "document_id": "doc-fa2cb0368169ea2570cd",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63923",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc. (REG-13394393)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cae21b8f9c8031e0",
+   "document_id": "doc-fa2cb0368169ea2570cd",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63923",
+   "value": "PO-63923",
+   "date": null,
+   "quote": "No.: PO-63923",
+   "locator": "page 1 line 4",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-02a6e117fa0de6fa",
+   "document_id": "doc-fa2cb0368169ea2570cd",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "date",
+   "label": "Order date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63923",
+   "value": "2025-05-05",
+   "date": "2025-05-05",
+   "quote": "Order date: 2025-05-05",
+   "locator": "page 1 line 5",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-bfad8b80ee2047b6",
+   "document_id": "doc-fa2cb0368169ea2570cd",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63923",
+   "value": "supplier-00108",
+   "date": null,
+   "quote": "Supplier ID: supplier-00108",
+   "locator": "page 1 line 12",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f02c316878aa0789",
+   "document_id": "doc-fa2cb0368169ea2570cd",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "party",
+   "label": "SHIP TO",
+   "subject_name": "Spares depot",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63923",
+   "value": null,
+   "date": null,
+   "quote": "SHIP TO: Spares depot",
+   "locator": "page 1 line 12-13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-b84c4c0b55bfbed2",
+   "document_id": "doc-fa2cb0368169ea2570cd",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63923",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "page 1 line 13",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f929e446a19e5e8a",
+   "document_id": "doc-fa2cb0368169ea2570cd",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "requested_by",
+   "label": "Requested by",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "name",
+   "counterparty": "PO-63923",
+   "value": null,
+   "date": null,
+   "quote": "Requested by: Omar S. Stockwick",
+   "locator": "page 1 line 14",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-a217865d48f4dbc3",
+   "document_id": "doc-fa2cb0368169ea2570cd",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63923",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "page 1 line 17",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-6ede498c1819943f",
+   "document_id": "doc-fa2cb0368169ea2570cd",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "field",
+   "label": "Delivery terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63923",
+   "value": "CPT buyer site",
+   "date": null,
+   "quote": "Delivery terms: CPT buyer site",
+   "locator": "page 1 line 18",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-08bed368f7d210a5",
+   "document_id": "doc-fa2cb0368169ea2570cd",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "amount",
+   "label": "Order total",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63923",
+   "value": "1445.50",
+   "date": null,
+   "quote": "Order total: USD 1,445.50",
+   "locator": "page 1 line 31",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d8c38f7632426237",
+   "document_id": "doc-fa2cb0368169ea2570cd",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63923",
+   "value": "S00108-02",
+   "date": null,
+   "quote": "S00108-02 | Machined housing blank Series 4 | 5 each | 73.16 | 365.80",
+   "locator": "page 1 table 22 row 1",
+   "details": {
+    "ITEM": "S00108-02",
+    "DESCRIPTION": "Machined housing blank Series 4",
+    "QUANTITY": "5 each",
+    "UNIT PRICE": "73.16",
+    "AMOUNT": "365.80"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-952c5002db47485f",
+   "document_id": "doc-fa2cb0368169ea2570cd",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63923",
+   "value": "S00108-01",
+   "date": null,
+   "quote": "S00108-01 | Drill head casting Type B | 68 each | 14.73 | 1,001.64",
+   "locator": "page 1 table 22 row 2",
+   "details": {
+    "ITEM": "S00108-01",
+    "DESCRIPTION": "Drill head casting Type B",
+    "QUANTITY": "68 each",
+    "UNIT PRICE": "14.73",
+    "AMOUNT": "1001.64"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-0eccc583abea77c9",
+   "document_id": "doc-fa2cb0368169ea2570cd",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "line",
+   "label": "ITEM",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-63923",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 78.06 | 78.06",
+   "locator": "page 1 table 22 row 3",
+   "details": {
+    "ITEM": "FRT",
+    "DESCRIPTION": "Freight and handling",
+    "QUANTITY": "1 lot",
+    "UNIT PRICE": "78.06",
+    "AMOUNT": "78.06"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fde471dd993482bc",
+   "document_id": "doc-fa2cb0368169ea2570cd",
+   "doc_kind": "purchase_order",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "person_mention",
+   "label": null,
+   "subject_name": "Omar S. Stockwick Tolland Wexcombe REG-20263466",
+   "person_id": "p-00012",
+   "resolution": "id_name_mismatch",
+   "counterparty": "PO-63923",
+   "value": null,
+   "date": null,
+   "quote": "Omar S. Stockwick Tolland Wexcombe REG-20263466 (p-00012)",
+   "locator": "text p-00012 #1",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": true
+  }
+ ]
+}

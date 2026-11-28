@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-5921bd7b0e9cca3e3bfa",
+ "filename": "vendor_change_history-supplier-00028.csv",
+ "sha256": "81fe089f1270f980381e31ea70ebb079960a4a1690a3915e347d07b391f1496c",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-4553d71cb6312f30",
+   "document_id": "doc-5921bd7b0e9cca3e3bfa",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "issuer",
+   "label": "Source",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00028",
+   "value": null,
+   "date": null,
+   "quote": "Source: Anron Manufacturing, Inc.",
+   "locator": "header \"Source\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d94dec3f3d5012e5",
+   "document_id": "doc-5921bd7b0e9cca3e3bfa",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "field",
+   "label": "Supplier ID",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00028",
+   "value": "supplier-00028",
+   "date": null,
+   "quote": "Supplier ID: supplier-00028",
+   "locator": "header \"Supplier ID\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e70a7680fc55da20",
+   "document_id": "doc-5921bd7b0e9cca3e3bfa",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Quorview Staffing Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00028",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Quorview Staffing Co",
+   "locator": "header \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3f77ac0ecc43bd14",
+   "document_id": "doc-5921bd7b0e9cca3e3bfa",
+   "doc_kind": "vendor_change_history",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "date",
+   "label": "Onboarded on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "supplier-00028",
+   "value": "2018-06-04",
+   "date": "2018-06-04",
+   "quote": "Onboarded on: 2018-06-04",
+   "locator": "header \"Onboarded on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

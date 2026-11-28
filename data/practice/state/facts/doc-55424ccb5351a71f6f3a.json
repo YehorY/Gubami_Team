@@ -3,9 +3,11 @@
  "document_id": "doc-55424ccb5351a71f6f3a",
  "filename": "entry_correspondence-29907.html",
  "sha256": "1e246e7dee9dbb53745aa68ea376dd953dc48352636ea94b1413d0ee69167e7e",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
  "parse_warnings": [],
  "facts": [
   {
@@ -125,6 +127,28 @@
     "To": "Andre P. Hartwood (p-00108)"
    },
    "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-cf70996e250cc988",
+   "document_id": "doc-55424ccb5351a71f6f3a",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0029907"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Maria S. Thornman",
+   "person_id": "p-00318",
+   "resolution": "id",
+   "counterparty": "Andre P. Hartwood (p-00108)",
+   "value": "Requests to process final pay for Employee 700018.",
+   "date": "2025-07-08",
+   "quote": "Employee 700018 leaves on 2025-07-11. Please process final pay.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
    "unverified_quote": false,
    "needs_review": false
   }

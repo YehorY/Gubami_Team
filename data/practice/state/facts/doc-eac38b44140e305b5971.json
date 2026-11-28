@@ -3,9 +3,11 @@
  "document_id": "doc-eac38b44140e305b5971",
  "filename": "entry_correspondence-27436.html",
  "sha256": "d1a9053f72a3d6d7ca55f8746eedd5580c2838d02f359e600dda2002046e153f",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "messages"
+ ],
  "parse_warnings": [],
  "facts": [
   {
@@ -125,6 +127,28 @@
     "To": "Nora L. Oakford (p-00245)"
    },
    "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-769c4c0d373a5c26",
+   "document_id": "doc-eac38b44140e305b5971",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0027436"
+   ],
+   "kind": "statement",
+   "label": null,
+   "subject_name": "Aisha V. Blackwick",
+   "person_id": "p-00159",
+   "resolution": "id",
+   "counterparty": "The supplier",
+   "value": "States that the supplier is asking when PO-65530 will be paid.",
+   "date": "2025-10-21",
+   "quote": "The supplier is asking when PO-65530 will be paid.",
+   "locator": "msg 1 body",
+   "details": {},
+   "source": "llm",
    "unverified_quote": false,
    "needs_review": false
   }

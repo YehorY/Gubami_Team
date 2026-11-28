@@ -1,0 +1,100 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-72feaa9d31d4df74ece2",
+ "filename": "account_holder-ACCT-589420185340.html",
+ "sha256": "254540faaf843ceb21270bf5453b864cfc59c4215575a77cb529358c79da11c4",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-56fb7a93bf6111fe",
+   "document_id": "doc-72feaa9d31d4df74ece2",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0004828"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-589420185340",
+   "value": "ACCT-589420185340",
+   "date": null,
+   "quote": "Account: ACCT-589420185340",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8e509933b3792662",
+   "document_id": "doc-72feaa9d31d4df74ece2",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0004828"
+   ],
+   "kind": "account_holder",
+   "label": "Account holder",
+   "subject_name": "Iskvard Actuators Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-589420185340",
+   "value": null,
+   "date": null,
+   "quote": "Account holder: Iskvard Actuators Co",
+   "locator": "cell \"Account holder\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-1345f938875f4492",
+   "document_id": "doc-72feaa9d31d4df74ece2",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0004828"
+   ],
+   "kind": "address",
+   "label": "Holder address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-589420185340",
+   "value": "4225 Weaver Street; Tolland",
+   "date": null,
+   "quote": "Holder address: 4225 Weaver Street; Tolland",
+   "locator": "cell \"Holder address\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-36388dd1f544c811",
+   "document_id": "doc-72feaa9d31d4df74ece2",
+   "doc_kind": "account_holder",
+   "entry_ids": [
+    "GJ-2025-0004828"
+   ],
+   "kind": "field",
+   "label": "Bank",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-589420185340",
+   "value": "Brightwater Mutual",
+   "date": null,
+   "quote": "Bank: Brightwater Mutual",
+   "locator": "cell \"Bank\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

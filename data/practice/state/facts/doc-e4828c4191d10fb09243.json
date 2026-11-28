@@ -1,0 +1,144 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-e4828c4191d10fb09243",
+ "filename": "payee_setup-ACCT-812073782727.html",
+ "sha256": "f6d14f961057bc341d5d492055457605bd356b2ab683a2f15c258be4321194d4",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-5fc28e519cf00d0e",
+   "document_id": "doc-e4828c4191d10fb09243",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0026068"
+   ],
+   "kind": "bank_account",
+   "label": "Account",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-812073782727",
+   "value": "ACCT-812073782727",
+   "date": null,
+   "quote": "Account: ACCT-812073782727",
+   "locator": "ref \"Account\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4293fdaf1f58f9fb",
+   "document_id": "doc-e4828c4191d10fb09243",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0026068"
+   ],
+   "kind": "payee_name",
+   "label": "Payee name as keyed",
+   "subject_name": "Vexford Security LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-812073782727",
+   "value": null,
+   "date": null,
+   "quote": "Payee name as keyed: Vexford Security LLC",
+   "locator": "cell \"Payee name as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-aea08140f2339ccb",
+   "document_id": "doc-e4828c4191d10fb09243",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0026068"
+   ],
+   "kind": "address",
+   "label": "Address as keyed",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-812073782727",
+   "value": "8780 Linden Lane; Tolland",
+   "date": null,
+   "quote": "Address as keyed: 8780 Linden Lane; Tolland",
+   "locator": "cell \"Address as keyed\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2fff816c8312372f",
+   "document_id": "doc-e4828c4191d10fb09243",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0026068"
+   ],
+   "kind": "field",
+   "label": "Set up from",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-812073782727",
+   "value": "supplier master",
+   "date": null,
+   "quote": "Set up from: supplier master",
+   "locator": "cell \"Set up from\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-a77137756b33b5cc",
+   "document_id": "doc-e4828c4191d10fb09243",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0026068"
+   ],
+   "kind": "date",
+   "label": "First paid on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-812073782727",
+   "value": "2025-01-07",
+   "date": "2025-01-07",
+   "quote": "First paid on: 2025-01-07",
+   "locator": "cell \"First paid on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4b6b3cb05756c753",
+   "document_id": "doc-e4828c4191d10fb09243",
+   "doc_kind": "payee_setup",
+   "entry_ids": [
+    "GJ-2025-0026068"
+   ],
+   "kind": "field",
+   "label": "First payment",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "ACCT-812073782727",
+   "value": "GJ-2025-0000352",
+   "date": null,
+   "quote": "First payment: GJ-2025-0000352",
+   "locator": "cell \"First payment\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

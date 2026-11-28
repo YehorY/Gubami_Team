@@ -1,0 +1,186 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-e52c54e12d74b0525c9b",
+ "filename": "entry_correspondence-25393.html",
+ "sha256": "f1733e20b8db527eef0322808763a867200d141317a6614f5d133dc9368e00f9",
+ "llm_pending": true,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-93c21ac1d850ccd4",
+   "document_id": "doc-e52c54e12d74b0525c9b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "field",
+   "label": "Mail archive search",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0025393",
+   "value": "GJ-2025-0025393, GJ-2025-0028997, CR-2025-184339, PO-63923, supplier-00108",
+   "date": null,
+   "quote": "Mail archive search: GJ-2025-0025393, GJ-2025-0028997, CR-2025-184339, PO-63923, supplier-00108",
+   "locator": "table.kv row \"Mail archive search\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d23cf046094aa47c",
+   "document_id": "doc-e52c54e12d74b0525c9b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "field",
+   "label": "Messages found",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0025393",
+   "value": "2",
+   "date": null,
+   "quote": "Messages found: 2",
+   "locator": "table.kv row \"Messages found\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2fc224c86a22a891",
+   "document_id": "doc-e52c54e12d74b0525c9b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "field",
+   "label": "Further messages",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0025393",
+   "value": "no",
+   "date": null,
+   "quote": "Further messages: no",
+   "locator": "table.kv row \"Further messages\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-28087cfe5c2649b5",
+   "document_id": "doc-e52c54e12d74b0525c9b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Receipt confirmation PO-65513",
+   "date": "2025-10-20",
+   "quote": "Please confirm the goods or services for PO-65513 were received so the invoice can be released.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Receipt confirmation PO-65513",
+    "At": "2025-10-20T17:33",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fde26a5066d45ebd",
+   "document_id": "doc-e52c54e12d74b0525c9b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Receipt confirmation PO-65513",
+   "date": "2025-10-20",
+   "quote": "Please confirm the goods or services for PO-65513 were received so the invoice can be released.",
+   "locator": "msg 1",
+   "details": {
+    "Subject": "Receipt confirmation PO-65513",
+    "At": "2025-10-20T17:33",
+    "From": "Mei P. Hartson (p-00169)",
+    "To": "Omar S. Stockwick (p-00012)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c8d4e83ac2b56ed9",
+   "document_id": "doc-e52c54e12d74b0525c9b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "sent_message",
+   "label": "From",
+   "subject_name": "Omar S. Stockwick",
+   "person_id": "p-00012",
+   "resolution": "id",
+   "counterparty": "Mei P. Hartson (p-00169)",
+   "value": "Payment status 2025-804457",
+   "date": "2025-10-23",
+   "quote": "The supplier is asking when 2025-804457 will be paid. Which run is it in?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Payment status 2025-804457",
+    "At": "2025-10-23T10:00",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-43fb0a2b5000eb9a",
+   "document_id": "doc-e52c54e12d74b0525c9b",
+   "doc_kind": "entry_correspondence",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "received_message",
+   "label": "To",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "Omar S. Stockwick (p-00012)",
+   "value": "Payment status 2025-804457",
+   "date": "2025-10-23",
+   "quote": "The supplier is asking when 2025-804457 will be paid. Which run is it in?",
+   "locator": "msg 2",
+   "details": {
+    "Subject": "Payment status 2025-804457",
+    "At": "2025-10-23T10:00",
+    "From": "Omar S. Stockwick (p-00012)",
+    "To": "Mei P. Hartson (p-00169)"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

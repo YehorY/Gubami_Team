@@ -1,0 +1,244 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-6e98cff1ccb10fa94bb1",
+ "filename": "supplier_invoice-28954.html",
+ "sha256": "42dea766697061ab2f62134cb254ab199d42bd77630b028fbfcd8e21f6da8933",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-c704981905ce28c3",
+   "document_id": "doc-6e98cff1ccb10fa94bb1",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Yarview Consulting Ltd",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A-A791369",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Yarview Consulting Ltd",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e845a3e8d656d5d4",
+   "document_id": "doc-6e98cff1ccb10fa94bb1",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A-A791369",
+   "value": "A-A791369",
+   "date": null,
+   "quote": "No.: A-A791369",
+   "locator": "table.kv row \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-89d1529609e21d37",
+   "document_id": "doc-6e98cff1ccb10fa94bb1",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "date",
+   "label": "Date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A-A791369",
+   "value": "2025-08-25",
+   "date": "2025-08-25",
+   "quote": "Date: 2025-08-25",
+   "locator": "table.kv row \"Date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dd860fb99349b3cc",
+   "document_id": "doc-6e98cff1ccb10fa94bb1",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A-A791369",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-29aa0698456c596e",
+   "document_id": "doc-6e98cff1ccb10fa94bb1",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A-A791369",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e6769f371984a573",
+   "document_id": "doc-6e98cff1ccb10fa94bb1",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A-A791369",
+   "value": "PO-64509",
+   "date": null,
+   "quote": "Purchase order: PO-64509",
+   "locator": "table.kv row \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-9f74c5a437a5365d",
+   "document_id": "doc-6e98cff1ccb10fa94bb1",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A-A791369",
+   "value": "45 days",
+   "date": null,
+   "quote": "Payment terms: 45 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5e59d42171aa9f54",
+   "document_id": "doc-6e98cff1ccb10fa94bb1",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A-A791369",
+   "value": "3209.41",
+   "date": null,
+   "quote": "Total due: USD 3,209.41",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-45410df3d12a2cc1",
+   "document_id": "doc-6e98cff1ccb10fa94bb1",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A-A791369",
+   "value": "S00021-02",
+   "date": null,
+   "quote": "S00021-02 | Advisory hours | 52 hour | 60.88 | 3,165.76",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00021-02",
+    "Description": "Advisory hours",
+    "Quantity": "52 hour",
+    "Unit price": "60.88",
+    "Amount": "3165.76"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2c1445438c9ac916",
+   "document_id": "doc-6e98cff1ccb10fa94bb1",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0028954"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "A-A791369",
+   "value": "EXP",
+   "date": null,
+   "quote": "EXP | Expenses recharged | 1 lot | 43.65 | 43.65",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "EXP",
+    "Description": "Expenses recharged",
+    "Quantity": "1 lot",
+    "Unit price": "43.65",
+    "Amount": "43.65"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

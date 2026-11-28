@@ -1,0 +1,330 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-d9da7277b6ff1ab7d84e",
+ "filename": "goods_receipt-33396.html",
+ "sha256": "eb8fd1add0a697b93731fd59f097c66ec9e9e7eb9a8b22e32f899979911478a7",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-19abbdad50b1c0b5",
+   "document_id": "doc-d9da7277b6ff1ab7d84e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65626",
+   "value": "PO-65626",
+   "date": null,
+   "quote": "Purchase order: PO-65626",
+   "locator": "kvm \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-2a2a027e0b9e91af",
+   "document_id": "doc-d9da7277b6ff1ab7d84e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "date",
+   "label": "Accepted on",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65626",
+   "value": "2025-10-27",
+   "date": "2025-10-27",
+   "quote": "Accepted on: 2025-10-27",
+   "locator": "kvm \"Accepted on\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4622d07260e3633a",
+   "document_id": "doc-d9da7277b6ff1ab7d84e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Torwick Power Systems Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65626",
+   "value": null,
+   "date": null,
+   "quote": "Supplier: Torwick Power Systems Inc",
+   "locator": "kvm \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c9d996f1af46b4a9",
+   "document_id": "doc-d9da7277b6ff1ab7d84e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "field",
+   "label": "Category",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65626",
+   "value": "goods",
+   "date": null,
+   "quote": "Category: goods",
+   "locator": "kvm \"Category\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e09ca27ead9beaf4",
+   "document_id": "doc-d9da7277b6ff1ab7d84e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "received_by",
+   "label": "Accepted by",
+   "subject_name": "Dana H. Radton",
+   "person_id": "p-00192",
+   "resolution": "id",
+   "counterparty": "PO-65626",
+   "value": null,
+   "date": null,
+   "quote": "Accepted by: Dana H. Radton (p-00192)",
+   "locator": "kvm \"Accepted by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-108518cd2acd45dc",
+   "document_id": "doc-d9da7277b6ff1ab7d84e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "date",
+   "label": "Stores log entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65626",
+   "value": "2025-10-27",
+   "date": "2025-10-27",
+   "quote": "Stores log entry: 2025-10-27",
+   "locator": "lines 1 row 1 col \"Stores log entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-c3ff3221a395fd1d",
+   "document_id": "doc-d9da7277b6ff1ab7d84e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "logged_by",
+   "label": "Logged by",
+   "subject_name": "Dana H. Radton",
+   "person_id": "p-00192",
+   "resolution": "id",
+   "counterparty": "PO-65626",
+   "value": null,
+   "date": "2025-10-27",
+   "quote": "2025-10-27 | Dana H. Radton (p-00192) | BAY-18 | Road | Spares depot",
+   "locator": "lines 1 row 1 col \"Logged by\"",
+   "details": {
+    "Stores log entry": "2025-10-27",
+    "Logged by": "Dana H. Radton (p-00192)",
+    "Bay": "BAY-18",
+    "Carrier": "Road",
+    "Site": "Spares depot"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-b60ad8daafdca4a3",
+   "document_id": "doc-d9da7277b6ff1ab7d84e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "field",
+   "label": "Bay",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65626",
+   "value": "BAY-18",
+   "date": null,
+   "quote": "Bay: BAY-18",
+   "locator": "lines 1 row 1 col \"Bay\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-f0517264c769d540",
+   "document_id": "doc-d9da7277b6ff1ab7d84e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "field",
+   "label": "Carrier",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65626",
+   "value": "Road",
+   "date": null,
+   "quote": "Carrier: Road",
+   "locator": "lines 1 row 1 col \"Carrier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-19ecf897b7c91b81",
+   "document_id": "doc-d9da7277b6ff1ab7d84e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "field",
+   "label": "Site",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65626",
+   "value": "Spares depot",
+   "date": null,
+   "quote": "Site: Spares depot",
+   "locator": "lines 1 row 1 col \"Site\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-95e4ef2099774e5a",
+   "document_id": "doc-d9da7277b6ff1ab7d84e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "field",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65626",
+   "value": "S00055-01",
+   "date": null,
+   "quote": "Item: S00055-01",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Item\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-8066004fa814574f",
+   "document_id": "doc-d9da7277b6ff1ab7d84e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "field",
+   "label": "Description",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65626",
+   "value": "Battery cell pack Standard",
+   "date": null,
+   "quote": "Description: Battery cell pack Standard",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Description\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-fa87bb23884c6aaa",
+   "document_id": "doc-d9da7277b6ff1ab7d84e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "field",
+   "label": "Quantity",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65626",
+   "value": "14 each",
+   "date": null,
+   "quote": "Quantity: 14 each",
+   "locator": "lines \"Items logged by stores\" row 1 col \"Quantity\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5a95566f70f22cfe",
+   "document_id": "doc-d9da7277b6ff1ab7d84e",
+   "doc_kind": "goods_receipt",
+   "entry_ids": [
+    "GJ-2025-0033396"
+   ],
+   "kind": "line",
+   "label": "Items logged by stores",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PO-65626",
+   "value": "S00055-01",
+   "date": null,
+   "quote": "S00055-01 | Battery cell pack Standard | 14 each",
+   "locator": "lines \"Items logged by stores\" row 1",
+   "details": {
+    "Item": "S00055-01",
+    "Description": "Battery cell pack Standard",
+    "Quantity": "14 each"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

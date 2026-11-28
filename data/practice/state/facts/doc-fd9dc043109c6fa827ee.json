@@ -1,0 +1,250 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-fd9dc043109c6fa827ee",
+ "filename": "supplier_invoice-25393.html",
+ "sha256": "a9da79762fd5fbfec02c68bcdd6870bfd542b3e994f8c5824d5f2a594d2c3947",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-98906f2300611020",
+   "document_id": "doc-fd9dc043109c6fa827ee",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Estmont Castings Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CR-2025-184339",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: Estmont Castings Co",
+   "locator": "letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-69aa0c86c15ea6c2",
+   "document_id": "doc-fd9dc043109c6fa827ee",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "field",
+   "label": "No.",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CR-2025-184339",
+   "value": "CR-2025-184339",
+   "date": null,
+   "quote": "No.: CR-2025-184339",
+   "locator": "inline \"No.\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-e8a80d911eb885ed",
+   "document_id": "doc-fd9dc043109c6fa827ee",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "party",
+   "label": "Bill to",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CR-2025-184339",
+   "value": null,
+   "date": null,
+   "quote": "Bill to: Anron Manufacturing, Inc.",
+   "locator": "party \"Bill to\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ad355736924314ef",
+   "document_id": "doc-fd9dc043109c6fa827ee",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "address",
+   "label": "Bill to address",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CR-2025-184339",
+   "value": "7751 Birch Road; Wexcombe; REG-13394393",
+   "date": null,
+   "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
+   "locator": "party \"Bill to\" address",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-12e3c644bda58357",
+   "document_id": "doc-fd9dc043109c6fa827ee",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CR-2025-184339",
+   "value": "PO-63923",
+   "date": null,
+   "quote": "Purchase order: PO-63923",
+   "locator": "table.kv row \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-d7ce05616280ad4a",
+   "document_id": "doc-fd9dc043109c6fa827ee",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "payment_terms",
+   "label": "Payment terms",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CR-2025-184339",
+   "value": "30 days",
+   "date": null,
+   "quote": "Payment terms: 30 days",
+   "locator": "table.kv row \"Payment terms\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-dff3d303a2e8d945",
+   "document_id": "doc-fd9dc043109c6fa827ee",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "amount",
+   "label": "Total due",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CR-2025-184339",
+   "value": "1445.50",
+   "date": null,
+   "quote": "Total due: USD 1,445.50",
+   "locator": "table.totals row \"Total due\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-be23df2be73699af",
+   "document_id": "doc-fd9dc043109c6fa827ee",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CR-2025-184339",
+   "value": "S00108-02",
+   "date": null,
+   "quote": "S00108-02 | Machined housing blank Series 4 | 5 each | 73.16 | 365.80",
+   "locator": "lines 1 row 1",
+   "details": {
+    "Item": "S00108-02",
+    "Description": "Machined housing blank Series 4",
+    "Quantity": "5 each",
+    "Unit price": "73.16",
+    "Amount": "365.80"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3b772d1e1003d241",
+   "document_id": "doc-fd9dc043109c6fa827ee",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CR-2025-184339",
+   "value": "S00108-01",
+   "date": null,
+   "quote": "S00108-01 | Drill head casting Type B | 68 each | 14.73 | 1,001.64",
+   "locator": "lines 1 row 2",
+   "details": {
+    "Item": "S00108-01",
+    "Description": "Drill head casting Type B",
+    "Quantity": "68 each",
+    "Unit price": "14.73",
+    "Amount": "1001.64"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-5815118ee3a1a226",
+   "document_id": "doc-fd9dc043109c6fa827ee",
+   "doc_kind": "supplier_invoice",
+   "entry_ids": [
+    "GJ-2025-0025393"
+   ],
+   "kind": "line",
+   "label": "Item",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "CR-2025-184339",
+   "value": "FRT",
+   "date": null,
+   "quote": "FRT | Freight and handling | 1 lot | 78.06 | 78.06",
+   "locator": "lines 1 row 3",
+   "details": {
+    "Item": "FRT",
+    "Description": "Freight and handling",
+    "Quantity": "1 lot",
+    "Unit price": "78.06",
+    "Amount": "78.06"
+   },
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}

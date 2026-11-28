@@ -3,10 +3,15 @@
  "document_id": "doc-a975184fbcb756b34e34",
  "filename": "registry_extract-REG-99242942.pdf",
  "sha256": "050ce4d1ca566323ff4da1f300a6b78ee9cd8404a29ade9c0a456a6a8f10ca8e",
- "llm_pending": true,
- "llm_used": false,
- "llm_steps": [],
- "parse_warnings": [],
+ "llm_pending": false,
+ "llm_used": true,
+ "llm_steps": [
+  "document"
+ ],
+ "parse_warnings": [
+  "review: Gemini read owner_of 'Diego J. Elmstead'; the parser did not",
+  "review: Gemini read director 'Diego J. Elmstead'; the parser did not"
+ ],
  "facts": [
   {
    "fact_id": "fact-5ed4582b15a28183",
@@ -72,7 +77,7 @@
    "details": {},
    "source": "parser",
    "unverified_quote": false,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "fact_id": "fact-78288549eef42c4b",
@@ -349,6 +354,50 @@
    "source": "parser",
    "unverified_quote": false,
    "needs_review": false
+  },
+  {
+   "fact_id": "fact-fd6a4400228b8463",
+   "document_id": "doc-a975184fbcb756b34e34",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "owner_of",
+   "label": null,
+   "subject_name": "Diego J. Elmstead",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99242942",
+   "value": "100 percent",
+   "date": null,
+   "quote": "Diego J. Elmstead 100 percent 23 Sep 2016",
+   "locator": "llm owner_of",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
+  },
+  {
+   "fact_id": "fact-04c61c7e5f88945e",
+   "document_id": "doc-a975184fbcb756b34e34",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0028490"
+   ],
+   "kind": "director",
+   "label": null,
+   "subject_name": "Diego J. Elmstead",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-99242942",
+   "value": "manager",
+   "date": null,
+   "quote": "Diego J. Elmstead manager 23 Sep 2016",
+   "locator": "llm director",
+   "details": {},
+   "source": "llm",
+   "unverified_quote": false,
+   "needs_review": true
   }
  ]
 }

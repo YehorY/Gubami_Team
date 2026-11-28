@@ -1,0 +1,188 @@
+{
+ "reader_version": 4,
+ "document_id": "doc-90dda83b657da91f416a",
+ "filename": "ap_voucher-5271.html",
+ "sha256": "2a949aaaba112219df9e9205657f11725004676f7bd3524959b9bdc1037522db",
+ "llm_pending": false,
+ "llm_used": false,
+ "llm_steps": [],
+ "parse_warnings": [],
+ "facts": [
+  {
+   "fact_id": "fact-9692294f60a6adcf",
+   "document_id": "doc-90dda83b657da91f416a",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "field",
+   "label": "Journal entry",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0005271",
+   "value": "GJ-2025-0005271",
+   "date": null,
+   "quote": "Journal entry: GJ-2025-0005271",
+   "locator": "ref \"Journal entry\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-acde6b11b84bed90",
+   "document_id": "doc-90dda83b657da91f416a",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "date",
+   "label": "Invoice date",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0005271",
+   "value": "2025-01-30",
+   "date": "2025-01-30",
+   "quote": "Invoice date: 2025-01-30",
+   "locator": "cell \"Invoice date\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-4e957f66759bf53e",
+   "document_id": "doc-90dda83b657da91f416a",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "party",
+   "label": "Supplier",
+   "subject_name": "Quorview Staffing Co",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0005271",
+   "value": "supplier-00028",
+   "date": null,
+   "quote": "Supplier: Quorview Staffing Co (supplier-00028)",
+   "locator": "cell \"Supplier\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-75f539c7c2a4265d",
+   "document_id": "doc-90dda83b657da91f416a",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "field",
+   "label": "Supplier invoice",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0005271",
+   "value": "A-2025-680250",
+   "date": null,
+   "quote": "Supplier invoice: A-2025-680250",
+   "locator": "cell \"Supplier invoice\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ee7a5dbf28728a68",
+   "document_id": "doc-90dda83b657da91f416a",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "field",
+   "label": "Purchase order",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0005271",
+   "value": "PO-60733",
+   "date": null,
+   "quote": "Purchase order: PO-60733",
+   "locator": "cell \"Purchase order\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-ba0d42fdecb79438",
+   "document_id": "doc-90dda83b657da91f416a",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "amount",
+   "label": "Invoice amount",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0005271",
+   "value": "18029.45",
+   "date": null,
+   "quote": "Invoice amount: 18,029.45",
+   "locator": "cell \"Invoice amount\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-3e14c1ff4eb04d8a",
+   "document_id": "doc-90dda83b657da91f416a",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "field",
+   "label": "Duplicate check result",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "GJ-2025-0005271",
+   "value": "overridden",
+   "date": null,
+   "quote": "Duplicate check result: overridden",
+   "locator": "cell \"Duplicate check result\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  },
+  {
+   "fact_id": "fact-60acd6dadc3f3246",
+   "document_id": "doc-90dda83b657da91f416a",
+   "doc_kind": "ap_voucher",
+   "entry_ids": [
+    "GJ-2025-0005271"
+   ],
+   "kind": "overridden_by",
+   "label": "Duplicate check overridden by",
+   "subject_name": "Mei P. Hartson",
+   "person_id": "p-00169",
+   "resolution": "id",
+   "counterparty": "GJ-2025-0005271",
+   "value": null,
+   "date": null,
+   "quote": "Duplicate check overridden by: Mei P. Hartson (p-00169)",
+   "locator": "cell \"Duplicate check overridden by\"",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false,
+   "needs_review": false
+  }
+ ]
+}
