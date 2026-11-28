@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f3f4f1;
+  --surface: #ffffff;
+  --surface2: #f8f8f6;
+  --ink: #15181c;
+  --ink2: #474d55;
+  --ink3: #69707a;
+  --line: #e2e4df;
+  --line2: #c9ccc6;
+  --red: #bf251c;
+  --on-red: #ffffff;
+  --red-bg: #fbecea;
+  --amber: #7d5200;
+  --amber-bg: #fdf6e2;
+  --amber-line: #c99a2e;
+  --amber-fill: #f0c02c;
+  --on-amber: #2b2000;
+  --orange: #b8500c;
+  --orange-bg: #fdefe2;
+  --green: #14694a;
+  --green-bg: #e9f5ee;
+  --sel: #e9edf3;
+  --mark: #ffe9a3;
+}
+
+@theme inline {
+  --font-sans: var(--font-plex-sans), Helvetica, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface2);
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-ink3: var(--ink3);
+  --color-line: var(--line);
+  --color-line2: var(--line2);
+  --color-red: var(--red);
+  --color-on-red: var(--on-red);
+  --color-red-bg: var(--red-bg);
+  --color-amber: var(--amber);
+  --color-orange: var(--orange);
+  --color-orange-bg: var(--orange-bg);
+  --color-green: var(--green);
+  --color-green-bg: var(--green-bg);
+  --color-sel: var(--sel);
+  --color-mark: var(--mark);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
