@@ -1385,11 +1385,15 @@ class _Story:
             for pid, row in sorted(verdicts.items()):
                 who = self.who(pid) if pid in self.names else row.get("name") or pid
                 if row["classification"] == "cleared" and row.get("source") != "gate" and row.get("reason") \
-                        and who != trapped:
-                    names, _ = cleared.setdefault(row["reason"], ([], row.get("source") or ""))
+                        and row.get("source") and who != trapped:  # task 50: a cleared reason is always cited
+                    names, source = cleared.setdefault(row["reason"], ([], row["source"]))
+                    new = [x for x in row["source"].split(", ") if x not in source.split(", ")]
+                    if new:  # each person's own source, not only the first one's
+                        cleared[row["reason"]] = (names, ", ".join([source, *new]))
                     if who not in names:
                         names.append(who)
             keyed, approved, changed = [], [], []
+        cleared = {k: v for k, v in cleared.items() if v[1]}  # task 50: no citation, no clearing sentence
         for i, (because, (names, source)) in enumerate(cleared.items()):
             if short and i:
                 break
@@ -1409,6 +1413,10 @@ class _Story:
         if changed:
             parts.append(f"{_join(changed[:2])} updated the staff records as their job")
         holders = [h for h, _ in self.holder_of.values() if not _same(h, self.name)]
+        if verdicts is not None:  # task 50: never "only holds the account" for staff examined as other than cleared
+            staff = {p.person_id: p.name for p in self.people.persons()}
+            holders = [h for h in holders if not any(_same(staff.get(pid, ""), h) and row["classification"] != "cleared"
+                                                     for pid, row in verdicts.items())]
         if holders:
             parts.append(f"{_join(holders[:1])} only holds the account")
         if parts:
@@ -1512,6 +1520,8 @@ class _Story:
     def opening(self, scheme: str) -> str:
         who = f"{self.who(self.pid)}" + (f", {self.title}," if self.title else "")
         link = getattr(self.case, "accomplice_of", None)
+        if link and link.get("kind") == "instructing_superior":  # task 50: they gave the order, they confirmed nothing
+            return f"{who} instructed {self.who(link['person_id'])} in writing to make the booking the documents contradict."
         if link:  # task 37: the second person of a pair; their own act and the record against it follow
             return f"{who} confirmed what the documents contradict, together with {self.who(link['person_id'])}."
         legs, listed = [], []
@@ -1631,8 +1641,12 @@ def _template(case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact], entri
                 ln.docs = ln.docs[:1]
     keep: list[str] = []
     if len(cited()) > MAX_DOCUMENTS:  # 3: supporting facts, by weight; the tie and the words keep theirs
-        keep = list(dict.fromkeys(d for ln in lines if ln.tie or ln.words for d in ln.docs))
-        for ln in sorted((ln for ln in lines if not (ln.tie or ln.words)), key=lambda ln: ln.weight):
+        # task 50: the tie first, then the case's own facts (weight 0), then the person's words, then the rest; the
+        # words never push the act or the contradiction out (their lines stay, cited as far as the limit allows)
+        keep = list(dict.fromkeys(d for ln in lines if ln.tie for d in ln.docs))[:MAX_DOCUMENTS]
+        groups = ([ln for ln in lines if not (ln.tie or ln.words) and ln.weight == 0], [ln for ln in lines if ln.words],
+                  sorted((ln for ln in lines if not (ln.tie or ln.words) and ln.weight), key=lambda ln: ln.weight))
+        for ln in (ln for group in groups for ln in group):
             if len(set(keep) | set(ln.docs)) <= MAX_DOCUMENTS:
                 keep = list(dict.fromkeys(keep + ln.docs))
         lines = [ln for ln in lines if ln.tie or ln.words or not ln.docs or set(ln.docs) <= set(keep)]
@@ -1645,7 +1659,9 @@ def _template(case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact], entri
         for d in DOC_REF.findall(blame):
             if d not in keep and len(keep) < MAX_DOCUMENTS:
                 keep.append(d)
-        blame = _strip_unlisted(blame, set(keep))
+        # task 50: a clearing sentence whose every citation had to go is left out, never kept uncited
+        blame = " ".join(_strip_unlisted(x, set(keep)) for x in _sentences(blame)
+                         if not DOC_REF.findall(x) or set(DOC_REF.findall(x)) & set(keep))
     out.append("What the records show:\n" + "\n".join(f"{n}. {ln.render()}" for n, ln in enumerate(lines, start=1)))
     if why:
         out.append("Why this is not an error: " + " ".join(why))
@@ -1809,26 +1825,52 @@ def _tidy(lines: list[str]) -> list[str]:
     return out
 
 
-def _fit(lines: list[str], limit: int) -> str:
-    """Task 46: the reasoning never exceeds `limit` (the API refuses more than MAX_REASONING with a 422). When the
-    person's own words alone are too long: the longest quotation is shortened (marked with " …") down to 160
-    characters, then the latest quoted lines go (the first stays), and as a last resort the text is cut at a line."""
-    text = "\n".join(lines)
-    while len(text) > limit:
-        longest = max(QUOTED.finditer(text), key=lambda m: len(m.group(1)), default=None)
-        if longest is None or len(longest.group(1)) <= 160:
+def _cut(text: str, cap: int) -> str:
+    """`text` at most `cap` characters (cap >= 8), cut at a word when one is near, marked with " …"."""
+    if len(text) <= cap:
+        return text
+    head = text[:cap - 2]
+    space = head.rfind(" ")
+    if space >= cap // 2:
+        head = head[:space]
+    return head.rstrip() + " …"
+
+
+QUOTE_CAPS = (600, 400, 300, 200, 160, 120, 80, 60, 40)
+
+
+def _fit(lines: list[str], limit: int, name: str = "") -> str:
+    """Task 46/50: the reasoning never exceeds `limit` (the API refuses more than MAX_REASONING with a 422), and every
+    stage is bounded, so this always ends. In order, while too long: (1) every quotation is shortened to the next cap
+    of QUOTE_CAPS (marked " …"; the person's own words are shortened, never dropped here); (2) the Amount and Extent
+    lines go; (3) other people's quoted messages go, latest first; (4) entry lines lose their clause ("- <entry>
+    [doc]."); (5) the person's quoted lines go, latest first, the first one stays; (6) last resort: a cut at a line.
+    The opening, the facts of the case, "Entries:" and "Not to blame:" are never dropped before stage 6. `lines`
+    are the template's output (the compact passes already dropped detail and supporting lines)."""
+    def size(xs: list[str]) -> int:
+        return len("\n".join(xs))
+
+    numbered = re.compile(r"^\d+\. ")
+    own = re.compile(rf"^\d+\. (?:On [^\"]*? )?{re.escape(name)} (?:wrote|replied)") if name else None
+    for cap in QUOTE_CAPS:  # (1)
+        if size(lines) <= limit:
             break
-        short = _quote(longest.group(1), max(160, len(longest.group(1)) - (len(text) - limit) - 2))
-        text = text[:longest.start(1)] + short + text[longest.end(1):]
-    lines = text.split("\n")
-    while len("\n".join(lines)) > limit:
-        quoted = [i for i, line in enumerate(lines) if re.match(r"^\d+\. ", line) and '"' in line]
-        if len(quoted) < 2:
-            break
-        del lines[quoted[-1]]
-        lines = _tidy(lines)
+        lines = [QUOTED.sub(lambda m: f'"{_cut(m.group(1), cap)}"', ln) for ln in lines]
+    if size(lines) > limit:  # (2)
+        lines = _tidy([ln for ln in lines if not ln.startswith(("Amount:", "Extent:"))])
+    for mine in (False, True):  # (3), then (5) after (4)
+        if mine and size(lines) > limit:  # (4)
+            lines = [re.sub(r"^(- [^:\s]+): .*?((?: \[[^\]]*\])?\.)$", r"\1\2", ln) if ln.startswith("- ") else ln
+                     for ln in lines]
+        while size(lines) > limit:
+            quoted = [i for i, ln in enumerate(lines) if numbered.match(ln) and '"' in ln
+                      and bool(own is not None and own.match(ln)) == mine]
+            if len(quoted) < (2 if mine else 1):
+                break
+            del lines[quoted[-1]]
+            lines = _tidy(lines)
     text = "\n".join(lines)
-    if len(text) > limit:
+    if len(text) > limit:  # (6)
         text = text[:limit].rsplit("\n", 1)[0]
     return text
 
@@ -1858,14 +1900,8 @@ def write_reasoning(case: CaseFile, people: PeopleGraph, llm=None, *, facts: Ite
                          received=received)
         if len(text) <= (min(limit, TARGET_REASONING) if compact < 2 else limit):
             break
-    if len(text) > limit:  # still too long: whole lines go from the end, never the person's own words
-        lines = text.split("\n")
-        for i in range(len(lines) - 1, 0, -1):
-            if len("\n".join(lines)) <= limit:
-                break
-            if '"' not in lines[i] and not lines[i].endswith(":"):
-                del lines[i]
-        text = _fit(_tidy(lines), limit)
+    if len(text) > limit:  # still too long: task 50, `_fit` shortens in its order and never drops the case's facts
+        text = _fit(text.split("\n"), limit, _name(case, people))
     if judgement:
         return f"{text}\n{judgement}".strip()
     if llm is not None:
@@ -2135,6 +2171,8 @@ def load_approvals(*, approvals_path: Path | None = None, approved_file: Path | 
                 continue
             if row["type"] == "review":
                 last_review[row["finding_id"]] = row
+                if row["decision"] == "rejected":  # task 50: a rejection after an authorisation revokes it
+                    last_revoked[row["finding_id"]] = index
             if row["type"] == "accusation_authorized":
                 for fid in row["finding_ids"]:
                     last_auth[fid] = (index, row)
@@ -2439,7 +2477,10 @@ def judgement_sentence(case: CaseFile, promotion: Promotion, name: str) -> str:
     if "second_document" in keys:
         parts.append(element_wording("second_document", name)[0].upper() + element_wording("second_document", name)[1:]
                      + ".")
-    if keys == ["acted_together"]:  # task 46: an accomplice with every element documented
+    if keys == ["acted_together"] and (getattr(case, "accomplice_of", None) or {}).get("kind") == "instructing_superior":
+        parts.append(f"The documents show {name}'s written instruction and the record that contradicts the booking; that "
+                     f"{name} gave it knowing the booking was wrong rests on the auditor's judgement.")  # task 50
+    elif keys == ["acted_together"]:  # task 46: an accomplice with every element documented
         parts.append(f"The documents show what {name} did and the record that contradicts it; that {name} acted "
                      f"together with {_other(case)} rests on the auditor's judgement.")
     elif "reviewed_method" in keys:  # every element documented; this type is never accused automatically
@@ -2957,10 +2998,18 @@ def replace(dataset: str, person_id: str, payload: dict, settings: Settings, *, 
     standing = [r for r in accusations(dataset) if _same_person(r, case, payload)]
     if not standing:
         raise AccuseRefused(f"{person_id} has no standing accusation to replace")
+    keys = ("name", "employee_id", "transaction_ids", "document_ids", "reasoning")
+    if any({k: (r.get("payload") or {}).get(k) for k in keys} == {k: payload.get(k) for k in keys} for r in standing):
+        raise AccuseRefused(f"{person_id}: the payload is the one already standing; nothing to replace")  # task 50
     current = approvals.load() if isinstance(approvals, ApprovalSource) else list(approvals)
     promoted = approvals.promotions() if isinstance(approvals, ApprovalSource) else {}
-    check_send(dataset, payload, case, also=also, approvals=current, allow_final=allow_final, confirm=confirm,
-               accept_offline_approval=accept_offline_approval, ignore_standing=True, promotions=promoted)
+    approval = check_send(dataset, payload, case, also=also, approvals=current, allow_final=allow_final,
+                          confirm=confirm, accept_offline_approval=accept_offline_approval, ignore_standing=True,
+                          promotions=promoted)
+    sent_at = max((r.get("at") or "" for r in standing), default="")
+    if approval.source == "server" and approval.at and sent_at and not _later(approval.at, sent_at):
+        raise AccuseRefused(f"{person_id}: the server authorisation predates the standing accusation; a replacement "
+                            "needs one recorded after it")  # task 50: never on an approval already spent
     ids = [record["response"]["accusation_id"] for record in standing]
     for record in standing:
         withdraw(dataset, record["response"]["accusation_id"], settings, allow_final=allow_final, confirm=confirm,

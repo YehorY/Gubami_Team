@@ -449,3 +449,17 @@ def test_task46_approve_send_withdraw_approve_again_send_once(tmp_path, data_dir
     with pytest.raises(accuse.AccuseRefused, match="standing accusation"):
         send()  # sendable once
     assert org.methods().count("POST") == 2
+
+
+def test_task50_replace_never_resends_the_standing_payload_or_uses_an_older_authorisation():
+    org = Organiser()
+    case, payload = sent_one(org)
+    with pytest.raises(accuse.AccuseRefused, match="already standing"):
+        accuse.replace("final", ta.CULPRIT, payload, SETTINGS, case=case, approvals=ta.approve(case, payload),
+                       allow_final=True, confirm=True, transport=org.transport)
+    changed = {**payload, "transaction_ids": [ta.GHOST_PAY]}
+    with pytest.raises(accuse.AccuseRefused, match="predates the standing accusation"):
+        accuse.replace("final", ta.CULPRIT, changed, SETTINGS, case=case,
+                       approvals=server_approval(case, changed, PAST), allow_final=True, confirm=True,
+                       transport=org.transport)
+    assert org.methods() == []  # nothing withdrawn, nothing sent

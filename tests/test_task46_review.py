@@ -143,6 +143,8 @@ def test_forty_long_quotes_still_fit_the_api_limit_and_the_payload_builds():
     payload = accuse.build_payload(case, people(), text, facts=facts, received=set(case.received))
     accuse.validate_payload(payload, case)
     assert "Message 00" in text  # the person's own words are shortened, not all dropped
+    for must in ("Entries:", "Mei R. Oaks", "[doc-chg]", "Not to blame:"):  # task 50: the decisive lines stay
+        assert must in text, must
     block = text.split("What the records show:", 1)[1].split("\n\n", 1)[0]
     numbers = [int(m.group(1)) for m in re.finditer(r"(?m)^(\d+)\. ", block)]
     assert numbers == list(range(1, len(numbers) + 1))  # numbered without gaps
@@ -380,3 +382,105 @@ def test_the_sender_refuses_an_approval_that_did_not_acknowledge_the_cases_revie
     cli = [accuse.Approval(fingerprint=fp, source="cli", offline=True)]
     with pytest.raises(accuse.AccuseRefused, match="review note"):
         accuse.check_send("practice", payload, case, approvals=cli)
+
+
+# ------------------------------------------------------------------ task 50: the length limiter (gemreview2 blocker)
+
+
+def _within(seconds, fn):
+    import signal
+
+    def boom(*_):
+        raise TimeoutError("the length limiter did not terminate")
+    old = signal.signal(signal.SIGALRM, boom)
+    signal.alarm(seconds)
+    try:
+        return fn()
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, old)
+
+
+def test_fit_terminates_on_quotes_that_a_word_cut_cannot_shorten():
+    lines = ["Opening.", "What the records show:"] + \
+        [f'{i}. Lior S. Benwick wrote: "' + ("word " * 31 + "1234 B") + '" [doc-m].' for i in range(1, 26)]
+    lines += ['%d. X wrote: "%s" [doc-n].' % (26 + i, "y" * 400) for i in range(5)]  # no space at all
+    out = _within(5, lambda: accuse._fit(lines, 1000, "Lior S. Benwick"))
+    assert len(out) <= 1000 and out.startswith("Opening.")
+
+
+def test_many_long_quotes_keep_the_act_the_tie_the_entries_and_not_to_blame():
+    case, facts, around = ta.routed_case()
+    msg = ("x" * 159) + " tail words" * 20
+    for i in range(25):
+        did = f"doc-m{i:02d}"
+        facts.append(fact(did, "entry_correspondence", "sent_message", [ta.ROUTED_PAY], CULPRIT, quote=f"{i} {msg}",
+                          counterparty="Odo T. Marrick (p-90002)", date=f"2025-02-{3 + i % 20:02d}", value=f"m{i}"))
+        case.received.append(did)
+    case.components.append(comp("knowledge", "told", [f.fact_id for f in facts[-25:]], case.received[-25:],
+                                [ta.ROUTED_PAY], route="told_or_asserted"))
+    full = accuse.write_reasoning(case, people(), facts=facts, around=around, ledger=accuse.ListLedger(ta.ROUTED_LEDGER))
+    text = _within(10, lambda: accuse.write_reasoning(case, people(), facts=facts, around=around,
+                                                      ledger=accuse.ListLedger(ta.ROUTED_LEDGER)))
+    assert text == full and len(text) <= accuse.MAX_REASONING
+    for must in ("[doc-chg]", "[doc-pf]", "AP-0101", "Entries:", "Not to blame:", "Mei R. Oaks"):
+        assert must in text, must
+    assert text.splitlines()[0].startswith("Lior S. Benwick (p-90001)")
+    assert sum('" [doc-m' in ln for ln in text.splitlines()) >= 10  # the person's words are shortened, not dropped
+
+
+def test_a_text_whose_long_parts_are_facts_still_fits_and_keeps_its_opening_and_entries():
+    case, facts, around, ledger = ta.many_entries_case(n=95)
+    for f in facts:
+        if f.doc_kind == "supplier_invoice":
+            f.counterparty = f.counterparty + "-" + "LONGREFERENCE" * 3
+    text = _within(10, lambda: accuse.write_reasoning(case, people(), facts=facts, around=around, ledger=ledger))
+    assert len(text) <= accuse.MAX_REASONING
+    assert text.splitlines()[0].startswith("Lior S. Benwick (p-90001)") and "Entries:" in text
+    payload = accuse.build_payload(case, people(), text, facts=facts, received=set(case.received), ledger=ledger)
+    accuse.validate_payload(payload, case)
+
+
+def test_task50_the_sender_uses_the_last_approving_review_before_the_authorisation_and_a_later_rejection_revokes():
+    case, payload, fp = ta.ready_payload()
+    review = lambda decision: ta.row("review", finding_id="F-1", hypothesis_id=case.hypothesis_id,  # noqa: E731
+                                     person_id=case.person_id, decision=decision,
+                                     reason=None if decision == "approved" else "not him", fingerprint=fp)
+    tmp = __import__("pathlib").Path(__import__("tempfile").mkdtemp())
+    path = ta.write_rows(tmp, [review("approved"), ta.authorized("F-1", fp)])
+    assert accuse.load_approvals(approvals_path=path, run_id=ta.RUN)
+    path = ta.write_rows(tmp, [review("approved"), ta.authorized("F-1", fp), review("rejected")])
+    assert accuse.load_approvals(approvals_path=path, run_id=ta.RUN) == []
+
+
+# ------------------------------------------------------------------ task 50: every name in "Not to blame" is cited
+
+
+def _verdict(pid, name, reason, source, classification="cleared"):
+    return {"person_id": pid, "name": name, "classification": classification, "reason": reason, "source": source}
+
+
+def test_task50_each_cleared_person_keeps_their_own_source_and_an_uncited_reason_is_left_out():
+    case, facts, around = ta.routed_case()
+    case.received += ["doc-gr3", "doc-gr4"]
+    facts += [fact(d, "goods_receipt", "logged_by", [ta.ROUTED_PAY], label="Logged by", value="x") for d in ("doc-gr3", "doc-gr4")]
+    case.accomplices = [_verdict(CLERK, "Odo T. Marrick", "logged the delivery for stores", "doc-gr3"),
+                        _verdict(ta.APPROVER, "Basil K. Thorne", "logged the delivery for stores", "doc-gr4"),
+                        _verdict(GHOST, "Kenji Q. Shade", "approved it as their job", "")]
+    blame = accuse.write_reasoning(case, people(), facts=facts, around=around).split("Not to blame:", 1)[1]
+    assert "logged the delivery for stores [doc-gr3, doc-gr4]." in blame
+    assert "approved it as their job" not in blame
+
+
+def test_task50_a_staff_holder_examined_as_an_accomplice_is_never_said_to_only_hold_the_account():
+    from auditclue.models import Person
+    from auditclue.people import PeopleGraph
+
+    case, facts, around = ta.routed_case()
+    graph = PeopleGraph([*people().persons(), Person(person_id="p-90005", employee_no="700005", name="Mei R. Oaks",
+                                                     title="Clerk")], [], [], [])
+    case.accomplices = [_verdict("p-90005", "Mei R. Oaks", "", "", classification="accomplice_candidate")]
+    text = accuse.write_reasoning(case, graph, facts=facts, around=around)
+    assert "Mei R. Oaks only holds the account" not in text
+    case.accomplices = None
+    assert "Mei R. Oaks only holds the account" in accuse.write_reasoning(case, graph, facts=facts, around=around)

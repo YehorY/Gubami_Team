@@ -273,6 +273,19 @@ def test_a_superiors_written_instruction_before_the_act_raises_a_review_note_and
     assert accuse.promotion_refusals(boss, people()) == []
 
 
+def test_task50_an_instructing_superior_is_never_said_to_have_confirmed_anything():
+    cases, facts = build(instruction_scenario())
+    boss, graph = of(cases, BOSS), people()
+    promotion = accuse.Promotion(hypothesis_id=boss.hypothesis_id, person_id=BOSS, case_fingerprint=accuse.case_fingerprint(boss),
+                                 promoted_by="A. Auditor", acknowledged_checks=accuse.promotion_checks(boss),
+                                 reason="He ordered the purchase although the goods were never delivered.")
+    around = [c for c in cases if c.hypothesis_id == boss.hypothesis_id and c.person_id != BOSS]
+    text = accuse.write_reasoning(boss, graph, facts={f.fact_id: f for f in facts}, around=around, promotion=promotion)
+    assert "confirmed what the documents contradict" not in text
+    assert text.splitlines()[0].endswith(f"instructed Wren P. Halvard ({MGR}) in writing to make the booking the "
+                                         "documents contradict.")
+
+
 def test_an_instruction_written_after_the_act_is_none():
     cases, _ = build(instruction_scenario(day="2025-04-30"))
     assert not any(q.startswith("instruction from") for q in of(cases, MGR).open_checks)
