@@ -45,13 +45,13 @@ from auditclue.reader_facts import (
     doc_kind,
 )
 from auditclue.reader_html import parse_html
-from auditclue.reader_llm import _format, _squash, llm_document, llm_messages
+from auditclue.reader_llm import _format, _squash, complement, llm_document_facts, llm_messages, reconcile
 from auditclue.reader_pdf import parse_pdf_text, pdf_pages
 
 __all__ = ["READER_VERSION", "Fact", "PeopleLike", "PersonLike", "PersonResolver", "doc_kind", "normalise_amount",
            "normalise_date", "read_all", "read_document"]
 
-READER_VERSION = 2
+READER_VERSION = 3
 USABLE_MIN_PAIRS = 3  # fewer labelled values than this (and no table rows) = the code could not read it
 
 
@@ -77,16 +77,18 @@ def _usable(parsed: Parsed | None) -> bool:
 
 
 class _Result:
-    def __init__(self, facts, pending=False, used=False, warnings=(), parsed=None):
+    def __init__(self, facts, pending=False, used=False, warnings=(), parsed=None, steps=()):
         self.facts, self.pending, self.used, self.warnings, self.parsed = facts, pending, used, list(warnings), parsed
+        self.steps = list(steps)  # LLM steps done for this file: "document", "messages"
 
 
-def _extract(doc: Document, llm, reuse_llm: list[Fact] | None = None) -> _Result:
+def _extract(doc: Document, llm, reuse_llm: list[Fact] | None = None, reuse_steps: set[str] | None = None) -> _Result:
     """Facts with written-ID resolution only (staff-list checks follow in `apply_people`).
 
-    The LLM is needed when the code cannot read the document, when the parser was unsure (it is then
-    asked to complete the parsed facts), and for message bodies. `reuse_llm`: LLM facts cached for this
-    very file by an older reader version; they are kept (if their quotes still verify) instead of a call.
+    The LLM reads the whole document when the code cannot read it (its facts complement the parser's)
+    or when the parser was unsure (its facts are reconciled with the parser's, see `reconcile`), and
+    it reads message bodies. `reuse_llm`/`reuse_steps`: LLM facts and steps cached for this very file
+    by an older reader version; they stand in for a call when their quotes still verify.
     """
     parsed = _parse(doc)
     usable = _usable(parsed)
@@ -94,28 +96,53 @@ def _extract(doc: Document, llm, reuse_llm: list[Fact] | None = None) -> _Result
     builder = build(doc, parsed) if parsed is not None else _Builder(doc, Parsed())
     warnings = list(parsed.warnings if parsed else []) + builder.warnings
     unsure = bool(parsed and parsed.unsure) or builder.unsure
-    needs_document = not usable
+    needs_document = not usable or unsure
     needs_messages = parsed is not None and any(m.body for m in parsed.messages)
-    if not (needs_document or needs_messages or unsure):
+    needed = {"document"} if needs_document else set()
+    needed |= {"messages"} if needs_messages else set()
+    if not needed:
         return _Result(builder.facts, warnings=warnings, parsed=parsed)
+
+    def combine(document_facts: list[Fact] | None, message_facts: list[Fact]) -> list[Fact]:
+        facts = builder.facts
+        if document_facts is not None:
+            if unsure:
+                facts, notes = reconcile(facts, document_facts)
+                warnings.extend(notes)
+            else:
+                facts = complement(facts, document_facts)
+        return facts + message_facts
+
     if reuse_llm is not None:
+        steps = needed if reuse_steps is None else reuse_steps  # an old cache without steps did what it needed
         text = _squash(parsed.text) if parsed is not None and len(parsed.text.strip()) >= 20 else None
-        kept = [f for f in reuse_llm if text is None or _squash(f.quote) in text]
-        return _Result(builder.facts + kept, used=True, warnings=warnings, parsed=parsed)
+        kept = [f.model_copy(update={"needs_review": False}) for f in reuse_llm
+                if text is None or _squash(f.quote) in text]
+        lost = len(kept) < len(reuse_llm)
+        if lost:
+            warnings.append("a cached LLM fact no longer matches the document text; the LLM must read it again")
+        document_facts = [f for f in kept if not f.locator.startswith("msg ")] if "document" in steps else None
+        message_facts = [f for f in kept if f.locator.startswith("msg ")]
+        pending = lost or not needed <= set(steps)
+        return _Result(combine(document_facts, message_facts), pending=pending, used=True, warnings=warnings,
+                       parsed=parsed, steps=sorted(set(steps) & needed))
     if llm is None:
         return _Result(builder.facts, pending=True, warnings=warnings, parsed=parsed)
     try:
-        if needs_document or unsure:
-            llm_document(doc, parsed, builder, llm, complement=bool(builder.facts))
+        document_facts = llm_document_facts(doc, parsed, llm) if needs_document else None
+        message_facts: list[Fact] = []
         if needs_messages:
-            llm_messages(parsed, builder, llm)
+            side = _Builder(doc, parsed)
+            llm_messages(parsed, side, llm)
+            message_facts = side.facts
     except LlmUnavailable:
-        return _Result([f for f in builder.facts if f.source == "parser"], pending=True, warnings=warnings)
+        return _Result(builder.facts, pending=True, warnings=warnings, parsed=parsed)
     except Exception as error:  # noqa: BLE001 - one failing call must not stop a run over thousands of documents
         print(f"LLM failed on {doc.document_id} ({type(error).__name__}: {str(error)[:200]}); left pending",
               file=sys.stderr)
-        return _Result([f for f in builder.facts if f.source == "parser"], pending=True, warnings=warnings)
-    return _Result(builder.facts, used=True, warnings=warnings, parsed=parsed)
+        return _Result(builder.facts, pending=True, warnings=warnings, parsed=parsed)
+    return _Result(combine(document_facts, message_facts), used=True, warnings=warnings, parsed=parsed,
+                   steps=sorted(needed))
 
 
 def _sha256(path: Path) -> str:
@@ -151,16 +178,17 @@ def read_document(doc: Document, people: PeopleLike | None, llm=None, *, cache_d
         if facts != stored and cache_path is not None:
             _write_cache(cache_path, {**cached, "facts": [f.model_dump(mode="json") for f in facts]})
         return facts
-    reuse = None
-    if same_file and cached.get("llm_used"):
+    reuse = steps = None
+    if same_file and cached.get("llm_used") and (llm is None or not cached.get("llm_pending")):
         reuse = [Fact.model_validate({**raw, "entry_ids": list(doc.entry_ids)}) for raw in cached.get("facts", [])
                  if raw.get("source") == "llm"]
-    result = _extract(doc, llm, reuse_llm=reuse)
+        steps = set(cached["llm_steps"]) if "llm_steps" in cached else None
+    result = _extract(doc, llm, reuse_llm=reuse, reuse_steps=steps)
     facts = apply_people(result.facts, people)
     if cache_path is not None:
         _write_cache(cache_path, {
             "reader_version": READER_VERSION, "document_id": doc.document_id, "filename": doc.filename,
-            "sha256": sha256, "llm_pending": result.pending, "llm_used": result.used,
+            "sha256": sha256, "llm_pending": result.pending, "llm_used": result.used, "llm_steps": result.steps,
             "parse_warnings": result.warnings, "facts": [fact.model_dump(mode="json") for fact in facts],
         })
     return facts

@@ -8,10 +8,10 @@ from typing import Any
 
 from pydantic import BaseModel
 
-from auditclue.facts import ACTOR_KINDS, FACT_KINDS
+from auditclue.facts import ACTOR_KINDS, FACT_KINDS, Fact
 from auditclue.models import Document
-from auditclue.reader_common import clean, normalise_date, normalise_value
-from auditclue.reader_facts import _Builder
+from auditclue.reader_common import Parsed, clean, normalise_date, normalise_value
+from auditclue.reader_facts import _Builder, find_refs, same_name
 
 
 class LlmFact(BaseModel):
@@ -73,25 +73,77 @@ def _mime(doc: Document) -> str:
     return known.get(doc.path.suffix.lower()) or (doc.content_type or "application/octet-stream")
 
 
-def llm_document(doc, parsed, builder, llm, *, complement: bool = False) -> None:
-    """Facts from the whole document. `complement=True`: the parser already read it but was unsure;
-    the LLM's facts are added (as `source="llm"`) unless the parser already has the same fact."""
+def llm_document_facts(doc, parsed, llm) -> list[Fact]:
+    """Gemini reads the whole document (PDF and image bytes as such, other types as text) against
+    the fact schema. Quotes are checked against the extracted text when there is any."""
     fmt = _format(doc)
     data = doc.path.read_bytes()
     if fmt in ("pdf", "image"):
         content: Any = (data, _mime(doc))
     else:
         content = data.decode("utf-8", errors="replace")
-    task = DOCUMENT_TASK.format(kind=builder.kind, filename=doc.filename)
+    side = _Builder(doc, parsed or Parsed())
+    task = DOCUMENT_TASK.format(kind=side.kind, filename=doc.filename)
     result = llm.extract([task, content], LlmExtraction)
     haystack = _squash(parsed.text) if parsed is not None and len(clean(parsed.text)) >= 20 else None
-    known = {(f.kind, _squash(f.subject_name or ""), _squash(f.value or "")) for f in builder.facts}
     for item in result.facts:
         if haystack is not None and _squash(item.quote) not in haystack:
             continue  # not found in the document: never keep an unquoted claim
-        if complement and (item.kind, _squash(item.subject_name or ""), _squash(item.value or "")) in known:
-            continue
-        _add_llm_fact(builder, item, f"llm {item.label or item.kind}", unverified=haystack is None)
+        _add_llm_fact(side, item, f"llm {item.label or item.kind}", unverified=haystack is None)
+    return side.facts
+
+
+def complement(parser_facts: list[Fact], llm_facts: list[Fact]) -> list[Fact]:
+    """The code could not read the document: add the LLM's facts the parser does not already have."""
+    known = {(f.kind, _squash(f.subject_name or ""), _squash(f.value or "")) for f in parser_facts}
+    return parser_facts + [f for f in llm_facts
+                           if (f.kind, _squash(f.subject_name or ""), _squash(f.value or "")) not in known]
+
+
+def names_person(fact: Fact) -> bool:
+    """A fact that names who did or owns something (the facts reconciliation is about)."""
+    if fact.kind == "issuer" or fact.locator.startswith("msg "):
+        return False
+    return bool(fact.subject_name) and (fact.kind in ACTOR_KINDS or bool(find_refs(fact.value or "")))
+
+
+def _agree(a: Fact, b: Fact) -> bool:
+    if not (a.kind == b.kind or "field" in (a.kind, b.kind)):
+        return False
+    if a.person_id and b.person_id:
+        return a.person_id == b.person_id
+    return same_name(a.subject_name or "", b.subject_name or "")
+
+
+def reconcile(parser_facts: list[Fact], llm_facts: list[Fact]) -> tuple[list[Fact], list[str]]:
+    """The parser was unsure; Gemini read the same document. A person-naming fact is established only
+    where both agree on (kind, person); otherwise both versions are kept with `needs_review=True` and
+    the reason is returned. Other uncertain facts are confirmed when Gemini states the same value."""
+    warnings: list[str] = []
+    llm_people = [f for f in llm_facts if names_person(f)]
+    matched: set[int] = set()
+    result: list[Fact] = []
+    for fact in parser_facts:
+        if names_person(fact):
+            partner = next((i for i, other in enumerate(llm_people) if i not in matched and _agree(fact, other)), None)
+            if partner is not None:
+                matched.add(partner)
+                result.append(fact.model_copy(update={"needs_review": False}))
+            else:
+                warnings.append(f"review: the parser read {fact.kind} {fact.subject_name!r} at {fact.locator}; "
+                                "Gemini did not confirm it")
+                result.append(fact.model_copy(update={"needs_review": True}))
+        elif fact.needs_review and any(_squash(o.value or "") == _squash(fact.value or "") and fact.value
+                                       for o in llm_facts):
+            result.append(fact.model_copy(update={"needs_review": False}))
+        else:
+            result.append(fact)
+    for index, fact in enumerate(llm_people):
+        if index not in matched:
+            warnings.append(f"review: Gemini read {fact.kind} {fact.subject_name!r}; the parser did not")
+            result.append(fact.model_copy(update={"needs_review": True}))
+    others = complement(result, [f for f in llm_facts if not names_person(f)])
+    return others, warnings
 
 
 def llm_messages(parsed, builder, llm) -> None:

@@ -101,3 +101,11 @@ def test_prompt_forbids_judgement():
     assert "only what the document states" in text
     assert "quote" in text
     assert "never assess wrongdoing" in text and "guilt" in text
+
+
+def test_bytes_part_is_sent_as_inline_pdf():
+    log = []
+    client = GeminiClient(SETTINGS, client_factory=factory(log))
+    client.extract(["read this", (b"%PDF-1.4 x", "application/pdf")], Answer)
+    part = log[0][2][1]
+    assert part.inline_data.mime_type == "application/pdf" and part.inline_data.data == b"%PDF-1.4 x"

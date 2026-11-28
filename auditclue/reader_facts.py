@@ -42,11 +42,88 @@ PERSON_REF = re.compile(r"^(?P<name>.*?)\s*\((?P<id>[^()]+)\)$")
 PERSON_ID = re.compile(r"^p-\d+$")
 ACCOUNT_KINDS = ("bank_account", "payee_account")
 ACCOUNT_LIKE = re.compile(r"^(?=\S*\d)\S+$")  # one token with a digit: ACCT-1, an IBAN
-PERSON_MENTION = re.compile(r"([A-Z][\w'.-]*(?: [A-Z][\w'.-]*)+) \((p-\d+)\)")
+# A written person ID. The person is detected on the ID alone; the name is the text written before it.
+PERSON_MENTION = re.compile(r"\(\s*(p-\d+)\s*\)")
 TITLE_REF = re.compile(r"^(?:[A-Za-z]+-[\w.-]*\d[\w.-]*|[A-Za-z]+\d[\w.-]*)$")  # PO-60186, R8034601
 REFERENCE_LABEL = re.compile(r"(?:\bno\.?|\bnumber|\breference|\bref\.?)$")
 ID_RESOLUTIONS = {"id", "id_unknown", "id_name_mismatch"}
 NAME_COLUMNS = {"name", "contact", "employee", "person", "dependant", "dependent", "claimant", "payee"}
+NAME_PARTICLES = {"de", "la", "le", "da", "di", "du", "del", "della", "des", "dos", "das", "van", "von", "der", "den",
+                  "ter", "ten", "bin", "ibn", "al", "el", "y", "e", "st.", "mc"}
+HONORIFICS = {"dr", "mr", "mrs", "ms", "miss", "mx", "prof", "sir", "dame", "rev", "hon", "fr", "sr", "sra"}
+SEPARATORS = re.compile(r"^(?:[\s;,/&+]|and\b|und\b|et\b)+", re.IGNORECASE)
+
+
+class Ref:
+    """One written person reference: `name` (the text before the ID; may be empty) and `person_id`."""
+
+    __slots__ = ("name", "person_id", "start", "end")
+
+    def __init__(self, name: str, person_id: str, start: int, end: int):
+        self.name, self.person_id, self.start, self.end = name, person_id, start, end
+
+    @property
+    def text(self) -> str:
+        return f"{self.name} ({self.person_id})".strip()
+
+
+def _name_before(segment: str) -> str:
+    """The name at the end of `segment`: capitalised words (any script) and name particles."""
+    tokens = segment.split()
+    taken: list[str] = []
+    for token in reversed(tokens):
+        word = token.strip(",;:")
+        if token != word and taken:  # a separator after this word: the name started after it
+            break
+        if word[:1].isupper() or (taken and word.casefold() in NAME_PARTICLES):
+            taken.insert(0, word)
+            if token != word:
+                break
+        else:
+            break
+    while taken and taken[0].casefold() in NAME_PARTICLES:
+        taken.pop(0)
+    return " ".join(taken)
+
+
+def find_refs(text: str) -> list[Ref]:
+    refs = []
+    previous = 0
+    for match in PERSON_MENTION.finditer(text or ""):
+        segment = SEPARATORS.sub("", text[previous:match.start()])
+        name = _name_before(segment)
+        start = text.rfind(name, previous, match.start()) if name else match.start()
+        refs.append(Ref(name, match.group(1), max(start, previous), match.end()))
+        previous = match.end()
+    return refs
+
+
+def _leftover(text: str, refs: list[Ref]) -> str:
+    """The text of `text` outside its references, without separators."""
+    pieces, previous = [], 0
+    for ref in refs:
+        pieces.append(text[previous:ref.start])
+        previous = ref.end
+    pieces.append(text[previous:])
+    return " ".join(SEPARATORS.sub("", piece).strip(" ;,/&") for piece in pieces).strip()
+
+
+def _plain_name(name: str) -> str:
+    words = [w for w in _squash(name).split()]
+    while words and words[0].strip(".") in HONORIFICS:
+        words.pop(0)
+    return " ".join(words)
+
+
+def same_name(written: str, on_file: str, *, suffix: bool = False) -> bool:
+    """Exact after case/whitespace normalisation, ignoring a leading title (Dr., Mrs., ...).
+    `suffix=True` (free-text mentions): the written text may carry words before the name."""
+    a, b = _plain_name(written), _plain_name(on_file)
+    return a == b or (suffix and a.endswith(" " + b))
+
+
+def _squash(text: str) -> str:
+    return " ".join((text or "").split()).casefold()
 
 
 class PersonLike(Protocol):
@@ -60,10 +137,6 @@ class PeopleLike(Protocol):
     def by_name(self, name: str) -> PersonLike | None: ...
 
 
-def _squash(text: str) -> str:
-    return " ".join((text or "").split()).casefold()
-
-
 class PersonResolver:
     """`resolve(text) -> (name, person_id | None, resolution)`. Never guesses (see module doc)."""
 
@@ -72,20 +145,20 @@ class PersonResolver:
 
     def __call__(self, text: str) -> tuple[str, str | None, str | None]:
         value = clean(text)
-        if len(PERSON_MENTION.findall(value)) > 1 or (PERSON_MENTION.search(value) and not PERSON_REF.match(value)):
-            return value, None, None  # several people, or a name beside a written ID: never pick one
-        match = PERSON_REF.match(value)
-        if match and PERSON_ID.match(match.group("id").strip()):
-            return self.check_id(clean(match.group("name")), match.group("id").strip())
+        refs = find_refs(value)
+        if len(refs) > 1 or (refs and _leftover(value, refs)):
+            return value, None, None  # several people, or other words beside a written ID: never pick one
+        if refs:
+            return self.check_id(refs[0].name, refs[0].person_id)
         return self.by_name(value)
 
-    def check_id(self, name: str, person_id: str) -> tuple[str, str, str]:
+    def check_id(self, name: str, person_id: str, *, suffix: bool = False) -> tuple[str, str, str]:
         if self.people is None:
             return name, person_id, "id"
         person = self.people.by_id(person_id)
         if person is None:
             return name, person_id, "id_unknown"
-        if name and _squash(person.name) != _squash(name):
+        if name and not same_name(name, person.name, suffix=suffix):
             return name, person_id, "id_name_mismatch"
         return name, person_id, "id"
 
@@ -104,7 +177,8 @@ def apply_people(facts: list[Fact], people: PeopleLike | None) -> list[Fact]:
     for fact in facts:
         update: dict = {}
         if fact.person_id and fact.resolution in ID_RESOLUTIONS:
-            _, _, resolution = resolver.check_id(fact.subject_name or "", fact.person_id)
+            _, _, resolution = resolver.check_id(fact.subject_name or "", fact.person_id,
+                                                 suffix=fact.kind == "person_mention")
             update = {"resolution": resolution}
         elif fact.kind in ACTOR_KINDS and fact.subject_name and fact.resolution in (None, "name"):
             name, person_id, resolution = resolver.by_name(fact.subject_name)
@@ -147,6 +221,7 @@ class _Builder:
         self.facts: list[Fact] = []
         self.warnings: list[str] = []
         self.unsure = False
+        self.reviewing = False  # facts added now come from a spot the parser was unsure about
         values = {norm_label(p.label): p.raw for p in parsed.pairs if not is_empty(p.raw)}
         self.entity = values.get("entity")
         primary_id = values.get(PRIMARY_ID_LABEL, "")
@@ -176,22 +251,23 @@ class _Builder:
 
     def add(self, kind: str, label: str | None, text: str, locator: str, quote: str, *, counterparty=None,
             value=None, date=None, details=None, source="parser", primary=True, primary_name=False,
-            unverified=False) -> Fact | None:
+            unverified=False, needs_review=False) -> Fact | None:
         """Add one fact. `primary=False`: do not attribute a non-person fact to the document's employee.
         `primary_name=True`: this is the header field naming the employee the document is about."""
         text = text or ""
-        refs = list(PERSON_MENTION.finditer(text))
-        whole_ref = len(refs) == 1 and clean(text) == clean(refs[0].group(0))
+        refs = find_refs(text)
+        whole_ref = len(refs) == 1 and not _leftover(text, refs)
         if refs and not whole_ref and kind != "person_mention":
-            leftover = re.sub(r"[;,/&]|\band\b", " ", PERSON_MENTION.sub(" ", text))
-            if kind in ACTOR_KINDS and re.search(r"\b[A-Z][a-z]+\b", leftover):
+            if kind in ACTOR_KINDS and re.search(r"\b[A-Z][a-z]+\b", _leftover(text, refs)):
                 self.warn(f"{locator}: a name without an ID next to written IDs in {clean(text)!r}", unsure=True)
+                needs_review = True
             if kind in ACTOR_KINDS or len(refs) > 1:
                 last = None
                 for number, ref in enumerate(refs, start=1):
-                    last = self.add(kind, label, ref.group(0), f"{locator} person {number}" if len(refs) > 1
+                    last = self.add(kind, label, ref.text, f"{locator} person {number}" if len(refs) > 1
                                     else locator, quote, counterparty=counterparty, value=value, date=date,
-                                    details=details, source=source, unverified=unverified)
+                                    details=details, source=source, unverified=unverified,
+                                    needs_review=needs_review)
                 return last
         subject = person_id = resolution = None
         if kind in ACTOR_KINDS:
@@ -201,13 +277,13 @@ class _Builder:
                 subject, person_id, resolution = clean(text), self.primary_id, "id"
             else:
                 subject, person_id, resolution = self.resolve(text)
-            if person_id is None and match and not PERSON_ID.match(match.group("id")):
+            if person_id is None and match and not PERSON_ID.match(match.group("id").strip()):
                 subject = clean(match.group("name"))  # "Company (supplier-00040)"
                 value = value or match.group("id").strip()
         else:
             value = normalise_value(kind, text) if value is None else value
-            if refs:  # a value written "Name (p-x)" names that person, whatever its label
-                subject, person_id, resolution = self.resolve(refs[0].group(0))
+            if refs:  # a value naming a person "(p-x)" carries that person, whatever its label
+                subject, person_id, resolution = self.resolve.check_id(refs[0].name, refs[0].person_id)
             elif self.primary_id and primary:
                 subject, person_id, resolution = self.primary_name, self.primary_id, "id"
         if date is None and kind == "date" and value:
@@ -217,8 +293,10 @@ class _Builder:
             kind=kind if kind in FACT_KINDS else "field", label=label, subject_name=subject or None,
             person_id=person_id, resolution=resolution, counterparty=counterparty or self.reference,
             value=value, date=date, quote=quote, locator=locator, details=details or {}, source=source,
-            unverified_quote=unverified,
+            unverified_quote=unverified, needs_review=needs_review,
         )
+        if self.reviewing:
+            fact.needs_review = True
         self.facts.append(fact)
         return fact
 
@@ -237,15 +315,18 @@ class _Builder:
         text = pair.lines[0] if kind in ACTOR_KINDS and len(pair.lines) > 1 and not any(
             PERSON_MENTION.search(line) for line in pair.lines[1:]) else pair.raw
         details = {"Lines": pair.raw} if kind in ACTOR_KINDS and len(pair.lines) > 1 else None
+        reviewing, self.reviewing = self.reviewing, self.reviewing or pair.uncertain
         self.add(kind, pair.label, text, pair.locator, f"{pair.label}: {pair.raw}", details=details,
                  primary=primary, primary_name=is_primary)
+        self.reviewing = reviewing
 
     def table(self, table) -> None:
-        rows = [row for row in table.rows if row and not all(is_empty(cell) for cell in row)]
+        rows = [(index, row) for index, row in enumerate(table.rows) if row and not all(is_empty(c) for c in row)]
         single = len(rows) == 1
         party_column = next((h for h in table.headers if norm_label(h) in LINE_PARTY_COLUMNS), None)
         first_header = table.headers[0] if table.headers else None
-        for number, row in enumerate(rows, start=1):
+        for number, (index, row) in enumerate(rows, start=1):
+            self.reviewing = index in table.uncertain_rows
             cells = dict(zip(table.headers, row, strict=False))
             details = {h: ("" if is_empty(c) else normalise_value("field", c)) for h, c in cells.items()}
             quote = " | ".join(row)
@@ -295,6 +376,7 @@ class _Builder:
                 self.add("line", table.title or first_header, row[0], f"{table.locator} row {number}", quote,
                          value=details.get(first_header, row[0]) if first_header else row[0],
                          date=_row_date(table.headers, row, None), details=details, primary=not own_person)
+        self.reviewing = False
 
     def message(self, message: Message) -> None:
         at = normalise_date(message.at) or message.at
@@ -317,15 +399,15 @@ class _Builder:
             base = re.sub(r" person \d+$", "", fact.locator)
             texts = [fact.quote or "", fact.counterparty or "", fact.value or "", *fact.details.values()]
             for text in texts:
-                for match in PERSON_MENTION.finditer(text):
-                    covered.setdefault(match.group(2), set()).add(base)
-        found: dict[str, list[str]] = {}
-        for match in PERSON_MENTION.finditer(self.parsed.text):
-            found.setdefault(match.group(2), []).append(match.group(0))
-        for person_id, mentions in found.items():
-            for number in range(len(covered.get(person_id, ())), len(mentions)):
-                self.add("person_mention", None, mentions[number], f"text {person_id} #{number + 1}",
-                         mentions[number])
+                for ref in find_refs(text):
+                    covered.setdefault(ref.person_id, set()).add(base)
+        found: dict[str, list[Ref]] = {}
+        for ref in find_refs(self.parsed.text):
+            found.setdefault(ref.person_id, []).append(ref)
+        for person_id, refs in found.items():
+            for number in range(len(covered.get(person_id, ())), len(refs)):
+                self.add("person_mention", None, refs[number].text, f"text {person_id} #{number + 1}",
+                         refs[number].text)
 
 
 def build(doc: Document, parsed: Parsed) -> _Builder:

@@ -22,6 +22,7 @@ class Pair:
     lines: list[str]
     locator: str
     section: str | None = None
+    uncertain: bool = False  # the parser guessed here (e.g. joined a wrapped value): facts need review
 
     @property
     def raw(self) -> str:
@@ -34,6 +35,7 @@ class Table:
     rows: list[list[str]]
     locator: str  # base locator, e.g. 'lines "Shareholders"'
     title: str | None = None
+    uncertain_rows: set[int] = field(default_factory=set)  # indexes into `rows` the parser guessed at
 
 
 @dataclass

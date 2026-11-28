@@ -23,6 +23,12 @@ Field conventions:
 - `kind == "field"` is the catch-all for a labelled value with no specific kind: `label` holds the
   label, `value` the (normalised) value. No labelled value is dropped; only empty values
   (`None recorded`, `-`) produce no fact.
+- `needs_review=True` means the fact is NOT established: the parser was unsure about it (a wrapped
+  value it joined, an irregular or page-broken table row) and no LLM has confirmed it yet, or the
+  parser and Gemini disagree about it (both versions are kept, each with `needs_review=True`; the
+  reason is in the cache's `parse_warnings`). A consumer treats a fact as established only when
+  `not fact.needs_review and not fact.unverified_quote`, and a person link as established only when,
+  in addition, `fact.resolution in ("id", "name")`.
 - `details` holds the whole table row (header -> normalised cell) for facts taken from a table,
   or extra context (message subject, address lines).
 """
@@ -113,6 +119,7 @@ class Fact(BaseModel):
     details: dict[str, str] = Field(default_factory=dict)
     source: Literal["parser", "llm"] = "parser"
     unverified_quote: bool = False  # an LLM fact from a document with no text to check the quote against
+    needs_review: bool = False  # the parser was unsure here, or the parser and Gemini disagree: NOT established
 
     def model_post_init(self, __context) -> None:
         if not self.fact_id:

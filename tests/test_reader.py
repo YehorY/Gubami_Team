@@ -299,7 +299,8 @@ def test_correspondence_statements_via_llm(tmp_path):
 
 
 def test_text_pdf_parsed_without_llm():
-    facts = read_document(fixture_doc("wire_instruction-24"), PEOPLE, ExplodingLlm())
+    # the wrapped `Purpose` makes this PDF pending for the LLM (controller ruling); read it offline here
+    facts = read_document(fixture_doc("wire_instruction-24"), PEOPLE, None)
     prepared = only(facts, "prepared_by")
     assert (prepared.subject_name, prepared.person_id) == ("Cyrus C. Halworth", "p-00326")
     assert prepared.locator.startswith("page 1")
@@ -581,7 +582,7 @@ def test_pdf_unlisted_label_lone_label_and_person_link(tmp_path, monkeypatch):
 
 
 def test_rent_invoice_pdf_issuer_and_date():
-    facts = read_document(fixture_doc("rent_invoice-17"), PEOPLE, ExplodingLlm())
+    facts = read_document(fixture_doc("rent_invoice-17"), PEOPLE, None)  # pending: the wrapped `Premises`
     issuer = only(facts, "issuer")
     assert issuer.subject_name == "Braxington Properties LLC" and issuer.value == "REGX-54612258"
     assert only(facts, "date", label="DATE").value == "2025-01-02"
@@ -679,3 +680,227 @@ def test_one_row_table_naming_someone_is_not_attributed_to_the_employee(tmp_path
     facts = read_document(make_doc(tmp_path, "personnel_file-p-00001.html", PERSONNEL_PROBE), STAFF, None)
     dependant = [f for f in facts if "Dependants" in f.locator]
     assert dependant and all(f.person_id is None for f in dependant)
+
+
+# --- fix round 2: PDF continuation, tables across pages, reconciliation ----------------------
+
+from auditclue.reader_pdf import pdf_pages as real_pdf_pages  # noqa: E402
+
+STAFF2 = FakePeople(("p-00001", "Ann B. Example"), ("p-00002", "Bob C. Sample"), ("p-00005", "Maria de la Fuente"),
+                    ("p-00006", "Élodie Martin"))
+
+
+CLERK_BOB = "Payroll clerk" + " " * 15 + "Bob C. Sample (p-00002)"
+
+
+def payslip_text(*subs):
+    text = real_pdf_pages(next(FIXTURES.glob("*__payslip-12322.pdf")))[0]
+    for old, new in subs:
+        assert old in text, old
+        text = text.replace(old, new)
+    return text
+
+
+def read_cached(tmp_path, doc):
+    return json.loads((tmp_path / "facts" / f"{doc.document_id}.json").read_text())
+
+
+def test_pdf_unlisted_label_row_is_not_glued_under_an_actor_value(tmp_path, monkeypatch):
+    text = payslip_text(("Pay period                  2025-04", "Approved by                 Ann B. Example (p-00001)"),
+                        ("Pay type                    severance", CLERK_BOB))
+    facts = read_document(fake_pdf(tmp_path, monkeypatch, "payslip-2.pdf", text), STAFF, None)
+    assert [(f.subject_name, f.person_id) for f in facts if f.kind == "approved_by"] == [("Ann B. Example", "p-00001")]
+    clerk = only(facts, "field", label="Payroll clerk")
+    assert (clerk.subject_name, clerk.person_id) == ("Bob C. Sample", "p-00002")
+
+
+def test_pdf_bare_names_in_a_label_grid_stay_separate(tmp_path, monkeypatch):
+    text = payslip_text(("Pay period                  2025-04", "Approved by                 Ann B. Example"),
+                        ("Pay type                    severance", "Payroll clerk               Bob C. Sample"))
+    facts = read_document(fake_pdf(tmp_path, monkeypatch, "payslip-4.pdf", text), STAFF, None)
+    approved = only(facts, "approved_by")
+    assert (approved.subject_name, approved.person_id, approved.resolution) == ("Ann B. Example", "p-00001", "name")
+    assert only(facts, "field", label="Payroll clerk").value == "Bob C. Sample"
+
+
+def test_pdf_value_is_not_continued_by_a_labelled_row(tmp_path, monkeypatch):
+    text = payslip_text(("Pay type                    severance", CLERK_BOB))
+    facts = read_document(fake_pdf(tmp_path, monkeypatch, "payslip-3.pdf", text), STAFF, None)
+    period = only(facts, "field", label="Pay period")
+    assert (period.value, period.person_id) == ("2025-04", "p-00317")  # the payslip's employee, not Bob
+    assert only(facts, "field", label="Payroll clerk").person_id == "p-00002"
+
+
+def test_warned_pdf_is_pending_and_its_joined_value_needs_review(tmp_path):
+    doc = fixture_doc("rent_invoice-17")
+    facts = read_document(doc, PEOPLE, None, cache_dir=tmp_path / "facts")
+    premises = only(facts, "field", label="Premises")
+    assert premises.value == "Vacuum test facility (SITE-04), 664 Station Lane, Dunmore" and premises.needs_review
+    assert not only(facts, "issuer").needs_review
+    cached = read_cached(tmp_path, doc)
+    assert cached["llm_pending"] is True and cached["parse_warnings"]
+
+
+REG_HEAD = """            REGISTRAR OF COMPANIES
+                                                            Registration number REG-1
+
+ENTITY                                                         Acme Co
+
+STATUS                                                        active
+
+                                                                            SHAREHOLDERS
+
+""" + "  " + "NAME".ljust(60) + "ROLE".ljust(34) + "HOLDING".ljust(49) + "SINCE\n"
+
+
+def reg_row(name, role, holding, since):
+    return "  " + name.ljust(60) + role.ljust(34) + holding.ljust(49) + since + "\n"
+
+
+FOOT = "\n\nSynthetic challenge record                                                         Page {} of 2\n"
+
+
+def owners_of(facts):
+    return {f.subject_name: f for f in facts if f.kind == "owner_of"}
+
+
+def test_pdf_table_continues_across_a_page_break(tmp_path, monkeypatch):
+    page1 = (REG_HEAD + "\n" + reg_row("Laura C. Halby", "Treasurer", "33 percent", "23 Mar 2021") + "\n"
+             + reg_row("Maria J. Winmore-Castellanos de la", "Senior managing", "33 percent", "23 Mar 2021")
+             + reg_row("Fuente", "clerk", "", "") + "\n"
+             + reg_row("Ann B. Example", "Treasurer", "10 percent", "23 Mar 2021") + FOOT.format(1))
+    page2 = ("\n\n" + reg_row("Bob C. Sample (p-00002)", "Treasurer", "14 percent", "23 Mar 2021") + "\n"
+             + reg_row("Carl X. Gone", "Treasurer", "10 percent", "23 Mar 2021") + FOOT.format(2))
+    monkeypatch.setattr(reader, "pdf_pages", lambda path: [page1, page2])
+    doc = fake_pdf(tmp_path, monkeypatch, "registry_extract-REG-1.pdf", "")
+    monkeypatch.setattr(reader, "pdf_pages", lambda path: [page1, page2])
+    facts = read_document(doc, STAFF, None, cache_dir=tmp_path / "facts")
+    owners = owners_of(facts)
+    assert set(owners) == {"Laura C. Halby", "Maria J. Winmore-Castellanos de la Fuente", "Ann B. Example",
+                           "Bob C. Sample", "Carl X. Gone"}
+    assert (owners["Bob C. Sample"].person_id, owners["Bob C. Sample"].resolution) == ("p-00002", "id")
+    assert owners["Bob C. Sample"].counterparty == "Acme Co" and owners["Bob C. Sample"].needs_review
+    assert owners["Maria J. Winmore-Castellanos de la Fuente"].needs_review
+    assert not owners["Laura C. Halby"].needs_review
+    maria_role = owners["Maria J. Winmore-Castellanos de la Fuente"].details["ROLE"]
+    assert maria_role == "Senior managing clerk"
+    assert read_cached(tmp_path, doc)["llm_pending"] is True
+
+
+def test_pdf_repeated_header_keeps_the_section_title(tmp_path, monkeypatch):
+    page1 = REG_HEAD + "\n" + reg_row("Laura C. Halby", "Treasurer", "33 percent", "23 Mar 2021") + FOOT.format(1)
+    page2 = (REG_HEAD.splitlines()[-1] + "\n\n" + reg_row("Bob C. Sample (p-00002)", "Treasurer", "14 percent",
+             "23 Mar 2021") + "\n" + reg_row("Carl X. Gone", "Treasurer", "10 percent", "23 Mar 2021"))
+    doc = fake_pdf(tmp_path, monkeypatch, "registry_extract-REG-2.pdf", "")
+    monkeypatch.setattr(reader, "pdf_pages", lambda path: [page1, page2])
+    owners = owners_of(read_document(doc, STAFF, None))
+    assert set(owners) == {"Laura C. Halby", "Bob C. Sample", "Carl X. Gone"}
+    assert all(f.counterparty == "Acme Co" for f in owners.values())
+
+
+def test_pdf_id_on_a_continuation_line_and_a_one_cell_person_row(tmp_path, monkeypatch):
+    text = (REG_HEAD + "\n" + reg_row("Maria J. Winmore-Castellanos de la", "Treasurer", "33 percent", "23 Mar 2021")
+            + reg_row("Fuente (p-00005)", "", "", "") + "\n"
+            + reg_row("Ann B. Example (p-00001)", "Treasurer", "10 percent", "23 Mar 2021")
+            + reg_row("Bob C. Sample (p-00002)", "", "", ""))
+    facts = read_document(fake_pdf(tmp_path, monkeypatch, "registry_extract-REG-3.pdf", text), STAFF, None)
+    owners = owners_of(facts)
+    assert owners["Maria J. Winmore-Castellanos de la Fuente"].person_id == "p-00005"
+    assert "Fuente" not in owners
+    assert owners["Ann B. Example"].person_id == "p-00001" and owners["Ann B. Example"].value == "10 percent"
+    assert owners["Bob C. Sample"].person_id == "p-00002" and owners["Bob C. Sample"].needs_review
+
+
+def test_pdf_single_spaced_wrapped_cell_and_empty_first_cell(tmp_path, monkeypatch):
+    text = (REG_HEAD + reg_row("Laura C. Halby", "Treasurer", "33 percent", "23 Mar 2021")
+            + reg_row("Ann B. Example", "Senior managing", "33 percent", "23 Mar 2021") + reg_row("", "clerk", "", "")
+            + reg_row("Bob C. Sample", "Treasurer", "34 percent", "23 Mar 2021"))
+    owners = owners_of(read_document(fake_pdf(tmp_path, monkeypatch, "registry_extract-REG-4.pdf", text), STAFF,
+                                     None))
+    assert set(owners) == {"Laura C. Halby", "Ann B. Example", "Bob C. Sample"}
+    assert owners["Ann B. Example"].details["ROLE"] == "Senior managing clerk"
+    text = (REG_HEAD + reg_row("Laura C. Halby", "Treasurer", "33 percent", "23 Mar 2021") + "\n"
+            + reg_row("", "Treasurer", "33 percent", "23 Mar 2021") + "\n"
+            + reg_row("Bob C. Sample", "Treasurer", "34 percent", "23 Mar 2021"))
+    doc = fake_pdf(tmp_path, monkeypatch, "registry_extract-REG-5.pdf", text)
+    owners = owners_of(read_document(doc, STAFF, None, cache_dir=tmp_path / "facts"))
+    assert owners["Bob C. Sample"].person_id == "p-00002"
+    cached = read_cached(tmp_path, doc)
+    assert cached["llm_pending"] is True and any("first column" in w for w in cached["parse_warnings"])
+
+
+def warned_registry(tmp_path, monkeypatch):
+    text = (REG_HEAD + reg_row("Laura C. Halby", "Treasurer", "33 percent", "23 Mar 2021")
+            + reg_row("Ann B. Example", "Senior managing", "33 percent", "23 Mar 2021") + reg_row("", "clerk", "", "")
+            + reg_row("Bob C. Sample", "Treasurer", "34 percent", "23 Mar 2021"))
+    return fake_pdf(tmp_path, monkeypatch, "registry_extract-REG-6.pdf", text)
+
+
+def test_reconcile_agreement_confirms_and_gemini_gets_the_pdf_bytes(tmp_path, monkeypatch):
+    doc = warned_registry(tmp_path, monkeypatch)
+    llm = FakeLlm([{"kind": "owner_of", "subject_name": name, "quote": name, "value": None}
+                   for name in ("Laura C. Halby", "Ann B. Example", "Bob C. Sample")])
+    facts = read_document(doc, STAFF, llm, cache_dir=tmp_path / "facts")
+    assert any(isinstance(part, tuple) and part[1] == "application/pdf" and part[0] == doc.path.read_bytes()
+               for part in llm.calls[0])
+    owners = [f for f in facts if f.kind == "owner_of"]
+    assert len(owners) == 3 and all(f.source == "parser" and not f.needs_review for f in owners)
+    cached = read_cached(tmp_path, doc)
+    assert cached["llm_pending"] is False and cached["llm_used"] is True
+
+
+def test_reconcile_disagreement_keeps_both_for_review(tmp_path, monkeypatch):
+    doc = warned_registry(tmp_path, monkeypatch)
+    llm = FakeLlm([{"kind": "owner_of", "subject_name": name, "quote": quote, "value": None}
+                   for name, quote in (("Laura C. Halby", "Laura C. Halby"), ("Ann B. Example", "Ann B. Example"),
+                                       ("Carl X. Gone", "Bob C. Sample"))])  # Gemini reads Bob's row differently
+    facts = read_document(doc, STAFF, llm, cache_dir=tmp_path / "facts")
+    owners = {(f.subject_name, f.source): f for f in facts if f.kind == "owner_of"}
+    assert not owners[("Laura C. Halby", "parser")].needs_review
+    assert owners[("Bob C. Sample", "parser")].needs_review
+    assert owners[("Carl X. Gone", "llm")].needs_review
+    warnings = read_cached(tmp_path, doc)["parse_warnings"]
+    assert any("Bob C. Sample" in w for w in warnings) and any("Carl X. Gone" in w for w in warnings)
+
+
+def test_reconcile_without_llm_flags_only_uncertain_facts(tmp_path, monkeypatch):
+    doc = warned_registry(tmp_path, monkeypatch)
+    owners = owners_of(read_document(doc, STAFF, None, cache_dir=tmp_path / "facts"))
+    assert owners["Ann B. Example"].needs_review and not owners["Laura C. Halby"].needs_review
+    assert read_cached(tmp_path, doc)["llm_pending"] is True
+
+
+def test_person_reference_names_of_any_shape(tmp_path):
+    rows = [("Reviewed by", "Maria de la Fuente (p-00005)"), ("Checked by", "Élodie Martin (p-00006)"),
+            ("Witness", "Cher (p-00002)"), ("Notes", "Discussed with Ann B. Example (p-00001) on site"),
+            ("Sign-off", "Dr. Ann B. Example (p-00001)"), ("Second approver", "Bob C. Sample (p-00001)")]
+    html = ('<html><head><title>Thing T-2</title></head><body><table class="kv">'
+            + "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in rows) + "</table></body></html>")
+    facts = read_document(make_doc(tmp_path, "thing-2.html", html, "text/html"), STAFF2, None)
+    got = {f.label: (f.subject_name, f.person_id, f.resolution) for f in facts if f.kind == "field"}
+    assert got["Reviewed by"] == ("Maria de la Fuente", "p-00005", "id")
+    assert got["Checked by"] == ("Élodie Martin", "p-00006", "id")
+    assert got["Witness"][1:] == ("p-00002", "id_name_mismatch")  # Cher is not the name on file for p-00002
+    assert got["Notes"] == ("Ann B. Example", "p-00001", "id")
+    assert got["Sign-off"][1:] == ("p-00001", "id")  # a title is not a mismatch
+    assert got["Second approver"][1:] == ("p-00001", "id_name_mismatch")
+    csv_text = ("Record,Review log\nSource,Co\nJournal entry,GJ-2025-0000010\n\nStep,Reviewed by,On\n"
+                "1,Maria de la Fuente (p-00005),2025-01-02\n2,Cher (p-00002),2025-01-03\n")
+    csv_facts = read_document(make_doc(tmp_path, "review_log-10.csv", csv_text), STAFF2, None)
+    assert sorted(f.person_id for f in csv_facts if f.label == "Reviewed by") == ["p-00002", "p-00005"]
+
+
+def test_reused_llm_fact_that_no_longer_verifies_leaves_the_document_pending(tmp_path, monkeypatch):
+    doc = fixture_doc("entry_correspondence-21317")
+    llm = FakeLlm([{"kind": "statement", "subject_name": "Nico D. Garfield", "quote": "Keyed in error on my side.",
+                    "value": "admits a keying error", "message_index": 2}])
+    read_document(doc, PEOPLE, llm, cache_dir=tmp_path)
+    path = tmp_path / f"{doc.document_id}.json"
+    cached = json.loads(path.read_text())
+    for raw in cached["facts"]:
+        if raw["source"] == "llm":
+            raw["quote"] = "words that are not in the document"
+    path.write_text(json.dumps(cached))
+    monkeypatch.setattr(reader, "READER_VERSION", reader.READER_VERSION + 1)
+    read_document(doc, PEOPLE, None, cache_dir=tmp_path)
+    assert json.loads(path.read_text())["llm_pending"] is True
