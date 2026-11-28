@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-a1b4f2ae158247125f0c",
  "filename": "account_holder-ACCT-253172207343.html",
  "sha256": "1aa370dbe65079563a15cfdc44b7c992b4e6d87daedf6bc756b6ded49e17373b",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-2d44e635c54dbb9e",
@@ -24,7 +25,8 @@
    "quote": "Account: ACCT-253172207343",
    "locator": "ref \"Account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-23b2163fafe223de",
@@ -44,7 +46,8 @@
    "quote": "Account holder: Emil K. Merwood",
    "locator": "cell \"Account holder\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-615e571a1e33b333",
@@ -64,7 +67,8 @@
    "quote": "Holder address: 5652 Orchard Avenue; Wexcombe",
    "locator": "cell \"Holder address\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-38f85f9ca8c960ad",
@@ -84,7 +88,8 @@
    "quote": "Bank: Marlow National Bank",
    "locator": "cell \"Bank\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

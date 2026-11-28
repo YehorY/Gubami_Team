@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-046435fd78e08af81703",
  "filename": "payee_setup-ACCT-630742710076.html",
  "sha256": "d6d0a94e961a5ef7d05fa9e509276f64fad755a212f3a3680dcbbda78437cae9",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-143c78e9dd4cc0b6",
@@ -24,7 +25,8 @@
    "quote": "Account: ACCT-630742710076",
    "locator": "ref \"Account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3c1b8b9a2dcca77d",
@@ -44,7 +46,8 @@
    "quote": "Payee name as keyed: Freya B. Winley",
    "locator": "cell \"Payee name as keyed\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-df38bddaa98b351a",
@@ -64,7 +67,8 @@
    "quote": "Address as keyed: 9067 Weaver Road; Wexcombe",
    "locator": "cell \"Address as keyed\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-76073deb23bdcc5f",
@@ -84,7 +88,8 @@
    "quote": "Set up from: payee setup form",
    "locator": "cell \"Set up from\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6cf9cddd636590e6",
@@ -104,7 +109,8 @@
    "quote": "First paid on: 2025-01-27",
    "locator": "cell \"First paid on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-4a1fd4dcd8302203",
@@ -124,7 +130,8 @@
    "quote": "First payment: GJ-2025-0001995",
    "locator": "cell \"First payment\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

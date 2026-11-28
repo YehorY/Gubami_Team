@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-8dcccb1eacca5d2d56cd",
  "filename": "incentive_statement-p-00179.csv",
  "sha256": "32b920b9eb70586d6913a93bc99f93edcac3eee89197c08aa38606b46168a93d",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-1d2d8b5ba9bab9cf",
@@ -26,7 +27,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2cb3f296a9704ab6",
@@ -48,7 +50,8 @@
    "quote": "Employee number: 541303",
    "locator": "header \"Employee number\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1b5b35b05fc9ec67",
@@ -70,7 +73,8 @@
    "quote": "Employee: Diego C. Blackley",
    "locator": "header \"Employee\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6de2d791379e72c6",
@@ -92,7 +96,8 @@
    "quote": "Person ID: p-00179",
    "locator": "header \"Person ID\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-320e814bf2cc49fa",
@@ -114,7 +119,8 @@
    "quote": "Title: Account executive",
    "locator": "header \"Title\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-73804a8546dcd981",
@@ -136,7 +142,8 @@
    "quote": "Department: Sales",
    "locator": "header \"Department\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-294e07865604e70d",
@@ -158,7 +165,8 @@
    "quote": "Period: 2025-Q4",
    "locator": "table 1 row 1 col \"Period\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5df750148bb035db",
@@ -180,7 +188,8 @@
    "quote": "Prior year booked: 2978737.86",
    "locator": "table 1 row 1 col \"Prior year booked\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9ed349bd5201c2a5",
@@ -202,7 +211,8 @@
    "quote": "Target: 3068100.00",
    "locator": "table 1 row 1 col \"Target\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-064bf2b15b4973c9",
@@ -224,7 +234,8 @@
    "quote": "Booked: 3429643.12",
    "locator": "table 1 row 1 col \"Booked\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-eb1763eb4914d6d3",
@@ -246,7 +257,8 @@
    "quote": "Payout: 137185.72",
    "locator": "table 1 row 1 col \"Payout\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c1b608db192d42de",
@@ -268,7 +280,8 @@
    "quote": "Paid in: 2026-01",
    "locator": "table 1 row 1 col \"Paid in\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2faec26684fd5948",
@@ -290,7 +303,8 @@
    "quote": "Credited after the period: 0.00",
    "locator": "table 1 row 1 col \"Credited after the period\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-06f431ae584f3d66",
@@ -312,7 +326,8 @@
    "quote": "Clawback due: 0.00",
    "locator": "table 1 row 1 col \"Clawback due\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-76422d117aa4baaf",
@@ -324,7 +339,7 @@
     "GJ-2025-0002956"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Period",
    "subject_name": "Diego C. Blackley",
    "person_id": "p-00179",
    "resolution": "id",
@@ -344,7 +359,8 @@
     "Clawback due": "0.00",
     "Clawback period": ""
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

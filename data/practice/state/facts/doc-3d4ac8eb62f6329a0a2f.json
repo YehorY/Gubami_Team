@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-3d4ac8eb62f6329a0a2f",
  "filename": "supplier_invoice-6.html",
  "sha256": "6dfdd55dfaddcbb827b97ef21f20e650a61c87a4929883f48276c821237159d6",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-7af33f36af58b683",
@@ -24,7 +25,8 @@
    "quote": "Issuer: Fenridge Legal Services Ltd",
    "locator": "letterhead",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-60e97c4036fa8621",
@@ -44,7 +46,8 @@
    "quote": "No.: INV-367948",
    "locator": "mcell \"No.\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9f92d512de2167e1",
@@ -64,7 +67,8 @@
    "quote": "Date: January 2, 2025",
    "locator": "mcell \"Date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-851f477a5d0a097a",
@@ -84,7 +88,8 @@
    "quote": "Bill to: Anron Manufacturing, Inc.",
    "locator": "party \"Bill to\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ea1735cdbdf68629",
@@ -104,7 +109,8 @@
    "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
    "locator": "party \"Bill to\" address",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b4775a887f17be7c",
@@ -124,7 +130,8 @@
    "quote": "Purchase order: PO-60186",
    "locator": "cell \"Purchase order\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f9ea18b0df274187",
@@ -144,7 +151,8 @@
    "quote": "Payment terms: 30 days",
    "locator": "cell \"Payment terms\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3fffcee9d0581d35",
@@ -164,7 +172,8 @@
    "quote": "Total due: USD 3,229.20",
    "locator": "table.totals row \"Total due\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-899682fdfd060020",
@@ -184,7 +193,8 @@
    "quote": "Item: S00040-03",
    "locator": "lines 1 row 1 col \"Item\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-4c41dc502ba6c9c6",
@@ -204,7 +214,8 @@
    "quote": "Description: Legal advice hours",
    "locator": "lines 1 row 1 col \"Description\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-879d2e87b1974bae",
@@ -224,7 +235,8 @@
    "quote": "Quantity: 20 hour",
    "locator": "lines 1 row 1 col \"Quantity\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ab9c313306282a8a",
@@ -244,7 +256,8 @@
    "quote": "Unit price: 161.46",
    "locator": "lines 1 row 1 col \"Unit price\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8191768197a21f4a",
@@ -264,7 +277,8 @@
    "quote": "Amount: 3,229.20",
    "locator": "lines 1 row 1 col \"Amount\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8b494392128c632b",
@@ -274,7 +288,7 @@
     "GJ-2025-0000006"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Item",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -290,7 +304,8 @@
     "Unit price": "161.46",
     "Amount": "3229.20"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

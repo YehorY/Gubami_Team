@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-600dea8ffc7c5b5d0bb8",
  "filename": "ap_voucher-6.html",
  "sha256": "a65022dfe20c2f31a5de1001dd3a3fd77bb8262e1715c0c910ecc08e53ba43e2",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-3fd483e82064f76d",
@@ -24,7 +25,8 @@
    "quote": "Journal entry: GJ-2025-0000006",
    "locator": "ref \"Journal entry\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-434466714140ca07",
@@ -44,7 +46,8 @@
    "quote": "Invoice date: 2025-01-02",
    "locator": "cell \"Invoice date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-163923636271af26",
@@ -64,7 +67,8 @@
    "quote": "Supplier: Fenridge Legal Services Ltd (supplier-00040)",
    "locator": "cell \"Supplier\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-53523058724d392d",
@@ -84,7 +88,8 @@
    "quote": "Supplier invoice: INV-367948",
    "locator": "cell \"Supplier invoice\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2780f13fd8fce301",
@@ -104,7 +109,8 @@
    "quote": "Purchase order: PO-60186",
    "locator": "cell \"Purchase order\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d9e3121dab2095db",
@@ -124,7 +130,8 @@
    "quote": "Invoice amount: 3,229.20",
    "locator": "cell \"Invoice amount\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ae807b754d221b73",
@@ -144,7 +151,8 @@
    "quote": "Duplicate check result: clear",
    "locator": "cell \"Duplicate check result\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

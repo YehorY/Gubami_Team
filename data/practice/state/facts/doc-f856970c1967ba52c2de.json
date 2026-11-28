@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-f856970c1967ba52c2de",
  "filename": "ap_voucher-1105.html",
  "sha256": "efdf33eb276779aba36ddf0ba37c4b4f27bbd5633a580672866841b177add860",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-bcf0a3311c53b5fe",
@@ -24,7 +25,8 @@
    "quote": "Journal entry: GJ-2025-0001105",
    "locator": "ref \"Journal entry\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-643640a83c7f01e6",
@@ -44,7 +46,8 @@
    "quote": "Invoice date: 2025-01-16",
    "locator": "cell \"Invoice date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1c17e9fb56dc30fb",
@@ -64,7 +67,8 @@
    "quote": "Supplier: Belley Seals Co (supplier-00031)",
    "locator": "cell \"Supplier\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f375f783d6c40a55",
@@ -84,7 +88,8 @@
    "quote": "Supplier invoice: 843480",
    "locator": "cell \"Supplier invoice\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7084a17bcce63328",
@@ -104,7 +109,8 @@
    "quote": "Purchase order: PO-60412",
    "locator": "cell \"Purchase order\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-183e308794644e15",
@@ -124,7 +130,8 @@
    "quote": "Invoice amount: 4,025.28",
    "locator": "cell \"Invoice amount\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2b4ff7959503104c",
@@ -144,7 +151,8 @@
    "quote": "Duplicate check result: clear",
    "locator": "cell \"Duplicate check result\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-3c5b644827f8a1540f19",
  "filename": "property_purchase_file-PT-01.html",
  "sha256": "4aaf5636da525329a89407f04356616a74c2d9f22a589b69602b95ac7b4efa9b",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-3130ab110c6198c9",
@@ -24,7 +25,8 @@
    "quote": "Issuer: Holwick Estates LLC",
    "locator": "letterhead",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7bcad3f3c4c4d7b6",
@@ -44,7 +46,8 @@
    "quote": "File: PT-01",
    "locator": "inline \"File\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-55e65ea7f1978dec",
@@ -64,7 +67,8 @@
    "quote": "Party: Holwick Estates LLC",
    "locator": "addr \"Holwick Estates LLC\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-61128f816b2e9854",
@@ -84,7 +88,8 @@
    "quote": "Party address: 2519 Juniper Plaza; Tolland; REGX-43839827",
    "locator": "addr \"Holwick Estates LLC\" address",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-15c7170fd48abc8e",
@@ -104,7 +109,8 @@
    "quote": "Party: Anron Manufacturing, Inc.",
    "locator": "addr \"Anron Manufacturing, Inc.\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b0401644d6774d7c",
@@ -124,7 +130,8 @@
    "quote": "Party address: 7751 Birch Road; Wexcombe; REG-13394393",
    "locator": "addr \"Anron Manufacturing, Inc.\" address",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d293bbbf5555ddae",
@@ -144,7 +151,8 @@
    "quote": "Agreement date: February 9, 2025",
    "locator": "table.kv row \"Agreement date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ad3f4a11f2f3d1da",
@@ -164,7 +172,8 @@
    "quote": "Transaction: purchase",
    "locator": "table.kv row \"Transaction\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f6b1ed66aba90792",
@@ -184,7 +193,8 @@
    "quote": "Settlement date: March 19, 2025",
    "locator": "table.kv row \"Settlement date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f97496be87f96f80",
@@ -204,7 +214,8 @@
    "quote": "Price: 300,000.00",
    "locator": "table.kv row \"Price\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-4881ce08ea0eff55",
@@ -224,7 +235,8 @@
    "quote": "Property: Expansion warehouse (SITE-07), 5626 Station Plaza, Dunmore",
    "locator": "section \"Property and allocation\" table.kv row \"Property\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f39621b6aa495933",
@@ -244,7 +256,8 @@
    "quote": "Of which land: 120,000.00",
    "locator": "section \"Property and allocation\" table.kv row \"Of which land\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-182a5e9a76b1b7c8",
@@ -264,7 +277,8 @@
    "quote": "Of which building: 180,000.00",
    "locator": "section \"Property and allocation\" table.kv row \"Of which building\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-60c0c73a491cbf19",
@@ -284,7 +298,8 @@
    "quote": "Closing costs: 3,750.00",
    "locator": "section \"Property and allocation\" table.kv row \"Closing costs\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-eb4b52959fcbffa2",
@@ -304,7 +319,8 @@
    "quote": "Settlement journal: GJ-2025-0007992",
    "locator": "section \"Property and allocation\" table.kv row \"Settlement journal\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9e24794db6feb983",
@@ -324,7 +340,8 @@
    "quote": "Reference: PSA-9693",
    "locator": "section \"Purchase agreement\" table.kv row \"Reference\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-464748d3e5ccfd10",
@@ -344,7 +361,8 @@
    "quote": "Date: February 9, 2025",
    "locator": "section \"Purchase agreement\" table.kv row \"Date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0018e6136683a413",
@@ -364,7 +382,8 @@
    "quote": "Seller: Holwick Estates LLC",
    "locator": "section \"Purchase agreement\" table.kv row \"Seller\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7a3e5b59e046128a",
@@ -384,7 +403,8 @@
    "quote": "Price: 300,000.00",
    "locator": "section \"Purchase agreement\" table.kv row \"Price\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b1b7f73aa3b1226e",
@@ -404,7 +424,8 @@
    "quote": "Date: March 19, 2025",
    "locator": "section \"Settlement statement\" table.kv row \"Date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-91cba3034238df34",
@@ -424,7 +445,8 @@
    "quote": "Price: 300,000.00",
    "locator": "section \"Settlement statement\" table.kv row \"Price\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d080445e36646863",
@@ -444,7 +466,8 @@
    "quote": "Closing costs: 3,750.00",
    "locator": "section \"Settlement statement\" table.kv row \"Closing costs\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9ca5a7e0efdc6b16",
@@ -464,7 +487,8 @@
    "quote": "Paid from: operating account",
    "locator": "section \"Settlement statement\" table.kv row \"Paid from\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-02caf8b386ea7c56",
@@ -484,7 +508,8 @@
    "quote": "Funded by: RCF-01 drawdown",
    "locator": "section \"Settlement statement\" table.kv row \"Funded by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-25727fe20d23e44b",
@@ -504,7 +529,8 @@
    "quote": "Reference: DEED-727309",
    "locator": "section \"Title transfer\" table.kv row \"Reference\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-40878086ece0848d",
@@ -524,7 +550,8 @@
    "quote": "Recorded on: March 26, 2025",
    "locator": "section \"Title transfer\" table.kv row \"Recorded on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-77fe1847dd5075a1",
@@ -544,7 +571,8 @@
    "quote": "Parcel: PARCEL-468044",
    "locator": "section \"Title transfer\" table.kv row \"Parcel\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8a4a3f8ae23393e1",
@@ -564,7 +592,8 @@
    "quote": "Grantor: Holwick Estates LLC",
    "locator": "section \"Title transfer\" table.kv row \"Grantor\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-149e810b9aa300b6",
@@ -584,7 +613,8 @@
    "quote": "Grantee: Anron Manufacturing, Inc.",
    "locator": "section \"Title transfer\" table.kv row \"Grantee\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

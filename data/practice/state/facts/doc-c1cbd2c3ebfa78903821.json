@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-c1cbd2c3ebfa78903821",
  "filename": "purchase_order-6.html",
  "sha256": "58538dd090f14b0f8e2b44ccbe14b44e626d9e33c9be96dbd2934339fe9072d3",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-cdb1bf4f0a179c59",
@@ -24,7 +25,8 @@
    "quote": "Issuer: Anron Manufacturing, Inc.",
    "locator": "letterhead",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e5ec48b06f4ce5d5",
@@ -44,7 +46,8 @@
    "quote": "No.: PO-60186",
    "locator": "table.kv row \"No.\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-897235b4e0214aec",
@@ -64,7 +67,8 @@
    "quote": "Order date: 2024-12-28",
    "locator": "table.kv row \"Order date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5f4df4aac5e5c09b",
@@ -84,7 +88,8 @@
    "quote": "Supplier: Fenridge Legal Services Ltd",
    "locator": "party \"Supplier\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9616b0b320449efe",
@@ -104,7 +109,8 @@
    "quote": "Supplier address: 1312 Cooper Avenue; Wexcombe; REG-98965561",
    "locator": "party \"Supplier\" address",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-aeff4e1beb85ec79",
@@ -124,7 +130,8 @@
    "quote": "Ship to: Head office",
    "locator": "party \"Ship to\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d902cfa72a801f94",
@@ -144,7 +151,8 @@
    "quote": "Ship to address: 7751 Birch Road; Wexcombe",
    "locator": "party \"Ship to\" address",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-941a633111fa0f3d",
@@ -164,7 +172,8 @@
    "quote": "Supplier ID: supplier-00040",
    "locator": "table.kv row \"Supplier ID\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-a1dccd19657ec848",
@@ -184,7 +193,8 @@
    "quote": "Category: services",
    "locator": "table.kv row \"Category\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d826ef5e0eb9f75f",
@@ -204,7 +214,8 @@
    "quote": "Requested by: Bruno L. Caldworth (p-00294)",
    "locator": "table.kv row \"Requested by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1ae4f22ae5746d46",
@@ -224,7 +235,8 @@
    "quote": "Payment terms: 30 days",
    "locator": "table.kv row \"Payment terms\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3cf4dfb67a2f2945",
@@ -244,7 +256,8 @@
    "quote": "Order total: USD 3,229.20",
    "locator": "table.totals row \"Order total\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-50a245c77c1977ec",
@@ -264,7 +277,8 @@
    "quote": "Item: S00040-03",
    "locator": "lines 1 row 1 col \"Item\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0fd4081dea8ea79b",
@@ -284,7 +298,8 @@
    "quote": "Description: Legal advice hours",
    "locator": "lines 1 row 1 col \"Description\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f2620f7315cfa2e6",
@@ -304,7 +319,8 @@
    "quote": "Quantity: 20 hour",
    "locator": "lines 1 row 1 col \"Quantity\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6040ad329d05972a",
@@ -324,7 +340,8 @@
    "quote": "Unit price: 161.46",
    "locator": "lines 1 row 1 col \"Unit price\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-bc67264c861f1b15",
@@ -344,7 +361,8 @@
    "quote": "Amount: 3,229.20",
    "locator": "lines 1 row 1 col \"Amount\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-fbf55cac73605b5c",
@@ -354,7 +372,7 @@
     "GJ-2025-0000006"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Item",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -370,7 +388,8 @@
     "Unit price": "161.46",
     "Amount": "3229.20"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

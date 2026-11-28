@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-06232fe2ad56a10e551e",
  "filename": "registry_extract-REGX-78720684.html",
  "sha256": "2cc5b7eb2f5038d7b7970e0374935ca566b75cfcbf9aae3d86b343b13daceb23",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-6fe0ee03db608c7f",
@@ -24,7 +25,8 @@
    "quote": "Issuer: Registrar of Companies, State of Brannock",
    "locator": "letterhead",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c646a692794b642e",
@@ -44,7 +46,8 @@
    "quote": "Registration number: REGX-78720684",
    "locator": "div \"Registration number\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-02ae5bb9e43146fe",
@@ -64,7 +67,8 @@
    "quote": "Entity: Fenford Bank Corp",
    "locator": "cell \"Entity\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ba2bbc0cf7780bb1",
@@ -84,7 +88,8 @@
    "quote": "Legal form: Corporation",
    "locator": "cell \"Legal form\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e95a8bd921fa0870",
@@ -104,7 +109,8 @@
    "quote": "Jurisdiction: State of Brannock",
    "locator": "cell \"Jurisdiction\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-09fcb72293ef124d",
@@ -124,7 +130,8 @@
    "quote": "Incorporated on: 29 Sep 2008",
    "locator": "cell \"Incorporated on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-4e4d559e158eaa7a",
@@ -144,7 +151,8 @@
    "quote": "Status: active",
    "locator": "cell \"Status\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7cb2a5af2de0c8d4",
@@ -164,7 +172,8 @@
    "quote": "Registered address: 4944 Bridge Plaza; Brightwater",
    "locator": "cell \"Registered address\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1b1c3f3fe0c92ad5",
@@ -188,7 +197,8 @@
     "Holding": "100 percent",
     "Since": "2008-09-29"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d26cd3d4a1f3af34",
@@ -208,7 +218,8 @@
    "quote": "Holding: 100 percent",
    "locator": "lines \"Shareholders\" row 1 col \"Holding\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-fd1a57803d14dbdf",
@@ -228,7 +239,8 @@
    "quote": "Since: 29 Sep 2008",
    "locator": "lines \"Shareholders\" row 1 col \"Since\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8ccda75d9b744f0b",
@@ -252,7 +264,8 @@
     "Role": "director",
     "Appointed on": "2008-09-29"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-4bb116594413204b",
@@ -272,7 +285,8 @@
    "quote": "Role: director",
    "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f6d7b184dceacd3b",
@@ -292,7 +306,8 @@
    "quote": "Appointed on: 29 Sep 2008",
    "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

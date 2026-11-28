@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-2ec91bee8dc10d6f19df",
  "filename": "wire_instruction-3464.html",
  "sha256": "03663729cc9d62afdc4ba4dde2da7b61731e935afa9f027130bd000fa97adf89",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-f030e177e8553c44",
@@ -24,7 +25,8 @@
    "quote": "Issuer: Anron Manufacturing, Inc.",
    "locator": "letterhead",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b375666bef5b9e83",
@@ -44,7 +46,8 @@
    "quote": "Wire reference: WIRE-3649",
    "locator": "inline \"Wire reference\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-eaffab8a81b43416",
@@ -64,7 +67,8 @@
    "quote": "Value date: 2025-02-05",
    "locator": "inline \"Value date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1d05042672a73065",
@@ -84,7 +88,8 @@
    "quote": "Amount: USD 18,000.00",
    "locator": "div \"Amount\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-49584b4505754638",
@@ -104,7 +109,8 @@
    "quote": "To: Dunmore Credit Bank",
    "locator": "party \"To\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6229a763c0264bf0",
@@ -124,7 +130,8 @@
    "quote": "Journal entry: GJ-2025-0003464",
    "locator": "table.kv row \"Journal entry\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d29a4d49b5d0b818",
@@ -144,7 +151,8 @@
    "quote": "Voucher: JV-000332",
    "locator": "table.kv row \"Voucher\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6bb1a6c478a5ca35",
@@ -164,7 +172,8 @@
    "quote": "Debit account: ACCT-124220711502",
    "locator": "table.kv row \"Debit account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-36160225aefa0324",
@@ -184,7 +193,8 @@
    "quote": "Beneficiary name: Fenford Bank Corp",
    "locator": "table.kv row \"Beneficiary name\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-91411165dfbcde5e",
@@ -204,7 +214,8 @@
    "quote": "Beneficiary account: ACCT-725006527869",
    "locator": "table.kv row \"Beneficiary account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5b8064b3544b6e8d",
@@ -224,7 +235,8 @@
    "quote": "Beneficiary bank: Kettering Union Bank",
    "locator": "table.kv row \"Beneficiary bank\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-780f40e11a6cf0ea",
@@ -244,7 +256,8 @@
    "quote": "Purpose: Interest paid to lender",
    "locator": "table.kv row \"Purpose\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ee12f8def50a8f95",
@@ -264,7 +277,8 @@
    "quote": "Prepared by: Cyrus C. Halworth (p-00326)",
    "locator": "table.kv row \"Prepared by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6fbcc49665ddd964",
@@ -284,7 +298,8 @@
    "quote": "Approved by: Kofi D. Mercombe (p-00197)",
    "locator": "table.kv row \"Approved by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

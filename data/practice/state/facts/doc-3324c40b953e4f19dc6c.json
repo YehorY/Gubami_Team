@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-3324c40b953e4f19dc6c",
  "filename": "wire_instruction-17.html",
  "sha256": "8cabad9ff1ac18fcb6e566ad5278ac0cf13aa46cf78a5e02b0bfa79ff535286b",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-629de1866b7c2065",
@@ -24,7 +25,8 @@
    "quote": "Issuer: Anron Manufacturing, Inc.",
    "locator": "letterhead",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f741a00a35778319",
@@ -44,7 +46,8 @@
    "quote": "Wire reference: WIRE-3590",
    "locator": "inline \"Wire reference\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-cfe714d92a349459",
@@ -64,7 +67,8 @@
    "quote": "Value date: 2025-01-02",
    "locator": "inline \"Value date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7e772d5c410f0cbe",
@@ -84,7 +88,8 @@
    "quote": "Amount: USD 17,000.00",
    "locator": "div \"Amount\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-fce6bb5e8d2637ff",
@@ -104,7 +109,8 @@
    "quote": "To: Dunmore Credit Bank",
    "locator": "party \"To\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7c1e33166101499f",
@@ -124,7 +130,8 @@
    "quote": "Journal entry: GJ-2025-0000017",
    "locator": "table.kv row \"Journal entry\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-284746c49e47c332",
@@ -144,7 +151,8 @@
    "quote": "Voucher: JV-000105",
    "locator": "table.kv row \"Voucher\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-95e4b475ea3ae135",
@@ -164,7 +172,8 @@
    "quote": "Debit account: ACCT-124220711502",
    "locator": "table.kv row \"Debit account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-311868a06948b58a",
@@ -184,7 +193,8 @@
    "quote": "Beneficiary name: Braxington Properties LLC",
    "locator": "table.kv row \"Beneficiary name\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8d8e328b5ccb017f",
@@ -204,7 +214,8 @@
    "quote": "Beneficiary account: ACCT-224870379478",
    "locator": "table.kv row \"Beneficiary account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-daa538c198c6ea5a",
@@ -224,7 +235,8 @@
    "quote": "Beneficiary bank: Dunmore Credit Bank",
    "locator": "table.kv row \"Beneficiary bank\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3f9f4232e67ffefc",
@@ -244,7 +256,8 @@
    "quote": "Purpose: Monthly rent Vacuum test facility under LS-02",
    "locator": "table.kv row \"Purpose\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6ff9422688a7597e",
@@ -264,7 +277,8 @@
    "quote": "Prepared by: Cyrus C. Halworth (p-00326)",
    "locator": "table.kv row \"Prepared by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f2d5c49d9e242347",
@@ -284,7 +298,8 @@
    "quote": "Approved by: Kofi D. Mercombe (p-00197)",
    "locator": "table.kv row \"Approved by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

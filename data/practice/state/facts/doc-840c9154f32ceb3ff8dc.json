@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-840c9154f32ceb3ff8dc",
  "filename": "bank_statement-2025-01-01..2026-01-31_entry_3247.csv",
  "sha256": "7aaf8b021b6214a04b16de9dc80b33516efc15c8d0bb3ef5d62e70f0e8dcb301",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-ae35df381323e9f1",
@@ -25,7 +26,8 @@
    "quote": "Source: Dunmore Credit Bank",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-45737ad907c92e66",
@@ -46,7 +48,8 @@
    "quote": "Period: 2025-01-01..2026-01-31",
    "locator": "header \"Period\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e2b75b58a6bf8124",
@@ -67,7 +70,8 @@
    "quote": "Account: ACCT-124220711502",
    "locator": "header \"Account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8e9169e06d657df6",
@@ -88,7 +92,8 @@
    "quote": "Period from: 2025-01-01",
    "locator": "header \"Period from\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7c9359d2901fbaec",
@@ -109,7 +114,8 @@
    "quote": "Period to: 2026-01-31",
    "locator": "header \"Period to\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9176c37621e98867",
@@ -130,7 +136,8 @@
    "quote": "Filter: entry=3247",
    "locator": "header \"Filter\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-742c594b0a3bdc0d",
@@ -151,7 +158,8 @@
    "quote": "Items shown: all 1",
    "locator": "header \"Items shown\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-dc5d2bf7e25435f3",
@@ -172,7 +180,8 @@
    "quote": "Date: 2025-02-04",
    "locator": "table 1 row 1 col \"Date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1cb6fdb2dcf4e987",
@@ -193,7 +202,8 @@
    "quote": "Journal entry: GJ-2025-0003247",
    "locator": "table 1 row 1 col \"Journal entry\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-feb2b0e57bd73c2f",
@@ -214,7 +224,8 @@
    "quote": "Description: Supplier payment",
    "locator": "table 1 row 1 col \"Description\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7d9636a9e579c23a",
@@ -235,7 +246,8 @@
    "quote": "Paid out: 3229.20",
    "locator": "table 1 row 1 col \"Paid out\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e9c4c84e4846c463",
@@ -250,7 +262,7 @@
    "subject_name": "Fenridge Legal Services Ltd",
    "person_id": null,
    "resolution": null,
-   "counterparty": "GJ-2025-0003247",
+   "counterparty": "ACCT-124220711502",
    "value": null,
    "date": "2025-02-04",
    "quote": "2025-02-04 | GJ-2025-0003247 | Supplier payment | 3229.20 | - | - | Fenridge Legal Services Ltd | ACCT-559360840395",
@@ -265,7 +277,8 @@
     "Counterparty": "Fenridge Legal Services Ltd",
     "Account": "ACCT-559360840395"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6ce9d2a5d79d9630",
@@ -280,7 +293,7 @@
    "subject_name": null,
    "person_id": null,
    "resolution": null,
-   "counterparty": "GJ-2025-0003247",
+   "counterparty": "ACCT-124220711502",
    "value": "ACCT-559360840395",
    "date": null,
    "quote": "2025-02-04 | GJ-2025-0003247 | Supplier payment | 3229.20 | - | - | Fenridge Legal Services Ltd | ACCT-559360840395",
@@ -295,7 +308,8 @@
     "Counterparty": "Fenridge Legal Services Ltd",
     "Account": "ACCT-559360840395"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

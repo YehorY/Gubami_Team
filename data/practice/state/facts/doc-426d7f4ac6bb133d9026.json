@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-426d7f4ac6bb133d9026",
  "filename": "payee_setup-ACCT-725006527869.html",
  "sha256": "1c3bc8eaa78607c7816a4b2bd252c51d33fb5e926e1c9abe3f92646f266cb719",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-5efe7769164b82da",
@@ -24,7 +25,8 @@
    "quote": "Account: ACCT-725006527869",
    "locator": "ref \"Account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2b20907dac150c95",
@@ -44,7 +46,8 @@
    "quote": "Payee name as keyed: Fenford Bank Corp",
    "locator": "cell \"Payee name as keyed\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-485f69ba65a2f76d",
@@ -64,7 +67,8 @@
    "quote": "Address as keyed: 4944 Bridge Plaza; Brightwater",
    "locator": "cell \"Address as keyed\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8f426d6342026412",
@@ -84,7 +88,8 @@
    "quote": "Set up from: payee setup form",
    "locator": "cell \"Set up from\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-73910f9438d414f2",
@@ -104,7 +109,8 @@
    "quote": "First paid on: 2025-02-05",
    "locator": "cell \"First paid on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-37c7f6fefbe2643a",
@@ -124,7 +130,8 @@
    "quote": "First payment: GJ-2025-0003464",
    "locator": "cell \"First payment\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8ddc9582096a5d8f",
@@ -144,7 +151,8 @@
    "quote": "Account entered on that payment by: Cyrus C. Halworth (p-00326)",
    "locator": "cell \"Account entered on that payment by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

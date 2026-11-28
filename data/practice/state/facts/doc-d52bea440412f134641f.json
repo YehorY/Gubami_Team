@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-d52bea440412f134641f",
  "filename": "account_holder-ACCT-707238105919.html",
  "sha256": "731ae2701d2267102bd87d8bd6b8b3f2e598a95344d6942a7ac6b6ad390c869d",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-4dd411f800bec322",
@@ -24,7 +25,8 @@
    "quote": "Account: ACCT-707238105919",
    "locator": "ref \"Account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6c34e69f1deaef3a",
@@ -44,7 +46,8 @@
    "quote": "Account holder: Havford Security Inc",
    "locator": "cell \"Account holder\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-71cf64c34a8c51e2",
@@ -64,7 +67,8 @@
    "quote": "Holder address: 4169 Station Street; Dunmore",
    "locator": "cell \"Holder address\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e1295515576c8178",
@@ -84,7 +88,8 @@
    "quote": "Bank: Marlow National Bank",
    "locator": "cell \"Bank\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-d2dcfa3bae48e7b44761",
  "filename": "entry_correspondence-328.html",
  "sha256": "b0da35a46c2cbf73156a3c8bd7212092fc739fa7029631caadc94612e0a6c2b0",
  "llm_pending": false,
  "llm_used": true,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-196e3c617870c85d",
@@ -24,7 +25,8 @@
    "quote": "Mail archive search: GJ-2025-0000328, GJ-2025-0000944, 690409, PO-60252, supplier-00031",
    "locator": "table.kv row \"Mail archive search\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-fa3ad3784bf2dfe7",
@@ -44,7 +46,8 @@
    "quote": "Messages found: 2",
    "locator": "table.kv row \"Messages found\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-976e72e93ea07046",
@@ -64,7 +67,8 @@
    "quote": "Further messages: no",
    "locator": "table.kv row \"Further messages\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9a65d96cc51f644d",
@@ -89,7 +93,8 @@
     "From": "Nora S. Keston (p-00105)",
     "To": "Mei P. Hartson (p-00169)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-27d3c259a90bf83e",
@@ -114,7 +119,8 @@
     "From": "Nora S. Keston (p-00105)",
     "To": "Mei P. Hartson (p-00169)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-efac6eece06f354a",
@@ -139,7 +145,8 @@
     "From": "Mei P. Hartson (p-00169)",
     "To": "Nora S. Keston (p-00105)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-933de4f9c7f8afa2",
@@ -164,7 +171,8 @@
     "From": "Mei P. Hartson (p-00169)",
     "To": "Nora S. Keston (p-00105)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c7ab51162025ee42",
@@ -184,7 +192,8 @@
    "quote": "The supplier is asking when 919023 will be paid.",
    "locator": "msg 1 body",
    "details": {},
-   "source": "llm"
+   "source": "llm",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-58a836764be5b471",
@@ -204,7 +213,8 @@
    "quote": "The supplier is asking when PO-67376 will be paid.",
    "locator": "msg 2 body",
    "details": {},
-   "source": "llm"
+   "source": "llm",
+   "unverified_quote": false
   }
  ]
 }

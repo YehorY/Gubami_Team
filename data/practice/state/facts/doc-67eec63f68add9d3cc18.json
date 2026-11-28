@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-67eec63f68add9d3cc18",
  "filename": "supplier_invoice-328.html",
  "sha256": "b497410196cb66ed1e995925e895f5050c54d7ea49bc8e9e83fe22d1852e409e",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-99ca7d425663ad49",
@@ -18,13 +19,14 @@
    "subject_name": "Belley Seals Co",
    "person_id": null,
    "resolution": null,
-   "counterparty": "PO-60252",
+   "counterparty": "690409",
    "value": null,
    "date": null,
    "quote": "Issuer: Belley Seals Co",
    "locator": "letterhead",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-53dedcc61dd91ac3",
@@ -38,13 +40,14 @@
    "subject_name": null,
    "person_id": null,
    "resolution": null,
-   "counterparty": "PO-60252",
+   "counterparty": "690409",
    "value": "PO-60252",
    "date": null,
    "quote": "Purchase order: PO-60252",
    "locator": "cell \"Purchase order\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-319928264bffc867",
@@ -58,13 +61,14 @@
    "subject_name": null,
    "person_id": null,
    "resolution": null,
-   "counterparty": "PO-60252",
+   "counterparty": "690409",
    "value": "5 days",
    "date": null,
    "quote": "Payment terms: 5 days",
    "locator": "cell \"Payment terms\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-385f3ed0af84ecd7",
@@ -78,13 +82,14 @@
    "subject_name": null,
    "person_id": null,
    "resolution": null,
-   "counterparty": "PO-60252",
+   "counterparty": "690409",
    "value": "690409",
    "date": null,
    "quote": "No.: 690409",
    "locator": "inline \"No.\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2efa822d908ccb19",
@@ -98,13 +103,14 @@
    "subject_name": null,
    "person_id": null,
    "resolution": null,
-   "counterparty": "PO-60252",
+   "counterparty": "690409",
    "value": "2024-12-31",
    "date": "2024-12-31",
    "quote": "Date: December 31, 2024",
    "locator": "inline \"Date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-a98a6b2afce2ca13",
@@ -118,13 +124,14 @@
    "subject_name": "Anron Manufacturing, Inc.",
    "person_id": null,
    "resolution": null,
-   "counterparty": "PO-60252",
+   "counterparty": "690409",
    "value": null,
    "date": null,
    "quote": "Bill to: Anron Manufacturing, Inc.",
    "locator": "party \"Bill to\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-a580306169451314",
@@ -138,13 +145,14 @@
    "subject_name": null,
    "person_id": null,
    "resolution": null,
-   "counterparty": "PO-60252",
+   "counterparty": "690409",
    "value": "7751 Birch Road; Wexcombe; REG-13394393",
    "date": null,
    "quote": "Bill to address: 7751 Birch Road; Wexcombe; REG-13394393",
    "locator": "party \"Bill to\" address",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-4217130482e0f2a1",
@@ -158,13 +166,14 @@
    "subject_name": null,
    "person_id": null,
    "resolution": null,
-   "counterparty": "PO-60252",
+   "counterparty": "690409",
    "value": "5495.99",
    "date": null,
    "quote": "Total due: USD 5,495.99",
    "locator": "table.totals row \"Total due\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7304e66cd68e20b1",
@@ -174,11 +183,11 @@
     "GJ-2025-0000328"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Item",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
-   "counterparty": "PO-60252",
+   "counterparty": "690409",
    "value": "S00031-02",
    "date": null,
    "quote": "S00031-02 | Metal C-seal Type A | 98 each | 27.98 | 2,742.04",
@@ -190,7 +199,8 @@
     "Unit price": "27.98",
     "Amount": "2742.04"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f5bdb136fa0e9bfe",
@@ -200,11 +210,11 @@
     "GJ-2025-0000328"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Item",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
-   "counterparty": "PO-60252",
+   "counterparty": "690409",
    "value": "S00031-03",
    "date": null,
    "quote": "S00031-03 | Bellows seal Type A | 93 each | 27.21 | 2,530.53",
@@ -216,7 +226,8 @@
     "Unit price": "27.21",
     "Amount": "2530.53"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-86685da4d19e6f88",
@@ -226,11 +237,11 @@
     "GJ-2025-0000328"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Item",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
-   "counterparty": "PO-60252",
+   "counterparty": "690409",
    "value": "FRT",
    "date": null,
    "quote": "FRT | Freight and handling | 1 lot | 223.42 | 223.42",
@@ -242,7 +253,8 @@
     "Unit price": "223.42",
     "Amount": "223.42"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

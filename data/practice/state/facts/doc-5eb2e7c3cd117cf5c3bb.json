@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-5eb2e7c3cd117cf5c3bb",
  "filename": "loan_notice-3464.html",
  "sha256": "1b2f154fda6927bfb6d0646165c18eaa34f40b3c60ff91485469461b21db2127",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-aba6b4ee7e24ab18",
@@ -24,7 +25,8 @@
    "quote": "Issuer: Fenford Bank Corp",
    "locator": "letterhead",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ad6973c6a2f9b627",
@@ -44,7 +46,8 @@
    "quote": "To: Anron Manufacturing, Inc.",
    "locator": "party \"To\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-66b109f6bb95d581",
@@ -64,7 +67,8 @@
    "quote": "To address: 7751 Birch Road; Wexcombe; REG-13394393",
    "locator": "party \"To\" address",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b6c755a3c31bcbd8",
@@ -84,7 +88,8 @@
    "quote": "Value date: 02/05/2025",
    "locator": "cell \"Value date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7731e7efde2ecb9f",
@@ -104,7 +109,8 @@
    "quote": "Reference: GJ-2025-0003464",
    "locator": "cell \"Reference\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-aee4773ca9660011",
@@ -124,7 +130,8 @@
    "quote": "Facility: TL-01",
    "locator": "cell \"Facility\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-38b287f9e84097fd",
@@ -144,7 +151,8 @@
    "quote": "Facility type: term loan",
    "locator": "cell \"Facility type\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3b9f2388432cf99e",
@@ -164,7 +172,8 @@
    "quote": "Transaction: interest payment",
    "locator": "cell \"Transaction\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-86c7a3757cebecf3",
@@ -184,7 +193,8 @@
    "quote": "Period: 2025-01",
    "locator": "cell \"Period\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ec16669fc8c59b69",
@@ -204,7 +214,8 @@
    "quote": "Due on: 02/05/2025",
    "locator": "cell \"Due on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6c81bc367ad5e231",
@@ -224,7 +235,8 @@
    "quote": "Amount: 18,000.00",
    "locator": "cell \"Amount\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-add48d0509533ef08ff0",
  "filename": "entry_correspondence-12322.html",
  "sha256": "2934454f58e6096e957ae7c03b22c0486c435701b06e6613ba9c05cd40e73cf7",
  "llm_pending": false,
  "llm_used": true,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-a6b9cc67fabe8350",
@@ -24,7 +25,8 @@
    "quote": "Mail archive search: GJ-2025-0012322, p-00317",
    "locator": "table.kv row \"Mail archive search\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b26d660a39d424e8",
@@ -44,7 +46,8 @@
    "quote": "Messages found: 1",
    "locator": "table.kv row \"Messages found\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5ddd3413ca40a92d",
@@ -64,7 +67,8 @@
    "quote": "Further messages: no",
    "locator": "table.kv row \"Further messages\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b889418176324b52",
@@ -89,7 +93,8 @@
     "From": "Rafael B. Radson (p-00029)",
     "To": "Andre P. Hartwood (p-00108)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b190dee1f81334ca",
@@ -114,7 +119,8 @@
     "From": "Rafael B. Radson (p-00029)",
     "To": "Andre P. Hartwood (p-00108)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-34f637a30e2a3c74",
@@ -134,7 +140,8 @@
    "quote": "Employee 481815 leaves on 2025-03-30. Please process final pay.",
    "locator": "msg 1 body",
    "details": {},
-   "source": "llm"
+   "source": "llm",
+   "unverified_quote": false
   }
  ]
 }

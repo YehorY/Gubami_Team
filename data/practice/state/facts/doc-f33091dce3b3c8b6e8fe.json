@@ -1,11 +1,35 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-f33091dce3b3c8b6e8fe",
  "filename": "contract_file-customer-000641.pdf",
  "sha256": "952f5053164b6651bd8292589f56c698489f313863502524852e81f9c93117c5",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
+  {
+   "fact_id": "fact-2990b0df72bdd3b2",
+   "document_id": "doc-f33091dce3b3c8b6e8fe",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000641",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc. (REG-13394393)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false
+  },
   {
    "fact_id": "fact-0599e8c8bb70241f",
    "document_id": "doc-f33091dce3b3c8b6e8fe",
@@ -26,7 +50,54 @@
    "quote": "Party ID: customer-000641",
    "locator": "page 1 line 1",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
+  },
+  {
+   "fact_id": "fact-2ac98c9e331e0b21",
+   "document_id": "doc-f33091dce3b3c8b6e8fe",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000641",
+   "value": null,
+   "date": null,
+   "quote": "Party: Anron Manufacturing, Inc.",
+   "locator": "page 1 line 8 party 1",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false
+  },
+  {
+   "fact_id": "fact-e8ace2732a340918",
+   "document_id": "doc-f33091dce3b3c8b6e8fe",
+   "doc_kind": "contract_file",
+   "entry_ids": [
+    "GJ-2025-0000002",
+    "GJ-2025-0000003",
+    "GJ-2025-0002956"
+   ],
+   "kind": "party",
+   "label": "Party",
+   "subject_name": "Quorridge Mining Consortium Inc",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "customer-000641",
+   "value": null,
+   "date": null,
+   "quote": "Party: Quorridge Mining Consortium Inc",
+   "locator": "page 1 line 8 party 2",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

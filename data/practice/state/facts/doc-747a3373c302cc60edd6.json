@@ -1,11 +1,33 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-747a3373c302cc60edd6",
  "filename": "customer_invoice-2.pdf",
  "sha256": "495b8953724c142e09185c239269e6389b922e7d15094f05658dafcb09476e93",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
+  {
+   "fact_id": "fact-75257bcb904b84e7",
+   "document_id": "doc-747a3373c302cc60edd6",
+   "doc_kind": "customer_invoice",
+   "entry_ids": [
+    "GJ-2025-0000002"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "INV-33783",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc. (REG-13394393)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false
+  },
   {
    "fact_id": "fact-c485f1983da2a26a",
    "document_id": "doc-747a3373c302cc60edd6",
@@ -24,7 +46,8 @@
    "quote": "No.: INV-33783",
    "locator": "page 1 line 4",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-80374fb341a585d3",
@@ -44,7 +67,8 @@
    "quote": "Date: 2025-01-02",
    "locator": "page 1 line 5",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d94bae5c19c3a368",
@@ -64,7 +88,8 @@
    "quote": "Customer ID: customer-000641",
    "locator": "page 1 line 12",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e86f3ba2fc0dc585",
@@ -84,7 +109,8 @@
    "quote": "BILL TO: Quorridge Mining Consortium Inc",
    "locator": "page 1 line 12-13",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c0d68f14cb9c3942",
@@ -104,7 +130,8 @@
    "quote": "Sales order: SO-629806",
    "locator": "page 1 line 13",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-a1254ebaf6a0d218",
@@ -124,7 +151,8 @@
    "quote": "Customer order reference: CPO-778087",
    "locator": "page 1 line 14",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7ed7a7912e034476",
@@ -144,7 +172,8 @@
    "quote": "Payment terms: 30 days",
    "locator": "page 1 line 16",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-dce43d4dfd58db11",
@@ -164,7 +193,8 @@
    "quote": "Delivery terms: DDP buyer site",
    "locator": "page 1 line 17",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6c5c01dfbbf2fc34",
@@ -184,7 +214,8 @@
    "quote": "Net: 3,956.96",
    "locator": "page 1 line 30",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9b96d59b5fe5defd",
@@ -204,7 +235,8 @@
    "quote": "Sales tax: 257.20",
    "locator": "page 1 line 32",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8476c67d950c606f",
@@ -224,7 +256,8 @@
    "quote": "Total: USD 4,214.16",
    "locator": "page 1 line 34",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1cab78d019a52b32",
@@ -234,7 +267,7 @@
     "GJ-2025-0000002"
    ],
    "kind": "line",
-   "label": null,
+   "label": "ITEM",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -250,7 +283,8 @@
     "UNIT PRICE": "141.57",
     "AMOUNT": "2689.83"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7fc869e117ceb141",
@@ -260,7 +294,7 @@
     "GJ-2025-0000002"
    ],
    "kind": "line",
-   "label": null,
+   "label": "ITEM",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -276,7 +310,8 @@
     "UNIT PRICE": "129.14",
     "AMOUNT": "1033.12"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6ab164f9753c0167",
@@ -286,7 +321,7 @@
     "GJ-2025-0000002"
    ],
    "kind": "line",
-   "label": null,
+   "label": "ITEM",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -302,7 +337,8 @@
     "UNIT PRICE": "234.01",
     "AMOUNT": "234.01"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

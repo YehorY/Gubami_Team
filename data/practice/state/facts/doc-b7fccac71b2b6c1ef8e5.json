@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-b7fccac71b2b6c1ef8e5",
  "filename": "payment_instruction-3247.html",
  "sha256": "489fa465b2ef0920e3580f13f5731b3f0de1f3d6f9f780c8a442cfc152e31200",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-fa25b5565fd159a4",
@@ -25,7 +26,8 @@
    "quote": "Payment reference: PAYREF-0326-00045",
    "locator": "ref \"Payment reference\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9be5806766c4d3be",
@@ -46,7 +48,8 @@
    "quote": "Payment date: 2025-02-04",
    "locator": "cell \"Payment date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-83bdcab6f36dc04e",
@@ -67,7 +70,8 @@
    "quote": "Journal entry: GJ-2025-0003247",
    "locator": "cell \"Journal entry\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e99ba3a3d7d45b35",
@@ -88,7 +92,8 @@
    "quote": "Payment run: 326",
    "locator": "cell \"Payment run\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-84588d7c61fa4a7c",
@@ -109,7 +114,8 @@
    "quote": "Supplier: Fenridge Legal Services Ltd (supplier-00040)",
    "locator": "cell \"Supplier\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-cbe0616922b12a40",
@@ -130,7 +136,8 @@
    "quote": "Supplier invoice: INV-367948",
    "locator": "cell \"Supplier invoice\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-19b49f14a8a15535",
@@ -151,7 +158,8 @@
    "quote": "Purchase order: PO-60186",
    "locator": "cell \"Purchase order\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0b19b3035c753f53",
@@ -172,7 +180,8 @@
    "quote": "Beneficiary account: ACCT-559360840395",
    "locator": "cell \"Beneficiary account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0d322788c953e57f",
@@ -193,7 +202,8 @@
    "quote": "Amount: 3,229.20",
    "locator": "cell \"Amount\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

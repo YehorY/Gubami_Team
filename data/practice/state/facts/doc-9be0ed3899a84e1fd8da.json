@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-9be0ed3899a84e1fd8da",
  "filename": "payee_setup-ACCT-253172207343.html",
  "sha256": "3c0155cbe75e64032ed60a0be574ce42739e1064f75f85dd3c2a49e5fee9ca0a",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-710fd24cbaced60d",
@@ -24,7 +25,8 @@
    "quote": "Account: ACCT-253172207343",
    "locator": "ref \"Account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-878ffc41da76bdd4",
@@ -44,7 +46,8 @@
    "quote": "Payee name as keyed: Emil K. Merwood",
    "locator": "cell \"Payee name as keyed\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b5958f958416cd63",
@@ -64,7 +67,8 @@
    "quote": "Address as keyed: 5652 Orchard Avenue; Wexcombe",
    "locator": "cell \"Address as keyed\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b0ed96e54d6469ab",
@@ -84,7 +88,8 @@
    "quote": "Set up from: payee setup form",
    "locator": "cell \"Set up from\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c1bed519dfcc7849",
@@ -104,7 +109,8 @@
    "quote": "First paid on: 2025-01-14",
    "locator": "cell \"First paid on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ccff723cd20d1ac1",
@@ -124,7 +130,8 @@
    "quote": "First payment: GJ-2025-0000995",
    "locator": "cell \"First payment\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-540554459e698ed0573a",
  "filename": "account_holder-ACCT-381911530995.html",
  "sha256": "b4a7cc9be9f0e95c07e4a08f371727efdc87a093f1c669c9bb3b64a7395f40d9",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-2fc13bbaf2bd6c45",
@@ -24,7 +25,8 @@
    "quote": "Account: ACCT-381911530995",
    "locator": "ref \"Account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8c23e21d590af9be",
@@ -44,7 +46,8 @@
    "quote": "Account holder: Alex N. Blackton",
    "locator": "cell \"Account holder\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3b7fe96c8139bc97",
@@ -64,7 +67,8 @@
    "quote": "Holder address: 8114 Quarry Avenue; Kettering Falls",
    "locator": "cell \"Holder address\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7af04a187659a3c4",
@@ -84,7 +88,8 @@
    "quote": "Bank: Port Sorrel Trust",
    "locator": "cell \"Bank\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

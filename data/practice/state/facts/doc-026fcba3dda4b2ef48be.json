@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-026fcba3dda4b2ef48be",
  "filename": "payee_setup-ACCT-559360840395.html",
  "sha256": "5591bdb0dcab9ddf21411d4d8930dfd683ed1ef8e80ebffe1e6fe11777e32d17",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-a1097bcee360275f",
@@ -25,7 +26,8 @@
    "quote": "Account: ACCT-559360840395",
    "locator": "ref \"Account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-99ecd17f47e1c694",
@@ -46,7 +48,8 @@
    "quote": "Payee name as keyed: Fenridge Legal Services Ltd",
    "locator": "cell \"Payee name as keyed\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ec1f990970167db7",
@@ -67,7 +70,8 @@
    "quote": "Address as keyed: 1312 Cooper Avenue; Wexcombe",
    "locator": "cell \"Address as keyed\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-141237fba8513765",
@@ -88,7 +92,8 @@
    "quote": "Set up from: supplier master",
    "locator": "cell \"Set up from\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1d5fe0c024a32e20",
@@ -109,7 +114,8 @@
    "quote": "First paid on: 2025-01-28",
    "locator": "cell \"First paid on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-878a6b1659f0cdf0",
@@ -130,7 +136,8 @@
    "quote": "First payment: GJ-2025-0002455",
    "locator": "cell \"First payment\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

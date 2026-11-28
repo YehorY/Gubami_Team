@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-c61f4a3965946b1a8204",
  "filename": "supplier_contract_file-supplier-00040.html",
  "sha256": "680213d9f33017db9ad77a99c4b1df922ca5349591c5e1c1d7db37af3b0e162d",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-15c5a194cd84776d",
@@ -25,7 +26,8 @@
    "quote": "Issuer: Anron Manufacturing, Inc.",
    "locator": "letterhead",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6cfc8254f4504210",
@@ -46,7 +48,8 @@
    "quote": "Party ID: supplier-00040",
    "locator": "inline \"Party ID\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d44acd6b3c2cc83f",
@@ -67,7 +70,8 @@
    "quote": "Party: Anron Manufacturing, Inc.",
    "locator": "addr \"Anron Manufacturing, Inc.\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3e45db36c0dfcb21",
@@ -88,7 +92,8 @@
    "quote": "Party address: 7751 Birch Road; Wexcombe; REG-13394393",
    "locator": "addr \"Anron Manufacturing, Inc.\" address",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-28398da31c3167b2",
@@ -109,7 +114,8 @@
    "quote": "Party: Fenridge Legal Services Ltd",
    "locator": "addr \"Fenridge Legal Services Ltd\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-943f8c142612a3d8a9b9",
  "filename": "personnel_file-p-00339.html",
  "sha256": "8b77b71609174bafd31c674e7f172cc0cccc9faf2d891809879ca99b8c593e3b",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-83c138acd45c9727",
@@ -24,7 +25,8 @@
    "quote": "Employee number: 414196",
    "locator": "inline \"Employee number\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-de7f5c1042d85164",
@@ -44,7 +46,8 @@
    "quote": "Employee: Emil K. Merwood",
    "locator": "table.kv row \"Employee\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8d293ead1e706782",
@@ -64,7 +67,8 @@
    "quote": "Person ID: p-00339",
    "locator": "table.kv row \"Person ID\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-4125ea882e419890",
@@ -84,7 +88,8 @@
    "quote": "Title: Department manager",
    "locator": "table.kv row \"Title\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c31e711407556e72",
@@ -104,7 +109,8 @@
    "quote": "Department: Field service",
    "locator": "table.kv row \"Department\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-50b9624baaf044d2",
@@ -124,7 +130,8 @@
    "quote": "Role: dept_mgr",
    "locator": "table.kv row \"Role\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8272777663340425",
@@ -144,7 +151,8 @@
    "quote": "Site: Vacuum test facility",
    "locator": "table.kv row \"Site\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-126bf1da19cdcea4",
@@ -164,7 +172,8 @@
    "quote": "Manager: Peter L. Pemmore (p-00005)",
    "locator": "table.kv row \"Manager\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-38ad69a3bd0580ba",
@@ -184,7 +193,8 @@
    "quote": "Hire date: 2017-01-05",
    "locator": "table.kv row \"Hire date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-202b27a435ee5e78",
@@ -204,7 +214,8 @@
    "quote": "Approval limit: 10,000.00",
    "locator": "table.kv row \"Approval limit\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-aecc76abf2c7f213",
@@ -224,7 +235,8 @@
    "quote": "Home address: 5652 Orchard Avenue; Wexcombe",
    "locator": "table.kv row \"Home address\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-81634993493aca70",
@@ -244,7 +256,8 @@
    "quote": "Payroll account: ACCT-804664295765",
    "locator": "table.kv row \"Payroll account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e2cc5260ff38403b",
@@ -264,7 +277,8 @@
    "quote": "Expense reimbursement account: ACCT-253172207343",
    "locator": "table.kv row \"Expense reimbursement account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-744cc8cf15af5c82",
@@ -284,7 +298,8 @@
    "quote": "Monthly gross pay: 10,452.67",
    "locator": "table.kv row \"Monthly gross pay\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0166be8d73bf67c3",
@@ -308,7 +323,8 @@
     "Relationship": "friend",
     "Address": "5652 Orchard Avenue; Wexcombe"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7e7014bac44b8c52",
@@ -328,7 +344,8 @@
    "quote": "Relationship: friend",
    "locator": "lines \"Emergency contacts and household\" row 1 col \"Relationship\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-26f8770f2e7f1c20",
@@ -352,7 +369,8 @@
     "Relationship": "friend",
     "Address": "5652 Orchard Avenue; Wexcombe"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

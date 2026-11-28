@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-025c2da8bf7d4066c889",
  "filename": "personnel_file-p-00023.html",
  "sha256": "a7660222b37c362215140aa5f381eae26a3858f95ae60a1d42b21f30a2963803",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-f86357545576e293",
@@ -24,7 +25,8 @@
    "quote": "Employee number: 106504",
    "locator": "inline \"Employee number\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-358220fbb54819c2",
@@ -44,7 +46,8 @@
    "quote": "Employee: Alex N. Blackton",
    "locator": "table.kv row \"Employee\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-11d725851436a80c",
@@ -64,7 +67,8 @@
    "quote": "Person ID: p-00023",
    "locator": "table.kv row \"Person ID\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-33d0d0621a5d902f",
@@ -84,7 +88,8 @@
    "quote": "Title: Production technician",
    "locator": "table.kv row \"Title\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c0a9a7813148cbe8",
@@ -104,7 +109,8 @@
    "quote": "Department: Production",
    "locator": "table.kv row \"Department\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d0ae6eb692ecb068",
@@ -124,7 +130,8 @@
    "quote": "Role: staff",
    "locator": "table.kv row \"Role\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ea78816f5b6909ee",
@@ -144,7 +151,8 @@
    "quote": "Site: Fabrication plant",
    "locator": "table.kv row \"Site\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-cc07124af9d424bd",
@@ -164,7 +172,8 @@
    "quote": "Manager: Callum E. Northwood (p-00019)",
    "locator": "table.kv row \"Manager\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-958dba020bf7abdb",
@@ -184,7 +193,8 @@
    "quote": "Hire date: 2017-03-18",
    "locator": "table.kv row \"Hire date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9da0500409ad0bf5",
@@ -204,7 +214,8 @@
    "quote": "Approval limit: 0.00",
    "locator": "table.kv row \"Approval limit\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e1be9ab0266de519",
@@ -224,7 +235,8 @@
    "quote": "Home address: 8114 Quarry Avenue; Kettering Falls",
    "locator": "table.kv row \"Home address\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5175e6b94fd00df6",
@@ -244,7 +256,8 @@
    "quote": "Payroll account: ACCT-837401855177",
    "locator": "table.kv row \"Payroll account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2feea862ceaf2d2a",
@@ -264,7 +277,8 @@
    "quote": "Monthly gross pay: 4,174.21",
    "locator": "table.kv row \"Monthly gross pay\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1342be376d3f30b9",
@@ -288,7 +302,8 @@
     "Relationship": "spouse",
     "Address": "166 Larch Road; Tolland"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-4042d493bbeb2d7a",
@@ -308,7 +323,8 @@
    "quote": "Relationship: spouse",
    "locator": "lines \"Emergency contacts and household\" row 1 col \"Relationship\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6c3fbea2122f2837",
@@ -332,7 +348,8 @@
     "Relationship": "spouse",
     "Address": "166 Larch Road; Tolland"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

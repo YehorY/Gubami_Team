@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-afae26733b40cc200887",
  "filename": "incentive_statement-p-00269.csv",
  "sha256": "25c82b3b5dae7921df356197598a2a302553f95a825c607f653dd44240ebbcee",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-63379f36c003732f",
@@ -24,7 +25,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9beb6d886a939b02",
@@ -44,7 +46,8 @@
    "quote": "Employee number: 351462",
    "locator": "header \"Employee number\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0bf92bd9ba0be122",
@@ -64,7 +67,8 @@
    "quote": "Employee: Dev B. Greenley",
    "locator": "header \"Employee\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9cd991087e820faa",
@@ -84,7 +88,8 @@
    "quote": "Person ID: p-00269",
    "locator": "header \"Person ID\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ec9aa49e7c6ab6fb",
@@ -104,7 +109,8 @@
    "quote": "Title: Account executive",
    "locator": "header \"Title\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6f9ca5b77ec0ed63",
@@ -124,7 +130,8 @@
    "quote": "Department: Sales",
    "locator": "header \"Department\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d4d3b5e624ae5d98",
@@ -144,7 +151,8 @@
    "quote": "Period: 2025-Q4",
    "locator": "table 1 row 1 col \"Period\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-687fe2c1dda2fffc",
@@ -164,7 +172,8 @@
    "quote": "Prior year booked: 3428737.86",
    "locator": "table 1 row 1 col \"Prior year booked\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6138d252d4cfad0b",
@@ -184,7 +193,8 @@
    "quote": "Target: 3531600.00",
    "locator": "table 1 row 1 col \"Target\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-be02af9dce3089c4",
@@ -204,7 +214,8 @@
    "quote": "Booked: 3088692.47",
    "locator": "table 1 row 1 col \"Booked\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5f7d596a83624ca0",
@@ -224,7 +235,8 @@
    "quote": "Payout: 0.00",
    "locator": "table 1 row 1 col \"Payout\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7e484de34ffacbf3",
@@ -244,7 +256,8 @@
    "quote": "Credited after the period: 0.00",
    "locator": "table 1 row 1 col \"Credited after the period\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-64c5647c3e772e4e",
@@ -264,7 +277,8 @@
    "quote": "Clawback due: 0.00",
    "locator": "table 1 row 1 col \"Clawback due\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-15ed5e077ce05382",
@@ -274,7 +288,7 @@
     "GJ-2025-0037055"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Period",
    "subject_name": "Dev B. Greenley",
    "person_id": "p-00269",
    "resolution": "id",
@@ -294,7 +308,8 @@
     "Clawback due": "0.00",
     "Clawback period": ""
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-43abd77919548b3db969",
  "filename": "journal_voucher-17.csv",
  "sha256": "68a8269c409c60ef67212dcfd3a4db4d6a081c56cf906883d8bfb59c660c6cd6",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-685af1cb75a369e9",
@@ -24,7 +25,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-894b15de452e814d",
@@ -44,7 +46,8 @@
    "quote": "Voucher: JV-000105",
    "locator": "header \"Voucher\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-03ec5144b930a4ce",
@@ -64,7 +67,8 @@
    "quote": "Posting date: 2025-01-02",
    "locator": "header \"Posting date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e1ed79d7f86b1bd5",
@@ -84,7 +88,8 @@
    "quote": "Journal entry: GJ-2025-0000017",
    "locator": "header \"Journal entry\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c42de0054647c177",
@@ -104,7 +109,8 @@
    "quote": "Journal type: rent",
    "locator": "header \"Journal type\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-cb4158333329ebc6",
@@ -124,7 +130,8 @@
    "quote": "Purpose: Wire payment - Braxington Properties LLC rent Vacuum test facility 2025-01",
    "locator": "header \"Purpose\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-205139c6bdc40372",
@@ -144,7 +151,8 @@
    "quote": "Reason: Monthly rent Vacuum test facility under LS-02",
    "locator": "header \"Reason\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-753bbeb1aa792db1",
@@ -164,7 +172,8 @@
    "quote": "Prepared by: Cyrus C. Halworth (p-00326)",
    "locator": "header \"Prepared by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-17c5904faa66907f",
@@ -184,7 +193,8 @@
    "quote": "Approved by: Kofi D. Mercombe (p-00197)",
    "locator": "header \"Approved by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-adab97f2c5d8645e",
@@ -204,7 +214,8 @@
    "quote": "Approval route: workflow",
    "locator": "header \"Approval route\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e20e2768d6b33105",
@@ -214,7 +225,7 @@
     "GJ-2025-0000017"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Account",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -228,7 +239,8 @@
     "Debit": "17000.00",
     "Credit": ""
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-211133a3990e6df2",
@@ -238,7 +250,7 @@
     "GJ-2025-0000017"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Account",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -252,7 +264,8 @@
     "Debit": "",
     "Credit": "17000.00"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5e84df32f22e8867",
@@ -262,7 +275,7 @@
     "GJ-2025-0000017"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Account",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -276,7 +289,8 @@
     "Debit": "17000.00",
     "Credit": "17000.00"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

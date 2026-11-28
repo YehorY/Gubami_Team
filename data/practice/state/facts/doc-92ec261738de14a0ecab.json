@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-92ec261738de14a0ecab",
  "filename": "timesheet-p-00023.csv",
  "sha256": "5e297c392103c1f62746a6fb00cacecc30f4fc2424c816498e39f143b8ff8d72",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-c5dbe3b2e062f720",
@@ -24,7 +25,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8dfd1c6f5cc25db7",
@@ -44,7 +46,8 @@
    "quote": "Employee number: 106504",
    "locator": "header \"Employee number\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-400e573d5623d4fd",
@@ -64,7 +67,8 @@
    "quote": "Name: Alex N. Blackton",
    "locator": "header \"Name\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-88f594418a51d832",
@@ -84,7 +88,8 @@
    "quote": "Person ID: p-00023",
    "locator": "header \"Person ID\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-858aaeade7a0d0e0",
@@ -94,7 +99,7 @@
     "GJ-2025-0002034"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Period",
    "subject_name": "Alex N. Blackton",
    "person_id": "p-00023",
    "resolution": "id",
@@ -110,7 +115,8 @@
     "Days absent": "0",
     "Payslip journal": "GJ-2025-0002034"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-22ae2f528b8f787c",
@@ -120,7 +126,7 @@
     "GJ-2025-0002034"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Period",
    "subject_name": "Alex N. Blackton",
    "person_id": "p-00023",
    "resolution": "id",
@@ -136,7 +142,8 @@
     "Days absent": "1",
     "Payslip journal": "GJ-2025-0005284"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0f71b69d66fd1485",
@@ -146,7 +153,7 @@
     "GJ-2025-0002034"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Period",
    "subject_name": "Alex N. Blackton",
    "person_id": "p-00023",
    "resolution": "id",
@@ -162,7 +169,8 @@
     "Days absent": "0",
     "Payslip journal": "GJ-2025-0008460"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ba87a1bd368ea019",
@@ -172,7 +180,7 @@
     "GJ-2025-0002034"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Period",
    "subject_name": "Alex N. Blackton",
    "person_id": "p-00023",
    "resolution": "id",
@@ -188,7 +196,8 @@
     "Days absent": "2",
     "Payslip journal": "GJ-2025-0012186"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8e696acf0f33158f",
@@ -198,7 +207,7 @@
     "GJ-2025-0002034"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Period",
    "subject_name": "Alex N. Blackton",
    "person_id": "p-00023",
    "resolution": "id",
@@ -214,7 +223,8 @@
     "Days absent": "1",
     "Payslip journal": "GJ-2025-0015690"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2604e12909d3de73",
@@ -224,7 +234,7 @@
     "GJ-2025-0002034"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Period",
    "subject_name": "Alex N. Blackton",
    "person_id": "p-00023",
    "resolution": "id",
@@ -240,7 +250,8 @@
     "Days absent": "2",
     "Payslip journal": "GJ-2025-0019313"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-77ade369c5a2e5f3",
@@ -250,7 +261,7 @@
     "GJ-2025-0002034"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Period",
    "subject_name": "Alex N. Blackton",
    "person_id": "p-00023",
    "resolution": "id",
@@ -266,7 +277,8 @@
     "Days absent": "1",
     "Payslip journal": "GJ-2025-0022724"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-76aa1e4e188d9b1e",
@@ -276,7 +288,7 @@
     "GJ-2025-0002034"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Period",
    "subject_name": "Alex N. Blackton",
    "person_id": "p-00023",
    "resolution": "id",
@@ -292,7 +304,8 @@
     "Days absent": "2",
     "Payslip journal": "GJ-2025-0026080"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1f1bd6cfb3712d6d",
@@ -302,7 +315,7 @@
     "GJ-2025-0002034"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Period",
    "subject_name": "Alex N. Blackton",
    "person_id": "p-00023",
    "resolution": "id",
@@ -318,7 +331,8 @@
     "Days absent": "1",
     "Payslip journal": "GJ-2025-0029700"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-561a4d91ed601ee9",
@@ -328,7 +342,7 @@
     "GJ-2025-0002034"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Period",
    "subject_name": "Alex N. Blackton",
    "person_id": "p-00023",
    "resolution": "id",
@@ -344,7 +358,8 @@
     "Days absent": "0",
     "Payslip journal": "GJ-2025-0033516"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2fa25450b77ee12c",
@@ -354,7 +369,7 @@
     "GJ-2025-0002034"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Period",
    "subject_name": "Alex N. Blackton",
    "person_id": "p-00023",
    "resolution": "id",
@@ -370,7 +385,8 @@
     "Days absent": "3",
     "Payslip journal": "GJ-2025-0037321"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9d3a31a686f9741a",
@@ -380,7 +396,7 @@
     "GJ-2025-0002034"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Period",
    "subject_name": "Alex N. Blackton",
    "person_id": "p-00023",
    "resolution": "id",
@@ -396,7 +412,8 @@
     "Days absent": "0",
     "Payslip journal": "GJ-2025-0040932"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-604c868cf564e9c9",
@@ -406,7 +423,7 @@
     "GJ-2025-0002034"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Period",
    "subject_name": "Alex N. Blackton",
    "person_id": "p-00023",
    "resolution": "id",
@@ -422,7 +439,8 @@
     "Days absent": "0",
     "Payslip journal": "GJ-2026-0044181"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

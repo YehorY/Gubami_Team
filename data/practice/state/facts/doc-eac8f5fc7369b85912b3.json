@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-eac8f5fc7369b85912b3",
  "filename": "registry_extract-REGX-54612258.html",
  "sha256": "57c3912de0a08ad27da45b9c444772e9eede894b7aada14e3c5e88d234970af1",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-93d5236b38ad4f67",
@@ -24,7 +25,8 @@
    "quote": "Issuer: Registrar of Companies, State of Brannock",
    "locator": "letterhead",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-fdbc98f1ce5b7450",
@@ -44,7 +46,8 @@
    "quote": "Registration number: REGX-54612258",
    "locator": "div \"Registration number\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-37f843e1f3bdede8",
@@ -64,7 +67,8 @@
    "quote": "Entity: Braxington Properties LLC",
    "locator": "cell \"Entity\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-612df0ef5d199a4e",
@@ -84,7 +88,8 @@
    "quote": "Legal form: Limited liability company",
    "locator": "cell \"Legal form\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8d6d192ceba07c46",
@@ -104,7 +109,8 @@
    "quote": "Jurisdiction: State of Brannock",
    "locator": "cell \"Jurisdiction\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9e93023298526073",
@@ -124,7 +130,8 @@
    "quote": "Incorporated on: 07 Sep 2002",
    "locator": "cell \"Incorporated on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-bef9b2fc947d0c05",
@@ -144,7 +151,8 @@
    "quote": "Status: active",
    "locator": "cell \"Status\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-98f7145b4b96bee3",
@@ -164,7 +172,8 @@
    "quote": "Registered address: 5921 Granary Plaza; Marlow Heights",
    "locator": "cell \"Registered address\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9b259ad75b069dcc",
@@ -188,7 +197,8 @@
     "Holding": "100 percent",
     "Since": "2002-09-07"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-23b3100c23c494b2",
@@ -208,7 +218,8 @@
    "quote": "Holding: 100 percent",
    "locator": "lines \"Members\" row 1 col \"Holding\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-bdc5fcc1b4c56216",
@@ -228,7 +239,8 @@
    "quote": "Since: 07 Sep 2002",
    "locator": "lines \"Members\" row 1 col \"Since\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-a0607af593b7b9b2",
@@ -252,7 +264,8 @@
     "Role": "manager",
     "Appointed on": "2002-09-07"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b3cff0100ef5a2f6",
@@ -272,7 +285,8 @@
    "quote": "Role: manager",
    "locator": "lines \"Managers and officers\" row 1 col \"Role\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-083fe973453ce76b",
@@ -292,7 +306,8 @@
    "quote": "Appointed on: 07 Sep 2002",
    "locator": "lines \"Managers and officers\" row 1 col \"Appointed on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-5e9c96a80a4f5d7fa251",
  "filename": "journal_voucher-3464.csv",
  "sha256": "2f0422c5b4b54d386f3f1c1405a334e892cb507ed4054ec1156a53c2d61ca12e",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-e5472d024cb5dcd8",
@@ -24,7 +25,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-09e0cc5a4b2931ec",
@@ -44,7 +46,8 @@
    "quote": "Voucher: JV-000332",
    "locator": "header \"Voucher\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-bd02b14fada8bb84",
@@ -64,7 +67,8 @@
    "quote": "Posting date: 2025-02-05",
    "locator": "header \"Posting date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-42be97d40b385c32",
@@ -84,7 +88,8 @@
    "quote": "Journal entry: GJ-2025-0003464",
    "locator": "header \"Journal entry\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b261115fa78b5d41",
@@ -104,7 +109,8 @@
    "quote": "Journal type: interest_payment",
    "locator": "header \"Journal type\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6e84bdb01d037524",
@@ -124,7 +130,8 @@
    "quote": "Purpose: Interest TL-01 2025-01 Fenford Bank Corp",
    "locator": "header \"Purpose\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-82ab4067308338d0",
@@ -144,7 +151,8 @@
    "quote": "Reason: Interest paid to lender",
    "locator": "header \"Reason\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-95bd40bc09024e76",
@@ -164,7 +172,8 @@
    "quote": "Prepared by: Cyrus C. Halworth (p-00326)",
    "locator": "header \"Prepared by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ee9134fbaf1c80c2",
@@ -184,7 +193,8 @@
    "quote": "Approved by: Kofi D. Mercombe (p-00197)",
    "locator": "header \"Approved by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c3183c46a6f0683d",
@@ -204,7 +214,8 @@
    "quote": "Approval route: workflow",
    "locator": "header \"Approval route\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ff9966b76dffacd7",
@@ -214,7 +225,7 @@
     "GJ-2025-0003464"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Account",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -228,7 +239,8 @@
     "Debit": "18000.00",
     "Credit": ""
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-38347049b45f8f02",
@@ -238,7 +250,7 @@
     "GJ-2025-0003464"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Account",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -252,7 +264,8 @@
     "Debit": "",
     "Credit": "18000.00"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1f360ccd6dfa5f60",
@@ -262,7 +275,7 @@
     "GJ-2025-0003464"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Account",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -276,7 +289,8 @@
     "Debit": "18000.00",
     "Credit": "18000.00"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

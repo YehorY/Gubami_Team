@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-4a116a36193e68b97747",
  "filename": "entry_correspondence-19843.html",
  "sha256": "4bb43b8adc666f5c763f8bee1db91d6a26ffd44354d610201e2448df15620210",
  "llm_pending": false,
  "llm_used": true,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-fec7a56ddcb835cf",
@@ -24,7 +25,8 @@
    "quote": "Mail archive search: GJ-2025-0019843, supplier-00243",
    "locator": "table.kv row \"Mail archive search\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1fc2b53532c04d08",
@@ -44,7 +46,8 @@
    "quote": "Messages found: 1",
    "locator": "table.kv row \"Messages found\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7a6bda5bd7f3a79d",
@@ -64,7 +67,8 @@
    "quote": "Further messages: no",
    "locator": "table.kv row \"Further messages\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d0148e1fd4cb8b68",
@@ -89,7 +93,8 @@
     "From": "Mei P. Hartson (p-00169)",
     "To": "Nora L. Oakford (p-00245)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-de90f580a6269a6a",
@@ -114,7 +119,8 @@
     "From": "Mei P. Hartson (p-00169)",
     "To": "Nora L. Oakford (p-00245)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1672138c43ef1a66",
@@ -134,7 +140,8 @@
    "quote": "Please confirm the goods or services for PO-60489 were received so the invoice can be released.",
    "locator": "msg 1 body",
    "details": {},
-   "source": "llm"
+   "source": "llm",
+   "unverified_quote": false
   }
  ]
 }

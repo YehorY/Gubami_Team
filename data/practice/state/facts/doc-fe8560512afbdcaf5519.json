@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-fe8560512afbdcaf5519",
  "filename": "journal_voucher-9382.csv",
  "sha256": "29eea311dc752dcb1559c80c34f952c65ffbbfb66ba3a0e08cd99d4e627a9212",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-cd225831ace877c9",
@@ -24,7 +25,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e1b4bb39cd8d308e",
@@ -44,7 +46,8 @@
    "quote": "Voucher: JV-000703",
    "locator": "header \"Voucher\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d2bcf55c6f264d70",
@@ -64,7 +67,8 @@
    "quote": "Posting date: 2025-03-31",
    "locator": "header \"Posting date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1f40b6fc3fc103f3",
@@ -84,7 +88,8 @@
    "quote": "Journal entry: GJ-2025-0009382",
    "locator": "header \"Journal entry\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-54e334f2cecee96c",
@@ -104,7 +109,8 @@
    "quote": "Journal type: stock_count_adjustment",
    "locator": "header \"Journal type\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5740a1284e6a5044",
@@ -124,7 +130,8 @@
    "quote": "Purpose: Stock count adjustment SC-2025-Q1-SITE-03",
    "locator": "header \"Purpose\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-55ee73228ac0e3fa",
@@ -144,7 +151,8 @@
    "quote": "Reason: Book stock adjusted to quarterly physical count",
    "locator": "header \"Reason\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-bdeddc0786a02d81",
@@ -164,7 +172,8 @@
    "quote": "Prepared by: Cyrus C. Halworth (p-00326)",
    "locator": "header \"Prepared by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-a4070299ce68b456",
@@ -184,7 +193,8 @@
    "quote": "Approved by: Kofi D. Mercombe (p-00197)",
    "locator": "header \"Approved by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-27cefd04d7e8f470",
@@ -204,7 +214,8 @@
    "quote": "Approval route: workflow",
    "locator": "header \"Approval route\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d6dc82211c1e739c",
@@ -214,7 +225,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Account",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -228,7 +239,8 @@
     "Debit": "3407.13",
     "Credit": ""
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ea2f39fd7ff16f14",
@@ -238,7 +250,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Account",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -252,7 +264,8 @@
     "Debit": "",
     "Credit": "3407.13"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2f1bd8b05a44c459",
@@ -262,7 +275,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Account",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -276,7 +289,8 @@
     "Debit": "3407.13",
     "Credit": "3407.13"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

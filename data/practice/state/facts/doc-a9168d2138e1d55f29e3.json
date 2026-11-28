@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-a9168d2138e1d55f29e3",
  "filename": "payee_setup-ACCT-680687177429.html",
  "sha256": "a7ffab77a32efcdbb9ba73c80b66bd12287d810f7acf7d11e21d9fade04f4790",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-01fe49c13c581af3",
@@ -26,7 +27,8 @@
    "quote": "Account: ACCT-680687177429",
    "locator": "ref \"Account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-fa921c777e17d349",
@@ -48,7 +50,8 @@
    "quote": "Payee name as keyed: Belley Seals Co",
    "locator": "cell \"Payee name as keyed\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-47eed0e0fc034ce2",
@@ -70,7 +73,8 @@
    "quote": "Address as keyed: 886 Harbor Road; Wexcombe",
    "locator": "cell \"Address as keyed\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5e141e9c39b132f5",
@@ -92,7 +96,8 @@
    "quote": "Set up from: supplier master",
    "locator": "cell \"Set up from\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-43a3b1048505c7e3",
@@ -114,7 +119,8 @@
    "quote": "First paid on: 2025-01-07",
    "locator": "cell \"First paid on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3873db80ed506fe9",
@@ -136,7 +142,8 @@
    "quote": "First payment: GJ-2025-0000355",
    "locator": "cell \"First payment\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

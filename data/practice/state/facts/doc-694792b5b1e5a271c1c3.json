@@ -1,11 +1,33 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-694792b5b1e5a271c1c3",
  "filename": "registry_extract-REG-12480740.pdf",
  "sha256": "1b8f555de5a2bdefd7fef3bd990fc8b9ed8c97a88e145b4ed87642425f12399d",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
+  {
+   "fact_id": "fact-e5b45e67c0d521b1",
+   "document_id": "doc-694792b5b1e5a271c1c3",
+   "doc_kind": "registry_extract",
+   "entry_ids": [
+    "GJ-2025-0019843"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "REGISTRAR OF COMPANIES, STATE OF MERROW",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "REG-12480740",
+   "value": null,
+   "date": null,
+   "quote": "Issuer: REGISTRAR OF COMPANIES, STATE OF MERROW",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false
+  },
   {
    "fact_id": "fact-17a59a718724f695",
    "document_id": "doc-694792b5b1e5a271c1c3",
@@ -24,7 +46,8 @@
    "quote": "Registration number: REG-12480740",
    "locator": "page 1 line 5",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7beb9aecbc5f3ba2",
@@ -44,7 +67,8 @@
    "quote": "ENTITY: Wexley Consulting Co",
    "locator": "page 1 line 11",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3b64797ba4cbec13",
@@ -64,7 +88,8 @@
    "quote": "LEGAL FORM: General partnership",
    "locator": "page 1 line 14",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5730871e4be9070b",
@@ -84,7 +109,8 @@
    "quote": "JURISDICTION: State of Merrow",
    "locator": "page 1 line 17",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d5871dc34bf9d39f",
@@ -104,7 +130,8 @@
    "quote": "INCORPORATED ON: 23 Mar 2021",
    "locator": "page 1 line 20",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-503a166cab5c4d54",
@@ -124,7 +151,8 @@
    "quote": "STATUS: active",
    "locator": "page 1 line 23",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-10fdcb9bde005640",
@@ -144,7 +172,8 @@
    "quote": "REGISTERED ADDRESS: 8921 Canal Avenue; Harlow Bay",
    "locator": "page 1 line 26",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3b1f992588398014",
@@ -164,7 +193,8 @@
    "quote": "Registration number: REG-12480740",
    "locator": "page 1 line 61",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-45db0d47d3d11524",
@@ -188,7 +218,8 @@
     "HOLDING": "33 percent",
     "SINCE": "2021-03-23"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b2e3566266221c89",
@@ -212,7 +243,8 @@
     "HOLDING": "33 percent",
     "SINCE": "2021-03-23"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7d479e82afb64965",
@@ -236,7 +268,8 @@
     "HOLDING": "34 percent",
     "SINCE": "2021-03-23"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

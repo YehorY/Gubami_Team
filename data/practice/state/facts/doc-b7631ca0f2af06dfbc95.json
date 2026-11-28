@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-b7631ca0f2af06dfbc95",
  "filename": "expense_claims_list-p-00339.csv",
  "sha256": "f38b42195aeda2512ce1c9ecbd178fa01fe175fe24be9572f6bf80e98e01f6da",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-88a054b1dd27dee7",
@@ -24,7 +25,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-fc92e0b762f948ea",
@@ -44,7 +46,8 @@
    "quote": "Employee number: 414196",
    "locator": "header \"Employee number\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b932247ee6588e34",
@@ -64,7 +67,8 @@
    "quote": "Name: Emil K. Merwood",
    "locator": "header \"Name\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-16b9490e8bd36cbd",
@@ -84,7 +88,8 @@
    "quote": "Person ID: p-00339",
    "locator": "header \"Person ID\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5ec80dc9ca0fb824",
@@ -104,7 +109,8 @@
    "quote": "Page: 1",
    "locator": "header \"Page\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-28cc57c6d1a1f56b",
@@ -124,7 +130,8 @@
    "quote": "Further pages: no",
    "locator": "header \"Further pages\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7d09e30bf5747390",
@@ -151,7 +158,8 @@
     "Reimbursed on": "2025-01-14",
     "Journal entry": "GJ-2025-0000995"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ead67a7cfe27e6c8",
@@ -178,7 +186,8 @@
     "Reimbursed on": "2025-01-16",
     "Journal entry": "GJ-2025-0001117"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-561ca66a5800a99a",
@@ -205,7 +214,8 @@
     "Reimbursed on": "2025-01-17",
     "Journal entry": "GJ-2025-0001278"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5b41f248d557e2b2",
@@ -232,7 +242,8 @@
     "Reimbursed on": "2025-01-20",
     "Journal entry": "GJ-2025-0001394"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-a9fbdd2706d2c499",
@@ -259,7 +270,8 @@
     "Reimbursed on": "2025-01-22",
     "Journal entry": "GJ-2025-0001704"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-a1470c1918fdf374",
@@ -286,7 +298,8 @@
     "Reimbursed on": "2025-01-23",
     "Journal entry": "GJ-2025-0001747"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-4bdf38ee86b89017",
@@ -313,7 +326,8 @@
     "Reimbursed on": "2025-02-06",
     "Journal entry": "GJ-2025-0003641"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ebccf63ca46413e6",
@@ -340,7 +354,8 @@
     "Reimbursed on": "2025-02-07",
     "Journal entry": "GJ-2025-0003733"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-02f0acc80d762cb3",
@@ -367,7 +382,8 @@
     "Reimbursed on": "2025-02-10",
     "Journal entry": "GJ-2025-0003776"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-41860933b13c4e4c",
@@ -394,7 +410,8 @@
     "Reimbursed on": "2025-02-17",
     "Journal entry": "GJ-2025-0004588"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-a0c3af276505b2da",
@@ -421,7 +438,8 @@
     "Reimbursed on": "2025-03-14",
     "Journal entry": "GJ-2025-0007587"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-db0db84e30fe3217",
@@ -448,7 +466,8 @@
     "Reimbursed on": "2025-04-01",
     "Journal entry": "GJ-2025-0009792"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-70daa5f793593827",
@@ -475,7 +494,8 @@
     "Reimbursed on": "2025-04-08",
     "Journal entry": "GJ-2025-0010493"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f9718272891cd0da",
@@ -502,7 +522,8 @@
     "Reimbursed on": "2025-04-09",
     "Journal entry": "GJ-2025-0010556"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-24f182fbc9d71b28",
@@ -529,7 +550,8 @@
     "Reimbursed on": "2025-04-11",
     "Journal entry": "GJ-2025-0010834"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ec1c0d4e7104a0ff",
@@ -556,7 +578,8 @@
     "Reimbursed on": "2025-04-14",
     "Journal entry": "GJ-2025-0010872"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2eba55af521ce7be",
@@ -583,7 +606,8 @@
     "Reimbursed on": "2025-04-25",
     "Journal entry": "GJ-2025-0012112"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c3fb4a7389db3876",
@@ -610,7 +634,8 @@
     "Reimbursed on": "2025-04-28",
     "Journal entry": "GJ-2025-0012718"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c55e7d21497be3a0",
@@ -637,7 +662,8 @@
     "Reimbursed on": "2025-04-29",
     "Journal entry": "GJ-2025-0012954"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-684f25b7ca5058af",
@@ -664,7 +690,8 @@
     "Reimbursed on": "2025-05-02",
     "Journal entry": "GJ-2025-0013366"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7df3e62627aec347",
@@ -691,7 +718,8 @@
     "Reimbursed on": "2025-05-05",
     "Journal entry": "GJ-2025-0013518"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9c1ab35b0e09d17e",
@@ -718,7 +746,8 @@
     "Reimbursed on": "2025-05-08",
     "Journal entry": "GJ-2025-0014052"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0c246e83a1b961fb",
@@ -745,7 +774,8 @@
     "Reimbursed on": "2025-05-13",
     "Journal entry": "GJ-2025-0014405"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b9ddb357661e5832",
@@ -772,7 +802,8 @@
     "Reimbursed on": "2025-05-20",
     "Journal entry": "GJ-2025-0015191"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-dae82eec1bff3cb8",
@@ -799,7 +830,8 @@
     "Reimbursed on": "2025-05-22",
     "Journal entry": "GJ-2025-0015500"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0e09131aabf19ebc",
@@ -826,7 +858,8 @@
     "Reimbursed on": "2025-05-29",
     "Journal entry": "GJ-2025-0016483"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2d47b36dd4ce1409",
@@ -853,7 +886,8 @@
     "Reimbursed on": "2025-05-29",
     "Journal entry": "GJ-2025-0016570"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-06e486409a6f8f74",
@@ -880,7 +914,8 @@
     "Reimbursed on": "2025-06-02",
     "Journal entry": "GJ-2025-0016787"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b5f82f745d05e4a2",
@@ -907,7 +942,8 @@
     "Reimbursed on": "2025-06-03",
     "Journal entry": "GJ-2025-0016948"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-fc993470022251ba",
@@ -934,7 +970,8 @@
     "Reimbursed on": "2025-06-05",
     "Journal entry": "GJ-2025-0017367"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8786ea723198fa40",
@@ -961,7 +998,8 @@
     "Reimbursed on": "2025-06-11",
     "Journal entry": "GJ-2025-0017823"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6d02e755383375c5",
@@ -988,7 +1026,8 @@
     "Reimbursed on": "2025-06-13",
     "Journal entry": "GJ-2025-0018164"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5d710b8797a32b58",
@@ -1015,7 +1054,8 @@
     "Reimbursed on": "2025-06-16",
     "Journal entry": "GJ-2025-0018252"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-30040632d876bcbf",
@@ -1042,7 +1082,8 @@
     "Reimbursed on": "2025-06-18",
     "Journal entry": "GJ-2025-0018554"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-96255fc2d9a43d6f",
@@ -1069,7 +1110,8 @@
     "Reimbursed on": "2025-06-20",
     "Journal entry": "GJ-2025-0018851"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2687abd0133d104e",
@@ -1096,7 +1138,8 @@
     "Reimbursed on": "2025-06-23",
     "Journal entry": "GJ-2025-0018917"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e1cea1166a218e2b",
@@ -1123,7 +1166,8 @@
     "Reimbursed on": "2025-06-25",
     "Journal entry": "GJ-2025-0019655"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d165b0d70724918c",
@@ -1150,7 +1194,8 @@
     "Reimbursed on": "2025-07-02",
     "Journal entry": "GJ-2025-0020561"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5ff79cb9d4793fe0",
@@ -1177,7 +1222,8 @@
     "Reimbursed on": "2025-07-03",
     "Journal entry": "GJ-2025-0020645"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7710272ad76700e9",
@@ -1204,7 +1250,8 @@
     "Reimbursed on": "2025-07-09",
     "Journal entry": "GJ-2025-0021173"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0fa7e710549cad73",
@@ -1231,7 +1278,8 @@
     "Reimbursed on": "2025-07-11",
     "Journal entry": "GJ-2025-0021336"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f5e6cee744ed0b6b",
@@ -1258,7 +1306,8 @@
     "Reimbursed on": "2025-07-15",
     "Journal entry": "GJ-2025-0021728"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-83dd70419a5667bf",
@@ -1285,7 +1334,8 @@
     "Reimbursed on": "2025-07-18",
     "Journal entry": "GJ-2025-0022085"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-95fa4c3f6566e415",
@@ -1312,7 +1362,8 @@
     "Reimbursed on": "2025-07-21",
     "Journal entry": "GJ-2025-0022218"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-98cb86e19c7b4a3b",
@@ -1339,7 +1390,8 @@
     "Reimbursed on": "2025-07-23",
     "Journal entry": "GJ-2025-0022513"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7a93cbced4ae4fdd",
@@ -1366,7 +1418,8 @@
     "Reimbursed on": "2025-07-24",
     "Journal entry": "GJ-2025-0022544"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-65b96cd0e6babf8d",
@@ -1393,7 +1446,8 @@
     "Reimbursed on": "2025-07-29",
     "Journal entry": "GJ-2025-0023314"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-41bfe0ccdcd740a3",
@@ -1420,7 +1474,8 @@
     "Reimbursed on": "2025-07-31",
     "Journal entry": "GJ-2025-0023674"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-89e9dd1609cf6371",
@@ -1447,7 +1502,8 @@
     "Reimbursed on": "2025-08-05",
     "Journal entry": "GJ-2025-0024142"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-750311bf1c8582fc",
@@ -1474,7 +1530,8 @@
     "Reimbursed on": "2025-08-06",
     "Journal entry": "GJ-2025-0024333"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-00606e8a9afccb25",
@@ -1501,7 +1558,8 @@
     "Reimbursed on": "2025-08-08",
     "Journal entry": "GJ-2025-0024617"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ea362eded054d3cd",
@@ -1528,7 +1586,8 @@
     "Reimbursed on": "2025-08-11",
     "Journal entry": "GJ-2025-0024724"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-cca793cb2329af60",
@@ -1555,7 +1614,8 @@
     "Reimbursed on": "2025-08-15",
     "Journal entry": "GJ-2025-0025252"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-471957a9d702735e",
@@ -1582,7 +1642,8 @@
     "Reimbursed on": "2025-08-27",
     "Journal entry": "GJ-2025-0026707"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-06f2a8b2165117b7",
@@ -1609,7 +1670,8 @@
     "Reimbursed on": "2025-08-28",
     "Journal entry": "GJ-2025-0026768"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ecf28d1b5e0d78fb",
@@ -1636,7 +1698,8 @@
     "Reimbursed on": "2025-09-04",
     "Journal entry": "GJ-2025-0027634"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d1d8fd7d76e107e3",
@@ -1663,7 +1726,8 @@
     "Reimbursed on": "2025-09-08",
     "Journal entry": "GJ-2025-0027819"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-446fc01d5e2cbc01",
@@ -1690,7 +1754,8 @@
     "Reimbursed on": "2025-09-10",
     "Journal entry": "GJ-2025-0028163"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2c1cb08bf5555c9e",
@@ -1717,7 +1782,8 @@
     "Reimbursed on": "2025-09-12",
     "Journal entry": "GJ-2025-0028359"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b09f4d3dfdd944e7",
@@ -1744,7 +1810,8 @@
     "Reimbursed on": "2025-09-15",
     "Journal entry": "GJ-2025-0028563"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-bf1c281e4201a206",
@@ -1771,7 +1838,8 @@
     "Reimbursed on": "2025-09-16",
     "Journal entry": "GJ-2025-0028643"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-29193398f2311f2a",
@@ -1798,7 +1866,8 @@
     "Reimbursed on": "2025-09-23",
     "Journal entry": "GJ-2025-0029322"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-712e964c1382f39b",
@@ -1825,7 +1894,8 @@
     "Reimbursed on": "2025-09-23",
     "Journal entry": "GJ-2025-0029461"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9510d0de28b1acfe",
@@ -1852,7 +1922,8 @@
     "Reimbursed on": "2025-09-24",
     "Journal entry": "GJ-2025-0029522"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-99a0cb3c91786ba3",
@@ -1879,7 +1950,8 @@
     "Reimbursed on": "2025-09-29",
     "Journal entry": "GJ-2025-0030310"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-acdc00db8a25c4a5",
@@ -1906,7 +1978,8 @@
     "Reimbursed on": "2025-10-01",
     "Journal entry": "GJ-2025-0030842"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6173e6a897f34c5f",
@@ -1933,7 +2006,8 @@
     "Reimbursed on": "2025-10-09",
     "Journal entry": "GJ-2025-0031640"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-fcf3f516cdfc3950",
@@ -1960,7 +2034,8 @@
     "Reimbursed on": "2025-10-17",
     "Journal entry": "GJ-2025-0032510"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d5339007dd746e97",
@@ -1987,7 +2062,8 @@
     "Reimbursed on": "2025-10-22",
     "Journal entry": "GJ-2025-0033091"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d554a606c40ebb15",
@@ -2014,7 +2090,8 @@
     "Reimbursed on": "2025-10-30",
     "Journal entry": "GJ-2025-0034431"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ea21d8213db2b3b4",
@@ -2041,7 +2118,8 @@
     "Reimbursed on": "2025-11-05",
     "Journal entry": "GJ-2025-0035119"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2390333817b5e5f5",
@@ -2068,7 +2146,8 @@
     "Reimbursed on": "2025-11-10",
     "Journal entry": "GJ-2025-0035542"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-338cdfc06289f316",
@@ -2095,7 +2174,8 @@
     "Reimbursed on": "2025-11-17",
     "Journal entry": "GJ-2025-0036467"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9d7292b105fda89d",
@@ -2122,7 +2202,8 @@
     "Reimbursed on": "2025-11-24",
     "Journal entry": "GJ-2025-0037224"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8d6abad0379cb79f",
@@ -2149,7 +2230,8 @@
     "Reimbursed on": "2025-11-25",
     "Journal entry": "GJ-2025-0037273"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-147dbcf4045af137",
@@ -2176,7 +2258,8 @@
     "Reimbursed on": "2025-12-09",
     "Journal entry": "GJ-2025-0039329"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e3e3d7b3c94d2f5b",
@@ -2203,7 +2286,8 @@
     "Reimbursed on": "2025-12-24",
     "Journal entry": "GJ-2025-0040754"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2bd66483661acdfc",
@@ -2230,7 +2314,8 @@
     "Reimbursed on": "2025-12-29",
     "Journal entry": "GJ-2025-0041416"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-913b1563fb041ef5",
@@ -2257,7 +2342,8 @@
     "Reimbursed on": "2026-01-26",
     "Journal entry": "GJ-2026-0044497"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

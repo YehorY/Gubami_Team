@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-55950851228bc76664dd",
  "filename": "supplier_contract_file-supplier-00031.html",
  "sha256": "a9ff912920e15a29c1967239845e3bc2fcbe07850eb07eb666f0256b31ec7649",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-e8c417ee6afcaead",
@@ -26,7 +27,8 @@
    "quote": "Issuer: Anron Manufacturing, Inc.",
    "locator": "letterhead",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c5cb79ce23d632ab",
@@ -48,7 +50,8 @@
    "quote": "Party ID: supplier-00031",
    "locator": "inline \"Party ID\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d3597b1a87103041",
@@ -70,7 +73,8 @@
    "quote": "Party: Anron Manufacturing, Inc.",
    "locator": "addr \"Anron Manufacturing, Inc.\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-73be38d5e3357ada",
@@ -92,7 +96,8 @@
    "quote": "Party address: 7751 Birch Road; Wexcombe; REG-13394393",
    "locator": "addr \"Anron Manufacturing, Inc.\" address",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-343c8ffca2fb19bc",
@@ -114,7 +119,8 @@
    "quote": "Party: Belley Seals Co",
    "locator": "addr \"Belley Seals Co\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

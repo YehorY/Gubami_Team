@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-e4cb94d5b5f1953a05db",
  "filename": "purchase_order-328.html",
  "sha256": "d374493d4189d51d52977a2947b23b02b472ad66c6bb35a489b4a446ef3369cd",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-dc2c4c92546ef51e",
@@ -24,7 +25,8 @@
    "quote": "Issuer: Anron Manufacturing, Inc.",
    "locator": "letterhead",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d74796b904ee53e3",
@@ -44,7 +46,8 @@
    "quote": "No.: PO-60252",
    "locator": "table.kv row \"No.\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-147c56cde6fe8923",
@@ -64,7 +67,8 @@
    "quote": "Order date: 2024-12-13",
    "locator": "table.kv row \"Order date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ef2dc496cff10c55",
@@ -84,7 +88,8 @@
    "quote": "Supplier: Belley Seals Co",
    "locator": "party \"Supplier\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-dcb29edd271627a2",
@@ -104,7 +109,8 @@
    "quote": "Supplier address: 886 Harbor Road; Wexcombe; REG-52668650",
    "locator": "party \"Supplier\" address",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-deee50a4f87bfdef",
@@ -124,7 +130,8 @@
    "quote": "Ship to: Fabrication plant",
    "locator": "party \"Ship to\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-bb14437d8620ac6a",
@@ -144,7 +151,8 @@
    "quote": "Ship to address: 3768 Meadow Lane; Eastmere",
    "locator": "party \"Ship to\" address",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f7fa3ad5a3c543b9",
@@ -164,7 +172,8 @@
    "quote": "Supplier ID: supplier-00031",
    "locator": "table.kv row \"Supplier ID\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-96a4af4de4392deb",
@@ -184,7 +193,8 @@
    "quote": "Category: goods",
    "locator": "table.kv row \"Category\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0a0ecbda1be8e0ef",
@@ -204,7 +214,8 @@
    "quote": "Requested by: Nora S. Keston (p-00105)",
    "locator": "table.kv row \"Requested by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-16a68a9f31b8ecfa",
@@ -224,7 +235,8 @@
    "quote": "Payment terms: 5 days",
    "locator": "table.kv row \"Payment terms\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-26a5500073558b09",
@@ -244,7 +256,8 @@
    "quote": "Delivery terms: DAP buyer site",
    "locator": "table.kv row \"Delivery terms\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-02765e730d6b67eb",
@@ -264,7 +277,8 @@
    "quote": "Order total: USD 5,495.99",
    "locator": "table.totals row \"Order total\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f4121918b4b5c736",
@@ -274,7 +288,7 @@
     "GJ-2025-0000328"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Item",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -290,7 +304,8 @@
     "Unit price": "27.98",
     "Amount": "2742.04"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f2665df4ccf44f49",
@@ -300,7 +315,7 @@
     "GJ-2025-0000328"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Item",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -316,7 +331,8 @@
     "Unit price": "27.21",
     "Amount": "2530.53"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1211dde20c3c0724",
@@ -326,7 +342,7 @@
     "GJ-2025-0000328"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Item",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -342,7 +358,8 @@
     "Unit price": "223.42",
     "Amount": "223.42"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

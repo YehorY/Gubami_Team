@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-a9305dd52206457a6a85",
  "filename": "journal_voucher-7745.csv",
  "sha256": "cfeb416b1a34ccd8d99cc9548dcbcc4531104e21fbfce6040e719026c12a103f",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-818a9faef6edfa11",
@@ -24,7 +25,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-809d3fabf80fa322",
@@ -44,7 +46,8 @@
    "quote": "Voucher: JV-000615",
    "locator": "header \"Voucher\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c2fb110240283ecd",
@@ -64,7 +67,8 @@
    "quote": "Posting date: 2025-03-18",
    "locator": "header \"Posting date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-463bc2f6a0ab9216",
@@ -84,7 +88,8 @@
    "quote": "Journal entry: GJ-2025-0007745",
    "locator": "header \"Journal entry\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9a0091997c76b275",
@@ -104,7 +109,8 @@
    "quote": "Journal type: loan_drawdown",
    "locator": "header \"Journal type\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7f26716de813ce83",
@@ -124,7 +130,8 @@
    "quote": "Purpose: Drawdown RCF-01 Fenford Bank Corp",
    "locator": "header \"Purpose\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-a8592080c36f298f",
@@ -144,7 +151,8 @@
    "quote": "Reason: Drawdown under revolving credit facility for site purchase",
    "locator": "header \"Reason\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-fd247928c1435adc",
@@ -164,7 +172,8 @@
    "quote": "Prepared by: Clara N. Merwell (p-00293)",
    "locator": "header \"Prepared by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5e31fc55699ac058",
@@ -184,7 +193,8 @@
    "quote": "Approved by: Mateo Y. Thornley (p-00262)",
    "locator": "header \"Approved by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-fe7ebac1b54c1e9b",
@@ -204,7 +214,8 @@
    "quote": "Approval route: workflow",
    "locator": "header \"Approval route\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e3743bbed896602a",
@@ -214,7 +225,7 @@
     "GJ-2025-0007745"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Account",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -228,7 +239,8 @@
     "Debit": "300000.00",
     "Credit": ""
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e86a68dcd441197d",
@@ -238,7 +250,7 @@
     "GJ-2025-0007745"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Account",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -252,7 +264,8 @@
     "Debit": "",
     "Credit": "300000.00"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b47367f3d1b62b2b",
@@ -262,7 +275,7 @@
     "GJ-2025-0007745"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Account",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -276,7 +289,8 @@
     "Debit": "300000.00",
     "Credit": "300000.00"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

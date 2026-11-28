@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-c707ff36bb1fe3c94249",
  "filename": "entry_change_history-2956.csv",
  "sha256": "6da707bc5083c541cf502d6396f92fde0a3b891967722cb8327c8456bb221274",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-3a52029b9f77e121",
@@ -24,7 +25,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-51bccc9a261ee1fa",
@@ -44,7 +46,8 @@
    "quote": "Journal entry: GJ-2025-0002956",
    "locator": "header \"Journal entry\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8a7c5950719a4448",
@@ -64,7 +67,8 @@
    "quote": "Records: GJ-2025-0002956, customer-000641",
    "locator": "header \"Records\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d9c6b02a5a056c40",
@@ -84,7 +88,8 @@
    "quote": "Further changes: no",
    "locator": "header \"Further changes\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

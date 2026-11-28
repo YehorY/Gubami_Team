@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-78cedf55fb4e63cd730d",
  "filename": "registry_extract-REG-55249427.html",
  "sha256": "c93d3fe630ee5bbaecd9821228cf95140d2537cac2fb17fbbeee88af1c287771",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-ca473251be5e681d",
@@ -24,7 +25,8 @@
    "quote": "Issuer: Registrar of Companies, State of Tessaly",
    "locator": "letterhead",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-63f9fd8011f6d136",
@@ -44,7 +46,8 @@
    "quote": "Registration number: REG-55249427",
    "locator": "table.kv row \"Registration number\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-df193956d3fbbd69",
@@ -64,7 +67,8 @@
    "quote": "Entity: Arbvard Extraction Ltd",
    "locator": "table.kv row \"Entity\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5987abfe43798c66",
@@ -84,7 +88,8 @@
    "quote": "Legal form: Corporation",
    "locator": "table.kv row \"Legal form\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b0569191979b3660",
@@ -104,7 +109,8 @@
    "quote": "Jurisdiction: State of Tessaly",
    "locator": "table.kv row \"Jurisdiction\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9cd1e1861c268330",
@@ -124,7 +130,8 @@
    "quote": "Incorporated on: 13 Oct 2003",
    "locator": "table.kv row \"Incorporated on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-cf9f3bba8b073106",
@@ -144,7 +151,8 @@
    "quote": "Status: active",
    "locator": "table.kv row \"Status\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-15f52b3b68858350",
@@ -164,7 +172,8 @@
    "quote": "Registered address: 7909 Mill Lane; Dunmore",
    "locator": "table.kv row \"Registered address\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3c3d65abf1e622bd",
@@ -188,7 +197,8 @@
     "Holding": "50 percent",
     "Since": "2003-10-13"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-94be61ddb0c8291a",
@@ -212,7 +222,8 @@
     "Holding": "50 percent",
     "Since": "2003-10-13"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-27c6ef3c516259ba",
@@ -236,7 +247,8 @@
     "Role": "director",
     "Appointed on": "2003-10-13"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1b0161a8eb166f9b",
@@ -260,7 +272,8 @@
     "Role": "secretary",
     "Appointed on": "2003-10-13"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

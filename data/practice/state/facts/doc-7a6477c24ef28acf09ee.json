@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-7a6477c24ef28acf09ee",
  "filename": "registry_extract-REG-52668650.html",
  "sha256": "c1e7b72bc1302c5d49d19c13626efb511f1a58c5bc3d70f4b914c7bcc4c155cf",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-0bf935f7e09d3794",
@@ -26,7 +27,8 @@
    "quote": "Issuer: Registrar of Companies, State of Wenlow",
    "locator": "letterhead",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d8abfad90ad7c6f4",
@@ -48,7 +50,8 @@
    "quote": "Registration number: REG-52668650",
    "locator": "table.kv row \"Registration number\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-553c032b969a5815",
@@ -70,7 +73,8 @@
    "quote": "Entity: Belley Seals Co",
    "locator": "table.kv row \"Entity\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-aeb6b18a6151ea45",
@@ -92,7 +96,8 @@
    "quote": "Legal form: Corporation",
    "locator": "table.kv row \"Legal form\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0d979a0d16668bb8",
@@ -114,7 +119,8 @@
    "quote": "Jurisdiction: State of Wenlow",
    "locator": "table.kv row \"Jurisdiction\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e0da0ebed8ddfa22",
@@ -136,7 +142,8 @@
    "quote": "Incorporated on: 2016-05-13",
    "locator": "table.kv row \"Incorporated on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-413f0c5fefa9c6f9",
@@ -158,7 +165,8 @@
    "quote": "Status: active",
    "locator": "table.kv row \"Status\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0d1fa428b6759cb0",
@@ -180,7 +188,8 @@
    "quote": "Registered address: 886 Harbor Road; Wexcombe",
    "locator": "table.kv row \"Registered address\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-204ea365b6d341de",
@@ -206,7 +215,8 @@
     "Holding": "100 percent",
     "Since": "2016-05-13"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f85ef7276f9b4cbc",
@@ -228,7 +238,8 @@
    "quote": "Holding: 100 percent",
    "locator": "lines \"Shareholders\" row 1 col \"Holding\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-eb887a545161cd52",
@@ -250,7 +261,8 @@
    "quote": "Since: 2016-05-13",
    "locator": "lines \"Shareholders\" row 1 col \"Since\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-20163abe081172de",
@@ -276,7 +288,8 @@
     "Role": "director",
     "Appointed on": "2016-05-13"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ba2320d4df76f215",
@@ -298,7 +311,8 @@
    "quote": "Role: director",
    "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-56fd4881e20ee55a",
@@ -320,7 +334,8 @@
    "quote": "Appointed on: 2016-05-13",
    "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

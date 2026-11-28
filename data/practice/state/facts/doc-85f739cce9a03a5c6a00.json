@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-85f739cce9a03a5c6a00",
  "filename": "registry_extract-REG-48866485.html",
  "sha256": "ca30818005e7121acf3d6f7a40a821361e05b8233389c49c0b0550436873aee7",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-43e422d0e7a6e73c",
@@ -26,7 +27,8 @@
    "quote": "Issuer: Registrar of Companies, State of Tessaly",
    "locator": "letterhead",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d24219d95d361c33",
@@ -48,7 +50,8 @@
    "quote": "Registration number: REG-48866485",
    "locator": "table.kv row \"Registration number\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-873cce7a7b08373a",
@@ -70,7 +73,8 @@
    "quote": "Entity: Quorridge Mining Consortium Inc",
    "locator": "table.kv row \"Entity\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-932ba97d8eb80d05",
@@ -92,7 +96,8 @@
    "quote": "Legal form: Corporation",
    "locator": "table.kv row \"Legal form\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b0af435e12a3cd74",
@@ -114,7 +119,8 @@
    "quote": "Jurisdiction: State of Tessaly",
    "locator": "table.kv row \"Jurisdiction\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-12091b8603c21fd6",
@@ -136,7 +142,8 @@
    "quote": "Incorporated on: 09 Jul 1997",
    "locator": "table.kv row \"Incorporated on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f2e1a85b18274dba",
@@ -158,7 +165,8 @@
    "quote": "Status: active",
    "locator": "table.kv row \"Status\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-64d4859a99b4a59a",
@@ -180,7 +188,8 @@
    "quote": "Registered address: 1487 Bridge Avenue; Tolland",
    "locator": "table.kv row \"Registered address\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-57c2346dbb6a7c4c",
@@ -206,7 +215,8 @@
     "Holding": "50 percent",
     "Since": "1997-07-09"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-29f06598568e02da",
@@ -232,7 +242,8 @@
     "Holding": "50 percent",
     "Since": "1997-07-09"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ce971c4697ced69d",
@@ -258,7 +269,8 @@
     "Role": "director",
     "Appointed on": "1997-07-09"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-61aa27a847ccb03f",
@@ -280,7 +292,8 @@
    "quote": "Role: director",
    "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1921a74e1a789a99",
@@ -302,7 +315,8 @@
    "quote": "Appointed on: 09 Jul 1997",
    "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

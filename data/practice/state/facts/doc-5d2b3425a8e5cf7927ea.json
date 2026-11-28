@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-5d2b3425a8e5cf7927ea",
  "filename": "customer_master-customer-000561.csv",
  "sha256": "0df5db3bcd9d464dba28bc4b733dd6ab8cb0215aaeb67da7c9ae404464118eae",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-bba0a601d960dad2",
@@ -24,7 +25,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c2300e36234cc1b2",
@@ -44,7 +46,8 @@
    "quote": "Number: customer-000561",
    "locator": "header \"Number\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-bf722745bcbf2af1",
@@ -64,7 +67,8 @@
    "quote": "Customer ID: customer-000561",
    "locator": "table 1 row 1 col \"Customer ID\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2153790d7d8453a8",
@@ -84,7 +88,8 @@
    "quote": "Name: Arbvard Extraction Ltd",
    "locator": "table 1 row 1 col \"Name\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0cbc4436ecc7ed91",
@@ -114,7 +119,8 @@
     "Delivery terms": "CPT buyer site",
     "Account rep": "Dev B. Greenley (p-00269)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-be1804c25b5b3c95",
@@ -144,7 +150,8 @@
     "Delivery terms": "CPT buyer site",
     "Account rep": "Dev B. Greenley (p-00269)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-65ba6b6ac6f8fe3d",
@@ -164,7 +171,8 @@
    "quote": "Registry no: REG-55249427",
    "locator": "table 1 row 1 col \"Registry no\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-92d3c9969219f028",
@@ -194,7 +202,8 @@
     "Delivery terms": "CPT buyer site",
     "Account rep": "Dev B. Greenley (p-00269)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-deb67dc575a50150",
@@ -214,7 +223,8 @@
    "quote": "Delivery terms: CPT buyer site",
    "locator": "table 1 row 1 col \"Delivery terms\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5c9648a95bd461bf",
@@ -244,7 +254,8 @@
     "Delivery terms": "CPT buyer site",
     "Account rep": "Dev B. Greenley (p-00269)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

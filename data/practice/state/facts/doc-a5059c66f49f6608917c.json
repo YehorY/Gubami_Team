@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-a5059c66f49f6608917c",
  "filename": "personnel_file-p-00317.html",
  "sha256": "3e7038354c3a159782198cc1f487698e21fdbc842d3eec0f4acae29a82dfa7fb",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-500f3d88a1aae894",
@@ -24,7 +25,8 @@
    "quote": "Employee number: 481815",
    "locator": "inline \"Employee number\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7b980fe8b9eb477c",
@@ -44,7 +46,8 @@
    "quote": "Employee: Elena D. Halwood",
    "locator": "table.kv row \"Employee\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-67d0e35cacda3f84",
@@ -64,7 +67,8 @@
    "quote": "Person ID: p-00317",
    "locator": "table.kv row \"Person ID\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-4228df6c4f72a244",
@@ -84,7 +88,8 @@
    "quote": "Title: Machine operator",
    "locator": "table.kv row \"Title\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8b08c3a0cfe9dac3",
@@ -104,7 +109,8 @@
    "quote": "Department: Production",
    "locator": "table.kv row \"Department\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-dfe5eb88633675fc",
@@ -124,7 +130,8 @@
    "quote": "Role: staff",
    "locator": "table.kv row \"Role\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-437b18352f430ff3",
@@ -144,7 +151,8 @@
    "quote": "Site: Spares depot",
    "locator": "table.kv row \"Site\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-582c8d1c08d8f984",
@@ -164,7 +172,8 @@
    "quote": "Manager: Callum E. Northwood (p-00019)",
    "locator": "table.kv row \"Manager\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0dcbe359a9006625",
@@ -184,7 +193,8 @@
    "quote": "Hire date: 2021-09-17",
    "locator": "table.kv row \"Hire date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-4a6690918166cbde",
@@ -204,7 +214,8 @@
    "quote": "Leave date: 2025-03-30",
    "locator": "table.kv row \"Leave date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-92c17bfcefd70289",
@@ -224,7 +235,8 @@
    "quote": "Approval limit: 0.00",
    "locator": "table.kv row \"Approval limit\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b6fbc24a719bd5fa",
@@ -244,7 +256,8 @@
    "quote": "Home address: 9067 Weaver Road; Wexcombe",
    "locator": "table.kv row \"Home address\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-183b33ec31f8ade6",
@@ -264,7 +277,8 @@
    "quote": "Payroll account: ACCT-630742710076",
    "locator": "table.kv row \"Payroll account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ce277b1c1338fab4",
@@ -284,7 +298,8 @@
    "quote": "Monthly gross pay: 4,470.75",
    "locator": "table.kv row \"Monthly gross pay\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-65da37eeed92de2f",
@@ -308,7 +323,8 @@
     "Relationship": "spouse",
     "Address": "7723 Granary Street; Brightwater"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-afb08cceff74ad3a",
@@ -328,7 +344,8 @@
    "quote": "Relationship: spouse",
    "locator": "lines \"Emergency contacts and household\" row 1 col \"Relationship\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-85a1c10a8cf6dd3b",
@@ -352,7 +369,8 @@
     "Relationship": "spouse",
     "Address": "7723 Granary Street; Brightwater"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2886f1dbadbf66ae",
@@ -377,7 +395,8 @@
     "Amount": "3412.37",
     "Reference": "HR-69187"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9526d90b98b5430e",
@@ -402,7 +421,8 @@
     "Amount": "0.00",
     "Reference": "HR-76150"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

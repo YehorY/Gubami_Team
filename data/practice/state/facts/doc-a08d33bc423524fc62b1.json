@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-a08d33bc423524fc62b1",
  "filename": "bank_change_history-p-00023.csv",
  "sha256": "248c1553872c03e30097e3728a3e7a2772ebe7c7f8685d6f85f86523eb585e9b",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-fd654341cfbe8f45",
@@ -24,7 +25,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1b6060b5a97ed39c",
@@ -44,7 +46,8 @@
    "quote": "Employee number: 106504",
    "locator": "header \"Employee number\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-04f195365f4fa1a9",
@@ -64,7 +67,8 @@
    "quote": "Name: Alex N. Blackton",
    "locator": "header \"Name\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b9056ceda18d9835",
@@ -84,7 +88,8 @@
    "quote": "Person ID: p-00023",
    "locator": "header \"Person ID\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-de55e40236d80eea",
@@ -104,7 +109,8 @@
    "quote": "Changed on: 2025-08-01",
    "locator": "table 1 row 1 col \"Changed on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b79e0d1319852b2a",
@@ -118,7 +124,7 @@
    "subject_name": "Alex N. Blackton",
    "person_id": "p-00023",
    "resolution": "id",
-   "counterparty": "ACCT-837401855177",
+   "counterparty": "p-00023",
    "value": "ACCT-381911530995",
    "date": null,
    "quote": "2025-08-01 | ACCT-381911530995 | ACCT-837401855177 | BCR-66430",
@@ -129,7 +135,8 @@
     "New account": "ACCT-837401855177",
     "Request": "BCR-66430"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f0d395fbcaf31ba9",
@@ -143,7 +150,7 @@
    "subject_name": "Alex N. Blackton",
    "person_id": "p-00023",
    "resolution": "id",
-   "counterparty": "ACCT-381911530995",
+   "counterparty": "p-00023",
    "value": "ACCT-837401855177",
    "date": null,
    "quote": "2025-08-01 | ACCT-381911530995 | ACCT-837401855177 | BCR-66430",
@@ -154,7 +161,8 @@
     "New account": "ACCT-837401855177",
     "Request": "BCR-66430"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-58f804388508f965",
@@ -174,7 +182,8 @@
    "quote": "Request: BCR-66430",
    "locator": "table 1 row 1 col \"Request\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8db76896a1690d26",
@@ -184,7 +193,7 @@
     "GJ-2025-0002034"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Changed on",
    "subject_name": "Alex N. Blackton",
    "person_id": "p-00023",
    "resolution": "id",
@@ -199,7 +208,8 @@
     "New account": "ACCT-837401855177",
     "Request": "BCR-66430"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

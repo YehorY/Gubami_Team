@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-3598555a84684faa18ab",
  "filename": "entry_correspondence-9382.html",
  "sha256": "5d37ede047e1705e06fd4bbd6752cc0bd7219961dc38de03f7857544e4ed3334",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-065fd6eabcb1ff0d",
@@ -24,7 +25,8 @@
    "quote": "Mail archive search: GJ-2025-0009382, JV-000703",
    "locator": "table.kv row \"Mail archive search\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c19eb7b6a4283857",
@@ -44,7 +46,8 @@
    "quote": "Further messages: no",
    "locator": "table.kv row \"Further messages\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

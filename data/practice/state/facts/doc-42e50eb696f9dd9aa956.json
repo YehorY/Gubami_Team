@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-42e50eb696f9dd9aa956",
  "filename": "journal_voucher-24.csv",
  "sha256": "7c74557cd7feefac1b4b9a39041adbd31f559753dbe9d19e1752d5620afb4825",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-636d05b9f5a69b5a",
@@ -24,7 +25,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e278418a553ca795",
@@ -44,7 +46,8 @@
    "quote": "Voucher: JV-000106",
    "locator": "header \"Voucher\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e59998da73a6c983",
@@ -64,7 +67,8 @@
    "quote": "Posting date: 2025-01-02",
    "locator": "header \"Posting date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-093910f3f0a340af",
@@ -84,7 +88,8 @@
    "quote": "Journal entry: GJ-2025-0000024",
    "locator": "header \"Journal entry\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2e9a73f7eba522b3",
@@ -104,7 +109,8 @@
    "quote": "Journal type: payment",
    "locator": "header \"Journal type\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c91ad13363fb7549",
@@ -124,7 +130,8 @@
    "quote": "Purpose: Wire payment - Havford Security Inc settlement of account",
    "locator": "header \"Purpose\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3d21bbec9d086989",
@@ -144,7 +151,8 @@
    "quote": "Reason: settlement of account - Havford Security Inc",
    "locator": "header \"Reason\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1e80c6cfff2f17a8",
@@ -164,7 +172,8 @@
    "quote": "Prepared by: Cyrus C. Halworth (p-00326)",
    "locator": "header \"Prepared by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3ef37525ea2d5540",
@@ -184,7 +193,8 @@
    "quote": "Approved by: Jordan G. Thornbrook (p-00209)",
    "locator": "header \"Approved by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0f8b1198446c2285",
@@ -204,7 +214,8 @@
    "quote": "Approval route: workflow",
    "locator": "header \"Approval route\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-fc0acc343f15f76a",
@@ -214,7 +225,7 @@
     "GJ-2025-0000024"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Account",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -228,7 +239,8 @@
     "Debit": "65269.74",
     "Credit": ""
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-21a45e1547156a95",
@@ -238,7 +250,7 @@
     "GJ-2025-0000024"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Account",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -252,7 +264,8 @@
     "Debit": "",
     "Credit": "65269.74"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2c2445991fffcb30",
@@ -262,7 +275,7 @@
     "GJ-2025-0000024"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Account",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -276,7 +289,8 @@
     "Debit": "65269.74",
     "Credit": "65269.74"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

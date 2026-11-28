@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-ed0a83d5ba72aa12da96",
  "filename": "payroll_register-2025-01.csv",
  "sha256": "3250596471a6c16b752684fd5d0f54189bf4e0cd9442c55135add695f9cd23b0",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-984b0692ca887cb1",
@@ -24,7 +25,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-83d1d0f366c96b0c",
@@ -44,7 +46,8 @@
    "quote": "Number: Payroll register",
    "locator": "header \"Number\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5d533a4f224595cc",
@@ -64,7 +67,8 @@
    "quote": "Filter: 2025-01",
    "locator": "header \"Filter\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-330173d969cb1100",
@@ -84,7 +88,8 @@
    "quote": "Period: 2025-01",
    "locator": "table 1 row 1 col \"Period\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7e94620e1a251464",
@@ -104,7 +109,8 @@
    "quote": "Headcount: 328",
    "locator": "table 1 row 1 col \"Headcount\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2fac4e5409288ac5",
@@ -124,7 +130,8 @@
    "quote": "Gross pay: 1686507.11",
    "locator": "table 1 row 1 col \"Gross pay\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-4c1e58092160208e",
@@ -144,7 +151,8 @@
    "quote": "Withheld: 371030.00",
    "locator": "table 1 row 1 col \"Withheld\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-cbb70910749c6fe8",
@@ -164,7 +172,8 @@
    "quote": "Employer tax: 129016.13",
    "locator": "table 1 row 1 col \"Employer tax\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-36ac89d80966d8bd",
@@ -184,7 +193,8 @@
    "quote": "Net pay: 1315477.11",
    "locator": "table 1 row 1 col \"Net pay\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-311258e6e5a179b4",
@@ -198,7 +208,7 @@
    "subject_name": "Helen B. Oakfield",
    "person_id": "p-00088",
    "resolution": "id",
-   "counterparty": "GJ-2025-0002033",
+   "counterparty": "2025-01",
    "value": null,
    "date": null,
    "quote": "2025-01 | 328 | 1686507.11 | 371030.00 | 129016.13 | 1315477.11 | Helen B. Oakfield (p-00088) | Andre P. Hartwood (p-00108) | GJ-2025-0002033",
@@ -214,7 +224,8 @@
     "Approved by": "Andre P. Hartwood (p-00108)",
     "Funding journal": "GJ-2025-0002033"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-bf32f4b3a3e94258",
@@ -228,7 +239,7 @@
    "subject_name": "Andre P. Hartwood",
    "person_id": "p-00108",
    "resolution": "id",
-   "counterparty": "GJ-2025-0002033",
+   "counterparty": "2025-01",
    "value": null,
    "date": null,
    "quote": "2025-01 | 328 | 1686507.11 | 371030.00 | 129016.13 | 1315477.11 | Helen B. Oakfield (p-00088) | Andre P. Hartwood (p-00108) | GJ-2025-0002033",
@@ -244,7 +255,8 @@
     "Approved by": "Andre P. Hartwood (p-00108)",
     "Funding journal": "GJ-2025-0002033"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-92605aa26f9a2f90",
@@ -264,7 +276,8 @@
    "quote": "Funding journal: GJ-2025-0002033",
    "locator": "table 1 row 1 col \"Funding journal\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

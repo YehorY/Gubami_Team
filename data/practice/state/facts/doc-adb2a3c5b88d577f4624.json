@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-adb2a3c5b88d577f4624",
  "filename": "goods_receipt-328.html",
  "sha256": "014964c4a61ec352d13bfb5e928865159e4c723afce592049e0fbc0abff42f0e",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-ff82681c7a0fc5c7",
@@ -24,7 +25,8 @@
    "quote": "Purchase order: PO-60252",
    "locator": "kvm \"Purchase order\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-77a91ce9228cf1c2",
@@ -44,7 +46,8 @@
    "quote": "Accepted on: 2025-01-02",
    "locator": "kvm \"Accepted on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b2d1035ea511a52a",
@@ -64,7 +67,8 @@
    "quote": "Supplier: Belley Seals Co",
    "locator": "kvm \"Supplier\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f32acfd03c705c3b",
@@ -84,7 +88,8 @@
    "quote": "Category: goods",
    "locator": "kvm \"Category\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-cbcc27eb05979ef1",
@@ -104,7 +109,8 @@
    "quote": "Accepted by: Fatima W. Winwick (p-00265)",
    "locator": "kvm \"Accepted by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0f51e8a3bcb54540",
@@ -124,7 +130,8 @@
    "quote": "Stores log entry: 2025-01-02",
    "locator": "lines 1 row 1 col \"Stores log entry\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-809b2783c061ad64",
@@ -138,7 +145,7 @@
    "subject_name": "Tara C. Hartwood",
    "person_id": "p-00155",
    "resolution": "id",
-   "counterparty": "BAY-20",
+   "counterparty": "PO-60252",
    "value": null,
    "date": "2025-01-02",
    "quote": "2025-01-02 | Tara C. Hartwood (p-00155) | BAY-20 | Road | Fabrication plant",
@@ -150,7 +157,8 @@
     "Carrier": "Road",
     "Site": "Fabrication plant"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9315f986f612eba1",
@@ -170,7 +178,8 @@
    "quote": "Bay: BAY-20",
    "locator": "lines 1 row 1 col \"Bay\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-04c01e27293e1495",
@@ -190,7 +199,8 @@
    "quote": "Carrier: Road",
    "locator": "lines 1 row 1 col \"Carrier\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2b6fc05b3a05d052",
@@ -210,7 +220,8 @@
    "quote": "Site: Fabrication plant",
    "locator": "lines 1 row 1 col \"Site\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7222ec4cba08d343",
@@ -234,7 +245,8 @@
     "Description": "Metal C-seal Type A",
     "Quantity": "98 each"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-99120d7686340a70",
@@ -258,7 +270,8 @@
     "Description": "Bellows seal Type A",
     "Quantity": "93 each"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-420aa2484f6b8170f0b6",
  "filename": "bank_statement-2025-01-01..2026-01-31_ledger_CASH_002_entry_12322.csv",
  "sha256": "3aa056f1d54b65cc5d57617d09ec01a2d2d47f3a33d532aef6c97b1dcda55f17",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-18d275e154fe0401",
@@ -24,7 +25,8 @@
    "quote": "Source: Dunmore Credit Bank",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-4b28ade993c8c3d0",
@@ -44,7 +46,8 @@
    "quote": "Period: 2025-01-01..2026-01-31",
    "locator": "header \"Period\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b503bfb7dd643ae4",
@@ -64,7 +67,8 @@
    "quote": "Account: ACCT-112669537902",
    "locator": "header \"Account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ba2fe34d71c1c5ed",
@@ -84,7 +88,8 @@
    "quote": "Period from: 2025-01-01",
    "locator": "header \"Period from\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-44fe8c57f6dd853b",
@@ -104,7 +109,8 @@
    "quote": "Period to: 2026-01-31",
    "locator": "header \"Period to\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-769d3a18b3c12362",
@@ -124,7 +130,8 @@
    "quote": "Filter: entry=12322",
    "locator": "header \"Filter\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-a6a03c4d55fc8b24",
@@ -144,7 +151,8 @@
    "quote": "Items shown: all 1",
    "locator": "header \"Items shown\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-be06cfbcdfe21020",
@@ -164,7 +172,8 @@
    "quote": "Date: 2025-04-25",
    "locator": "table 1 row 1 col \"Date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9b0139d15e2183c4",
@@ -184,7 +193,8 @@
    "quote": "Journal entry: GJ-2025-0012322",
    "locator": "table 1 row 1 col \"Journal entry\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-573afef3e864346e",
@@ -204,7 +214,8 @@
    "quote": "Description: Payroll 2025-04",
    "locator": "table 1 row 1 col \"Description\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d351bd40554b58bb",
@@ -224,7 +235,8 @@
    "quote": "Paid out: 3412.37",
    "locator": "table 1 row 1 col \"Paid out\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b9a7aeede9e0208b",
@@ -238,7 +250,7 @@
    "subject_name": "Elena D. Halwood",
    "person_id": "p-00317",
    "resolution": "id",
-   "counterparty": "GJ-2025-0012322",
+   "counterparty": "ACCT-112669537902",
    "value": null,
    "date": "2025-04-25",
    "quote": "2025-04-25 | GJ-2025-0012322 | Payroll 2025-04 | 3412.37 | - | - | Elena D. Halwood (p-00317) | ACCT-630742710076",
@@ -253,7 +265,8 @@
     "Counterparty": "Elena D. Halwood (p-00317)",
     "Account": "ACCT-630742710076"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3f23d45e1101cec0",
@@ -267,7 +280,7 @@
    "subject_name": null,
    "person_id": null,
    "resolution": null,
-   "counterparty": "GJ-2025-0012322",
+   "counterparty": "ACCT-112669537902",
    "value": "ACCT-630742710076",
    "date": null,
    "quote": "2025-04-25 | GJ-2025-0012322 | Payroll 2025-04 | 3412.37 | - | - | Elena D. Halwood (p-00317) | ACCT-630742710076",
@@ -282,7 +295,8 @@
     "Counterparty": "Elena D. Halwood (p-00317)",
     "Account": "ACCT-630742710076"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

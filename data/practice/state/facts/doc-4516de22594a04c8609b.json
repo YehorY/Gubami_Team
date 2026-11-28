@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-4516de22594a04c8609b",
  "filename": "vendor_change_history-supplier-00031.csv",
  "sha256": "cc70778cca9e83e602b3f88e74cfd71fbe6fd537416949c2b3b22661515e8634",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-82cc1a544d9f8c60",
@@ -26,7 +27,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-889a3293b7073fec",
@@ -48,7 +50,8 @@
    "quote": "Supplier ID: supplier-00031",
    "locator": "header \"Supplier ID\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-db7fd032bb30bfa3",
@@ -70,7 +73,8 @@
    "quote": "Supplier: Belley Seals Co",
    "locator": "header \"Supplier\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-785fd19bb024a405",
@@ -92,7 +96,8 @@
    "quote": "Onboarded on: 2017-12-28",
    "locator": "header \"Onboarded on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

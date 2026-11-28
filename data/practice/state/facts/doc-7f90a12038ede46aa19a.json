@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-7f90a12038ede46aa19a",
  "filename": "payee_setup-ACCT-224870379478.html",
  "sha256": "f3705d6c3765d8a0666cc07d45165cb285e6a86d9ae3e14e38ba94c18c372e0f",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-43a14eb84be6e01b",
@@ -24,7 +25,8 @@
    "quote": "Account: ACCT-224870379478",
    "locator": "ref \"Account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2e2f410e64dc16fb",
@@ -44,7 +46,8 @@
    "quote": "Payee name as keyed: Braxington Properties LLC",
    "locator": "cell \"Payee name as keyed\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f0eadaab06a9be28",
@@ -64,7 +67,8 @@
    "quote": "Address as keyed: 5921 Granary Plaza; Marlow Heights",
    "locator": "cell \"Address as keyed\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3458cc8e93ac504a",
@@ -84,7 +88,8 @@
    "quote": "Set up from: payee setup form",
    "locator": "cell \"Set up from\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d8c2e952f13dd05a",
@@ -104,7 +109,8 @@
    "quote": "First paid on: 2025-01-02",
    "locator": "cell \"First paid on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-90de398c7f08853a",
@@ -124,7 +130,8 @@
    "quote": "First payment: GJ-2025-0000017",
    "locator": "cell \"First payment\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9a7cbb1c95af1fce",
@@ -144,7 +151,8 @@
    "quote": "Account entered on that payment by: Cyrus C. Halworth (p-00326)",
    "locator": "cell \"Account entered on that payment by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

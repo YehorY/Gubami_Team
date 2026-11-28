@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-e3bc0f0a6181ea393f07",
  "filename": "registry_extract-REG-98965561.html",
  "sha256": "355f413f4c2a2a884623f2e6b5e3d2b234161a60455ab35e71b65ce295b447f2",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-d0de26aa4f837a7d",
@@ -25,7 +26,8 @@
    "quote": "Issuer: Registrar of Companies, State of Wenlow",
    "locator": "letterhead",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-eab26010d1f33779",
@@ -46,7 +48,8 @@
    "quote": "Registration number: REG-98965561",
    "locator": "table.kv row \"Registration number\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-4abd9f74a27fae24",
@@ -67,7 +70,8 @@
    "quote": "Entity: Fenridge Legal Services Ltd",
    "locator": "table.kv row \"Entity\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c087e7bfd69e26ef",
@@ -88,7 +92,8 @@
    "quote": "Legal form: Corporation",
    "locator": "table.kv row \"Legal form\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8f3edda0108783b1",
@@ -109,7 +114,8 @@
    "quote": "Jurisdiction: State of Wenlow",
    "locator": "table.kv row \"Jurisdiction\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-067d2d74209ff795",
@@ -130,7 +136,8 @@
    "quote": "Incorporated on: 2016-01-31",
    "locator": "table.kv row \"Incorporated on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0832d1cebe53352e",
@@ -151,7 +158,8 @@
    "quote": "Status: active",
    "locator": "table.kv row \"Status\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c9ecf0749061a3db",
@@ -172,7 +180,8 @@
    "quote": "Registered address: 1312 Cooper Avenue; Wexcombe",
    "locator": "table.kv row \"Registered address\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-55d21c5bde8e30c9",
@@ -197,7 +206,8 @@
     "Holding": "33 percent",
     "Since": "2016-01-31"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1d0b2c28da308f0d",
@@ -222,7 +232,8 @@
     "Holding": "34 percent",
     "Since": "2016-01-31"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b23aa85dbcda21ab",
@@ -247,7 +258,8 @@
     "Holding": "33 percent",
     "Since": "2016-01-31"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-70ecc2b5a69500bc",
@@ -272,7 +284,8 @@
     "Role": "director",
     "Appointed on": "2016-01-31"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-cd1e7fc75697aac3",
@@ -293,7 +306,8 @@
    "quote": "Role: director",
    "locator": "lines \"Directors and officers\" row 1 col \"Role\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5b796133b67a6691",
@@ -314,7 +328,8 @@
    "quote": "Appointed on: 2016-01-31",
    "locator": "lines \"Directors and officers\" row 1 col \"Appointed on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

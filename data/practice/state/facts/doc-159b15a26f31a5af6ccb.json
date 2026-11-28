@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-159b15a26f31a5af6ccb",
  "filename": "payee_setup-ACCT-381911530995.html",
  "sha256": "83dc464a3544af16f07624c1b41dadb57bb595fa7a11ba151916c8214bd6ff0b",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-d27a38984bdef523",
@@ -24,7 +25,8 @@
    "quote": "Account: ACCT-381911530995",
    "locator": "ref \"Account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-71413314ced04d76",
@@ -44,7 +46,8 @@
    "quote": "Payee name as keyed: Alex N. Blackton",
    "locator": "cell \"Payee name as keyed\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3d343eab96349df8",
@@ -64,7 +67,8 @@
    "quote": "Address as keyed: 8114 Quarry Avenue; Kettering Falls",
    "locator": "cell \"Address as keyed\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7fcfafe6038c4a55",
@@ -84,7 +88,8 @@
    "quote": "Set up from: payee setup form",
    "locator": "cell \"Set up from\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-296b5e2cdf207e0f",
@@ -104,7 +109,8 @@
    "quote": "First paid on: 2025-01-27",
    "locator": "cell \"First paid on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5ffdae9c2471fa64",
@@ -124,7 +130,8 @@
    "quote": "First payment: GJ-2025-0002034",
    "locator": "cell \"First payment\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

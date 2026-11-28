@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-0e34b880c164043b6754",
  "filename": "dispatch_record-2.csv",
  "sha256": "a878b94617ec9db6c0285242c839560801d8b21c8f711bccad9e66f1498e05f2",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-1c81b3ea68ed7a40",
@@ -24,7 +25,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-06322374d948f036",
@@ -44,7 +46,8 @@
    "quote": "Sales order: SO-629806",
    "locator": "header \"Sales order\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-76eb0ceb907a151b",
@@ -64,7 +67,8 @@
    "quote": "Customer invoice: INV-33783",
    "locator": "header \"Customer invoice\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ccc96c3b1c99925b",
@@ -84,7 +88,8 @@
    "quote": "Order type: goods",
    "locator": "header \"Order type\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-03c2e8557e79f1cb",
@@ -104,7 +109,8 @@
    "quote": "Delivery note: DN-11018",
    "locator": "table 1 row 1 col \"Delivery note\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0a0b1a834befe09c",
@@ -124,7 +130,8 @@
    "quote": "Shipped on: 2025-01-02",
    "locator": "table 1 row 1 col \"Shipped on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-591ddb9239212502",
@@ -144,7 +151,8 @@
    "quote": "Carrier: Rail",
    "locator": "table 1 row 1 col \"Carrier\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-89cc993bae294767",
@@ -164,7 +172,8 @@
    "quote": "Site: Fabrication plant",
    "locator": "table 1 row 1 col \"Site\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-047d6cc5524b0453",
@@ -184,7 +193,8 @@
    "quote": "Journal entry: GJ-2025-0000003",
    "locator": "table 1 row 1 col \"Journal entry\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d462d06f90d2146e",
@@ -194,7 +204,7 @@
     "GJ-2025-0000002"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Delivery note",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -210,7 +220,8 @@
     "Site": "Fabrication plant",
     "Journal entry": "GJ-2025-0000003"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

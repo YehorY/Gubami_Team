@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-9bd623bb20063bae1565",
  "filename": "timesheet-p-00317.csv",
  "sha256": "403fa7d9a398a729bd01ca454d83aeb403f274a7a0b3ca5aba644a7b58b10de2",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-10a2f4574edeaf92",
@@ -24,7 +25,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d9bc39650d365fb3",
@@ -44,7 +46,8 @@
    "quote": "Employee number: 481815",
    "locator": "header \"Employee number\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9b980b970707ea42",
@@ -64,7 +67,8 @@
    "quote": "Name: Elena D. Halwood",
    "locator": "header \"Name\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8b5ac3e7a18c1356",
@@ -84,7 +88,8 @@
    "quote": "Person ID: p-00317",
    "locator": "header \"Person ID\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-fa90357a9644c1cd",
@@ -94,7 +99,7 @@
     "GJ-2025-0012322"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Period",
    "subject_name": "Elena D. Halwood",
    "person_id": "p-00317",
    "resolution": "id",
@@ -110,7 +115,8 @@
     "Days absent": "0",
     "Payslip journal": "GJ-2025-0002170"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-83d66da590abd645",
@@ -120,7 +126,7 @@
     "GJ-2025-0012322"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Period",
    "subject_name": "Elena D. Halwood",
    "person_id": "p-00317",
    "resolution": "id",
@@ -136,7 +142,8 @@
     "Days absent": "1",
     "Payslip journal": "GJ-2025-0005420"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-29c5dcf858a36393",
@@ -146,7 +153,7 @@
     "GJ-2025-0012322"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Period",
    "subject_name": "Elena D. Halwood",
    "person_id": "p-00317",
    "resolution": "id",
@@ -162,7 +169,8 @@
     "Days absent": "3",
     "Payslip journal": "GJ-2025-0008598"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f49cc9823eb2ca46",
@@ -172,7 +180,7 @@
     "GJ-2025-0012322"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Period",
    "subject_name": "Elena D. Halwood",
    "person_id": "p-00317",
    "resolution": "id",
@@ -188,7 +196,8 @@
     "Days absent": "0",
     "Payslip journal": "GJ-2025-0012322"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

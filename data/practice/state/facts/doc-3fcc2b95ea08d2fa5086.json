@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-3fcc2b95ea08d2fa5086",
  "filename": "account_holder-ACCT-630742710076.html",
  "sha256": "282322c185b04ce4e9ffd8c65d271c2321427a1a1ff2d4e64e1d5b5486100d44",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-0e68f029b19fd7b8",
@@ -24,7 +25,8 @@
    "quote": "Account: ACCT-630742710076",
    "locator": "ref \"Account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2a2d4a55b0be518c",
@@ -44,7 +46,8 @@
    "quote": "Account holder: Freya B. Winley",
    "locator": "cell \"Account holder\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e4820e5c58b767dc",
@@ -64,7 +67,8 @@
    "quote": "Holder address: 9067 Weaver Road; Wexcombe",
    "locator": "cell \"Holder address\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-a8c392f7588245b0",
@@ -84,7 +88,8 @@
    "quote": "Bank: Brightwater Mutual",
    "locator": "cell \"Bank\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

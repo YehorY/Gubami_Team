@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-46b0bd18469b6c562339",
  "filename": "entry_correspondence-21317.html",
  "sha256": "76b8edd068cf0fdc1d914707bb56afa31464d24fc94607b31bc9423f187511c4",
  "llm_pending": false,
  "llm_used": true,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-e6f59adf1e33c995",
@@ -24,7 +25,8 @@
    "quote": "Mail archive search: GJ-2025-0021317, p-00202",
    "locator": "table.kv row \"Mail archive search\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c422930920c8df1c",
@@ -44,7 +46,8 @@
    "quote": "Messages found: 3",
    "locator": "table.kv row \"Messages found\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5623e0e9bb59c7da",
@@ -64,7 +67,8 @@
    "quote": "Further messages: no",
    "locator": "table.kv row \"Further messages\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-46656fbdb58c7cbd",
@@ -89,7 +93,8 @@
     "From": "Mei P. Hartson (p-00169)",
     "To": "Nico D. Garfield (p-00202)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e89777ef5054e7aa",
@@ -114,7 +119,8 @@
     "From": "Mei P. Hartson (p-00169)",
     "To": "Nico D. Garfield (p-00202)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9fb611ff285d9aa9",
@@ -139,7 +145,8 @@
     "From": "Nico D. Garfield (p-00202)",
     "To": "Mei P. Hartson (p-00169)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-de7ea6e417790039",
@@ -164,7 +171,8 @@
     "From": "Nico D. Garfield (p-00202)",
     "To": "Mei P. Hartson (p-00169)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ef1485db0554e7a8",
@@ -189,7 +197,8 @@
     "From": "Aisha V. Blackwick (p-00159)",
     "To": "Nico D. Garfield (p-00202)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-87ee69c120d9c312",
@@ -214,7 +223,8 @@
     "From": "Aisha V. Blackwick (p-00159)",
     "To": "Nico D. Garfield (p-00202)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-05272c5932f3310e",
@@ -234,7 +244,8 @@
    "quote": "One receipt total differs from the amount claimed on your latest claim. Please confirm which is right.",
    "locator": "msg 1 body",
    "details": {},
-   "source": "llm"
+   "source": "llm",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-fdb2e9242a067dfd",
@@ -254,7 +265,8 @@
    "quote": "Keyed in error on my side. I will repay the difference.",
    "locator": "msg 2 body",
    "details": {},
-   "source": "llm"
+   "source": "llm",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e6cebc781ff1508f",
@@ -274,7 +286,8 @@
    "quote": "Claim EC-6042 is approved and will be reimbursed in the next run.",
    "locator": "msg 3 body",
    "details": {},
-   "source": "llm"
+   "source": "llm",
+   "unverified_quote": false
   }
  ]
 }

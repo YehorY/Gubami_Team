@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-ba5e21ad9dc58b9fef71",
  "filename": "entry_change_history-19843.csv",
  "sha256": "b7c90d6594c6c666b4d388854ca151c5cdf9528db0c52974c8ec18f12bde0bd4",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-b8fc7e92d9e02a3c",
@@ -24,7 +25,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3a5d68e10f852be2",
@@ -44,7 +46,8 @@
    "quote": "Journal entry: GJ-2025-0019843",
    "locator": "header \"Journal entry\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-60a3ba0e490cd6c6",
@@ -64,7 +67,8 @@
    "quote": "Records: GJ-2025-0019843, supplier-00243",
    "locator": "header \"Records\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-76f9c5667c37e3c9",
@@ -84,7 +88,8 @@
    "quote": "Further changes: no",
    "locator": "header \"Further changes\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7d477de3d4b0cdf1",
@@ -104,7 +109,8 @@
    "quote": "Supplier onboarded on: 2021-07-07",
    "locator": "header \"Supplier onboarded on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7ba83bfd6d98c0a5",
@@ -124,7 +130,8 @@
    "quote": "Supplier onboarded by: Nora L. Oakford (p-00245)",
    "locator": "header \"Supplier onboarded by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-b352dadb2117f996a29d",
  "filename": "entry_correspondence-2034.html",
  "sha256": "140efd7257ffa4d8e6ba75f99b0832c91392dc067c774e5bb21c961e407ea13d",
  "llm_pending": false,
  "llm_used": true,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-cd3e404343ca45ed",
@@ -24,7 +25,8 @@
    "quote": "Mail archive search: GJ-2025-0002034, p-00023",
    "locator": "table.kv row \"Mail archive search\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-81f146ad174a30e8",
@@ -44,7 +46,8 @@
    "quote": "Messages found: 1",
    "locator": "table.kv row \"Messages found\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-736cc1fc6ba788fe",
@@ -64,7 +67,8 @@
    "quote": "Further messages: no",
    "locator": "table.kv row \"Further messages\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-cdc9372c88b962d5",
@@ -89,7 +93,8 @@
     "From": "Alex N. Blackton (p-00023)",
     "To": "Peter G. Elmson (p-00160)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6c966e4bcce50ffc",
@@ -114,7 +119,8 @@
     "From": "Alex N. Blackton (p-00023)",
     "To": "Peter G. Elmson (p-00160)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-35af636a26bc176f",
@@ -134,7 +140,8 @@
    "quote": "My bank details have changed. The signed form is attached.",
    "locator": "msg 1 body",
    "details": {},
-   "source": "llm"
+   "source": "llm",
+   "unverified_quote": false
   }
  ]
 }

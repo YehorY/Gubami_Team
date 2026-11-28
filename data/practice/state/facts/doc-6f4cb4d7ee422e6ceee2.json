@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-6f4cb4d7ee422e6ceee2",
  "filename": "vendor_change_history-supplier-00243.csv",
  "sha256": "c324b32394ce88ff5246fd8307df2307b24179933988b451b1b18d3fc04bc872",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-41fa0cf8557b8a42",
@@ -24,7 +25,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2aa6e59947f8a5b0",
@@ -44,7 +46,8 @@
    "quote": "Supplier ID: supplier-00243",
    "locator": "header \"Supplier ID\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e54dcb7eb2bab96a",
@@ -64,7 +67,8 @@
    "quote": "Supplier: Wexley Consulting Co",
    "locator": "header \"Supplier\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7ef24634450734da",
@@ -84,7 +88,8 @@
    "quote": "Onboarded on: 2021-07-07",
    "locator": "header \"Onboarded on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

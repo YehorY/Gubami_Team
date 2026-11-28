@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-2c8da19f05936665c165",
  "filename": "journal_voucher-2033.csv",
  "sha256": "2bb7a0613445e5fad26cecb32bdec920d04b9c7b8f902d22eb849bc2bbde2d54",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-5e2890b3ef8ca7b8",
@@ -24,7 +25,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3515109510ca23ee",
@@ -44,7 +46,8 @@
    "quote": "Voucher: JV-000231",
    "locator": "header \"Voucher\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5fbd07d8a6df9e3b",
@@ -64,7 +67,8 @@
    "quote": "Posting date: 2025-01-27",
    "locator": "header \"Posting date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-70863b495c39f40f",
@@ -84,7 +88,8 @@
    "quote": "Journal entry: GJ-2025-0002033",
    "locator": "header \"Journal entry\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6c109459fb50f8a3",
@@ -104,7 +109,8 @@
    "quote": "Journal type: transfer",
    "locator": "header \"Journal type\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-137ed5806cd50da1",
@@ -124,7 +130,8 @@
    "quote": "Purpose: Fund payroll account for 2025-01",
    "locator": "header \"Purpose\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d418ce7f8180739d",
@@ -144,7 +151,8 @@
    "quote": "Reason: Fund payroll account for 2025-01",
    "locator": "header \"Reason\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-53ed0107603fa1cf",
@@ -164,7 +172,8 @@
    "quote": "Prepared by: SYSTEM",
    "locator": "header \"Prepared by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-82f7b44ee03af8cd",
@@ -184,7 +193,8 @@
    "quote": "Approval route: workflow",
    "locator": "header \"Approval route\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3b2d5717ebd67e51",
@@ -194,7 +204,7 @@
     "GJ-2025-0002033"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Account",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -208,7 +218,8 @@
     "Debit": "1315477.11",
     "Credit": ""
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-4e5ebe43cb27fae2",
@@ -218,7 +229,7 @@
     "GJ-2025-0002033"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Account",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -232,7 +243,8 @@
     "Debit": "",
     "Credit": "1315477.11"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6b17e28fe03ee2f5",
@@ -242,7 +254,7 @@
     "GJ-2025-0002033"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Account",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -256,7 +268,8 @@
     "Debit": "1315477.11",
     "Credit": "1315477.11"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-e8c202bfd044402d9a5b",
  "filename": "entry_correspondence-6.html",
  "sha256": "726b0f2655c38678c6d23ecd177212472c3d713c513d83d40d76d45a6a7a2302",
  "llm_pending": false,
  "llm_used": true,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-1f46cd691799444d",
@@ -24,7 +25,8 @@
    "quote": "Mail archive search: GJ-2025-0000006, GJ-2025-0003247, INV-367948, PO-60186, supplier-00040",
    "locator": "table.kv row \"Mail archive search\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-aaf246445d50b38e",
@@ -44,7 +46,8 @@
    "quote": "Messages found: 3",
    "locator": "table.kv row \"Messages found\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e179b59c5d50ef13",
@@ -64,7 +67,8 @@
    "quote": "Further messages: no",
    "locator": "table.kv row \"Further messages\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7b7b900cd49f3d92",
@@ -89,7 +93,8 @@
     "From": "Mei P. Hartson (p-00169)",
     "To": "Bruno L. Caldworth (p-00294)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c9fd96c953769dc2",
@@ -114,7 +119,8 @@
     "From": "Mei P. Hartson (p-00169)",
     "To": "Bruno L. Caldworth (p-00294)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-48c534e8dabca6cb",
@@ -139,7 +145,8 @@
     "From": "Bruno L. Caldworth (p-00294)",
     "To": "Mei P. Hartson (p-00169)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-de9f88b698270714",
@@ -164,7 +171,8 @@
     "From": "Bruno L. Caldworth (p-00294)",
     "To": "Mei P. Hartson (p-00169)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b49dc8dfbcca87f5",
@@ -189,7 +197,8 @@
     "From": "Mei P. Hartson (p-00169)",
     "To": "Bruno L. Caldworth (p-00294)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-4e2ef320c6b47039",
@@ -214,7 +223,8 @@
     "From": "Mei P. Hartson (p-00169)",
     "To": "Bruno L. Caldworth (p-00294)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-92c83e34be5eda93",
@@ -234,7 +244,8 @@
    "quote": "Please prioritise PO-64878 in the next run; the supplier is holding the following delivery.",
    "locator": "msg 1 body",
    "details": {},
-   "source": "llm"
+   "source": "llm",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-06c45a23de54bd3b",
@@ -254,7 +265,8 @@
    "quote": "Please confirm the goods or services for INV-268274 were received so the invoice can be released.",
    "locator": "msg 2 body",
    "details": {},
-   "source": "llm"
+   "source": "llm",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-79536832daa0616f",
@@ -274,7 +286,8 @@
    "quote": "Please confirm the goods or services for PO-66678 were received so the invoice can be released.",
    "locator": "msg 3 body",
    "details": {},
-   "source": "llm"
+   "source": "llm",
+   "unverified_quote": false
   }
  ]
 }

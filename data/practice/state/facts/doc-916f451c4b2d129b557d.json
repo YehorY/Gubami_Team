@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-916f451c4b2d129b557d",
  "filename": "stock_movements-2025-01-01..2026-01-31_item_S00008-05_S00013-03_S00016-01_S00017-01_S00054-01_S00073-03_S00095.csv",
  "sha256": "e6fbcf53104596ddf96d754148f456d7c4e2d8c39dbf1c308f308e9cb5796133",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-62545b8914b87088",
@@ -24,7 +25,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c33ea952b5266d3c",
@@ -44,7 +46,8 @@
    "quote": "Period: 2025-01-01..2026-01-31",
    "locator": "header \"Period\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-07611d38d791e68e",
@@ -64,7 +67,8 @@
    "quote": "Period from: 2025-01-01",
    "locator": "header \"Period from\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c185c9694fc8e575",
@@ -84,7 +88,8 @@
    "quote": "Period to: 2026-01-31",
    "locator": "header \"Period to\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-fec5e28e1e3d0059",
@@ -104,7 +109,8 @@
    "quote": "Filter: item=S00008-05,S00013-03,S00016-01,S00017-01,S00054-01,S00073-03,S00095-02,S00105-01,S00106-02,S00134-05,S00143-02,S00143-04",
    "locator": "header \"Filter\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b2f82e6af416144b",
@@ -124,7 +130,8 @@
    "quote": "Page: 1",
    "locator": "header \"Page\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ce6ebd432d9e6977",
@@ -144,7 +151,8 @@
    "quote": "Further pages: no",
    "locator": "header \"Further pages\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c56dcbf0d009f001",
@@ -154,7 +162,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -172,7 +180,8 @@
     "Document": "PO-60312",
     "Journal entry": "GJ-2025-0000593"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1907e6bc22b489f3",
@@ -182,7 +191,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -200,7 +209,8 @@
     "Document": "PO-60275",
     "Journal entry": "GJ-2025-0000489"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c320596f2c14858a",
@@ -210,7 +220,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -228,7 +238,8 @@
     "Document": "PO-60485",
     "Journal entry": "GJ-2025-0001620"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-758bd39f32b4cbc4",
@@ -238,7 +249,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -256,7 +267,8 @@
     "Document": "PO-61439",
     "Journal entry": "GJ-2025-0007559"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-a27b53ace3f95445",
@@ -266,7 +278,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -284,7 +296,8 @@
     "Document": "PO-60603",
     "Journal entry": "GJ-2025-0002655"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ba3a4d866246723d",
@@ -294,7 +307,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -312,7 +325,8 @@
     "Document": "PO-60651",
     "Journal entry": "GJ-2025-0002868"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-326f0c0cf34395ef",
@@ -322,7 +336,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -340,7 +354,8 @@
     "Document": "PO-60655",
     "Journal entry": "GJ-2025-0002886"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d7f4ce9c5e6f6ff5",
@@ -350,7 +365,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -368,7 +383,8 @@
     "Document": "PO-60803",
     "Journal entry": "GJ-2025-0003795"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-34e993a569618976",
@@ -378,7 +394,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -396,7 +412,8 @@
     "Document": "PO-60783",
     "Journal entry": "GJ-2025-0003705"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8e65e382636fe001",
@@ -406,7 +423,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -424,7 +441,8 @@
     "Document": "PO-60835",
     "Journal entry": "GJ-2025-0003937"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-263b9032e69e0622",
@@ -434,7 +452,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -452,7 +470,8 @@
     "Document": "PO-60813",
     "Journal entry": "GJ-2025-0003856"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-64d22721837153a5",
@@ -462,7 +481,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -480,7 +499,8 @@
     "Document": "PO-60814",
     "Journal entry": "GJ-2025-0003860"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-64aa54e4ab2566fa",
@@ -490,7 +510,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -508,7 +528,8 @@
     "Document": "PO-60832",
     "Journal entry": "GJ-2025-0003926"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0c53c83d306315b9",
@@ -518,7 +539,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -536,7 +557,8 @@
     "Document": "PO-60905",
     "Journal entry": "GJ-2025-0004397"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-97eb1b57043e51e6",
@@ -546,7 +568,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -564,7 +586,8 @@
     "Document": "PO-60922",
     "Journal entry": "GJ-2025-0004459"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3e90d6bbe372707f",
@@ -574,7 +597,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -592,7 +615,8 @@
     "Document": "PO-60998",
     "Journal entry": "GJ-2025-0005007"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-bb61491fd543c90d",
@@ -602,7 +626,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -620,7 +644,8 @@
     "Document": "PO-60950",
     "Journal entry": "GJ-2025-0004639"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-25901514c01ff0d8",
@@ -630,7 +655,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -648,7 +673,8 @@
     "Document": "PO-61105",
     "Journal entry": "GJ-2025-0005890"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9578e5fdbee8bd75",
@@ -658,7 +684,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -676,7 +702,8 @@
     "Document": "PO-61018",
     "Journal entry": "GJ-2025-0005104"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8b0f2763049d83d8",
@@ -686,7 +713,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -704,7 +731,8 @@
     "Document": "PO-61091",
     "Journal entry": "GJ-2025-0005838"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-578b92f1ec98e604",
@@ -714,7 +742,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -732,7 +760,8 @@
     "Document": "PO-61089",
     "Journal entry": "GJ-2025-0005835"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-a8c1fab409339d09",
@@ -742,7 +771,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -760,7 +789,8 @@
     "Document": "PO-61079",
     "Journal entry": "GJ-2025-0005813"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-a856a3a89837eefb",
@@ -770,7 +800,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -788,7 +818,8 @@
     "Document": "PO-61090",
     "Journal entry": "GJ-2025-0005837"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-144b3dee3f967970",
@@ -798,7 +829,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -816,7 +847,8 @@
     "Document": "PO-61110",
     "Journal entry": "GJ-2025-0005899"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9e4fdf4f000c16ac",
@@ -826,7 +858,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -844,7 +876,8 @@
     "Document": "PO-61165",
     "Journal entry": "GJ-2025-0006143"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c5a4731aea1353e8",
@@ -854,7 +887,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -872,7 +905,8 @@
     "Document": "PO-61206",
     "Journal entry": "GJ-2025-0006365"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e9bdefec4a2a67d7",
@@ -882,7 +916,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -900,7 +934,8 @@
     "Document": "PO-61245",
     "Journal entry": "GJ-2025-0006601"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-83ff558f9401a502",
@@ -910,7 +945,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -928,7 +963,8 @@
     "Document": "PO-61329",
     "Journal entry": "GJ-2025-0007026"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-476d4986a641c75f",
@@ -938,7 +974,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -956,7 +992,8 @@
     "Document": "PO-61341",
     "Journal entry": "GJ-2025-0007106"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e3c586fd23c57c3f",
@@ -966,7 +1003,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -984,7 +1021,8 @@
     "Document": "PO-61326",
     "Journal entry": "GJ-2025-0007011"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-48736a9b92cd5c13",
@@ -994,7 +1032,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1012,7 +1050,8 @@
     "Document": "PO-61407",
     "Journal entry": "GJ-2025-0007458"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3e066d6e91e94978",
@@ -1022,7 +1061,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1040,7 +1079,8 @@
     "Document": "PO-61402",
     "Journal entry": "GJ-2025-0007440"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3c42ee22fd7f1193",
@@ -1050,7 +1090,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1068,7 +1108,8 @@
     "Document": "PO-61483",
     "Journal entry": "GJ-2025-0007759"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-70e0860af383e69c",
@@ -1078,7 +1119,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1096,7 +1137,8 @@
     "Document": "PO-61507",
     "Journal entry": "GJ-2025-0007932"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-664efc9d63735172",
@@ -1106,7 +1148,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1124,7 +1166,8 @@
     "Document": "PO-62367",
     "Journal entry": "GJ-2025-0013323"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8b387ee75f15e46f",
@@ -1134,7 +1177,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1152,7 +1195,8 @@
     "Document": "PO-61519",
     "Journal entry": "GJ-2025-0007970"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-21ff5ece7a7c7613",
@@ -1162,7 +1206,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1180,7 +1224,8 @@
     "Document": "PO-61520",
     "Journal entry": "GJ-2025-0007974"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b25be87479bf5201",
@@ -1190,7 +1235,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1208,7 +1253,8 @@
     "Document": "PO-62210",
     "Journal entry": "GJ-2025-0012091"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-66e47d76644d621e",
@@ -1218,7 +1264,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1236,7 +1282,8 @@
     "Document": "PO-61638",
     "Journal entry": "GJ-2025-0009013"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f459ef17f371b95a",
@@ -1246,7 +1293,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1264,7 +1311,8 @@
     "Document": "PO-61671",
     "Journal entry": "GJ-2025-0009174"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c9aec9391eb6860b",
@@ -1274,7 +1322,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1292,7 +1340,8 @@
     "Document": "PO-61650",
     "Journal entry": "GJ-2025-0009059"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2909664c063c5ae3",
@@ -1302,7 +1351,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1320,7 +1369,8 @@
     "Document": "PO-61650",
     "Journal entry": "GJ-2025-0009059"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-68d45371534b7e33",
@@ -1330,7 +1380,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1348,7 +1398,8 @@
     "Document": "PO-61855",
     "Journal entry": "GJ-2025-0010169"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-610e630b86fbd81d",
@@ -1358,7 +1409,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1376,7 +1427,8 @@
     "Document": "PO-61924",
     "Journal entry": "GJ-2025-0010563"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-bab3e08343124a08",
@@ -1386,7 +1438,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1404,7 +1456,8 @@
     "Document": "PO-62085",
     "Journal entry": "GJ-2025-0011456"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3ae62fc897e9bb1f",
@@ -1414,7 +1467,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1432,7 +1485,8 @@
     "Document": "PO-62086",
     "Journal entry": "GJ-2025-0011462"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9d15d81ddc5fbe48",
@@ -1442,7 +1496,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1460,7 +1514,8 @@
     "Document": "PO-62130",
     "Journal entry": "GJ-2025-0011679"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ea9292e9bbfc5c19",
@@ -1470,7 +1525,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1488,7 +1543,8 @@
     "Document": "PO-62223",
     "Journal entry": "GJ-2025-0012137"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-16a826af3632cee9",
@@ -1498,7 +1554,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1516,7 +1572,8 @@
     "Document": "PO-62117",
     "Journal entry": "GJ-2025-0011619"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2b641c19fb29407b",
@@ -1526,7 +1583,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1544,7 +1601,8 @@
     "Document": "PO-62195",
     "Journal entry": "GJ-2025-0012010"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-bcf1df93b7e233fe",
@@ -1554,7 +1612,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1572,7 +1630,8 @@
     "Document": "PO-62131",
     "Journal entry": "GJ-2025-0011680"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-399cf3d3d773db92",
@@ -1582,7 +1641,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1600,7 +1659,8 @@
     "Document": "PO-62158",
     "Journal entry": "GJ-2025-0011879"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5ddc1d1411e6b838",
@@ -1610,7 +1670,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1628,7 +1688,8 @@
     "Document": "PO-62160",
     "Journal entry": "GJ-2025-0011890"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ae912a06edb9d2df",
@@ -1638,7 +1699,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1656,7 +1717,8 @@
     "Document": "PO-62299",
     "Journal entry": "GJ-2025-0012898"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0680e9c6accf0b5d",
@@ -1666,7 +1728,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1684,7 +1746,8 @@
     "Document": "PO-62260",
     "Journal entry": "GJ-2025-0012662"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e78ba8c48e2b165a",
@@ -1694,7 +1757,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1712,7 +1775,8 @@
     "Document": "PO-62383",
     "Journal entry": "GJ-2025-0013385"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-709b282e3da1481a",
@@ -1722,7 +1786,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1740,7 +1804,8 @@
     "Document": "PO-62357",
     "Journal entry": "GJ-2025-0013251"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d2a565e63002c56a",
@@ -1750,7 +1815,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1768,7 +1833,8 @@
     "Document": "PO-62376",
     "Journal entry": "GJ-2025-0013357"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-112eb34c7a30bf65",
@@ -1778,7 +1844,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1796,7 +1862,8 @@
     "Document": "PO-62376",
     "Journal entry": "GJ-2025-0013357"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ae18b630e84b3e5a",
@@ -1806,7 +1873,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1824,7 +1891,8 @@
     "Document": "PO-62465",
     "Journal entry": "GJ-2025-0013929"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-a63464af5530d752",
@@ -1834,7 +1902,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1852,7 +1920,8 @@
     "Document": "PO-62571",
     "Journal entry": "GJ-2025-0014560"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-885408fe5170a0d1",
@@ -1862,7 +1931,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1880,7 +1949,8 @@
     "Document": "PO-62622",
     "Journal entry": "GJ-2025-0014837"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6b4ef24bc0b906fe",
@@ -1890,7 +1960,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1908,7 +1978,8 @@
     "Document": "PO-62574",
     "Journal entry": "GJ-2025-0014565"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-26ae13602479a5e2",
@@ -1918,7 +1989,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1936,7 +2007,8 @@
     "Document": "PO-62566",
     "Journal entry": "GJ-2025-0014527"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1276e5cd55f796d2",
@@ -1946,7 +2018,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1964,7 +2036,8 @@
     "Document": "PO-62566",
     "Journal entry": "GJ-2025-0014527"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-02f621a4bb8ccd7c",
@@ -1974,7 +2047,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -1992,7 +2065,8 @@
     "Document": "PO-62642",
     "Journal entry": "GJ-2025-0014908"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c1c910c55349ac80",
@@ -2002,7 +2076,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2020,7 +2094,8 @@
     "Document": "PO-62586",
     "Journal entry": "GJ-2025-0014607"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-073ee0c53e12aa79",
@@ -2030,7 +2105,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2048,7 +2123,8 @@
     "Document": "PO-62611",
     "Journal entry": "GJ-2025-0014727"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-05027c5746ee7e88",
@@ -2058,7 +2134,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2076,7 +2152,8 @@
     "Document": "PO-62682",
     "Journal entry": "GJ-2025-0015224"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-46e0e3d23e595fa9",
@@ -2086,7 +2163,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2104,7 +2181,8 @@
     "Document": "PO-62663",
     "Journal entry": "GJ-2025-0015040"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ef6afb3a48be6fb5",
@@ -2114,7 +2192,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2132,7 +2210,8 @@
     "Document": "PO-62669",
     "Journal entry": "GJ-2025-0015077"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ecebce9934586ecc",
@@ -2142,7 +2221,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2160,7 +2239,8 @@
     "Document": "PO-62686",
     "Journal entry": "GJ-2025-0015248"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1200f2aa1a492e86",
@@ -2170,7 +2250,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2188,7 +2268,8 @@
     "Document": "PO-62686",
     "Journal entry": "GJ-2025-0015248"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-bcc96e7ff8c4fa68",
@@ -2198,7 +2279,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2216,7 +2297,8 @@
     "Document": "PO-62715",
     "Journal entry": "GJ-2025-0015377"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f604582c5008be1e",
@@ -2226,7 +2308,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2244,7 +2326,8 @@
     "Document": "PO-62786",
     "Journal entry": "GJ-2025-0016081"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-49982181a385c9b6",
@@ -2254,7 +2337,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2272,7 +2355,8 @@
     "Document": "PO-62826",
     "Journal entry": "GJ-2025-0016392"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-bb2bf0ac1f7a51aa",
@@ -2282,7 +2366,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2300,7 +2384,8 @@
     "Document": "PO-62802",
     "Journal entry": "GJ-2025-0016312"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6329d3ac2e725de7",
@@ -2310,7 +2395,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2328,7 +2413,8 @@
     "Document": "PO-62813",
     "Journal entry": "GJ-2025-0016345"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-12872b9a93cb8e64",
@@ -2338,7 +2424,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2356,7 +2442,8 @@
     "Document": "PO-63476",
     "Journal entry": "GJ-2025-0020271"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-770717291274a6ad",
@@ -2366,7 +2453,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2384,7 +2471,8 @@
     "Document": "PO-63021",
     "Journal entry": "GJ-2025-0017452"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6fbc11ece82cf27f",
@@ -2394,7 +2482,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2412,7 +2500,8 @@
     "Document": "PO-62934",
     "Journal entry": "GJ-2025-0016953"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7a74d8a85655b0fb",
@@ -2422,7 +2511,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2440,7 +2529,8 @@
     "Document": "PO-63009",
     "Journal entry": "GJ-2025-0017405"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ff767d1bfd792685",
@@ -2450,7 +2540,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2468,7 +2558,8 @@
     "Document": "PO-63096",
     "Journal entry": "GJ-2025-0017924"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-db49df0ea6773a4d",
@@ -2478,7 +2569,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2496,7 +2587,8 @@
     "Document": "PO-63115",
     "Journal entry": "GJ-2025-0018055"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-01599747a001df59",
@@ -2506,7 +2598,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2524,7 +2616,8 @@
     "Document": "PO-63100",
     "Journal entry": "GJ-2025-0017936"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3327525e821e738c",
@@ -2534,7 +2627,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2552,7 +2645,8 @@
     "Document": "PO-63158",
     "Journal entry": "GJ-2025-0018262"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2690deb9261ee535",
@@ -2562,7 +2656,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2580,7 +2674,8 @@
     "Document": "PO-63407",
     "Journal entry": "GJ-2025-0019945"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-143c90913c5d09b6",
@@ -2590,7 +2685,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2608,7 +2703,8 @@
     "Document": "PO-63280",
     "Journal entry": "GJ-2025-0018965"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-95efef1a0d23d984",
@@ -2618,7 +2714,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2636,7 +2732,8 @@
     "Document": "PO-63391",
     "Journal entry": "GJ-2025-0019882"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e79f8c22b79667ce",
@@ -2646,7 +2743,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2664,7 +2761,8 @@
     "Document": "PO-63303",
     "Journal entry": "GJ-2025-0019209"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f2500d1f57ac9f87",
@@ -2674,7 +2772,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2692,7 +2790,8 @@
     "Document": "PO-63625",
     "Journal entry": "GJ-2025-0021247"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e5c667e7c64516d7",
@@ -2702,7 +2801,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2720,7 +2819,8 @@
     "Document": "PO-63545",
     "Journal entry": "GJ-2025-0020747"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8a55bf2eb4b8958b",
@@ -2730,7 +2830,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2748,7 +2848,8 @@
     "Document": "PO-63624",
     "Journal entry": "GJ-2025-0021244"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-67877d1ff28d238f",
@@ -2758,7 +2859,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2776,7 +2877,8 @@
     "Document": "PO-63708",
     "Journal entry": "GJ-2025-0021569"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0dcc6b8a31bceb14",
@@ -2786,7 +2888,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2804,7 +2906,8 @@
     "Document": "PO-63679",
     "Journal entry": "GJ-2025-0021437"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e93ae7dba98bc3dd",
@@ -2814,7 +2917,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2832,7 +2935,8 @@
     "Document": "PO-63769",
     "Journal entry": "GJ-2025-0021952"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-23a816c0b93557b1",
@@ -2842,7 +2946,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2860,7 +2964,8 @@
     "Document": "PO-63705",
     "Journal entry": "GJ-2025-0021558"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3ca595332cdff903",
@@ -2870,7 +2975,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2888,7 +2993,8 @@
     "Document": "PO-63789",
     "Journal entry": "GJ-2025-0022057"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-21ceebb69221bfde",
@@ -2898,7 +3004,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2916,7 +3022,8 @@
     "Document": "PO-63807",
     "Journal entry": "GJ-2025-0022130"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d149710d82cb2e57",
@@ -2926,7 +3033,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2944,7 +3051,8 @@
     "Document": "PO-63871",
     "Journal entry": "GJ-2025-0022519"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b04c9774ec67d342",
@@ -2954,7 +3062,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -2972,7 +3080,8 @@
     "Document": "PO-64941",
     "Journal entry": "GJ-2025-0029246"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-26b0d05656b6600f",
@@ -2982,7 +3091,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3000,7 +3109,8 @@
     "Document": "PO-63786",
     "Journal entry": "GJ-2025-0022041"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e34aad60b43dbdaf",
@@ -3010,7 +3120,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3028,7 +3138,8 @@
     "Document": "PO-63811",
     "Journal entry": "GJ-2025-0022157"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ee5cac3bcdc339a4",
@@ -3038,7 +3149,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3056,7 +3167,8 @@
     "Document": "PO-63933",
     "Journal entry": "GJ-2025-0023231"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-a13c9694354d6ab4",
@@ -3066,7 +3178,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3084,7 +3196,8 @@
     "Document": "PO-63878",
     "Journal entry": "GJ-2025-0022543"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-033d6c0c2dd7f4b8",
@@ -3094,7 +3207,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3112,7 +3225,8 @@
     "Document": "PO-63907",
     "Journal entry": "GJ-2025-0023065"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d8fa4339f856f09a",
@@ -3122,7 +3236,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3140,7 +3254,8 @@
     "Document": "PO-63961",
     "Journal entry": "GJ-2025-0023332"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9ce90efba13d0057",
@@ -3150,7 +3265,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3168,7 +3283,8 @@
     "Document": "PO-64011",
     "Journal entry": "GJ-2025-0023670"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-4be15014404f2346",
@@ -3178,7 +3294,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3196,7 +3312,8 @@
     "Document": "PO-64004",
     "Journal entry": "GJ-2025-0023629"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d2de1bf635f3508f",
@@ -3206,7 +3323,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3224,7 +3341,8 @@
     "Document": "PO-64037",
     "Journal entry": "GJ-2025-0023894"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5d842cdf104a2a67",
@@ -3234,7 +3352,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3252,7 +3370,8 @@
     "Document": "PO-64129",
     "Journal entry": "GJ-2025-0024462"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2de8703294ee80a3",
@@ -3262,7 +3381,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3280,7 +3399,8 @@
     "Document": "PO-64091",
     "Journal entry": "GJ-2025-0024282"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-75a952a9bb8890bc",
@@ -3290,7 +3410,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3308,7 +3428,8 @@
     "Document": "PO-64181",
     "Journal entry": "GJ-2025-0024762"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-cf4f26b9f8490edc",
@@ -3318,7 +3439,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3336,7 +3457,8 @@
     "Document": "PO-64170",
     "Journal entry": "GJ-2025-0024683"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8c1a5f5037a8e95b",
@@ -3346,7 +3468,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3364,7 +3486,8 @@
     "Document": "PO-64279",
     "Journal entry": "GJ-2025-0025288"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-dcc0c7dc9ad1c79f",
@@ -3374,7 +3497,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3392,7 +3515,8 @@
     "Document": "PO-64179",
     "Journal entry": "GJ-2025-0024750"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d1e0c07025a223cc",
@@ -3402,7 +3526,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3420,7 +3544,8 @@
     "Document": "PO-64366",
     "Journal entry": "GJ-2025-0025758"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0d0a9f8645cc2481",
@@ -3430,7 +3555,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3448,7 +3573,8 @@
     "Document": "PO-64366",
     "Journal entry": "GJ-2025-0025758"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9536561d5b86054b",
@@ -3458,7 +3584,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3476,7 +3602,8 @@
     "Document": "PO-64318",
     "Journal entry": "GJ-2025-0025461"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0acc555808d7f178",
@@ -3486,7 +3613,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3504,7 +3631,8 @@
     "Document": "PO-64449",
     "Journal entry": "GJ-2025-0026635"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-87edec9ab1070180",
@@ -3514,7 +3642,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3532,7 +3660,8 @@
     "Document": "PO-64426",
     "Journal entry": "GJ-2025-0026448"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-cddb2edaafccde0c",
@@ -3542,7 +3671,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3560,7 +3689,8 @@
     "Document": "PO-64485",
     "Journal entry": "GJ-2025-0026867"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1d9c82dfdaa18c13",
@@ -3570,7 +3700,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3588,7 +3718,8 @@
     "Document": "PO-64440",
     "Journal entry": "GJ-2025-0026592"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2b936a3364422220",
@@ -3598,7 +3729,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3616,7 +3747,8 @@
     "Document": "PO-64529",
     "Journal entry": "GJ-2025-0027041"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-54f07489db7cd88f",
@@ -3626,7 +3758,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3644,7 +3776,8 @@
     "Document": "PO-64652",
     "Journal entry": "GJ-2025-0027772"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c9d2b2e0ed30b3ef",
@@ -3654,7 +3787,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3672,7 +3805,8 @@
     "Document": "PO-64769",
     "Journal entry": "GJ-2025-0028412"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f779574822b30c27",
@@ -3682,7 +3816,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3700,7 +3834,8 @@
     "Document": "PO-64783",
     "Journal entry": "GJ-2025-0028475"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-65524634d8a583fe",
@@ -3710,7 +3845,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3728,7 +3863,8 @@
     "Document": "PO-64816",
     "Journal entry": "GJ-2025-0028630"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-4387954a58c0a00c",
@@ -3738,7 +3874,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3756,7 +3892,8 @@
     "Document": "PO-64859",
     "Journal entry": "GJ-2025-0028867"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6f63143e6156ae94",
@@ -3766,7 +3903,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3784,7 +3921,8 @@
     "Document": "PO-64920",
     "Journal entry": "GJ-2025-0029134"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3a734251dd8450c3",
@@ -3794,7 +3932,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3812,7 +3950,8 @@
     "Document": "PO-65006",
     "Journal entry": "GJ-2025-0029610"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-a52e0cd390e5ff30",
@@ -3822,7 +3961,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3840,7 +3979,8 @@
     "Document": "PO-65109",
     "Journal entry": "GJ-2025-0030354"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-bff1b5ff5de97fbe",
@@ -3850,7 +3990,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3868,7 +4008,8 @@
     "Document": "PO-65075",
     "Journal entry": "GJ-2025-0030242"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8854612d9e5ddec1",
@@ -3878,7 +4019,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3896,7 +4037,8 @@
     "Document": "PO-65080",
     "Journal entry": "GJ-2025-0030259"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-89c4e950059ba868",
@@ -3906,7 +4048,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3924,7 +4066,8 @@
     "Document": "PO-65106",
     "Journal entry": "GJ-2025-0030345"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-541d37c802aecfab",
@@ -3934,7 +4077,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3952,7 +4095,8 @@
     "Document": "PO-65241",
     "Journal entry": "GJ-2025-0031290"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-815041104f12edf9",
@@ -3962,7 +4106,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -3980,7 +4124,8 @@
     "Document": "PO-65213",
     "Journal entry": "GJ-2025-0031115"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5dd91a2c8d24c729",
@@ -3990,7 +4135,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4008,7 +4153,8 @@
     "Document": "PO-65233",
     "Journal entry": "GJ-2025-0031252"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c2c1a80b99d301c9",
@@ -4018,7 +4164,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4036,7 +4182,8 @@
     "Document": "PO-65197",
     "Journal entry": "GJ-2025-0031051"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9061cc310990977e",
@@ -4046,7 +4193,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4064,7 +4211,8 @@
     "Document": "PO-65215",
     "Journal entry": "GJ-2025-0031144"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7d87ea3affb75bbb",
@@ -4074,7 +4222,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4092,7 +4240,8 @@
     "Document": "PO-65334",
     "Journal entry": "GJ-2025-0031680"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3d397322815fcbb0",
@@ -4102,7 +4251,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4120,7 +4269,8 @@
     "Document": "PO-65384",
     "Journal entry": "GJ-2025-0031996"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f2bf04c4c9833a29",
@@ -4130,7 +4280,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4148,7 +4298,8 @@
     "Document": "PO-65407",
     "Journal entry": "GJ-2025-0032202"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d32efa4a72331ce3",
@@ -4158,7 +4309,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4176,7 +4327,8 @@
     "Document": "PO-65512",
     "Journal entry": "GJ-2025-0032710"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5bbd63e1191704cd",
@@ -4186,7 +4338,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4204,7 +4356,8 @@
     "Document": "PO-65600",
     "Journal entry": "GJ-2025-0033284"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1e96394d488bd27b",
@@ -4214,7 +4367,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4232,7 +4385,8 @@
     "Document": "PO-65600",
     "Journal entry": "GJ-2025-0033284"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-dedf950be32686f2",
@@ -4242,7 +4396,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4260,7 +4414,8 @@
     "Document": "PO-65517",
     "Journal entry": "GJ-2025-0032731"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8006e71fd77d5b74",
@@ -4270,7 +4425,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4288,7 +4443,8 @@
     "Document": "PO-65594",
     "Journal entry": "GJ-2025-0033256"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2b64f7bd042c85b1",
@@ -4298,7 +4454,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4316,7 +4472,8 @@
     "Document": "PO-65592",
     "Journal entry": "GJ-2025-0033253"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d5b1384697152dd1",
@@ -4326,7 +4483,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4344,7 +4501,8 @@
     "Document": "PO-65652",
     "Journal entry": "GJ-2025-0033499"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7dad6bbf9d3e2869",
@@ -4354,7 +4512,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4372,7 +4530,8 @@
     "Document": "PO-66844",
     "Journal entry": "GJ-2025-0041662"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-08accee391a5dfd0",
@@ -4382,7 +4541,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4400,7 +4559,8 @@
     "Document": "PO-65764",
     "Journal entry": "GJ-2025-0034418"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-34caf670eacbb062",
@@ -4410,7 +4570,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4428,7 +4588,8 @@
     "Document": "PO-65625",
     "Journal entry": "GJ-2025-0033389"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-867b19fa874db084",
@@ -4438,7 +4599,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4456,7 +4617,8 @@
     "Document": "PO-65653",
     "Journal entry": "GJ-2025-0033502"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d9582e1e625a991b",
@@ -4466,7 +4628,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4484,7 +4646,8 @@
     "Document": "PO-65799",
     "Journal entry": "GJ-2025-0034548"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-35a7849862bbd13a",
@@ -4494,7 +4657,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4512,7 +4675,8 @@
     "Document": "PO-65757",
     "Journal entry": "GJ-2025-0034407"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1334c392025066bd",
@@ -4522,7 +4686,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4540,7 +4704,8 @@
     "Document": "PO-65844",
     "Journal entry": "GJ-2025-0034990"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-23228ff649bff991",
@@ -4550,7 +4715,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4568,7 +4733,8 @@
     "Document": "PO-65872",
     "Journal entry": "GJ-2025-0035142"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c3db1d7b4091e210",
@@ -4578,7 +4744,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4596,7 +4762,8 @@
     "Document": "PO-65815",
     "Journal entry": "GJ-2025-0034625"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f816dbbac54d0792",
@@ -4606,7 +4773,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4624,7 +4791,8 @@
     "Document": "PO-65852",
     "Journal entry": "GJ-2025-0035032"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3a74aac950782ead",
@@ -4634,7 +4802,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4652,7 +4820,8 @@
     "Document": "PO-65933",
     "Journal entry": "GJ-2025-0035441"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-71f339fd9df4fed3",
@@ -4662,7 +4831,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4680,7 +4849,8 @@
     "Document": "PO-65933",
     "Journal entry": "GJ-2025-0035441"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-cae0aea3d6333d25",
@@ -4690,7 +4860,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4708,7 +4878,8 @@
     "Document": "PO-65949",
     "Journal entry": "GJ-2025-0035503"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-05b133c5fb28dc09",
@@ -4718,7 +4889,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4736,7 +4907,8 @@
     "Document": "PO-65845",
     "Journal entry": "GJ-2025-0034991"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-612ab9c9a624c8d5",
@@ -4746,7 +4918,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4764,7 +4936,8 @@
     "Document": "PO-65912",
     "Journal entry": "GJ-2025-0035380"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-cbca76d2eac084a1",
@@ -4774,7 +4947,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4792,7 +4965,8 @@
     "Document": "PO-65964",
     "Journal entry": "GJ-2025-0035603"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-fb4b7e00967a6806",
@@ -4802,7 +4976,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4820,7 +4994,8 @@
     "Document": "PO-66037",
     "Journal entry": "GJ-2025-0036106"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0c6cad464cbc73bf",
@@ -4830,7 +5005,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4848,7 +5023,8 @@
     "Document": "PO-66037",
     "Journal entry": "GJ-2025-0036106"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-732bf5e213c360eb",
@@ -4858,7 +5034,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4876,7 +5052,8 @@
     "Document": "PO-67102",
     "Journal entry": "GJ-2026-0043107"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-fbcd12a729db8b20",
@@ -4886,7 +5063,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4904,7 +5081,8 @@
     "Document": "PO-66023",
     "Journal entry": "GJ-2025-0036006"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1100505858f48501",
@@ -4914,7 +5092,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4932,7 +5110,8 @@
     "Document": "PO-66131",
     "Journal entry": "GJ-2025-0036683"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ba050bd72085c034",
@@ -4942,7 +5121,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4960,7 +5139,8 @@
     "Document": "PO-66053",
     "Journal entry": "GJ-2025-0036263"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-dfd0304a29eb310c",
@@ -4970,7 +5150,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -4988,7 +5168,8 @@
     "Document": "PO-66087",
     "Journal entry": "GJ-2025-0036409"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8276e95760b128b2",
@@ -4998,7 +5179,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -5016,7 +5197,8 @@
     "Document": "PO-66170",
     "Journal entry": "GJ-2025-0036887"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-a5132ed5dadb6a30",
@@ -5026,7 +5208,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -5044,7 +5226,8 @@
     "Document": "PO-66147",
     "Journal entry": "GJ-2025-0036739"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3de97809e0f20084",
@@ -5054,7 +5237,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -5072,7 +5255,8 @@
     "Document": "PO-66340",
     "Journal entry": "GJ-2025-0038235"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-494fbd6d1a28f275",
@@ -5082,7 +5266,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -5100,7 +5284,8 @@
     "Document": "PO-66338",
     "Journal entry": "GJ-2025-0038231"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b575ba741dee32e6",
@@ -5110,7 +5295,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -5128,7 +5313,8 @@
     "Document": "PO-66424",
     "Journal entry": "GJ-2025-0038758"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-921b0dc229f01101",
@@ -5138,7 +5324,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -5156,7 +5342,8 @@
     "Document": "PO-66336",
     "Journal entry": "GJ-2025-0038219"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-cb537f2a71d5d67d",
@@ -5166,7 +5353,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -5184,7 +5371,8 @@
     "Document": "PO-66639",
     "Journal entry": "GJ-2025-0040154"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c539c4ccd3d299cc",
@@ -5194,7 +5382,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -5212,7 +5400,8 @@
     "Document": "PO-66563",
     "Journal entry": "GJ-2025-0039621"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f7627bdd8957cead",
@@ -5222,7 +5411,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -5240,7 +5429,8 @@
     "Document": "PO-66563",
     "Journal entry": "GJ-2025-0039621"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e5782eeb498dad44",
@@ -5250,7 +5440,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -5268,7 +5458,8 @@
     "Document": "PO-66634",
     "Journal entry": "GJ-2025-0040130"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9ac07db4423b0957",
@@ -5278,7 +5469,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -5296,7 +5487,8 @@
     "Document": "PO-66587",
     "Journal entry": "GJ-2025-0039766"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c5c4055e9e2a2259",
@@ -5306,7 +5498,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -5324,7 +5516,8 @@
     "Document": "PO-67377",
     "Journal entry": "GJ-2026-0045030"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d6965a4917f5650a",
@@ -5334,7 +5527,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -5352,7 +5545,8 @@
     "Document": "PO-66705",
     "Journal entry": "GJ-2025-0040569"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ace98a44ef708cdc",
@@ -5362,7 +5556,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -5380,7 +5574,8 @@
     "Document": "PO-66709",
     "Journal entry": "GJ-2025-0040593"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-61267d79871777c5",
@@ -5390,7 +5585,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -5408,7 +5603,8 @@
     "Document": "PO-66930",
     "Journal entry": "GJ-2026-0042084"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9ce9ef7c1da63459",
@@ -5418,7 +5614,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -5436,7 +5632,8 @@
     "Document": "PO-66961",
     "Journal entry": "GJ-2026-0042251"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ee241e8513e43991",
@@ -5446,7 +5643,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -5464,7 +5661,8 @@
     "Document": "PO-66981",
     "Journal entry": "GJ-2026-0042452"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ccb83ffcb02b8f8e",
@@ -5474,7 +5672,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -5492,7 +5690,8 @@
     "Document": "PO-67105",
     "Journal entry": "GJ-2026-0043116"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1c1f926abaf01c32",
@@ -5502,7 +5701,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -5520,7 +5719,8 @@
     "Document": "PO-67082",
     "Journal entry": "GJ-2026-0043042"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-397a531cd0689cbd",
@@ -5530,7 +5730,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -5548,7 +5748,8 @@
     "Document": "PO-67115",
     "Journal entry": "GJ-2026-0043151"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-66384fe56a0b4703",
@@ -5558,7 +5759,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -5576,7 +5777,8 @@
     "Document": "PO-67121",
     "Journal entry": "GJ-2026-0043176"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6e7fa47161dcbe54",
@@ -5586,7 +5788,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -5604,7 +5806,8 @@
     "Document": "PO-67166",
     "Journal entry": "GJ-2026-0043539"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-68b483d44d93af4d",
@@ -5614,7 +5817,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -5632,7 +5835,8 @@
     "Document": "PO-67236",
     "Journal entry": "GJ-2026-0043936"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-397bfb16b449317d",
@@ -5642,7 +5846,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -5660,7 +5864,8 @@
     "Document": "PO-67353",
     "Journal entry": "GJ-2026-0044908"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-192a983e81ff61f6",
@@ -5670,7 +5875,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -5688,7 +5893,8 @@
     "Document": "PO-67312",
     "Journal entry": "GJ-2026-0044736"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f9c3e84804a042cd",
@@ -5698,7 +5904,7 @@
     "GJ-2025-0009382"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Date",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -5716,7 +5922,8 @@
     "Document": "PO-67332",
     "Journal entry": "GJ-2026-0044840"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

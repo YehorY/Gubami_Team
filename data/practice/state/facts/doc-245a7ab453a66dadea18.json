@@ -1,11 +1,56 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-245a7ab453a66dadea18",
  "filename": "rent_invoice-17.pdf",
  "sha256": "fcb9d8a647c6b7fc4fbed2b1994b5390fbb40af9ac38c8c6007d2428fbca4f77",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [
+  "page 1 line 17: joined a wrapped value of 'Premises'"
+ ],
  "facts": [
+  {
+   "fact_id": "fact-76cb6e9556165925",
+   "document_id": "doc-245a7ab453a66dadea18",
+   "doc_kind": "rent_invoice",
+   "entry_ids": [
+    "GJ-2025-0000017"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Braxington Properties LLC",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "LS-02",
+   "value": "REGX-54612258",
+   "date": null,
+   "quote": "Issuer: Braxington Properties LLC (REGX-54612258)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false
+  },
+  {
+   "fact_id": "fact-5716f82239135810",
+   "document_id": "doc-245a7ab453a66dadea18",
+   "doc_kind": "rent_invoice",
+   "entry_ids": [
+    "GJ-2025-0000017"
+   ],
+   "kind": "date",
+   "label": "DATE",
+   "subject_name": null,
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "LS-02",
+   "value": "2025-01-02",
+   "date": "2025-01-02",
+   "quote": "DATE: 01/02/2025",
+   "locator": "page 1 line 8-9",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false
+  },
   {
    "fact_id": "fact-6fdba035d09761e4",
    "document_id": "doc-245a7ab453a66dadea18",
@@ -24,7 +69,8 @@
    "quote": "Lease: LS-02",
    "locator": "page 1 line 15",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f47b990593f60477",
@@ -44,10 +90,11 @@
    "quote": "BILL TO: Anron Manufacturing, Inc.",
    "locator": "page 1 line 15-16",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
-   "fact_id": "fact-10e319f4a71ff83d",
+   "fact_id": "fact-c0cf418fc520356e",
    "document_id": "doc-245a7ab453a66dadea18",
    "doc_kind": "rent_invoice",
    "entry_ids": [
@@ -59,12 +106,13 @@
    "person_id": null,
    "resolution": null,
    "counterparty": "LS-02",
-   "value": "Vacuum test facility (SITE-04),",
+   "value": "Vacuum test facility (SITE-04), 664 Station Lane, Dunmore",
    "date": null,
-   "quote": "Premises: Vacuum test facility (SITE-04),",
+   "quote": "Premises: Vacuum test facility (SITE-04), 664 Station Lane, Dunmore",
    "locator": "page 1 line 16",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-635c27d27cc9cb73",
@@ -84,7 +132,8 @@
    "quote": "Rent period: 2025-01",
    "locator": "page 1 line 18",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-aac360b17e962aec",
@@ -104,7 +153,8 @@
    "quote": "Total due: USD 17,000.00",
    "locator": "page 1 line 29",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-29dd06fe81842553",
@@ -124,7 +174,8 @@
    "quote": "DESCRIPTION: Rent 2025-01",
    "locator": "page 1 table 24 row 1 col \"DESCRIPTION\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6b671a2f75e5c8b1",
@@ -144,7 +195,8 @@
    "quote": "AMOUNT: 17,000.00",
    "locator": "page 1 table 24 row 1 col \"AMOUNT\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-46b69440f67f8da8",
@@ -154,7 +206,7 @@
     "GJ-2025-0000017"
    ],
    "kind": "line",
-   "label": null,
+   "label": "DESCRIPTION",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -167,7 +219,8 @@
     "DESCRIPTION": "Rent 2025-01",
     "AMOUNT": "17000.00"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-ad8371dc49369a2264dd",
  "filename": "account_holder-ACCT-559360840395.html",
  "sha256": "5c231ec3e03e46231d5c0a40bd710254844007df9311fa0181907c1bfcc331be",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-82cf2e07e6c8af42",
@@ -25,7 +26,8 @@
    "quote": "Account: ACCT-559360840395",
    "locator": "ref \"Account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-40844422288ec737",
@@ -46,7 +48,8 @@
    "quote": "Account holder: Fenridge Legal Services Ltd",
    "locator": "cell \"Account holder\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-92cbadcc151a4231",
@@ -67,7 +70,8 @@
    "quote": "Holder address: 1312 Cooper Avenue; Wexcombe",
    "locator": "cell \"Holder address\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-4f1e2cd886646ecd",
@@ -88,7 +92,8 @@
    "quote": "Bank: Port Sorrel Trust",
    "locator": "cell \"Bank\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

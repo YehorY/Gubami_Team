@@ -1,11 +1,33 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-8f818be65b94edd1e6c8",
  "filename": "payslip-12322.pdf",
  "sha256": "fd66e67a291097718b8abfa8def806e480a6939947c631e8874f7c10f97b897c",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
+  {
+   "fact_id": "fact-f7ef58e5aef573d4",
+   "document_id": "doc-8f818be65b94edd1e6c8",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "issuer",
+   "label": "Issuer",
+   "subject_name": "Anron Manufacturing, Inc.",
+   "person_id": null,
+   "resolution": null,
+   "counterparty": "PAYSLIP-2025-04-481815",
+   "value": "REG-13394393",
+   "date": null,
+   "quote": "Issuer: Anron Manufacturing, Inc. (REG-13394393)",
+   "locator": "page 1 line 1 letterhead",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false
+  },
   {
    "fact_id": "fact-31d4717f665fba48",
    "document_id": "doc-8f818be65b94edd1e6c8",
@@ -24,7 +46,8 @@
    "quote": "No.: PAYSLIP-2025-04-481815",
    "locator": "page 1 line 2",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1dcc60bc0e5d391d",
@@ -44,7 +67,8 @@
    "quote": "Pay date: 2025-04-25",
    "locator": "page 1 line 2",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9a530f93fa1e0856",
@@ -64,7 +88,8 @@
    "quote": "Employee number: 481815",
    "locator": "page 1 line 10",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6ff3030484768297",
@@ -84,7 +109,8 @@
    "quote": "EMPLOYEE: Elena D. Halwood",
    "locator": "page 1 line 10-11",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0bdcc8ba11212a14",
@@ -104,7 +130,8 @@
    "quote": "Person ID: p-00317",
    "locator": "page 1 line 11",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f6e6acccc812f182",
@@ -124,7 +151,8 @@
    "quote": "Title: Machine operator",
    "locator": "page 1 line 13",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-96bbd5f588892ac7",
@@ -144,7 +172,8 @@
    "quote": "Department: Production",
    "locator": "page 1 line 14",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-437b4e632b64bad4",
@@ -164,7 +193,8 @@
    "quote": "Pay period: 2025-04",
    "locator": "page 1 line 15",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-00770c12746e1b39",
@@ -184,7 +214,8 @@
    "quote": "Pay type: severance",
    "locator": "page 1 line 16",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5ee1f59d1fef2f27",
@@ -204,7 +235,50 @@
    "quote": "Paid to account: ACCT-630742710076",
    "locator": "page 1 line 17",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
+  },
+  {
+   "fact_id": "fact-4b581a7f9b4047a3",
+   "document_id": "doc-8f818be65b94edd1e6c8",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "amount",
+   "label": "Severance pay",
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-04-481815",
+   "value": "4374.83",
+   "date": null,
+   "quote": "Severance pay: 4,374.83",
+   "locator": "page 1 line 23",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false
+  },
+  {
+   "fact_id": "fact-46991072bd2384ae",
+   "document_id": "doc-8f818be65b94edd1e6c8",
+   "doc_kind": "payslip",
+   "entry_ids": [
+    "GJ-2025-0012322"
+   ],
+   "kind": "amount",
+   "label": "Tax and contributions withheld",
+   "subject_name": "Elena D. Halwood",
+   "person_id": "p-00317",
+   "resolution": "id",
+   "counterparty": "PAYSLIP-2025-04-481815",
+   "value": "962.46",
+   "date": null,
+   "quote": "Tax and contributions withheld: 962.46",
+   "locator": "page 1 line 23",
+   "details": {},
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-022616ef1d06d0b3",
@@ -224,7 +298,8 @@
    "quote": "Gross pay: 4,374.83",
    "locator": "page 1 line 26",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0e247f0b727deec5",
@@ -244,7 +319,8 @@
    "quote": "Total deductions: 962.46",
    "locator": "page 1 line 26",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e271d4f8b446e6b7",
@@ -264,7 +340,8 @@
    "quote": "NET PAY: USD 3,412.37",
    "locator": "page 1 line 32",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

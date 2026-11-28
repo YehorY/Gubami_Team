@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-16458621e6c98ab374dd",
  "filename": "bank_statement-2025-01-01..2026-01-31_entry_24.csv",
  "sha256": "e9a4e13fc61c747aaf95e9ae609cf9e0982af90e778de9c26f841f638a841bd7",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-9bd56709f24648c9",
@@ -24,7 +25,8 @@
    "quote": "Source: Dunmore Credit Bank",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8fb2537ed58e672c",
@@ -44,7 +46,8 @@
    "quote": "Period: 2025-01-01..2026-01-31",
    "locator": "header \"Period\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-580598c399e4b9fd",
@@ -64,7 +67,8 @@
    "quote": "Account: ACCT-124220711502",
    "locator": "header \"Account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-25ad7d9aa4709333",
@@ -84,7 +88,8 @@
    "quote": "Period from: 2025-01-01",
    "locator": "header \"Period from\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-a040e79c078f0e92",
@@ -104,7 +109,8 @@
    "quote": "Period to: 2026-01-31",
    "locator": "header \"Period to\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6b702286870904c4",
@@ -124,7 +130,8 @@
    "quote": "Filter: entry=24",
    "locator": "header \"Filter\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e54fc7d23eabc619",
@@ -144,7 +151,8 @@
    "quote": "Items shown: all 1",
    "locator": "header \"Items shown\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-50cff52d029e7e48",
@@ -164,7 +172,8 @@
    "quote": "Date: 2025-01-02",
    "locator": "table 1 row 1 col \"Date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-53e1fec7c60e3717",
@@ -184,7 +193,8 @@
    "quote": "Journal entry: GJ-2025-0000024",
    "locator": "table 1 row 1 col \"Journal entry\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5b6915a19a1d1131",
@@ -204,7 +214,8 @@
    "quote": "Description: Wire payment - Havford Security Inc settlement of account",
    "locator": "table 1 row 1 col \"Description\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-35e697b3c9be7ae1",
@@ -224,7 +235,8 @@
    "quote": "Paid out: 65269.74",
    "locator": "table 1 row 1 col \"Paid out\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-cf9c51b37e4de977",
@@ -238,7 +250,7 @@
    "subject_name": "Havford Security Inc",
    "person_id": null,
    "resolution": null,
-   "counterparty": "GJ-2025-0000024",
+   "counterparty": "ACCT-124220711502",
    "value": null,
    "date": "2025-01-02",
    "quote": "2025-01-02 | GJ-2025-0000024 | Wire payment - Havford Security Inc settlement of account | 65269.74 | - | - | Havford Security Inc | ACCT-707238105919",
@@ -253,7 +265,8 @@
     "Counterparty": "Havford Security Inc",
     "Account": "ACCT-707238105919"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e53711c92702e8d3",
@@ -267,7 +280,7 @@
    "subject_name": null,
    "person_id": null,
    "resolution": null,
-   "counterparty": "GJ-2025-0000024",
+   "counterparty": "ACCT-124220711502",
    "value": "ACCT-707238105919",
    "date": null,
    "quote": "2025-01-02 | GJ-2025-0000024 | Wire payment - Havford Security Inc settlement of account | 65269.74 | - | - | Havford Security Inc | ACCT-707238105919",
@@ -282,7 +295,8 @@
     "Counterparty": "Havford Security Inc",
     "Account": "ACCT-707238105919"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

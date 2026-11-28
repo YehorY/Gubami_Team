@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-76ca299d986e5a5de6d9",
  "filename": "bonus_plan_statement-p-00269.csv",
  "sha256": "263773620f0eac620b57977f16c67883c1904769d6d935bcba1efc09bd8b7484",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-05a647ae4b67ecdd",
@@ -24,7 +25,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3bd7a3f583199bc6",
@@ -44,7 +46,8 @@
    "quote": "Employee number: 351462",
    "locator": "header \"Employee number\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2324c082e043875f",
@@ -64,7 +67,8 @@
    "quote": "Employee: Dev B. Greenley",
    "locator": "header \"Employee\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-fd0b1f1cf07393f2",
@@ -84,7 +88,8 @@
    "quote": "Person ID: p-00269",
    "locator": "header \"Person ID\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-589623b361b2764c",
@@ -104,7 +109,8 @@
    "quote": "Title: Account executive",
    "locator": "header \"Title\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1f7b7999810cbe9f",
@@ -124,7 +130,8 @@
    "quote": "Department: Sales",
    "locator": "header \"Department\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-fa3f3ca0184e1fe8",
@@ -144,7 +151,8 @@
    "quote": "Plan: Q4 sales plan",
    "locator": "table 1 row 1 col \"Plan\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-dfb2966601356604",
@@ -164,7 +172,8 @@
    "quote": "Period: 2025-Q4",
    "locator": "table 1 row 1 col \"Period\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-dbb369e5569c746c",
@@ -184,7 +193,8 @@
    "quote": "Target: 3531600.00",
    "locator": "table 1 row 1 col \"Target\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e815dbb193fe5c93",
@@ -204,7 +214,8 @@
    "quote": "Booked: 3088692.47",
    "locator": "table 1 row 1 col \"Booked\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-22e50bbc25bd4ec5",
@@ -224,7 +235,8 @@
    "quote": "Payout: 0.00",
    "locator": "table 1 row 1 col \"Payout\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-02cfbb451d5f5ff3",
@@ -234,7 +246,7 @@
     "GJ-2025-0037055"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Plan",
    "subject_name": "Dev B. Greenley",
    "person_id": "p-00269",
    "resolution": "id",
@@ -251,7 +263,8 @@
     "Payout": "0.00",
     "Paid in": ""
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

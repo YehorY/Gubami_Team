@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-f418b06255c70294fbf3",
  "filename": "payment_instruction-1544.html",
  "sha256": "0924f9a539211eeba2a4c24b4be45d1f5af8bfeefe20ca05ea43db3830adefa9",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-df7b07bf240059ef",
@@ -24,7 +25,8 @@
    "quote": "Payment reference: PAYREF-0322-00028",
    "locator": "ref \"Payment reference\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-90421b8cc3332768",
@@ -44,7 +46,8 @@
    "quote": "Payment date: 2025-01-21",
    "locator": "cell \"Payment date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b03330ef3a012026",
@@ -64,7 +67,8 @@
    "quote": "Journal entry: GJ-2025-0001544",
    "locator": "cell \"Journal entry\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8cf12e4b04bfe899",
@@ -84,7 +88,8 @@
    "quote": "Payment run: 322",
    "locator": "cell \"Payment run\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2c2b17e43ea5b184",
@@ -104,7 +109,8 @@
    "quote": "Supplier: Belley Seals Co (supplier-00031)",
    "locator": "cell \"Supplier\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2d461ff2ffc7a3ff",
@@ -124,7 +130,8 @@
    "quote": "Supplier invoice: 843480",
    "locator": "cell \"Supplier invoice\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6cc358bf1298f22c",
@@ -144,7 +151,8 @@
    "quote": "Purchase order: PO-60412",
    "locator": "cell \"Purchase order\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-49d9f24f62dbd69d",
@@ -164,7 +172,8 @@
    "quote": "Beneficiary account: ACCT-680687177429",
    "locator": "cell \"Beneficiary account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c6289301876104c1",
@@ -184,7 +193,8 @@
    "quote": "Amount: 4,025.28",
    "locator": "cell \"Amount\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

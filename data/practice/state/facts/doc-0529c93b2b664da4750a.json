@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-0529c93b2b664da4750a",
  "filename": "credit_note-37055.html",
  "sha256": "081b03c08f66cd131bd102edc9f0a03d7336b54a241ac73357d5b448995d529f",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-d61ee31c949fedee",
@@ -24,7 +25,8 @@
    "quote": "Issuer: Anron Manufacturing, Inc.",
    "locator": "letterhead",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-a0c1973106267076",
@@ -44,7 +46,8 @@
    "quote": "No.: CN-39912",
    "locator": "table.kv row \"No.\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ddeb90b5391af7ac",
@@ -64,7 +67,8 @@
    "quote": "Date: 2025-11-21",
    "locator": "table.kv row \"Date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-298a6885eafad222",
@@ -84,7 +88,8 @@
    "quote": "Bill to: Arbvard Extraction Ltd",
    "locator": "party \"Bill to\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e5ad0b239baad814",
@@ -104,7 +109,8 @@
    "quote": "Bill to address: 7909 Mill Lane; Dunmore",
    "locator": "party \"Bill to\" address",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-046298e888479439",
@@ -124,7 +130,8 @@
    "quote": "Customer ID: customer-000561",
    "locator": "table.kv row \"Customer ID\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b7d4dd65788e28e5",
@@ -144,7 +151,8 @@
    "quote": "Customer invoice: INV-39359",
    "locator": "table.kv row \"Customer invoice\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9fbf089099aec523",
@@ -164,7 +172,8 @@
    "quote": "Reason: goods returned",
    "locator": "table.kv row \"Reason\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e8942e25851b37e9",
@@ -184,7 +193,8 @@
    "quote": "Amount credited: USD 5,687.11",
    "locator": "table.totals row \"Amount credited\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c3a68a2b41f0859b",
@@ -204,7 +214,8 @@
    "quote": "Description: Credit against invoice INV-39359",
    "locator": "lines 1 row 1 col \"Description\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-97f7904346949b19",
@@ -224,7 +235,8 @@
    "quote": "Amount: 5,687.11",
    "locator": "lines 1 row 1 col \"Amount\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-161808ef935a58fc",
@@ -234,7 +246,7 @@
     "GJ-2025-0037055"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Description",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -247,7 +259,8 @@
     "Description": "Credit against invoice INV-39359",
     "Amount": "5687.11"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

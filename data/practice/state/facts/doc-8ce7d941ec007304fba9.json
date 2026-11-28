@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-8ce7d941ec007304fba9",
  "filename": "vendor_change_history-supplier-00040.csv",
  "sha256": "aa40d3275fc98dc9831791f385f3761d441d4af8ca1c1b52275d14c65a8f82b8",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-71d32dc393732d65",
@@ -25,7 +26,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-a552fd8e413b4786",
@@ -46,7 +48,8 @@
    "quote": "Supplier ID: supplier-00040",
    "locator": "header \"Supplier ID\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8da9f904e37c5543",
@@ -67,7 +70,8 @@
    "quote": "Supplier: Fenridge Legal Services Ltd",
    "locator": "header \"Supplier\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-61f1cbffb04ea8aa",
@@ -88,7 +92,8 @@
    "quote": "Onboarded on: 2024-01-29",
    "locator": "header \"Onboarded on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

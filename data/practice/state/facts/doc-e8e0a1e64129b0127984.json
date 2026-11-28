@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-e8e0a1e64129b0127984",
  "filename": "entry_change_history-1105.csv",
  "sha256": "9cdba3c7d3f493d599b01b7d271451b96c522e4cd18ffc7cabd95b17cf8d3d8f",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-814177b59a5b2199",
@@ -24,7 +25,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-be058c1ba8e8909c",
@@ -44,7 +46,8 @@
    "quote": "Journal entry: GJ-2025-0001105",
    "locator": "header \"Journal entry\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7f3ad8827e1b59f3",
@@ -64,7 +67,8 @@
    "quote": "Records: GJ-2025-0001105, GJ-2025-0001544, supplier-00031",
    "locator": "header \"Records\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-a83e58b99fca8715",
@@ -84,7 +88,8 @@
    "quote": "Further changes: no",
    "locator": "header \"Further changes\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-560631067388a849",
@@ -104,7 +109,8 @@
    "quote": "Supplier onboarded on: 2017-12-28",
    "locator": "header \"Supplier onboarded on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-dbd25b61fec4d5ac",
@@ -124,7 +130,8 @@
    "quote": "Supplier onboarded by: Nora S. Keston (p-00105)",
    "locator": "header \"Supplier onboarded by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

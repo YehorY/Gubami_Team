@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-351edca0ae35a21161d0",
  "filename": "claim_form-12954.html",
  "sha256": "cb55a9e3cc24602d2b4fc7bc229af48068a26adc1e983318fd8958c544aea5b1",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-38837b21bbfbd206",
@@ -24,7 +25,8 @@
    "quote": "Issuer: Anron Manufacturing, Inc.",
    "locator": "letterhead",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2d5b26a54017ca2c",
@@ -44,7 +46,8 @@
    "quote": "Claim: EC-5746",
    "locator": "table.kv row \"Claim\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-bab8565584ed98c5",
@@ -64,7 +67,8 @@
    "quote": "Submitted on: 2025-04-24",
    "locator": "table.kv row \"Submitted on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ed01fffc61536138",
@@ -84,7 +88,8 @@
    "quote": "Claimant: Emil K. Merwood",
    "locator": "table.kv row \"Claimant\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-718e3d7a627b3584",
@@ -104,7 +109,8 @@
    "quote": "Employee number: 414196",
    "locator": "table.kv row \"Employee number\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-a46fe0ccda8fbf1c",
@@ -124,7 +130,8 @@
    "quote": "Person ID: p-00339",
    "locator": "table.kv row \"Person ID\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-8791a741129f2cd8",
@@ -144,7 +151,8 @@
    "quote": "Department: Field service",
    "locator": "table.kv row \"Department\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-22e77945798be9b0",
@@ -164,7 +172,8 @@
    "quote": "Approved by: Peter L. Pemmore (p-00005)",
    "locator": "table.kv row \"Approved by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-da97f45fe8a98704",
@@ -184,7 +193,8 @@
    "quote": "Reimbursed on: 2025-04-29",
    "locator": "table.kv row \"Reimbursed on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-de1997a878636f90",
@@ -204,7 +214,8 @@
    "quote": "Reimbursed to account: ACCT-253172207343",
    "locator": "table.kv row \"Reimbursed to account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-865c390aa1fa3696",
@@ -224,7 +235,36 @@
    "quote": "Total claimed: USD 239.94",
    "locator": "table.totals row \"Total claimed\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
+  },
+  {
+   "fact_id": "fact-9d5f60cbf534350b",
+   "document_id": "doc-351edca0ae35a21161d0",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "amount",
+   "label": "Claimed",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "Paper and Ink",
+   "value": "47.75",
+   "date": "2025-04-14",
+   "quote": "1 | Office and supplies | Paper and Ink | 2025-04-14 | 47.75 | -",
+   "locator": "lines 1 row 1 col \"Claimed\"",
+   "details": {
+    "Line": "1",
+    "Category": "Office and supplies",
+    "Merchant": "Paper and Ink",
+    "Expense date": "2025-04-14",
+    "Claimed": "47.75",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-186a25352f50c362",
@@ -234,7 +274,7 @@
     "GJ-2025-0012954"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Line",
    "subject_name": "Emil K. Merwood",
    "person_id": "p-00339",
    "resolution": "id",
@@ -251,7 +291,36 @@
     "Claimed": "47.75",
     "Note": ""
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
+  },
+  {
+   "fact_id": "fact-2e2135f56d0d03cf",
+   "document_id": "doc-351edca0ae35a21161d0",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "amount",
+   "label": "Claimed",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "Drivewell Car Rental",
+   "value": "96.58",
+   "date": "2025-04-05",
+   "quote": "2 | Travel | Drivewell Car Rental | 2025-04-05 | 96.58 | -",
+   "locator": "lines 1 row 2 col \"Claimed\"",
+   "details": {
+    "Line": "2",
+    "Category": "Travel",
+    "Merchant": "Drivewell Car Rental",
+    "Expense date": "2025-04-05",
+    "Claimed": "96.58",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-02f58e8db9096824",
@@ -261,7 +330,7 @@
     "GJ-2025-0012954"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Line",
    "subject_name": "Emil K. Merwood",
    "person_id": "p-00339",
    "resolution": "id",
@@ -278,7 +347,36 @@
     "Claimed": "96.58",
     "Note": ""
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
+  },
+  {
+   "fact_id": "fact-ff254628b41dd6b7",
+   "document_id": "doc-351edca0ae35a21161d0",
+   "doc_kind": "claim_form",
+   "entry_ids": [
+    "GJ-2025-0012954"
+   ],
+   "kind": "amount",
+   "label": "Claimed",
+   "subject_name": "Emil K. Merwood",
+   "person_id": "p-00339",
+   "resolution": "id",
+   "counterparty": "Skyline Air",
+   "value": "95.61",
+   "date": "2025-04-24",
+   "quote": "3 | Travel | Skyline Air | 2025-04-24 | 95.61 | -",
+   "locator": "lines 1 row 3 col \"Claimed\"",
+   "details": {
+    "Line": "3",
+    "Category": "Travel",
+    "Merchant": "Skyline Air",
+    "Expense date": "2025-04-24",
+    "Claimed": "95.61",
+    "Note": ""
+   },
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c41743baceaa6f0b",
@@ -288,7 +386,7 @@
     "GJ-2025-0012954"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Line",
    "subject_name": "Emil K. Merwood",
    "person_id": "p-00339",
    "resolution": "id",
@@ -305,7 +403,8 @@
     "Claimed": "95.61",
     "Note": ""
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

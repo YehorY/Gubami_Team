@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-e61abc7ffa3f02e4ef08",
  "filename": "journal_voucher-66.csv",
  "sha256": "b687d8577da694725e3bad6cb3611a059f344078ccf56d93c089659afb901fe9",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-a67dded3a8809e52",
@@ -24,7 +25,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ccdfcd0392f4f59f",
@@ -44,7 +46,8 @@
    "quote": "Voucher: JV-000114",
    "locator": "header \"Voucher\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5e6df0b66e124020",
@@ -64,7 +67,8 @@
    "quote": "Posting date: 2025-01-02",
    "locator": "header \"Posting date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-032fe1007d8fad7c",
@@ -84,7 +88,8 @@
    "quote": "Journal entry: GJ-2025-0000066",
    "locator": "header \"Journal entry\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-68d3d19b27b4ef45",
@@ -104,7 +109,8 @@
    "quote": "Journal type: accrual",
    "locator": "header \"Journal type\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7e51db067a7f8465",
@@ -124,7 +130,8 @@
    "quote": "Purpose: Accrual - professional fees 2025-01",
    "locator": "header \"Purpose\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-660b21254ef7d230",
@@ -144,7 +151,8 @@
    "quote": "Reason: Month-end accrual for services received not yet invoiced",
    "locator": "header \"Reason\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c6cc79bb0c515402",
@@ -164,7 +172,8 @@
    "quote": "Prepared by: Cyrus C. Halworth (p-00326)",
    "locator": "header \"Prepared by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f1e96483a33246f1",
@@ -184,7 +193,8 @@
    "quote": "Approved by: Kofi D. Mercombe (p-00197)",
    "locator": "header \"Approved by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-daf54dccc2e31d62",
@@ -204,7 +214,8 @@
    "quote": "Approval route: workflow",
    "locator": "header \"Approval route\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f28b70e17426cf11",
@@ -214,7 +225,7 @@
     "GJ-2025-0000066"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Account",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -228,7 +239,8 @@
     "Debit": "7230.10",
     "Credit": ""
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c0d51d1a0a75ac39",
@@ -238,7 +250,7 @@
     "GJ-2025-0000066"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Account",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -252,7 +264,8 @@
     "Debit": "",
     "Credit": "7230.10"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-9072f9f25082d32b",
@@ -262,7 +275,7 @@
     "GJ-2025-0000066"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Account",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -276,7 +289,8 @@
     "Debit": "7230.10",
     "Credit": "7230.10"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

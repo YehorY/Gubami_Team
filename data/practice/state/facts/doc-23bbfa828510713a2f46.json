@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-23bbfa828510713a2f46",
  "filename": "loan_notice-7745.html",
  "sha256": "8946b1ee91bf44b45d2e40932454686eb2c9eaae86604974daceb0e60fd62a1a",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-95b266e246a162c5",
@@ -24,7 +25,8 @@
    "quote": "Issuer: Fenford Bank Corp",
    "locator": "letterhead",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-79c3daede8ebcef8",
@@ -44,7 +46,8 @@
    "quote": "To: Anron Manufacturing, Inc.",
    "locator": "party \"To\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d2baa00c7d9dac8a",
@@ -64,7 +67,8 @@
    "quote": "To address: 7751 Birch Road; Wexcombe; REG-13394393",
    "locator": "party \"To\" address",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d645d5689197f758",
@@ -84,7 +88,8 @@
    "quote": "Value date: 03/18/2025",
    "locator": "cell \"Value date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1694d2919c45d91c",
@@ -104,7 +109,8 @@
    "quote": "Reference: GJ-2025-0007745",
    "locator": "cell \"Reference\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-de7fb82e86e61b30",
@@ -124,7 +130,8 @@
    "quote": "Facility: RCF-01",
    "locator": "cell \"Facility\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ff4a65edc388cb67",
@@ -144,7 +151,8 @@
    "quote": "Facility type: revolving credit facility",
    "locator": "cell \"Facility type\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-072c7c40098f6391",
@@ -164,7 +172,8 @@
    "quote": "Transaction: drawdown",
    "locator": "cell \"Transaction\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-87feeb1cd85cce77",
@@ -184,7 +193,8 @@
    "quote": "Period: 2025-03",
    "locator": "cell \"Period\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-84d5339a9914fdf8",
@@ -204,7 +214,8 @@
    "quote": "Amount: 300,000.00",
    "locator": "cell \"Amount\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

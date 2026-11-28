@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-7787e2d7c3ec409866f0",
  "filename": "payee_setup-ACCT-707238105919.html",
  "sha256": "eac449ed5fd5da8ef712728c2f12a55ae5210eb7c219a56738505071469278d2",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-76c1ee47ebbc3b11",
@@ -24,7 +25,8 @@
    "quote": "Account: ACCT-707238105919",
    "locator": "ref \"Account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e203e1ee62288fa8",
@@ -44,7 +46,8 @@
    "quote": "Payee name as keyed: Havford Security Inc",
    "locator": "cell \"Payee name as keyed\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e6831e0252648bc4",
@@ -64,7 +67,8 @@
    "quote": "Address as keyed: 4169 Station Street; Dunmore",
    "locator": "cell \"Address as keyed\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3d983d343bf466f0",
@@ -84,7 +88,8 @@
    "quote": "Set up from: supplier master",
    "locator": "cell \"Set up from\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-89347284212f05a8",
@@ -104,7 +109,8 @@
    "quote": "First paid on: 2025-01-02",
    "locator": "cell \"First paid on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-634ae344c710076e",
@@ -124,7 +130,8 @@
    "quote": "First payment: GJ-2025-0000024",
    "locator": "cell \"First payment\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-63906676f966d59c",
@@ -144,7 +151,8 @@
    "quote": "Account entered on that payment by: Cyrus C. Halworth (p-00326)",
    "locator": "cell \"Account entered on that payment by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

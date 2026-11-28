@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-52ea0000cca0ccad584c",
  "filename": "sales_order-2.html",
  "sha256": "161befc929789ffda05b4adbb92688aec30a1433c732aae1327479df82a3d8da",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-06cc144343e7bf53",
@@ -24,7 +25,8 @@
    "quote": "Sales order: SO-629806",
    "locator": "ref \"Sales order\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-759784cd6d441334",
@@ -44,7 +46,8 @@
    "quote": "Customer: Quorridge Mining Consortium Inc (customer-000641)",
    "locator": "cell \"Customer\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2eb8ccd49d427102",
@@ -64,7 +67,8 @@
    "quote": "Customer order reference: CPO-778087",
    "locator": "cell \"Customer order reference\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b534f41c510e0ce1",
@@ -84,7 +88,8 @@
    "quote": "Order type: goods",
    "locator": "cell \"Order type\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-331732a445cbc6a3",
@@ -104,7 +109,8 @@
    "quote": "Sales representative: Diego C. Blackley (p-00179)",
    "locator": "cell \"Sales representative\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-feab6939d8627a2e",
@@ -124,7 +130,8 @@
    "quote": "Net order value: USD 3,956.96",
    "locator": "table.totals row \"Net order value\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3c0b7ae5f5401f52",
@@ -134,7 +141,7 @@
     "GJ-2025-0000002"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Item",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -150,7 +157,8 @@
     "Unit price": "141.57",
     "Amount": "2689.83"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f0ed4e6cc42e9cb9",
@@ -160,7 +168,7 @@
     "GJ-2025-0000002"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Item",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -176,7 +184,8 @@
     "Unit price": "129.14",
     "Amount": "1033.12"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-310f63bdf6a4d852",
@@ -186,7 +195,7 @@
     "GJ-2025-0000002"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Item",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -202,7 +211,8 @@
     "Unit price": "234.01",
     "Amount": "234.01"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

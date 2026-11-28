@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-3afdf36899011859d063",
  "filename": "entry_change_history-2034.csv",
  "sha256": "87f361e971688acabba6240abdfbeaa010fea0ceb6f64d9c51676bbef9ebe1b3",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-23fa0fdb8d6353b2",
@@ -24,7 +25,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-614b9d438d17ec4f",
@@ -44,7 +46,8 @@
    "quote": "Journal entry: GJ-2025-0002034",
    "locator": "header \"Journal entry\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-620ab13038d685a0",
@@ -64,7 +67,8 @@
    "quote": "Records: GJ-2025-0002034, p-00023",
    "locator": "header \"Records\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f38a827db54340e8",
@@ -84,7 +88,8 @@
    "quote": "Further changes: no",
    "locator": "header \"Further changes\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-558f688d69c8e44b",
@@ -104,7 +109,8 @@
    "quote": "Changed at: 2025-08-01 09:33",
    "locator": "table 1 row 1 col \"Changed at\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-cc8b8207ec0487bc",
@@ -132,7 +138,8 @@
     "Old value": "ACCT-381911530995",
     "New value": "ACCT-837401855177"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6204bc9e85095bce",
@@ -152,7 +159,8 @@
    "quote": "Record: p-00023",
    "locator": "table 1 row 1 col \"Record\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-4ab73ea680ddc230",
@@ -172,7 +180,8 @@
    "quote": "Record type: people",
    "locator": "table 1 row 1 col \"Record type\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-701360dc49949639",
@@ -192,7 +201,8 @@
    "quote": "Field: payroll_bank_ref",
    "locator": "table 1 row 1 col \"Field\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-fcec0b251152eb9f",
@@ -212,7 +222,8 @@
    "quote": "Old value: ACCT-381911530995",
    "locator": "table 1 row 1 col \"Old value\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-091b336e8c63945c",
@@ -232,7 +243,8 @@
    "quote": "New value: ACCT-837401855177",
    "locator": "table 1 row 1 col \"New value\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

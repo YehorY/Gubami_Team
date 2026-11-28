@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-49dd186e100e67356787",
  "filename": "payee_setup-ACCT-408826812355.html",
  "sha256": "20933f172ae15a5103c1dd5f1bca21ba786b0ef17e7bec688a20e6b61c5cbf66",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-41ce54543fc0de68",
@@ -24,7 +25,8 @@
    "quote": "Account: ACCT-408826812355",
    "locator": "ref \"Account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0033a0a4d1399ce8",
@@ -44,7 +46,8 @@
    "quote": "Payee name as keyed: Holwick Estates LLC",
    "locator": "cell \"Payee name as keyed\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-79b9ee9cc9ab46ed",
@@ -64,7 +67,8 @@
    "quote": "Address as keyed: 2519 Juniper Plaza; Tolland",
    "locator": "cell \"Address as keyed\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7c4455557f77035c",
@@ -84,7 +88,8 @@
    "quote": "Set up from: payee setup form",
    "locator": "cell \"Set up from\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ccdf0654d5abebb5",
@@ -104,7 +109,8 @@
    "quote": "First paid on: 2025-03-19",
    "locator": "cell \"First paid on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6111fd85c47ac553",
@@ -124,7 +130,8 @@
    "quote": "First payment: GJ-2025-0007992",
    "locator": "cell \"First payment\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7b7a684a1aaddb26",
@@ -144,7 +151,8 @@
    "quote": "Account entered on that payment by: Cyrus C. Halworth (p-00326)",
    "locator": "cell \"Account entered on that payment by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

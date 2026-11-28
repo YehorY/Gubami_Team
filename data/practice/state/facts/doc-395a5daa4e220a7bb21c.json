@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-395a5daa4e220a7bb21c",
  "filename": "entry_change_history-12322.csv",
  "sha256": "fc6116c37889ba523ca800522abdc90bf8444de76a2ddc8f3e55beeeb4625115",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-ac026b58c83bf2b7",
@@ -24,7 +25,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1644f6a2332efffb",
@@ -44,7 +46,8 @@
    "quote": "Journal entry: GJ-2025-0012322",
    "locator": "header \"Journal entry\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b9b504236f3b52fc",
@@ -64,7 +67,8 @@
    "quote": "Records: GJ-2025-0012322, p-00317",
    "locator": "header \"Records\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-e518b47050a00206",
@@ -84,7 +88,8 @@
    "quote": "Further changes: no",
    "locator": "header \"Further changes\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ef13a16555c99f61",
@@ -112,7 +117,8 @@
     "Old value": "",
     "New value": "2025-03-30"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b437ac835ee32afc",
@@ -140,7 +146,8 @@
     "Old value": "leaver",
     "New value": "active"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-73171465f147138a",
@@ -154,7 +161,7 @@
    "subject_name": "Aisha T. Pemson",
    "person_id": "p-00118",
    "resolution": "id",
-   "counterparty": "HR-69187",
+   "counterparty": "GJ-2025-0012322",
    "value": null,
    "date": "2025-03-30",
    "quote": "severance_agreement | 2025-03-30 | 3412.37 | Aisha T. Pemson (p-00118) | HR-69187",
@@ -166,7 +173,8 @@
     "Approved by": "Aisha T. Pemson (p-00118)",
     "Reference": "HR-69187"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f93213b4e7450eee",
@@ -180,7 +188,7 @@
    "subject_name": "Rafael B. Radson",
    "person_id": "p-00029",
    "resolution": "id",
-   "counterparty": "HR-76150",
+   "counterparty": "GJ-2025-0012322",
    "value": null,
    "date": "2025-03-30",
    "quote": "termination | 2025-03-30 | 0.00 | Rafael B. Radson (p-00029) | HR-76150",
@@ -192,7 +200,8 @@
     "Approved by": "Rafael B. Radson (p-00029)",
     "Reference": "HR-76150"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

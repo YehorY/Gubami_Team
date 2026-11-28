@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-e6ac70dd82f5ed4f371c",
  "filename": "receipt_advice-2956.html",
  "sha256": "2f6829728347bf148652eb6141bc4efc25c7a6a0ce2e7e344eb0ab9ba0eec979",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-06d4baa782cecddb",
@@ -25,7 +26,8 @@
    "quote": "Issuer: Dunmore Credit Bank",
    "locator": "letterhead",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2f71cd80b11b30f5",
@@ -46,7 +48,8 @@
    "quote": "Amount credited: USD 4,214.16",
    "locator": "big \"Amount credited\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-d13ce6d7e29e309f",
@@ -67,7 +70,8 @@
    "quote": "Reference: RCPT-22555",
    "locator": "table.kv row \"Reference\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-b46d58bd81338b3c",
@@ -88,7 +92,8 @@
    "quote": "Value date: January 31, 2025",
    "locator": "table.kv row \"Value date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-74fe0c878148ed3c",
@@ -111,7 +116,8 @@
    "details": {
     "Lines": "Anron Manufacturing, Inc.; 7751 Birch Road; Wexcombe"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-25a03afacc0bc7ff",
@@ -132,7 +138,8 @@
    "quote": "Credited account: ACCT-124220711502",
    "locator": "table.kv row \"Credited account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-588930d170de363c",
@@ -153,7 +160,8 @@
    "quote": "Payer: Quorridge Mining Consortium Inc (customer-000641)",
    "locator": "table.kv row \"Payer\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-eb3a9974a16ccc48",
@@ -174,7 +182,8 @@
    "quote": "Payer account: ACCT-284375482352",
    "locator": "table.kv row \"Payer account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ed22963de3b5f100",
@@ -195,7 +204,8 @@
    "quote": "Payer bank: Vexington Bank",
    "locator": "table.kv row \"Payer bank\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-778e6c0f5dd7b29d",
@@ -216,7 +226,8 @@
    "quote": "Customer invoice: INV-33783",
    "locator": "table.kv row \"Customer invoice\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

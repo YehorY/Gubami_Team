@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-9a3be4498dbbe859ab03",
  "filename": "expense_receipt-12954.1.html",
  "sha256": "a8420293124fed818a74d33f13a4c61f09bfe569ce86dcdab31758e6148edada",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-4cf1aba82a2816ea",
@@ -18,13 +19,14 @@
    "subject_name": "Paper and Ink",
    "person_id": null,
    "resolution": null,
-   "counterparty": "12954.1",
+   "counterparty": "R4385965",
    "value": null,
    "date": null,
    "quote": "Issuer: Paper and Ink",
    "locator": "letterhead",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-75379f2621d82592",
@@ -38,13 +40,14 @@
    "subject_name": null,
    "person_id": null,
    "resolution": null,
-   "counterparty": "12954.1",
+   "counterparty": "R4385965",
    "value": "R4385965",
    "date": null,
    "quote": "Receipt No.: R4385965",
    "locator": "table row \"Receipt No.\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-cb1fa6ccc5ca2472",
@@ -58,13 +61,14 @@
    "subject_name": null,
    "person_id": null,
    "resolution": null,
-   "counterparty": "12954.1",
+   "counterparty": "R4385965",
    "value": "2025-04-14",
    "date": "2025-04-14",
    "quote": "Date: 2025-04-14",
    "locator": "table row \"Date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3be101868e9c5787",
@@ -78,13 +82,14 @@
    "subject_name": null,
    "person_id": null,
    "resolution": null,
-   "counterparty": "12954.1",
+   "counterparty": "R4385965",
    "value": "personal card",
    "date": null,
    "quote": "Paid by: personal card",
    "locator": "table row \"Paid by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-743eb27714ff0c0b",
@@ -98,13 +103,14 @@
    "subject_name": null,
    "person_id": null,
    "resolution": null,
-   "counterparty": "12954.1",
+   "counterparty": "R4385965",
    "value": "45.05",
    "date": null,
    "quote": "Office and supplies: 45.05",
    "locator": "table row \"Office and supplies\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0deee288cc95b78e",
@@ -118,13 +124,14 @@
    "subject_name": null,
    "person_id": null,
    "resolution": null,
-   "counterparty": "12954.1",
+   "counterparty": "R4385965",
    "value": "2.70",
    "date": null,
    "quote": "Tax: 2.70",
    "locator": "table row \"Tax\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1aa8481076e1e040",
@@ -138,13 +145,14 @@
    "subject_name": null,
    "person_id": null,
    "resolution": null,
-   "counterparty": "12954.1",
+   "counterparty": "R4385965",
    "value": "47.75",
    "date": null,
    "quote": "Total: USD 47.75",
    "locator": "table row \"Total\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

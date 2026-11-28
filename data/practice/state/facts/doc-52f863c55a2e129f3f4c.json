@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-52f863c55a2e129f3f4c",
  "filename": "vendor_master-supplier-00040.csv",
  "sha256": "924d134cac33bde14a0c570600b06ee6e5a88ff00585e38d9d26bdad23059648",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-89e178b2ce57b207",
@@ -25,7 +26,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-645815251dc7fa6c",
@@ -46,7 +48,8 @@
    "quote": "Number: supplier-00040",
    "locator": "header \"Number\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6969e7528be93fc1",
@@ -67,7 +70,8 @@
    "quote": "Supplier ID: supplier-00040",
    "locator": "table 1 row 1 col \"Supplier ID\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2a76c95600484790",
@@ -88,7 +92,8 @@
    "quote": "Name: Fenridge Legal Services Ltd",
    "locator": "table 1 row 1 col \"Name\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-a59afe7dcaaf8539",
@@ -120,7 +125,8 @@
     "Terms (days)": "30",
     "Delivery terms": ""
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-355c75f2bf3007e9",
@@ -141,7 +147,8 @@
    "quote": "Category: services",
    "locator": "table 1 row 1 col \"Category\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-434997354cc63e4d",
@@ -162,7 +169,8 @@
    "quote": "Registry no: REG-98965561",
    "locator": "table 1 row 1 col \"Registry no\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-74ca309865ecd58c",
@@ -194,7 +202,8 @@
     "Terms (days)": "30",
     "Delivery terms": ""
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7cb48513aadc8c44",
@@ -215,7 +224,8 @@
    "quote": "Onboarded on: 2024-01-29",
    "locator": "table 1 row 1 col \"Onboarded on\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5340e063903c7a77",
@@ -247,7 +257,8 @@
     "Terms (days)": "30",
     "Delivery terms": ""
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-2f6ce77f88023302",
@@ -258,7 +269,7 @@
     "GJ-2025-0003247"
    ],
    "kind": "line",
-   "label": null,
+   "label": "Supplier ID",
    "subject_name": null,
    "person_id": null,
    "resolution": null,
@@ -279,7 +290,8 @@
     "Terms (days)": "30",
     "Delivery terms": ""
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

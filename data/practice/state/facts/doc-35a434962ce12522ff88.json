@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-35a434962ce12522ff88",
  "filename": "bank_change_history-p-00317.csv",
  "sha256": "7ac101c558450cd4b568fbf5cc1946c891e7b23adf1361bcaaa6a9a2269a299c",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-344bb345c592f7ef",
@@ -24,7 +25,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f6bd5bc69c169808",
@@ -44,7 +46,8 @@
    "quote": "Employee number: 481815",
    "locator": "header \"Employee number\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ee59bde962889106",
@@ -64,7 +67,8 @@
    "quote": "Name: Elena D. Halwood",
    "locator": "header \"Name\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-dc3c334935faa24d",
@@ -84,7 +88,8 @@
    "quote": "Person ID: p-00317",
    "locator": "header \"Person ID\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

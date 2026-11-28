@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-b7663a5ce299f69e5fc4",
  "filename": "wire_instruction-7992.html",
  "sha256": "57b19e472af6fe2a6d10572545093b512afa50bc75a9b0edf9c5c1209c34c30b",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-9489ebc7a7ef53e7",
@@ -24,7 +25,8 @@
    "quote": "Issuer: Anron Manufacturing, Inc.",
    "locator": "letterhead",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1ddd52c96b157e63",
@@ -44,7 +46,8 @@
    "quote": "Wire reference: WIRE-3710",
    "locator": "inline \"Wire reference\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-60232e4aa673e9f6",
@@ -64,7 +67,8 @@
    "quote": "Value date: 2025-03-19",
    "locator": "inline \"Value date\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-0c251302bc7f6dc3",
@@ -84,7 +88,8 @@
    "quote": "Amount: USD 180,000.00",
    "locator": "div \"Amount\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1c8f3b550f9970eb",
@@ -104,7 +109,8 @@
    "quote": "To: Dunmore Credit Bank",
    "locator": "party \"To\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-6768c5beac186816",
@@ -124,7 +130,8 @@
    "quote": "Journal entry: GJ-2025-0007992",
    "locator": "table.kv row \"Journal entry\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f13fd25f4887f47f",
@@ -144,7 +151,8 @@
    "quote": "Voucher: JV-000633",
    "locator": "table.kv row \"Voucher\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5372ec5978236160",
@@ -164,7 +172,8 @@
    "quote": "Debit account: ACCT-124220711502",
    "locator": "table.kv row \"Debit account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-7d0114c8f467c026",
@@ -184,7 +193,8 @@
    "quote": "Beneficiary name: Holwick Estates LLC",
    "locator": "table.kv row \"Beneficiary name\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-4bb46c7417ec1a3d",
@@ -204,7 +214,8 @@
    "quote": "Beneficiary account: ACCT-408826812355",
    "locator": "table.kv row \"Beneficiary account\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-993362f22995a9c4",
@@ -224,7 +235,8 @@
    "quote": "Beneficiary bank: Port Sorrel Trust",
    "locator": "table.kv row \"Beneficiary bank\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ddb88120c548144f",
@@ -244,7 +256,8 @@
    "quote": "Purpose: Settlement of purchase of Expansion warehouse (PARCEL-468044)",
    "locator": "table.kv row \"Purpose\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-3e834e9c66fc360e",
@@ -264,7 +277,8 @@
    "quote": "Prepared by: Cyrus C. Halworth (p-00326)",
    "locator": "table.kv row \"Prepared by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-5b3344d5e0426471",
@@ -284,7 +298,8 @@
    "quote": "Approved by: Jordan G. Thornbrook (p-00209)",
    "locator": "table.kv row \"Approved by\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }

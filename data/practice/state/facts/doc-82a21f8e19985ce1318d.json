@@ -1,10 +1,11 @@
 {
- "reader_version": 1,
+ "reader_version": 2,
  "document_id": "doc-82a21f8e19985ce1318d",
  "filename": "customer_master-customer-000641.csv",
  "sha256": "4137d70a5ba3b437f20734e77746633138fa1c39c77a905af729c121e503cbf7",
  "llm_pending": false,
  "llm_used": false,
+ "parse_warnings": [],
  "facts": [
   {
    "fact_id": "fact-f2620309dd981453",
@@ -26,7 +27,8 @@
    "quote": "Source: Anron Manufacturing, Inc.",
    "locator": "header \"Source\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-77266192068ad57d",
@@ -48,7 +50,8 @@
    "quote": "Number: customer-000641",
    "locator": "header \"Number\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-c0b3547b04e9a719",
@@ -70,7 +73,8 @@
    "quote": "Customer ID: customer-000641",
    "locator": "table 1 row 1 col \"Customer ID\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-f8090685b5455ac6",
@@ -92,7 +96,8 @@
    "quote": "Name: Quorridge Mining Consortium Inc",
    "locator": "table 1 row 1 col \"Name\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-92b87cdf7b967cf1",
@@ -124,7 +129,8 @@
     "Delivery terms": "DDP buyer site",
     "Account rep": "Diego C. Blackley (p-00179)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-39e0fbba1d8a94ec",
@@ -156,7 +162,8 @@
     "Delivery terms": "DDP buyer site",
     "Account rep": "Diego C. Blackley (p-00179)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ba7a3c24b23f5998",
@@ -178,7 +185,8 @@
    "quote": "Registry no: REG-48866485",
    "locator": "table 1 row 1 col \"Registry no\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-477f34348f289c68",
@@ -210,7 +218,8 @@
     "Delivery terms": "DDP buyer site",
     "Account rep": "Diego C. Blackley (p-00179)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-ee5f2c3a25017e65",
@@ -232,7 +241,8 @@
    "quote": "Delivery terms: DDP buyer site",
    "locator": "table 1 row 1 col \"Delivery terms\"",
    "details": {},
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   },
   {
    "fact_id": "fact-1511180a3a379d7d",
@@ -264,7 +274,8 @@
     "Delivery terms": "DDP buyer site",
     "Account rep": "Diego C. Blackley (p-00179)"
    },
-   "source": "parser"
+   "source": "parser",
+   "unverified_quote": false
   }
  ]
 }
