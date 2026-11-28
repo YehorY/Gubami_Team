@@ -42,8 +42,8 @@ export function CaseList({ snapshot, hypotheses, selectedId, onSelect }: Props) 
       {groups.map((group) => (
         <section key={group.title}>
           <div className="sticky top-0 z-[1] flex items-baseline gap-2 border-b border-line bg-surface2 px-5 py-2">
-            <span className="text-[13px] font-semibold">{group.title}</span>
-            <span className="font-mono text-[12.5px] text-ink2">{group.items.length}</span>
+            <span className="text-sm font-semibold">{group.title}</span>
+            <span className="font-mono text-sm text-ink2">{group.items.length}</span>
             <Caps className="ml-auto normal-case tracking-normal">{group.hint}</Caps>
           </div>
           {group.items.map((h) => {
@@ -56,24 +56,24 @@ export function CaseList({ snapshot, hypotheses, selectedId, onSelect }: Props) 
                 aria-current={selected ? "true" : undefined}
                 onClick={() => onSelect(h.hypothesis_id)}
                 className={`flex w-full flex-col gap-1.5 border-b border-line px-5 py-3 text-left transition-colors duration-150 ${
-                  selected ? "bg-sel shadow-[inset_3px_0_0_var(--ink)]" : "hover:bg-surface2"
+                  selected ? "bg-sel shadow-[inset_3px_0_0_var(--accent)]" : "hover:bg-surface2"
                 }`}
               >
                 <span className="flex items-baseline justify-between gap-3">
-                  <span className={`truncate text-[15px] font-semibold ${subject?.label ? "" : "text-ink3 italic"}`}>
+                  <span className={`truncate text-md font-semibold ${subject?.label ? "" : "text-ink3 italic"}`}>
                     {subject?.label ?? "(no title in ledger)"}
                   </span>
-                  <span className="flex-none font-mono text-[13px]">
+                  <span className="flex-none font-mono text-sm">
                     {money(h.severity.suspected_exposure, currency)}
                   </span>
                 </span>
                 <span className="text-xs text-ink3">
                   {humanize(h.scheme)} · <span className="font-mono">{h.hypothesis_id}</span>
                 </span>
-                <span className="line-clamp-2 text-[13px] text-pretty text-ink2">{strongestReason(h)}</span>
+                <span className="line-clamp-2 text-sm text-pretty text-ink2">{strongestReason(h)}</span>
                 <span className="mt-0.5 flex items-center justify-between gap-3">
                   <StateChip state={h.state} />
-                  <span className="font-mono text-[11.5px] text-ink3">{h.evidence_points} evidence pts</span>
+                  <span className="font-mono text-xs text-ink3">{h.evidence_points} evidence pts</span>
                 </span>
               </button>
             );

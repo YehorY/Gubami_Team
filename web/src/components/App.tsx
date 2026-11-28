@@ -71,7 +71,7 @@ export function App() {
 
   if (!backend || !data) {
     return (
-      <div className="flex h-screen flex-col items-center justify-center gap-2 text-[13.5px] text-ink2">
+      <div className="flex h-screen flex-col items-center justify-center gap-2 text-base text-ink2">
         {error ? (
           <>
             <p className="font-semibold text-red">Could not load the investigation</p>
@@ -107,7 +107,7 @@ export function App() {
         onOpenTray={() => setTrayOpen(true)}
       />
       {error && (
-        <div className="flex-none bg-red px-6 py-1 text-[12.5px] font-semibold text-on-red">
+        <div className="flex-none bg-red px-6 py-1 text-sm font-semibold text-on-red">
           Showing the last snapshot that loaded. Reload failed: {error}
         </div>
       )}

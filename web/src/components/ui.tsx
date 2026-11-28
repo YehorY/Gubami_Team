@@ -5,8 +5,8 @@ export function StateChip({ state, large }: { state: string; large?: boolean }) 
   const s = stateStyle(state);
   return (
     <span
-      className={`inline-flex items-center whitespace-nowrap rounded-[3px] font-semibold ${
-        large ? "gap-1.5 px-2.5 py-[3px] text-[13px]" : "gap-[5px] px-2 py-px text-xs"
+      className={`inline-flex items-center whitespace-nowrap rounded-sm font-semibold ${
+        large ? "gap-1.5 px-2.5 py-0.5 text-sm" : "gap-1 px-2 py-px text-xs"
       }`}
       style={{
         background: s.bg,
@@ -15,7 +15,7 @@ export function StateChip({ state, large }: { state: string; large?: boolean }) 
         textDecoration: s.strike ? "line-through" : "none",
       }}
     >
-      <span className={large ? "text-[10px]" : "text-[9px]"}>{s.glyph}</span>
+      <span className={large ? "text-2xs" : "text-2xs"}>{s.glyph}</span>
       {s.label}
     </span>
   );
@@ -23,21 +23,49 @@ export function StateChip({ state, large }: { state: string; large?: boolean }) 
 
 export function Caps({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <span className={`text-[11px] uppercase tracking-[.07em] text-ink3 ${className}`}>{children}</span>
+    <span className={`text-2xs uppercase tracking-caps text-ink3 ${className}`}>{children}</span>
   );
 }
 
-export function SectionTitle({ title, sub }: { title: string; sub?: string }) {
+/** The small "?" that says an explanation is one click away. */
+export function HintMark() {
   return (
-    <div>
-      <div className="text-[15px] font-semibold">{title}</div>
-      {sub && <div className="text-[12.5px] text-ink3">{sub}</div>}
-    </div>
+    <span
+      aria-hidden
+      className="inline-flex size-4 flex-none items-center justify-center rounded-full border border-line2 text-2xs font-semibold text-ink3"
+    >
+      ?
+    </span>
+  );
+}
+
+/**
+ * `sub` is information about the case and always shows. `hint` explains the
+ * section itself: it is the same on every case, so it opens on demand.
+ */
+export function SectionTitle({ title, sub, hint }: { title: string; sub?: string; hint?: string }) {
+  if (!hint) {
+    return (
+      <div>
+        <div className="text-md font-semibold">{title}</div>
+        {sub && <div className="text-sm text-ink3">{sub}</div>}
+      </div>
+    );
+  }
+  return (
+    <details>
+      <summary className="flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
+        <span className="text-md font-semibold">{title}</span>
+        <HintMark />
+        <span className="sr-only">What this section shows</span>
+      </summary>
+      <p className="max-w-[640px] text-sm text-pretty text-ink3">{hint}</p>
+    </details>
   );
 }
 
 export const smallButton =
-  "rounded border border-line2 bg-surface px-2.5 py-1 text-[13px] text-ink";
+  "rounded border border-line2 bg-surface px-2.5 py-1 text-sm text-ink";
 
 /** What the document viewer is asked to show. */
 export interface ViewerTarget {

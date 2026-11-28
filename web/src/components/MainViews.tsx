@@ -17,9 +17,9 @@ export function MainViews(props: Props & { view: "scatter" | "graph" }) {
     <main className="flex min-w-0 flex-1 flex-col bg-surface">
       {hypotheses.length === 0 ? (
         <div className="flex flex-1 flex-col items-center justify-center gap-1.5 text-center">
-          <span className="font-mono text-[44px] font-semibold">0</span>
-          <span className="text-[17px] font-semibold">No hypotheses, no findings</span>
-          <span className="max-w-[440px] text-[13.5px] text-pretty text-ink2">
+          <span className="font-mono text-5xl font-semibold">0</span>
+          <span className="text-lg font-semibold">No hypotheses, no findings</span>
+          <span className="max-w-[440px] text-base text-pretty text-ink2">
             {snapshot.stage0.entries.toLocaleString("en-US")} entries were parsed and{" "}
             {snapshot.stage0.active_rules.length} rules ran. Nothing was flagged, so nothing was requested
             and nothing can be sent. Check Data health for disabled rules.
@@ -49,7 +49,7 @@ function Scatter({ snapshot, hypotheses, selectedId, onSelect }: Props) {
 
   return (
     <div className="grid min-h-0 flex-1 grid-cols-[72px_1fr] grid-rows-[1fr_44px] pt-5 pr-7 pb-2 pl-3">
-      <div className="relative font-mono text-[11.5px] text-ink3">
+      <div className="relative font-mono text-xs text-ink3">
         {yTicks.map((t) => (
           <span
             key={t}
@@ -97,14 +97,14 @@ function Scatter({ snapshot, hypotheses, selectedId, onSelect }: Props) {
         )}
         {zx !== null && (
           <div className="absolute inset-y-0 border-l border-dashed border-ink3" style={{ left: `${zx}%` }}>
-            <span className="absolute bottom-8 left-1.5 bg-surface px-1 font-mono text-[11px] whitespace-nowrap text-ink2">
+            <span className="absolute bottom-8 left-1.5 bg-surface px-1 font-mono text-2xs whitespace-nowrap text-ink2">
               {zones.points} pts · weakest that reached review
             </span>
           </div>
         )}
         {zy !== null && zones.exposure !== null && (
           <div className="absolute inset-x-0 border-t border-dashed border-ink3" style={{ bottom: `${zy}%` }}>
-            <span className="absolute right-1.5 bottom-1 bg-surface px-1 font-mono text-[11px] whitespace-nowrap text-ink2">
+            <span className="absolute right-1.5 bottom-1 bg-surface px-1 font-mono text-2xs whitespace-nowrap text-ink2">
               median exposure {money(zones.exposure, currency)}
             </span>
           </div>
@@ -118,7 +118,7 @@ function Scatter({ snapshot, hypotheses, selectedId, onSelect }: Props) {
               key={h.hypothesis_id}
               type="button"
               onClick={() => onSelect(h.hypothesis_id)}
-              className={`absolute flex items-center gap-[7px] whitespace-nowrap ${
+              className={`absolute flex items-center gap-2 whitespace-nowrap ${
                 right ? "flex-row-reverse" : ""
               }`}
               style={{
@@ -128,7 +128,7 @@ function Scatter({ snapshot, hypotheses, selectedId, onSelect }: Props) {
               }}
             >
               <span
-                className="flex size-[18px] items-center justify-center rounded-full text-[10px]"
+                className="flex size-4.5 items-center justify-center rounded-full text-2xs"
                 style={{
                   background: s.bg,
                   color: s.fg,
@@ -151,7 +151,7 @@ function Scatter({ snapshot, hypotheses, selectedId, onSelect }: Props) {
         })}
       </div>
       <div />
-      <div className="relative font-mono text-[11.5px] text-ink3">
+      <div className="relative font-mono text-xs text-ink3">
         {xTicks.map((t) => (
           <span key={t} className="absolute top-1.5 -translate-x-1/2" style={{ left: `${(t / xMax) * 100}%` }}>
             {t}
@@ -168,7 +168,7 @@ function Scatter({ snapshot, hypotheses, selectedId, onSelect }: Props) {
 function ZoneLabel({ className, tone, children }: { className: string; tone: string; children: string }) {
   return (
     <span
-      className={`pointer-events-none absolute text-[11px] font-semibold tracking-[0.06em] uppercase ${tone} ${className}`}
+      className={`pointer-events-none absolute text-2xs font-semibold tracking-caps uppercase ${tone} ${className}`}
     >
       {children}
     </span>
@@ -228,7 +228,7 @@ function Graph({ snapshot, hypotheses, selectedId, onSelect }: Props) {
           return (
             <div
               key={e.edge_id}
-              className="absolute -translate-x-1/2 -translate-y-1/2 bg-surface px-[5px] py-px text-center text-[11px] leading-[1.3] whitespace-nowrap"
+              className="absolute -translate-x-1/2 -translate-y-1/2 bg-surface px-1 py-px text-center text-2xs leading-snug whitespace-nowrap"
               style={{ left: x1 + (x2 - x1) * t, top: y1 + (y2 - y1) * t }}
             >
               <div>{roles.join(" · ")}</div>
@@ -259,8 +259,8 @@ function Graph({ snapshot, hypotheses, selectedId, onSelect }: Props) {
               type="button"
               disabled={!hypothesis}
               onClick={() => hypothesis && onSelect(hypothesis.hypothesis_id)}
-              className={`absolute max-w-[164px] -translate-x-1/2 -translate-y-1/2 px-3 py-[5px] text-center disabled:opacity-100 ${
-                isSubject ? "rounded-[3px]" : "rounded-full"
+              className={`absolute max-w-[164px] -translate-x-1/2 -translate-y-1/2 px-3 py-1 text-center disabled:opacity-100 ${
+                isSubject ? "rounded-sm" : "rounded-full"
               }`}
               style={{
                 left,
@@ -271,10 +271,10 @@ function Graph({ snapshot, hypotheses, selectedId, onSelect }: Props) {
                 boxShadow: selected ? "0 0 0 3px var(--surface), 0 0 0 5px var(--ink)" : "none",
               }}
             >
-              <div className="truncate text-[12.5px] font-semibold">
-                <span className="text-[9px]">{s.glyph}</span> {n.label ?? "(no title)"}
+              <div className="truncate text-sm font-semibold">
+                <span className="text-2xs">{s.glyph}</span> {n.label ?? "(no title)"}
               </div>
-              <div className="truncate text-[10.5px]">
+              <div className="truncate text-2xs">
                 {isSubject
                   ? hypothesis
                     ? `${hypothesis.hypothesis_id} · ${humanize(hypothesis.scheme)}`
@@ -285,7 +285,7 @@ function Graph({ snapshot, hypotheses, selectedId, onSelect }: Props) {
           );
         })}
       </div>
-      <div className="flex gap-[18px] text-xs text-ink2">
+      <div className="flex gap-5 text-xs text-ink2">
         <span>Round: person</span>
         <span>Square: subject</span>
         <span>Link label: role × entries, total amount</span>

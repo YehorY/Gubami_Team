@@ -87,7 +87,7 @@ const STEPS: Step[] = [
       "Approving moves it to the tray. Nothing is sent yet.",
       "Rejecting asks for a reason, and the reason is kept.",
     ],
-    where: "Finding, right column of the case",
+    where: "Finding, right column of the case; Your decision, under the case title",
     Scene: ReviewScene,
   },
   {
@@ -107,7 +107,7 @@ const STEPS: Step[] = [
       "A document that clears a hypothesis is a result too: it saved a wrong accusation.",
       "Rejected and unreadable requests are shown, with what they cost.",
     ],
-    where: "Run feed, bottom of the board → Show step card",
+    where: "Run feed, bottom of the board → Replay steps",
     Scene: ReplayScene,
   },
 ];
@@ -130,15 +130,15 @@ export function Guide() {
     <div className="guide flex h-screen min-w-[1100px] flex-col bg-bg text-ink">
       <header className="flex h-16 flex-none items-center gap-4 border-b border-line bg-surface px-6">
         <div className="flex flex-col">
-          <span className="text-[17px] font-semibold">How to read an investigation</span>
-          <span className="text-[12.5px] text-ink3">
+          <span className="text-lg font-semibold">How to read an investigation</span>
+          <span className="text-sm text-ink3">
             A nine-step tour for the auditor. Figures in the pictures are invented examples.
           </span>
         </div>
         <span className="flex-1" />
         <Link
           href="/"
-          className="rounded-[5px] border-[1.5px] border-ink bg-ink px-4 py-2 text-[13.5px] font-semibold text-surface"
+          className="rounded-md border-[1.5px] border-accent bg-accent px-4 py-2 text-base font-semibold text-on-accent"
         >
           Open the board →
         </Link>
@@ -156,13 +156,13 @@ export function Guide() {
                     onClick={() => setIndex(i)}
                     aria-current={current ? "step" : undefined}
                     className={`flex w-full items-start gap-3 px-5 py-2.5 text-left transition-colors duration-200 ${
-                      current ? "bg-sel shadow-[inset_3px_0_0_var(--ink)]" : "hover:bg-surface2"
+                      current ? "bg-sel shadow-[inset_3px_0_0_var(--accent)]" : "hover:bg-surface2"
                     }`}
                   >
                     <span
-                      className={`mt-px flex size-[22px] flex-none items-center justify-center rounded-full border-[1.5px] font-mono text-[11.5px] font-semibold transition-colors duration-200 ${
+                      className={`mt-px flex size-6 flex-none items-center justify-center rounded-full border-[1.5px] font-mono text-xs font-semibold transition-colors duration-200 ${
                         current
-                          ? "border-ink bg-ink text-surface"
+                          ? "border-accent bg-accent text-on-accent"
                           : i < index
                             ? "border-ink text-ink"
                             : "border-line2 text-ink3"
@@ -170,7 +170,7 @@ export function Guide() {
                     >
                       {i < index ? "✓" : i + 1}
                     </span>
-                    <span className={`text-[13.5px] ${current ? "font-semibold" : "text-ink2"}`}>{s.title}</span>
+                    <span className={`text-base ${current ? "font-semibold" : "text-ink2"}`}>{s.title}</span>
                   </button>
                 </li>
               );
@@ -191,26 +191,26 @@ export function Guide() {
               <Caps className="animate-rise">
                 Step {index + 1} of {STEPS.length}
               </Caps>
-              <h1 className="animate-rise text-[26px] leading-[1.2] font-semibold text-balance" style={delay(60)}>
+              <h1 className="animate-rise text-2xl leading-tight font-semibold text-balance" style={delay(60)}>
                 {step.title}
               </h1>
-              <p className="max-w-[720px] animate-rise text-[15.5px] text-pretty text-ink2" style={delay(140)}>
+              <p className="max-w-[720px] animate-rise text-md text-pretty text-ink2" style={delay(140)}>
                 {step.lead}
               </p>
               <ul className="flex max-w-[720px] flex-col gap-1.5">
                 {step.points.map((point, i) => (
                   <li
                     key={point}
-                    className="flex animate-rise gap-2.5 text-[14px] text-pretty"
+                    className="flex animate-rise gap-2.5 text-base text-pretty"
                     style={delay(240 + i * 90)}
                   >
-                    <span className="mt-[7px] size-[5px] flex-none rounded-full bg-ink" />
+                    <span className="mt-2 size-1 flex-none rounded-full bg-ink" />
                     {point}
                   </li>
                 ))}
               </ul>
               <div
-                className="flex animate-rise items-center gap-2 self-start rounded border border-dashed border-line2 bg-surface px-3 py-1.5 text-[13px]"
+                className="flex animate-rise items-center gap-2 self-start rounded border border-dashed border-line2 bg-surface px-3 py-1.5 text-sm"
                 style={delay(240 + step.points.length * 90)}
               >
                 <Caps>On the board</Caps>
@@ -224,7 +224,7 @@ export function Guide() {
               type="button"
               disabled={index === 0}
               onClick={() => setIndex(index - 1)}
-              className="rounded-[5px] border border-line2 bg-surface px-4 py-2 text-[13.5px]"
+              className="rounded-md border border-line2 bg-surface px-4 py-2 text-base"
             >
               ← Back
             </button>
@@ -234,11 +234,11 @@ export function Guide() {
                 style={{ width: `${((index + 1) / STEPS.length) * 100}%` }}
               />
             </div>
-            <span className="text-[12.5px] text-ink3">← → keys also work</span>
+            <span className="text-sm text-ink3">← → keys also work</span>
             {last ? (
               <Link
                 href="/"
-                className="rounded-[5px] border-[1.5px] border-ink bg-ink px-4 py-2 text-[13.5px] font-semibold text-surface"
+                className="rounded-md border-[1.5px] border-accent bg-accent px-4 py-2 text-base font-semibold text-on-accent"
               >
                 Open the board →
               </Link>
@@ -246,7 +246,7 @@ export function Guide() {
               <button
                 type="button"
                 onClick={() => setIndex(index + 1)}
-                className="rounded-[5px] border-[1.5px] border-ink bg-ink px-4 py-2 text-[13.5px] font-semibold text-surface"
+                className="rounded-md border-[1.5px] border-accent bg-accent px-4 py-2 text-base font-semibold text-on-accent"
               >
                 Next →
               </button>
@@ -267,13 +267,13 @@ function LedgerScene() {
     <div className="flex items-center gap-9">
       <div className="flex flex-col gap-2">
         <Caps>Ledger entries</Caps>
-        <div className="grid grid-cols-[repeat(16,10px)] gap-[5px]">
+        <div className="grid grid-cols-[repeat(16,10px)] gap-1">
           {Array.from({ length: 112 }, (_, i) => {
             const flagged = FLAGGED.has(i);
             return (
               <span
                 key={i}
-                className={`size-[10px] rounded-[2px] ${flagged ? "animate-pop" : "animate-fade-in"}`}
+                className={`size-2.5 rounded-xs ${flagged ? "animate-pop" : "animate-fade-in"}`}
                 style={{
                   ...delay(flagged ? 900 + (i % 7) * 70 : (i % 16) * 25 + Math.floor(i / 16) * 40),
                   background: flagged ? "var(--amber-fill)" : "var(--line2)",
@@ -282,7 +282,7 @@ function LedgerScene() {
             );
           })}
         </div>
-        <span className="animate-fade-in font-mono text-[12.5px] text-ink3" style={delay(700)}>
+        <span className="animate-fade-in font-mono text-sm text-ink3" style={delay(700)}>
           45,165 entries read
         </span>
       </div>
@@ -309,9 +309,9 @@ function LedgerScene() {
             className="flex animate-rise items-center gap-3 rounded border border-line bg-surface px-3 py-2"
             style={delay(1900 + i * 180)}
           >
-            <span className="font-mono text-sm font-semibold">{rank}</span>
+            <span className="font-mono text-base font-semibold">{rank}</span>
             <div className="flex min-w-0 flex-1 flex-col">
-              <span className="truncate text-[13.5px] font-semibold">{subject}</span>
+              <span className="truncate text-base font-semibold">{subject}</span>
               <span className="text-xs text-ink3">{scheme}</span>
             </div>
             <StateChip state={state} />
@@ -340,7 +340,7 @@ function StatesScene() {
           <div key={state} className="flex items-start gap-3">
             <div className="flex animate-pop flex-col items-center gap-1.5" style={delay(200 + i * 420)}>
               <StateChip state={state} large />
-              <span className="text-[11.5px] text-ink3">{who[i]}</span>
+              <span className="text-xs text-ink3">{who[i]}</span>
             </div>
             {i < path.length - 1 && <Arrow at={420 + i * 420} />}
           </div>
@@ -354,7 +354,7 @@ function StatesScene() {
         ].map(([state, note], i) => (
           <div key={state} className="flex animate-rise items-center gap-2.5" style={delay(2500 + i * 200)}>
             <StateChip state={state} />
-            <span className="text-[12.5px] text-ink3">{note}</span>
+            <span className="text-sm text-ink3">{note}</span>
           </div>
         ))}
       </div>
@@ -374,11 +374,11 @@ function AxesScene() {
     <div className="relative h-[250px] w-[640px]">
       <div className="absolute inset-y-0 left-0 w-px origin-bottom bg-line2" />
       <div className="absolute inset-x-0 bottom-0 h-px origin-left animate-grow bg-line2" />
-      <span className="absolute -bottom-7 left-1/2 -translate-x-1/2 animate-fade-in text-[12.5px] text-ink2" style={delay(500)}>
+      <span className="absolute -bottom-7 left-1/2 -translate-x-1/2 animate-fade-in text-sm text-ink2" style={delay(500)}>
         Evidence points → how sure
       </span>
       <span
-        className="absolute top-1/2 -left-9 -translate-y-1/2 rotate-180 animate-fade-in text-[12.5px] text-ink2 [writing-mode:vertical-rl]"
+        className="absolute top-1/2 -left-9 -translate-y-1/2 rotate-180 animate-fade-in text-sm text-ink2 [writing-mode:vertical-rl]"
         style={delay(500)}
       >
         Exposure → how serious
@@ -402,7 +402,7 @@ function Pips({ level, at, color = "var(--ink)" }: { level: number; at: number; 
   return (
     <span className="flex gap-0.5">
       {[1, 2, 3, 4].map((i) => (
-        <span key={i} className="size-[9px]" style={{ border: `1px solid ${color}` }}>
+        <span key={i} className="size-2.5" style={{ border: `1px solid ${color}` }}>
           {i <= level && (
             <span className="block size-full animate-pop" style={{ background: color, ...delay(at + i * 130) }} />
           )}
@@ -430,7 +430,7 @@ function EvidenceScene() {
           }}
         >
           <div
-            className="flex items-center gap-2 px-3 py-1 text-[11.5px] font-semibold uppercase tracking-wider"
+            className="flex items-center gap-2 px-3 py-1 text-xs font-semibold uppercase tracking-caps"
             style={
               solid
                 ? { background: "var(--ink)", color: "var(--surface)" }
@@ -443,9 +443,9 @@ function EvidenceScene() {
           <div className="flex items-center gap-3 px-3 py-2.5">
             <div className="flex w-[58px] flex-none flex-col gap-1">
               <Pips level={level} at={500 + i * 450} />
-              <span className="text-[11.5px] text-ink2">Level {level}</span>
+              <span className="text-xs text-ink2">Level {level}</span>
             </div>
-            <span className="text-[13.5px]">{summary}</span>
+            <span className="text-base">{summary}</span>
           </div>
         </div>
         </div>
@@ -458,21 +458,21 @@ function PeopleScene() {
   return (
     <div className="flex w-[660px] flex-col items-center">
       <div className="relative grid w-full grid-cols-2 gap-10">
-        <div className="flex animate-rise flex-col gap-1.5 rounded border-2 border-[var(--amber-fill)] bg-surface px-3.5 py-3" style={delay(200)}>
-          <span className="text-[14.5px] font-semibold">Dana Q. Mockford</span>
+        <div className="flex animate-rise flex-col gap-1.5 rounded border-2 border-amber-fill bg-surface px-3.5 py-3" style={delay(200)}>
+          <span className="text-base font-semibold">Dana Q. Mockford</span>
           <span className="text-xs text-ink3">Purchasing manager</span>
           <span className="self-start">
             <StateChip state="READY_FOR_REVIEW" />
           </span>
-          <span className="text-[13px]">approver of 11 entries · interested party</span>
+          <span className="text-sm">approver of 11 entries · interested party</span>
         </div>
         <div className="flex animate-rise flex-col gap-1.5 rounded border border-line bg-surface2 px-3.5 py-3 text-ink3" style={delay(450)}>
-          <span className="text-[14.5px] font-semibold">Robin X. Sampleton</span>
+          <span className="text-base font-semibold">Robin X. Sampleton</span>
           <span className="text-xs">Accounts payable specialist</span>
           <span className="self-start">
             <StateChip state="UNFLAGGED" />
           </span>
-          <span className="text-[13px]">preparer of 11 entries · preparer only</span>
+          <span className="text-sm">preparer of 11 entries · preparer only</span>
         </div>
         <svg width="660" height="60" viewBox="0 0 660 60" className="absolute top-full left-0" aria-hidden>
         <path
@@ -495,9 +495,9 @@ function PeopleScene() {
         />
         </svg>
       </div>
-      <div className="mt-[60px] flex animate-pop flex-col items-center gap-1 rounded-[3px] border-[1.5px] border-[var(--amber-fill)] bg-[var(--amber-fill)] px-4 py-2 text-[var(--on-amber)]" style={delay(1700)}>
-        <span className="text-[13.5px] font-semibold">Mockvale Supply Co</span>
-        <span className="text-[11.5px]">⚑ hidden link: supplier bank account matches employee</span>
+      <div className="mt-16 flex animate-pop flex-col items-center gap-1 rounded-sm border-[1.5px] border-amber-fill bg-amber-fill px-4 py-2 text-on-amber" style={delay(1700)}>
+        <span className="text-base font-semibold">Mockvale Supply Co</span>
+        <span className="text-xs">⚑ hidden link: supplier bank account matches employee</span>
       </div>
     </div>
   );
@@ -508,14 +508,14 @@ function BudgetScene() {
   return (
     <div className="flex flex-col items-center gap-7">
       <div className="flex animate-rise items-center gap-4 rounded-md border-[1.5px] border-ink px-5 py-3" style={delay(150)}>
-        <span className="font-mono text-6xl leading-none font-semibold tracking-[-.02em]">12</span>
+        <span className="font-mono text-6xl leading-none font-semibold tracking-tight">12</span>
         <div className="flex flex-col gap-1.5">
           <span className="text-xl font-medium">spent · floor 6 · cap 300</span>
           <div className="relative h-2 w-[300px] bg-line">
             <div className="absolute inset-y-0 left-0 w-[4%] origin-left animate-grow bg-ink" style={delay(700)} />
             <div className="absolute -inset-y-1 left-[2%] w-0.5 animate-fade-in bg-ink2" style={delay(1300)} />
           </div>
-          <span className="text-[12.5px] text-ink2">budget in entries · control requests 1 of 30</span>
+          <span className="text-sm text-ink2">budget in entries · control requests 1 of 30</span>
         </div>
       </div>
       <div className="flex items-center gap-1.5">
@@ -527,12 +527,12 @@ function BudgetScene() {
             }`}
             style={delay(1500 + i * 160)}
           >
-            <span className="font-mono text-[12.5px] font-semibold">{i + 1}</span>
-            <span className="text-[11.5px]">{label}</span>
+            <span className="font-mono text-sm font-semibold">{i + 1}</span>
+            <span className="text-xs">{label}</span>
           </span>
         ))}
       </div>
-      <span className="animate-fade-in text-[13px] text-ink3" style={delay(2800)}>
+      <span className="animate-fade-in text-sm text-ink3" style={delay(2800)}>
         Seven requests. A rejected request and a control request cost nothing here.
       </span>
     </div>
@@ -543,19 +543,19 @@ function ReviewScene() {
   return (
     <div className="flex w-[560px] flex-col rounded border-[1.5px] border-ink bg-surface">
       <div className="flex animate-fade-in items-center justify-between border-b border-line px-3 py-2">
-        <span className="text-sm font-semibold">
+        <span className="text-base font-semibold">
           <span className="font-mono">F-004</span> · against Dana Q. Mockford
         </span>
-        <span className="rounded-[3px] border border-green px-2 py-px text-xs font-semibold text-green">
+        <span className="rounded-sm border border-green px-2 py-px text-xs font-semibold text-green">
           Verification: passed
         </span>
       </div>
       <div className="flex flex-col gap-2.5 px-3 py-2.5">
         <div className="animate-rise border border-ink bg-surface2" style={delay(350)}>
-          <div className="bg-ink px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[.07em] text-surface">
+          <div className="bg-ink px-2.5 py-1 text-2xs font-semibold uppercase tracking-caps text-surface">
             Exactly what will be sent
           </div>
-          <dl className="grid grid-cols-[96px_1fr] gap-x-2.5 gap-y-1 px-2.5 py-2 text-[12.5px]">
+          <dl className="grid grid-cols-[96px_1fr] gap-x-2.5 gap-y-1 px-2.5 py-2 text-sm">
             {[
               ["Name", "Dana Q. Mockford"],
               ["Entry IDs", "GJ-2025-0021840, GJ-2025-0021877, GJ-2025-0021902"],
@@ -576,15 +576,15 @@ function ReviewScene() {
         <div className="relative h-[42px]">
           <div className="absolute inset-0 flex animate-fade-out items-center gap-2.5" style={delay(2700)}>
             <span
-              className="animate-ring rounded-[5px] border-[1.5px] border-ink bg-ink px-4 py-2 text-sm font-semibold text-surface"
+              className="animate-ring rounded-md border-[1.5px] border-accent bg-accent px-4 py-2 text-base font-semibold text-on-accent"
               style={delay(1500)}
             >
               Approve…
             </span>
-            <span className="rounded-[5px] border-[1.5px] border-ink px-4 py-2 text-sm font-semibold">Reject…</span>
+            <span className="rounded-md border-[1.5px] border-ink px-4 py-2 text-base font-semibold">Reject…</span>
           </div>
           <div
-            className="absolute inset-0 flex animate-rise items-center rounded border-[1.5px] border-orange bg-orange-bg px-3 text-[13.5px] font-semibold text-orange"
+            className="absolute inset-0 flex animate-rise items-center rounded border-[1.5px] border-orange bg-orange-bg px-3 text-base font-semibold text-orange"
             style={delay(3000)}
           >
             ▲ Approved for submission · in the tray, not sent
@@ -613,7 +613,7 @@ function AccuseScene() {
             <span className="font-mono text-lg font-semibold" style={{ color }}>
               {body}
             </span>
-            <span className="mt-auto text-[12.5px] text-pretty text-ink2">{note}</span>
+            <span className="mt-auto text-sm text-pretty text-ink2">{note}</span>
           </div>
           {i < stages.length - 1 && <Arrow at={650 + i * 650} />}
         </div>
@@ -627,19 +627,19 @@ function ReplayScene() {
   return (
     <div className="flex w-[640px] flex-col gap-5">
       <div className="flex items-center gap-1.5">
-        <span className="mr-2 text-[13.5px] font-semibold">Run feed</span>
+        <span className="mr-2 text-base font-semibold">Run feed</span>
         {ticks.map((label, i) => {
           const current = i === ticks.length - 1;
           return (
             <span
               key={i}
               className={`flex animate-pop items-center gap-1.5 rounded border-[1.5px] px-2.5 py-1 ${
-                current ? "border-ink bg-ink text-surface" : "border-line2"
+                current ? "border-accent bg-accent text-on-accent" : "border-line2"
               }`}
               style={delay(200 + i * 200)}
             >
-              <span className="font-mono text-[12.5px] font-semibold">{i + 1}</span>
-              <span className="text-[11.5px]">{label}</span>
+              <span className="font-mono text-sm font-semibold">{i + 1}</span>
+              <span className="text-xs">{label}</span>
             </span>
           );
         })}
@@ -647,21 +647,21 @@ function ReplayScene() {
       <div className="grid animate-rise grid-cols-[1.5fr_1fr_1fr] rounded border border-line2" style={delay(1800)}>
         <div className="flex flex-col gap-1 px-3.5 py-3">
           <Caps>Step 7 · request · H-021</Caps>
-          <span className="font-mono text-[12.5px] font-semibold">GJ-2025-0021877 · GJ-2025-0021902</span>
-          <span className="text-[13px] text-ink2">Top hypothesis; the entry serves 2 open hypotheses</span>
-          <span className="text-[13px] font-semibold">2 units charged</span>
+          <span className="font-mono text-sm font-semibold">GJ-2025-0021877 · GJ-2025-0021902</span>
+          <span className="text-sm text-ink2">Top hypothesis; the entry serves 2 open hypotheses</span>
+          <span className="text-sm font-semibold">2 units charged</span>
         </div>
         <div className="flex flex-col gap-1 border-l border-line px-3.5 py-3">
           <Caps>Field comparison</Caps>
-          <span className="text-[13px] font-semibold">supplier bank account</span>
-          <span className="animate-fade-in self-start bg-red-bg px-1 font-mono text-[12.5px] font-semibold text-red" style={delay(2500)}>
+          <span className="text-sm font-semibold">supplier bank account</span>
+          <span className="animate-fade-in self-start bg-red-bg px-1 font-mono text-sm font-semibold text-red" style={delay(2500)}>
             •••• 4471 = •••• 4471
           </span>
         </div>
         <div className="flex flex-col gap-1 border-l border-line px-3.5 py-3">
           <Caps>Evidence points</Caps>
-          <span className="font-mono text-2xl leading-[1.1] font-semibold">
-            <span className="text-[15px] font-normal text-ink3">12 → </span>
+          <span className="font-mono text-2xl leading-tight font-semibold">
+            <span className="text-md font-normal text-ink3">12 → </span>
             <span className="inline-block animate-pop" style={delay(3000)}>
               39
             </span>

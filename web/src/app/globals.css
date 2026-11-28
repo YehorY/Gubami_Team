@@ -1,60 +1,129 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f3f4f1;
+  /* Neutrals: one cool temperature from page to ink. */
+  --bg: #f3f5f8;
   --surface: #ffffff;
-  --surface2: #f8f8f6;
-  --ink: #15181c;
-  --ink2: #474d55;
-  --ink3: #69707a;
-  --line: #e2e4df;
-  --line2: #c9ccc6;
-  --red: #bf251c;
+  --surface2: #f8f9fb;
+  --paper: #fdfdfc;
+  --paper2: #eef0f4;
+  --ink: #0f1722;
+  --ink2: #3d4756;
+  --ink3: #5c6675;
+  --line: #e1e5eb;
+  --line2: #c3cad5;
+  /* Accent: what is selected or can be pressed. Ink stays for content. */
+  --accent: #1d4273;
+  --on-accent: #ffffff;
+  --sel: #e6edf7;
+  /* Status colours carry meaning and are never decoration. */
+  --red: #b42318;
   --on-red: #ffffff;
-  --red-bg: #fbecea;
-  --amber: #7d5200;
-  --amber-bg: #fdf6e2;
-  --amber-line: #c99a2e;
-  --amber-fill: #f0c02c;
+  --red-bg: #fdecea;
+  --amber: #7a4b00;
+  --amber-bg: #fef4d9;
+  --amber-line: #c8952a;
+  --amber-fill: #f2bd2c;
   --on-amber: #2b2000;
-  --orange: #b8500c;
-  --orange-bg: #fdefe2;
-  --green: #14694a;
-  --green-bg: #e9f5ee;
-  --sel: #e9edf3;
+  --orange: #b54708;
+  --on-orange: #ffffff;
+  --orange-bg: #fdeedf;
+  --green: #11694a;
+  --green-bg: #e7f5ee;
   --mark: #ffe9a3;
+  --scrim: rgb(15 23 34 / 0.5);
 }
 
 @theme inline {
-  --font-sans: var(--font-plex-sans), Helvetica, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-sans: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SF Mono", Menlo, monospace;
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface2: var(--surface2);
+  --color-paper: var(--paper);
+  --color-paper2: var(--paper2);
   --color-ink: var(--ink);
   --color-ink2: var(--ink2);
   --color-ink3: var(--ink3);
   --color-line: var(--line);
   --color-line2: var(--line2);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
   --color-red: var(--red);
   --color-on-red: var(--on-red);
   --color-red-bg: var(--red-bg);
   --color-amber: var(--amber);
+  --color-amber-fill: var(--amber-fill);
+  --color-on-amber: var(--on-amber);
   --color-orange: var(--orange);
+  --color-on-orange: var(--on-orange);
   --color-orange-bg: var(--orange-bg);
   --color-green: var(--green);
   --color-green-bg: var(--green-bg);
   --color-sel: var(--sel);
   --color-mark: var(--mark);
+  --color-scrim: var(--scrim);
+}
+
+/* Type scale. Every size sits on a 4px line grid, so rows of mixed sizes align.
+   2xs is for uppercase labels and glyphs only; running text starts at xs. */
+@theme {
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.25rem;
+  --text-md: 1rem;
+  --text-md--line-height: 1.5rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+  --text-2xl--letter-spacing: -0.015em;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-3xl--letter-spacing: -0.02em;
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 3.25rem;
+  --text-5xl--letter-spacing: -0.025em;
+  --text-6xl: 3.75rem;
+  --text-6xl--line-height: 4rem;
+  --text-6xl--letter-spacing: -0.025em;
+  --tracking-caps: 0.06em;
+  --shadow-sheet: 0 1px 3px rgb(15 23 34 / 0.12);
+  --shadow-popover: 0 8px 24px rgb(15 23 34 / 0.14);
+  --shadow-dialog: 0 24px 64px rgb(15 23 34 / 0.32);
 }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-size: 14px;
-  line-height: 1.35;
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
   font-variant-numeric: tabular-nums;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+}
+
+/* Identifiers and amounts: no ligatures, and a zero that cannot be read as an O. */
+.font-mono {
+  font-variant-ligatures: none;
+  font-feature-settings: "zero";
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 button {
@@ -64,7 +133,7 @@ button {
 
 button:disabled {
   cursor: not-allowed;
-  opacity: 0.35;
+  opacity: 0.4;
 }
 
 /* Guide animations. Each plays once when a step is shown. */
