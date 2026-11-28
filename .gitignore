@@ -2,9 +2,14 @@ docs/
 data/*
 !data/practice/
 .env
+.env*
+!.env.example
 data/practice/db/
 .venv/
 __pycache__/
 out/
 data/*/state/clickhouse_queries.jsonl*
 data/*/state/clickhouse_stats.json
+# task 31: the auditor's decisions and research lookups stay local
+approvals*.jsonl
+research_lookups.jsonl

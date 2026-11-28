@@ -651,13 +651,21 @@ def query_key(query: str) -> str:
     return _sha256(" ".join(query.casefold().split()))
 
 
+def _web_url(url: str) -> bool:
+    """An http(s) URL with a host: a `javascript:` or `data:` link from a search result never reaches a page."""
+    parsed = urlparse(url)
+    return parsed.scheme in ("http", "https") and bool(parsed.netloc)
+
+
 def _domain_excluded(url: str, excluded: Iterable[str]) -> bool:
+    if not _web_url(url):
+        return True  # task 31: not a web page, so never a source
     domain = _domain(url)
     return any(domain == d or domain.endswith("." + d) for d in excluded)
 
 
 def good_sources(urls: Iterable[str]) -> list[str]:
-    """URLs without the EXCLUDED_DOMAINS, order kept."""
+    """http(s) URLs without the EXCLUDED_DOMAINS, order kept."""
     return [u for u in urls if not _domain_excluded(u, EXCLUDED_DOMAINS)]
 
 
