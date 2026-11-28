@@ -429,3 +429,112 @@ def test_anti_cascade_loop_stops_on_dry_rounds_and_respects_global_cap(run, monk
     summary2 = json.loads((loop_run2.path / "loop.summary.json").read_text())
     assert summary2["stop_reason"] == "dry_rounds_limit"
     assert len(history2) == 3  # round 1 baseline + 2 consecutive dry rounds -> immediate halt
+
+
+def test_three_component_gate_blocks_override_decoy_without_contradiction(tmp_path, monkeypatch):
+    """Without an oracle, an approver who overrode a control (e.g. duplicate check) on a payment with NO
+    documentary contradiction (money went to the supplier's master account) must NOT pass into READY_FOR_REVIEW."""
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    monkeypatch.delenv("AUDIT_CLUE_ENV_FILE", raising=False)
+    case = tmp_path / "practice"
+    (case / "raw").mkdir(parents=True)
+    ledger = (
+        "Entry number,Line,Line ID,Parent line ID,Posting date,Source,Document number,Memo,Account,Debit,Credit,"
+        "Preparer,Approver,Status,Company,Company code,Preparer ID,Approver ID\n"
+        "E81,1,L-801,L-801,04/01/2025,Accounts Payable,E81,Known Supplier Co inv 5001,OFFICE 001,900.00,,"
+        "Ann Clerk,Bob Controller,posted,Example Co,EX1,p-001,p-002\n"
+        "E81,2,L-802,L-802,04/01/2025,Accounts Payable,E81,Known Supplier Co inv 5001,AP 001,,900.00,"
+        "Ann Clerk,Bob Controller,posted,Example Co,EX1,p-001,p-002\n"
+        "E82,1,L-803,L-803,04/03/2025,Accounts Payable,E82,Known Supplier Co inv 5002,OFFICE 001,900.00,,"
+        "Ann Clerk,Bob Controller,posted,Example Co,EX1,p-001,p-002\n"
+        "E82,2,L-804,L-804,04/03/2025,Accounts Payable,E82,Known Supplier Co inv 5002,AP 001,,900.00,"
+        "Ann Clerk,Bob Controller,posted,Example Co,EX1,p-001,p-002\n"
+    )
+    with gzip.open(case / "raw" / "ledger.csv.gz", "wb") as dst:
+        dst.write(ledger.encode("utf-8"))
+    shutil.copytree(S2 / "records", case / "records")
+    (case / "state").mkdir()
+    (case / "documents").mkdir()
+    # Held document names p-002 in Duplicate check overridden by, but NO off_master_account / interest_links / contradiction
+    (case / "state" / "pbc.jsonl").write_text(
+        json.dumps({"entry_ids": ["E81"], "units": 1, "documents": [
+            {"document_id": "doc-ov1", "filename": "ap_voucher-81.html", "content_type": "text/html"}
+        ], "unavailable": []}) + "\n",
+        encoding="utf-8",
+    )
+    (case / "documents" / "doc-ov1__ap_voucher-81.html").write_text(
+        "<html><body><div class='fx'>"
+        "<div class='cell'><div class='lb'>Supplier</div><div class='vl'>Known Supplier Co</div></div>"
+        "<div class='cell'><div class='lb'>Duplicate check overridden by</div><div class='vl'>Bob Controller (p-002)</div></div>"
+        "</div></body></html>",
+        encoding="utf-8",
+    )
+    cfg = load_case_config("practice", S2 / "case.toml")
+    run_pipeline("practice", cfg=cfg)
+    got = {f["finding_id"]: f for f in query("SELECT finding_id, basis, components, state, failed_checks FROM findings")}
+    f = got["counterparty:known supplier co|p-002"]
+    assert f["basis"] == ["approver_with_control_breach"]
+    assert f["components"] == []
+    assert f["state"] == "SUSPICION"
+    assert any(fc.startswith("gate missing component(s):") for fc in f["failed_checks"])
+
+
+def test_three_component_gate_strong_candidate_promoted_by_gemini_knowledge(tmp_path, monkeypatch):
+    """Contradiction + benefit without knowledge -> STRONG_CANDIDATE; adding a verified Gemini admission -> READY_FOR_REVIEW."""
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    monkeypatch.delenv("AUDIT_CLUE_ENV_FILE", raising=False)
+    case = tmp_path / "practice"
+    (case / "raw").mkdir(parents=True)
+    # Single flagged wire to unregistered payee, requested by p-002 with short PO terms (contradiction + benefit, 1 entry -> no repeat knowledge yet)
+    ledger = (
+        "Entry number,Line,Line ID,Parent line ID,Posting date,Source,Document number,Memo,Account,Debit,Credit,"
+        "Preparer,Approver,Status,Company,Company code,Preparer ID,Approver ID\n"
+        "E95,1,L-951,L-951,05/10/2025,General,E95,Wire payment - Shadow Agency per agreement,OFFICE 001,1500.00,,"
+        "Ann Clerk,Bob Controller,posted,Example Co,EX1,p-001,p-002\n"
+        "E95,2,L-952,L-952,05/10/2025,General,E95,Wire payment - Shadow Agency per agreement,CASH 001,,1500.00,"
+        "Ann Clerk,Bob Controller,posted,Example Co,EX1,p-001,p-002\n"
+    )
+    with gzip.open(case / "raw" / "ledger.csv.gz", "wb") as dst:
+        dst.write(ledger.encode("utf-8"))
+    shutil.copytree(S2 / "records", case / "records")
+    (case / "state").mkdir()
+    (case / "documents").mkdir()
+    (case / "state" / "pbc.jsonl").write_text(
+        json.dumps({"entry_ids": ["E95"], "units": 1, "documents": [
+            {"document_id": "doc-po95", "filename": "purchase_order-95.html", "content_type": "text/html"},
+            {"document_id": "doc-inv95", "filename": "supplier_invoice-95.html", "content_type": "text/html"},
+        ], "unavailable": []}) + "\n",
+        encoding="utf-8",
+    )
+    (case / "documents" / "doc-po95__purchase_order-95.html").write_text(
+        "<html><body><div class='fx'>"
+        "<div class='cell'><div class='lb'>Requested by</div><div class='vl'>Bob Controller (p-002)</div></div>"
+        "<div class='cell'><div class='lb'>Payment terms</div><div class='vl'>5 days</div></div>"
+        "</div></body></html>",
+        encoding="utf-8",
+    )
+    (case / "documents" / "doc-inv95__supplier_invoice-95.html").write_text(
+        "<html><body><div class='fx'>"
+        "<div class='cell'><div class='lb'>Payment terms</div><div class='vl'>30 days</div></div>"
+        "</div></body></html>",
+        encoding="utf-8",
+    )
+    cfg = load_case_config("practice", S2 / "case.toml")
+    run_pipeline("practice", cfg=cfg)
+    f = query("SELECT components, state FROM findings WHERE finding_id = 'counterparty:shadow agency|p-002'")[0]
+    assert f["components"] == ["contradiction", "benefit_or_motive"]
+    assert f["state"] == "STRONG_CANDIDATE"
+
+    # Now inject a verified Gemini admission signal naming p-002 and rerun S7 -> promoted to READY_FOR_REVIEW
+    db = open_db("practice")
+    try:
+        db.query(
+            "INSERT INTO message_signals VALUES ('doc-po95', 'E95', 0, 'admission', 'I set 5 day terms myself', "
+            "['Bob Controller (p-002)'], 'test-model')"
+        )
+    finally:
+        db.close()
+    run_pipeline("practice", ("S7",), cfg=cfg)
+    f2 = query("SELECT components, state FROM findings WHERE finding_id = 'counterparty:shadow agency|p-002'")[0]
+    assert f2["components"] == ["contradiction", "benefit_or_motive", "knowledge"]
+    assert f2["state"] == "READY_FOR_REVIEW"

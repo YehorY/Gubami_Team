@@ -139,9 +139,13 @@ def _lifecycle_states(
                 held_by_subject[hyp_to_subj[hid]].add(en)
 
     ready_hyps: set[str] = set()
+    strong_hyps: set[str] = set()
     if table_exists(db, "findings"):
-        ready_hyps = {r["hypothesis_id"] for r in rows(
-            db, "SELECT DISTINCT hypothesis_id FROM findings WHERE state IN ('READY_FOR_REVIEW', 'ALREADY_FOUND')")}
+        for r in rows(db, "SELECT DISTINCT hypothesis_id, state FROM findings WHERE state IN ('READY_FOR_REVIEW', 'ALREADY_FOUND', 'STRONG_CANDIDATE')"):
+            if r["state"] in ("READY_FOR_REVIEW", "ALREADY_FOUND"):
+                ready_hyps.add(r["hypothesis_id"])
+            else:
+                strong_hyps.add(r["hypothesis_id"])
 
     doc_max_level: dict[str, int] = defaultdict(int)
     gap_hyps: set[str] = set()
@@ -166,8 +170,8 @@ def _lifecycle_states(
         elif n_subj == 0:
             states[hid] = "OPEN"
         else:
-            # Actionable gap: held document showed a level-2 signal needing confirmation or an unavailable doc gap
-            has_gap = (doc_max_level[hid] == 2) or (hid in gap_hyps)
+            # Actionable gap: STRONG_CANDIDATE (contradiction + benefit, missing knowledge) or L2 doc fact / unavailable doc gap
+            has_gap = (hid in strong_hyps) or (doc_max_level[hid] == 2) or (hid in gap_hyps)
             if has_gap and n_subj < max_with_gap:
                 states[hid] = "GAP_OPEN"
             elif n_subj >= max_per_subject:

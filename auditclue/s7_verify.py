@@ -25,6 +25,7 @@ independent sources including a document, there is no unresolved counter-evidenc
 the accusation payload fits the API schema. Passing findings are READY_FOR_REVIEW; nothing is sent here.
 """
 
+import re
 from collections import defaultdict
 
 from chdb import session as chs
@@ -38,6 +39,25 @@ from auditclue.sql import quote, rows, table_exists
 OUTPUT_TABLES = ("evidence", "findings")
 LEVEL_POINTS = {1: 1, 2: 3, 3: 9}
 CAPS = {1: 2, 2: 6}
+PERSON_ID_RE = re.compile(r"\bp-\d+\b")
+# Document evidence fields that establish an objective documentary contradiction (not merely a routine workflow role)
+CONTRADICTION_FIELDS = {
+    "account", "address", "registry", "off_master_account", "claim_above_receipt",
+    "price_above_standard", "short_po_terms", "no_manager", "no_time_record", "self-acceptance",
+}
+# Ledger rules that themselves establish an objective factual contradiction (ghost payroll after final pay / fixed anomaly)
+CONTRADICTION_RULES = {"payroll_after_final_pay", "payroll_fixed_above_norm"}
+KNOWLEDGE_MSG_LABELS = {"admission", "bypass_instruction", "concealment", "personal_benefit"}
+ACTIVE_ARRANGEMENT_ROLES = {
+    "doc:Account entered on that payment by",
+    "doc:Beneficiary account keyed manually by",
+    "doc:Duplicate check overridden by",
+    "doc:Supplier onboarded by",
+    "doc:Requested by",
+    "doc:Accepted by",
+    "doc:Changed by",
+    "doc:HR actions on the employee record:Approved by",
+}
 
 
 def _arr(values) -> str:
@@ -121,7 +141,14 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
     redirected = defaultdict(set)  # person P -> staff Q who holds P's account
     links = rows(db, "SELECT person_id, person_name, subject_key, subject_name, link_type, value, household, payee_document, "
                      "person_document, entry_number FROM interest_links")
-    shares_home = {(l["person_id"], l["subject_key"]) for l in links if l["link_type"] == "address"}
+    shares_home = set()
+    for l in links:
+        if l["link_type"] == "address":
+            shares_home.add((l["person_id"], l["subject_key"]))
+            q_addr = staff_by_key.get(l["subject_key"])
+            if q_addr and l["person_id"] in persons:
+                p_key = " ".join(persons[l["person_id"]]["name"].lower().split())
+                shares_home.add((q_addr, p_key))
     for link in links:
         p, s = link["person_id"], link["subject_key"]
         how = {"account": "shares bank account", "address": "shares address", "registry": "appears in the company registry of"}[link["link_type"]]
@@ -136,7 +163,20 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
                         add(h, q, "counter", "document", 0, f"{link['subject_name']} ({q}) holds {who}'s pay account and shares "
                             f"{who}'s address: likely a household member or partner", link["entry_number"], link["payee_document"], "household")
             continue
-        if q and q != p:  # the payee is another employee: P's payments go to Q
+        if q and q != p:  # the payee is another employee: P's payments go to Q (or if household=1, Q's pay goes to P's household!)
+            if link["household"] and link["link_type"] == "account":
+                # 2-hop household routing: employee Q's payroll goes into an account held by employee P's household!
+                for h in (f"person:{q}", f"person:{p}"):
+                    if h in hyps:
+                        add(h, p, "supporting", "document", 3,
+                            f"pay for {link['subject_name']} ({q}) goes to account {link['value']}, held by a household member of {link['person_name']} ({p})",
+                            link["entry_number"], link["payee_document"] or link["person_document"], "account")
+                        roles[(h, p)].add("interested_party")
+                        add(h, q, "counter", "document", 3,
+                            f"{link['subject_name']} ({q}): pay goes to a household account of {link['person_name']} ({p})",
+                            link["entry_number"], link["payee_document"] or link["person_document"], "account")
+                        redirected[q].add(p)
+                continue
             for h in (f"person:{p}", f"person:{q}"):
                 if h in hyps:
                     what = (f"pay for {who} goes to account {link['value']}, held by {link['subject_name']} ({q})"
@@ -199,10 +239,14 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
             add(h, g["person_id"], "supporting", "document" if doc else "history", 2,
                 f"{who} ({g['person_id']}) is the common actor of {g['scheme']}: {g['why']} (actor pattern)", field="common_actor")
 
-    # 3. Gemini message signals: context only
+    # 3. Gemini message signals: exact-quote context (never adds points; feeds `knowledge` / `benefit_or_motive` in the 3-component gate)
     for m in rows(db, "SELECT document_id, entry_number, row, label, quote, persons FROM message_signals"):
+        pids = sorted({pid for text in (m.get("persons") or []) for pid in PERSON_ID_RE.findall(str(text))})
+        targets = pids or [""]
         for h in entry_hyps.get(m["entry_number"], ()):
-            add(h, "", "supporting", "document", 0, f"message ({m['label']}): \"{m['quote']}\"", m["entry_number"], m["document_id"], f"message {m['row']}")
+            for pid in targets:
+                add(h, pid, "supporting", "document", 0, f"message ({m['label']}): \"{m['quote']}\"",
+                    m["entry_number"], m["document_id"], f"message:{m['label']}")
 
     # 4. Declared interests and unavailable documents
     for h, hyp in hyps.items():
@@ -261,6 +305,48 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
         whole = is_subject or "interested_party" in rs or "common_actor" in basis
         own_entries = [e for e in entries if whole or e in person_entries[p] or e in doc_entries[(h, p)]]
         tx = sorted(own_entries, key=lambda e: (e not in docs_by_entry, -amounts.get(e, 0.0), e))[:max_tx]
+
+        # 3-component oracle-free gate (prevents false positives on decoys when API gives no feedback):
+        #   1. contradiction: objective documentary contradiction (not merely a workflow/override role alone)
+        #   2. benefit_or_motive: own/household benefit, orchestrated scheme, or documented arrangement with contradiction
+        #   3. knowledge: verified message quote, undeclared personal/household interest, self-acceptance,
+        #      repeated contradiction, or direct authoring of the contradicted record
+        doc_fields_here = {e["field"] for e in support if e["source"] == "document"}
+        msg_labels_here = {e["field"].split(":", 1)[1] for e in support if e["field"].startswith("message:")}
+        has_contradiction = (
+            bool(doc_fields_here & CONTRADICTION_FIELDS)
+            or bool(msg_labels_here & {"admission", "concealment"})
+            or ("common_actor" in basis and bool(rules_on_h & CONTRADICTION_RULES))
+        )
+        has_benefit = (
+            ("interested_party" in basis)
+            or ("common_actor" in basis)
+            or ("beneficiary" in basis and has_contradiction)
+            or (bool({"requester", "acceptor", "onboarded_supplier"} & set(basis)) and has_contradiction)
+            or ("approver_with_control_breach" in basis and has_contradiction)
+            or ("personal_benefit" in msg_labels_here)
+        )
+        min_repeat = int(params.get("min_repeat_entries", 2))
+        has_knowledge = (
+            bool(msg_labels_here & KNOWLEDGE_MSG_LABELS)
+            or ("interested_party" in basis)
+            or ("common_actor" in basis)
+            or ("self-acceptance" in doc_fields_here)
+            or ("claim_above_receipt" in doc_fields_here and "beneficiary" in basis)
+            or (len(doc_fields_here & CONTRADICTION_FIELDS) >= 2)
+            or (bool(rs & ACTIVE_ARRANGEMENT_ROLES) and has_contradiction and len(own_entries) >= min_repeat)
+        )
+        components = [
+            name for name, ok in (
+                ("contradiction", has_contradiction),
+                ("benefit_or_motive", has_benefit),
+                ("knowledge", has_knowledge),
+            ) if ok
+        ]
+        missing_components = [
+            name for name in ("contradiction", "benefit_or_motive", "knowledge") if name not in components
+        ]
+
         person = persons[p]
         reasoning = _reasoning(person, p, hyp, basis, support, counter, documents)
 
@@ -271,6 +357,8 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
             failed.append("no document evidence (level 1+) yet")
         if len(sources) < 2:
             failed.append(f"evidence from one source only ({', '.join(sources) or 'none'})")
+        if basis and "document" in sources and missing_components:
+            failed.append("gate missing component(s): " + ", ".join(missing_components))
         if counter:
             failed.append("unresolved counter-evidence: " + "; ".join(c["summary"] for c in counter)[:300])
         if not tx:
@@ -278,7 +366,12 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
         if not 50 <= len(reasoning) <= 4000:
             failed.append(f"reasoning length {len(reasoning)} outside 50-4000")
         answered = feedback.get(p, [])
-        state = "READY_FOR_REVIEW" if not failed else "SUSPICION"
+        if not failed:
+            state = "READY_FOR_REVIEW"
+        elif basis and has_contradiction and has_benefit and not counter:
+            state = "STRONG_CANDIDATE"
+        else:
+            state = "SUSPICION"
         if any(a.get("correct") for a in answered):
             failed.append("practice feedback: already found (an accusation of this person was correct)")
             state = "ALREADY_FOUND"
@@ -289,7 +382,7 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
                 state = "SHOWN_WRONG"
         findings.append({
             "finding_id": f"{h}|{p}", "hypothesis_id": h, "person_id": p, "name": person["name"], "title": person["title"],
-            "roles": sorted(rs), "basis": basis, "points": points, "sources": sources,
+            "roles": sorted(rs), "basis": basis, "components": components, "points": points, "sources": sources,
             "verification_status": "passed" if not failed else "failed", "failed_checks": failed,
             "state": state,
             "transaction_ids": tx, "document_ids": documents, "reasoning": reasoning,
@@ -317,9 +410,10 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
     )
     db.query(
         "CREATE TABLE findings (finding_id String, hypothesis_id String, person_id String, name String, title String, "
-        "roles Array(String), basis Array(String), points UInt32, sources Array(String), verification_status LowCardinality(String), "
-        "failed_checks Array(String), state LowCardinality(String), transaction_ids Array(String), document_ids Array(String), "
-        "reasoning String, exposure Float64) ENGINE = MergeTree ORDER BY finding_id"
+        "roles Array(String), basis Array(String), components Array(String), points UInt32, sources Array(String), "
+        "verification_status LowCardinality(String), failed_checks Array(String), state LowCardinality(String), "
+        "transaction_ids Array(String), document_ids Array(String), reasoning String, exposure Float64) "
+        "ENGINE = MergeTree ORDER BY finding_id"
     )
     if evidence:
         db.query("INSERT INTO evidence VALUES " + ", ".join(
@@ -328,11 +422,12 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
     if findings:
         db.query("INSERT INTO findings VALUES " + ", ".join(
             f"({quote(f['finding_id'])}, {quote(f['hypothesis_id'])}, {quote(f['person_id'])}, {quote(f['name'])}, {quote(f['title'])}, "
-            f"{_arr(f['roles'])}, {_arr(f['basis'])}, {f['points']}, {_arr(f['sources'])}, {quote(f['verification_status'])}, "
-            f"{_arr(f['failed_checks'])}, {quote(f['state'])}, {_arr(f['transaction_ids'])}, {_arr(f['document_ids'])}, "
-            f"{quote(f['reasoning'])}, {f['exposure']!r})" for f in findings))
+            f"{_arr(f['roles'])}, {_arr(f['basis'])}, {_arr(f['components'])}, {f['points']}, {_arr(f['sources'])}, "
+            f"{quote(f['verification_status'])}, {_arr(f['failed_checks'])}, {quote(f['state'])}, "
+            f"{_arr(f['transaction_ids'])}, {_arr(f['document_ids'])}, {quote(f['reasoning'])}, {f['exposure']!r})" for f in findings))
 
     ready = [f for f in findings if f["state"] == "READY_FOR_REVIEW"]
+    strong = [f for f in findings if f["state"] == "STRONG_CANDIDATE"]
     held_ids = {d for ds in docs_by_entry.values() for d in ds}
     foreign = [f["finding_id"] for f in ready if not set(f["document_ids"]) <= held_ids]
     checks.error("cited_documents_are_ours", not foreign, f"{len(foreign)} findings cite documents not in our PBC log", foreign)
@@ -347,10 +442,13 @@ def verify(db: chs.Session, cfg: CaseConfig, dataset: str = "practice") -> dict:
             "findings": len(findings),
             "ready_for_review": len(ready),
             "ready_persons": sorted({f["person_id"] for f in ready}),
+            "strong_candidates": len(strong),
+            "strong_persons": sorted({f["person_id"] for f in strong}),
             "hypotheses_with_findings": len(covered),
             "failed_checks": _count_failures(findings),
             "feedback": _evaluate(findings, feedback, persons),
-            "ready": [{k: f[k] for k in ("finding_id", "name", "basis", "points", "sources", "transaction_ids", "document_ids")} for f in ready],
+            "ready": [{k: f[k] for k in ("finding_id", "name", "basis", "components", "points", "sources", "transaction_ids", "document_ids")} for f in ready],
+            "strong": [{k: f[k] for k in ("finding_id", "name", "basis", "components", "points", "failed_checks")} for f in strong],
             "payloads": _payloads(ready, max_tx, max_docs),
         },
     }

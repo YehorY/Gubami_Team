@@ -216,9 +216,33 @@ def _build_interest_links(db: chs.Session, cfg: CaseConfig) -> None:
         "p.person_id AS person_id, p.name AS person_name, toUInt8(l.party = 'household') AS household "
         f"FROM doc_links AS l INNER JOIN persons AS p ON {norm('p.name')} = l.name_key WHERE l.party IN ('staff', 'household')"
     )
+    # 2-hop household account link: an external account_holder who lives at employee P's address or is P's
+    # recorded household contact holds an account belonging to P's household.
+    holder_accounts = (
+        "SELECT a.document_id AS document_id, a.value AS value, a.value_key AS value_key, "
+        "a.name_key AS holder_key, addr.value_key AS addr_key "
+        "FROM doc_links AS a LEFT JOIN doc_links AS addr ON addr.document_id = a.document_id "
+        "AND addr.kind = 'account_holder' AND addr.link_type = 'address' AND addr.party = 'staff' "
+        "WHERE a.kind = 'account_holder' AND a.link_type = 'account' AND a.party = 'payee'"
+    )
+    household_accounts = (
+        "SELECT ha.document_id AS document_id, 'account' AS link_type, ha.value AS value, ha.value_key AS value_key, "
+        "s.person_id AS person_id, s.person_name AS person_name, toUInt8(1) AS household "
+        f"FROM ({holder_accounts}) AS ha INNER JOIN ({staff}) AS s "
+        "ON s.link_type = 'address' AND ha.addr_key != '' AND ha.addr_key = s.value_key "
+        f"WHERE ha.holder_key != {norm('s.person_name')} "
+        "UNION ALL "
+        "SELECT ha.document_id, 'account', ha.value, ha.value_key, hc.person_id, p.name, toUInt8(1) "
+        f"FROM ({holder_accounts}) AS ha INNER JOIN ({household_contacts}) AS hc ON hc.contact_key = ha.holder_key "
+        "INNER JOIN persons AS p ON p.person_id = hc.person_id"
+    )
+    staff_all = f"{staff} UNION ALL {household_accounts}"
     payee = (
         "SELECT document_id, entry_number, link_type, value_key, name AS subject_name, name_key AS subject_key "
-        "FROM doc_links WHERE party = 'payee'"
+        "FROM doc_links WHERE party = 'payee' "
+        "UNION ALL "
+        "SELECT document_id, entry_number, link_type, value_key, name AS subject_name, name_key AS subject_key "
+        "FROM doc_links WHERE kind = 'personnel_file' AND link_type = 'account' AND party = 'staff'"
     )
     registry = (
         "SELECT '' AS person_id, '' AS person_name, '' AS subject_key, '' AS subject_name, '' AS link_type, '' AS value, "
@@ -248,7 +272,7 @@ def _build_interest_links(db: chs.Session, cfg: CaseConfig) -> None:
         f"  SELECT s.person_id AS person_id, s.person_name AS person_name, y.subject_key AS subject_key, y.subject_name AS subject_name, "
         "  s.link_type AS link_type, s.value AS value, s.household AS household, y.document_id AS payee_document, "
         "  y.entry_number AS entry_number, s.document_id AS person_document "
-        f"  FROM ({staff}) AS s INNER JOIN ({payee}) AS y ON s.link_type = y.link_type AND s.value_key = y.value_key "
+        f"  FROM ({staff_all}) AS s INNER JOIN ({payee}) AS y ON s.link_type = y.link_type AND s.value_key = y.value_key "
         f"  WHERE y.subject_key != {norm('s.person_name')} "
         f"  UNION ALL {registry}) "
         "SELECT person_id, any(person_name) AS person_name, subject_key, any(subject_name) AS subject_name, link_type, "
