@@ -1188,3 +1188,23 @@ def test_resolve_with_two_open_intents_never_reopens_a_charged_one(monkeypatch, 
     assert api.pbc_calls() == []  # neither is ever re-sent (conservative: local over-counts by one)
     assert final.units_used() == 3
     assert final.last_logged_server_total() == 2  # the real total once nothing is left open
+
+
+def test_held_index_follows_every_log_change(data_dir):
+    """Task 45: `held`/`documents_for` use an index of the log; it is rebuilt after this process appends and after
+    a re-read sees another process's line, and answers exactly as the linear scan did."""
+    api = FakeApi()
+    gw = gateway(api)
+    other = gateway(api)
+    assert not gw.held("GJ-1") and gw.documents_for("GJ-1") == []
+    gw.request(["GJ-1"])  # this process appends: seen at once
+    assert gw.held("GJ-1") and len(gw.documents_for("GJ-1")) == 2
+    other.request(["GJ-2"])  # another process appends: re-read under the lock before deciding
+    assert not gw.held("GJ-2")  # as before: the in-memory log is the state until the next re-read
+    gw.request(["GJ-2"])
+    assert gw.held("GJ-2") and api.pbc_calls() == [["GJ-1"], ["GJ-2"]]
+    for entry_id in ("GJ-1", "GJ-2", "GJ-3", "GJ"):
+        assert gw.held(entry_id) == any(entry_id in e["entry_ids"] for e in gw._log)
+    gw._log[0]["entry_ids"] = "GJ-1"  # not a list (hand-edited): the old scan, substring semantics and all
+    gw._log.append(dict(gw._log[0]))
+    assert gw.held("GJ") and gw.held("GJ-1")

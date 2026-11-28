@@ -158,10 +158,18 @@ def _peer_share(peer_lists: list[tuple[list[float], int]], level: float) -> floa
 
 
 def _max_repeat(c: "_Claimant", kind: str) -> tuple[int, float]:
+    # Memoised per claimant and kind (task 45: every peer's was recounted for every claimant); keyed on the list
+    # `amounts(kind)` returns, which is replaced whenever the claims change (see `_Claimant.amounts`).
+    amounts = c.amounts(kind)
+    memo = c._amounts.get(("repeat", kind))
+    if memo is not None and memo[0] is amounts:
+        return memo[1]
     counts: dict[float, int] = {}
-    for a in c.amounts(kind):
+    for a in amounts:
         counts[a] = counts.get(a, 0) + 1
-    return max(((n, a) for a, n in counts.items()), default=(0, 0.0))
+    best = max(((n, a) for a, n in counts.items()), default=(0, 0.0))
+    c._amounts[("repeat", kind)] = (amounts, best)
+    return best
 
 
 def _repeat_profile(c: "_Claimant", peers: list, kinds: list[str]) -> dict | None:
@@ -182,9 +190,19 @@ class _Claimant:
     def __init__(self, no):
         self.no, self.claims, self.repayments = no, [], 0
         self.person_id = self.name = self.title = ""
+        self._amounts: dict = {}  # kind -> (claims count, sorted amounts); ("repeat", kind) -> see _max_repeat
 
     def amounts(self, kind: str) -> list[float]:
-        return sorted(c["a"] for c in self.claims if kind == "all" or (kind == "whole") == c["whole"])
+        """The claimant's sorted claim amounts of one kind. Memoised (task 45: every peer list was re-sorted for
+        every claimant of the title); callers only read the list. Invalidation: claims are only appended while
+        `_analyse` collects the rows, before the first call; the memo is keyed on the number of claims as well,
+        so a later append recomputes."""
+        memo = self._amounts.get(kind)
+        if memo is None or memo[0] != len(self.claims):
+            memo = (len(self.claims),
+                    sorted(c["a"] for c in self.claims if kind == "all" or (kind == "whole") == c["whole"]))
+            self._amounts[kind] = memo
+        return memo[1]
 
 
 def _analyse(rows: list[dict], levels_fixed: list[float]) -> tuple[list[dict], dict]:
@@ -241,11 +259,12 @@ def _analyse(rows: list[dict], levels_fixed: list[float]) -> tuple[list[dict], d
                 k = _band(own, level)
                 if k < MIN_BAND:
                     continue
-                share = max(_peer_share(peer_lists, level), 1 / max(peer_total, 1))
+                peer_share = _peer_share(peer_lists, level)  # a pure function: computed once, used twice
+                share = max(peer_share, 1 / max(peer_total, 1))
                 expected = n * share
                 p = min(1.0, chance(k, expected) * len(levels))
                 cand = {"kind": kind, "level": level, "k": k, "expected": expected, "chance": p,
-                        "authority": level in levels_fixed, "peer_share": _peer_share(peer_lists, level)}
+                        "authority": level in levels_fixed, "peer_share": peer_share}
                 if best is None or _better(cand, best):
                     best = cand
         if best is None or best["chance"] >= SIGNIFICANT:

@@ -245,13 +245,39 @@ class PbcGateway:
     def units_used(self) -> int:
         return sum(entry["units"] for entry in self._log)
 
+    def _entry_index(self) -> dict[str, list[int]] | None:
+        """Task 45: entry ID -> positions (in log order) of the log lines that list it; None when some line's
+        `entry_ids` is not a plain list of strings (then callers scan the log as before).
+
+        Cache invalidation: the index covers `self._log` as it was at a given (list identity, length). `_load`
+        (every re-read of the file, which `request` and `_locked` do under the flock before deciding anything)
+        replaces the list, and `_append_log` appends to it; either changes the key, so the next call rebuilds. An
+        append by another process is seen exactly when the list itself sees it: at the next `_load`, as before."""
+        key = (id(self._log), len(self._log))
+        if getattr(self, "_index_key", None) != key or getattr(self, "_index_log", None) is not self._log:
+            index: dict[str, list[int]] | None = {}
+            for position, entry in enumerate(self._log):
+                ids = entry.get("entry_ids") if type(entry) is dict else None
+                if type(ids) is not list or any(type(e) is not str for e in ids):
+                    index = None
+                    break
+                for e in dict.fromkeys(ids):
+                    index.setdefault(e, []).append(position)
+            self._index, self._index_key, self._index_log = index, key, self._log
+        return self._index
+
     def held(self, entry_id: str) -> bool:
+        index = self._entry_index() if type(entry_id) is str else None
+        if index is not None:
+            return entry_id in index
         return any(entry_id in entry["entry_ids"] for entry in self._log)
 
     def documents_for(self, entry_id: str) -> list[Document]:
         """Documents held for `entry_id`, downloading (free) any file that is missing locally."""
         documents: dict[str, Document] = {}
-        for entry in self._log:
+        index = self._entry_index() if type(entry_id) is str else None
+        lines = [self._log[i] for i in index.get(entry_id, [])] if index is not None else self._log
+        for entry in lines:
             if entry_id not in entry["entry_ids"]:
                 continue
             for raw in entry["documents"]:
