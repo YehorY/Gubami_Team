@@ -32,7 +32,7 @@ import {
   type Shift,
 } from "@/domain/desk";
 import { countdown } from "@/domain/operator";
-import { findNode, money } from "@/domain/view";
+import { findNode, money, sendNote } from "@/domain/view";
 import { Briefing } from "../Briefing";
 import { DocViewer } from "../DocViewer";
 import type { ViewerTarget } from "../ui";
@@ -441,6 +441,11 @@ function DeskTable({ backend, snapshot, units, cap, error, reload, backendSearch
                     Rundown (R)
                   </button>
                 </div>
+                {sendNote(f!) && (
+                  <div className="desk-card-stale" role="status">
+                    {sendNote(f!)!.title}
+                  </div>
+                )}
                 {f!.severity?.sentence && <div className="desk-card-scale">{f!.severity.sentence}</div>}
                 <div className="desk-card-alleged">{f!.accusation.reasoning.split("\n")[0]}</div>
               </section>

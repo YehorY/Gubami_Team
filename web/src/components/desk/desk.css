@@ -923,3 +923,12 @@
   background: var(--d-lamp-on);
   box-shadow: 0 0 8px 3px rgb(255 196 77 / 0.8);
 }
+
+.desk-card-stale {
+  margin: 4px 0 2px;
+  padding: 3px 8px;
+  border-left: 5px solid var(--d-red);
+  background: #fbe3dc;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}

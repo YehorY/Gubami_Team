@@ -126,7 +126,8 @@ export function closedTray(snapshot: Snapshot): ClosedFile[] {
                 ? "withdrawn"
                 : "waiting";
       return { finding: f, state, note };
-    });
+    })
+    .sort((a, b) => Number(!a.note) - Number(!b.note)); // what needs the human again comes first
 }
 
 export const CLOSED_TEXT: Record<ClosedFile["state"], string> = {
