@@ -2,7 +2,7 @@
 
 **Forensic audit investigation where written rules decide, Gemini reads unstructured context, and a human signs with 2FA.**
 
-Built at the **Big Berlin Hack** for the **Cortea** track · [Watch the 2-minute video](https://youtu.be/jeARMnoqs_4) *(practice dataset; the phone code is staged)*
+Built at the **Big Berlin Hack** for the **Cortea** track · [Watch the 2-minute video](https://youtu.be/jeARMnoqs_4) *(practice dataset; the phone code is staged)* · [Live demo of the board](https://auditclue-two.vercel.app/) *(opens with sample data)*
 
 | **0** innocents ready to accuse | **54 s** on **1.08M** real ledger lines | **6 / 6** practice culprits ready | **SHA-256 + SMS 2FA** |
 |---|---|---|---|
