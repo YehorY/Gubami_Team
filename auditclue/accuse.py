@@ -422,6 +422,13 @@ ACT_VERB = {"onboarded_by": "onboarded", "requested_by": "requested", "received_
             "claimed_by": "submitted", "entered_by": "entered", "prepared_and_approved": "both prepared and approved",
             "prepared_by": "prepared", "approved_by": "approved", "approval_recorded_by": "recorded the approval of",
             "released_by": "released", "overridden_by": "overrode"}
+# task 54: the preparer's own act on the booking, in the order a document shows it (an instructed preparer)
+BOOKING_VERB = {"prepared_by": "prepared", "changed_by": "posted", "entered_by": "entered"}
+# task 54: route-B knowledge by repetition, what the person did on each entry (gate: "... by their own act on N entries")
+REPEAT_VERB = {"sent_message": "gave a written instruction for", "statement": "gave a written instruction for",
+               "prepared_by": "prepared", "changed_by": "posted", "overridden_by": "overrode",
+               "released_by": "released", "approved_by": "approved", "requested_by": "requested"}
+OWN_ACT_REPEAT = re.compile(r"by their own act on (\d+) entries, each on its own document")
 RECORD_WORDS = {"people": "staff record", "vendors": "supplier record", "suppliers": "supplier record",
                 "customers": "customer record"}
 
@@ -1183,6 +1190,9 @@ class _Story:
             out.append(f"{self.name} was asked about it {_times(self.asked)} and stood by it each time."
                        if self.asked > 1 else f"{self.name} was asked about it and stood by it." if self.asked
                        else f"{self.name} vouched for it in writing.")
+        repeat = self.repeated()
+        if repeat:  # task 54: the count and the period are said once, by the repetition itself
+            return out[:1] + [repeat]
         times = len(self.entries)
         if times > 1 and self.ledger is not None:  # task 46: an invoice and its own payment happened once
             rows = self.ledger.rows(self.entries)
@@ -1196,6 +1206,30 @@ class _Story:
                 else ""
             out.append(f"It happened {_times(times)}{span}.")
         return out[:2]
+
+    def repeated(self) -> str:
+        """Task 54: route-B knowledge by repetition (gate, task 49): the person's own act on N contradicted entries,
+        each on its own document; the count, the period and up to three of those documents."""
+        for c in self.cases:
+            for comp in c.components:
+                m = OWN_ACT_REPEAT.search(comp.summary or "") if (comp.name, comp.route) == ("knowledge", "repetition") \
+                    else None
+                if not m:
+                    continue
+                acts = [f for fs in self.held.values() for f in fs if f.fact_id in set(comp.fact_ids)]
+                kinds = list(dict.fromkeys(REPEAT_VERB.get(f.kind, "") for f in acts))
+                verb = kinds[0] if len(kinds) == 1 and kinds[0] else "made or instructed"
+                days: list[str] = []
+                if self.ledger is not None and comp.scheme_entry_ids:
+                    days = [str(r.get("posting_date", ""))[:10] for r in self.ledger.rows(comp.scheme_entry_ids).values()]
+                days = sorted(d for d in days if _day_text(d)) or sorted(
+                    (f.date or "")[:10] for f in acts if _day_text((f.date or "")[:10]))
+                span = f" between {_day_text(days[0])} and {_day_text(days[-1])}" if len(days) > 1 and \
+                    days[0] != days[-1] else f" on {_day_text(days[0])}" if days else ""
+                docs = [d for d in dict.fromkeys(comp.document_ids) if d in self.allowed][:3]
+                return (f"{self.name} {verb} each of the {m.group(1)} contradicted entries{span}, each on its own "
+                        f"document" + (f" [{', '.join(docs)}]" if docs else "") + ".")
+        return ""
 
     # -------------------------------------------------- the entries
 
@@ -1464,6 +1498,53 @@ class _Story:
         link = getattr(self.case, "accomplice_of", None) or {}
         return [_Line(link["sentence"], list(link.get("document_ids") or [])[:3])] if link.get("sentence") else []
 
+    def booked(self, pid: str, entries: Iterable[str]) -> tuple[str, list[str], str, dict[str, str]]:
+        """Task 54: how `pid` booked `entries` by their own act on a held document: (verb, the entries they acted on,
+        the noun for them, entry -> the document of the act)."""
+        entries = list(dict.fromkeys(entries))
+        acts = sorted((f for fs in self.held.values() for f in fs if f.person_id == pid and f.kind in BOOKING_VERB
+                       and set(f.entry_ids) & set(entries) and f.document_id in self.allowed),
+                      key=lambda f: (list(BOOKING_VERB).index(f.kind), self.doc_rank(f.document_id), f.fact_id))
+        verb = BOOKING_VERB[acts[0].kind] if acts else "booked"
+        doc_of: dict[str, str] = {}
+        for f in acts:
+            for e in f.entry_ids:
+                doc_of.setdefault(e, f.document_id)
+        acted = [e for e in entries if e in doc_of] or entries
+        noun = "journal entry" if acts and all(f.doc_kind == "journal_voucher" for f in acts) else "entry"
+        return verb, acted, noun, doc_of
+
+    def instruction_cite(self, boss: str, acted: list[str], doc_of: dict[str, str], extra: Iterable[str] = (),
+                         limit: int = 4) -> list[str]:
+        """Task 54: the superior's written instruction and the booking document, entry by entry (instruction first)."""
+        said = sorted((f for fs in self.held.values() for f in fs if f.person_id == boss and f.kind in WORD_KINDS
+                       and f.document_id in self.allowed),
+                      key=lambda f: ((f.date or "")[:16], self.doc_rank(f.document_id), f.fact_id))
+        out: list[str] = []
+        for e in acted:
+            out += [f.document_id for f in said if e in f.entry_ids][:1] + ([doc_of[e]] if e in doc_of else [])
+        out += [d for d in extra if d in self.allowed]
+        return list(dict.fromkeys(out))[:limit]
+
+    def instructed(self) -> list[_Line]:
+        """Task 54: for the superior (the primary), each accomplice candidate who booked the contradicted entry on their
+        written instruction (`accomplices` rows of kind instructed_preparer)."""
+        if getattr(self.case, "accomplice_of", None):
+            return []
+        out, seen = [], set()
+        for c in self.cases:
+            for row in getattr(c, "accomplices", None) or []:
+                if row.get("kind") != "instructed_preparer" or row.get("classification") != "accomplice_candidate" \
+                        or row["person_id"] in seen:
+                    continue
+                seen.add(row["person_id"])
+                found = row.get("contradiction") or {}
+                verb, acted, noun, doc_of = self.booked(row["person_id"], found.get("entry_ids") or self.entries)
+                docs = self.instruction_cite(self.pid, acted, doc_of, found.get("document_ids") or ())
+                out.append(_Line(f"{self.who(row['person_id'])} {verb} the {_many(noun, len(acted))} {_join(acted)} "
+                                 f"on {_poss(self.name)} written instruction", docs))
+        return out
+
     def cleared(self, around: list[CaseFile], body: str) -> dict[str, tuple[list[str], str]]:
         """People around the case whom the gate cleared with a documented reason (a valid delegation, an outside
         owner, a passive holder, a clerk who keyed on request): reason -> (names, source). Declared interests are
@@ -1649,6 +1730,12 @@ class _Story:
         link = getattr(self.case, "accomplice_of", None)
         if link and link.get("kind") == "instructing_superior":  # task 50: they gave the order, they confirmed nothing
             return f"{who} instructed {self.who(link['person_id'])} in writing to make the booking the documents contradict."
+        if link and link.get("kind") == "instructed_preparer":  # task 54: they booked it on a superior's order
+            verb, acted, noun, doc_of = self.booked(self.pid, self.entries)
+            docs = self.instruction_cite(link["person_id"], acted, doc_of, link.get("document_ids") or ())
+            return (f"{who} {verb} the {_many(noun, len(acted))} {_join(acted)}, which the documents do not support, on "
+                    f"the written instruction of {self.who(link['person_id'])}"
+                    + (f" [{', '.join(docs)}]" if docs else "") + ".")
         if link:  # task 37: the second person of a pair; their own act and the record against it follow
             return f"{who} confirmed what the documents contradict, together with {self.who(link['person_id'])}."
         ledger_checks = list(dict.fromkeys(check for _, check, _ in self.ledger_findings()))
@@ -1749,7 +1836,7 @@ def _template(case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact], entri
     money = story.money()
     ties = story.ties()
     words = story.words()
-    lines = story.pair() + acts + money + story.ledger_lines() + story.motive_lines() + ties + words + \
+    lines = story.pair() + acts + story.instructed() + money + story.ledger_lines() + story.motive_lines() + ties + words + \
         story.evidence() + story.others()
     lines = [ln for ln in lines if not FORBIDDEN.search(ln.text)]
     lines = [ln for ln in lines if ln.words or ln.weight < {2: 2, 3: 2, 4: 1}.get(compact, 3)]
@@ -2523,9 +2610,37 @@ def missing_elements(case: CaseFile, people: PeopleGraph | None = None) -> list[
     return list(dict.fromkeys(element_wording(k, name, _other(case)) for k in _missing_keys(case)))
 
 
+def household_hold(case: CaseFile, counter) -> dict | None:
+    """Task 54: the same-name hold on household ownership (gate_counters, task 49): the registry names an owner whose
+    name only matches the person's household contact. The two facts and their documents, or None for another counter."""
+    if getattr(counter, "kind", "") != "same_name" or len(counter.fact_ids) != 2:
+        return None
+    by_id = {f.fact_id: f for f in case.component_facts}
+    link, contact = (by_id.get(i) for i in counter.fact_ids)
+    if link is None or contact is None or link.kind != "owner_of" or contact.kind != "household_contact":
+        return None
+    return {"owner": link.subject_name or "", "party": link.counterparty or "", "registry": _kind(link.doc_kind),
+            "registry_doc": link.document_id, "contact": contact.subject_name or link.subject_name or "",
+            "relationship": (contact.value or contact.details.get("Relationship") or "household contact").strip(),
+            "file": _kind(contact.doc_kind), "file_doc": contact.document_id,
+            "person": case.person_name or case.person_id}
+
+
+def check_text(case: CaseFile, counter) -> str:
+    """The counter-fact as the reviewer reads it. Task 54: the household same-name hold as a plain question that the
+    two documents it cites answer; every other counter-fact as the gate wrote it."""
+    hold = household_hold(case, counter)
+    if hold is None:
+        return counter.question
+    return (f"Is {hold['owner']}, whom the {hold['registry']} {hold['registry_doc']} names as an owner of "
+            f"{hold['party']}, the same person as {hold['contact']}, {_poss(hold['person'])} {hold['relationship']} in "
+            f"the {hold['file']} {hold['file_doc']}? The two documents match on the name only; an ID or the owner's "
+            f"address must confirm it.")
+
+
 def promotion_checks(case: CaseFile) -> list[str]:
     """What the auditor must confirm having read: every open check and every counter-fact text, in case order."""
-    return list(dict.fromkeys([*case.open_checks, *(c.question for c in case.counter)]))
+    return list(dict.fromkeys([*case.open_checks, *(check_text(case, c) for c in case.counter)]))
 
 
 def _name_tokens(name: str) -> set[str]:
@@ -2582,7 +2697,7 @@ def promotion_refusals(case: CaseFile, people: PeopleGraph | None = None) -> lis
     if case.status != PROMOTABLE:
         out.append(f"the case is {case.status}; only a strong candidate can be promoted")
     for c in unanswered(case):
-        out.append(f"blocking counter-fact ({c.kind}): {c.question}")
+        out.append(f"blocking counter-fact ({c.kind}): {check_text(case, c)}")
     by_id = {f.fact_id: f for f in case.component_facts}
     cited = {i for c in case.components for i in c.fact_ids}
     if not any(i in by_id and established(by_id[i]) for i in cited):
@@ -2626,14 +2741,41 @@ def own_words(reason: str) -> str:
     return OWN_WORDS + reason + ("" if reason.endswith(".") else ".")
 
 
+def _instructed_booking(case: CaseFile) -> tuple[str, str]:
+    """Task 54: (verb, noun) of an instructed preparer's own booking act, from their case's facts."""
+    acts = sorted((f for f in case.component_facts if f.person_id == case.person_id and f.kind in BOOKING_VERB),
+                  key=lambda f: list(BOOKING_VERB).index(f.kind))
+    verb = BOOKING_VERB[acts[0].kind] if acts else "booked"
+    noun = "journal entry" if acts and all(f.doc_kind == "journal_voucher" for f in acts) else "entry"
+    return verb, _many(noun, max(1, len(case.scheme_entry_ids)))
+
+
 def judgement_sentence(case: CaseFile, promotion: Promotion, name: str) -> str:
     """The closing part: what rests on the auditor's judgement, in plain words, then their reason as the last element."""
     keys = _missing_keys(case)
     parts = []
+    for c in case.counter:  # task 54: the identity the auditor confirmed (their answer to the same-name hold)
+        hold = household_hold(case, c)
+        if hold and case.answers.get(c.counter_id, "").strip():
+            parts.append(f"The auditor confirmed that {hold['owner']}, named in the {hold['registry']} as an owner of "
+                         f"{hold['party']}, is {_poss(name)} {hold['relationship']} named in the {hold['file']}.")
+    link = getattr(case, "accomplice_of", None) or {}
+    if link.get("kind") == "instructed_preparer":  # task 54: they booked it on a superior's written instruction
+        keys = [k for k in keys if k not in ("knowledge", "motive", "acted_together")]
     if "second_document" in keys:
         parts.append(element_wording("second_document", name)[0].upper() + element_wording("second_document", name)[1:]
                      + ".")
-    if keys == ["acted_together"] and (getattr(case, "accomplice_of", None) or {}).get("kind") == "instructing_superior":
+    if link.get("kind") == "instructed_preparer":
+        phrases = list(dict.fromkeys(element_wording(k, name) for k in keys if k != "second_document"))
+        if phrases:
+            joined = phrases[0] if len(phrases) == 1 else ", ".join(phrases[:-1]) + " or " + phrases[-1]
+            parts.append(f"No document shows {joined}.")
+        verb, noun = _instructed_booking(case)
+        it = "them" if noun.endswith("ies") else "it"
+        parts.append(f"The documents show that {name} {verb} the {noun} on {_poss(_other(case))} written instruction and "
+                     f"the record that contradicts {it}; that {name} knew the booking was unsupported rests on the "
+                     f"auditor's judgement.")
+    elif keys == ["acted_together"] and link.get("kind") == "instructing_superior":
         parts.append(f"The documents show {name}'s written instruction and the record that contradicts the booking; that "
                      f"{name} gave it knowing the booking was wrong rests on the auditor's judgement.")  # task 50
     elif keys == ["acted_together"]:  # task 46: an accomplice with every element documented
