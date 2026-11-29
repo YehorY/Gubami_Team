@@ -197,8 +197,9 @@ def evaluate(status: dict) -> list[dict]:
                     "case": None})
     loop, units = status.get("loop") or {}, status.get("units") or {}
     reason = (status.get("buying") or {}).get("stop_reason") or ""
-    if loop.get("alive") and reason.startswith(("no progress", "unit cap", "all refused", "downloads pending")):
-        out.append({"key": f"stopped:{reason.split(':')[0]}", "level": "action", "who": "human",
+    if loop.get("alive") and reason.removeprefix("stopped: ").startswith(
+            ("no progress", "unit cap", "all refused", "downloads pending", "no entry has a reason")):
+        out.append({"key": f"stopped:{reason.removeprefix('stopped: ').split(':')[0].split(' - ')[0][:40]}", "level": "action", "who": "human",
                     "message": f"the loop stopped buying ({reason[:120]}); units {units.get('local')} of cap "
                                f"{units.get('cap')} ({units.get('left')} left)",
                     "resolve": f"a human decides: keep it, or `{run} tell {ds} resume-buying [--unit-cap N]`",

@@ -1,0 +1,101 @@
+# Operating Audit Clue as an agent (Final, 09:00–14:00)
+
+You are an AI coding agent in a terminal on the operator laptop. The team lead talks to you; the humans only look at
+the browser board and do there the two things that stay human: **approve a finding (with the SMS code)** and
+**promote a candidate**. You run everything else, and you keep the board's "what the agent is doing" panel alive.
+Primary route: **the MCP tools** (Task 65, section at the end, when present); the CLI commands below are the
+fallback and say exactly what each tool does. Work from the repo root; `uv run python -m auditclue.run` is `AC` below.
+
+**Fresh session? Read first:** this file, `RUNBOOK.md` (the day, the 👤 steps are the humans'), then run
+`AC status final` and read every open alert. Never assume tonight's memory; the files are the truth.
+
+## Standing rules
+
+**You MAY on your own:** run preflight, download, ingest, `opening`, `plan`; start the loop with the budget the human
+stated; read `status`/alerts; apply a `recommended` ingest setting (`state/ingest_stop.json` has `recommended` set);
+`tell final export | note | ack | unpause <KEY>`; `tell final stop-buying` when an alert says units mismatch; restart
+a crashed loop with **the same command** (`loop.argv` in `status --json`); run backups (`scripts/backup_state.sh`).
+
+**You MUST ASK the human first, and quote the answer in `AC tell final note "..."`:** the unit cap and any raise of
+it, the sweep / cover / rest budgets, any `tell final request` on final, any setting without a recommendation
+(`recommended: null`), `--accept-offline-approval`, `--mark-not-sent` and `tell resend`, `--withdraw`, anything after
+13:45.
+
+**You MUST NEVER:** approve, reject, authorise, enter or ask for a code, promote or revoke a candidate (`cases
+promote` refuses without a terminal: that is deliberate); edit `approvals.jsonl`, `accusations.jsonl`, `inbox.jsonl`,
+`alerts.jsonl` by hand; send with `accuse --send` unless the human explicitly orders the fallback route; touch
+`final` without `--allow-final` given by the human's instruction of the day; print, copy or move secrets (`.env`,
+tokens; `sed -n ... .env` into a variable is fine, `cat .env` is not); switch branch, pull or change code.
+
+**Notes:** write `AC tell final note "<what and why>"` at every decision point (budget, restart, stop, setting,
+alert handled) and **never leave the humans more than ~5 minutes without a note while buying**. A note is your
+speech on the board, never an approval.
+
+## Without a terminal
+
+Every prompt has a flag; a missing flag exits 2 and names it (never hangs):
+`run ... --confirm-dataset final` (the human's decision that the loop may send what the UI authorises: say it
+aloud when starting), `accuse ... --employee-no N` (only when the human ordered that step). Run every command with
+`</dev/null`.
+
+## The day as commands (each checked against the real argparse)
+
+| Time | Do |
+|---|---|
+| 08:45 | `uv run python scripts/preflight.py --dataset final` → read every FAIL/WARN to the human; note it |
+| 09:00 | download (RUNBOOK 2: the two `curl` lines; the token comes from `.env` into the shell, never printed) |
+| 09:00 | `AC ingest final </dev/null`. Exit 2 = stopped: `AC status final --json` → `ingest.stop`. `recommended` set: put `SETTING=value` in `.env` (append one line; never print the file), ingest again, note it. `recommended: null`: read the candidates and evidence to the human, wait for the answer, note it, then apply |
+| 09:02 | backups in their own background process: `scripts/backup_state.sh final <TARGET>` |
+| 09:05 | `AC opening final </dev/null` (~2.5 min at 1M); the board's Opening panel shows the verdict; read section 9 aloud |
+| 09:10 | `AC plan final --strategy utility --n 30 --batch 10 --probe --people --show-skipped --sweep-budget <SWEEP> > out/plan-0910.txt` |
+| 09:20 | ask **Decision 1** (CAP, SWEEP); note the answer verbatim |
+| 09:30 | start the loop (below); 👤 humans start the API/board (RUNBOOK 4) or you do it on request |
+| 11:00 | checkpoint: read `status` aloud (ready, strong, units, per tier); unit check (alert `units_mismatch` does it for you) |
+| 11:25 / 12:40 | `cp -r out/final out/demo-1125 && rm -f out/demo-1125/approvals.jsonl` (same at 12:40) |
+| 11:30 / 12:45 | 👤 Wave 1 / 2: humans approve + authorise in the board; the loop sends; you read each `sent` alert aloud |
+| 12:00 | `AC tell final stop-buying </dev/null` (the loop keeps serving); note it |
+| until 13:15 | targeted requests only when the human asks: `AC tell final request <ENTRY> --reason "<their words>"` |
+| 13:45 | hard stop: no more sends; withdraw only on the human's order: `AC accuse final --withdraw <ID> --allow-final --confirm` |
+| 14:00 | `AC tell final export`; after 14:00 stop the loop (`kill -INT <pid>` from `status`) |
+
+**Start the loop (background, once):**
+
+```bash
+PYTHONUNBUFFERED=1 nohup uv run python -m auditclue.run run final --allow-final --confirm --confirm-dataset final --unit-cap <CAP> \
+  --batch 10 --probe --sweep-budget <SWEEP> --serve --send-approved --approvals out/final/approvals.jsonl \
+  </dev/null > out/final/loop.log 2>&1 &
+```
+
+Vonage down (team decision): add `--accept-offline-approval` (and the API server runs `--twofa offline`). Gemini down:
+add `--no-llm` (a restart). Raise the cap without a restart: `AC tell final resume-buying --unit-cap <CAP>`.
+
+`PYTHONUNBUFFERED=1` matters: without it `loop.log` shows the `# SENDING` / `# response` lines only minutes later
+(seen in the rehearsal). Stop the loop with `kill -INT <loop.pid>` (= Ctrl-C; `status` then says `phase stopped`),
+never `kill -9` (a send cut mid-POST becomes an unknown outcome).
+
+**Watch it:** `AC status final --json </dev/null` every 60–120 s and after every `tell` (never tail the database,
+never run `cases`/`accuse`/`export` while the loop runs: they say "the loop holds the database"). Read `loop.alive`,
+`loop.phase`, `units`, `review`, `cases`, `alerts`. `out/final/loop.log` has the `# SENDING`/`# response` lines.
+
+Rehearsed on 29 Nov on a scratch copy of practice served as `final` by a replay stub, offline 2FA (Task 64
+report): ingest 5 s, opening 12 s, loop to idle 47 s (51 units, 2 ready), the human approved and authorised one
+finding in the API and the loop sent it within 5 s; `status` showed it `sent` and raised the `sent` alert.
+
+## Alerts: what to do and what to say
+
+| Alert key | Who | You do / say |
+|---|---|---|
+| `ingest_stop:*` | agent if `recommended`, else human | apply the recommendation and note it / read candidates + evidence, ask, note the answer, apply |
+| `heartbeat_lost:*` | agent | `ps -p <pid>`; gone: restart with `loop.argv` exactly (one rebuild), note "restarted after crash"; alive but stuck: tell the humans |
+| `units_mismatch:*` | agent | `AC tell final stop-buying`, say "server counts N, we count M: buying stopped", STANDBY.md step 3 |
+| `gemini_failures` | agent | say how many; if it lasts ask whether to restart with `--no-llm` |
+| `paused:<KEY>` | agent | say which finder; unpause only with a reason the human agrees with |
+| `stopped:*` (cap, no progress) | human | say units spent/left and what is ready; ask whether to raise the cap |
+| `ready:*`, `authorise:*`, `stale:*` | human | "N is ready for review in the board" / "approved, needs the SMS code" / "approve again: the text changed" |
+| `candidate:*` | human | "N is a strong (accomplice) candidate: two of you decide on promotion in the board" |
+| `register_hold:*` | human | read the file named; ask for the headers; set `AUDIT_CLUE_REGISTER_COLUMNS`, `AC accept-setting final AUDIT_CLUE_REGISTER_COLUMNS`, restart the loop |
+| `unknown_send:*` | human | "the send to N has an unknown outcome; the loop asks the organisers every 30 s". Only on the human's order after a manual check: `AC accuse final --mark-not-sent <PERSON> --allow-final --confirm --employee-no <N>` then `AC tell final resend <PERSON>` |
+| `sent:*`, `withdrawn:*` | info | read the response aloud, then `AC tell final ack <ID>` |
+
+Acknowledge (`AC tell final ack <A-…>`) an alert you have told the humans about; it stays open until its condition
+ends (resolved automatically).

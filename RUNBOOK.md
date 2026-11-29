@@ -1,5 +1,14 @@
 # Sunday runbook: Final dataset, 09:00–14:00
 
+> **Operated by an agent: see AGENT_OPERATOR.md; humans do only the browser steps marked 👤.**
+> The agent runs every command below on the team lead's instructions, quotes each human decision in
+> `tell final note`, and watches `uv run python -m auditclue.run status final --json` (files only, never the
+> database). The board shows what it does ("Operated by agent" strip, alerts tray, notes in the run feed).
+> 👤 steps stay human: approve a finding with the SMS code, authorise, promote or revoke a candidate, Withdraw in the
+> board. Non-interactive flags: `run ... --confirm-dataset final` (the typed dataset name), `accuse ...
+> --employee-no N` (the typed employee number). There is no flag for promoting. Fresh agent session: read
+> AGENT_OPERATOR.md, this file, then `status final`.
+
 For the person at the keyboard. Run everything from the repo root on the **operator laptop**. Every command line
 was checked against the CLI on 29 Nov (argparse; free commands also run on a copy of practice). Fill in `<...>`.
 On this laptop `pnpm` is `~/.hermes/tools/pnpm-12.15.0-linux-x64/pnpm`.
@@ -25,8 +34,8 @@ On this laptop `pnpm` is `~/.hermes/tools/pnpm-12.15.0-linux-x64/pnpm`.
 | Seat | Does | NAME |
 |---|---|---|
 | Operator | the keyboard: loop, budget, sending, withdrawals | |
-| Reviewer 1 | reads every ready case and its documents as a judge would; approves | |
-| Reviewer 2 | strong, accomplice and held cases; drafts promotions | |
+| 👤 Reviewer 1 | reads every ready case and its documents as a judge would; approves | |
+| 👤 Reviewer 2 | strong, accomplice and held cases; drafts promotions | |
 | Pitch / submission | opening section 8, organiser questions, submission, opt-ins, demo | |
 
 | Time | Step |
@@ -37,10 +46,10 @@ On this laptop `pnpm` is `~/.hermes/tools/pnpm-12.15.0-linux-x64/pnpm`.
 | 09:20 | **Decision 1**: cap and sweep budget |
 | 09:30 | loop starts: first paid request |
 | 11:00 | **checkpoint**: under 5 ready or strong cases after 60 units: stop, look at the data, redirect |
-| 11:25 / 11:30 | demo copy `out/demo-1125`, then **Wave 1** (approvals in the UI; the loop sends) |
+| 11:25 / 11:30 | demo copy `out/demo-1125`, then 👤 **Wave 1** (approvals in the UI; the loop sends) |
 | 12:00 | **stop buying**: `tell final stop-buying` (the loop keeps serving) |
-| 12:15 | promotions decided |
-| 12:40 / 12:45 | demo copy `out/demo-1240`, then **Wave 2** (approvals in the UI) |
+| 12:15 | 👤 promotions decided |
+| 12:40 / 12:45 | demo copy `out/demo-1240`, then 👤 **Wave 2** (approvals in the UI) |
 | until 13:15 | targeted single requests only, each with a written reason |
 | 13:15 | submission form and opt-ins (pitch, PITCH.md section 6) |
 | 13:45 | **hard stop**: no more sends; withdraw anything doubtful |
@@ -156,7 +165,8 @@ over 30 payees: person-prepared repeat payees only). Reference numbers, **practi
 uv run python -m auditclue.run run final --allow-final --confirm --unit-cap <CAP> --batch 10 --probe --sweep-budget <SWEEP> --serve --send-approved --approvals out/final/approvals.jsonl
 ```
 
-It asks `type the dataset name (final) to let this loop send`: type `final` (the operator's one decision that
+It asks `type the dataset name (final) to let this loop send`: type `final` (an agent or a background process
+passes `--confirm-dataset final` instead; without a terminal and without it, it exits 2) (the operator's one decision that
 this process may send what the UI authorises). It rebuilds and exports first (minutes), then per batch: buy 10,
 read, rebuild, export to `out/final/` (`step N:` lines, then `timing`), and between batches it handles the inbox,
 UI withdrawals and sends. When it stops buying (`# loop stopped buying: ...`: cap, dry stop, `tell stop-buying`)
@@ -230,7 +240,7 @@ Reviewers on their own laptop (optional, needs sshd here):
   out, except the generic "keyed the entries as their job" / "only holds the account" lines. Doubt a name: reject.
 - **Innocent look-alikes**: the passive account holder, the clerk who keyed on request, a declared interest, round
   allowances under a limit, a target passed narrowly with no contradicting document.
-- **Promotion** (rule 6): UI, Candidates, "Promote to a finding…": your own words, 30+ characters, no document
+- 👤 **Promotion** (rule 6): UI, Candidates, "Promote to a finding…": your own words, 30+ characters, no document
   numbers, other names or "probably" (sent verbatim). It sends nothing; after the next export it is a finding that
   needs review, code and authorisation. The running loop sees the promotion row within 5 s and exports it
   (`# promotions changed`). Fallback, loop stopped (asks the employee number):
@@ -248,7 +258,7 @@ Reviewers on their own laptop (optional, needs sshd here):
 
 ## 6. Sending: Wave 1 at 11:30, Wave 2 at 12:45
 
-1. Reviewers approve: Approve… → Confirm → "Authorize N approved…" → "Send one-time code" → SMS code → Authorize.
+1. 👤 Reviewers approve: Approve… → Confirm → "Authorize N approved…" → "Send one-time code" → SMS code → Authorize.
    30 s between codes, 300 s valid, 3 tries, 30 SMS per run: authorise several findings with one code.
 2. **Demo copy first**: a sent case answers `already_accused` forever, so the stage demo needs a copy where it is
    unsent. Approving in a copy never sends (the sender reads only `out/final/approvals.jsonl`).
@@ -299,7 +309,7 @@ then `uv run python -m auditclue.run run final --allow-final --unit-cap <N> --ba
   `uv run python -m auditclue.run accuse final --withdraw <ACCUSATION_ID|PERSON_ID> --allow-final --confirm`.
   Prints `withdrawn` or `already withdrawn`; "outcome unknown": run it again.
   (`accuse --withdraw` does not open the database: it works while the loop runs.)
-- The UI's Withdraw only records a request; the running loop executes it within 5 s (`# withdrawal requested at
+- 👤 The UI's Withdraw only records a request; the running loop executes it within 5 s (`# withdrawal requested at
   ... for <ID>: withdrawn`) and exports. Fallback, loop stopped:
   `uv run python -m auditclue.run accuse final --withdraw-requested --allow-final --confirm --approvals out/final/approvals.jsonl`.
 - **Correct a sent accusation**: Withdraw in the UI (the loop executes it and exports: `withdrawn`) → approve the
