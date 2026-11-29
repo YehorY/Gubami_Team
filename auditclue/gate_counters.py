@@ -351,16 +351,27 @@ def _account_parties(ctx: HypContext) -> dict[str, set[str]]:
 
 def _paid_to_another_holder(ctx: HypContext, entries: set[str]) -> bool:
     """A payment on these entries went into an account an established holder record names someone other than the
-    person or party the payment is for (pay of one employee into another person's account)."""
+    person or party the payment is for (pay of one employee into another person's account). Task 49 (review 2): the
+    holder may be an outsider the bank names only by name (a culprit's partner); the payee is read from the payment's
+    own documents, never from a bank-statement row that names the receiving holder; a holder in the payee's own
+    household (a joint account with their partner) is not someone else."""
     idx = ctx.index
     for account, pays in idx.payments.items():
         mine = [p for p in pays if idx.is_payment_fact(p) and set(p.entry_ids) & entries]
         if not mine:
             continue
-        payees = {r for p in mine for r in idx.payment_records(p)}
+        own_docs = [p for p in mine if p.doc_kind != "bank_statement"] or mine
+        payees = {r for p in own_docs for r in idx.payment_records(p)}
+        if not payees:
+            continue
+        household = {n for r in payees for n in idx.household(r)[0]}
         for h in idx.holders.get(account, []):
-            if h.kind == "account_holder" and resolved(h) and payees and normalise(h.person_id) not in payees \
-                    and normalise(h.subject_name or "") not in payees:
+            if h.kind != "account_holder":
+                continue
+            names = {normalise(h.subject_name or "")} - {""}
+            if resolved(h):
+                names.add(normalise(h.person_id))
+            if names and not names & payees and not names & household:
                 return True
     return False
 
@@ -383,7 +394,11 @@ def _unreadable_registers(case: "CaseFile", ctx: HypContext) -> list[CounterFact
         if register == "access_rights" and not any(m.check in RIGHTS_CHECKS for m in ctx.mismatches):
             continue
         # task 44: a person's own claim or pay is cleared by no disclosure, nor by a delegation unless they approved
-        own_pay = bool(OWN_PAY.search(hyp.scheme)) and not case.role_names() & INTEREST_ROLES
+        # task 49 (review 2): holding the account one's own claim or pay is reimbursed into is no interest; only a holder
+        # who shares the counterparty's account is
+        interest = {r.role for r in case.roles if r.role in INTEREST_ROLES and (
+            r.role != "account_holder" or r.note.startswith("shares"))}
+        own_pay = bool(OWN_PAY.search(hyp.scheme)) and not interest
         if register == "disclosures" and own_pay:
             continue
         if register == "delegations" and own_pay and "approver" not in case.role_names():

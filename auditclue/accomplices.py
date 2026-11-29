@@ -13,6 +13,7 @@ Decision table (per person q, per primary P):
 | a confirmation or override BY q that another held record contradicts (FC)  | REP, MSG or BEN          | accomplice_candidate (peer) |
 | FC                                                                         | none                     | not_examined (documents that settle it) |
 | a written instruction from q (P's superior) to P naming the act, before it | -                        | accomplice_candidate (instructing_superior), and a review note on P |
+| q prepared an entry a statement cross-check finds unsupported, on P's (or anyone's) written instruction | the instruction | accomplice_candidate (instructed_preparer) |
 | no FC; the gate cleared q's own case with a documented reason              | -                        | cleared (the gate's reason) |
 | no FC; every act of q has a documented reason (below)                      | -                        | cleared (the reason, cited) |
 | anything else                                                              | -                        | not_examined (documents that settle it) |
@@ -31,6 +32,12 @@ Documented reasons: approved within the approval limit (authority matrix or pers
 used by someone else per the change log; a receipt the stores log confirms; a services order (no stores entry
 expected); keyed or paid after a goods receipt or approval signed by someone else, or on someone else's written
 request; a change the change log records as made at someone else's request.
+Task 49: acting on a written request clears only an act within the person's routine role on an entry that has the
+support such an entry normally carries. A preparer of an entry an unexplained statement cross-check finds unsupported
+(a round manual journal with no support at a period end, ...) on someone's written instruction is an accomplice
+candidate (never automatic): the instruction is what they knew. When the instructing superior's own case on the
+hypothesis is a strong candidate too, the superior is the primary and the instructed person's strong case is marked
+as their accomplice (`accomplice_of`, kind instructed_preparer); a ready case is never changed.
 
 Accomplice candidates become `strong_candidate` cases (their own case on the hypothesis; one is opened when they had
 none), with the components that show their act, the contradicting record and the corroboration, and
@@ -57,6 +64,7 @@ from auditclue.gate import (
     SENTENCE_END,
     Component,
     HypContext,
+    MismatchRef,
     instructs_or_asserts,
     own_assertions,
     parse_change,
@@ -88,6 +96,7 @@ ASSERTS = re.compile(r"\b(i|we)\s+(have\s+)?(signed|accepted|received|counted|ch
                      r"|\b(signed for|has arrived|have arrived|arrived|was delivered|were delivered|delivered in full|"
                      r"all present|in stock|on site|is complete|are complete|goods are here)\b", re.IGNORECASE)
 SUPERIOR_DEPTH = 4
+PREPARE_KINDS = ("prepared_by", "ledger_preparer", "approval_recorded_by", "entered_by", "changed_by")
 
 
 # ---------------------------------------------------------------- small readers
@@ -417,6 +426,36 @@ class _Exam:
             return None, "logged the delivery for stores", [act.fact]
         return None, "", []
 
+    def unsupported_entry(self, entries) -> MismatchRef | None:
+        """Task 49: an unexplained statement cross-check finding (`cases.is_statement`) about one of these entries."""
+        from auditclue.cases import is_statement
+
+        entries = set(entries)
+        return next((m for m in self.ctx.all_mismatches if is_statement(m) and not m.explained
+                     and set(m.entry_ids) & entries), None)
+
+    def instructed_act(self, pid: str, act: Act) -> tuple[Finding, Finding] | None:
+        """Task 49: (FC, INS) when q prepared an entry a statement cross-check finds unsupported on someone's written
+        instruction: the instruction never explains such an entry."""
+        if act.kind not in PREPARE_KINDS:
+            return None
+        m = self.unsupported_entry(act.entries)
+        if m is None:
+            return None
+        reason, facts = self.written_request(pid, act)
+        if not reason or not facts:
+            return None
+        msg = facts[0]
+        cited = [self.ctx.facts[i] for i in m.fact_ids if i in self.ctx.facts and established(self.ctx.facts[i])]
+        entries = sorted(set(act.entries) & set(m.entry_ids)) or list(act.entries)
+        own = [act.fact] if act.fact is not None else []
+        fc = Finding("FC", f"{_name(self.ctx, pid)} {act.text().rsplit(' [', 1)[0]}, an entry the cross-check "
+                           f"{m.check} finds unsupported: {m.description[:160]}", [*own, *cited[:3]], entries,
+                     ",".join(entries[:1]))
+        said = " ".join(own_assertions(msg))[:200]
+        ins = Finding("INS", f"{reason}: \"{said}\"", [msg], entries)
+        return fc, ins
+
     # -------------------------------------------------- reasons for keyed or changed records
     def on_confirmation(self, pid: str, act: Act) -> tuple[str, list[Fact]]:
         """Keyed or paid after someone else signed the goods receipt or the approval of the same order or entry."""
@@ -612,7 +651,13 @@ class _Exam:
         v = Verdict(pid, _name(self.ctx, pid), "not_examined", acts=[a.text() for a in acts])
         fcs, reasons, settle, unexplained, not_theirs, open_acts = [], [], [], 0, set(), []
         mfc = self.mismatch_fcs(pid)
+        instructed: list[Finding] = []
         for act in acts:
+            pair = self.instructed_act(pid, act)
+            if pair is not None:
+                fcs.append(pair[0])
+                instructed.append(pair[1])
+                continue
             fc, reason, facts = self.fc_of(pid, act)
             if reason.startswith("their name is on the approval") and act.fact is not None:
                 not_theirs.add(act.fact.fact_id)  # recorded by someone else: never q's own confirmation
@@ -641,10 +686,11 @@ class _Exam:
             entries = sorted({e for x in fcs for e in x.entries})
             rep, rep_note = self.repetition(primary.person_id, pid)
             corroboration = [x for x in (rep, self.message(primary.person_id, pid, entries),
-                                         self.benefit(primary, pid)) if x is not None]
+                                         self.benefit(primary, pid)) if x is not None] + instructed[:1]
             v.contradiction = Finding("FC", fc.summary, [f for x in fcs for f in x.facts], entries, fc.subject, fc.ref)
             if corroboration:
-                v.classification, v.kind, v.corroboration = "accomplice_candidate", "peer", corroboration
+                v.classification, v.corroboration = "accomplice_candidate", corroboration
+                v.kind = "instructed_preparer" if instructed else "peer"
                 v.reason = (f"{fc.summary}; " + "; ".join(c.summary for c in corroboration))
                 return v
             v.reason = f"{fc.summary}; no recurrence, own message or benefit link of theirs is held"
@@ -712,7 +758,10 @@ class _Exam:
                 said = own_assertions(f)
                 text = " ".join(said) + " " + (f.details.get("Subject") or "")
                 compact = normalise(text).replace(" ", "")
-                if not said or not (self.about(text, topic) or any(t in compact for t in topic if t.startswith("acct"))):
+                # task 49: a message filed on the contradicted entry's own correspondence is about it
+                on_entry = bool(set(f.entry_ids) & {e for c in contra for e in c.scheme_entry_ids})
+                if not said or not (on_entry or self.about(text, topic)
+                                    or any(t in compact for t in topic if t.startswith("acct"))):
                     continue
                 if days and _day(f) and _day(f) > days[-1]:
                     continue  # written after the act: not an instruction for it
@@ -862,6 +911,26 @@ def examine(hyp: "Hypothesis", built: list["CaseFile"], ctx: HypContext, receive
                 _note(primary, pid, f"their own case is {case.status}; not raised")
                 continue
             _raise(case, primary, v, ctx, received, v.extra)
+    # task 49: a strong candidate who acted on the written instruction of a superior whose own case on this hypothesis
+    # passed the evidence check too is that superior's accomplice (the superior is the primary); never a ready case
+    for primary in exam.primaries:
+        if primary.status != "strong_candidate" or primary.accomplice_of is not None:
+            continue
+        for boss, msg, _ in exam.instructions(primary):
+            sup = exam.by_pid.get(boss)
+            if sup is None or sup.status not in PRIMARY or sup.accomplice_of is not None:
+                continue
+            who = f"{sup.person_name or boss} ({boss})"
+            day = _day(msg)
+            primary.accomplice_of = {
+                "person_id": boss, "name": sup.person_name or boss, "hypothesis_id": sup.hypothesis_id,
+                "kind": "instructed_preparer", "document_ids": sorted({msg.document_id} & received),
+                "sentence": (f"{primary.person_name or primary.person_id} carried out the act {who} instructed in "
+                             f"writing" + (f" on {day}" if day else "") + "; the documents contradict it")}
+            primary.gaps = list(dict.fromkeys([*primary.gaps, (
+                f"accomplice: acted on the written instruction of {who}, whose case on this hypothesis passed the "
+                f"evidence check; only an auditor can decide (promotion), never automatically")]))
+            break
     return new
 
 

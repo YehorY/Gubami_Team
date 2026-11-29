@@ -163,3 +163,48 @@ def test_a_household_owner_matched_by_name_only_is_held_as_same_name():
 def test_a_household_owner_whose_registry_address_is_the_persons_home_is_confirmed():
     case = _assessed(_household(registry_address="5 Canal Row; Portwick"))
     assert not any(c.kind == "same_name" for c in case.counter)
+
+
+# ---------------------------------------------------------------- review 2 #3: an HR action and pay into another's account
+
+
+def test_an_approved_rehire_never_clears_pay_routed_to_the_clerks_spouse_outside_the_staff():
+    from test_cases import AP17, TECH
+    from test_review_fixes import _ghost_pay
+
+    facts = [f.model_copy(update={"person_id": None, "resolution": None, "subject_name": "Ilka R. Brannigan"})
+             if f.kind == "account_holder" else f for f in _ghost_pay(AP17)]
+    facts += personnel(AP17, home="5 Canal Row; Portwick", contact=("Ilka R. Brannigan", "spouse"))
+    facts += personnel(TECH, home="9 Other Street; Portwick", entry="GJ-9-4999")
+    cases = run17(facts)
+    assert "cleared" not in statuses(cases, AP17)
+    assert not [c for x in cases if x.person_id == AP17 for c in x.counter if c.kind == "hr_action"]
+
+
+def test_an_approved_rehire_into_a_joint_account_with_the_employees_partner_still_explains_it():
+    from test_cases import AP17, TECH
+    from test_review_fixes import _ghost_pay
+
+    facts = [f.model_copy(update={"person_id": None, "resolution": None, "subject_name": "Rhea L. Brenning"})
+             if f.kind == "account_holder" else f for f in _ghost_pay(TECH)]
+    facts += personnel(TECH, home="9 Other Street; Portwick", entry="GJ-9-4999", contact=("Rhea L. Brenning", "spouse"))
+    cases = run17(facts)
+    assert any(c.kind == "hr_action" for x in cases for c in x.counter)
+
+
+
+# ---------------------------------------------------------------- review 2 #4 (neon 2): unreadable registers
+
+
+@pytest.mark.parametrize("register", ["disclosures", "delegations"])
+def test_an_unreadable_register_does_not_hold_a_real_overclaim_whose_bundle_names_the_claimants_own_account(register):
+    from test_cases import CLAIM, CLAIMANT, claim_case, claim_facts, correspondence, fact, of, run, staff
+    from test_review_fixes import TOLD
+
+    facts = claim_facts(claimed="72.79") + correspondence(TOLD, "The amounts are as submitted.")
+    facts += [fact("d-claim", "claim_form", "payee_account", CLAIMANT, "Silas R. Vantor", (CLAIM,), "EC-1",
+                   value="ACCT-904900000001"),
+              fact("d-ah", "account_holder", "account_holder", CLAIMANT, "Silas R. Vantor", (CLAIM,),
+                   "ACCT-904900000001")]
+    cases = run(facts, [claim_case(facts, knowledge=True)], people=staff(**{register: [{"x": "bad"}]}))
+    assert of(cases, CLAIMANT).status == "ready"

@@ -1498,6 +1498,20 @@ def route_b(case: "CaseFile", ctx: HypContext, found: list[Component], reasons: 
                  "released_by": "their release of the entry"}
         out.append(_comp("decision", "own_act", f"{who} made or instructed the booking: {kinds[acts[0].kind]} "
                          f"({acts[0].doc_kind} {acts[0].document_id}: \"{acts[0].quote}\")", acts[:3], tie))
+    # task 49: knowledge by repetition, route A's REPEAT_MIN rule for a statement finding: the contradicted booking made or
+    # instructed by the person's own act on REPEAT_MIN distinct entries, each act on its own document (an instruction
+    # per journal, an own journal per change history, an override, a release; an approval only of their own entry)
+    per_entry: dict[str, set[str]] = {}
+    for f in acts:
+        for e in set(f.entry_ids) & entries:
+            who_prepared = ctx.entry_people.get(e)
+            if f.kind in ("approved_by", "requested_by") and not (who_prepared and who_prepared.preparer_id == pid):
+                continue
+            per_entry.setdefault(e, set()).add(f.document_id)
+    if len(per_entry) >= REPEAT_MIN and len({frozenset(v) for v in per_entry.values()}) >= REPEAT_MIN:
+        facts = [f for f in acts if set(f.entry_ids) & set(per_entry)]
+        out.append(_comp("knowledge", "repetition", f"{who} made or instructed the contradicted booking by their own act "
+                         f"on {len(per_entry)} entries, each on its own document", facts[:REPEAT_MIN], sorted(per_entry)))
     # B3 knowledge: the document they held at the time shows the true state (they signed it). Task 26: never a
     # document of a judgement finding (a count sheet they signed is the disputed record, not the true state)
     judged = {m.check for m in ctx.mismatches if is_judgement(m)}
