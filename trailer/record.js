@@ -270,7 +270,7 @@ const BEATS = {
     await s.run(2.2, async () => (Date.now() - t0 > 2500 ? "stamped" : null), z); // unique frames while the stamp animates
   },
   async B15(page, dir) {
-    await titleCard(page, dir, 7.0, { k: "AUDIT CLUE", t: "The agent does the legwork.", s: "You hold the stamp.", f: "Practice dataset (the organiser's fictional company) · cold start: 84 units, 8 min 17 s · real screens · narration: a voice designed with Gradium Voice Design", rain: 1, bb: ".6" });
+    await titleCard(page, dir, 7.0, { k: "AUDIT CLUE", t: "The agent does the legwork.", s: "You hold the stamp.", f: "Practice dataset (the organiser's fictional company) · cold start: 84 units, 8 min 17 s · real screens · phone code staged for the recording; the Final sends it by SMS (Vonage Verify) · narration: a voice designed with Gradium Voice Design", rain: 1, bb: ".6" });
   },
 };
 

@@ -1,5 +1,11 @@
 // Task 69: 20-30 s recording of one desk file, from slide-in to the AUTHORISED stamp, against the real API server.
-// usage: node desk-demo.js <web base> <api base> <token file> <snapshot.json of the API's run dir> <finding id> <out.webm>
+// usage: node desk-demo.js <web base> <api base> <token file> <snapshot.json of the API's run dir> <finding id> <out.webm> [--stage-sms]
+// --stage-sms (task 71): the API server runs `--twofa offline` (no SMS is ever sent), but the PAGE sees the Final's
+// Vonage shape: the browser's API responses are rewritten in flight (Playwright route) - the OTP answer becomes
+// {twofa_mode: "vonage", sent_to: STAGED_SENT_TO, expires_at, finding_ids} without offline_code/notice, and every
+// twofa_mode/twofa_verified in /accusations and /snapshot answers reads "vonage"/true. The real offline code stays in
+// this script, is typed digit by digit (the server really checks it), and is written to <out>.code.json; the phone
+// notification inset (cards/phone.html) is rendered from it to <out>.phone.png, so its digits are the typed digits.
 // Playwright's recordVideo needs its own ffmpeg build (missing here), so the frames come from the same page through
 // Chromium's screencast (CDP) and are joined by the system ffmpeg into a 1920x1080 VP9 webm.
 // The file "slides in" for real: the finding is taken out of the run's snapshot.json before the page opens and put
@@ -9,6 +15,9 @@ const { execFileSync } = require("child_process");
 const path = require("path");
 const { chromium } = require("/home/aaron/.npm/_npx/e41f203b7505f1fb/node_modules/playwright");
 const [WEB, API, TOKEN_FILE, SNAPSHOT, FID, OUT] = process.argv.slice(2);
+const STAGE_SMS = process.argv.includes("--stage-sms");
+const STAGED_SENT_TO = "+49 \u2022\u2022\u2022 \u2022\u2022\u2022\u2022 90"; // bullets: nobody's real number
+const TYPE_PAUSES = [0, 330, 260, 410, 240, 360, 290, 310]; // ms before each digit: a person reading off a phone
 const token = fs.readFileSync(TOKEN_FILE, "utf8").trim();
 const original = fs.readFileSync(SNAPSHOT, "utf8");
 const writeAtomic = (text) => {
@@ -24,6 +33,37 @@ const writeAtomic = (text) => {
     try { sessionStorage.setItem(`auditclue.token@${new URL(api).origin}`, t); } catch {}
   }, [API, token]);
   const page = await context.newPage();
+  let staged = null; // the real OTP answer (offline mode) behind the staged SMS
+  if (STAGE_SMS) {
+    const apiOrigin = new URL(API).origin;
+    const vonagify = (v) => {
+      if (Array.isArray(v)) return v.map(vonagify);
+      if (!v || typeof v !== "object") return v;
+      const o = {};
+      for (const [k, x] of Object.entries(v)) {
+        if (k === "offline_code" || k === "notice") continue;
+        o[k] = k === "twofa_mode" && x === "offline" ? "vonage" : k === "twofa_verified" && x === false ? true : vonagify(x);
+      }
+      return o;
+    };
+    await page.route((u) => u.origin === apiOrigin, async (route) => {
+      const req = route.request();
+      const p = new URL(req.url()).pathname;
+      const isOtp = req.method() === "POST" && p.endsWith("/accusations/otp");
+      const isAccuse = req.method() === "POST" && p.endsWith("/accusations");
+      const isSnap = req.method() === "GET" && p.endsWith("/snapshot");
+      if (!isOtp && !isAccuse && !isSnap) return route.continue();
+      const resp = await route.fetch();
+      if (!resp.ok()) return route.fulfill({ response: resp });
+      const body = await resp.json();
+      if (isOtp) {
+        staged = { code: body.offline_code, expires_at: body.expires_at, received: Date.now() };
+        const json = { twofa_mode: "vonage", sent_to: STAGED_SENT_TO, expires_at: body.expires_at, finding_ids: body.finding_ids };
+        return route.fulfill({ response: resp, json });
+      }
+      return route.fulfill({ response: resp, json: vonagify(body) });
+    });
+  }
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
@@ -80,9 +120,24 @@ const writeAtomic = (text) => {
     await pause(900);
     await page.getByRole("button", { name: /Approve and request the code|Request the code/ }).click();
     await page.waitForSelector(".desk-code", { timeout: 20000 });
-    const code = (await page.locator(".desk-dialog").innerText()).match(/Offline code\s+(\d{4,8})/)[1];
     mark("code");
-    await page.locator(".desk-code").pressSequentially(code, { delay: 140 });
+    if (STAGE_SMS) {
+      const code = staged.code;
+      const minutes = Math.max(1, Math.round((Date.parse(staged.expires_at) - staged.received) / 60000));
+      fs.writeFileSync(OUT + ".code.json", JSON.stringify({ code, sent_to: STAGED_SENT_TO, expires_at: staged.expires_at, minutes,
+        staged: "offline code from the API server (--twofa offline); the page saw the Vonage shape; no SMS was sent" }, null, 1));
+      await pause(700);
+      mark("phone"); // build.py slides the notification inset in here (about 2.5 s)
+      await pause(2900);
+      await page.locator(".desk-code").click();
+      for (const [i, d] of [...code].entries()) {
+        await pause(TYPE_PAUSES[i % TYPE_PAUSES.length]);
+        await page.keyboard.type(d);
+      }
+    } else {
+      const code = (await page.locator(".desk-dialog").innerText()).match(/Offline code\s+(\d{4,8})/)[1];
+      await page.locator(".desk-code").pressSequentially(code, { delay: 140 });
+    }
     mark("typed");
     await pause(3000); // the held breath before the stamp
     mark("authorise");
@@ -101,6 +156,15 @@ const writeAtomic = (text) => {
     await context.close();
     // Each frame lasts until the next one (the screencast only sends a frame when the page changes).
     fs.writeFileSync(OUT + ".marks.json", JSON.stringify({ first: frames[0]?.t, marks }, null, 1));
+    if (STAGE_SMS && fs.existsSync(OUT + ".code.json")) { // the inset, from the same code
+      const { code, minutes } = JSON.parse(fs.readFileSync(OUT + ".code.json", "utf8"));
+      const card = await browser.newPage({ viewport: { width: 600, height: 320 }, deviceScaleFactor: 1 });
+      await card.goto("file://" + path.join(__dirname, "cards", "phone.html") + `?code=${code}&min=${minutes}`);
+      const box = await card.locator("#n").boundingBox();
+      await card.screenshot({ path: OUT + ".phone.png", omitBackground: true,
+        clip: { x: 0, y: 0, width: Math.ceil(box.x + box.width + 24), height: Math.ceil(box.y + box.height + 24) } });
+      await card.close();
+    }
     const list = frames
       .map((f, i) => `file '${f.file}'\nduration ${Math.max(0.001, ((frames[i + 1]?.t ?? f.t + 0.5) - f.t)).toFixed(3)}`)
       .join("\n");

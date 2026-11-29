@@ -28,20 +28,28 @@ TEMPO = 1.0  # the narrator is not sped up: lines are cut instead (team lead)
 BEATS = [
     ("B01", "L01", 0.8), ("B02", "L02", 0.3), ("B04", "L04", 0.3), ("B05", "L05", 0.5),
     ("D1", "LD1", 0.6), ("D2", "LD2", 2.4), ("D3", "L06", 0.3), ("B07", "L07", 0.3), ("B08", "L08", 0.4),
-    ("B09", "L09", 0.3), ("B10", "L10", 0.3), ("B11", "L11", 0.3), ("D4", "LD4", 0.3), ("D5", "L14", 0.4),
+    ("B09", "L09", 0.3), ("B10", "L10", 0.3), ("B11", "L11", 0.3), ("D4", "LD4", 1.7), ("D5", "L14", 0.4),
     ("B15", None, 0.0),
 ]
 CUT60 = ["B01", "B05", "D1", "D2", "D3", "B07", "D4", "D5", "B15"]
 NO_TRIM = {"D4"}
-# seconds in the desk take (its .marks.json from desk-demo.js): the file slides in at 8.9, ACCUSE too early at 13.2,
-# exhibits from 15.1, the exact words at 23.0, the code typed 27.3-28.2, Authorise clicked at 31.2 (stamp 31.4),
-# the shift report from 34.5. [FILL] for another take.
-DESK_CUTS = {"D1": (5.0, 10.5), "D2": (10.5, 16.0), "D3": (16.0, 23.0), "D4": (23.0, 33.0), "D5": (34.6, 37.6)}
+# seconds in the desk takes (their .marks.json from desk-demo.js). D1-D3 come from the first take (--desk): the file
+# slides in at 8.9, ACCUSE too early at 13.2, exhibits from 15.1, the exact words at 23.0. D4-D5 (marked "code") come
+# from the staged-SMS take (--desk-code, desk-demo.js --stage-sms; task 71): the exact words at 23.54, the code dialog
+# at 27.74, the phone moment from 28.44, the code typed 31.4-33.02, Authorise clicked at 36.02 (stamp 36.25), the shift
+# report from 39.3. Without --desk-code the "code" cuts are taken from --desk. [FILL] for another take.
+DESK_CUTS = {"D1": (5.0, 10.5), "D2": (10.5, 16.0), "D3": (16.0, 23.0), "D4": (24.3, 38.6, "code"),
+             "D5": (39.4, 42.4, "code")}
 # a zoom (x, y, w, h of the 1920x1080 take) for the desk beats whose small print matters: the sheet, the review
-# exception and the lamps
-DESK_ZOOM = {"D2": (300, 349, 1300, 731), "D3": (300, 349, 1300, 731)}
-STAMP_BEAT, STAMP_AT = "D4", 8.18  # the Authorise click inside D4; the stamp lands ~0.2 s later
-SILENCE_FROM = 5.2  # inside STAMP_BEAT: the music is out from here (the line ends first), the near-silence before the stamp
+# exception and the lamps; on D5 the report's tiles (its practice note on the code is outside the frame: the trailer
+# stages the Final's SMS, see the end-card footnote)
+DESK_ZOOM = {"D2": (300, 349, 1300, 731), "D3": (300, 349, 1300, 731), "D5": (510, 147, 900, 506)}
+STAMP_BEAT, STAMP_AT = "D4", 11.72  # the Authorise click inside D4; the stamp lands ~0.2 s later
+SILENCE_FROM = 8.72  # inside STAMP_BEAT: the music is out from here (the line ends first), the near-silence before the stamp
+# the phone notification inset (cards/phone.html rendered by desk-demo.js --stage-sms to <take>.phone.png, digits =
+# the typed code): beat, appears at (s into the beat), stays (s), top-left of the PNG in the 1920x1080 frame (over the
+# house rules column: never the code field or the evidence). Slides in from the right edge in 0.3 s and back out.
+PHONE = ("D4", 4.14, 2.5, (1542, 616))
 # The narrator the team lead approved by ear: a Gradium Voice Design candidate, one request per sentence (<= 100
 # characters), json_config padding_bonus 1.0 / temp 0.0, 0.45 s between sentences, raw (NARRATOR_VOICE.txt).
 VOICE = "gradium:vox_emb_rENDLzFmWxwGgC54"
@@ -82,6 +90,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--frames", type=Path, required=True)
     ap.add_argument("--desk", type=Path, help="the desk take (webm/mp4 of desk-demo.js); cut into D1-D4 when missing")
+    ap.add_argument("--desk-code", type=Path, help="the staged-SMS desk take (desk-demo.js --stage-sms) for the "
+                    "cuts marked \"code\" in DESK_CUTS (D4, D5)")
+    ap.add_argument("--phone", type=Path, help="the phone inset PNG (default: <desk-code>.phone.png)")
     ap.add_argument("--shift-report", type=Path, help="a 1920x1080 PNG of the shift report for D5 (3 s)")
     ap.add_argument("--cut", choices=["full", "60"], default="full")
     ap.add_argument("--out", type=Path, default=HERE / "out")
@@ -137,13 +148,24 @@ def main() -> None:
         vo[lid] = fast
 
     # 1b. desk beats: frames cut from the desk take, and the shift report as a 3 s still
-    for bid, (t0, t1) in DESK_CUTS.items():
+    phone = a.phone or (a.desk_code.with_name(a.desk_code.name + ".phone.png") if a.desk_code else None)
+    for bid, (t0, t1, *take) in DESK_CUTS.items():
         d = a.frames / bid
-        if a.desk and not any(d.glob("f*.jpg")):
+        src = a.desk_code if take and a.desk_code else a.desk
+        if src and not any(d.glob("f*.jpg")):
             d.mkdir(parents=True, exist_ok=True)
             crop = "crop={2}:{3}:{0}:{1},".format(*DESK_ZOOM[bid]) if bid in DESK_ZOOM else ""
-            run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t0}", "-to", f"{t1}", "-i", str(a.desk), "-vf",
-                 f"fps={FPS},{crop}scale=1920:1080:flags=lanczos", "-q:v", "2", str(d / "f%05d.jpg")])
+            vf = f"[0:v]fps={FPS},{crop}scale=1920:1080:flags=lanczos[v]"
+            extra = []
+            if bid == PHONE[0] and phone and phone.exists():  # slide the notification in and out at the right edge
+                _, at, stay, (px, py) = PHONE
+                end, sl = at + stay, 0.3
+                x = (f"if(lt(t,{at + sl}),1920-(1920-{px})*(t-{at})/{sl},"
+                     f"if(lt(t,{end - sl}),{px},{px}+(1920-{px})*(t-{end - sl})/{sl}))")
+                vf = vf.replace("[v]", "[v0]") + f";[v0][1:v]overlay=x='{x}':y={py}:enable='between(t,{at},{end})'[v]"
+                extra = ["-i", str(phone)]
+            run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t0}", "-to", f"{t1}", "-i", str(src), *extra,
+                 "-filter_complex", vf, "-map", "[v]", "-q:v", "2", str(d / "f%05d.jpg")])
     d5 = a.frames / "D5"
     if a.shift_report and not any(d5.glob("f*.jpg")):
         d5.mkdir(parents=True, exist_ok=True)

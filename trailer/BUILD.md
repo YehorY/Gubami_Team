@@ -1,6 +1,6 @@
 # Building the noir trailer
 
-Output: `trailer/out/audit-clue-noir-practice.mp4` (1920x1080, H.264, AAC, about 2:09, -14 LUFS) and
+Output: `trailer/out/audit-clue-noir-practice.mp4` (1920x1080, H.264, AAC, about 1:56, -14 LUFS) and
 `...-720p.mp4`; `--cut 60` makes `...-60s.mp4`. Subtitles are burned in and also written as `.srt`.
 `trailer/out/` is git-ignored (videos, frames, generated audio). Pipeline:
 
@@ -20,7 +20,25 @@ Output: `trailer/out/audit-clue-noir-practice.mp4` (1920x1080, H.264, AAC, about
 2. **Record the desk game** (`/desk`, task 69) with `desk-demo.js` (task 69's script plus timing marks, a 3 s held
    breath before Authorise and the shift report at the end; copy in `trailer/desk-demo.js`):
    `node trailer/desk-demo.js <web> <api> <token file> <run dir>/snapshot.json F-p-00339 desk.webm` - it writes
-   `desk.webm.marks.json`; put those seconds into `DESK_CUTS` in `build.py`. It authorises the finding for real in
+   `desk.webm.marks.json`; put those seconds into `DESK_CUTS` in `build.py`.
+   **The staged phone code (task 71; D4-D5).** The stamp beat shows the Final's SMS mode without sending an SMS:
+   `node trailer/desk-demo.js <web> <api> <token file> <run dir>/snapshot.json F-p-00339 desk-code.webm --stage-sms`
+   against the same `--twofa offline` server. Playwright's `page.route` forwards the page's API calls to the real
+   server and rewrites only what the page receives: `POST /accusations/otp` becomes `{"twofa_mode": "vonage",
+   "sent_to": "+49 ••• •••• 90", "expires_at": <as returned>, "finding_ids": ...}` (no `offline_code`, no `notice`);
+   in the `POST /accusations` answer and every `GET /snapshot`, `twofa_mode` "offline" reads "vonage" and
+   `twofa_verified` false reads true. The real offline code stays in the script, is typed digit by digit with
+   human pauses, and the server really checks it (the take authorises F-p-00339 in the scratch approvals file: reset
+   before another take). The script writes `desk-code.webm.code.json` (code, masked number, expiry) and renders
+   `trailer/cards/phone.html` with that code to `desk-code.webm.phone.png`; `build.py` (`PHONE`) slides that inset in
+   over the right-hand column of D4 for 2.5 s right before the typing (never over the code field or the evidence),
+   so the digits on the "phone" are the digits typed. D5 is framed on the report's tiles (`DESK_ZOOM`): its line
+   "(offline in practice: not a second factor)" stays out of frame. The end-card footnote (record.js B15) says "phone
+   code staged for the recording; the Final sends it by SMS (Vonage Verify)". Build with
+   `--desk desk-merwood.webm --desk-code desk-code.webm` (D1-D3 from the first take, D4-D5 from the staged one).
+   For a REAL SMS on the Final (only if the team lead says so): run the scratch API copy with `--twofa vonage` and the
+   Vonage env vars, record without `--stage-sms` after changing the code step to wait for a code typed by hand (or
+   read from a file), photograph/screen-record the phone, and drop "staged" from the footnote. It authorises the finding for real in
    the scratch approvals file: reset (delete approvals.jsonl, restart the API) before another take.
    **Record the board** (`trailer/record.js`, Playwright + headless Chromium, 1920x1080 at device scale 2, virtual time at 30 fps:
    each frame sets cursor/scroll/zoom for t = n/30 and takes one screenshot; unchanged frames are hard links):
@@ -82,4 +100,9 @@ Output: `trailer/out/audit-clue-noir-practice.mp4` (1920x1080, H.264, AAC, about
 3. Edit the `[FILL]` places: `lines.tsv` (ledger lines, units, minutes, names, amounts, quotes; delete those lines'
    wavs in `out/vo-gradium-vox_emb_rENDLzFmWxwGgC54-s-padding_bonus1.0-temp0.0/`), the card texts in `record.js`
    (B01, B05, B08, B15; re-record those four: 1 minute) and SCRIPT.md.
-4. `trailer/build.sh --frames <frames> --desk desk.webm` (about 5 minutes) and the contact sheet (step 5).
+   The stamp beat: record the take with `--stage-sms` (as above; or a real SMS if the team lead says so) and copy its
+   marks into `DESK_CUTS` (D4 from about 0.8 s after `words` to `end`; D5 = `report`+0.1 for 3 s), `STAMP_AT` =
+   `authorise` - D4 start, `SILENCE_FROM` = `typed` - D4 start, `PHONE[1]` = `phone` - D4 start; LD4's offset in
+   `BEATS` puts its second sentence ("It comes to my phone.") on the inset.
+4. `trailer/build.sh --frames <frames> --desk desk.webm --desk-code desk-code.webm` (about 5 minutes; delete the
+   frames dirs of re-cut beats first: cut frames are cached) and the contact sheet (step 5).
