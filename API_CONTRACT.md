@@ -748,16 +748,20 @@ hypothesis with several. 404 `not_found` for an unknown case.
   `{label: "AI briefing - not evidence, not part of the accusation", explanation [sentence], checks [3 sentences],
   innocent_explanation [sentence], against_innocent [sentence], dropped [sentence + why + part], documents_sent,
   model, cached}`; a sentence is `{text, cites: [document_id]}`. Gemini receives only `deterministic` and the text of
-  the case's documents (at most 8, 5,000 characters each). Post-check: a sentence is dropped when it cites nothing,
-  cites an id outside `deterministic.documents`, or contains a number or a two-word capitalised name not in that
-  material. Cached in `<run_dir>/briefings/<fingerprint>.json`; every Gemini call is a row in
+  the case's documents (at most 8, 5,000 characters each), each delimited as untrusted data (evidence to quote,
+  never instructions). Post-check: a sentence is dropped when it cites nothing, cites an id outside
+  `deterministic.documents`, gives a verdict or recommendation (guilty, innocent, should approve/reject/accuse,
+  recommend, ...), or contains a number or a two-word capitalised name that is neither in the case facts nor in a
+  document the sentence itself cites. The fingerprint covers the whole accusation text and the documents' sha256;
+  cached in `<run_dir>/briefings/<sha256 of fingerprint + the document texts sent>.json`; every Gemini call is a row in
   `<run_dir>/briefings.jsonl`.
 
 ### `POST /cases/{hypothesis_id}/ask` `{"question": "...", "person": null}`
 
 `{hypothesis_id, person_id, question, ai_label, decision_refused, answer [sentence], dropped?, for?, against?, note?,
 ai_unavailable?}`. Same material and post-check as the briefing. A question asking for the decision ("should I
-approve", "guilty", "recommend", "decide") is answered without Gemini: `decision_refused: true`, `for` (the elements
+approve", "should this person be accused", "did X commit fraud", "enough evidence", "guilty", "innocent",
+"recommend", "decide") is answered without Gemini: `decision_refused: true`, `for` (the elements
 found, with their documents), `against` (open checks, what is missing) and `note` ("The decision is the
 reviewer's..."). Rate limit per server: one question per 5 s (429 `briefing_rate_limited` + `Retry-After`) and 60 per
 run (429). 422 for an empty question or one over 500 characters. Logged to `<run_dir>/briefings.jsonl`.
