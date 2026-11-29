@@ -408,14 +408,18 @@ def _record_rows(path: Path, table: str) -> tuple[list[str], list[dict[str, str]
     """Task 46: `_csv_rows` with the columns found by meaning, as ingest names them (`ingest.record_columns`:
     "Full name" is `name`, "Employee number" is `employee_no`, "City" is `city`); the table header is the first row
     that ingest takes for it (`ingest._parse_record_csv`: after the key,value preamble; task 52 - a preamble row such
-    as "Company name,Acme" is never the header, and short rows are padded as ingest pads them)."""
-    from auditclue.ingest import _parse_record_csv, record_columns
+    as "Company name,Acme" is never the header; a short row still refuses, fail closed)."""
+    from auditclue.ingest import _parse_record_csv, _split_header, record_columns
 
     try:
         rows = list(csv.reader(path.open(newline="", encoding="utf-8-sig")))
         _, raw_header, data = _parse_record_csv(path)
+        start = _split_header(rows, path)[1]
     except (OSError, UnicodeDecodeError, csv.Error, ValueError) as error:
         raise RuntimeError(f"cannot read {path.name}: {type(error).__name__}") from None
+    if any(len(row) < len(raw_header) for row in rows[start + 1:] if any(cell.strip() for cell in row)):
+        # fail closed (task 46): a short row may have lost the very cell (a site, a name) the firewall needs
+        raise RuntimeError(f"cannot read {path.name}: a row has fewer fields than the header")
     sources = [row[1].strip() for row in rows[:10] if len(row) >= 2 and row[0] == "Source" and row[1].strip()]
     header = record_columns(table, raw_header)[0]
     if "name" not in header:
@@ -1169,15 +1173,16 @@ _SHELL_DETECTORS = ("fast_payment", "registry_owner_is_employee", "registry_owne
 _PRICE_DETECTORS = ("price_drift", "invoice_price_above_standard")
 _PRICE_NOTE = ("invoice unit prices against the item master and the supplier's earlier price, per requester; the ledger "
                "finder needs item and quantity in the memos")
-_OWNER_DETECTORS = ("registry_owner_is_employee", "registry_owner_household_or_address", "possible_relative_or_alias")
+_OWNER_DETECTORS = ("registry_owner_is_employee", "registry_owner_household_or_address", "possible_relative_or_alias",
+                    "undisclosed_related_party")  # task 48
 _REDIRECT_DETECTORS = ("payee_account_vs_master", "bank_change_before_payment", "payment_account_vs_bank")
 
 # Statement schemes (books made to look better, task 16).
 _TIMING_DETECTORS = ("period_shift", "revenue_before_delivery", "credit_after_period_no_return")
 _TIMING_NOTE = "sales taken back just after a period end and end-of-period bunching per sales owner, against chance"
-_WRITEOFF_DETECTORS = ("writeoffs", "writeoff_without_count")
+_WRITEOFF_DETECTORS = ("writeoffs", "writeoff_without_count", "scrapped_stock_issued_out")  # task 48
 _WRITEOFF_NOTE = "write-offs followed by a sale or receipt, and concentration by item, site, customer or person"
-_CAPITAL_DETECTORS = ("costs_as_assets", "costs_booked_as_asset")
+_CAPITAL_DETECTORS = ("costs_as_assets", "costs_booked_as_asset", "capitalised_by_journal")  # task 48
 _TIMING_ENTRY = ReviewEntry("revenue_timing", "sales_wrong_period", "partial", _TIMING_DETECTORS, _TIMING_NOTE)
 
 # Hand-reviewed, one entry per catalog scheme. A scheme missing here is unreviewed and counts as uncovered.
@@ -1194,7 +1199,7 @@ REVIEW: dict[str, ReviewEntry] = {
          "manual_approval_band", "unregistered_payee"),
         "a contractor with no registry entry or no real address is not checked"),
     "duplicate-invoice-scheme": ReviewEntry(
-        "duplicate_or_overpayment", "invoice_paid_twice", "full", ("duplicate_payment",)),
+        "duplicate_or_overpayment", "invoice_paid_twice", "full", ("duplicate_payment", "invoice_billed_twice")),
     "duplicate-or-split-billing": ReviewEntry(
         "duplicate_or_overpayment", "invoice_paid_twice", "full", ("duplicate_payment", "split_under_limit")),
     "non-accomplice-vendor-scheme": ReviewEntry(
@@ -1320,7 +1325,8 @@ REVIEW: dict[str, ReviewEntry] = {
     "undisclosed-or-uncommercial-related-party-loans-and-advances": ReviewEntry("related_party_loans"),
     "fraudulent-vendor-debit-memos": ReviewEntry("vendor_debit_memos"),
     "management-override-via-manual-journal-entries": ReviewEntry(
-        "management_override", "", "partial", ("manual_topside", "self_approval", "approval_over_limit"),
+        "management_override", "", "partial", ("manual_topside", "self_approval", "approval_over_limit",
+                                                 "topside_without_support", "reserve_released_without_exposure"),
         "period-end manual journals raising profit outside the preparer's own pattern"),
     "bid-rigging": ReviewEntry("bid_rigging"),
     "product-substitution": ReviewEntry("product_substitution"),

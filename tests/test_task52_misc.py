@@ -27,7 +27,7 @@ def test_case_terms_keep_every_supplier_and_place_behind_a_company_name_preamble
     (c / "staff-directory.csv").write_text("Source,Acme\n\nPerson ID,Employee no,Name,City\np-1,101,Ivo R. Enn,Leeds\n")
     (c / "customer-list.csv").write_text("Source,Acme\n\nCustomer ID,Name,City\nc-1,Beta plc,Leeds\n")
     (c / "supplier-list.csv").write_text("Company name,Acme\nSource,Acme\n\nSupplier ID,Supplier name,City\n"
-                                         "s-1,Vance LLC,York\ns-2,Short Row Ltd\n")
+                                         "s-1,Vance LLC,York\ns-2,Short Row Ltd,Leeds\n")
     terms = load_case_terms_from(tmp_path / "records", None, label="final")
     assert "Vance LLC" in terms.companies and "Short Row Ltd" in terms.companies and "York" in terms.places
 
