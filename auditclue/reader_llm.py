@@ -249,8 +249,10 @@ def amount_number(text: str | None) -> Decimal | None:
     """The number an amount is written as ("1,200", "1200.00", "USD 1,200.00" are one), else None."""
     raw = clean(text or "")
     for candidate in (normalise_amount(raw), raw.replace(",", "")):
+        if not candidate:
+            continue  # the next spelling may still be a number ("100" has no normalised form)
         try:
-            return Decimal(candidate) if candidate else None
+            return Decimal(candidate)
         except InvalidOperation:
             continue
     return None
