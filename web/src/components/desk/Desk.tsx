@@ -146,6 +146,8 @@ function DeskTable({ backend, snapshot, units, cap, error, reload, backendSearch
   const autoReported = useRef(false);
 
   const f = current?.finding ?? null;
+  const fileId = f?.finding_id ?? null;
+  const fileText = f ? (f.fingerprint ?? "-") : null;
   const person = f ? findNode(snapshot, f.person_id) : undefined;
   const exs = useMemo(
     () => (current ? exhibits(current.hypothesis, f?.accusation.name ?? null, backend.kind === "mock") : []),
@@ -157,10 +159,11 @@ function DeskTable({ backend, snapshot, units, cap, error, reload, backendSearch
 
   // A file on the desk starts its clock once.
   useEffect(() => {
-    if (!f || stamped) return;
-    const t = window.setTimeout(() => setShift((s) => startFile(s, f, Date.now())), 0);
+    if (!fileId || !fileText || stamped) return;
+    const file = { finding_id: fileId, fingerprint: fileText === "-" ? undefined : fileText };
+    const t = window.setTimeout(() => setShift((s) => startFile(s, file, Date.now())), 0);
     return () => window.clearTimeout(t);
-  }, [f, stamped, setShift]);
+  }, [fileId, fileText, stamped, setShift]);
 
   // A stamp the server confirmed: the snapshot carries the authorisation.
   useEffect(() => {
@@ -203,10 +206,12 @@ function DeskTable({ backend, snapshot, units, cap, error, reload, backendSearch
   // A sheet open long enough lights its lamp (the viewer scrolls the cited place into view as it opens).
   const lampOpen: LampKey | null = viewer ? viewer.lamp : tab === "blame" || tab === "words" ? tab : null;
   useEffect(() => {
-    if (!f || !lampOpen || stamped) return;
-    const t = window.setTimeout(() => setShift((s) => lightLamp(s, f, lampOpen, INSPECT_MS)), INSPECT_MS);
+    // Keyed by the finding and its text, not the object: a poll that brings the same text keeps the timer.
+    if (!fileId || !fileText || !lampOpen || stamped) return;
+    const file = { finding_id: fileId, fingerprint: fileText === "-" ? undefined : fileText };
+    const t = window.setTimeout(() => setShift((s) => lightLamp(s, file, lampOpen, INSPECT_MS)), INSPECT_MS);
     return () => window.clearTimeout(t);
-  }, [f, lampOpen, stamped, setShift]);
+  }, [fileId, fileText, lampOpen, stamped, setShift]);
 
   // The stack ran out after at least one stamp: the shift report comes up by itself, once.
   useEffect(() => {
@@ -449,10 +454,28 @@ function DeskTable({ backend, snapshot, units, cap, error, reload, backendSearch
               </nav>
 
               <div className="desk-sheet-area">
-                {tab === null && (
-                  <div className="desk-hint">
-                    Open EX-1, EX-2 and EX-3, then who is not to blame and the exact words. Each lamp lights once its sheet has
-                    been open for {INSPECT_MS / 1000} seconds.
+                {tab === null && progress && (
+                  <div className="desk-checklist" aria-label="Inspection card">
+                    <div className="desk-paper-head">Inspection card · {f!.finding_id}</div>
+                    {LAMPS.map((l, i) => (
+                      <button
+                        key={l}
+                        type="button"
+                        className={`desk-check ${progress.lamps[l] ? "is-lit" : ""}`}
+                        onClick={() => (i < 3 ? openExhibit(exs[i]) : setTab(l))}
+                      >
+                        <i />
+                        <span>{LAMP_LABEL[l]}</span>
+                        <kbd>{["1", "2", "3", "B", "W"][i]}</kbd>
+                        <span className="desk-check-state">{progress.lamps[l] ? "inspected" : exs[i] && !exs[i].evidence ? "no document" : "not read"}</span>
+                      </button>
+                    ))}
+                    {notes.length > 0 && (
+                      <div className="desk-check-notes">
+                        {notes.length} review note{notes.length === 1 ? "" : "s"} to tick under the exact words.
+                      </div>
+                    )}
+                    <p className="desk-muted">A lamp lights once its sheet has been open for {INSPECT_MS / 1000} seconds.</p>
                   </div>
                 )}
                 {tab && tab !== "blame" && tab !== "words" && (
@@ -521,6 +544,7 @@ function DeskTable({ backend, snapshot, units, cap, error, reload, backendSearch
                   title={lock?.locked ? "Locked: read all five sheets and tick every review note" : "Approve, code, authorise"}
                 >
                   ACCUSE <kbd>A</kbd>
+                  {lock?.locked && <span className="desk-stamp-lock">locked · {lit}/5</span>}
                 </button>
               </footer>
             </>

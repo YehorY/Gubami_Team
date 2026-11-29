@@ -328,5 +328,5 @@ export function parseShift(raw: string | null, now: number, units: number): Shif
 export function partnerLine(snapshot: Snapshot): string {
   const notes = (snapshot.notes ?? []).filter((n) => n.by === "agent");
   const last = notes[notes.length - 1];
-  return last ? last.text : "Your partner is out pulling files.";
+  return last ? last.text : "out pulling files; no note on the desk yet.";
 }
