@@ -869,6 +869,8 @@ def test_exactly_these_routes(client):
         ("GET", "/research/schemes/{scheme}"), ("POST", "/research/lookup"), ("GET", "/engine"),
         ("GET", "/cases/{hypothesis_id}/briefing"), ("POST", "/cases/{hypothesis_id}/ask"),  # task 65, read-only
         ("GET", "/operator"),  # task 64, read-only (files only)
+        ("GET", "/cases/{hypothesis_id}/briefing/audio"), ("GET", "/voice/alert/{alert_id}"),  # task 67, Gradium
+        ("POST", "/voice/say"), ("GET", "/voice/said"), ("POST", "/cases/{hypothesis_id}/ask/audio"),
     }
 
 

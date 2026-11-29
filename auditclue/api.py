@@ -3,7 +3,8 @@
 The server only reads what a run wrote and records the auditor's decisions in an approvals file.
 It never calls Audit Clue, never computes findings, and never sends or withdraws an accusation.
 The only outside calls are the auditor's research lookups (one Tavily search behind the case-name
-firewall, and a Gemini summary of its results) and the Vonage second factor:
+firewall, and a Gemini summary of its results), the Vonage second factor, and Gradium voice (task 67:
+the spoken briefing, alert and agent lines, and a spoken question's transcript; see auditclue/voice.py):
 
 | Route | What it does |
 |---|---|
@@ -20,6 +21,7 @@ firewall, and a Gemini summary of its results) and the Vonage second factor:
 | `POST /candidates/{hypothesis_id}/promotion/revoke` | Revokes a standing promotion (and a pending authorisation of its finding). |
 | `GET /research/schemes/{scheme}` | The researched brief for a hypothesis' scheme (research/catalog.json). Background only. |
 | `POST /research/lookup` | "What else could this be?": a generic description, checked against the case's names (fail closed), then one Tavily search. Changes no case. |
+| `GET /cases/{id}/briefing/audio`, `GET /voice/alert/{id}`, `POST /voice/say`, `GET /voice/said`, `POST /cases/{id}/ask/audio` | Task 67: Gradium voice (auditclue/voice.py); 503 `voice_unavailable` without a key. |
 
 The pipeline's sender reads the approvals file (record format and the `fingerprint` definition are
 in API_CONTRACT.md) and reflects what it sent in the next snapshot. The file fails closed: one
@@ -957,6 +959,7 @@ def create_app(
     research_interval_s: float = RESEARCH_INTERVAL_S,
     research_max_searches: int = RESEARCH_MAX_SEARCHES,
     briefing_llm: Any = None,
+    voice: Any = None,
 ) -> FastAPI:
     """The API over `run_dir` (snapshot.json, run.jsonl). `records_dir` / `documents_dir` default to
     `run_dir/records` / `run_dir/documents`; the approvals file to `default_approvals_path`, and it
@@ -1578,6 +1581,9 @@ def create_app(
     from auditclue.briefing import install_routes as install_briefing_routes
 
     install_briefing_routes(app, served_snapshot, run_dir, documents_dir, settings, briefing_llm, clock, ApiError)
+    from auditclue.voice import install_routes as install_voice_routes  # task 67: Gradium voice
+
+    install_voice_routes(app, served_snapshot, run_dir, documents_dir, voice, clock, ApiError)
     return app
 
 

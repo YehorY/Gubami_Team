@@ -648,6 +648,8 @@ def install_routes(app, served_snapshot, run_dir: Path, documents_dir: Path, set
                 state["briefer"] = Briefer(run_dir, documents_dir, llm=chosen, clock=clock)
             return state["briefer"]
 
+    app.state.briefing_ask = lambda key, question: briefer().ask(served_snapshot(), key, question)  # task 67
+
     def case_key(hypothesis_id: str) -> str:
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,79}", hypothesis_id):
             raise api_error(404, "not_found", "No such case.")
