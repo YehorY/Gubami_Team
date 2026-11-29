@@ -17,7 +17,7 @@ DEFAULT_BASE_URL = "https://audit-clue.exe.xyz"
 # retries a reading falls back to the next model of [primary, second, *fallbacks] it has not used.
 DEFAULT_GEMINI_MODEL = "gemini-3.1-pro-preview"  # an explicit name: the -latest aliases 404 on some API versions
 DEFAULT_GEMINI_SECOND_MODEL = "gemini-3.8-flash"
-DEFAULT_GEMINI_FALLBACK_MODELS = ("gemini-3.5-flash", "gemini-2.5-pro")
+DEFAULT_GEMINI_FALLBACK_MODELS = ("gemini-3.5-flash", "gemini-3.7-flash")
 
 
 class Settings(BaseModel):
