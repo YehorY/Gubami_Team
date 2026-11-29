@@ -1,0 +1,164 @@
+import { describe, expect, it } from "vitest";
+import { createMockSnapshot } from "../data/mock";
+import type { Evidence, Finding, Hypothesis, Snapshot } from "./contract";
+import {
+  closedTray,
+  deferFile,
+  deskStack,
+  exhibits,
+  INSPECT_MS,
+  lightLamp,
+  lockState,
+  newShift,
+  parseShift,
+  progressOf,
+  recordClosed,
+  shiftReport,
+  slipText,
+  startFile,
+  toggleNote,
+  tryStamp,
+  type LampKey,
+} from "./desk";
+
+const ev = (id: string, summary: string, level: number, doc: string): Evidence => ({
+  evidence_id: id,
+  kind: "supporting",
+  source: "document",
+  level,
+  summary,
+  ref: { type: "field", document_id: doc, field: "x", document_value: `v-${id}`, quote: `q-${id}` },
+});
+
+const hyp = (evidence: Evidence[]): Hypothesis =>
+  ({ hypothesis_id: "H-1", supporting_evidence: evidence }) as unknown as Hypothesis;
+
+const f = { finding_id: "F-1", fingerprint: "abc" };
+
+describe("exhibits", () => {
+  it("picks the strongest item per element, preferring one that names the person", () => {
+    const h = hyp([
+      ev("e1", "Contradiction (bank): Other Person", 4, "doc-a"),
+      ev("e2", "Contradiction (bank): Ann Lee changed it", 3, "doc-b"),
+      ev("e3", "Own benefit (payee): paid to Ann Lee", 4, "doc-c"),
+      ev("e4", "Knowledge (email): Ann Lee wrote", 2, "doc-d"),
+      ev("e5", "Knowledge (email): Ann Lee signed", 4, "doc-e"),
+    ]);
+    const [c, g, k] = exhibits(h, "Ann Lee");
+    expect(c.documentId).toBe("doc-b");
+    expect(c.quote).toBe("q-e2");
+    expect(g.documentId).toBe("doc-c");
+    expect(k.documentId).toBe("doc-e");
+    expect(k.more).toBe(1);
+  });
+  it("a missing element has no evidence; sample documents stand in only for the mock", () => {
+    const h = hyp([ev("e1", "A document", 4, "doc-a")]);
+    expect(exhibits(h, null).every((e) => e.evidence === null)).toBe(true);
+    expect(exhibits(h, null, true)[0].documentId).toBe("doc-a");
+  });
+});
+
+describe("lamps and the lock", () => {
+  const exs = exhibits(
+    hyp([ev("a", "Contradiction (x)", 4, "d1"), ev("b", "Own benefit (x)", 4, "d2"), ev("c", "Knowledge (x)", 4, "d3")]),
+    null,
+  );
+  it("a lamp lights only after the sheet was open long enough", () => {
+    let s = newShift(0, 10);
+    s = lightLamp(s, f, "ex1", INSPECT_MS - 1);
+    expect(progressOf(s, f).lamps.ex1).toBeUndefined();
+    s = lightLamp(s, f, "ex1", INSPECT_MS);
+    expect(progressOf(s, f).lamps.ex1).toBe(true);
+  });
+  it("locked until all five lamps are lit and every note is ticked", () => {
+    let s = newShift(0, 10);
+    const notes = ["Acted on a superior's written instruction."];
+    for (const l of ["ex1", "ex2", "ex3", "blame"] as LampKey[]) s = lightLamp(s, f, l, 5000);
+    let lock = lockState(progressOf(s, f), notes, exs);
+    expect(lock).toMatchObject({ locked: true, dark: ["words"] });
+    s = lightLamp(s, f, "words", 5000);
+    lock = lockState(progressOf(s, f), notes, exs);
+    expect(lock.locked).toBe(true);
+    expect(lock.unticked).toEqual(notes);
+    s = toggleNote(s, f, notes[0]);
+    expect(lockState(progressOf(s, f), notes, exs).locked).toBe(false);
+  });
+  it("lamps belong to the text: a new fingerprint starts dark", () => {
+    const s = lightLamp(newShift(0, 0), f, "ex1", 5000);
+    expect(progressOf(s, { ...f, fingerprint: "changed" }).lamps.ex1).toBeUndefined();
+  });
+  it("a missing exhibit keeps the stamp locked", () => {
+    const lock = lockState({ lamps: { ex1: true, ex2: true, ex3: true, blame: true, words: true }, ticked: [], startedAt: 0 }, [], exhibits(hyp([]), null));
+    expect(lock.locked).toBe(true);
+    expect(lock.missing).toEqual(["ex1", "ex2", "ex3"]);
+  });
+});
+
+describe("slips", () => {
+  it("counts early stamps and names what is unread", () => {
+    const exs = exhibits(hyp([ev("a", "Contradiction (x)", 4, "d1"), ev("b", "Own benefit (x)", 4, "d2"), ev("c", "Knowledge (x)", 4, "d3")]), null);
+    let s = newShift(0, 0);
+    s = lightLamp(lightLamp(lightLamp(lightLamp(s, f, "ex1", 3000), f, "ex3", 3000), f, "blame", 3000), f, "words", 3000);
+    const lock = lockState(progressOf(s, f), [], exs);
+    const r = tryStamp(s, lock);
+    expect(r.shift.slips).toBe(1);
+    expect(r.slip).toBe("Slip 01: you have not read EX-2. Nobody gets stamped on a hunch.");
+    const r2 = tryStamp(r.shift, lock);
+    expect(r2.slip).toMatch(/^Slip 02/);
+    const open = tryStamp(r2.shift, { locked: false, dark: [], unticked: [], missing: [] });
+    expect(open).toEqual({ shift: r2.shift, slip: null });
+  });
+  it("lists several dark lamps", () => {
+    expect(slipText(3, { locked: true, dark: ["ex1", "blame", "words"], unticked: [], missing: [] })).toBe(
+      "Slip 03: you have not read EX-1, who is not to blame and the exact words. Nobody gets stamped on a hunch.",
+    );
+  });
+});
+
+describe("stack and tray", () => {
+  const snap = (): Snapshot => createMockSnapshot();
+  it("ready findings by scale; not-yet files go to the bottom; sent and authorised ones leave", () => {
+    const s = snap();
+    const stack = deskStack(s);
+    expect(stack.length).toBeGreaterThan(0);
+    for (let i = 1; i < stack.length; i++) expect(stack[i - 1].amount).toBeGreaterThanOrEqual(stack[i].amount);
+    const first = stack[0].finding.finding_id;
+    const later = deskStack(s, deferFile(newShift(0, 0), first).deferred);
+    expect(later[later.length - 1].finding.finding_id).toBe(first);
+    for (const x of stack) {
+      expect(x.finding.external_status).not.toBe("accused");
+      expect(x.finding.authorization ?? null).toBeNull();
+    }
+  });
+  it("the closed tray shows the snapshot's send state", () => {
+    const s = snap();
+    const f0 = s.findings[0] as Finding;
+    f0.authorization = { status: "authorized", batch_id: "B", at: "", twofa_mode: "offline", twofa_verified: false };
+    f0.external_status = "not_accused";
+    expect(closedTray(s).find((c) => c.finding.finding_id === f0.finding_id)?.state).toBe("waiting");
+    f0.authorization_stale = { reason: "text changed" };
+    f0.authorization = null;
+    expect(closedTray(s).find((c) => c.finding.finding_id === f0.finding_id)?.state).toBe("stale");
+  });
+});
+
+describe("shift report", () => {
+  it("counts closed files, times, lamps, slips and units", () => {
+    let s = newShift(1000, 40);
+    s = startFile(s, f, 2000);
+    s = lightLamp(s, f, "ex1", 3000);
+    s = lightLamp(s, f, "ex2", 3000);
+    s = { ...s, slips: 2 };
+    s = recordClosed(s, f, 92000);
+    s = recordClosed(s, f, 99000); // once only
+    const r = shiftReport(s, 49);
+    expect(r).toMatchObject({ closed: 1, secondsPerFile: 90, inspected: 2, slips: 2, units: 9, unitsPerClosed: 9 });
+    expect(r.wrongful).toBe("unknown until the organiser reports");
+    expect(shiftReport(newShift(0, 5), 5)).toMatchObject({ closed: 0, secondsPerFile: null, unitsPerClosed: null });
+  });
+  it("a malformed stored shift starts a new one", () => {
+    expect(parseShift("{bad", 7, 3)).toMatchObject({ startedAt: 7, startUnits: 3, slips: 0 });
+    const s = lightLamp(newShift(1, 2), f, "ex1", 5000);
+    expect(progressOf(parseShift(JSON.stringify(s), 9, 9), f).lamps.ex1).toBe(true);
+  });
+});

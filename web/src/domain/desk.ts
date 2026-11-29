@@ -1,0 +1,332 @@
+/**
+ * Task 69: "/desk", the night-shift desk. A game layer over the real review: every rule here is review
+ * discipline (read the three elements, read who is cleared, read the exact words, tick every review note)
+ * and every consequential action stays the board's real call. These functions are pure: the stack, the
+ * exhibits and the closed tray come from the snapshot; only per-reviewer progress (lamps, times, slips)
+ * comes from the browser tab, and it never stands in for a server state.
+ */
+import type { Evidence, Finding, Hypothesis, Snapshot } from "./contract";
+import { isSendBlocked, nextBatch, sendNote, type SendNote } from "./view";
+
+export type ExhibitKey = "ex1" | "ex2" | "ex3";
+export type LampKey = ExhibitKey | "blame" | "words";
+export const LAMPS: LampKey[] = ["ex1", "ex2", "ex3", "blame", "words"];
+/** How long a sheet must be open before its lamp lights. */
+export const INSPECT_MS = 2000;
+
+export const LAMP_LABEL: Record<LampKey, string> = {
+  ex1: "EX-1 Contradiction",
+  ex2: "EX-2 Gain",
+  ex3: "EX-3 Knowledge",
+  blame: "Who is not to blame",
+  words: "The exact words",
+};
+
+/** The element labels the backend writes at the start of an evidence summary ("Contradiction (…"). */
+const ELEMENT_LABEL: Record<ExhibitKey, string> = { ex1: "Contradiction", ex2: "Own benefit", ex3: "Knowledge" };
+
+export interface Exhibit {
+  key: ExhibitKey;
+  label: string;
+  /** The strongest evidence item of this element (same rule as the server's briefing), or null. */
+  evidence: Evidence | null;
+  documentId: string | null;
+  quote: string | null;
+  /** Further items of the same element. */
+  more: number;
+}
+
+/** The strongest item per element, preferring one that names the person (auditclue/briefing.py, same rule). */
+export function exhibits(hypothesis: Hypothesis | undefined, personName: string | null, sample = false): Exhibit[] {
+  const all = hypothesis?.supporting_evidence ?? [];
+  // The sample data (mock backend only) has no element labels: its documents stand in, in order.
+  const docs = all.filter((e) => e.source === "document" && e.ref?.document_id);
+  const labelled = all.some((e) => Object.values(ELEMENT_LABEL).some((l) => (e.summary ?? "").startsWith(`${l} (`)));
+  return (Object.keys(ELEMENT_LABEL) as ExhibitKey[]).map((key, i) => {
+    const label = ELEMENT_LABEL[key];
+    let items = sample && !labelled ? docs.slice(i, i + 1) : all.filter((e) => (e.summary ?? "").startsWith(`${label} (`));
+    if (personName) {
+      const own = items.filter((e) => e.summary.includes(personName));
+      if (own.length) items = own;
+    }
+    items = [...items].sort((a, b) => (b.level ?? 0) - (a.level ?? 0));
+    const best = items[0] ?? null;
+    const ref = best?.ref ?? null;
+    return {
+      key,
+      label: LAMP_LABEL[key],
+      evidence: best,
+      documentId: ref?.document_id ?? null,
+      quote: ref ? (ref.quote ?? ref.passage ?? ref.document_value ?? null) : null,
+      more: Math.max(0, items.length - 1),
+    };
+  });
+}
+
+export interface DeskFile {
+  finding: Finding;
+  hypothesis: Hypothesis | undefined;
+  /** Already approved (on the board or an earlier stamp): only the code and the authorisation remain. */
+  approved: boolean;
+  amount: number;
+}
+
+const scale = (f: Finding, h: Hypothesis | undefined) =>
+  f.severity?.documented_amount ?? f.suspected_exposure ?? h?.severity.suspected_exposure ?? 0;
+
+/**
+ * The files waiting for the human: ready findings nobody has decided (or approved but not authorised),
+ * largest scale first; a file put back with "not yet" goes to the bottom, in the order it was put back.
+ */
+export function deskStack(snapshot: Snapshot, deferred: readonly string[] = []): DeskFile[] {
+  const batch = new Set(nextBatch(snapshot).map((f) => f.finding_id));
+  const files = snapshot.findings
+    .filter((f) => {
+      if (f.external_status === "accused" || isSendBlocked(f)) return false;
+      if (batch.has(f.finding_id)) return true;
+      return f.verification_status === "passed" && f.review.decision == null && !f.authorization;
+    })
+    .map((f) => {
+      const h = snapshot.hypotheses.find((x) => x.hypothesis_id === f.hypothesis_id);
+      return { finding: f, hypothesis: h, approved: batch.has(f.finding_id), amount: scale(f, h) };
+    });
+  const rank = (id: string) => {
+    const i = deferred.lastIndexOf(id);
+    return i < 0 ? -1 : i;
+  };
+  return files.sort(
+    (a, b) =>
+      rank(a.finding.finding_id) - rank(b.finding.finding_id) ||
+      b.amount - a.amount ||
+      a.finding.finding_id.localeCompare(b.finding.finding_id),
+  );
+}
+
+export interface ClosedFile {
+  finding: Finding;
+  /** waiting: authorised, the loop has not sent it; sent; blocked: outcome unknown; stale: text changed. */
+  state: "waiting" | "sent" | "blocked" | "stale" | "withdrawn";
+  note: SendNote | null;
+}
+
+/** The closed tray: every finding the human has authorised, with the real send state of the snapshot. */
+export function closedTray(snapshot: Snapshot): ClosedFile[] {
+  return snapshot.findings
+    .filter((f) => f.authorization || f.external_status !== "not_accused" || isSendBlocked(f) || f.authorization_stale)
+    .map((f) => {
+      const note = sendNote(f);
+      const state: ClosedFile["state"] =
+        note?.kind === "blocked"
+          ? "blocked"
+          : note?.kind === "stale"
+            ? "stale"
+            : f.external_status === "accused"
+              ? "sent"
+              : f.external_status === "withdrawn" && !f.authorization
+                ? "withdrawn"
+                : "waiting";
+      return { finding: f, state, note };
+    });
+}
+
+export const CLOSED_TEXT: Record<ClosedFile["state"], string> = {
+  waiting: "Authorised · your partner sends it",
+  sent: "Sent to the organiser",
+  blocked: "Send outcome unknown · blocked",
+  stale: "The approved text has changed · approve the current text again",
+  withdrawn: "Withdrawn",
+};
+
+/** Candidates that need a promotion decision: the board handles them, the desk only counts them. */
+export const boardCandidates = (snapshot: Snapshot) =>
+  (snapshot.candidates ?? []).filter((c) => c.status === "strong_candidate" && !c.promoted).length;
+
+// ---- per-reviewer progress (sessionStorage) ----
+
+export interface FileProgress {
+  /** Lamps lit for this finding's current text. */
+  lamps: Partial<Record<LampKey, boolean>>;
+  /** Review notes ticked (by their text). */
+  ticked: string[];
+  /** First time the file was on the desk (ms epoch). */
+  startedAt: number | null;
+}
+
+export interface Shift {
+  startedAt: number;
+  /** Units spent when the shift started, so the report counts this shift's units. */
+  startUnits: number;
+  /** Keyed by `${finding_id}:${fingerprint}`: a changed text starts with dark lamps. */
+  files: Record<string, FileProgress>;
+  deferred: string[];
+  slips: number;
+  /** Stamps that the server confirmed (the authorisation was in the snapshot). */
+  closed: { findingId: string; ms: number; at: number }[];
+}
+
+export const newShift = (now: number, units: number): Shift => ({
+  startedAt: now,
+  startUnits: units,
+  files: {},
+  deferred: [],
+  slips: 0,
+  closed: [],
+});
+
+export const progressKey = (f: Pick<Finding, "finding_id" | "fingerprint">) => `${f.finding_id}:${f.fingerprint ?? "-"}`;
+
+export const emptyProgress = (): FileProgress => ({ lamps: {}, ticked: [], startedAt: null });
+
+export function progressOf(shift: Shift, f: Pick<Finding, "finding_id" | "fingerprint">): FileProgress {
+  return shift.files[progressKey(f)] ?? emptyProgress();
+}
+
+function withProgress(shift: Shift, f: Pick<Finding, "finding_id" | "fingerprint">, next: (p: FileProgress) => FileProgress): Shift {
+  const key = progressKey(f);
+  return { ...shift, files: { ...shift.files, [key]: next(shift.files[key] ?? emptyProgress()) } };
+}
+
+/**
+ * A lamp lights only when its sheet was open long enough (and, for an exhibit, the sheet was the
+ * document itself, with the cited place scrolled into view by the viewer).
+ */
+export function lightLamp(shift: Shift, f: Pick<Finding, "finding_id" | "fingerprint">, lamp: LampKey, openMs: number): Shift {
+  if (openMs < INSPECT_MS) return shift;
+  if (progressOf(shift, f).lamps[lamp]) return shift;
+  return withProgress(shift, f, (p) => ({ ...p, lamps: { ...p.lamps, [lamp]: true } }));
+}
+
+export function toggleNote(shift: Shift, f: Pick<Finding, "finding_id" | "fingerprint">, note: string): Shift {
+  return withProgress(shift, f, (p) => ({
+    ...p,
+    ticked: p.ticked.includes(note) ? p.ticked.filter((n) => n !== note) : [...p.ticked, note],
+  }));
+}
+
+export function startFile(shift: Shift, f: Pick<Finding, "finding_id" | "fingerprint">, now: number): Shift {
+  if (progressOf(shift, f).startedAt != null) return shift;
+  return withProgress(shift, f, (p) => ({ ...p, startedAt: now }));
+}
+
+export interface Lock {
+  locked: boolean;
+  /** Lamps still dark, in table order. */
+  dark: LampKey[];
+  /** Review notes not ticked yet. */
+  unticked: string[];
+  /** Exhibits without a document: the file cannot be stamped on the desk at all. */
+  missing: ExhibitKey[];
+}
+
+/** ACCUSE stays locked until all five lamps are lit and every review note is ticked. */
+export function lockState(progress: FileProgress, notes: readonly string[], exs: readonly Exhibit[]): Lock {
+  const missing = exs.filter((e) => !e.evidence).map((e) => e.key);
+  const dark = LAMPS.filter((l) => !progress.lamps[l]);
+  const unticked = notes.filter((n) => !progress.ticked.includes(n));
+  return { locked: dark.length > 0 || unticked.length > 0 || missing.length > 0, dark, unticked, missing };
+}
+
+const SHORT: Record<LampKey, string> = {
+  ex1: "EX-1",
+  ex2: "EX-2",
+  ex3: "EX-3",
+  blame: "who is not to blame",
+  words: "the exact words",
+};
+
+/** The protocol slip for an early stamp: numbered, plain, names what is unread. */
+export function slipText(number: number, lock: Lock): string {
+  const n = String(number).padStart(2, "0");
+  if (lock.missing.length) {
+    const list = lock.missing.map((k) => SHORT[k]);
+    return `Slip ${n}: ${list.join(" and ")} ${list.length > 1 ? "have" : "has"} no document in this file. Hold it for the board.`;
+  }
+  if (lock.dark.length) {
+    const list = lock.dark.map((k) => SHORT[k]);
+    const words = list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}` : list[0];
+    return `Slip ${n}: you have not read ${words}. Nobody gets stamped on a hunch.`;
+  }
+  const k = lock.unticked.length;
+  return `Slip ${n}: ${k} review note${k === 1 ? "" : "s"} not ticked. Read the note, then tick it.`;
+}
+
+/** An early stamp: counted, and the slip it earns. A stamp on an unlocked file is no slip. */
+export function tryStamp(shift: Shift, lock: Lock): { shift: Shift; slip: string | null } {
+  if (!lock.locked) return { shift, slip: null };
+  const next = { ...shift, slips: shift.slips + 1 };
+  return { shift: next, slip: slipText(next.slips, lock) };
+}
+
+export function deferFile(shift: Shift, findingId: string): Shift {
+  return { ...shift, deferred: [...shift.deferred.filter((id) => id !== findingId), findingId] };
+}
+
+/** Records a stamp once the server has confirmed it (the snapshot carries the authorisation). */
+export function recordClosed(shift: Shift, f: Pick<Finding, "finding_id" | "fingerprint">, now: number): Shift {
+  if (shift.closed.some((c) => c.findingId === f.finding_id)) return shift;
+  const started = progressOf(shift, f).startedAt ?? now;
+  return { ...shift, closed: [...shift.closed, { findingId: f.finding_id, ms: Math.max(0, now - started), at: now }] };
+}
+
+export interface ShiftReport {
+  closed: number;
+  /** Average time per closed file, in seconds (null when none closed). */
+  secondsPerFile: number | null;
+  timesSeconds: number[];
+  /** Lamps lit this shift (all files). */
+  inspected: number;
+  slips: number;
+  units: number;
+  unitsPerClosed: number | null;
+  wrongful: string;
+}
+
+export function shiftReport(shift: Shift, unitsNow: number): ShiftReport {
+  const times = shift.closed.map((c) => Math.round(c.ms / 1000));
+  const units = Math.max(0, unitsNow - shift.startUnits);
+  return {
+    closed: shift.closed.length,
+    secondsPerFile: times.length ? Math.round(times.reduce((a, b) => a + b, 0) / times.length) : null,
+    timesSeconds: times,
+    inspected: Object.values(shift.files).reduce((n, p) => n + Object.values(p.lamps).filter(Boolean).length, 0),
+    slips: shift.slips,
+    units,
+    unitsPerClosed: shift.closed.length ? Math.round((10 * units) / shift.closed.length) / 10 : null,
+    wrongful: "unknown until the organiser reports",
+  };
+}
+
+/** "1:05" / "12:03:09" for the countdown and per-file times. */
+export function clockText(totalSeconds: number): string {
+  const s = Math.max(0, Math.round(totalSeconds));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = String(s % 60).padStart(2, "0");
+  return h ? `${h}:${String(m).padStart(2, "0")}:${sec}` : `${m}:${sec}`;
+}
+
+/** Parses a stored shift; anything malformed starts a new one. */
+export function parseShift(raw: string | null, now: number, units: number): Shift {
+  if (!raw) return newShift(now, units);
+  try {
+    const s = JSON.parse(raw) as Partial<Shift>;
+    if (typeof s.startedAt !== "number" || typeof s.files !== "object" || !s.files) return newShift(now, units);
+    return {
+      startedAt: s.startedAt,
+      startUnits: typeof s.startUnits === "number" ? s.startUnits : units,
+      files: s.files as Shift["files"],
+      deferred: Array.isArray(s.deferred) ? s.deferred.map(String) : [],
+      slips: typeof s.slips === "number" ? s.slips : 0,
+      closed: Array.isArray(s.closed) ? (s.closed as Shift["closed"]) : [],
+    };
+  } catch {
+    return newShift(now, units);
+  }
+}
+
+/** The partner line: the operating agent's latest note, else a quiet line. Speech only, never an approval. */
+export function partnerLine(snapshot: Snapshot): string {
+  const notes = (snapshot.notes ?? []).filter((n) => n.by === "agent");
+  const last = notes[notes.length - 1];
+  return last ? last.text : "Your partner is out pulling files.";
+}

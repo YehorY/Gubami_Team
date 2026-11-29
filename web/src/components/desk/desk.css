@@ -1,0 +1,772 @@
+/*
+ * Task 69: the night-shift desk. Its own tokens, so it looks the same under either board skin. A dark
+ * blotter under one desk lamp; folders and stamps may tilt; every readable sheet is flat bright paper with
+ * dark ink, 14 px or more.
+ */
+.desk-root {
+  --d-blotter: #141c1f;
+  --d-blotter2: #1c2629;
+  --d-glow: rgb(255 196 107 / 0.16);
+  --d-chrome-ink: #e9e3d3;
+  --d-chrome-ink2: #b9b2a2;
+  --d-line: #34403f;
+  --d-manila: #e2cf9f;
+  --d-manila-ink: #2a2214;
+  --d-paper: #fffdf7;
+  --d-paper-ink: #16140f;
+  --d-paper-ink2: #4a443a;
+  --d-red: #b0231b;
+  --d-red-ink: #fff6f2;
+  --d-grey: #5f6669;
+  --d-lamp-off: #2e3638;
+  --d-lamp-on: #ffc44d;
+  --d-slip: #f8cdd6;
+  --d-slip-ink: #3b0d17;
+
+  /* The shared components inside (document viewer, briefing) get light paper tokens and 14 px minimum. */
+  --bg: #ece8de;
+  --surface: #fffdf7;
+  --surface2: #f6f2e8;
+  --paper: #fffdf7;
+  --paper2: #efe9dc;
+  --ink: #16140f;
+  --ink2: #3f3a31;
+  --ink3: #5c5649;
+  --line: #e2dccd;
+  --line2: #c9c0ad;
+  --mark: #ffe08a;
+  --scrim: rgb(8 12 13 / 0.62);
+  --text-2xs: 0.875rem;
+  --text-xs: 0.875rem;
+  --text-sm: 0.9375rem;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-width: 1200px;
+  overflow: hidden;
+  background: var(--d-blotter);
+  color: var(--d-chrome-ink);
+  font-size: 15px;
+}
+
+.desk-loading {
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.desk-label {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--d-chrome-ink2);
+}
+
+/* THE SHIFT */
+.desk-shift {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 46px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--d-line);
+  background: #0e1416;
+  white-space: nowrap;
+}
+.desk-shift-title {
+  font-family: Georgia, "Liberation Serif", serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--d-lamp-on);
+}
+.desk-chip {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  border: 1px solid var(--d-line);
+  border-radius: 3px;
+  padding: 2px 7px;
+}
+.desk-partner {
+  flex: none;
+  padding: 3px 14px 4px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-style: italic;
+  color: var(--d-chrome-ink);
+  background: #0e1416;
+  border-bottom: 1px solid var(--d-line);
+}
+.desk-partner .desk-label {
+  font-style: normal;
+  margin-right: 6px;
+  color: var(--d-lamp-on);
+}
+.desk-error-strip {
+  background: var(--d-red);
+  color: var(--d-red-ink);
+  padding: 2px 14px;
+  font-weight: 600;
+}
+
+.desk-btn-quiet {
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 3px 10px;
+  font-size: 0.875rem;
+  background: transparent;
+  opacity: 0.92;
+}
+.desk-btn-quiet:hover {
+  opacity: 1;
+}
+.desk-btn-quiet:disabled {
+  opacity: 0.45;
+}
+
+.desk-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr) 236px;
+}
+
+/* THE STACK */
+.desk-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 12px 12px 14px;
+  overflow-y: auto;
+  border-right: 1px solid var(--d-line);
+  background: var(--d-blotter2);
+}
+.desk-folder {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  margin-top: 12px;
+  padding: 8px 10px 9px;
+  text-align: left;
+  background: var(--d-manila);
+  color: var(--d-manila-ink);
+  border-radius: 0 4px 4px 4px;
+  box-shadow: 0 3px 0 #b9a676, 0 6px 14px rgb(0 0 0 / 0.45);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 160ms ease-out, box-shadow 160ms ease-out;
+}
+.desk-folder:hover,
+.desk-folder.is-on {
+  transform: rotate(0deg) translateX(4px);
+}
+.desk-folder.is-on {
+  outline: 3px solid var(--d-lamp-on);
+  outline-offset: 1px;
+}
+.desk-folder-tab {
+  position: absolute;
+  top: -15px;
+  left: 0;
+  padding: 0 8px;
+  height: 15px;
+  line-height: 15px;
+  border-radius: 4px 4px 0 0;
+  background: var(--d-manila);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.desk-folder-name {
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+.desk-folder-meta {
+  font-size: 0.8125rem;
+}
+.desk-folder.is-new {
+  animation: desk-slide-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes desk-slide-in {
+  from {
+    transform: translateX(-120%) rotate(-6deg);
+    opacity: 0;
+  }
+}
+.desk-board-note {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  color: var(--d-chrome-ink2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.desk-empty {
+  color: var(--d-chrome-ink2);
+  font-style: italic;
+}
+
+/* THE TABLE, under the lamp */
+.desk-table {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 16px 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 18%, var(--d-glow), transparent 70%),
+    radial-gradient(ellipse 120% 100% at 50% 40%, transparent 55%, rgb(0 0 0 / 0.45));
+}
+.desk-empty-table {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-style: italic;
+  color: var(--d-chrome-ink2);
+}
+
+.desk-card {
+  flex: none;
+  background: var(--d-paper);
+  color: var(--d-paper-ink);
+  padding: 10px 16px 12px;
+  border-radius: 2px;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.5);
+  animation: desk-settle 260ms ease-out;
+}
+@keyframes desk-settle {
+  from {
+    transform: translateY(-10px) rotate(-1.2deg);
+    opacity: 0;
+  }
+}
+.desk-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.desk-card-name {
+  font-family: Georgia, "Liberation Serif", serif;
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+.desk-card-role,
+.desk-card-scale {
+  color: var(--d-paper-ink2);
+  font-size: 0.9375rem;
+}
+.desk-card-scale {
+  margin-top: 2px;
+}
+.desk-card-alleged {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.desk-tabs {
+  flex: none;
+  display: flex;
+  gap: 6px;
+  overflow: hidden;
+}
+.desk-tab {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 4px 4px 0 0;
+  background: #d9cfb8;
+  color: var(--d-manila-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+}
+.desk-tab.is-on {
+  background: var(--d-paper);
+  border-bottom-color: var(--d-red);
+}
+.desk-tab.is-missing {
+  opacity: 0.65;
+  text-decoration: line-through;
+}
+.desk-tab kbd,
+.desk-stamps kbd {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding: 0 4px;
+  opacity: 0.7;
+}
+.desk-tab-lamp {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #6b6658;
+}
+.desk-tab.is-lit .desk-tab-lamp {
+  background: var(--d-lamp-on);
+  box-shadow: 0 0 6px 2px rgb(255 196 77 / 0.8);
+}
+
+.desk-sheet-area {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 10px;
+}
+.desk-hint {
+  margin: 18px auto;
+  max-width: 520px;
+  text-align: center;
+  color: var(--d-chrome-ink2);
+}
+.desk-paper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--d-paper);
+  color: var(--d-paper-ink);
+  padding: 14px 18px;
+  border-radius: 2px;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.45);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  animation: desk-settle 220ms ease-out;
+}
+.desk-paper-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: Georgia, "Liberation Serif", serif;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  border-bottom: 1px solid #e2dccd;
+  padding-bottom: 4px;
+}
+.desk-paper .desk-label,
+.desk-dialog .desk-label {
+  color: var(--d-paper-ink2);
+}
+.desk-quote {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-self: flex-start;
+  max-width: 100%;
+  background: #fff3c4;
+  border-left: 4px solid #d7a417;
+  padding: 6px 10px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.18);
+}
+.desk-muted {
+  color: var(--d-paper-ink2);
+  font-size: 0.875rem;
+}
+.desk-blame {
+  border-top: 1px solid #ece6d8;
+  padding-top: 6px;
+}
+.desk-docref {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  border: 1px solid #c9c0ad;
+  border-radius: 3px;
+  padding: 1px 6px;
+}
+.desk-dl {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 3px 10px;
+  font-size: 0.9375rem;
+}
+.desk-dl dt {
+  color: var(--d-paper-ink2);
+}
+.desk-dl dd {
+  overflow-wrap: anywhere;
+}
+.desk-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 2px solid #c8952a;
+  background: #fff6dc;
+  padding: 8px 10px;
+}
+
+/* PROTOCOL SLIP */
+.desk-slip {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 320px;
+  padding: 10px 30px 12px 14px;
+  background: var(--d-slip);
+  color: var(--d-slip-ink);
+  font-size: 0.9375rem;
+  box-shadow: 0 10px 22px rgb(0 0 0 / 0.5);
+  animation: desk-slip-in 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.desk-slip-head {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+.desk-slip-x {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  font-size: 1.125rem;
+}
+@keyframes desk-slip-in {
+  from {
+    transform: translateX(110%);
+  }
+}
+
+/* AUTHORISED */
+.desk-authorised {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.desk-authorised span {
+  font-family: Georgia, "Liberation Serif", serif;
+  font-size: 4.25rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: var(--d-red);
+  border: 7px double var(--d-red);
+  padding: 4px 26px;
+  background: rgb(255 253 247 / 0.85);
+  transform: rotate(-9deg);
+  animation: desk-stamp 220ms cubic-bezier(0.3, 1.4, 0.6, 1);
+}
+@keyframes desk-stamp {
+  from {
+    transform: rotate(-9deg) scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* THE STAMPS */
+.desk-stamps {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 70px;
+  border-top: 1px solid var(--d-line);
+}
+.desk-lamps {
+  display: flex;
+  gap: 10px;
+}
+.desk-lamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--d-chrome-ink2);
+}
+.desk-lamp i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--d-lamp-off);
+  border: 1px solid #4b5557;
+}
+.desk-lamp.is-lit {
+  color: var(--d-chrome-ink);
+}
+.desk-lamp.is-lit i {
+  background: var(--d-lamp-on);
+  box-shadow: 0 0 10px 3px rgb(255 196 77 / 0.75);
+  transition: box-shadow 300ms ease-out;
+}
+.desk-hold {
+  font-size: 0.875rem;
+  color: var(--d-chrome-ink2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.desk-stamp-red,
+.desk-stamp-grey {
+  font-family: Georgia, "Liberation Serif", serif;
+  font-weight: 900;
+  font-size: 1.125rem;
+  letter-spacing: 0.14em;
+  padding: 8px 18px;
+  border-radius: 6px;
+  transform: rotate(-2deg);
+  transition: transform 120ms ease-out;
+}
+.desk-stamp-red {
+  background: var(--d-red);
+  color: var(--d-red-ink);
+  border: 3px double var(--d-red-ink);
+  box-shadow: 0 6px 0 #6d140f, 0 10px 18px rgb(0 0 0 / 0.5);
+}
+.desk-stamp-red.is-locked {
+  filter: saturate(0.35) brightness(0.8);
+}
+.desk-stamp-grey {
+  background: var(--d-grey);
+  color: #f1f1ef;
+  border: 3px double #d9dcdc;
+  box-shadow: 0 6px 0 #3c4143, 0 10px 18px rgb(0 0 0 / 0.5);
+  transform: rotate(1.5deg);
+}
+.desk-stamp-red:active,
+.desk-stamp-grey:active {
+  transform: translateY(4px) rotate(0deg);
+}
+
+/* Side: rules and the closed tray */
+.desk-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 12px 14px;
+  border-left: 1px solid var(--d-line);
+  background: var(--d-blotter2);
+}
+.desk-rules {
+  background: #f3ecd9;
+  color: var(--d-manila-ink);
+  padding: 8px 12px 10px;
+  font-size: 0.875rem;
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.4);
+}
+.desk-rules .desk-label {
+  color: #6b5a33;
+}
+.desk-rules ol {
+  list-style: decimal;
+  padding-left: 18px;
+  margin: 4px 0;
+}
+.desk-rules p {
+  font-size: 0.8125rem;
+  color: #5a4b2c;
+}
+.desk-rules.is-on {
+  outline: 3px solid var(--d-lamp-on);
+}
+.desk-tray {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.desk-closed {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 6px 9px;
+  background: #d4c8a6;
+  color: var(--d-manila-ink);
+  border-left: 5px solid #5f6669;
+}
+.desk-closed.is-waiting {
+  border-left-color: #c8952a;
+}
+.desk-closed.is-sent {
+  border-left-color: var(--d-red);
+}
+.desk-closed.is-blocked,
+.desk-closed.is-stale {
+  border-left-color: var(--d-red);
+  background: #f2d6cf;
+}
+.desk-keys {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--d-chrome-ink2);
+}
+
+/* Rundown drawer */
+.desk-rundown {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 8;
+  width: 520px;
+  display: flex;
+  flex-direction: column;
+  background: var(--d-paper);
+  color: var(--d-paper-ink);
+  box-shadow: -14px 0 30px rgb(0 0 0 / 0.5);
+  animation: desk-drawer 200ms ease-out;
+}
+@keyframes desk-drawer {
+  from {
+    transform: translateX(100%);
+  }
+}
+.desk-rundown-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  border-bottom: 1px solid #e2dccd;
+}
+.desk-rundown-head .desk-label {
+  color: var(--d-paper-ink2);
+}
+.desk-rundown-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 14px;
+}
+
+/* Dialogs: plain paper, plain words */
+.desk-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--scrim);
+}
+.desk-dialog,
+.desk-report {
+  width: 560px;
+  max-width: 94%;
+  max-height: 92%;
+  overflow-y: auto;
+  background: var(--d-paper);
+  color: var(--d-paper-ink);
+  border-radius: 4px;
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.6);
+}
+.desk-dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  border-bottom: 1px solid #e2dccd;
+}
+.desk-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 18px 18px;
+}
+.desk-btn-red {
+  align-self: flex-start;
+  background: var(--d-red);
+  color: var(--d-red-ink);
+  font-weight: 700;
+  padding: 9px 18px;
+  border-radius: 5px;
+}
+.desk-btn-red:disabled {
+  opacity: 0.5;
+}
+.desk-offline {
+  border: 1.5px dashed var(--d-paper-ink);
+  padding: 8px 10px;
+}
+.desk-code {
+  width: 240px;
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
+  letter-spacing: 0.35em;
+  border: 1.5px solid var(--d-paper-ink);
+  border-radius: 5px;
+  padding: 4px 10px;
+  background: #fff;
+}
+.desk-error {
+  color: var(--d-red);
+  font-weight: 600;
+}
+
+/* Shift report: one card, also a trailer end frame */
+.desk-report {
+  width: 460px;
+  padding: 18px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 10px solid var(--d-red);
+}
+.desk-report-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: Georgia, "Liberation Serif", serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+.desk-report dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 16px;
+  font-size: 1rem;
+}
+.desk-report dt {
+  color: var(--d-paper-ink2);
+}
+.desk-report dd {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desk-root *,
+  .desk-root *::before,
+  .desk-root *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* The shared document viewer sits on the desk as paper: its text takes the paper ink. */
+.desk-body > [role="dialog"] {
+  color: var(--ink);
+  z-index: 20;
+}

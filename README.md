@@ -97,57 +97,33 @@ suite in one process).
 
 ## Partner technologies
 
-### ClickHouse (embedded chDB)
+How each tool is used, where it acts, how to see it in 15 seconds and what we measured:
+[docs/TOOLS.md](docs/TOOLS.md).
 
-Each case lives in a persistent embedded ClickHouse database (chDB, no server), built by `auditclue/ingest.py`:
-typed `ledger_lines` and `entries` MergeTree tables plus one table per records CSV. The lead finders, the people
-graph and part of the cross-checks are SQL over it: word-suffix `ARRAY JOIN` matching of memos to suppliers,
-window functions for split invoices, exact medians for fast payments. Embedded because the case data must not
-leave the auditor's machine. Every query is journaled with its caller and timing; see it with
-`uv run python -m auditclue.run clickhouse practice` or `GET /engine`. Schema, quoted queries and measured
-timings (practice and a 1M-line synthetic ledger): [docs/CLICKHOUSE.md](docs/CLICKHOUSE.md).
+| Technology | What it does for us | Where in the run | Page |
+|---|---|---|---|
+| ClickHouse (embedded chDB) | Holds each case in an on-machine database; every finder and part of the cross-checks is SQL, every query journaled | ingest, finders | [docs/tools/clickhouse.md](docs/tools/clickhouse.md) |
+| Google Gemini | Reads PDFs, scans and messages into quoted facts; a fact naming a person needs two independent readings; writes the labelled "Brief me" text, every sentence citing a case document | reading, review | [docs/tools/gemini.md](docs/tools/gemini.md) |
+| Vonage Verify | SMS code that authorises a batch; bound to the batch and to a SHA-256 fingerprint of each accusation text | approval | [docs/tools/vonage.md](docs/tools/vonage.md) |
+| Tavily | Public research on fraud schemes and the training cases, behind a firewall that refuses any case name, place or ID | research | [docs/tools/tavily.md](docs/tools/tavily.md) |
+| Aikido + security tooling | bandit, semgrep, pip-audit, pnpm audit, detect-secrets and hostile-input tests; one critical SQL injection closed | ingest, API | [docs/tools/security.md](docs/tools/security.md) |
+| Gradium | Speaks the briefing and alerts; transcribes a spoken question; key stays on the server | voice | [docs/tools/gradium.md](docs/tools/gradium.md) |
+| Model Context Protocol | 30 tools for the operating agent; none can approve, authorise or promote | operation | [docs/tools/mcp.md](docs/tools/mcp.md) |
 
-### Gradium (voice)
+How the project itself was built (parallel coding agents, tests first, reviews by a second model family):
+[docs/HOW_WE_BUILT_IT.md](docs/HOW_WE_BUILT_IT.md).
 
-The reviewer keeps their eyes on the documents while hearing the case: "Read aloud" in the briefing drawer, a
-one-sentence announcement of each new alert that needs a human, the operating agent's spoken notes (MCP `say`) and a
-spoken question, all through `auditclue/voice.py` on the server (Gradium TTS and STT; the key never reaches the
-browser; amounts and dates spoken as words, ids never read out; cached, capped). Details:
-[docs/VOICE.md](docs/VOICE.md).
+## Documentation map
 
-### Gemini
-
-Gemini reads the documents the code cannot read (PDFs, scans, correspondence) and returns structured facts
-(`auditclue/gemini.py`, `auditclue/reader_llm.py`, called from `auditclue/reader.py`). Three rules hold in the
-code:
-
-- every fact must carry a verbatim quote; a quote not found in the document's text is dropped, and a fact read
-  from a document without a text layer (an image) is marked unverified;
-- every PDF is read by both the parser and Gemini, and a fact naming a person is established only where the two
-  readings agree; otherwise both are kept, marked for review (`reconcile` in `auditclue/reader_llm.py`);
-- the system prompt forbids assessing wrongdoing, guilt, intent or suspicion. Gemini extracts what documents
-  say; the gate, which is plain code, decides.
-
-Gemini's stored readings are cached with the document's hash, so a new parser re-reconciles without a new call.
-Optionally (`accuse --reword`, preview only) it may reword an accusation text, which is then never sendable.
-
-### Tavily
-
-Tavily searches built the scheme catalogue in `research/SCHEMES.md` (39 cached searches under `research/cache/`;
-the training suite in `tests/training/` added 33 more there):
-known fraud schemes, their ledger signals, innocent look-alikes and whether a detector covers them
-(`auditclue/research.py`). Query safety: a query must already be generic; `check_query` refuses (never scrubs) a
-query containing any distinctive token of a staff, supplier, customer, company, city or site name, an employee
-number, or an ID-like number, after Unicode normalisation. Research is background for the auditor and never
-changes a case file or who is accused.
-
-### Vonage
-
-The second factor for accusations is Vonage Verify v2 (SMS workflow) in `auditclue/api.py` (`VonageProvider`).
-The code is bound to the batch of findings it was requested for, by each finding's fingerprint (SHA-256 of the
-hypothesis, person and the full accusation payload). `auditclue/accuse.py` re-reads the approvals before each send,
-rebuilds the payload, and sends only if its fingerprint equals the approved one; on `final` it accepts only an
-approval whose code Vonage checked, unless the operator explicitly passes `--accept-offline-approval`.
+1. [README.md](README.md): what it is, how to run it, what it cannot do
+2. [RUNBOOK.md](RUNBOOK.md): the Final day, step by step
+3. [AGENT_OPERATOR.md](AGENT_OPERATOR.md): the operating agent's rules, commands and alerts
+4. [docs/TOOLS.md](docs/TOOLS.md): each partner technology, with one page per tool
+5. [docs/OPERATING.md](docs/OPERATING.md): roles, the board's panels, `tell`, what to do when something stops
+6. [docs/HOW_WE_BUILT_IT.md](docs/HOW_WE_BUILT_IT.md): how it was built and checked, and what is still weak
+7. [API_CONTRACT.md](API_CONTRACT.md): snapshot, run log, approvals and route formats
+8. [SECURITY.md](SECURITY.md): security policy ([review](docs/SECURITY_REVIEW.md))
+9. [docs/TRAINING_RESULTS.md](docs/TRAINING_RESULTS.md): the training benchmark
 
 ## Repository map
 

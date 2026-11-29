@@ -247,6 +247,7 @@ export function Header({ snapshot, backend, view, onView, onOpenTray }: Props) {
         <Link href={`/guide${backendSearch(search)}`} className={quiet}>
           Guide
         </Link>
+        <Link href={`/desk${backendSearch(search)}`} className={quiet} data-testid="desk-link">Desk</Link>
         <button type="button" onClick={() => setHealthOpen(!healthOpen)} aria-expanded={healthOpen} className={quiet}>
           Data health {healthOpen ? "▴" : "▾"}
         </button>
