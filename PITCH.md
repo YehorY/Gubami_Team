@@ -4,6 +4,39 @@ For the speaker and the driver. Numbers come from the repo's reports. `[FILL: â€
 "if fixed" means the step depends on Task 40 (fixes B1 and S1â€“S9 from `task-35-report.md`). Check each one at 13:00
 and use the fallback if it is not fixed.
 
+## 0. What changed in the night to Sunday (read this first)
+
+The sections below were written on Saturday evening. Where they differ from this section, this section is right.
+
+- **An agent operates the run; humans decide.** Claude drives the tool through an MCP server with 30 tools
+  (`auditclue/mcp_server.py`, `.mcp.json`). None of them can approve, enter the code, authorise or promote. On the
+  Final the agent cannot start buying without the human's words in the form "cap N, sweep M". Say it as: "The agent
+  operates, the human stamps."
+- **Two ways to watch and decide in the browser.** The board (`/`) and the desk (`/desk`, "Night shift at the expense
+  desk"): lamps for the case's open points, a yellow REVIEW EXCEPTION slip, a requisition slip that asks the agent
+  for one more document, and ACCUSE, which runs the real approve, SMS code and authorise steps and ends in the
+  AUTHORISED stamp. Add `?theme=noir` for the dark skin; the default skin is unchanged.
+- **"Brief me".** Each case has a briefing: a fixed part from the case data and a Gemini part in which every
+  sentence must cite a case document (`GET /cases/{id}/briefing`). Gradium reads it aloud and transcribes a spoken
+  question (`docs/VOICE.md`). The briefing never changes a case and is never sent.
+- **Cold start on practice, measured.** From nothing: six of six culprits ready after 84 units in 8 min 17 s, no
+  innocent person raised (run of 29 Nov on tag `final-freeze-1`). This replaces "a cold start is unknown" in
+  question 8 and in section 7. Still say the rest: practice gave instant answers on Saturday, 7 early accusations
+  were wrong, and the rules were shaped on this one company.
+- **Tested beyond practice.** Twelve synthetic companies built from public fraud cases, 17 culprits: 8 of 17 reach
+  the expected level (ready 1 of 5, strong candidate 5 of 7, accomplice 2 of 5), and no innocent person is raised
+  (`docs/TRAINING_RESULTS.md`). Say both halves.
+- **Collusion (question 5).** The accomplice rule now has that test: 2 of 5 accomplices found as candidates in the
+  training companies; never automatic.
+- **Sending.** The running loop sends an authorised finding itself (`--serve --send-approved`); the demo copy on
+  port 8001 still never sends.
+- **Security proof.** Local scanners on the frozen state: semgrep 0 findings, dependency audits 0, bandit 0 high;
+  one critical SQL injection through a ledger header was found by review and closed. An Aikido dashboard result
+  exists only if someone on the team opens app.aikido.dev and takes the screenshot; do not claim it otherwise.
+- **Trailer.** `trailer/out/audit-clue-noir-practice.mp4` (practice data, about two minutes) and a 60-second cut;
+  the phone code in it is staged and the end card says so. The Final re-cut is described in `trailer/BUILD.md`.
+- **Tools page.** One page per partner technology with a 15-second proof: `docs/TOOLS.md`.
+
 ## 1. The idea
 
 **One sentence.** An investigation tool that buys a company document only when it can say why, names a person only
