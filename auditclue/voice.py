@@ -153,7 +153,8 @@ AMOUNT_BEFORE = re.compile(rf"(?:\b{CUR} ?|([$€£]) ?)({NUM})(?![\w])")
 DOC_ID = re.compile(r"\bdoc-[0-9a-f]{20}\b")
 PERSON_ID = re.compile(r"\bp-\d{3,}\b")
 ENTRY_ID = re.compile(r"(?:\bentry\s+)?\b(?:GJ|AP|AR|PR|JE|PO|INV|CD|CR)-[\dA-Z-]*(\d{4})(?![\w-])")
-ACCOUNT_ID = re.compile(r"(?:\baccount\s+)?\bACCT-[\dA-Z-]*(\d{4})(?![\w-])")
+ACCOUNT_ID = re.compile(r"(?:\baccount\s+)?\bACCT-[\dA-Z-]*(\d{4})(?![\w-])", re.IGNORECASE)
+MONTH_ABBR = re.compile(r"\b(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?(?=[\s\d–-]|$)")
 PAREN_ID = re.compile(r"\s*\(\s*(?:p-\d{3,}|[HF]-\d{2,}|doc-[0-9a-f]{20})\s*\)")
 OTHER_ID = re.compile(r"\b(?:[HF]-\d{2,}|A-[0-9a-f]{10}|ev-[\w-]+|R-[\w-]+)\b")
 LONG_DIGITS = re.compile(r"\b(?:employee (?:no\.?|number) )?\d{5,}\b")
@@ -194,7 +195,10 @@ def ear_text(text: str, *, currency: str | None = "USD", names: dict[str, str] |
     t = AMOUNT_BEFORE.sub(lambda m: _amount(m, 3, m.group(1) or m.group(2)), t)
     t = LONG_DIGITS.sub(lambda m: "employee number ending " + " ".join(_ONES[int(c)] for c in m.group(0)[-4:])
                         if m.group(0).startswith("employee") else "", t)
-    # what is left: amounts without a currency (12,600.00), counts and years
+    t = MONTH_ABBR.sub(lambda m: MONTHS[_MON[m.group(1)[:3].lower()] - 1], t)
+    # what is left: amounts without a currency word (12,600.00: two decimals are money here), counts and years
+    t = re.sub(r"(?<![\w.-])(\d{1,3}(?:,\d{3})+\.\d\d|\d+\.\d\d)(?![\w-])",
+               lambda m: amount_words(float(m.group(1).replace(",", "")), currency), t)
     t = re.sub(rf"(?<![\w.-])({NUM})(?![\w-])", lambda m: m.group(0) if re.fullmatch(r"(19|20)\d\d", m.group(0))
                else _plain_number(m.group(0)), t)
     t = t.replace("_", " ").replace("–", " to ").replace("—", ", ").replace("·", ",")
@@ -236,11 +240,21 @@ STATUS_WORDS = {
 }
 
 
-def spoken_facts(det: dict) -> str:
+def _clause(text: str, max_words: int) -> str:
+    """The first clause of a summary, without asides in parentheses: what a listener can hold."""
+    text = re.sub(r"\s*\([^()]*\)", "", str(text or ""))
+    head = re.split(r";|, while |, whereas ", text, maxsplit=1)[0]
+    return _first_sentence(head if len(head.split()) >= 6 else text, max_words)
+
+
+def spoken_facts(det: dict, names: dict[str, str] | None = None) -> str:
     """The deterministic briefing as about a minute of speech (who, role, allegation, scale, the three elements in one
-    sentence each, who is not to blame, what the reviewer is asked to do)."""
+    sentence each, who is not to blame, what the reviewer is asked to do). `names`: person id -> name, so an id in
+    a summary is spoken as the person's name."""
     cur = (det.get("scale") or {}).get("currency") or "USD"
-    names = {det.get("person_id"): det.get("name")} if det.get("person_id") and det.get("name") else {}
+    names = dict(names or {})
+    if det.get("person_id") and det.get("name"):
+        names[det["person_id"]] = det["name"]
     for c in det.get("not_to_blame") or []:
         who = str(c.get("text") or "").split(":", 1)[0]
         for pid in c.get("person_ids") or []:
@@ -251,7 +265,11 @@ def spoken_facts(det: dict) -> str:
         f". This case is {STATUS_WORDS.get(det.get('status'), str(det.get('status') or 'open').replace('_', ' '))}."
     sections = [ear(head), ear("What is alleged: " + _first_sentence(det.get("alleged") or "", 45))]
     scale = det.get("scale") or {}
-    if scale.get("amount") is not None:
+    if scale.get("sentence"):
+        sentence = re.sub(r"\(([^()]*)\)", lambda m: ("from " if "–" in m.group(1) else "in ") + m.group(1),
+                          scale["sentence"])
+        sections.append(ear("Scale: " + _clause(sentence, 30)))
+    elif scale.get("amount") is not None:
         bits = f"Scale: {amount_words(scale['amount'], cur)}"
         if scale.get("entries"):
             n = int(scale["entries"])
@@ -267,15 +285,14 @@ def spoken_facts(det: dict) -> str:
         if e.get("found") and e.get("summary"):
             summary = re.sub(r"^[^:]{0,80}\)\s*:\s*", "", str(e["summary"]))
             summary = re.sub(rf"^{re.escape(e['label'])}\s*:\s*", "", summary)
-            els.append(ear(f"{e['label']}: " + _first_sentence(summary, 24)))
+            els.append(ear(f"{e['label']}: " + _clause(summary, 26)))
         else:
             els.append(f"{e.get('label')}: not found in the documents.")
     if els:
         sections.append(" ".join(els))
     cleared = det.get("not_to_blame") or []
     if cleared:
-        sections.append(ear("Not to blame: " + " ".join(_first_sentence(c.get("text") or "", 26)
-                                                        for c in cleared[:2])))
+        sections.append(ear("Not to blame: " + " ".join(_clause(c.get("text") or "", 26) for c in cleared[:2])))
     if det.get("asked"):
         sections.append(ear("You are asked to: " + _first_sentence(det["asked"], 40)))
     return join_sections(sections)
@@ -639,11 +656,18 @@ def _audio_response(data: bytes, fmt: str, cached: bool, text: str):
                              "X-Voice-Words": str(words_of(text)), "X-Voice-By": "Gradium"})
 
 
-def briefing_script(brief: dict, part: str) -> str | None:
+def person_names(snapshot: dict) -> dict[str, str]:
+    return {n["person_id"]: n["label"] for n in snapshot.get("nodes") or []
+            if n.get("kind") == "person" and n.get("person_id") and n.get("label")}
+
+
+def briefing_script(brief: dict, part: str, names: dict[str, str] | None = None) -> str | None:
     """The text spoken for a briefing (`Briefer.brief` output): facts, ai or all. None: nothing for that part."""
     det = brief["deterministic"]
-    names = {det.get("person_id"): det.get("name")} if det.get("person_id") and det.get("name") else {}
-    facts = spoken_facts(det)
+    names = dict(names or {})
+    if det.get("person_id") and det.get("name"):
+        names[det["person_id"]] = det["name"]
+    facts = spoken_facts(det, names)
     ai = spoken_ai(brief.get("ai"), currency=(det.get("scale") or {}).get("currency") or "USD", names=names)
     if part == "facts":
         return facts
@@ -712,12 +736,13 @@ def install_routes(app, served_snapshot, run_dir: Path, documents_dir: Path, voi
         if part not in ("facts", "ai", "all"):
             raise api_error(422, "invalid_request", "part: facts, ai or all.")
         fmt = fmt_of(format)
+        snap = served_snapshot()
         try:  # the AI part only if it was generated already (llm=None never calls Gemini from here)
-            brief = Briefer(run_dir, documents_dir, llm=None).brief(served_snapshot(), case_key(hypothesis_id),
-                                                                     person, ai=part != "facts")
+            brief = Briefer(run_dir, documents_dir, llm=None).brief(snap, case_key(hypothesis_id), person,
+                                                                     ai=part != "facts")
         except KeyError:
             raise api_error(404, "not_found", f"No case {hypothesis_id}.") from None
-        text = briefing_script(brief, part)
+        text = briefing_script(brief, part, person_names(snap))
         if not text:
             raise api_error(404, "no_ai_briefing", "There is no AI briefing for this case yet: open Brief me first.")
         return speak(text, fmt, f"briefing_{part}")

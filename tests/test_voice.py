@@ -114,7 +114,9 @@ def test_amounts_spoken_naturally():
     assert amount_words(250.05, "EUR") == "two hundred fifty euros five"
     assert ear_text("paid 42,389.80 USD") == "paid forty-two thousand three hundred eighty-nine dollars eighty"
     assert ear_text("paid USD 1,200.00 and $3.50") == "paid one thousand two hundred dollars and three dollars fifty"
-    assert ear_text("Documented 12,600.00 over 3 entries") == "Documented twelve thousand six hundred over three entries"
+    assert ear_text("Documented 12,600.00 over 3 entries (Jul–Sep 2025)") == \
+        "Documented twelve thousand six hundred dollars over three entries (July to September 2025)"
+    assert ear_text("a 2.5 ratio, 7 of 12") == "a two point five ratio, seven of twelve"
 
 
 def test_dates_spoken_naturally():
