@@ -257,7 +257,13 @@ def _extract_from(doc: Document, parsed: Parsed | None, llm, readings: dict | No
     needed |= {"messages"} if parsed is not None and any(m.body for m in parsed.messages) else set()
     readings = dict(readings or {})
     error = None
-    stale = None
+    stale = stale_second = None
+    second = readings.get(SECOND_STEP)
+    if SECOND_STEP in needed and second is not None and llm is not None and not _paired(readings) and (
+            second.get("prompt") != PROMPT_VERSION or not second.get("model")):
+        # task 52: the second reading itself is stale (older prompt, or no model named): re-reading only the first
+        # would never pair them, and the document would stay pending, a call spent every batch; read both again
+        stale_second = readings.pop(SECOND_STEP)
     if SECOND_STEP in needed and "document" in readings and llm is not None and (
             (SECOND_STEP in readings and not _paired(readings))
             or (SECOND_STEP not in readings and readings["document"].get("prompt") != PROMPT_VERSION)):
@@ -283,6 +289,8 @@ def _extract_from(doc: Document, parsed: Parsed | None, llm, readings: dict | No
             print(f"LLM failed on {doc.document_id} ({error}: {str(failure)[:200]}); left pending", file=sys.stderr)
     if stale is not None and "document" not in readings:
         readings["document"] = stale  # the new reading failed: keep the old one
+    if stale_second is not None and SECOND_STEP not in readings:
+        readings[SECOND_STEP] = stale_second
     facts, notes = _combine(doc, parsed, builder, readings, needed, reconciling, is_pdf, parserless)
     if parserless:
         notes = [f"read without a parser (kind {doc_kind(doc.filename)}): Gemini's facts need two agreeing "
@@ -347,6 +355,31 @@ def _failed_attempt(result: _Result, llm) -> bool:
     return result.error != NoIndependentModel.__name__ or bool(getattr(llm, "failed_models", None))
 
 
+def _ledger_order() -> bool | None:
+    """The ledger day/month order numeric document dates fall back to (`registers._LEDGER`)."""
+    from auditclue.registers import _LEDGER
+
+    return _LEDGER["day_first"]
+
+
+def _adopt_case_order(dataset: str) -> None:
+    """Task 52: the case's detected ledger order (state/ingest_summary.json, else AUDIT_CLUE_DATE_ORDER), as
+    `registers.adopt_ledger_order` sets it for the loop: the reader and cross-check CLIs never load the people graph
+    that sets it, and their facts are cached for the loop. Left as it is when the case does not say."""
+    from auditclue.registers import OVERRIDE_DATE_ORDER, use_ledger_order
+
+    fmt = None
+    try:
+        summary = json.loads((case_dir(dataset) / "state" / "ingest_summary.json").read_text(encoding="utf-8"))
+        fmt = (summary.get("ledger") or {}).get("date_format")
+    except (OSError, ValueError, AttributeError):
+        fmt = None
+    if fmt not in ("dmy", "mdy"):
+        fmt = (os.environ.get(OVERRIDE_DATE_ORDER) or "").strip().lower()
+    if fmt in ("dmy", "mdy"):
+        use_ledger_order(fmt == "dmy")
+
+
 def read_document(doc: Document, people: PeopleLike | None, llm=None, *, cache_dir: Path | None = None,
                   max_attempts: int = DEFAULT_LLM_MAX_ATTEMPTS) -> list[Fact]:
     """Facts stated by one document. With `cache_dir`, reuse/write `<cache_dir>/<document_id>.json`.
@@ -370,7 +403,9 @@ def read_document(doc: Document, people: PeopleLike | None, llm=None, *, cache_d
     if not isinstance(cached, dict):
         cached = {}
     same_file = cached.get("sha256") == sha256
+    order = _ledger_order()
     if (cached.get("reader_version") == READER_VERSION and same_file
+            and cached.get("ledger_day_first", order) == order  # task 52: dates read in another ledger order
             and not (cached.get("llm_pending") and llm is not None)):
         try:
             stored = [Fact.model_validate({**raw, "entry_ids": list(doc.entry_ids)}) for raw in cached["facts"]]
@@ -392,7 +427,8 @@ def read_document(doc: Document, people: PeopleLike | None, llm=None, *, cache_d
     if cache_path is not None:
         _write_cache(cache_path, {
             "reader_version": READER_VERSION, "document_id": doc.document_id, "filename": doc.filename,
-            "sha256": sha256, "llm_pending": result.pending and not unreadable, "llm_used": result.used,
+            "sha256": sha256, "ledger_day_first": order,
+            "llm_pending": result.pending and not unreadable, "llm_used": result.used,
             "llm_steps": result.steps, "llm_error": result.error, "llm_attempts": attempts,
             "llm_unreadable": unreadable, "read_without_parser": result.parserless,
             "parse_warnings": result.warnings,
@@ -517,19 +553,21 @@ def _read_with_llm(documents: list[Document], people, llm: _LlmBudget, cache_dir
     results: dict[str, list[Fact]] = {}
     started, failed = time.monotonic(), 0
 
-    def work(doc: Document) -> list[Fact]:
+    def work(doc: Document) -> list[Fact] | None:
         try:
             return read_document(doc, people, RetryingLlm(llm), cache_dir=cache_dir, max_attempts=max_attempts)
         except Exception as error:  # noqa: BLE001 - one broken document must not stop the run
             _failed(doc, error, failures)
-            return []
+            return None  # task 52: the caller keeps the facts the code read (an empty list would replace them)
 
     pool = ThreadPoolExecutor(max_workers=max(1, workers), thread_name_prefix="llm")
     try:
         futures = {pool.submit(work, doc): doc for doc in documents}
         for done, future in enumerate(as_completed(futures), start=1):
             doc = futures[future]
-            results[doc.document_id] = future.result()
+            facts = future.result()
+            if facts is not None:
+                results[doc.document_id] = facts
             failed += bool(_cached(cache_dir, doc).get("llm_pending"))
             if done % progress_every == 0 or done == len(documents):
                 elapsed = time.monotonic() - started
@@ -600,6 +638,7 @@ def read_all(dataset: str, people: PeopleLike | None, llm=None, *, llm_limit: in
     max_attempts = (llm_max_attempts if llm_max_attempts is not None
                     else _env_int("AUDIT_CLUE_LLM_MAX_ATTEMPTS", DEFAULT_LLM_MAX_ATTEMPTS))
     cache_dir = case_dir(dataset) / "state" / "facts"
+    _adopt_case_order(dataset)
     if people is None:
         print("WARNING: read_all without a staff list: written IDs are not checked, no name resolves",
               file=sys.stderr)
