@@ -8,23 +8,24 @@
  * never instead of it, and never in accusation text, the code/authorise dialog's instructions, cleared-person
  * statements, figures or request reasons.
  *
- * Contrast (WCAG, computed): desk ink #ece6d8 on #1b1f24 14.0:1, ink2 #c9c1b0 on #1b1f24 9.9:1,
- * ink3 #a39b8b on #1b1f24 6.4:1; paper ink #17130d on #fffdf8 18.4:1, ink2 #3b342a on #fffdf8 11.6:1,
- * ink3 #5a5246 on #fffdf8 7.6:1, ink3 on manila #f1ead9 6.6:1; amber #f0b54a on #1b1f24 9.4:1.
+ * Contrast (WCAG, computed): desk ink #ece6d8 on #1b1815 14.2:1, ink2 #c9c1b0 9.9:1, ink3 #a39b8b 6.4:1,
+ * amber #f0b54a 9.6:1, stopped-loop words #ff9c8f on #221d18 8.3:1; paper ink #17130d on #fffdf8 18.2:1, ink2 #3b342a
+ * 12.1:1, ink3 #5a5246 7.6:1 (6.4:1 on manila #f1ead9); folder rows #1e1a16 on #eae2ce 13.4:1, EX tabs #6e4400 on #f5e6c4 6.8:1; accent #7a3412 on
+ * paper 8.9:1 (white on it 9.0:1); red #a3241b on paper 7.3:1; stamps 8.7:1 (NOT TO BLAME #1b5434), 6.4:1 (AUTHORISED).
  */
 
 html[data-skin="noir"] {
   /* The desk. */
-  --bg: #121417;
-  --surface: #1b1f24;
-  --surface2: #23282f;
-  --paper: #20252b;
-  --paper2: #2a3038;
+  --bg: #141210;
+  --surface: #1b1815;
+  --surface2: #24201b;
+  --paper: #211d19;
+  --paper2: #2b2620;
   --ink: #ece6d8;
   --ink2: #c9c1b0;
   --ink3: #a39b8b;
-  --line: #343a42;
-  --line2: #4f5761;
+  --line: #302a23;
+  --line2: #4a4035;
   --accent: #f0b54a;
   --on-accent: #1a1406;
   --sel: #2e2a20;
@@ -44,7 +45,7 @@ html[data-skin="noir"] {
   --mark: #ffd96a;
   --scrim: rgb(6 7 9 / 0.72);
   --stamp-red: #b3261e;
-  --stamp-clear: #3f6b5a;
+  --stamp-clear: #1b5434;
   --stamp-ready: #8a5a00;
 
   /* Typewriter-like mono and serif heads, system fonts only. */
@@ -61,6 +62,7 @@ html[data-skin="noir"] {
 html[data-skin="noir"] section[aria-label="Case"],
 html[data-skin="noir"] [role="dialog"] > div,
 html[data-skin="noir"] [data-testid="agent-drawer"] {
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.55), 0 0 0 1px #d8cebc;
   --bg: #f1ead9; /* manila folder */
   --surface: #fffdf8; /* white sheet */
   --surface2: #f7f2e7;
@@ -96,7 +98,7 @@ html[data-skin="noir"] div.h-screen.bg-bg {
     radial-gradient(ellipse 70% 60% at 22% 0%, rgb(255 196 110 / 0.10), transparent 70%),
     radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgb(0 0 0 / 0.55)),
     repeating-linear-gradient(-14deg, rgb(255 255 255 / 0.025) 0 22px, transparent 22px 58px),
-    #101215;
+    #12100e;
 }
 html[data-skin="noir"] nav[aria-label="Cases"] {
   background:
@@ -139,22 +141,32 @@ html[data-skin="noir"] [data-testid="operator-strip"] {
   letter-spacing: -0.01em;
 }
 html[data-skin="noir"] [data-testid="operator-strip"][data-stale="false"] {
-  background: #0c0e10;
+  background: #0e0c0a;
   border-bottom: 1px dashed var(--line2);
 }
+/* A stopped or silent loop stays red, as a dark strip with a red bar and red words (not a crash-coloured band). */
+html[data-skin="noir"] [data-testid="operator-strip"][data-stale="true"] {
+  background: #221d18;
+  color: #ff9c8f;
+  border-left: 6px solid #e0574f;
+  border-bottom: 1px solid #3a3128;
+}
+html[data-skin="noir"] [data-testid="operator-strip"] button {
+  background: #2e2720;
+  color: #f0c264;
+  border-color: #7a5c28;
+}
 html[data-skin="noir"] [data-testid="run-bar"]::before {
-  content: "DISPATCH ·";
-  font-family: var(--font-jetbrains-mono);
+  content: "Dispatch ·";
+  font-family: var(--serif);
+  font-style: italic;
   color: var(--accent);
   font-weight: 700;
-  letter-spacing: 0.08em;
-}
-html[data-skin="noir"] [data-testid="run-bar"] .bg-accent {
-  background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 8px);
 }
 html[data-skin="noir"] [data-testid="to-find"]::before {
-  content: "AT LARGE · ";
-  font-family: var(--font-jetbrains-mono);
+  content: "At large · ";
+  font-family: var(--serif);
+  font-style: italic;
   color: var(--accent);
   font-weight: 700;
 }
@@ -165,20 +177,21 @@ html[data-skin="noir"] [data-testid="needs-you"] > div:first-child {
   letter-spacing: 0.03em;
 }
 html[data-skin="noir"] [data-testid="needs-you"] > div:first-child::before {
-  content: "ON YOUR BLOTTER · ";
+  content: "On your blotter · ";
   color: var(--accent);
-  font-family: var(--font-jetbrains-mono);
+  font-style: italic;
   font-weight: 700;
 }
 html[data-skin="noir"] [data-testid="need-row"] {
   position: relative;
   margin: 3px 0 3px 10px;
   padding: 2px 10px;
-  background: linear-gradient(#d9c39a, #cdb488);
-  color: #1d160b;
+  background: #eae2ce;
+  color: #1e1a16;
+  border-bottom: 1px solid #c9bca0;
   border-radius: 0 3px 3px 3px;
   box-shadow: 0 2px 4px rgb(0 0 0 / 0.45);
-  --ink2: #3a2f1c;
+  --ink2: #3d352b;
 }
 html[data-skin="noir"] [data-testid="need-row"]::before {
   /* the folder's tab */
@@ -189,10 +202,10 @@ html[data-skin="noir"] [data-testid="need-row"]::before {
   width: 64px;
   height: 6px;
   border-radius: 3px 3px 0 0;
-  background: #d9c39a;
+  background: #eae2ce;
 }
 html[data-skin="noir"] [data-testid="need-row"]:hover {
-  background: linear-gradient(#e6d3ad, #d8c197);
+  background: #f4eee0;
 }
 
 /* Case list cards on the desk. */
@@ -207,11 +220,11 @@ html[data-skin="noir"] ul[aria-label="The three elements"] {
   gap: 0.6rem;
 }
 html[data-skin="noir"] ul[aria-label="The three elements"]::before {
-  content: "THE PAPER TRAIL · the three elements";
-  font-family: var(--font-jetbrains-mono);
+  content: "The paper trail · the three elements";
+  font-family: var(--serif);
+  font-style: italic;
   font-weight: 700;
   color: var(--accent);
-  letter-spacing: 0.06em;
 }
 html[data-skin="noir"] ul[aria-label="The three elements"] > li {
   counter-increment: exhibit;
@@ -231,19 +244,20 @@ html[data-skin="noir"] ul[aria-label="The three elements"] > li::before {
   font-family: var(--font-jetbrains-mono);
   font-weight: 700;
   font-size: 0.8125rem;
-  color: #1d160b;
-  background: #f2c25a;
+  color: #6e4400;
+  background: #f5e6c4;
+  border: 1px solid #c88a2e;
   border-radius: 2px;
   transform: rotate(-3deg);
 }
 html[data-skin="noir"] ul[aria-label="The three elements"] q {
-  background: linear-gradient(transparent 55%, rgb(255 217 106 / 0.85) 55%);
+  background: linear-gradient(transparent 55%, #f6e7b4 55%);
 }
 
 /* The cited quote: a highlighter sweep, once. */
 html[data-skin="noir"] [role="dialog"] .bg-mark {
   background-color: transparent;
-  background-image: linear-gradient(100deg, rgb(255 210 90 / 0.25), rgb(255 205 80 / 0.95) 4%, rgb(255 214 100 / 0.9) 96%, rgb(255 210 90 / 0.3));
+  background-image: linear-gradient(100deg, rgb(246 231 180 / 0.4), #f3dc98 4%, #f6e3a8 96%, rgb(246 231 180 / 0.4));
   background-repeat: no-repeat;
   background-size: 100% 100%;
   animation: noir-sweep 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) both;
@@ -286,12 +300,16 @@ html[data-skin="noir"] [role="dialog"][aria-label^="Authorized ·"] > div::after
     linear-gradient(97deg, #000 70%, rgb(0 0 0 / 0.7));
   mask-composite: intersect;
 }
+html[data-skin="noir"] [data-testid="not-to-blame"] {
+  padding-bottom: 46px; /* room for the stamp under the cited link */
+}
 html[data-skin="noir"] [data-testid="not-to-blame"]::after {
   content: "Not to blame";
   right: 12px;
   bottom: 8px;
   color: var(--stamp-clear);
-  font-size: 0.9rem;
+  font-size: 1rem;
+  border-width: 4px;
   transform: rotate(-4deg);
 }
 html[data-skin="noir"] [data-noir="state-READY_FOR_REVIEW"] {
@@ -307,13 +325,13 @@ html[data-skin="noir"] section[aria-label="Case"] > header [data-noir="state-REA
 }
 html[data-skin="noir"] [role="dialog"][aria-label^="Authorized ·"] > div::after {
   content: "Authorised";
-  right: 9%;
-  top: 34%;
+  right: 7%;
+  bottom: 64px;
   color: var(--stamp-red);
-  font-size: 2.6rem;
+  font-size: 2rem;
   line-height: 1.1;
-  padding: 4px 18px;
-  border-width: 7px;
+  padding: 4px 16px;
+  border-width: 6px;
   transform: rotate(-9deg);
   animation: noir-stamp 0.18s cubic-bezier(0.5, 0, 0.75, 0) both;
   z-index: 2;
