@@ -247,7 +247,7 @@ def main() -> None:
     # music: from the run bar on, out before the three seconds of silence, back softly on the end card
     m_in = starts.get("B02", 0)
     fc.append(f"[2:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:{total:.2f},asetpts=PTS-STARTPTS,"
-              f"volume='if(lt(t,{m_in:.2f}),0,if(lt(t,{silence_from - 1.2:.2f}),0.55,if(lt(t,{end_card + 0.3:.2f}),0,0.4)))':eval=frame[music0]")
+              f"volume='if(lt(t,{m_in:.2f}),0,if(lt(t,{silence_from - 1.2:.2f}),0.44,if(lt(t,{end_card + 0.3:.2f}),0,0.32)))':eval=frame[music0]")
     labels = []
     k = 3
     for bid, lid, off in beats:
