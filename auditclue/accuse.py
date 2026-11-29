@@ -1443,13 +1443,12 @@ class _Story:
                         names.append(who)
             keyed, approved, changed = [], [], []
         cleared = {k: v for k, v in cleared.items() if v[1]}  # task 50: no citation, no clearing sentence
-        for i, (because, (names, source)) in enumerate(cleared.items()):
-            if short and i:
-                break
-            shown = names[:2] if short else names[:4]
-            more = len(names) - len(shown)
-            who = ", ".join(shown) + f" and {more} {'other' if more == 1 else 'others'}" if more else _join(shown)
-            out.append(f"{who}: {because}" + (f" [{source}]." if source else "."))
+        printed = 0
+        for because, (names, source) in cleared.items():
+            if short and (printed or len(names) > 2):  # task 57: named, never "and N others"; else the group is left out
+                continue
+            printed += 1
+            out.append(f"{_join(names)}: {because}" + (f" [{source}]." if source else "."))
         named = {n for names, _ in cleared.values() for n in names}
         keyed, approved, changed = ([n for n in group if n not in named] for group in (keyed, approved, changed))
         if short:  # the detail goes first: one name per group and no look-alike
@@ -1555,8 +1554,8 @@ class _Story:
             if other.person_id == self.pid or other.status != "cleared" or not subject or subject not in body:
                 continue
             for c in other.counter:
-                if not c.clears or c.answered_by or not c.because or c.kind == "declared_interest":
-                    continue
+                if not c.clears or c.answered_by or not c.because or c.kind in ("declared_interest", "outside_owner"):
+                    continue  # task 57: the outside-owner reason is about the supplier's owners, not about this person
                 because = c.because.strip().rstrip(".")
                 who = self.who(other.person_id) if other.person_id in self.names else other.person_name
                 names, source = out.setdefault(because, ([], self.source_of(c)))

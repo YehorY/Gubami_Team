@@ -91,7 +91,7 @@ def document_day_order(text: str) -> bool | None:
     """How a document writes its numeric dates: True day first, False month first, None when it does not show it or
     contradicts itself. Evidence: a numeric date with a part above 12, else a date written with its month in words
     ("4 March 2025" day first, "March 4, 2025" month first)."""
-    parts = [(int(a), int(b)) for a, b, _ in _NUMERIC.findall(text or "")]
+    parts = [(int(a), int(b)) for a, b, y in _NUMERIC.findall(text or "") if _date_parts(int(a), int(b), int(y))]
     first, second = any(a > 12 for a, _ in parts), any(b > 12 for _, b in parts)
     if first != second:
         return first
@@ -122,12 +122,18 @@ def reading_order(day_first: bool | None):
         _READING_ORDER.reset(token)
 
 
+def _date_parts(a: int, b: int, year: int) -> bool:
+    """Task 57: day and month in range (one of them a month) and a plausible year, so a reference number such as
+    02-55-1234 is never read as a date."""
+    return 1900 <= year <= 2100 and 1 <= a <= 31 and 1 <= b <= 31 and min(a, b) <= 12
+
+
 def _numeric_date(value: str) -> str | None:
     match = re.fullmatch(r"(\d{1,2})([/.])(\d{1,2})\2(\d{4})", value)
     if not match:
         return None
     a, b, year = int(match.group(1)), int(match.group(3)), int(match.group(4))
-    if a > 12 and b > 12:
+    if not _date_parts(a, b, year):
         return None
     if a > 12 or b > 12:
         day_first = a > 12

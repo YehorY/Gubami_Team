@@ -272,8 +272,12 @@ def counters(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:
                 question=f"{subject}'s owners are not staff and no document links them to an employee"))
     receiver = next((r for r in case.roles if r.role == "receiver"), None)
     if receiver and receiver.note.startswith("receipt confirmed by"):
+        # task 57: the ref is the stores record named in the note (roles._receipt_strength), so the export can cite it
+        doc = receiver.note.rsplit(" ", 1)[-1]
+        held = next((f for f in ctx.related if f.document_id == doc), None)
         out.append(CounterFact(counter_id=_cid("stores", pid, hyp.hypothesis_id), kind="stores_present", clears=True,
                                fact_ids=receiver.fact_ids, because=receiver.note,
+                               ref={"type": "document", "document_id": doc, "locator": held.locator} if held else {},
                                question=f"Stores record confirms the receipt: {receiver.note}"))
     for f in ctx.related:  # an admission and promise to repay holds (a promise is not a refund)
         if resolved(f) and f.person_id == pid and f.kind in ("statement", "sent_message") and ADMIT.search(f.quote):
