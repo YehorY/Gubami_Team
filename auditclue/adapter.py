@@ -1335,6 +1335,8 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
     approvals = _server_approvals(approvals_file(inv, out_dir), run_id, notes)
     from auditclue import accuse
 
+    unknowns = accuse.unresolved_unknowns(dataset)  # task 56: sends whose outcome is unknown block the person
+
     findings, accusation_rows, finding_state, finding_of_hyp = [], [], {}, {}
     finding_cases: dict[str, list] = {}
     findings_of_hyp: dict[str, list[str]] = {}
@@ -1382,6 +1384,18 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
         }
         if gone is not None and _ts(since):  # task 46: only decisions recorded after this count (server and sender)
             finding["withdrawn_at"] = _ts(since)
+        blocked = [r for r in unknowns if accuse._same_person(r, primary, payload)]
+        if blocked and sent is None:  # task 56
+            finding["send_blocked"] = {
+                "reason": "an earlier send's outcome is unknown (no answer, an error, or the sender stopped during it): "
+                          "not sent again until GET /accuse settles it or the operator marks it not sent",
+                "since": _ts(blocked[-1].get("at"))}
+        if state == "READY_FOR_REVIEW" and sent is None and gone is None:
+            older = [a for a in approvals if a.finding_id == fid and a.fingerprint != fingerprint]
+            if older:  # task 56: authorised, but the text changed since (a batch rebuilt the case)
+                finding["authorization_stale"] = {
+                    "reason": "authorised for an earlier text; the text changed since, so that authorisation no "
+                              "longer counts: review and authorise the current text", "since": _ts(older[-1].at)}
         cleared = not_to_blame(payload["reasoning"], pid, people, ctx)
         if cleared:  # task 40: the people the text clears, with its sources, for the board
             finding["not_to_blame"] = cleared

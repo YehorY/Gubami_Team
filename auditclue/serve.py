@@ -38,9 +38,11 @@ SERVE_LOG = "serve.jsonl"
 POLL_SECONDS = 5.0
 RECONCILE_SECONDS = 30.0  # GET /accuse for an unknown outcome at most this often
 WITHDRAW_RETRY_SECONDS = 60.0  # a failed withdrawal is tried again at most this often (or when the file changes)
-COMMANDS = ("request", "stop-buying", "resume-buying", "export", "unpause")
+COMMANDS = ("request", "stop-buying", "resume-buying", "export", "unpause", "resend")
+LOOP_FILE = "loop.json"  # where the running loop exports (for the held-database message)
 ENTRY_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,79}")
-DB_HELD = re.compile(r"EmbeddedServer|Failed to create connection", re.IGNORECASE)
+DB_HELD = re.compile(r"EmbeddedServer|Failed to create connection|Cannot lock file|Another server instance",
+                     re.IGNORECASE)
 
 
 def _now() -> str:
@@ -60,8 +62,18 @@ def db_held(exc: BaseException) -> bool:
 
 
 def held_message(dataset: str) -> str:
-    return (f"the loop holds the database; read out/{dataset}/cases.txt (payloads.json, plan.txt) or use "
+    out = f"out/{dataset}"
+    try:  # the running loop records where it exports (`run --export-dir`)
+        out = json.loads((case_dir(dataset) / "state" / LOOP_FILE).read_text(encoding="utf-8")).get("export_dir") or out
+    except (OSError, ValueError, AttributeError):
+        pass
+    return (f"the loop holds the database; read {out}/cases.txt (payloads.json, plan.txt) or use "
             f"`uv run python -m auditclue.run tell {dataset} ...`")
+
+
+def write_loop_file(inv) -> None:
+    _atomic_write(Path(inv.state_dir) / LOOP_FILE, json.dumps(
+        {"pid": os.getpid(), "export_dir": str(inv.export_dir) if inv.export_dir else None, "at": _now()}) + "\n")
 
 
 # ---------------------------------------------------------------- the operator inbox
@@ -77,6 +89,8 @@ def tell(dataset: str, command: str, **fields) -> dict:
         raise ValueError(f"unknown command {command!r}; one of {', '.join(COMMANDS)}")
     if command == "request" and not ENTRY_ID.fullmatch(str(fields.get("entry_id") or "")):
         raise ValueError(f"not an entry id: {fields.get('entry_id')!r}")
+    if command == "resend" and not str(fields.get("person") or "").strip():
+        raise ValueError("resend needs the person id")
     if command == "unpause" and not str(fields.get("key") or "").strip():
         raise ValueError("unpause needs the finder or tier key the breaker named")
     for name in ("unit_cap", "sweep_budget"):
@@ -236,6 +250,7 @@ class Serve:
         self._reconciled_at: float | None = None
         self._dirty = False
         self._posted: set[str] = set()  # fingerprints POSTed by this process: never a second time (last defence)
+        self._posted_by: dict[str, str] = {}  # fingerprint -> person (only `tell resend` releases one)
         self._resume_pending = False
         self._settings_sig = None
         self.settings_error = ""
@@ -389,7 +404,13 @@ class Serve:
             approval = accuse.approved_for(payload, case, also, approvals)
             if approval is None:
                 stale = [a for a in approvals if a.finding_id == f"F-{case.person_id}"]
-                if stale:
+                standing = [r for r in accuse.accusations(self.dataset) if accuse._same_person(r, case, payload)]
+                if stale and standing:  # already accused: a new approval alone never sends (review L7)
+                    self.say(f"# {payload['name']} ({case.person_id}) is accused "
+                             f"({standing[-1]['response'].get('accusation_id')}); the text changed since. Keep it, or "
+                             "on final Withdraw in the UI and approve the new text", once=("accused-stale", case.person_id,
+                                                                                         stale[-1].row))
+                elif stale:
                     self.say(f"# not sent: {payload['name']} ({case.person_id}): the authorisation in the approvals "
                              "file is for an earlier text; the current one differs (approve it again in the UI)",
                              once=("stale", case.person_id, stale[-1].row, stale[-1].fingerprint))
@@ -421,10 +442,12 @@ class Serve:
         self.say(f"# SENDING {payload['name']} (employee {payload.get('employee_id')}, {case.person_id}): "
                  f"{len(payload['transaction_ids'])} entries, {len(payload['document_ids'])} documents, "
                  f"{len(payload.get('reasoning') or '')} characters, authorisation {approval.finding_id} "
-                 f"({'offline' if approval.offline else 'second factor'}), fingerprint {approval.fingerprint[:12]}")
+                 f"({'offline' if approval.offline else 'second factor'}), fingerprint {approval.fingerprint[:12]}; "
+                 f"waiting up to {accuse.ACCUSE_TIMEOUT:g} s for the organisers (nothing else runs meanwhile)")
         self._log(intent)
         self._attempted.add(key)
         self._posted.add(approval.fingerprint)
+        self._posted_by[approval.fingerprint] = case.person_id
         outcome = "refused"
         try:
             response = accuse.send(self.dataset, payload, self.inv.settings, case=case, also=also, approvals=source,
@@ -456,8 +479,12 @@ class Serve:
         settled = accuse.reconcile(self.dataset, self.inv.settings, transport=self.transport,
                                    allow_final=self.allow_final)
         for row in settled:
-            self.say(f"# unknown outcome settled by GET /accuse: {(row.get('payload') or {}).get('name')} "
-                     f"({row.get('person_id')}) stands as {row['response'].get('accusation_id')}")
+            if row.get("response"):
+                self.say(f"# unknown outcome settled by GET /accuse: {row.get('person_id')} stands as "
+                         f"{row['response'].get('accusation_id')}" + (f": {row['response'].get('message')}"
+                                                                      if row.get("other_text") else ""))
+            else:
+                self.say(f"# unknown outcome settled by GET /accuse for {row.get('person_id')}: {row.get('message')}")
         return bool(settled)
 
     def check_settings(self) -> None:
@@ -542,10 +569,29 @@ class Serve:
         if command == "unpause":
             inv.unpause(str(row.get("key")))
             return f"unpaused {row.get('key')}"
+        if command == "resend":
+            return self._resend(str(row.get("person") or ""))
         if command == "request":
             return self._request(str(row.get("entry_id") or ""), str(row.get("reason") or "operator request"),
                                  row.get("unit_cap"))
         return f"ignored: unknown command {command!r}"
+
+    def _resend(self, person: str) -> str:
+        """After `accuse --mark-not-sent` (checked by hand: it never arrived), let this loop send the person's text
+        again (it never posts one text twice on its own)."""
+        from auditclue import accuse
+
+        if any(r.get("person_id") == person for r in accuse.unresolved_unknowns(self.dataset)):
+            return f"refused: {person} still has an unknown outcome (accuse --mark-not-sent first, after checking)"
+        if any(r.get("person_id") == person for r in accuse.accusations(self.dataset)):
+            return f"refused: {person} has a standing accusation"
+        released = [fp for fp, pid in self._posted_by.items() if pid == person]
+        for fp in released:
+            self._posted.discard(fp)
+            self._posted_by.pop(fp, None)
+        self._attempted = {k for k in self._attempted if k[0] != person}
+        return (f"{person} may be sent again on its current authorisation ({len(released)} text(s) released); the "
+                "send is printed as # SENDING")
 
     def _request(self, entry: str, reason: str, unit_cap) -> str:
         inv = self.inv
@@ -553,9 +599,13 @@ class Serve:
             return f"refused: not an entry id {entry!r}"
         if entry in inv.refused:
             return f"refused: the API refused {entry} before ({inv.refused[entry]})"
+        if inv.gateway.held(entry) and entry not in inv._missing:  # review L3: never a second step for it
+            docs = len(inv.gateway.documents_for(entry))
+            return f"already held: {entry} ({docs} documents on disk), answered from the PBC log; nothing requested"
         cap, stop = inv.gateway.unit_cap, inv.stop_reason
         if unit_cap is not None:
             inv.gateway.unit_cap = max(cap, int(unit_cap))
+        used_cap = inv.gateway.unit_cap
         start = time.perf_counter()
         try:
             result = inv.manual_step(entry, reason)
@@ -575,7 +625,9 @@ class Serve:
         if problem:
             return f"requested {entry}: {problem} ({docs} documents, units {result.units_used}, {seconds:.1f}s)"
         return (f"bought {entry}: {docs} documents, {result.new_facts} new facts, {len(result.status_changes)} status "
-                f"changes, units {result.units_used} of cap {cap}, {seconds:.1f}s")
+                f"changes, units {result.units_used} of cap {used_cap}" + (f" (raised from {cap} for this request)"
+                                                                            if used_cap != cap else "")
+                + f", {seconds:.1f}s")
 
     # ------------------------------------------------------------ the tick and the loop
 

@@ -465,14 +465,22 @@ def test_send_never_writes_an_approval_file(offline_cli):
         assert stop.value.code == 2, argv
 
 
-def test_mark_not_sent_is_explicit(offline_cli, capsys):
+def test_mark_not_sent_is_explicit(offline_cli, capsys, monkeypatch):
     from auditclue import accuse
 
     state = offline_cli / "final" / "state"
     state.mkdir(parents=True)
     (state / "accusations.jsonl").write_text(json.dumps({"at": "t", "attempt_id": "a-1", "outcome": "unknown",
-                                                         "person_id": "p-1", "payload": {"name": "X Y"}}) + "\n")
-    cli.main(["accuse", "final", "--mark-not-sent", "p-1"])
+                                                         "person_id": "p-1", "payload": {"name": "X Y",
+                                                                                         "employee_id": "1001"}}) + "\n")
+    with pytest.raises(SystemExit):  # task 56: on final only with both flags
+        cli.main(["accuse", "final", "--mark-not-sent", "p-1"])
+    monkeypatch.setattr("builtins.input", lambda prompt: "9999")
+    with pytest.raises(SystemExit):  # and the employee number typed
+        cli.main(["accuse", "final", "--mark-not-sent", "p-1", "--allow-final", "--confirm"])
+    assert accuse.unresolved_unknowns("final")
+    monkeypatch.setattr("builtins.input", lambda prompt: "1001")
+    cli.main(["accuse", "final", "--mark-not-sent", "p-1", "--allow-final", "--confirm"])
     assert "1" in capsys.readouterr().out and not accuse.unresolved_unknowns("final")
 
 

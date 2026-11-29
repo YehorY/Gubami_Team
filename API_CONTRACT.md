@@ -645,6 +645,13 @@ All keys are optional and additive. The golden files carry `hypotheses[].finding
 - **`documents[].fields`:** for facts whose label names a person's column (`changed_by`, `owner_of`, `director`, `household_contact`, `sent_message`, `received_message`) `value` is the person (`subject_name`), not the fact's other value (the changed field, the share, the subject line); `ref.quote` follows the same rule.
 - **`accusations[].sent_payload_current`** (bool, on `sent` and `withdrawn` rows): the payload sent equals the finding's current `accusation` (name, employee_id, transaction_ids, document_ids, reasoning). When false, show the `practice_result` as "result of an earlier version", not as the result of the text on screen.
 
+## Additions 2026-11-29 (task 56): why a finding is not sent
+
+Both keys are optional and additive (`{"reason": text, "since": timestamp | absent}`); absent when they do not apply.
+
+- **`findings[].send_blocked`**: an earlier send of this person has an unknown outcome (a timeout, a 5xx, or a sender stopped during the POST). No sender (the running loop or `accuse --send`) sends this person until `GET /accuse` settles it (the loop asks every 30 s) or the operator marks it not sent after checking by hand. `since` is when the attempt was made. Show it instead of "Authorized — waiting to send", e.g. "Outcome unknown — blocked until the organisers' list settles it".
+- **`findings[].authorization_stale`**: the finding has an authorisation, but for an earlier text (the case changed after it was authorised); the sender refuses it and the finding is back at READY_FOR_REVIEW. `since` is the time of that authorisation. Show it next to Approve…, e.g. "Authorised for an earlier text — review the current one". Never set on an accused or withdrawn finding.
+
 ## Inconsistencies and open questions in the contract
 
 1. **Route count.** §5 says "7 routes" but its table lists 6. The 7th, `POST /accusations/otp`, is only in a bullet below the table. Count: `GET /snapshot`, `GET /runlog`, `GET /documents/{id}`, `POST /findings/{id}/review`, `POST /accusations/otp`, `POST /accusations`, `DELETE /accusations/{id}` = 7. With `GET /records/{path}` (0.3) there are 8.

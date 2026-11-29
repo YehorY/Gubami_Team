@@ -2440,7 +2440,12 @@ def load_approvals(*, approvals_path: Path | None = None, approved_file: Path | 
                                 finding_id=fid, profile=row["profile"], row=index, at=str(row["at"]),
                                 acknowledged_notes=acked.get(f"{index}|{fid}", ())))
     if approved_file is not None:
-        for item in json.loads(Path(approved_file).read_text(encoding="utf-8")):
+        items = json.loads(Path(approved_file).read_text(encoding="utf-8"))
+        if not isinstance(items, list) or not all(isinstance(i, dict) and isinstance(i.get("fingerprint"), str)
+                                                  for i in items):
+            raise ApprovalsDamaged(f"{approved_file} is not a preview file written by `accuse --preview --out` "
+                                   "(out/<dataset>/payloads.json is a view, never an approval)")
+        for item in items:
             # a preview file the tool wrote is not a second factor: on final it counts as an offline approval
             out.append(Approval(fingerprint=item["fingerprint"], source="cli", offline=True,
                                 payload=item.get("payload"), person_id=item.get("person_id", "")))
@@ -2828,6 +2833,9 @@ def load_promotions(path: Path, run_id: str | None) -> dict[tuple[str, str], Pro
 # ---------------------------------------------------------------- sending
 
 
+ACCUSE_TIMEOUT = 30.0  # task 56: a POST /accuse with no answer after this is an unknown outcome
+
+
 def _client(settings: Settings, transport) -> httpx.Client:
     return httpx.Client(base_url=settings.base_url, transport=transport, timeout=60.0,
                         headers={"Authorization": f"Bearer {settings.token}"})
@@ -2949,11 +2957,35 @@ def reconcile(dataset: str, settings: Settings, *, transport: httpx.BaseTranspor
     settled = []
     for record in open_:
         payload = record.get("payload") or {}
-        match = next((a for a in listed if isinstance(a, dict)
-                      and not _gone(a, withdrawn)  # task 46: a withdrawn accusation listed is not standing
-                      and ((payload.get("employee_id") and a.get("employee_id") == payload.get("employee_id"))
-                           or a.get("name") == payload.get("name"))), None)
+        mine = [a for a in listed if isinstance(a, dict)
+                and not _gone(a, withdrawn)  # task 46: a withdrawn accusation listed is not standing
+                and ((payload.get("employee_id") and a.get("employee_id") == payload.get("employee_id"))
+                     or a.get("name") == payload.get("name"))]
+        if not mine:
+            continue
+        wanted = set(payload.get("transaction_ids") or [])
+        # task 56 review: this attempt stands only if the listing shows its text (the same entries; a listing that
+        # names no entries cannot tell texts apart and counts); another accusation of the person is not this one
+        match = next((a for a in mine if not isinstance(a.get("transaction_ids"), list)
+                      or set(a["transaction_ids"]) == wanted), None)
         if match is None:
+            other = mine[0]
+            known = {r["response"].get("accusation_id") for r in accusations(dataset)}
+            message = (f"GET /accuse lists another accusation of this person ({other.get('accusation_id')}, "
+                       f"{len(other.get('transaction_ids') or [])} entries), not the attempted text: the attempt was "
+                       "not recorded; the listed accusation stands (one per person): keep it, or on final withdraw it "
+                       "and approve the new text again")
+            if other.get("accusation_id") in known:
+                row = {"at": _now(), "reconciled": record.get("attempt_id"), "standing": False,
+                       "person_id": record.get("person_id"), "by": "GET /accuse", "message": message}
+            else:  # an accusation of this person we have no record of: record it, it blocks further sends
+                row = {"at": _now(), "reconciled": record.get("attempt_id"), "standing": True, "other_text": True,
+                       "person_id": record.get("person_id"), "hypothesis_ids": record.get("hypothesis_ids"),
+                       "payload": {**payload, "transaction_ids": list(other.get("transaction_ids") or [])},
+                       "response": {"accusation_id": other.get("accusation_id"), "recorded": True,
+                                    "correct": other.get("correct"), "message": message}}
+            _append(dataset, row)
+            settled.append(row)
             continue
         row = {"at": _now(), "reconciled": record.get("attempt_id"), "standing": True,
                "person_id": record.get("person_id"), "hypothesis_ids": record.get("hypothesis_ids"),
@@ -3028,7 +3060,7 @@ def _post(dataset: str, payload: dict, settings: Settings, *, record: dict, tran
     _append(dataset, {**record, "outcome": "pending"}, sync=True)  # task 56: a kill during the POST leaves this row
     try:
         with _client(settings, transport) as client:
-            response = client.post(f"/api/{dataset}/accuse", json=payload)
+            response = client.post(f"/api/{dataset}/accuse", json=payload, timeout=ACCUSE_TIMEOUT)
     except httpx.HTTPError as exc:
         _append(dataset, {**record, "outcome": "unknown", "error": f"{type(exc).__name__}"})
         raise AccuseError(f"accuse call failed ({type(exc).__name__}); outcome unknown, the person is blocked "

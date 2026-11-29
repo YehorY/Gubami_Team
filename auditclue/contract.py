@@ -507,6 +507,13 @@ class NotToBlame(_Model):
     refs: list[Ref]
 
 
+class FindingSendNote(_Model):
+    """Task 56: why the sender does not send this finding now (`send_blocked`, `authorization_stale`)."""
+
+    reason: NonBlank
+    since: Timestamp | None = None
+
+
 class Finding(_Model):
     finding_id: str
     hypothesis_id: str
@@ -534,6 +541,11 @@ class Finding(_Model):
     # task 37: the person acted on a superior's written instruction for this act: review who is responsible
     review_notes: list[NonBlank] | None = None
     not_to_blame: Annotated[list[NotToBlame], Field(min_length=1)] | None = None  # task 40
+    # task 56: an earlier send's outcome is unknown (timeout, 5xx, a sender killed mid-POST): no sender sends this
+    # person until GET /accuse settles it (or the operator marks it not sent)
+    send_blocked: FindingSendNote | None = None
+    # task 56: an authorisation of this finding exists, but for an earlier text: it no longer counts
+    authorization_stale: FindingSendNote | None = None
 
     @model_validator(mode="after")
     def _promotion_keys(self) -> Finding:

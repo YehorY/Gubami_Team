@@ -345,7 +345,7 @@ def test_views_are_written_at_export(mini, tmp_path):
     assert "Yuki Y. Blackford" in cases and "| ready" in cases and cases.rstrip().endswith("cases")
     view = json.loads((tmp_path / "out" / "payloads.json").read_text())
     assert [p["person_id"] for p in view["payloads"]] == [CULPRIT] and "not an approval file" in view["note"]
-    with pytest.raises(TypeError):  # never usable as a preview file passed back with --approved
+    with pytest.raises(accuse.ApprovalsDamaged):  # never usable as a preview file passed back with --approved
         accuse.load_approvals(approved_file=tmp_path / "out" / "payloads.json")
     assert (tmp_path / "out" / "plan.txt").read_text().startswith("# practice: the next planned batch")
 
@@ -722,3 +722,122 @@ def test_a_ui_withdrawal_of_one_already_withdrawn_by_hand_exports(mini, tmp_path
     write(path, rows + [ta.row("withdrawal_requested", accusation_id="acc-1", finding_id=FINDING)])
     s.tick()
     assert exports == [1] and any("already withdrawn" in line for line in out)
+
+
+# ------------------------------------------------------------------ task 59 (end-to-end findings)
+
+
+def test_reconcile_counts_an_attempt_as_standing_only_for_its_own_text(mini, tmp_path):
+    db, _ = mini
+    inv, _ = ran(db)
+    _, payload = fingerprint(inv)
+    accuse._append("practice", {"at": "2026-11-29T10:00:00+00:00", "attempt_id": "a1", "person_id": CULPRIT,
+                                "outcome": "unknown", "payload": payload})
+    org = tw.Organiser()
+    org.standing = [{"accusation_id": "acc-old", "name": payload["name"], "employee_id": payload["employee_id"],
+                     "transaction_ids": ["OTHER-1", "OTHER-2"], "correct": None}]
+    settled = accuse.reconcile("practice", tl.SETTINGS, transport=org.transport)
+    assert settled[0]["other_text"] and "not the attempted text" in settled[0]["response"]["message"]
+    standing = accuse.accusations("practice")
+    assert [a["response"]["accusation_id"] for a in standing] == ["acc-old"]  # one per person still holds
+    assert standing[0]["payload"]["transaction_ids"] == ["OTHER-1", "OTHER-2"]
+
+
+def test_the_export_says_send_blocked_and_authorization_stale(mini, tmp_path):
+    from auditclue import adapter
+
+    db, _ = mini
+    inv, _ = ran(db, export_dir=tmp_path / "out")
+    fp, payload = fingerprint(inv)
+    (tmp_path / "out").mkdir(exist_ok=True)
+    write(tmp_path / "out" / "approvals.jsonl", authorised("0" * 64))
+    (tmp_path / "out" / "snapshot.json").write_text(json.dumps({"run_id": ta.RUN}))
+    captured = {}
+    real = adapter.Snapshot.model_validate
+
+    def keep(data, *a, **k):
+        captured["data"] = data
+        return real(data, *a, **k)
+
+    adapter.Snapshot.model_validate = keep
+    try:
+        try:
+            adapter.export(inv, tmp_path / "out")
+        except adapter.ExportError:
+            pass
+        finding = next(f for f in captured["data"]["findings"] if f["person_id"] == CULPRIT)
+        assert "earlier text" in finding["authorization_stale"]["reason"] and "send_blocked" not in finding
+        accuse._append("practice", {"at": "2026-11-29T10:00:00+00:00", "attempt_id": "a1", "person_id": CULPRIT,
+                                    "outcome": "pending", "payload": payload})
+        try:
+            adapter.export(inv, tmp_path / "out")
+        except adapter.ExportError:
+            pass
+        finding = next(f for f in captured["data"]["findings"] if f["person_id"] == CULPRIT)
+        assert "outcome is unknown" in finding["send_blocked"]["reason"]
+        assert finding["send_blocked"]["since"].startswith("2026-11-29T10:00:00")
+    finally:
+        adapter.Snapshot.model_validate = real
+    real(captured["data"])  # the new keys validate
+
+
+def test_after_mark_not_sent_the_running_loop_sends_again_only_on_tell_resend(mini, tmp_path):
+    db, _ = mini
+    inv, _ = ran(db)
+    fp, _ = fingerprint(inv)
+    path = write(tmp_path / "approvals.jsonl", authorised(fp))
+
+    class Down(tw.Organiser):
+        def handler(self, request):
+            self.calls.append(request)
+            if request.method == "POST":
+                return httpx.Response(503, json={"error": "busy"})
+            return httpx.Response(200, json={"limit": 200, "accusations": []})
+
+    org = Down()
+    s, out = server(inv, path, org)
+    s.tick()
+    assert len(posts(org)) == 1
+    serve.tell("practice", "resend", person=CULPRIT)
+    s.tick()
+    assert "still has an unknown outcome" in out[-1]
+    accuse.mark_not_sent("practice", CULPRIT)
+    s.tick()
+    s.tick()
+    assert len(posts(org)) == 1  # marked not sent: still the operator's go
+    serve.tell("practice", "resend", person=CULPRIT)
+    s.tick()  # the inbox is read last in a tick: the send follows on the next one
+    s.tick()
+    assert len(posts(org)) == 2
+
+
+def test_already_held_tell_request_makes_no_step_and_a_raised_cap_is_named(mini):
+    db, root = mini
+    pbc = tl.FakePbc()
+    inv = tl.investigation(db, pbc, unit_cap=0)
+    inv.prepare()
+    s, out = server(inv, None, tw.Organiser(), send_approved=False)
+    serve.tell("practice", "request", entry_id="EX-0002", reason="r", unit_cap=1)
+    s.tick()
+    assert "of cap 1 (raised from 0 for this request)" in out[-1]
+    serve.tell("practice", "request", entry_id="EX-0002", reason="again")
+    s.tick()
+    assert out[-1].startswith("# inbox 'request': already held") and pbc.requested == ["EX-0002"]
+    assert len([r for r in steps(root) if r["type"] == "step"]) == 1
+
+
+def test_a_view_passed_as_a_preview_file_is_refused_cleanly(mini, tmp_path):
+    db, _ = mini
+    inv, _ = ran(db, export_dir=tmp_path / "out")
+    serve.write_views(inv, tmp_path / "out")
+    with pytest.raises(accuse.ApprovalsDamaged, match="not a preview file"):
+        accuse.load_approvals(approved_file=tmp_path / "out" / "payloads.json")
+
+
+def test_the_held_message_names_the_loops_export_dir(tmp_path, monkeypatch):
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    state = tmp_path / "practice" / "state"
+    state.mkdir(parents=True)
+    (state / serve.LOOP_FILE).write_text(json.dumps({"export_dir": "out/elsewhere"}))
+    assert "read out/elsewhere/cases.txt" in serve.held_message("practice")
+    assert serve.db_held(RuntimeError("Cannot lock file /x/db/status. Another server instance in same directory?"))

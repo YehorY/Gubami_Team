@@ -176,6 +176,7 @@ its current batch or within 5 s when idle; each line is done once, also across a
 | one targeted request (section 6) | `uv run python -m auditclue.run tell final request <ENTRY> --reason "..."` |
 | resume a paused finder | `uv run python -m auditclue.run tell final unpause <KEY>` |
 | export now | `uv run python -m auditclue.run tell final export` |
+| send a person again after `--mark-not-sent` | `uv run python -m auditclue.run tell final resend <PERSON_ID>` |
 
 Board, each in its own terminal (the token comes from `.env`):
 
@@ -266,9 +267,13 @@ Reviewers on their own laptop (optional, needs sshd here):
 4. **Unknown outcome** (timeout, 5xx, or a sender killed mid-send: `# unknown outcome of an earlier send ...`):
    every send writes a `pending` line to `accusations.jsonl` before the POST, so the person is blocked for **every**
    sender (the loop and the fallback `accuse --send`). The loop asks `GET /accuse` every 30 s (even with nothing to
-   send) and exports when it settles. Listed nowhere after checking by hand (section 7):
-   `uv run python -m auditclue.run accuse final --mark-not-sent <PERSON_ID>`; a restarted loop or `accuse --send`
-   then sends it (the running loop never posts the same text twice in its lifetime).
+   send) and exports when it settles; the board shows it as `send_blocked`. It counts the attempt as standing only
+   if the listing shows **its** entries; another accusation of the person listed instead stands (one per person):
+   keep it, or Withdraw it in the UI and approve the new text. Listed nowhere after checking by hand (section 7),
+   two explicit steps: `uv run python -m auditclue.run accuse final --mark-not-sent <PERSON_ID> --allow-final --confirm`
+   (prints the attempt, asks the employee number), then `uv run python -m auditclue.run tell final resend <PERSON_ID>`
+   (the running loop never posts one text twice on its own). Loop stopped: `accuse --send` after the mark.
+   A POST that gets no answer within 30 s is an unknown outcome; nothing else runs during those 30 s.
 
 **Vonage down** (offline is not a second factor; team decision): restart the server with
 `uv run python -m auditclue.api --run-dir out/final --dataset final --twofa offline`, then `tell final stop-buying`,
@@ -282,9 +287,10 @@ when Vonage is down), then start the loop again.
 
 **Targeted request after 12:00** (until 13:15, written reason; one unit, tier MANUAL in the log):
 `uv run python -m auditclue.run tell final request <ENTRY> --reason "..."` → `# inbox 'request': bought <ENTRY>: N
-documents, ... units S of cap C` after the read, rebuild and export (practice offline: 6.5 s from `tell` to the
-line; at 1M about one batch rebuild, ~90 s). Over the cap: add `--unit-cap <SPENT+1>` (raises it for this request
-only). Fallback, loop stopped: `uv run python -m auditclue.run pbc final <ENTRY> --unit-cap <SPENT+1> --allow-final`,
+documents, ... units S of cap C` after the read, rebuild and export (practice offline, full state of 313 units,
+7 documents: 28 s from `tell` to the line, of which export 8 s and views 3 s; Task 59 saw 7–29 s; at 1M expect
+minutes, about one batch). An entry already held answers `already held ... nothing requested`. Over the cap: add
+`--unit-cap <SPENT+1>` (raises it for this request only). Fallback, loop stopped: `uv run python -m auditclue.run pbc final <ENTRY> --unit-cap <SPENT+1> --allow-final`,
 then `uv run python -m auditclue.run run final --allow-final --unit-cap <N> --batch 10 --sweep-budget <SWEEP>`.
 
 ## 7. Withdrawing and correcting

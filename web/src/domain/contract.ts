@@ -217,6 +217,16 @@ export interface Finding {
   withdrawn_at?: string | null;
   /** Task 40: who the accusation text clears, sentence by sentence, with the sources it cites. */
   not_to_blame?: NotToBlameRow[];
+  /** Task 56: an earlier send's outcome is unknown; no sender sends this person until GET /accuse settles it. */
+  send_blocked?: FindingSendNote;
+  /** Task 56: an authorisation exists but for an earlier text; it no longer counts (approve again). */
+  authorization_stale?: FindingSendNote;
+}
+
+/** Task 56: why the sender does not send a finding now. */
+export interface FindingSendNote {
+  reason: string;
+  since?: string;
 }
 
 /** Task 25 (`findings[].severity`, `candidates[].severity`), computed by the adapter; no LLM. */

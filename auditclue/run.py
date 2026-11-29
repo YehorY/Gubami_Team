@@ -295,8 +295,19 @@ def cmd_run(args: argparse.Namespace) -> None:
             inv, built=server.payloads() if server is not None else None,
             state={"buying": server.state_line()} if server is not None else None)
     try:
-        _print_timing(inv.prepare())
+        try:
+            _print_timing(inv.prepare())
+        except Exception as exc:  # noqa: BLE001 - chDB raises a plain RuntimeError
+            from auditclue import serve as held
+
+            if held.db_held(exc):  # review L1: a second loop on the same data
+                print(held.held_message(args.dataset), file=sys.stderr)
+                sys.exit(3)
+            raise
         if server is not None:
+            from auditclue import serve as loopfile
+
+            loopfile.write_loop_file(inv)
             server.serve(on_step=_print_step)
         else:
             inv.run(max_steps=args.max_steps, on_step=_print_step)
@@ -330,7 +341,8 @@ def cmd_tell(args: argparse.Namespace) -> None:
 
     fields = {"request": lambda: {"entry_id": args.entry_id, "reason": args.reason, "unit_cap": args.unit_cap},
               "resume-buying": lambda: {"unit_cap": args.unit_cap, "sweep_budget": args.sweep_budget},
-              "unpause": lambda: {"key": args.key}}.get(args.tell_command, dict)()
+              "unpause": lambda: {"key": args.key},
+              "resend": lambda: {"person": args.person}}.get(args.tell_command, dict)()
     try:
         row = serve.tell(args.dataset, args.tell_command, **fields)
     except ValueError as exc:
@@ -625,7 +637,26 @@ def cmd_accuse(args: argparse.Namespace) -> None:
               file=sys.stderr)
         sys.exit(2)
     if args.mark_not_sent:
+        open_ = [r for r in accuse.unresolved_unknowns(args.dataset)
+                 if args.mark_not_sent in (r.get("person_id"), (r.get("payload") or {}).get("employee_id"),
+                                           (r.get("payload") or {}).get("name"))]
+        if args.dataset == "final" and open_:  # task 56: the human decision that it never arrived, typed
+            if not (args.allow_final and args.confirm):
+                _refuse("--mark-not-sent on final needs --allow-final and --confirm (after checking GET /accuse by "
+                        "hand)")
+            for r in open_:
+                p = r.get("payload") or {}
+                print(f"# not recorded, you say: {p.get('name')} (employee {p.get('employee_id')}, {r.get('person_id')}): "
+                      f"{len(p.get('transaction_ids') or [])} entries, {len(p.get('document_ids') or [])} documents, "
+                      f"{len(p.get('reasoning') or '')} characters, attempted at {r.get('at')}")
+            name = (open_[0].get("payload") or {}).get("name")
+            typed = input(f"type the employee number of {name} if GET /accuse does not list it: ").strip()
+            if typed != str((open_[0].get("payload") or {}).get("employee_id") or ""):
+                _refuse("not confirmed; nothing marked")
         count = accuse.mark_not_sent(args.dataset, args.mark_not_sent)
+        if count:
+            print(f"# sending it again: a running loop needs `uv run python -m auditclue.run tell {args.dataset} "
+                  f"resend {open_[0].get('person_id') if open_ else args.mark_not_sent}`; loop stopped: accuse --send")
         print(f"{count} unknown attempt(s) for {args.mark_not_sent} marked as not recorded")
         return
     if args.withdraw or args.withdraw_requested:  # task 34
@@ -1040,6 +1071,8 @@ def _tell_parser(commands) -> None:
     resume.add_argument("--unit-cap", type=int, default=None)
     resume.add_argument("--sweep-budget", type=int, default=None)
     which.add_parser("export", help="export the run directory and the views now")
+    resend = which.add_parser("resend", help="after `accuse --mark-not-sent`: let the loop send that person again")
+    resend.add_argument("person", metavar="PERSON_ID")
     unpause = which.add_parser("unpause", help="resume a finder or tier the circuit breaker paused")
     unpause.add_argument("key", metavar="FINDER")
     sub.set_defaults(func=cmd_tell)

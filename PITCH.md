@@ -34,8 +34,8 @@ when documents prove it and a human signs it, and shows why the people around th
   entry is pick 1 (an entry not yet bought).
 - Terminal 2 already shows `less out/plan-1230.txt`, scrolled to pick 1. Terminal 3 has the live line typed and not
   yet run: **loop still running** `uv run python -m auditclue.run tell final request <ENTRY> --reason "<pick 1 reason>"`
-  (the loop prints `# inbox 'request': bought ...` after reading and rebuilding: 6.5 s on practice offline, about one
-  batch rebuild at 1M, so over a minute on Final); **loop stopped** (after 14:00) the `pbc` line below (1.2 s on
+  (the loop prints `# inbox 'request': bought ...` after reading and rebuilding: 28 s on the full practice state
+  offline, minutes at 1M on Final); **loop stopped** (after 14:00) the `pbc` line below (1.2 s on
   practice offline, prints the document path). Never `pbc` while the loop runs: two gateways would write one log.
 - Browser zoom at 90 % if the header clips (S8, "if fixed": then 100 %). Click the chosen case in the list. The
   default selection can be a "Ready" case with no decision box (S2).
@@ -50,7 +50,7 @@ when documents prove it and a human signs it, and shows why the people around th
 | 1:25–1:40 | "Not to blame" card (if fixed, S1). Otherwise scroll "Exactly what will be sent" to the "Not to blame:" paragraph | "[FILL: clerk name] keyed these entries. That is their job. No document shows they gained or knew, so we do not accuse them." |
 | 1:40–1:50 | Approve… → Confirm approve → header "Authorize 1 approved…" → tick "I have read…" → "Send one-time code" | "I approve it. The approval is bound to a fingerprint of this exact text. A code is going to our phone now." |
 | 1:50–2:00 | Terminal 2: pick 1 in the plan, with its `signal`, `expects` and `would settle` lines | "Before we buy a document, the tool writes down why. This entry would settle [FILL: element] for [FILL: case]." |
-| 2:00–2:20 | Terminal 3: loop stopped: `uv run python -m auditclue.run pbc final <ENTRY> --unit-cap <SPENT+1> --allow-final` (1.2 s on practice offline); loop running: `uv run python -m auditclue.run tell final request <ENTRY> --reason "..."` (over a minute at 1M: say the line, go on, come back) | "One live request, one metered unit. The cap allows exactly one. No reason, no request." *(while waiting)* "The answer is the company's paperwork, nothing more." |
+| 2:00–2:20 | Terminal 3: loop stopped: `uv run python -m auditclue.run pbc final <ENTRY> --unit-cap <SPENT+1> --allow-final` (1.2 s on practice offline); loop running: `uv run python -m auditclue.run tell final request <ENTRY> --reason "..."` (minutes at 1M: say the line, go on, come back) | "One live request, one metered unit. The cap allows exactly one. No reason, no request." *(while waiting)* "The answer is the company's paperwork, nothing more." |
 | 2:20–2:25 | `xdg-open` the path that `pbc` printed (with `tell`: `ls -t data/final/documents \| head`) | "This document came back just now." |
 | 2:25–2:45 | Back to the browser: type the 6-digit SMS code → Authorize | "Code from the SMS, checked by Vonage Verify. If one word changes after this, the sender refuses the accusation." |
 | 2:45–3:00 | Header: culprits, units | "We sent [FILL: n] accusations for [FILL: units] units. Each one cites its records. Results come after the event. Thank you." |
