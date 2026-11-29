@@ -272,3 +272,15 @@ def test_ask_validates_the_question(run_dir):
     client = client_for(run_dir, FakeGemini())
     assert client.post("/cases/H-021/ask", json={"question": ""}).status_code == 422
     assert client.post("/cases/H-021/ask", json={"question": "x" * 501}).status_code == 422
+
+
+def test_a_case_merged_into_the_persons_finding_points_there():
+    snap = golden_with_elements()
+    hyp = next(h for h in snap["hypotheses"] if h["hypothesis_id"] == "H-021")
+    merged = {**copy.deepcopy(hyp), "hypothesis_id": "H-021b", "finding_ids": None, "state": "APPROVED_FOR_SUBMISSION"}
+    snap["hypotheses"].append(merged)
+    det = deterministic(snap, "H-021b")
+    assert det["status"] == "merged" and det["state"]["carried_by"] == {"finding_id": "F-004", "hypothesis_id": "H-021"}
+    assert "Decide on Dana Q. Mockford's finding F-004 (case H-021)" in det["asked"]
+    merged["state"] = "SUSPICION"
+    assert deterministic(snap, "H-021b")["status"] == "open"

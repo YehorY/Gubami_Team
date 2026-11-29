@@ -185,6 +185,12 @@ def deterministic(snapshot: dict, key: str, person: str | None = None) -> dict:
     node = nodes.get(person_id) or {}
     name = (finding or {}).get("accusation", {}).get("name") or node.get("label")
     status = _status(hyp, finding, candidate)
+    carrier = None
+    if finding is None and candidate is None and person_id and hyp.get("state") in (
+            "READY_FOR_REVIEW", "APPROVED_FOR_SUBMISSION", "ACCUSED"):  # task 40: merged into the person's finding
+        carrier = next((f for f in snapshot.get("findings") or [] if f.get("person_id") == person_id), None)
+        if carrier is not None:
+            status = "merged"
     docs_by_id = {d.get("document_id"): d for d in snapshot.get("documents") or [] if d.get("document_id")}
     currency = (snapshot.get("labels") or {}).get("currency") or ""
 
@@ -197,7 +203,7 @@ def deterministic(snapshot: dict, key: str, person: str | None = None) -> dict:
         roles = next((p.get("roles") for p in hyp.get("persons") or [] if p["person_id"] == person_id), None) or []
         kind = {"strong_candidate": "a strong candidate", "accomplice_candidate": "an accomplice candidate"}.get(
             status, f"the person most involved{' (' + ', '.join(roles) + ')' if roles else ''}")
-        what = "an open " if status == "open" else ("a cleared " if status == "cleared" else "a ")
+        what = {"open": "an open ", "cleared": "a cleared ", "merged": "a merged "}.get(status, "a ")
         alleged = f"{who} is {kind} in {what}{hyp.get('scheme', '').replace('_', ' ')} case: {desc}".rstrip(".") + "."
     # scale
     sev = _dump(_get(finding, "severity") or _get(candidate, "severity"))
@@ -250,6 +256,8 @@ def deterministic(snapshot: dict, key: str, person: str | None = None) -> dict:
     # state
     accusations = {a.get("finding_id"): a for a in snapshot.get("accusations") or []}
     state = {"status": status, "hypothesis_state": hyp.get("state")}
+    if carrier is not None:
+        state["carried_by"] = {"finding_id": carrier["finding_id"], "hypothesis_id": carrier["hypothesis_id"]}
     if finding is not None:
         acc = accusations.get(finding["finding_id"]) or {}
         state.update({"finding_id": finding["finding_id"], "review": finding.get("review"),
@@ -288,7 +296,9 @@ def deterministic(snapshot: dict, key: str, person: str | None = None) -> dict:
         "status": status, "alleged": alleged, "scale": scale, "elements": elements, "not_to_blame": cleared,
         "open_checks": checks, "gaps": gaps[:12], "gaps_total": len(gaps), "missing": missing,
         "review_notes": list((finding or {}).get("review_notes") or []), "state": state,
-        "asked": ASKED.get(status, ASKED["open"]), "documents": documents,
+        "asked": (f"Decide on {name}'s finding {carrier['finding_id']} (case {carrier['hypothesis_id']}): this case "
+                  "is part of it. Open that case to approve or reject." if carrier is not None
+                  else ASKED.get(status, ASKED["open"])), "documents": documents,
         "entry_ids": list(((finding or {}).get("accusation") or {}).get("transaction_ids") or hyp.get("entry_ids") or [])[:40],
     }
     out["fingerprint"] = hashlib.sha256(json.dumps(out, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
