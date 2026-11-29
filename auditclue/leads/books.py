@@ -154,6 +154,10 @@ def _chart_types(db: chs.Session, accounts: list[str], columns: dict[str, set[st
     code_col = "account" if "account" in chart else next((c for c in sorted(chart) if "account" in c or "code" in c), None)
     if code_col is None:
         return None
+    if not re.match(r'^[a-zA-Z0-9_]+$', str(code_col)):
+        return None
+    if not re.match(r'^[a-zA-Z0-9_]+$', str(type_col)):
+        return None
     from auditclue.people import file_order
 
     rows = [json.loads(line) for line in file_order(

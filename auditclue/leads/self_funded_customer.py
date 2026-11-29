@@ -74,6 +74,9 @@ def _links(db, columns) -> tuple[dict[tuple[str, str], str], list[str]]:
     sup_cols = columns.get("suppliers", set())
     shared = sorted(c for c in (cust_cols & sup_cols) if ID_COLUMNS.search(c) and c not in ("customer_id",
                                                                                           "supplier_id"))
+    for c in shared:
+        if not re.match(r'^[a-zA-Z0-9_]+$', c):
+            raise ValueError("Invalid input")
     parties = []  # (key, customer_id or None, name, {col: value})
     if {"customer_id", "name"} <= cust_cols:
         for r in query_rows(db, f"SELECT customer_id, name{''.join(', `' + c + '`' for c in shared)} FROM customers"):
