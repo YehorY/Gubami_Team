@@ -150,6 +150,7 @@ class _Ledger:
         self.text = account_text(db, accounts)
         self.opening = self.types.opening_entry
         self.quarter_ends = sorted(self.cal.ends("quarter"))
+        self.period_ends = sorted(set(self.cal.ends("month")) | set(self.quarter_ends))
         self.year_ends = sorted(self.cal.ends("year"))
         self.senior = _senior_ids(people)
         self.parties: dict[str, tuple[str, str]] = {}
@@ -186,6 +187,9 @@ def _name_words(memo: str) -> set[str]:
 
 
 def _same_counterparty(a, b, parties) -> bool:
+    ma, mb = a.get("memo_person") or "", b.get("memo_person") or ""
+    if ma and mb and ma != mb:  # task 51: two employees' claims (their numbers are no name words)
+        return False
     pa, pb = parties.get(a["entry_number"]), parties.get(b["entry_number"])
     if pa and pb:
         return pa[0] == pb[0]
@@ -201,6 +205,13 @@ def _same_counterparty(a, b, parties) -> bool:
     if not wa and not wb:
         return True  # neither names anyone: the accounts and amounts decide
     return bool(wa & wb) and len(wa & wb) >= 0.5 * min(len(wa), len(wb))
+
+
+def _raises_profit(r) -> bool:
+    """Revenue credited, else a cost credited: the profit-raising side of period_shift's cut-off pairs (`_effect`)."""
+    if abs(r.get("revenue_net", 0)) >= 0.01:
+        return r["revenue_net"] > 0
+    return r.get("expense_net", 0) <= -0.01
 
 
 def _crosses(first: date, later: date, ends: list[date]) -> bool:
@@ -225,14 +236,15 @@ def reversal_pairs(db, people=None, *, days: int = REVERSAL_DAYS, ledger: _Ledge
         items.sort(key=lambda x: (x["date"], x["entry_number"]))
     pairs: dict[str, str] = {}
     kept: list[dict] = []
+    consumed: set[str] = set()  # both sides of a kept cut-off pair
     for r in sorted(led.rows, key=lambda x: (x["date"], x["entry_number"])):
         e = r["entry_number"]
-        if e in pairs or e not in sigs:
+        if e in pairs or e in consumed or e not in sigs:
             continue
         mirror = tuple(sorted((a, -v) for a, v in sigs[e]))
         for m in by_sig.get(mirror, []):
             f = m["entry_number"]
-            if f == e or f in pairs:
+            if f == e or f in pairs or f in consumed:
                 continue
             gap = (m["date"] - r["date"]).days
             if gap < 0:
@@ -241,9 +253,12 @@ def reversal_pairs(db, people=None, *, days: int = REVERSAL_DAYS, ledger: _Ledge
                 break
             if not _same_counterparty(r, m, led.parties):
                 continue
-            if r.get("revenue_net", 0) > 0 and _crosses(r["date"], m["date"], led.quarter_ends):
-                kept.append({"entry": e, "partner": f, "why": f"revenue booked {r['date']} and taken back {m['date']}, "
+            # a profit-raising entry (revenue or a cost credited) taken back after a month, quarter or year end is the
+            # cut-off scheme (period_shift's own pairs), not netted (task 51: revenue alone missed cost cut-offs)
+            if _raises_profit(r) and _crosses(r["date"], m["date"], led.period_ends):
+                kept.append({"entry": e, "partner": f, "why": f"profit raised {r['date']} and taken back {m['date']}, "
                                                              f"across a period end: the cut-off scheme, not netted"})
+                consumed.update((e, f))
                 break
             pairs[e], pairs[f] = f, e
             break
