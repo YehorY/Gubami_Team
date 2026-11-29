@@ -798,6 +798,29 @@ The key stays in the server process; the browser only receives audio.
   exactly `POST /cases/{id}/ask` with the transcript: `{"transcript", "answer"}` (`answer` null and a `note` when
   nothing was heard). 415 `unsupported_audio` for another type; the ask's 429s apply.
 
+## Additions 2026-11-29 (task 69): a requisition slip from the desk
+
+### `POST /operator/request` {entry_id, reason} -> `202`
+
+One document requested by the human at `/desk`: "no document without a stated reason". Writes the same inbox line
+as `python -m auditclue.run tell <ds> request <ENTRY> --reason "..."` (`auditclue.serve.tell`, never opens the
+database) to `data/<dataset>/state/inbox.jsonl`, with `by: "human-desk"`; the running loop (`run <ds> --serve`)
+buys it between batches as tier MANUAL with this reason, within the unit cap (1 unit), and acknowledges it in
+steps.jsonl (`type: "inbox"`, shown in `GET /operator` -> `inbox.last`). The dataset is the snapshot's. Bearer auth
+like every route; JSON only, exactly these two keys.
+
+- `entry_id`: an entry id (`[A-Za-z0-9][A-Za-z0-9._-]{0,79}`), else `422 invalid_entry_id`.
+- `reason`: one line (whitespace collapsed), 15-200 characters, else `422 invalid_reason` ("no reason, no document").
+- `409 loop_not_running` when the loop's heartbeat (`state/loop.json`: process alive, not stopped, ticked within
+  300 s) says no loop would buy it. Nothing is written.
+- `429 request_rate_limited` (details `retry_after_s`) for a second slip within 10 s (a double click buys nothing
+  twice); `429 request_cap_reached` after 10 slips per run (per server process).
+- `202`: `{inbox_id, at, dataset, entry_id, reason, by: "human-desk", units: 1}`; `inbox_id` is the inbox line's `id`.
+
+Only this authenticated route writes a human's request; the MCP tool `tell_request_entry` keeps its own `human_said`
+rule. The desk shows the slip as "REQUESTED BY YOU" until `GET /operator` lists its acknowledgement, then what came
+back (the documents of the request in the next snapshot).
+
 ## Inconsistencies and open questions in the contract
 
 1. **Route count.** §5 says "7 routes" but its table lists 6. The 7th, `POST /accusations/otp`, is only in a bullet below the table. Count: `GET /snapshot`, `GET /runlog`, `GET /documents/{id}`, `POST /findings/{id}/review`, `POST /accusations/otp`, `POST /accusations`, `DELETE /accusations/{id}` = 7. With `GET /records/{path}` (0.3) there are 8.

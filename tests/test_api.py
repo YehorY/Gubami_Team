@@ -12,6 +12,7 @@ import logging
 import os
 import shutil
 import socket
+from datetime import datetime, timezone
 from pathlib import Path
 
 import httpx
@@ -869,6 +870,7 @@ def test_exactly_these_routes(client):
         ("GET", "/research/schemes/{scheme}"), ("POST", "/research/lookup"), ("GET", "/engine"),
         ("GET", "/cases/{hypothesis_id}/briefing"), ("POST", "/cases/{hypothesis_id}/ask"),  # task 65, read-only
         ("GET", "/operator"),  # task 64, read-only (files only)
+        ("POST", "/operator/request"),  # task 69: a requisition slip from the desk (inbox line, never the database)
         ("GET", "/cases/{hypothesis_id}/briefing/audio"), ("GET", "/voice/alert/{alert_id}"),  # task 67, Gradium
         ("POST", "/voice/say"), ("GET", "/voice/said"), ("POST", "/cases/{hypothesis_id}/ask/audio"),
     }
@@ -2118,3 +2120,72 @@ def test_main_refuses_public_bind_without_allow_host_or_with_no_auth(argv, monke
     with pytest.raises(SystemExit) as exc:
         api_module.main(argv)
     assert exc.value.code == 2
+
+
+# --- task 69: POST /operator/request (a requisition slip from the desk) -------------------------------------------
+
+
+def _desk_loop(monkeypatch, tmp_path, alive: bool = True) -> Path:
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path / "data"))
+    state = tmp_path / "data" / "practice" / "state"
+    state.mkdir(parents=True, exist_ok=True)
+    if alive:
+        now = datetime.now(timezone.utc).isoformat()
+        (state / "loop.json").write_text(json.dumps({"pid": os.getpid(), "phase": "buying", "tick_at": now, "at": now}))
+    return state
+
+
+DESK_REASON = "The payslip shows which account the pay went to before the change."
+
+
+def test_desk_request_writes_one_inbox_line_marked_human_desk(client, monkeypatch, tmp_path):
+    state = _desk_loop(monkeypatch, tmp_path)
+    r = client.post("/operator/request", json={"entry_id": "GJ-2025-0001234", "reason": "  " + DESK_REASON + " "})
+    assert r.status_code == 202, r.text
+    body = r.json()
+    assert body["entry_id"] == "GJ-2025-0001234" and body["by"] == "human-desk" and body["units"] == 1
+    lines = [json.loads(x) for x in (state / "inbox.jsonl").read_text().splitlines()]
+    assert len(lines) == 1
+    assert lines[0] == {"id": body["inbox_id"], "at": lines[0]["at"], "command": "request",
+                        "entry_id": "GJ-2025-0001234", "reason": DESK_REASON, "by": "human-desk"}
+
+
+def test_desk_request_refusals(client, clock, monkeypatch, tmp_path):
+    state = _desk_loop(monkeypatch, tmp_path)
+    assert_error(client.post("/operator/request", json={"entry_id": "../etc", "reason": DESK_REASON}), 422,
+                 "invalid_entry_id")
+    assert_error(client.post("/operator/request", json={"entry_id": "GJ-1", "reason": "too short"}), 422,
+                 "invalid_reason")
+    assert_error(client.post("/operator/request", json={"entry_id": "GJ-1", "reason": "x" * 201}), 422,
+                 "invalid_reason")
+    assert_error(client.post("/operator/request", json={"entry_id": "GJ-1", "reason": DESK_REASON, "by": "x"}), 422)
+    assert not (state / "inbox.jsonl").exists()
+    assert client.post("/operator/request", json={"entry_id": "GJ-1", "reason": DESK_REASON}).status_code == 202
+    # a double click: the second slip within 10 s is refused, nothing is written twice
+    assert_error(client.post("/operator/request", json={"entry_id": "GJ-1", "reason": DESK_REASON}), 429,
+                 "request_rate_limited", details=True)
+    assert len((state / "inbox.jsonl").read_text().splitlines()) == 1
+    for i in range(9):
+        clock.t += 11
+        assert client.post("/operator/request", json={"entry_id": f"GJ-{i + 2}", "reason": DESK_REASON}).status_code == 202
+    clock.t += 11
+    assert_error(client.post("/operator/request", json={"entry_id": "GJ-99", "reason": DESK_REASON}), 429,
+                 "request_cap_reached")
+    assert len((state / "inbox.jsonl").read_text().splitlines()) == 10
+
+
+def test_desk_request_without_a_running_loop_is_409(client, monkeypatch, tmp_path):
+    state = _desk_loop(monkeypatch, tmp_path, alive=False)
+    assert_error(client.post("/operator/request", json={"entry_id": "GJ-1", "reason": DESK_REASON}), 409,
+                 "loop_not_running")
+    (state / "loop.json").write_text(json.dumps({"pid": os.getpid(), "phase": "stopped", "tick_at": "2020-01-01T00:00:00Z"}))
+    assert_error(client.post("/operator/request", json={"entry_id": "GJ-1", "reason": DESK_REASON}), 409,
+                 "loop_not_running")
+    assert not (state / "inbox.jsonl").exists()
+
+
+def test_desk_request_needs_the_token(run_dir, clock, monkeypatch, tmp_path):
+    _desk_loop(monkeypatch, tmp_path)
+    anonymous = TestClient(create_app(run_dir, run_dir / "records", run_dir / "documents", clock=clock,
+                                      settings=settings()), base_url="http://127.0.0.1", raise_server_exceptions=False)
+    assert anonymous.post("/operator/request", json={"entry_id": "GJ-1", "reason": DESK_REASON}).status_code == 401

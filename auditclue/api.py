@@ -840,6 +840,16 @@ class ReviewBody(_Body):
         default=None, max_length=FINDING_IDS_MAX)
 
 
+DESK_REASON_MIN, DESK_REASON_MAX = 15, 200  # task 69: the reason on a requisition slip
+DESK_REQUEST_EVERY_S, DESK_REQUESTS_PER_RUN = 10.0, 10
+
+
+class DeskRequestBody(_Body):
+    """Task 69: one document requested from the desk: the entry and the human's reason (one line)."""
+    entry_id: str = Field(max_length=80)
+    reason: str = Field(max_length=2 * DESK_REASON_MAX)
+
+
 class OtpBody(_Body):
     finding_ids: list[str] | None = Field(default=None, min_length=1, max_length=FINDING_IDS_MAX)
 
@@ -1138,6 +1148,50 @@ def create_app(
         except Exception as exc:  # noqa: BLE001 - a status is never a reason to fail the board
             raise ApiError(503, "operator_unavailable", f"status not readable: {type(exc).__name__}") from None
         return JSONResponse(json.loads(json.dumps(report, default=str)), headers={"Cache-Control": "no-store"})
+
+    desk_requests: dict[str, list[float]] = {}  # task 69: run_id -> times of accepted requisition slips
+
+    @app.post("/operator/request", status_code=202)
+    def post_operator_request(body: DeskRequestBody) -> JSONResponse:
+        """Task 69: a requisition slip from the desk. Writes the same inbox line as `tell <ds> request <entry>
+        --reason ...` (serve.tell), marked `by: "human-desk"`; the running loop buys it between batches (tier MANUAL,
+        within the unit cap). Only this authenticated route writes such a line for a human. Never opens the database."""
+        from auditclue import serve as serve_module
+        from auditclue import status as status_module
+
+        snap = snapshot()
+        dataset = snap.dataset
+        if dataset not in ("practice", "final"):
+            raise ApiError(503, "operator_unavailable", "No dataset known: no snapshot has been written.")
+        entry = body.entry_id.strip()
+        if not serve_module.ENTRY_ID.fullmatch(entry):
+            raise ApiError(422, "invalid_entry_id", f"Not an entry id: {entry[:80]!r}.")
+        reason = " ".join(body.reason.split())
+        if not DESK_REASON_MIN <= len(reason) <= DESK_REASON_MAX:
+            raise ApiError(422, "invalid_reason", f"The reason must be one line of {DESK_REASON_MIN}-{DESK_REASON_MAX} "
+                                                  "characters: no reason, no document.")
+        loop = status_module._json(status_module.case_dir(dataset) / "state" / status_module.LOOP_FILE) or {}
+        tick = status_module._epoch(loop.get("tick_at") or loop.get("at"))
+        alive = (bool(loop) and loop.get("phase") != "stopped" and status_module.pid_alive(loop.get("pid"))
+                 and tick is not None and time.time() - tick < status_module.LOST_SECONDS)
+        if not alive:
+            raise ApiError(409, "loop_not_running", "No investigation loop is running for this dataset, so nobody "
+                                                    "would buy this document. Start the loop (run --serve), then send "
+                                                    "the slip again.")
+        now = clock()
+        times = desk_requests.setdefault(snap.run_id, [])
+        if times and now - times[-1] < DESK_REQUEST_EVERY_S:
+            wait = int(DESK_REQUEST_EVERY_S - (now - times[-1])) + 1
+            raise ApiError(429, "request_rate_limited", f"One requisition slip per {int(DESK_REQUEST_EVERY_S)} s; "
+                                                        f"wait {wait} s.", details={"retry_after_s": wait})
+        if len(times) >= DESK_REQUESTS_PER_RUN:
+            raise ApiError(429, "request_cap_reached", f"The {DESK_REQUESTS_PER_RUN} requisition slips for this run "
+                                                       "are used.")
+        row = serve_module.tell(dataset, "request", entry_id=entry, reason=reason, by="human-desk")
+        times.append(now)
+        log.info("desk requisition %s: %s (%s)", row["id"], entry, reason)
+        return JSONResponse({"inbox_id": row["id"], "at": row["at"], "dataset": dataset, "entry_id": entry,
+                             "reason": reason, "by": "human-desk", "units": 1}, status_code=202)
 
     @app.get("/runlog")
     def get_runlog(after_seq: int = Query(0, ge=0)) -> Response:
