@@ -133,3 +133,23 @@ def test_debit_and_credit_columns_report_their_balance_and_are_loaded_as_before(
     ingest("practice", summary=summary)
     assert summary["ledger"]["sign_convention"] == "debit_credit_columns"
     assert "2 of 2 entries balance" in summary["ledger"]["sign_evidence"]
+
+
+def _balanced(i, credit):
+    day = f"2025-{1 + i // 28 % 12:02d}-{1 + i % 28:02d}"
+    return f"JE-{i},{day},General,5000,m,{100 + i}.00,D\nJE-{i},{day},General,2000,m,{credit(100 + i)}.00,C\n"
+
+
+@pytest.mark.parametrize("as_written,credits_negative", [(85, 15), (4, 1), (9, 1)])
+def test_a_sign_convention_is_recommended_only_on_overwhelming_evidence(practice_case, as_written, credits_negative):
+    """Task 71 (review gem4): recommended only when the favoured reading balances >= 99% of at least 200 telling
+    entries and the other <= 5%; 85/15, 4/1 and 9/1 leave the choice to a human. (At >= 95% the reading is taken
+    without a stop, SIGN_BALANCE_SHARE, so below it the recommendation rule is not met: every sign stop is a human's.)"""
+    rows = [_balanced(i, lambda v: v) for i in range(as_written)]
+    rows += [_balanced(as_written + i, lambda v: -v) for i in range(credits_negative)]
+    write_ledger(practice_case, HEADER + "".join(rows))
+    with pytest.raises(ingest_mod.IngestStop) as err:
+        ingest("practice")
+    stop = err.value.stop
+    assert stop["setting"] == "AUDIT_CLUE_AMOUNT_SIGNS" and stop["recommended"] is None
+    assert "recommended only when" in stop["evidence"] and "200" in stop["evidence"]

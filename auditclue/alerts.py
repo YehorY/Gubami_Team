@@ -165,6 +165,11 @@ def ingest_condition(dataset: str, stop: dict) -> dict:
                         f"(the agent quotes the answer in `tell {dataset} note`)"), "case": None}
 
 
+APPROVALS_REMEDY = ("no hand edits (RUNBOOK approvals_corrupt): restart the server with `--approvals-file "
+                    "out/<ds>/approvals-2.jsonl`, re-approve, restart the loop with `--approvals "
+                    "out/<ds>/approvals-2.jsonl`")
+
+
 def evaluate(status: dict) -> list[dict]:
     """The open conditions of a status (`auditclue.status.collect`), each {key, level, who, message, resolve, case}."""
     ds = status["dataset"]
@@ -197,7 +202,8 @@ def evaluate(status: dict) -> list[dict]:
                     "case": None})
     loop, units = status.get("loop") or {}, status.get("units") or {}
     reason = (status.get("buying") or {}).get("stop_reason") or ""
-    if loop.get("alive") and reason.removeprefix("stopped: ").startswith(
+    resumed = bool((status.get("buying") or {}).get("on"))  # task 71: `tell resume-buying` ends a stop
+    if loop.get("alive") and not resumed and reason.removeprefix("stopped: ").startswith(
             ("no progress", "unit cap", "all refused", "downloads pending", "no entry has a reason")):
         out.append({"key": f"stopped:{reason.removeprefix('stopped: ').split(':')[0].split(' - ')[0][:40]}", "level": "action", "who": "human",
                     "message": f"the loop stopped buying ({reason[:120]}); units {units.get('local')} of cap "
@@ -211,6 +217,12 @@ def evaluate(status: dict) -> list[dict]:
                     "resolve": "if the process is gone: start the loop again with the same command (loop.argv in "
                                "`status --json`); if it is alive but stuck: tell the humans", "case": None})
     review = status.get("review") or {}
+    if review.get("approvals_error"):  # task 71: the review states below would be read without the file: none
+        out.append({"key": "approvals_damaged", "level": "urgent", "who": "human",
+                    "message": f"the approvals file cannot be read ({str(review['approvals_error'])[:160]}): nothing "
+                               "is sent and the review states are unknown",
+                    "resolve": APPROVALS_REMEDY.replace("<ds>", ds), "case": None})
+        review = {k: v for k, v in review.items() if k not in ("to_review", "approved_not_authorised", "stale")}
     for item in review.get("to_review") or []:
         out.append({"key": f"ready:{item['finding_id']}", "level": "action", "who": "human",
                     "message": f"{item['person']} is ready: review it ({item.get('scale') or item.get('scheme')})"[:220],

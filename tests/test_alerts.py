@@ -98,3 +98,22 @@ def test_the_order_is_deterministic_by_level_then_amount(data):
     CONDITIONS["unknown_send"](status)
     open_ = alerts.sync("practice", alerts.evaluate(status))
     assert [a["case"]["person_id"] for a in open_] == ["p-1", "p-3", "p-2"]  # urgent first, then by amount
+
+
+def test_a_stopped_alert_resolves_once_buying_has_resumed(data):
+    status = base()
+    status["buying"].update(stop_reason="unit cap: 40 reached", on=False)
+    (alert,) = alerts.sync("practice", alerts.evaluate(status))
+    assert alert["key"].startswith("stopped:")
+    status["buying"].update(on=True)  # tell resume-buying: the loop buys again (the old stop line stays in the log)
+    assert alerts.sync("practice", alerts.evaluate(status)) == []
+
+
+def test_a_damaged_approvals_file_is_one_urgent_alert_and_no_review_alerts(data):
+    status = base()
+    status["review"]["to_review"].append(ITEM)  # what a status without the approvals file would say
+    status["review"]["approved_not_authorised"].append({**ITEM, "finding_id": "F-p-2"})
+    status["review"]["approvals_error"] = "approvals file damaged at line 7"
+    (alert,) = alerts.sync("practice", alerts.evaluate(status))
+    assert alert["key"] == "approvals_damaged" and alert["level"] == "urgent" and alert["who"] == "human"
+    assert "line 7" in alert["message"] and alert["resolve"]

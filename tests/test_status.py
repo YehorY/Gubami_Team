@@ -176,7 +176,9 @@ def test_ingest_stop_json_without_a_recommendation(tmp_path, monkeypatch):
     assert not [a for a in report["alerts"] if a["key"].startswith("ingest_stop")]
 
 
-def test_ingest_stop_json_with_a_recommendation(tmp_path, monkeypatch):
+def test_ingest_stop_json_nine_of_ten_is_no_longer_a_recommendation(tmp_path, monkeypatch):
+    """Task 71 (review gem4): 9 of 10 balancing was `recommended` (task 64); under SIGN_RECOMMEND_RULE it is a human's
+    decision, and the alert is for a human."""
     from auditclue import ingest as ingest_mod
 
     case = _case(tmp_path, monkeypatch)
@@ -185,11 +187,12 @@ def test_ingest_stop_json_with_a_recommendation(tmp_path, monkeypatch):
     _ledger(case, rows + "JE-10,2025-02-02,General,5000,c,10.00,D\nJE-10,2025-02-02,General,2000,c,99.00,C\n")
     done = cli_proc(["ingest", "practice"], tmp_path)
     assert done.returncode == 2, done.stderr
-    assert "recommended by the data: AUDIT_CLUE_AMOUNT_SIGNS=as_written" in done.stdout
+    assert "no value is recommended" in done.stdout
     stop = json.loads((case / "state" / ingest_mod.STOP_FILE).read_text())
-    assert stop["recommended"] == "as_written" and "9 of 10" in stop["candidates"][0]["evidence"]
+    assert stop["recommended"] is None and "9 of 10" in stop["candidates"][0]["evidence"]
+    assert ingest_mod.SIGN_RECOMMEND_RULE in stop["evidence"]
     (alert,) = [a for a in alerts.open_alerts("practice") if a["key"].startswith("ingest_stop")]
-    assert alert["who"] == "agent" and "AUDIT_CLUE_AMOUNT_SIGNS=as_written" in alert["resolve"]
+    assert alert["who"] == "human" and "no value is recommended" in alert["message"]
 
 
 # ------------------------------------------------------------------ tell note / ack
@@ -404,3 +407,124 @@ def test_a_cached_snapshot_is_never_older_than_its_file(tmp_path, monkeypatch):
     # the export passing its own snapshot still wins over the file
     given = {"run_id": "r3", "findings": [], "nodes": [], "hypotheses": [], "candidates": []}
     assert status.collect("practice", export_dir=out, snapshot=given)["review"]["to_review"] == []
+
+
+# ---------------------------------------------------------------- task 71 follow-up (review gem4)
+
+
+class _Row:
+    def __init__(self, at, **kw):
+        self.at = at
+        self.__dict__.update(kw)
+
+
+def _review_world(tmp_path, monkeypatch, *, auth_at=None, rev_at=None, withdrawn_at="2026-11-29T10:00:00+00:00"):
+    from auditclue import accuse
+
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    status.clear_cache()
+    out = tmp_path / "out"
+    out.mkdir(exist_ok=True)
+    (out / "snapshot.json").write_text(json.dumps({"run_id": "r1", "nodes": [], "hypotheses": [], "candidates": [],
+                                                   "findings": [{"finding_id": "F-p1", "person_id": "p1",
+                                                                 "hypothesis_id": "H-1", "severity": {}}]}))
+
+    class State:
+        auth = {"F-p1": _Row(auth_at, fingerprints={"F-p1": "f" * 64})} if auth_at else {}
+        reviews = {"F-p1": _Row(rev_at, decision="approved", fingerprint="f" * 64)} if rev_at else {}
+        withdrawals, promotions = {}, set()
+
+    monkeypatch.setattr(status, "_approvals", lambda path, run_id: (State(), None))
+    record = {"person_id": "p1", "at": "2026-11-29T09:00:00+00:00", "response": {"accusation_id": "acc-1"}}
+    monkeypatch.setattr(accuse, "accusations", lambda ds, **k: [])
+    monkeypatch.setattr(accuse, "withdrawn_accusations",
+                        lambda ds: [{**record, "withdrawn_at": withdrawn_at}] if withdrawn_at else [])
+    monkeypatch.setattr(accuse, "unresolved_unknowns", lambda ds: [])
+    return out
+
+
+def _where(report):
+    return [k for k, v in report["review"].items() if isinstance(v, list) and any(i["finding_id"] == "F-p1" for i in v)]
+
+
+def test_a_withdrawn_accusation_with_its_old_authorisation_reads_withdrawn(tmp_path, monkeypatch):
+    out = _review_world(tmp_path, monkeypatch, auth_at="2026-11-29T08:00:00+00:00", rev_at="2026-11-29T07:00:00+00:00")
+    report = status.collect("practice", export_dir=out, sync_alerts=False)
+    assert _where(report) == ["withdrawn"]
+
+
+def test_an_authorisation_after_the_withdrawal_counts_again(tmp_path, monkeypatch):
+    out = _review_world(tmp_path, monkeypatch, auth_at="2026-11-29T11:00:00+00:00", rev_at="2026-11-29T10:30:00+00:00")
+    assert _where(status.collect("practice", export_dir=out, sync_alerts=False)) == ["authorised_waiting"]
+    out = _review_world(tmp_path, monkeypatch, rev_at="2026-11-29T10:30:00+00:00")  # approved again, not authorised
+    assert _where(status.collect("practice", export_dir=out, sync_alerts=False)) == ["approved_not_authorised"]
+    out = _review_world(tmp_path, monkeypatch, auth_at="2026-11-29T08:00:00+00:00", withdrawn_at=None)  # never sent
+    assert _where(status.collect("practice", export_dir=out, sync_alerts=False)) == ["authorised_waiting"]
+
+
+def test_after_resume_buying_the_old_stop_line_is_not_the_stop_reason(tmp_path, monkeypatch):
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    state = tmp_path / "practice" / "state"
+    write_loop(state, tick_age=1, phase="buying batch 4", stop_reason="", buying=True)  # resumed
+    (state / "steps.jsonl").write_text(json.dumps({"type": "stop", "reason": "unit cap", "at": "x"}) + "\n")
+    report = status.collect("practice", export_dir=tmp_path / "out")
+    assert report["buying"]["on"] is True and report["buying"]["stop_reason"] == ""
+    assert not [a for a in report["alerts"] if a["key"].startswith("stopped:")]
+    write_loop(state, tick_age=1, phase="idle (not buying)", stop_reason="", buying=False)  # stopped, serving
+    report = status.collect("practice", export_dir=tmp_path / "out")
+    assert report["buying"]["stop_reason"] == "unit cap"
+    assert [a for a in report["alerts"] if a["key"].startswith("stopped:")]
+
+
+def test_a_stopped_loop_is_never_alive(tmp_path, monkeypatch):
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    write_loop_at(tmp_path / "practice" / "state", tick=T0 - 1, phase="stopped")  # an unreaped process, say
+    report = status.collect("practice", export_dir=tmp_path / "out", now=T0)
+    assert report["loop"]["alive"] is False and report["loop"]["phase"] == "stopped"
+    assert status.render(report).splitlines()[1].startswith("loop: NOT RUNNING")
+
+
+def test_a_ticking_thread_with_a_silent_main_loop_reads_busy(tmp_path, monkeypatch):
+    """The ticker keeps the tick fresh; the main thread's last write (Heartbeat.set: phase changes, the serve loop's
+    state) is `main_at`. Silent over MAIN_SECONDS: busy, with that age; no heartbeat alert."""
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    state = tmp_path / "practice" / "state"
+    write_loop_at(state, tick=T0 - 5, phase_since=T0 - 400)
+    data = json.loads((state / status.LOOP_FILE).read_text())
+    for main_age, phase in ((30, "rebuilding after batch 7"), (status.MAIN_SECONDS + 1, "busy"), (1000, "busy")):
+        (state / status.LOOP_FILE).write_text(json.dumps({**data, "main_at": status._now_iso(T0 - main_age)}))
+        report = status.collect("practice", export_dir=tmp_path / "out", now=T0)
+        assert report["loop"]["phase"] == phase and report["loop"]["main_age_seconds"] == main_age
+        assert report["loop"]["alive"] is True and heartbeat_alerts(report) == []
+    assert status.MAIN_SECONDS == 120
+
+
+def test_the_heartbeat_records_the_main_threads_last_write(tmp_path):
+    class Inv:
+        state_dir, dataset, export_dir, approvals_path, batch, stop_reason = tmp_path, "practice", None, None, 1, ""
+
+    clock = [T0]
+    beat = status.Heartbeat(Inv(), argv=["run"], interval=3600, clock=lambda: clock[0]).start()
+    try:
+        clock[0] = T0 + 50
+        beat.set("reading batch 1")
+        clock[0] = T0 + 90
+        beat.beat()  # what the ticking thread does: the tick moves, main_at does not
+        data = json.loads((tmp_path / status.LOOP_FILE).read_text())
+        assert data["main_at"] == status._now_iso(T0 + 50) and data["tick_at"] == status._now_iso(T0 + 90)
+    finally:
+        beat.stop()
+
+
+def test_a_damaged_approvals_file_raises_its_alert_through_the_status(tmp_path, monkeypatch):
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    status.clear_cache()
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "snapshot.json").write_text(json.dumps({"run_id": "r1", "nodes": [], "hypotheses": [], "candidates": [],
+                                                   "findings": [{"finding_id": "F-p1", "person_id": "p1",
+                                                                 "hypothesis_id": "H-1", "severity": {}}]}))
+    (out / "approvals.jsonl").write_text('{"torn\n')
+    report = status.collect("practice", export_dir=out)
+    keys = [a["key"] for a in report["alerts"]]
+    assert "approvals_damaged" in keys and not [k for k in keys if k.startswith("ready:")]

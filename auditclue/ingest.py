@@ -101,6 +101,11 @@ OVERRIDE_DECIMAL = "AUDIT_CLUE_DECIMAL"
 OVERRIDE_SIGNS = "AUDIT_CLUE_AMOUNT_SIGNS"  # task 52: as_written | credits_negative | signed
 SIGN_CONVENTIONS = ("as_written", "credits_negative", "signed")
 SIGN_BALANCE_SHARE = 0.95  # of the entries that tell the readings apart, the share that must balance
+# task 71: a stop names a sign convention as `recommended` (which an agent may apply without a human) only when the
+# favoured reading balances >= 99% of at least 200 telling entries and the other <= 5%; otherwise a human decides
+SIGN_RECOMMEND_SHARE, SIGN_RECOMMEND_OTHER, SIGN_RECOMMEND_MIN = 0.99, 0.05, 200
+SIGN_RECOMMEND_RULE = (f"a value is recommended only when one reading balances >= {SIGN_RECOMMEND_SHARE:.0%} of at "
+                       f"least {SIGN_RECOMMEND_MIN} telling entries and the other <= {SIGN_RECOMMEND_OTHER:.0%}")
 SUMMARY_FILE = "ingest_summary.json"
 STOP_FILE = "ingest_stop.json"  # task 64: why the last ingest stopped, machine-readable (removed by a clean ingest)
 # task 56: the operator overrides every process must read alike (a different value in the sender's terminal gives a
@@ -495,9 +500,11 @@ class LedgerLayout:
         elif b_only >= SIGN_BALANCE_SHARE * tell:
             chosen = "credits_negative"
         else:
-            clear = None  # task 64: one reading balances most entries and the other few: recommended, not taken
-            if tell and max(a_only, b_only) >= 0.8 * tell and min(a_only, b_only) <= 0.2 * tell:
+            clear = None  # task 64/71: overwhelming evidence only (SIGN_RECOMMEND_RULE): recommended, not taken
+            if (tell >= SIGN_RECOMMEND_MIN and max(a_only, b_only) >= SIGN_RECOMMEND_SHARE * tell
+                    and min(a_only, b_only) <= SIGN_RECOMMEND_OTHER * tell):
                 clear = "as_written" if a_only > b_only else "credits_negative"
+            evidence = f"{evidence} ({SIGN_RECOMMEND_RULE}{'' if clear else '; not met: a human decides'})"
             raise IngestStop(
                 f"ledger columns {self.mapping['amount']!r}/{self.mapping['side']!r}: the signs do not say which "
                 f"convention the export uses — {evidence} (not balanced as written e.g. "

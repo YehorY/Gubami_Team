@@ -38,6 +38,7 @@ LOOP_FILE = "loop.json"
 HEARTBEAT_SECONDS = 10.0
 STALE_SECONDS = 60.0  # a later tick with the process alive: `busy` (task 71)
 LOST_SECONDS = 300.0  # a later tick, or no process: `lost` (urgent alert)
+MAIN_SECONDS = 120.0  # the main thread's last write (`main_at`) older than this, the ticker alive: `busy` (task 71)
 NOTE_MAX = 500
 
 
@@ -126,6 +127,12 @@ def _json_cached(path: Path):
     return _memo(("json", str(path)), [path], lambda: _json(path))
 
 
+def _later_iso(a: str, b: str) -> bool:
+    """`a` is a later moment than `b` (as accuse._later; False when either does not parse)."""
+    x, y = _epoch(a), _epoch(b)
+    return x is not None and y is not None and x > y
+
+
 def pid_alive(pid) -> bool:
     try:
         pid = int(pid)
@@ -159,7 +166,7 @@ class Heartbeat:
                      "export_dir": str(inv.export_dir) if getattr(inv, "export_dir", None) else None,
                      "approvals": str(inv.approvals_path) if getattr(inv, "approvals_path", None) else None,
                      "phase": "preparing", "phase_since": _now_iso(now), "reason": "", "buying": True,
-                     "serving": False, "batch": getattr(inv, "batch", None)}
+                     "serving": False, "batch": getattr(inv, "batch", None), "main_at": _now_iso(now)}
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
 
@@ -168,6 +175,7 @@ class Heartbeat:
             if phase is not None and phase != self.data.get("phase"):
                 self.data["phase"], self.data["phase_since"] = phase, _now_iso(self.clock())
             self.data.update(fields)
+            self.data["main_at"] = _now_iso(self.clock())  # task 71: only the loop's own thread calls set()
         self.beat()
 
     def beat(self) -> None:
@@ -356,15 +364,18 @@ def collect(dataset: str, *, export_dir: Path | None = None, snapshot: dict | No
     steps = _jsonl_cached(state_dir / "steps.jsonl")
     tick = _epoch(loop.get("tick_at") or loop.get("at"))
     age = now - tick if tick is not None else None
-    alive = bool(loop) and pid_alive(loop.get("pid")) and age is not None and age < LOST_SECONDS
+    alive = (bool(loop) and loop.get("phase") != "stopped" and pid_alive(loop.get("pid")) and age is not None
+             and age < LOST_SECONDS)
+    main = _epoch(loop.get("main_at"))
+    main_age = now - main if main is not None else None
     last_step = next((s for s in reversed(steps) if s.get("type", "step") == "step"), None)
     last_stop = next((s for s in reversed(steps) if s.get("type") == "stop"), None)
     phase = loop.get("phase") if loop else "not started"
     last_phase = phase
     if loop and not alive and phase != "stopped":
         phase = "lost"
-    elif loop and phase != "stopped" and age >= STALE_SECONDS:
-        phase = "busy"  # the process is there, its ticking thread late (a long rebuild): no alert
+    elif loop and phase != "stopped" and (age >= STALE_SECONDS or (main_age is not None and main_age > MAIN_SECONDS)):
+        phase = "busy"  # the process is there, its ticking thread late or its main thread silent: no alert
     since = _epoch(loop.get("phase_since"))
     status = {"dataset": dataset, "at": _now_iso(now), "export_dir": str(out_dir),
               "loop": {"alive": alive, "pid": loop.get("pid"), "phase": phase, "since": loop.get("phase_since"),
@@ -373,6 +384,8 @@ def collect(dataset: str, *, export_dir: Path | None = None, snapshot: dict | No
                        "stale_after_seconds": STALE_SECONDS, "lost_after_seconds": LOST_SECONDS,
                        "last_phase": last_phase,
                        "last_phase_age_seconds": round(now - since, 1) if since is not None else None,
+                       "main_age_seconds": round(main_age, 1) if main_age is not None else None,
+                       "main_after_seconds": MAIN_SECONDS,
                        "serving": bool(loop.get("serving")),
                        "argv": loop.get("argv") or [], "batch": loop.get("batch"),
                        "step": last_step.get("step") if last_step else None,
@@ -380,8 +393,10 @@ def collect(dataset: str, *, export_dir: Path | None = None, snapshot: dict | No
                        "reason": loop.get("reason") or ""}}
     status["units"] = _units(state_dir, steps, loop, snapshot)
     stop_reason = loop.get("stop_reason") or ""
-    status["buying"] = {"on": bool(alive and loop.get("buying")), "stop_reason": stop_reason or
-                        ((last_stop or {}).get("reason") or ""), "paused": loop.get("paused") or {}}
+    buying_on = bool(alive and loop.get("buying"))
+    if not stop_reason and not buying_on:  # task 71: after `tell resume-buying` the old stop line is history
+        stop_reason = (last_stop or {}).get("reason") or ""
+    status["buying"] = {"on": buying_on, "stop_reason": stop_reason, "paused": loop.get("paused") or {}}
 
     # cases: the snapshot (findings, candidates) and the loop's cases.txt view (every status, held reasons)
     view = _memo(("cases", str(out_dir)), [out_dir / "cases.txt"], lambda: _cases_view(out_dir / "cases.txt"))
@@ -412,7 +427,11 @@ def collect(dataset: str, *, export_dir: Path | None = None, snapshot: dict | No
     except Exception:  # noqa: BLE001
         standing, withdrawn, unknown = [], [], []
     sent_people = {r.get("person_id") for r in standing}
-    withdrawn_people = {r.get("person_id") for r in withdrawn} - sent_people
+    withdrawn_at: dict = {}  # task 71: per person, the latest withdrawal (rows before it no longer count)
+    for r in withdrawn:
+        pid_, at_ = r.get("person_id"), str(r.get("withdrawn_at") or "")
+        if pid_ not in sent_people and (pid_ not in withdrawn_at or _later_iso(at_, withdrawn_at[pid_])):
+            withdrawn_at[pid_] = at_
     unknown_people = {r.get("person_id") for r in unknown}
     review = {k: [] for k in ("to_review", "approved_not_authorised", "authorised_waiting", "stale", "send_blocked",
                               "sent", "withdrawn", "withdrawal_requested", "rejected")}
@@ -429,13 +448,19 @@ def collect(dataset: str, *, export_dir: Path | None = None, snapshot: dict | No
         elif pid in unknown_people or f.get("send_blocked"):
             review["send_blocked"].append({**item, "why": (f.get("send_blocked") or {}).get("reason")
                                            or "an earlier send's outcome is unknown"})
-        elif pid in withdrawn_people and not (state and fid in state.auth):
-            review["withdrawn"].append(item)
         else:
+            # the accusations log first (sent / unknown above, withdrawn here), then the approvals file: after a
+            # withdrawal only a review or authorisation recorded later counts (the sender's rule, accuse.check_send)
             auth = state.auth.get(fid) if state is not None else None
             rev = state.reviews.get(fid) if state is not None else None
+            if pid in withdrawn_at:
+                since = withdrawn_at[pid]
+                auth = auth if auth is not None and _later_iso(str(auth.at), since) else None
+                rev = rev if rev is not None and _later_iso(str(rev.at), since) else None
             fp = current.get(fid)
-            if auth is not None:
+            if pid in withdrawn_at and auth is None and rev is None:
+                review["withdrawn"].append(item)
+            elif auth is not None:
                 key = "authorised_waiting" if fp is None or auth.fingerprints.get(fid) == fp else "stale"
                 review[key].append({**item, "why": "authorised for an earlier text" if key == "stale" else ""})
             elif f.get("authorization_stale"):
