@@ -529,6 +529,9 @@ class Serve:
         (KeyboardInterrupt propagates: every finished step, inbox line and send is logged)."""
         self.recover()
         self.tick()
+        if not self.buying:
+            self.say(f"# serving, not buying (poll {self.poll:g}s): `tell {self.dataset} resume-buying` buys; Ctrl-C "
+                     "ends it")
         polls = 0
         while True:
             if self.buying:
