@@ -147,3 +147,107 @@ The stage-by-stage screenshots come from `$T/real.js` (same setup; `node real.js
 
 Flavour lines only on chrome (shift strip, partner line, review exception, empty states, house rules). The case
 card, exhibits, cleared reasons, exact words, amounts and the approve/code/authorise dialog are plain.
+
+## Clip 2: the partner's tray and one requisition slip ("One document, one reason, one unit")
+
+- `/tmp/claude-1000/-home-aaron-gubami-team/8e58d94f-6d05-4478-9205-7e78135d4edb/scratchpad/t69/desk-requisition.webm` (1920x1080, VP9, about 21 s), recorded against the real API server
+  and a loop in serve mode (`run practice --serve --no-buy --no-llm --unit-cap 320 --export-dir $T/outB --poll 5`, the
+  replay stub on 18969, scratch data `$T/dataB` where the entry's earlier purchase was taken out of pbc.jsonl so it
+  can be bought again). Beats: 0-3 Nora S. Keston's file and the partner's tray (the loop's next planned requests,
+  "1 unit" each, with their reason and tier in plain words); 3-8 Q opens the REQUISITION slip, "why" is refused
+  with "No reason, no document."; 8-15 a real reason, the plain confirmation "This asks the running loop to buy 1
+  unit: GJ-2025-0012132. Reason: ... Dataset: practice.", Send to the loop; 15-21 (jump cut: the screencast pauses
+  about a minute while the loop buys and exports) the slip in the tray is stamped "PULLED · YOUR SLIP" with the
+  documents that came back, UNITS SPENT 311 -> 312, and the case's documented amount moved 830.61 -> 1,225.54.
+- Screenshots: `/tmp/claude-1000/-home-aaron-gubami-team/8e58d94f-6d05-4478-9205-7e78135d4edb/scratchpad/t69/shots/13_requisition.png`, `14_no_reason.png`, `15_confirm.png`,
+  `16_requested.png`, `17_pulled.png`, `18_no_loop.png` (the 409 message with no loop running).
+- Scripts: `/tmp/claude-1000/-home-aaron-gubami-team/8e58d94f-6d05-4478-9205-7e78135d4edb/scratchpad/t69/desk-req-demo.js` (the clip; same frame capture as
+  `desk-demo.js` above, with the wait cut) and `/tmp/claude-1000/-home-aaron-gubami-team/8e58d94f-6d05-4478-9205-7e78135d4edb/scratchpad/t69/reqB.js` (the checks: one inbox line on a
+  double click, one PBC call at the stub, PULLED with the documents; `noloop` phase for the 409).
+
+```js
+// Task 69 (A+B): the partner's tray and one requisition slip, from the empty slip to PULLED, against the real API
+// server and a loop in serve mode (replay stub). usage: node desk-req-demo.js <web> <api> <token file> <unused>
+// <finding id> <out.webm> <entry id>. The wait for the loop (about a minute) is cut: the screencast pauses after
+// the slip is sent and resumes when the tray says PULLED (and no frame is held longer than 1.2 s).
+// Playwright's recordVideo needs its own ffmpeg build (missing here), so the frames come from the same page through
+// Chromium's screencast (CDP) and are joined by the system ffmpeg into a 1920x1080 VP9 webm.
+// The file "slides in" for real: the finding is taken out of the run's snapshot.json before the page opens and put
+// back while it is open; the desk's 5 s poll picks it up like any new finding of a live run.
+const fs = require("fs");
+const { execFileSync } = require("child_process");
+const path = require("path");
+const { chromium } = require("/home/aaron/.npm/_npx/e41f203b7505f1fb/node_modules/playwright");
+const [WEB, API, TOKEN_FILE, SNAPSHOT, FID, OUT, ENTRY] = process.argv.slice(2);
+const token = fs.readFileSync(TOKEN_FILE, "utf8").trim();
+
+(async () => {
+  const browser = await chromium.launch({ executablePath: "/home/aaron/.cache/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell" });
+  const videoDir = fs.mkdtempSync(path.join(path.dirname(OUT), "frames-"));
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5 });
+  await context.addInitScript(([api, t]) => {
+    try { sessionStorage.setItem(`auditclue.token@${new URL(api).origin}`, t); } catch {}
+  }, [API, token]);
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  const pause = (ms) => page.waitForTimeout(ms);
+  const frames = [];
+  const cdp = await context.newCDPSession(page);
+  cdp.on("Page.screencastFrame", async ({ data, metadata, sessionId }) => {
+    const file = path.join(videoDir, `f${String(frames.length).padStart(5, "0")}.jpg`);
+    fs.writeFileSync(file, Buffer.from(data, "base64"));
+    frames.push({ file, t: metadata.timestamp });
+    await cdp.send("Page.screencastFrameAck", { sessionId }).catch(() => {});
+  });
+  await cdp.send("Page.startScreencast", { format: "jpeg", quality: 92, maxWidth: 1920, maxHeight: 1080, everyNthFrame: 1 });
+  try {
+    await page.goto(`${WEB}/desk?api=${encodeURIComponent(API)}`, { timeout: 120000 });
+    await page.waitForSelector(".desk-folder", { timeout: 60000 });
+    await page.getByTestId(`folder-${FID}`).click();
+    await pause(2500);
+    await page.keyboard.press("q");
+    await page.waitForSelector('[data-testid="requisition"]');
+    await pause(1200);
+    await page.getByLabel("Entry id").fill("");
+    await page.getByLabel("Entry id").pressSequentially(ENTRY, { delay: 40 });
+    await pause(400);
+    await page.getByLabel("Reason").pressSequentially("why", { delay: 60 });
+    await page.getByRole("button", { name: "Check the slip" }).click(); // no reason, no document
+    await pause(2200);
+    await page.getByLabel("Reason").fill("");
+    await page.getByLabel("Reason").pressSequentially("The payee setup and bank history show whose account received these payments.", { delay: 18 });
+    await pause(500);
+    await page.getByRole("button", { name: "Check the slip" }).click();
+    await pause(2600);
+    await page.getByRole("button", { name: "Send to the loop" }).click();
+    await pause(3000);
+    // the wait for the loop is cut: the screencast pauses until the tray says PULLED
+    await cdp.send("Page.stopScreencast");
+    const t0 = Date.now();
+    while (Date.now() - t0 < 240000) {
+      const st = await page.locator(".desk-pslip.is-mine .desk-pslip-stamp").first().innerText().catch(() => "");
+      if (/PULLED/.test(st)) break;
+      await pause(1000);
+    }
+    await cdp.send("Page.startScreencast", { format: "jpeg", quality: 92, maxWidth: 1920, maxHeight: 1080, everyNthFrame: 1 });
+    await page.locator(".desk-pslip.is-mine").first().scrollIntoViewIfNeeded();
+    await pause(4000);
+  } finally {
+    await cdp.send("Page.stopScreencast").catch(() => {});
+    await context.close();
+    // Each frame lasts until the next one (the screencast only sends a frame when the page changes).
+    const list = frames
+      .map((f, i) => `file '${f.file}'\nduration ${Math.min(1.2, Math.max(0.001, (frames[i + 1]?.t ?? f.t + 0.5) - f.t)).toFixed(3)}`)
+      .join("\n");
+    fs.writeFileSync(path.join(videoDir, "list.txt"), `${list}\nfile '${frames[frames.length - 1].file}'\n`);
+    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", path.join(videoDir, "list.txt"),
+      "-vf", "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,fps=30",
+      "-c:v", "libvpx-vp9", "-b:v", "4M", "-deadline", "good", "-cpu-used", "4", OUT]);
+    fs.rmSync(videoDir, { recursive: true, force: true });
+    await browser.close();
+    console.log("video", OUT, "errors", errors);
+  }
+})().catch((e) => { console.error(e); process.exit(1); });
+```
