@@ -164,14 +164,14 @@ const BEATS = {
     await s.run(2.4, async (t) => { await cursorAt(page, lerp(960, rb.x + 160, t / 2), lerp(240, rb.y + 30, t / 2)); return null; });
     await row.click();
     await page.waitForTimeout(1500);
-    // the card's contradiction text, zoomed
-    const r2 = await page.locator('nav[aria-label="Cases"] button', { hasText: CASE_EXPENSE }).first().boundingBox();
-    const z = zoomOn({ x: 0, y: r2.y - 10, width: 900, height: r2.height + 20 }, 1100);
-    await page.evaluate(() => {
-      const b = [...document.querySelectorAll('nav[aria-label="Cases"] button')].find((e) => e.getAttribute("aria-current") === "true" || e.className.includes("bg-sel"));
-      if (b) b.querySelectorAll(".line-clamp-2, .line-clamp-3, .truncate").forEach((e) => { e.style.webkitLineClamp = "unset"; e.style.display = "block"; e.style.overflow = "visible"; });
-    });
-    await s.run(11.6, async (t) => { await cursorAt(page, -50, -50); return "card"; }, (t) => lerpClip(FULL, z, t / 1.6));
+    // the first proof step: the claim line, the receipt total, the difference, the replies
+    const sc = await panelScroller(page);
+    const ol = page.locator('section[aria-label="Case"] ol:has(li:nth-child(2))').first();
+    const to = await page.evaluate(([e, el]) => e.scrollTop + el.getBoundingClientRect().top - e.getBoundingClientRect().top - 160, [sc, await ol.elementHandle()]);
+    await s.run(1.6, async (t) => { await page.evaluate(([e, y]) => { e.scrollTop = y; }, [sc, lerp(0, to, t / 1.4)]); await cursorAt(page, -50, -50); return null; });
+    const li = await ol.locator("li").first().boundingBox();
+    const z = zoomOn({ x: li.x, y: li.y - 10, width: li.width, height: li.height + 20 }, 1100);
+    await s.run(10.0, async () => "step", (t) => lerpClip(FULL, z, t / 1.4));
   },
   // Brief me: EX-3, "The amounts are as submitted."
   async B07(page, dir) {
@@ -262,13 +262,15 @@ const BEATS = {
   async B14(page, dir) {
     // continues B13 on the same page: see main()
     const s = new Shot(page, dir);
-    await s.run(2.5, async () => "wait");
+    const d = await page.locator('[role="dialog"] > div').first().boundingBox();
+    const z = zoomOn({ x: d.x, y: d.y + d.height * 0.35, width: d.width, height: d.height * 0.65 }, 900);
+    await s.run(2.5, async (t) => "wait", (t) => lerpClip(FULL, z, t / 1.2));
     await page.locator('[role="dialog"]').getByRole("button", { name: /^Authorize \(|^Send one-time code/ }).click();
     const t0 = Date.now();
-    await s.run(2.2, async () => (Date.now() - t0 > 2500 ? "stamped" : null)); // unique frames while the stamp animates
+    await s.run(2.2, async () => (Date.now() - t0 > 2500 ? "stamped" : null), z); // unique frames while the stamp animates
   },
   async B15(page, dir) {
-    await titleCard(page, dir, 7.0, { k: "AUDIT CLUE", t: "The agent does the legwork.", s: "You hold the stamp.", f: "Practice dataset (the organiser's fictional company) · cold start: 84 units, 8 min 17 s · real screens · narration: Gradium", rain: 1, bb: ".6" });
+    await titleCard(page, dir, 7.0, { k: "AUDIT CLUE", t: "The agent does the legwork.", s: "You hold the stamp.", f: "Practice dataset (the organiser's fictional company) · cold start: 84 units, 8 min 17 s · real screens · narration: a voice designed with Gradium Voice Design", rain: 1, bb: ".6" });
   },
 };
 
