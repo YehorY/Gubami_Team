@@ -985,15 +985,16 @@
 }
 .desk-pslip-stamp {
   align-self: flex-start;
+  white-space: nowrap;
+  font-size: 0.75rem;
   margin-bottom: 2px;
   font-family: Georgia, "Liberation Serif", serif;
   font-weight: 900;
-  font-size: 0.8125rem;
   letter-spacing: 0.12em;
   color: #3f6b5a;
   border: 2px solid #3f6b5a;
   padding: 0 4px;
-  transform: rotate(-8deg);
+  transform: rotate(-3deg);
   opacity: 0.85;
 }
 

@@ -901,7 +901,7 @@ function PartnerTray({
       {mine.map((m) => (
         <div key={m.req.inboxId} className={`desk-pslip is-mine is-${m.state}`} data-testid={`req-${m.req.inboxId}`}>
           <span className="desk-pslip-stamp">
-            {m.state === "pulled" ? "PULLED · ASKED BY YOU" : m.state === "acknowledged" ? "TAKEN BY YOUR PARTNER" : "REQUESTED BY YOU"}
+            {m.state === "pulled" ? "PULLED · YOUR SLIP" : m.state === "acknowledged" ? "TAKEN · BUYING" : "REQUESTED BY YOU"}
           </span>
           <div className="desk-pslip-top">
             <span className="font-mono">{m.req.entryId}</span>
